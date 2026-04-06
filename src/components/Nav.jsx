@@ -63,12 +63,12 @@ export default function Nav() {
 
   return (
     <>
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 lg:px-16 h-[72px] transition-all duration-400 ${
-        scrolled ?
-        "bg-[rgba(23,20,17,0.92)] backdrop-blur-xl border-b border-[rgba(209,171,92,0.15)]" :
-        "bg-transparent"}`
-        }>
+      <nav className="bg-transparent px-6 opacity-100 fixed top-0 left-0 right-0 z-50 flex items-center justify-between lg:px-16 h-[72px] transition-all duration-400">
+
+
+
+
+        
         
         {/* Brand */}
         <button onClick={() => scrollTo("#inicio")} className="flex items-center gap-3">
