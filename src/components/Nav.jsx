@@ -139,7 +139,7 @@ export default function Nav() {
       {/* Mobile overlay */}
       {mobileOpen && (
         <div className="fixed inset-0 z-40 bg-ndfm-dark flex flex-col pt-[72px] px-6 pb-10 overflow-y-auto">
-          {navLinks.map((link, i) => (
+          {navLinks.map((link) => (
             <div key={link.label}>
               <button
                 onClick={() => scrollTo(link.href)}
