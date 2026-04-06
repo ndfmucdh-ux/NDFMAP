@@ -1,4 +1,5 @@
 import Nav from "../components/Nav";
+import BackButton from "../components/BackButton";
 import Footer from "../components/Footer";
 
 const events = [
@@ -89,15 +90,18 @@ export default function CalendarioEventos() {
           <div className="absolute inset-0 opacity-10">
             <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&q=80" alt="" className="w-full h-full object-cover" />
           </div>
-          <div className="relative z-10 max-w-[800px] mx-auto text-center">
-            <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-3">PRÓXIMOS EVENTOS</span>
-            <h1 className="font-serif font-bold text-white mb-3" style={{ fontSize: "clamp(32px,5vw,56px)" }}>
-              Calendario de Eventos
-            </h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-6" />
-            <p className="font-serif text-white/65 text-[17px] leading-[1.85]">
-              Únete a lo que el Padre está haciendo en nuestra comunidad. Hay un evento para cada etapa de tu fe.
-            </p>
+          <div className="relative z-10 max-w-[800px] mx-auto">
+            <BackButton />
+            <div className="text-center mt-8">
+              <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-3">PRÓXIMOS EVENTOS</span>
+              <h1 className="font-serif font-bold text-white mb-3" style={{ fontSize: "clamp(32px,5vw,56px)" }}>
+                Calendario de Eventos
+              </h1>
+              <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-6" />
+              <p className="font-serif text-white/65 text-[17px] leading-[1.85]">
+                Únete a lo que el Padre está haciendo en nuestra comunidad. Hay un evento para cada etapa de tu fe.
+              </p>
+            </div>
           </div>
         </div>
       </div>

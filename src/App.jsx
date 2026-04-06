@@ -24,6 +24,11 @@ import Predicadores from './pages/Predicadores';
 import SistemaOracion from './pages/SistemaOracion';
 import CasasDeVida from './pages/CasasDeVida';
 import Onboarding from './pages/Onboarding';
+import MinisteriosHub from './pages/MinisteriosHub';
+import MensajesHub from './pages/MensajesHub';
+import CentroDescargas from './pages/CentroDescargas';
+import RegistroEventos from './pages/RegistroEventos';
+import MuroOracion from './pages/MuroOracion';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -69,6 +74,11 @@ const AuthenticatedApp = () => {
       <Route path="/oracion" element={<SistemaOracion />} />
       <Route path="/casas-de-vida" element={<CasasDeVida />} />
       <Route path="/onboarding" element={<Onboarding />} />
+      <Route path="/ministerios-hub" element={<MinisteriosHub />} />
+      <Route path="/mensajes-hub" element={<MensajesHub />} />
+      <Route path="/descargas" element={<CentroDescargas />} />
+      <Route path="/registro-eventos" element={<RegistroEventos />} />
+      <Route path="/muro-oracion" element={<MuroOracion />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
