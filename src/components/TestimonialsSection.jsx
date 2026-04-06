@@ -1,12 +1,12 @@
 const testimonials = [
   {
-    quote: "Llegué quebrantada y sin esperanza. NDFM fue el lugar donde Dios restauró mi familia y me dio un nuevo propósito. Hoy camino con fe.",
+    quote: "Llegué quebrantada y sin esperanza. NDFM fue el lugar donde el Padre restauró mi familia y me dio un nuevo propósito. Hoy camino con fe.",
     name: "María González",
     role: "Ministerio de Mujeres",
     avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80",
   },
   {
-    quote: "Los jóvenes NDFM me enseñaron que la fe no es aburrida. Encontré mis mejores amigos y encontré a Dios al mismo tiempo.",
+    quote: "Los jóvenes NDFM me enseñaron que la fe no es aburrida. Encontré mis mejores amigos y encontré al Padre al mismo tiempo.",
     name: "Carlos Jiménez",
     role: "Jóvenes NDFM",
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80",

@@ -28,17 +28,18 @@ export default function Footer() {
       {/* Main grid */}
       <div className="px-6 lg:px-20 pt-16 pb-8 max-w-[1200px] mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
+
           {/* Col 1: Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="relative w-10 h-10 flex items-center justify-center">
-                <div className="absolute inset-0 rounded-full border border-[rgba(209,171,92,0.35)]" />
-                <div className="absolute w-7 h-7 rounded-full border border-[rgba(209,171,92,0.15)]" />
-                <span className="text-ndfm-gold text-sm relative z-10">✝</span>
-              </div>
+              <img
+                src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
+                alt="Nación de Fe Michigan"
+                className="h-14 w-14 object-contain rounded-full"
+              />
               <div>
                 <p className="font-serif font-semibold text-white text-[16px] leading-tight">Nación de Fe Michigan</p>
-                <p className="font-sans text-[10px] text-white/30 tracking-wide">Universidad Cristiana de Habla Hispana</p>
+                <p className="font-sans text-[10px] text-white/30 tracking-wide">Michigan Campus - UCDH</p>
               </div>
             </div>
             <p className="font-serif text-white/45 text-[13px] leading-relaxed mb-5">
@@ -95,15 +96,15 @@ export default function Footer() {
           <div>
             <h5 className="font-sans text-[10px] font-bold tracking-[2px] text-ndfm-gold uppercase mb-5">CONTACTO</h5>
             <div className="space-y-3 font-sans text-[13px] text-white/45">
-              <p className="leading-relaxed">5100 Ivanrest Ave SW<br />Wyoming, MI 49419</p>
+              <p className="leading-relaxed">1601 Galbraith Ave SE Ste 304<br />Grand Rapids, MI</p>
               <p>
-                <a href="mailto:iglesiavida@reslife.org" className="hover:text-ndfm-gold transition-colors">
-                  iglesiavida@reslife.org
+                <a href="mailto:naciondefem@ndfmucdh.org" className="hover:text-ndfm-gold transition-colors">
+                  naciondefem@ndfmucdh.org
                 </a>
               </p>
               <p>
-                <a href="tel:+16162613750" className="hover:text-ndfm-gold transition-colors">
-                  (+1) 616.261.3750
+                <a href="tel:+16168182870" className="hover:text-ndfm-gold transition-colors">
+                  (+1) 616.818-2870
                 </a>
               </p>
               <div className="pt-2 space-y-1.5">
@@ -114,6 +115,7 @@ export default function Footer() {
               </div>
             </div>
           </div>
+
         </div>
 
         {/* Bottom bar */}

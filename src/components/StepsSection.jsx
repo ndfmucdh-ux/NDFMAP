@@ -6,7 +6,7 @@ const steps = [
     num: "PASO 1",
     icon: "🙏",
     title: "Habla con el Padre",
-    body: "La oración es simplemente conversar con Dios. No necesitas palabras perfectas — Él escucha tu corazón. Empieza hablándole hoy sobre tu día, tus miedos, y tus sueños.",
+    body: "La oración es simplemente conversar con el Padre. No necesitas palabras perfectas — Él escucha tu corazón. Empieza hablándole hoy sobre tu día, tus miedos, y tus sueños.",
     cta: null,
   },
   {
@@ -20,7 +20,7 @@ const steps = [
     num: "PASO 3",
     icon: "📖",
     title: "Lee la Biblia",
-    body: "La Palabra de Dios es tu guía para cada día. Te recomendamos comenzar con el Evangelio de Juan. Pregúntanos sobre nuestros planes de lectura gratuitos.",
+    body: "La Palabra del Padre es tu guía para cada día. Te recomendamos comenzar con el Evangelio de Juan. Pregúntanos sobre nuestros planes de lectura gratuitos.",
     cta: { label: "Plan de Lectura", href: "#pasos" },
   },
   {

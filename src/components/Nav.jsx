@@ -54,6 +54,11 @@ export default function Nav() {
   }, []);
 
   const scrollTo = (href) => {
+    if (href.startsWith("/")) {
+      window.location.href = href;
+      setMobileOpen(false);
+      return;
+    }
     const el = document.querySelector(href);
     if (el) {
       window.scrollTo({ top: el.offsetTop - 72, behavior: "smooth" });
@@ -63,7 +68,13 @@ export default function Nav() {
 
   return (
     <>
-      <nav className="bg-transparent px-6 opacity-100 fixed top-0 left-0 right-0 z-50 flex items-center justify-between lg:px-16 h-[72px] transition-all duration-400">
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 lg:px-16 h-[72px] transition-all duration-400 ${
+          scrolled
+            ? "bg-[rgba(23,20,17,0.92)] backdrop-blur-xl border-b border-[rgba(209,171,92,0.15)]"
+            : "bg-transparent"
+        }`}
+      >
 
 
 
@@ -72,15 +83,15 @@ export default function Nav() {
         
         {/* Brand */}
         <button onClick={() => scrollTo("#inicio")} className="flex items-center gap-3">
-          <div className="relative w-10 h-10 flex items-center justify-center">
-            <div className="absolute inset-0 rounded-full border border-[rgba(209,171,92,0.35)]" />
-            <div className="absolute w-7 h-7 rounded-full border border-[rgba(209,171,92,0.15)]" />
-            <span className="text-ndfm-gold text-sm relative z-10">✝</span>
-          </div>
+          <img
+            src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
+            alt="Nación de Fe Michigan"
+            className="h-12 w-12 object-contain rounded-full"
+          />
           <div className="flex flex-col gap-0.5">
-            <span className="text-ndfm-gold text-xl font-thin tracking-[3px] leading-none">NDFM</span>
+            <span className="font-sans text-[13px] font-black tracking-[3px] text-ndfm-gold leading-none">NDFM</span>
             <div className="h-px bg-[rgba(209,171,92,0.3)]" />
-            <span className="text-ndfm-gray text-lg font-thin tracking-[2.5px] leading-none">UCDH</span>
+            <span className="font-sans text-[9px] font-semibold tracking-[2.5px] text-ndfm-gray leading-none">UCDH</span>
           </div>
         </button>
 

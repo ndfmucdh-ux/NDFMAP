@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 const cards = [
   { icon: "✝", title: "Fuiste Perdonado/a", text: "El Padre borró tu pasado. No hay condenación para los que están en Cristo Jesús." },
-  { icon: "👨‍👩‍👧", title: "Fuiste Hecho Hijo/a", text: "Perteneces a Su familia. Dios te adoptó como su propio hijo/a. (Juan 1:12)" },
+  { icon: "👨‍👩‍👧", title: "Fuiste Hecho Hijo/a", text: "Perteneces a Su familia. El Padre te adoptó como su propio hijo/a. (Juan 1:12)" },
   { icon: "∞", title: "Recibiste Vida Eterna", text: "Tu futuro está seguro con Él. Nada ni nadie puede arrebatarte de Sus manos." },
   { icon: "🔥", title: "El Espíritu Santo te Guía", text: "Él te ayuda a entender la Biblia y orar. No estás solo/a en este camino." },
   { icon: "✨", title: "Tu Identidad Cambió", text: "Su amor y gracia te cubren cada día. Eres nueva criatura en Cristo." },

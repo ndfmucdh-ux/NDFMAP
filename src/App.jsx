@@ -7,6 +7,9 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 // Add page imports here
 import Home from './pages/Home';
+import CalendarioEventos from './pages/CalendarioEventos';
+import PeticionesOracion from './pages/PeticionesOracion';
+import Devocionales from './pages/Devocionales';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -35,6 +38,9 @@ const AuthenticatedApp = () => {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/calendario" element={<CalendarioEventos />} />
+      <Route path="/peticiones" element={<PeticionesOracion />} />
+      <Route path="/devocionales" element={<Devocionales />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
