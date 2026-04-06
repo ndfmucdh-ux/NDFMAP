@@ -15,8 +15,8 @@ export default function Hero() {
         <img
           src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1920&q=80"
           alt="Worship"
-          className="w-full h-full object-cover animate-ken-burns"
-        />
+          className="w-full h-full object-cover animate-ken-burns" />
+        
         <div className="absolute inset-0 bg-gradient-to-br from-[rgba(23,20,17,0.72)] via-[rgba(23,20,17,0.65)] to-[rgba(23,20,17,0.80)]" />
       </div>
 
@@ -29,7 +29,7 @@ export default function Hero() {
         <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-4 animate-fade-up" style={{ animationDelay: "0.2s" }}>
           BIENVENIDO A NDFM-UCDH
         </span>
-        <h1 className="text-white font-serif font-black mb-4 animate-fade-up" style={{ animationDelay: "0.35s", fontSize: "clamp(44px,7vw,80px)", lineHeight: 1.08 }}>
+        <h1 className="text-white mb-4 text-base font-black animate-fade-up" style={{ animationDelay: "0.35s", fontSize: "clamp(44px,7vw,80px)", lineHeight: 1.08 }}>
           Nación de Fe Michigan
         </h1>
         <p className="font-serif italic text-white/75 mb-5 animate-fade-up" style={{ animationDelay: "0.45s", fontSize: "clamp(18px,2.5vw,26px)" }}>
@@ -42,14 +42,14 @@ export default function Hero() {
         <div className="flex gap-4 justify-center flex-wrap animate-fade-up" style={{ animationDelay: "0.78s" }}>
           <button
             onClick={() => scrollTo("#visita")}
-            className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[15px] px-8 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] hover:shadow-gold-lg active:scale-[0.97] transition-all duration-200"
-          >
+            className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[15px] px-8 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] hover:shadow-gold-lg active:scale-[0.97] transition-all duration-200">
+            
             Planear Mi Visita →
           </button>
           <button
             onClick={() => scrollTo("#envivo")}
-            className="bg-transparent text-ndfm-gold border border-[rgba(209,171,92,0.65)] font-sans font-bold text-[15px] px-8 py-4 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark hover:scale-[1.03] active:scale-[0.97] transition-all duration-200"
-          >
+            className="bg-transparent text-ndfm-gold border border-[rgba(209,171,92,0.65)] font-sans font-bold text-[15px] px-8 py-4 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark hover:scale-[1.03] active:scale-[0.97] transition-all duration-200">
+            
             Ver en Vivo ▶
           </button>
         </div>
@@ -66,6 +66,6 @@ export default function Hero() {
         <div className="w-px h-12 bg-gradient-to-b from-ndfm-gold to-transparent" />
         <div className="w-1.5 h-1.5 rounded-full bg-ndfm-gold animate-scroll-pulse" />
       </div>
-    </section>
-  );
+    </section>);
+
 }
