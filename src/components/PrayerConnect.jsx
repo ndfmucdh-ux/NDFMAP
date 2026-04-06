@@ -7,9 +7,9 @@ const socials = [
 ];
 
 const schedule = [
-  { day: "Domingo", time: "10:30 AM", label: "Servicio Principal" },
-  { day: "Miércoles", time: "7:00 PM", label: "Estudio Bíblico" },
-  { day: "Viernes", time: "7:30 PM", label: "Jóvenes NDFM" },
+  { day: "Domingo", time: "10:00 AM", label: "Celebración Principal" },
+  { day: "Jueves", time: "7:00 PM", label: "Discipulado Dimensiones" },
+  { day: "Viernes", time: "7:30 PM", label: "YouthVerse" },
 ];
 
 export default function PrayerConnect() {
@@ -108,9 +108,9 @@ export default function PrayerConnect() {
           </div>
 
           <div className="font-sans text-[13px] text-white/50 space-y-1.5">
-            <p>📍 5100 Ivanrest Ave SW, Wyoming, MI 49419</p>
-            <p>📞 (+1) 616.261.3750</p>
-            <p>✉ iglesiavida@reslife.org</p>
+            <p>📍 1601 Galbraith Ave SE Ste 304, Grand Rapids, MI</p>
+            <p>📞 (+1) 616.818-2870</p>
+            <p>✉ naciondefem@ndfmucdh.org</p>
           </div>
         </div>
       </div>

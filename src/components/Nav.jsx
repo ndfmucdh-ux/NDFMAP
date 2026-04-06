@@ -11,22 +11,21 @@ const navLinks = [
   label: "MENSAJES",
   href: "#mensajes",
   items: [
-  { label: "Ver el Último Sermón", href: "#mensajes" },
+  { label: "Blog de Predicaciones", href: "#mensajes" },
   { label: "Series de Predicaciones", href: "#mensajes" },
   { label: "Predicadores", href: "#mensajes" },
-  { label: "Escuchar Podcast", href: "#mensajes" }]
-
+  { label: "Galería y Media", href: "/galeria" }]
 },
 {
-  label: "COMUNIDAD",
-  href: "#comunidad",
+  label: "MINISTERIOS",
+  href: "/superkids",
   items: [
-  { label: "Grupos Pequeños", href: "#comunidad" },
-  { label: "Jóvenes NDFM", href: "#comunidad" },
-  { label: "Ministerio de Mujeres", href: "#comunidad" },
-  { label: "Familia y Matrimonios", href: "#comunidad" },
-  { label: "Voluntariado", href: "#comunidad" }]
-
+  { label: "SuperKids", href: "/superkids" },
+  { label: "YouthVerse", href: "/youthverse" },
+  { label: "Hijas del Rey", href: "/hijas-del-rey" },
+  { label: "Hijos del Rey", href: "/hijos-del-rey" },
+  { label: "Matrimonios de Influencia", href: "/matrimonios" },
+  { label: "Voluntarios", href: "/voluntarios" }]
 },
 {
   label: "PRÓXIMOS PASOS",
@@ -36,8 +35,8 @@ const navLinks = [
   { label: "Conéctate con Nosotros", href: "#pasos" },
   { label: "Lee la Biblia", href: "#pasos" },
   { label: "Bautízate", href: "#pasos" }]
-
 },
+{ label: "CALENDARIO", href: "/calendario", items: null },
 { label: "EN VIVO", href: "#envivo", items: null },
 { label: "DAR", href: "#generosidad", items: null }];
 

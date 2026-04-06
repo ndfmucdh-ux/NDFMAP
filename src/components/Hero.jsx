@@ -58,7 +58,7 @@ export default function Hero() {
       {/* Service times - bottom left */}
       <div className="absolute bottom-10 left-8 lg:left-16 z-[2] hidden md:block animate-fade-up" style={{ animationDelay: "1.1s" }}>
         <span className="block font-sans text-[11px] font-bold text-ndfm-gold tracking-wider mb-1">Próximos Servicios:</span>
-        <span className="font-sans text-[12px] text-white/50">Domingo 10:30 AM · Miércoles 7:00 PM</span>
+        <span className="font-sans text-[12px] text-white/50">Domingo 10:00 AM · Jueves 7:00 PM · Viernes 7:30 PM</span>
       </div>
 
       {/* Scroll indicator */}

@@ -1,9 +1,9 @@
 import { useState } from "react";
 
 const schedule = [
-  { day: "Domingo", time: "10:30 AM", label: "Servicio Principal" },
-  { day: "Miércoles", time: "7:00 PM", label: "Estudio Bíblico" },
-  { day: "Viernes", time: "7:30 PM", label: "Jóvenes NDFM" },
+  { day: "Domingo", time: "10:00 AM", label: "Celebración Principal" },
+  { day: "Jueves", time: "7:00 PM", label: "Discipulado Dimensiones" },
+  { day: "Viernes", time: "7:30 PM", label: "YouthVerse" },
 ];
 
 const howOptions = ["Redes Sociales", "Un Amigo / Familiar", "Google", "Pasé por aquí", "Otro"];
@@ -54,9 +54,9 @@ export default function PlanVisitSection() {
             </div>
             <div className="bg-ndfm-cream rounded-xl p-4">
               <p className="font-sans text-[12px] font-bold text-ndfm-gray uppercase tracking-wider mb-1">Dirección</p>
-              <p className="font-serif text-ndfm-dark text-[14px] leading-relaxed">5100 Ivanrest Ave SW<br />Wyoming, MI 49419</p>
-              <a href="tel:+16162613750" className="block mt-2 font-sans text-[13px] text-ndfm-gold font-semibold hover:underline">
-                (+1) 616.261.3750
+              <p className="font-serif text-ndfm-dark text-[14px] leading-relaxed">1601 Galbraith Ave SE Ste 304<br />Grand Rapids, MI</p>
+              <a href="tel:+16168182870" className="block mt-2 font-sans text-[13px] text-ndfm-gold font-semibold hover:underline">
+                (+1) 616.818-2870
               </a>
             </div>
           </div>

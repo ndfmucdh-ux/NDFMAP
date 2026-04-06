@@ -25,10 +25,10 @@ export default function GivingSection() {
         </h2>
         <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
         <span className="inline-block border border-[rgba(209,171,92,0.5)] text-ndfm-gold font-sans text-[12px] font-semibold tracking-wide px-4 py-2 rounded-full mb-6">
-          "Dios ama al dador alegre" — 2 Corintios 9:7
+          "El Padre ama al dador alegre" — 2 Corintios 9:7
         </span>
         <p className="font-serif text-white/70 text-[17px] leading-[1.85] mb-10">
-          Tu generosidad impulsa el reino de Dios en Michigan y más allá.
+          Tu generosidad impulsa el reino del Padre en Michigan y más allá. y más allá.
         </p>
 
         {/* Tabs */}

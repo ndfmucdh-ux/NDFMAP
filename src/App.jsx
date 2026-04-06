@@ -10,6 +10,14 @@ import Home from './pages/Home';
 import CalendarioEventos from './pages/CalendarioEventos';
 import PeticionesOracion from './pages/PeticionesOracion';
 import Devocionales from './pages/Devocionales';
+import SuperKids from './pages/SuperKids';
+import YouthVerse from './pages/YouthVerse';
+import HijasDelRey from './pages/HijasDelRey';
+import HijosDelRey from './pages/HijosDelRey';
+import MatrimoniosInfluencia from './pages/MatrimoniosInfluencia';
+import Voluntarios from './pages/Voluntarios';
+import Galeria from './pages/Galeria';
+import Testimonios from './pages/Testimonios';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -41,6 +49,14 @@ const AuthenticatedApp = () => {
       <Route path="/calendario" element={<CalendarioEventos />} />
       <Route path="/peticiones" element={<PeticionesOracion />} />
       <Route path="/devocionales" element={<Devocionales />} />
+      <Route path="/superkids" element={<SuperKids />} />
+      <Route path="/youthverse" element={<YouthVerse />} />
+      <Route path="/hijas-del-rey" element={<HijasDelRey />} />
+      <Route path="/hijos-del-rey" element={<HijosDelRey />} />
+      <Route path="/matrimonios" element={<MatrimoniosInfluencia />} />
+      <Route path="/voluntarios" element={<Voluntarios />} />
+      <Route path="/galeria" element={<Galeria />} />
+      <Route path="/testimonios" element={<Testimonios />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

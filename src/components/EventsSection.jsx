@@ -61,7 +61,7 @@ export default function EventsSection() {
                 <div>
                   <h4 className="font-serif font-bold text-white text-[17px] mb-1">{ev.title}</h4>
                   <p className="font-sans text-[12px] text-white/50 mb-3">{ev.time} · {ev.location}</p>
-                  <button className="font-sans text-[12px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">
+                  <button onClick={() => window.location.href='/calendario'} className="font-sans text-[12px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">
                     Ver Detalles →
                   </button>
                 </div>
@@ -71,7 +71,7 @@ export default function EventsSection() {
         </div>
 
         <div className="text-center">
-          <button className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-3.5 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all duration-200">
+          <button onClick={() => window.location.href='/calendario'} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-3.5 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all duration-200">
             Ver Calendario Completo →
           </button>
         </div>
