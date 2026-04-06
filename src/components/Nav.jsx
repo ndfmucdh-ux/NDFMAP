@@ -2,45 +2,45 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  {
-    label: "INICIO",
-    href: "#inicio",
-    items: null,
-  },
-  {
-    label: "MENSAJES",
-    href: "#mensajes",
-    items: [
-      { label: "Ver el Último Sermón", href: "#mensajes" },
-      { label: "Series de Predicaciones", href: "#mensajes" },
-      { label: "Predicadores", href: "#mensajes" },
-      { label: "Escuchar Podcast", href: "#mensajes" },
-    ],
-  },
-  {
-    label: "COMUNIDAD",
-    href: "#comunidad",
-    items: [
-      { label: "Grupos Pequeños", href: "#comunidad" },
-      { label: "Jóvenes NDFM", href: "#comunidad" },
-      { label: "Ministerio de Mujeres", href: "#comunidad" },
-      { label: "Familia y Matrimonios", href: "#comunidad" },
-      { label: "Voluntariado", href: "#comunidad" },
-    ],
-  },
-  {
-    label: "PRÓXIMOS PASOS",
-    href: "#pasos",
-    items: [
-      { label: "Habla con el Padre", href: "#pasos" },
-      { label: "Conéctate con Nosotros", href: "#pasos" },
-      { label: "Lee la Biblia", href: "#pasos" },
-      { label: "Bautízate", href: "#pasos" },
-    ],
-  },
-  { label: "EN VIVO", href: "#envivo", items: null },
-  { label: "DAR", href: "#generosidad", items: null },
-];
+{
+  label: "INICIO",
+  href: "#inicio",
+  items: null
+},
+{
+  label: "MENSAJES",
+  href: "#mensajes",
+  items: [
+  { label: "Ver el Último Sermón", href: "#mensajes" },
+  { label: "Series de Predicaciones", href: "#mensajes" },
+  { label: "Predicadores", href: "#mensajes" },
+  { label: "Escuchar Podcast", href: "#mensajes" }]
+
+},
+{
+  label: "COMUNIDAD",
+  href: "#comunidad",
+  items: [
+  { label: "Grupos Pequeños", href: "#comunidad" },
+  { label: "Jóvenes NDFM", href: "#comunidad" },
+  { label: "Ministerio de Mujeres", href: "#comunidad" },
+  { label: "Familia y Matrimonios", href: "#comunidad" },
+  { label: "Voluntariado", href: "#comunidad" }]
+
+},
+{
+  label: "PRÓXIMOS PASOS",
+  href: "#pasos",
+  items: [
+  { label: "Habla con el Padre", href: "#pasos" },
+  { label: "Conéctate con Nosotros", href: "#pasos" },
+  { label: "Lee la Biblia", href: "#pasos" },
+  { label: "Bautízate", href: "#pasos" }]
+
+},
+{ label: "EN VIVO", href: "#envivo", items: null },
+{ label: "DAR", href: "#generosidad", items: null }];
+
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -65,11 +65,11 @@ export default function Nav() {
     <>
       <nav
         className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 lg:px-16 h-[72px] transition-all duration-400 ${
-          scrolled
-            ? "bg-[rgba(23,20,17,0.92)] backdrop-blur-xl border-b border-[rgba(209,171,92,0.15)]"
-            : "bg-transparent"
-        }`}
-      >
+        scrolled ?
+        "bg-[rgba(23,20,17,0.92)] backdrop-blur-xl border-b border-[rgba(209,171,92,0.15)]" :
+        "bg-transparent"}`
+        }>
+        
         {/* Brand */}
         <button onClick={() => scrollTo("#inicio")} className="flex items-center gap-3">
           <div className="relative w-10 h-10 flex items-center justify-center">
@@ -78,7 +78,7 @@ export default function Nav() {
             <span className="text-ndfm-gold text-sm relative z-10">✝</span>
           </div>
           <div className="flex flex-col gap-0.5">
-            <span className="font-sans text-[13px] font-black tracking-[3px] text-ndfm-gold leading-none">NDFM</span>
+            <span className="text-ndfm-gold text-3xl font-black tracking-[3px] leading-none">NDFM</span>
             <div className="h-px bg-[rgba(209,171,92,0.3)]" />
             <span className="font-sans text-[9px] font-semibold tracking-[2.5px] text-ndfm-gray leading-none">UCDH</span>
           </div>
@@ -86,91 +86,91 @@ export default function Nav() {
 
         {/* Desktop links */}
         <ul className="hidden lg:flex items-center gap-1 list-none">
-          {navLinks.map((link) => (
-            <li
-              key={link.label}
-              className="relative"
-              onMouseEnter={() => link.items && setActiveDropdown(link.label)}
-              onMouseLeave={() => setActiveDropdown(null)}
-            >
+          {navLinks.map((link) =>
+          <li
+            key={link.label}
+            className="relative"
+            onMouseEnter={() => link.items && setActiveDropdown(link.label)}
+            onMouseLeave={() => setActiveDropdown(null)}>
+            
               <button
-                onClick={() => scrollTo(link.href)}
-                className="font-sans text-[12px] font-medium text-white/80 px-3 py-2 hover:text-ndfm-gold transition-colors duration-200 relative group"
-              >
+              onClick={() => scrollTo(link.href)}
+              className="font-sans text-[12px] font-medium text-white/80 px-3 py-2 hover:text-ndfm-gold transition-colors duration-200 relative group">
+              
                 {link.label}
                 <span className="absolute bottom-1 left-3 w-0 h-px bg-ndfm-gold group-hover:w-[calc(100%-24px)] transition-all duration-300" />
               </button>
 
-              {link.items && activeDropdown === link.label && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-64 bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl shadow-2xl py-3 z-50">
-                  {link.items.map((item) => (
-                    <button
-                      key={item.label}
-                      onClick={() => scrollTo(item.href)}
-                      className="w-full text-left px-4 py-2.5 font-sans text-[13px] text-white/70 hover:text-ndfm-gold hover:bg-[rgba(209,171,92,0.08)] transition-all duration-150 flex items-center gap-2"
-                    >
+              {link.items && activeDropdown === link.label &&
+            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-64 bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl shadow-2xl py-3 z-50">
+                  {link.items.map((item) =>
+              <button
+                key={item.label}
+                onClick={() => scrollTo(item.href)}
+                className="w-full text-left px-4 py-2.5 font-sans text-[13px] text-white/70 hover:text-ndfm-gold hover:bg-[rgba(209,171,92,0.08)] transition-all duration-150 flex items-center gap-2">
+                
                       <span className="w-1 h-1 rounded-full bg-ndfm-gold/40" />
                       {item.label}
                     </button>
-                  ))}
-                </div>
               )}
+                </div>
+            }
             </li>
-          ))}
+          )}
         </ul>
 
         {/* Right */}
         <div className="flex items-center gap-3">
           <button
             onClick={() => scrollTo("#visita")}
-            className="hidden lg:flex items-center gap-1 bg-ndfm-gold text-ndfm-dark font-sans text-[13px] font-bold px-5 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all duration-200"
-          >
+            className="hidden lg:flex items-center gap-1 bg-ndfm-gold text-ndfm-dark font-sans text-[13px] font-bold px-5 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all duration-200">
+            
             Planear Mi Visita →
           </button>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 text-white"
-          >
+            className="lg:hidden p-2 text-white">
+            
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </nav>
 
       {/* Mobile overlay */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-40 bg-ndfm-dark flex flex-col pt-[72px] px-6 pb-10 overflow-y-auto">
-          {navLinks.map((link) => (
-            <div key={link.label}>
+      {mobileOpen &&
+      <div className="fixed inset-0 z-40 bg-ndfm-dark flex flex-col pt-[72px] px-6 pb-10 overflow-y-auto">
+          {navLinks.map((link) =>
+        <div key={link.label}>
               <button
-                onClick={() => scrollTo(link.href)}
-                className="w-full text-left py-4 font-sans text-[18px] font-semibold text-white border-b border-white/10 flex items-center justify-between"
-              >
+            onClick={() => scrollTo(link.href)}
+            className="w-full text-left py-4 font-sans text-[18px] font-semibold text-white border-b border-white/10 flex items-center justify-between">
+            
                 {link.label}
                 {link.items && <span className="text-ndfm-gold text-sm">›</span>}
               </button>
-              {link.items && (
-                <div className="pl-4 bg-white/5 mb-1 rounded-b-xl">
-                  {link.items.map((item) => (
-                    <button
-                      key={item.label}
-                      onClick={() => scrollTo(item.href)}
-                      className="w-full text-left py-3 font-sans text-[14px] text-white/60 border-b border-white/5 last:border-0"
-                    >
+              {link.items &&
+          <div className="pl-4 bg-white/5 mb-1 rounded-b-xl">
+                  {link.items.map((item) =>
+            <button
+              key={item.label}
+              onClick={() => scrollTo(item.href)}
+              className="w-full text-left py-3 font-sans text-[14px] text-white/60 border-b border-white/5 last:border-0">
+              
                       {item.label}
                     </button>
-                  ))}
+            )}
                 </div>
-              )}
+          }
             </div>
-          ))}
+        )}
           <button
-            onClick={() => scrollTo("#visita")}
-            className="mt-8 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[15px] py-4 rounded-full"
-          >
+          onClick={() => scrollTo("#visita")}
+          className="mt-8 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[15px] py-4 rounded-full">
+          
             Planear Mi Visita →
           </button>
         </div>
-      )}
-    </>
-  );
+      }
+    </>);
+
 }
