@@ -37,10 +37,10 @@ const tiles = [
     color: "from-[rgba(209,171,92,0.22)]",
   },
   {
-    label: "Oración Muro",
+    label: "Muro de Oración",
     sub: "Muro interactivo",
     href: "/muro-oracion",
-    image: "https://images.unsplash.com/photo-1476900543704-4312b429c5ac?w=700&q=80",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80",
     color: "from-[rgba(209,171,92,0.22)]",
   },
   {
