@@ -1,5 +1,20 @@
-const quickLinks = ["Inicio", "Mensajes", "Eventos", "Comunidad", "Próximos Pasos"];
-const ministries = ["Niños", "Jóvenes", "Mujeres", "Matrimonios", "Voluntariado"];
+const quickLinks = [
+  { label: "Inicio", href: "/" },
+  { label: "Blog de Predicaciones", href: "/blog-predicaciones" },
+  { label: "Calendario", href: "/calendario" },
+  { label: "Sistema de Oración", href: "/oracion" },
+  { label: "Casas de Vida", href: "/casas-de-vida" },
+  { label: "Galería", href: "/galeria" },
+];
+const ministriesLinks = [
+  { label: "SuperKids", href: "/superkids" },
+  { label: "YouthVerse", href: "/youthverse" },
+  { label: "Hijas del Rey", href: "/hijas-del-rey" },
+  { label: "Hijos del Rey", href: "/hijos-del-rey" },
+  { label: "Matrimonios de Influencia", href: "/matrimonios" },
+  { label: "Voluntarios", href: "/voluntarios" },
+];
+
 
 export default function Footer() {
   const scrollTo = (href) => {
@@ -39,11 +54,11 @@ export default function Footer() {
               />
               <div>
                 <p className="font-serif font-semibold text-white text-[16px] leading-tight">Nación de Fe Michigan</p>
-                <p className="font-sans text-[10px] text-white/30 tracking-wide">Michigan Campus - UCDH</p>
+            <p className="font-sans text-[10px] text-white/30 tracking-wide">Michigan Campus - UCDH</p>
               </div>
             </div>
-            <p className="font-serif text-white/45 text-[13px] leading-relaxed mb-5">
-              Fe · Discipulado · Comunidad · Propósito
+            <p className="font-sans text-[10px] text-ndfm-gold/70 tracking-[1.5px] leading-relaxed mb-5">
+              Diseño · Paternidad · Reino · Gobierno
             </p>
             <div className="flex gap-2">
               {[
@@ -69,10 +84,10 @@ export default function Footer() {
             <h5 className="font-sans text-[10px] font-bold tracking-[2px] text-ndfm-gold uppercase mb-5">ENLACES RÁPIDOS</h5>
             <ul className="space-y-2.5">
               {quickLinks.map((link) => (
-                <li key={link}>
-                  <button className="font-sans text-[13px] text-white/45 hover:text-ndfm-gold transition-colors duration-200">
-                    {link}
-                  </button>
+                <li key={link.label}>
+                  <a href={link.href} className="font-sans text-[13px] text-white/45 hover:text-ndfm-gold transition-colors duration-200">
+                    {link.label}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -82,11 +97,11 @@ export default function Footer() {
           <div>
             <h5 className="font-sans text-[10px] font-bold tracking-[2px] text-ndfm-gold uppercase mb-5">MINISTERIOS</h5>
             <ul className="space-y-2.5">
-              {ministries.map((m) => (
-                <li key={m}>
-                  <button className="font-sans text-[13px] text-white/45 hover:text-ndfm-gold transition-colors duration-200">
-                    {m}
-                  </button>
+              {ministriesLinks.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} className="font-sans text-[13px] text-white/45 hover:text-ndfm-gold transition-colors duration-200">
+                    {link.label}
+                  </a>
                 </li>
               ))}
             </ul>

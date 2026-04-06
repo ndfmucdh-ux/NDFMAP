@@ -1,4 +1,5 @@
 import Nav from "../components/Nav";
+import BackButton from "../components/BackButton";
 import Footer from "../components/Footer";
 import { useEffect, useRef, useState } from "react";
 
@@ -25,7 +26,7 @@ const teams = [
     responsibilities: ["Integración de nuevos miembros", "Grupos pequeños", "Seguimiento pastoral"],
   },
   {
-    name: "First Impressions",
+    name: "Primera Impresión",
     icon: "✨",
     image: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=700&q=80",
     desc: "La primera cara que los visitantes ven. Crean una atmósfera de calidez que refleja el corazón del Padre.",
@@ -39,7 +40,7 @@ const teams = [
     responsibilities: ["Preparación de alimentos", "Café y bebidas", "Eventos especiales"],
   },
   {
-    name: "Equipo de la Tienda",
+    name: "Equipo Tienda del Reino",
     icon: "🛍️",
     image: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=700&q=80",
     desc: "Recursos que equipan a los creyentes. Administran materiales y literatura que multiplica el discipulado.",

@@ -1,4 +1,5 @@
 import Nav from "../components/Nav";
+import BackButton from "../components/BackButton";
 import Footer from "../components/Footer";
 import { useEffect, useRef, useState } from "react";
 
@@ -10,10 +11,10 @@ const features = [
 ];
 
 const ages = [
-  { range: "0–2 años", name: "Semillitas", desc: "Cuidado amoroso para los más pequeños." },
-  { range: "3–5 años", name: "Brotes", desc: "Juego, amor y primeras historias bíblicas." },
-  { range: "6–9 años", name: "Exploradores", desc: "Aventuras bíblicas interactivas." },
-  { range: "10–12 años", name: "Líderes Jr.", desc: "Desarrollo de identidad y liderazgo." },
+  { range: "0–2 años", name: "Kingdom Little Heirs", desc: "Cuidado amoroso para los más pequeños herederos del Reino." },
+  { range: "3–5 años", name: "Kingdom Wonder Kids", desc: "Juego, amor y primeras historias del Padre." },
+  { range: "6–9 años", name: "Kingdom Little Disciples", desc: "Aventuras bíblicas interactivas del Reino." },
+  { range: "10–12 años", name: "NextGen Kingdom Jr.", desc: "Desarrollo de identidad y liderazgo para la próxima generación." },
 ];
 
 export default function SuperKids() {
@@ -38,20 +39,15 @@ export default function SuperKids() {
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-[rgba(15,13,11,0.88)] to-[rgba(15,13,11,0.72)]" />
-        <div className="relative z-[2] text-center px-6 max-w-[700px] mx-auto">
-          <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">
-            MINISTERIO INFANTIL
-          </span>
-          <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1.05 }}>
-            SuperKids
-          </h1>
-          <p className="font-serif italic text-ndfm-gold text-[18px] mb-4">
-            "Dejad a los niños venir a mí." — Mateo 19:14
-          </p>
-          <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-6" />
-          <p className="font-serif text-white/70 text-[17px] leading-[1.8]">
-            Un ambiente seguro, creativo y lleno del amor del Padre donde los niños descubren su identidad en Cristo.
-          </p>
+        <div className="relative z-[2] px-6 max-w-[1200px] mx-auto w-full">
+          <BackButton />
+          <div className="text-center mt-8 max-w-[700px] mx-auto">
+            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">MINISTERIO INFANTIL</span>
+            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1.05 }}>SuperKids</h1>
+            <p className="font-serif italic text-ndfm-gold text-[18px] mb-4">"Dejad a los niños venir a mí." — Mateo 19:14</p>
+            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-6" />
+            <p className="font-serif text-white/70 text-[17px] leading-[1.8]">Un ambiente seguro, creativo y lleno del amor del Padre donde los niños descubren su identidad en Cristo.</p>
+          </div>
         </div>
       </section>
 

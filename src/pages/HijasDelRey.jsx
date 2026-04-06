@@ -1,10 +1,11 @@
 import Nav from "../components/Nav";
+import BackButton from "../components/BackButton";
 import Footer from "../components/Footer";
 import { useEffect, useRef, useState } from "react";
 
 const values = [
   { icon: "👑", title: "Identidad Real", text: "Somos hijas del Rey del universo. Nuestra identidad no viene del mundo sino del Padre." },
-  { icon: "💜", title: "Sanidad Interior", text: "Espacio seguro para sanar heridas del pasado y restaurar el corazón femenino." },
+  { icon: "👑", title: "Fortaleza del Reino", text: "La verdadera fuerza de una mujer viene de su posición como hija del Rey — no del mundo, sino del trono del Padre." },
   { icon: "🌿", title: "Comunidad Genuina", text: "Hermandad real, sin máscaras. Mujeres que se cuidan y se levantan mutuamente." },
   { icon: "🔥", title: "Llamado y Propósito", text: "Descubriendo el diseño del Padre para cada mujer en esta generación." },
 ];
@@ -25,26 +26,17 @@ export default function HijasDelRey() {
 
       {/* Hero */}
       <section className="relative min-h-[65vh] flex items-center justify-center overflow-hidden pt-20">
-        <img
-          src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1600&q=80"
-          alt="Hijas del Rey"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1600&q=80" alt="Hijas del Rey" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-[rgba(15,13,11,0.9)] to-[rgba(15,13,11,0.7)]" />
-        <div className="relative z-[2] text-center px-6 max-w-[700px] mx-auto">
-          <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">
-            MINISTERIO DE MUJERES
-          </span>
-          <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1.05 }}>
-            Hijas del Rey
-          </h1>
-          <p className="font-serif italic text-ndfm-gold text-[18px] mb-4">
-            "Es engañosa la gracia y vana la hermosura; la mujer que teme al Padre, ésa será alabada." — Prov. 31:30
-          </p>
-          <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-6" />
-          <p className="font-serif text-white/70 text-[17px] leading-[1.8]">
-            Mujeres que conocen su valor, caminan en su propósito y transforman cada espacio que pisan.
-          </p>
+        <div className="relative z-[2] px-6 max-w-[1200px] mx-auto w-full">
+          <BackButton />
+          <div className="text-center mt-8 max-w-[700px] mx-auto">
+            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">MINISTERIO DE MUJERES</span>
+            <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1.05 }}>Hijas del Rey</h1>
+            <p className="font-serif italic text-ndfm-gold text-[18px] mb-4">"Es engañosa la gracia y vana la hermosura; la mujer que teme al Padre, ésa será alabada." — Prov. 31:30</p>
+            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-6" />
+            <p className="font-serif text-white/70 text-[17px] leading-[1.8]">Mujeres que conocen su valor, caminan en su propósito y transforman cada espacio que pisan.</p>
+          </div>
         </div>
       </section>
 

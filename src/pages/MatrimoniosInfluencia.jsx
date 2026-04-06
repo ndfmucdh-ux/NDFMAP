@@ -1,10 +1,11 @@
 import Nav from "../components/Nav";
+import BackButton from "../components/BackButton";
 import Footer from "../components/Footer";
 import { useEffect, useRef, useState } from "react";
 
 const principles = [
   { icon: "❤️", title: "Amor de Pacto", text: "El matrimonio bíblico no es un contrato sino un pacto — un reflejo del amor del Padre." },
-  { icon: "🗣️", title: "Comunicación Sana", text: "Herramientas prácticas para hablar y escucharse con gracia y sin heridas." },
+  { icon: "🗣️", title: "Comunicación Sabia", text: "Herramientas prácticas para hablar y escucharse con gracia, madurez y amor genuino." },
   { icon: "🔑", title: "Roles Bíblicos", text: "Entendiendo el diseño del Padre para el hombre y la mujer en el hogar." },
   { icon: "🌱", title: "Legado Familiar", text: "Construyendo un hogar que deje una herencia espiritual a la próxima generación." },
 ];

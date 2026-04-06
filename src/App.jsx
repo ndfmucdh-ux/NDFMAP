@@ -18,6 +18,12 @@ import MatrimoniosInfluencia from './pages/MatrimoniosInfluencia';
 import Voluntarios from './pages/Voluntarios';
 import Galeria from './pages/Galeria';
 import Testimonios from './pages/Testimonios';
+import BlogPredicaciones from './pages/BlogPredicaciones';
+import SeriesPredicaciones from './pages/SeriesPredicaciones';
+import Predicadores from './pages/Predicadores';
+import SistemaOracion from './pages/SistemaOracion';
+import CasasDeVida from './pages/CasasDeVida';
+import Onboarding from './pages/Onboarding';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -57,6 +63,12 @@ const AuthenticatedApp = () => {
       <Route path="/voluntarios" element={<Voluntarios />} />
       <Route path="/galeria" element={<Galeria />} />
       <Route path="/testimonios" element={<Testimonios />} />
+      <Route path="/blog-predicaciones" element={<BlogPredicaciones />} />
+      <Route path="/series-predicaciones" element={<SeriesPredicaciones />} />
+      <Route path="/predicadores" element={<Predicadores />} />
+      <Route path="/oracion" element={<SistemaOracion />} />
+      <Route path="/casas-de-vida" element={<CasasDeVida />} />
+      <Route path="/onboarding" element={<Onboarding />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

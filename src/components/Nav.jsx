@@ -9,11 +9,11 @@ const navLinks = [
 },
 {
   label: "MENSAJES",
-  href: "#mensajes",
+  href: "/blog-predicaciones",
   items: [
-  { label: "Blog de Predicaciones", href: "#mensajes" },
-  { label: "Series de Predicaciones", href: "#mensajes" },
-  { label: "Predicadores", href: "#mensajes" },
+  { label: "Blog de Predicaciones", href: "/blog-predicaciones" },
+  { label: "Series de Predicaciones", href: "/series-predicaciones" },
+  { label: "Predicadores", href: "/predicadores" },
   { label: "Galería y Media", href: "/galeria" }]
 },
 {
@@ -28,13 +28,13 @@ const navLinks = [
   { label: "Voluntarios", href: "/voluntarios" }]
 },
 {
-  label: "PRÓXIMOS PASOS",
-  href: "#pasos",
+  label: "COMUNIDAD",
+  href: "/casas-de-vida",
   items: [
-  { label: "Habla con el Padre", href: "#pasos" },
-  { label: "Conéctate con Nosotros", href: "#pasos" },
-  { label: "Lee la Biblia", href: "#pasos" },
-  { label: "Bautízate", href: "#pasos" }]
+  { label: "Casas de Vida", href: "/casas-de-vida" },
+  { label: "Sistema de Oración", href: "/oracion" },
+  { label: "Testimonios", href: "/testimonios" },
+  { label: "Nuevos — Onboarding", href: "/onboarding" }]
 },
 { label: "CALENDARIO", href: "/calendario", items: null },
 { label: "EN VIVO", href: "#envivo", items: null },
