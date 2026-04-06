@@ -33,7 +33,7 @@ export default function Hero() {
           Nación de Fe Michigan
         </h1>
         <p className="font-serif italic text-white/75 mb-5 animate-fade-up" style={{ animationDelay: "0.45s", fontSize: "clamp(18px,2.5vw,26px)" }}>
-          Fe · Discipulado · Comunidad · Propósito
+          Diseño · Paternidad · Reino · Gobierno
         </p>
         <div className="w-12 h-0.5 bg-ndfm-gold mx-auto mb-6 animate-fade-up" style={{ animationDelay: "0.55s" }} />
         <p className="font-serif text-white/70 max-w-[560px] mx-auto mb-10 leading-[1.85] text-[17px] animate-fade-up" style={{ animationDelay: "0.65s" }}>
