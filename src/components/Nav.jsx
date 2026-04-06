@@ -78,7 +78,7 @@ export default function Nav() {
             <span className="text-ndfm-gold text-sm relative z-10">✝</span>
           </div>
           <div className="flex flex-col gap-0.5">
-            <span className="text-ndfm-gold text-3xl font-black tracking-[3px] leading-none">NDFM</span>
+            <span className="text-ndfm-gold text-xl font-black tracking-[3px] leading-none">NDFM</span>
             <div className="h-px bg-[rgba(209,171,92,0.3)]" />
             <span className="font-sans text-[9px] font-semibold tracking-[2.5px] text-ndfm-gray leading-none">UCDH</span>
           </div>
