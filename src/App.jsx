@@ -31,6 +31,8 @@ import RegistroEventos from './pages/RegistroEventos';
 import MuroOracion from './pages/MuroOracion';
 import SistemaTransmision from './pages/SistemaTransmision';
 import TestimoniosMultimedia from './pages/TestimoniosMultimedia';
+import NotasPage from './pages/NotasPage';
+import PerfilPage from './pages/PerfilPage';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -83,6 +85,8 @@ const AuthenticatedApp = () => {
       <Route path="/muro-oracion" element={<MuroOracion />} />
       <Route path="/transmision" element={<SistemaTransmision />} />
       <Route path="/testimonios-multimedia" element={<TestimoniosMultimedia />} />
+      <Route path="/notas" element={<NotasPage />} />
+      <Route path="/perfil" element={<PerfilPage />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
