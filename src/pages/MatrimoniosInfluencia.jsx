@@ -32,20 +32,23 @@ export default function MatrimoniosInfluencia() {
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-[rgba(15,13,11,0.92)] to-[rgba(15,13,11,0.75)]" />
-        <div className="relative z-[2] text-center px-6 max-w-[700px] mx-auto">
-          <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">
-            MINISTERIO DE MATRIMONIOS
-          </span>
-          <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(36px,6vw,64px)", lineHeight: 1.05 }}>
-            Matrimonios de Influencia
-          </h1>
-          <p className="font-serif italic text-ndfm-gold text-[18px] mb-4">
-            "Lo que el Padre juntó, no lo separe el hombre." — Mateo 19:6
-          </p>
-          <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-6" />
-          <p className="font-serif text-white/70 text-[17px] leading-[1.8]">
-            Matrimonios fortalecidos en el Padre que no solo sobreviven — sino que brillan e influyen en su entorno.
-          </p>
+        <div className="relative z-[2] px-6 max-w-[1200px] mx-auto w-full">
+          <BackButton />
+          <div className="text-center mt-8 max-w-[700px] mx-auto">
+            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">
+              MINISTERIO DE MATRIMONIOS
+            </span>
+            <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(36px,6vw,64px)", lineHeight: 1.05 }}>
+              Matrimonios de Influencia
+            </h1>
+            <p className="font-serif italic text-ndfm-gold text-[18px] mb-4">
+              "Lo que el Padre juntó, no lo separe el hombre." — Mateo 19:6
+            </p>
+            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-6" />
+            <p className="font-serif text-white/70 text-[17px] leading-[1.8]">
+              Matrimonios fortalecidos en el Padre que no solo sobreviven — sino que brillan e influyen en su entorno.
+            </p>
+          </div>
         </div>
       </section>
 

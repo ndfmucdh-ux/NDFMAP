@@ -40,17 +40,20 @@ export default function Testimonios() {
           <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=1600&q=80" alt="Testimonios" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-[rgba(15,13,11,0.87)]" />
         </div>
-        <div className="relative z-[2] max-w-[700px] mx-auto">
-          <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">
-            DIRECTORIO DE TESTIMONIOS
-          </span>
-          <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)", lineHeight: 1.08 }}>
-            Vidas que el Padre Transformó
-          </h1>
-          <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-          <p className="font-serif text-white/65 text-[17px] leading-relaxed">
-            Cada testimonio es una evidencia del poder del Padre. Estas son las historias que inspiran nuestra fe.
-          </p>
+        <div className="relative z-[2] max-w-[1200px] mx-auto px-6">
+          <BackButton />
+          <div className="text-center mt-8 max-w-[700px] mx-auto">
+            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">
+              DIRECTORIO DE TESTIMONIOS
+            </span>
+            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)", lineHeight: 1.08 }}>
+              Vidas que el Padre Transformó
+            </h1>
+            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
+            <p className="font-serif text-white/65 text-[17px] leading-relaxed">
+              Cada testimonio es una evidencia del poder del Padre. Estas son las historias que inspiran nuestra fe.
+            </p>
+          </div>
         </div>
       </section>
 

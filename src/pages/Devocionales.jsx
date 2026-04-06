@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
+import BackButton from "../components/BackButton";
 
 const devocionales = [
   {
@@ -161,15 +162,18 @@ export default function Devocionales() {
           <div className="absolute inset-0 opacity-10">
             <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&q=80" alt="" className="w-full h-full object-cover" />
           </div>
-          <div className="relative z-10 max-w-[700px] mx-auto text-center">
-            <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-3">DEVOCIONALES DIARIOS</span>
-            <h1 className="font-serif font-bold text-white mb-3" style={{ fontSize: "clamp(32px,5vw,56px)" }}>
-              Alimenta Tu Fe Cada Día
-            </h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-6" />
-            <p className="font-serif text-white/65 text-[17px] leading-[1.85]">
-              Reflexiones breves, versículos poderosos y aplicaciones prácticas para tu caminar diario con el Padre.
-            </p>
+          <div className="relative z-10 max-w-[1200px] mx-auto">
+            <BackButton />
+            <div className="text-center mt-8 max-w-[700px] mx-auto">
+              <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-3">DEVOCIONALES DIARIOS</span>
+              <h1 className="font-serif font-bold text-white mb-3" style={{ fontSize: "clamp(32px,5vw,56px)" }}>
+                Alimenta Tu Fe Cada Día
+              </h1>
+              <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-6" />
+              <p className="font-serif text-white/65 text-[17px] leading-[1.85]">
+                Reflexiones breves, versículos poderosos y aplicaciones prácticas para tu caminar diario con el Padre.
+              </p>
+            </div>
           </div>
         </div>
       </div>

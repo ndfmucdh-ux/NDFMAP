@@ -32,30 +32,33 @@ export default function YouthVerse() {
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-[rgba(15,13,11,0.9)] to-[rgba(15,13,11,0.7)]" />
-        <div className="relative z-[2] text-center px-6 max-w-[700px] mx-auto">
-          <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5 animate-pulse">
-            MINISTERIO DE JÓVENES
-          </span>
-          <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(44px,8vw,80px)", lineHeight: 1.0 }}>
-            YouthVerse
-          </h1>
-          <p className="font-serif italic text-ndfm-gold text-[19px] mb-4">
-            "No dejes que nadie te menosprecie por ser joven." — 1 Tim. 4:12
-          </p>
-          <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-6" />
-          <p className="font-serif text-white/70 text-[17px] leading-[1.8] mb-8">
-            Un movimiento de jóvenes apasionados, conectados al Padre, listos para impactar su generación.
-          </p>
-          <div className="flex gap-4 justify-center flex-wrap">
-            <button
-              onClick={() => window.location.href = '/calendario'}
-              className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-7 py-3.5 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] transition-all duration-200"
-            >
-              Ver Próximos Eventos →
-            </button>
-            <button className="bg-transparent text-ndfm-gold border border-[rgba(209,171,92,0.6)] font-sans font-bold text-[14px] px-7 py-3.5 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark transition-all duration-200">
-              Conectarme al Grupo
-            </button>
+        <div className="relative z-[2] px-6 max-w-[1200px] mx-auto w-full">
+          <BackButton />
+          <div className="text-center mt-8 max-w-[700px] mx-auto">
+            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5 animate-pulse">
+              MINISTERIO DE JÓVENES
+            </span>
+            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(44px,8vw,80px)", lineHeight: 1.0 }}>
+              YouthVerse
+            </h1>
+            <p className="font-serif italic text-ndfm-gold text-[19px] mb-4">
+              "No dejes que nadie te menosprecie por ser joven." — 1 Tim. 4:12
+            </p>
+            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-6" />
+            <p className="font-serif text-white/70 text-[17px] leading-[1.8] mb-8">
+              Un movimiento de jóvenes apasionados, conectados al Padre, listos para impactar su generación.
+            </p>
+            <div className="flex gap-4 justify-center flex-wrap">
+              <button
+                onClick={() => window.location.href = '/calendario'}
+                className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-7 py-3.5 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] transition-all duration-200"
+              >
+                Ver Próximos Eventos →
+              </button>
+              <button className="bg-transparent text-ndfm-gold border border-[rgba(209,171,92,0.6)] font-sans font-bold text-[14px] px-7 py-3.5 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark transition-all duration-200">
+                Conectarme al Grupo
+              </button>
+            </div>
           </div>
         </div>
       </section>

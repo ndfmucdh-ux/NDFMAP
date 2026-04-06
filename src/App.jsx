@@ -29,6 +29,8 @@ import MensajesHub from './pages/MensajesHub';
 import CentroDescargas from './pages/CentroDescargas';
 import RegistroEventos from './pages/RegistroEventos';
 import MuroOracion from './pages/MuroOracion';
+import SistemaTransmision from './pages/SistemaTransmision';
+import TestimoniosMultimedia from './pages/TestimoniosMultimedia';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -79,6 +81,8 @@ const AuthenticatedApp = () => {
       <Route path="/descargas" element={<CentroDescargas />} />
       <Route path="/registro-eventos" element={<RegistroEventos />} />
       <Route path="/muro-oracion" element={<MuroOracion />} />
+      <Route path="/transmision" element={<SistemaTransmision />} />
+      <Route path="/testimonios-multimedia" element={<TestimoniosMultimedia />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

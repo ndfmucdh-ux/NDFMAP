@@ -50,17 +50,20 @@ export default function Galeria() {
           <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&q=80" alt="Media" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-[rgba(15,13,11,0.85)]" />
         </div>
-        <div className="relative z-[2] max-w-[700px] mx-auto">
-          <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">
-            GALERÍA Y MEDIA
-          </span>
-          <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,64px)", lineHeight: 1.05 }}>
-            Momentos que Cuentan Su Historia
-          </h1>
-          <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-          <p className="font-serif text-white/65 text-[17px] leading-relaxed">
-            Cada imagen captura un momento donde el Padre estuvo presente en nuestra comunidad.
-          </p>
+        <div className="relative z-[2] max-w-[1200px] mx-auto px-6">
+          <BackButton />
+          <div className="text-center mt-8 max-w-[700px] mx-auto">
+            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">
+              GALERÍA Y MEDIA
+            </span>
+            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,64px)", lineHeight: 1.05 }}>
+              Momentos que Cuentan Su Historia
+            </h1>
+            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
+            <p className="font-serif text-white/65 text-[17px] leading-relaxed">
+              Cada imagen captura un momento donde el Padre estuvo presente en nuestra comunidad.
+            </p>
+          </div>
         </div>
       </section>
 
