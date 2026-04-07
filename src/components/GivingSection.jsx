@@ -40,18 +40,7 @@ export default function GivingSection() {
           <div className="mt-4">
             <div className="relative rounded-3xl overflow-hidden border border-[rgba(209,171,92,0.35)] shadow-[0_0_60px_rgba(209,171,92,0.1)]">
               <div className="h-1 w-full bg-gradient-to-r from-transparent via-ndfm-gold to-transparent" />
-              <div className="bg-[#1C1916] px-6 py-4 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <img
-                    src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
-                    alt="NDFM"
-                    className="h-8 w-8 rounded-full object-contain"
-                  />
-                  <div className="text-left">
-                    <p className="font-sans font-black text-[11px] tracking-[2px] text-ndfm-gold leading-none">NDFM</p>
-                    <p className="font-sans text-[9px] text-white/40 tracking-wide">Nación de Fe Michigan</p>
-                  </div>
-                </div>
+              <div className="bg-[#1C1916] px-6 py-3 flex items-center justify-end">
                 <button
                   onClick={() => setShowEmbed(false)}
                   className="font-sans text-[11px] text-white/40 hover:text-white transition-colors px-3 py-1 rounded-full border border-white/10 hover:border-white/30"
