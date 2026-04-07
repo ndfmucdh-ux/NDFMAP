@@ -159,6 +159,41 @@ export default function CalendarioEventos() {
         </div>
       </div>
 
+      {/* Full Calendar — Breeze */}
+      <div className="py-16 px-6 lg:px-20 bg-ndfm-deeper">
+        <div className="max-w-[1100px] mx-auto">
+          <div className="text-center mb-10">
+            <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-3">CALENDARIO COMPLETO</span>
+            <h2 className="font-serif font-bold text-white" style={{ fontSize: "clamp(24px,4vw,38px)" }}>Todos los Eventos</h2>
+            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mt-4" />
+          </div>
+          <div className="relative rounded-3xl overflow-hidden border border-[rgba(209,171,92,0.25)] shadow-[0_0_60px_rgba(0,0,0,0.5)]">
+            <div className="h-[3px] w-full bg-gradient-to-r from-transparent via-ndfm-gold to-transparent" />
+            <div className="bg-[#1C1916] px-6 py-3 flex items-center gap-3 border-b border-[rgba(209,171,92,0.1)]">
+              <img
+                src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
+                alt="NDFM"
+                className="h-7 w-7 rounded-full object-cover"
+              />
+              <span className="font-sans text-[11px] font-bold text-white/70 tracking-wider uppercase">Nación de Fe Michigan — Agenda Oficial</span>
+            </div>
+            <div className="bg-ndfm-surface">
+              <iframe
+                src="https://ndfmucdh.breezechms.com/embed/calendar/grid?size=medium&color=%23D1AB5C&calendars=eyJpdiI6InBBa0NtWW1tMU42VUNCNElPQkVadXc9PSIsInZhbHVlIjoiaHUrVU9BZVpOcmd1bTRjL1Y1dGtoOFg1NjVhd1ZQMmM4bE9PZFpLd0hMVHR2cU1yY0pGRzloaTlYS2k0eU1uTUFVa1pzblZ2TzlQWTRhY0k0M3B3MGc9PSIsIm1hYyI6IjhmODIzNDZhYTY4MzgxYWI1ZDI5YWFhZjM5ODkzNWQ3NzE5Y2U2NDRiMzNiNzRlNTVjODY3OTc3N2M3MTlhZGMiLCJ0YWciOiIifQ%3D%3D"
+                seamless="seamless"
+                width="100%"
+                height="800"
+                scrolling="auto"
+                frameBorder="0"
+                style={{ border: "none", display: "block" }}
+                title="Calendario NDFM"
+              />
+            </div>
+            <div className="h-[3px] w-full bg-gradient-to-r from-transparent via-ndfm-gold to-transparent" />
+          </div>
+        </div>
+      </div>
+
       <Footer />
     </div>
   );
