@@ -1,11 +1,9 @@
 import { useState } from "react";
 
-const tabs = ["Diezmo", "Ofrenda", "Misiones"];
-const amounts = ["25", "50", "100", "200"];
+const TITHE_URL = "https://give.tithe.ly/?formId=cad441dc-fe65-4b80-a519-3404ff3a70ec";
 
 export default function GivingSection() {
-  const [activeTab, setActiveTab] = useState(0);
-  const [activeAmount, setActiveAmount] = useState("50");
+  const [showEmbed, setShowEmbed] = useState(false);
 
   return (
     <section id="generosidad" className="relative py-24 px-6 lg:px-20 overflow-hidden">
@@ -15,10 +13,10 @@ export default function GivingSection() {
           alt="Generosidad"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-[rgba(23,20,17,0.88)]" />
+        <div className="absolute inset-0 bg-[rgba(23,20,17,0.93)]" />
       </div>
 
-      <div className="relative z-[2] max-w-[700px] mx-auto text-center">
+      <div className="relative z-[2] max-w-[860px] mx-auto text-center">
         <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-3">GENEROSIDAD</span>
         <h2 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(36px,6vw,64px)", lineHeight: 1.05 }}>
           Da con Alegría
@@ -28,46 +26,54 @@ export default function GivingSection() {
           "El Padre ama al dador alegre" — 2 Corintios 9:7
         </span>
         <p className="font-serif text-white/70 text-[17px] leading-[1.85] mb-10">
-          Tu generosidad impulsa el reino del Padre en Michigan y más allá. y más allá.
+          Tu generosidad impulsa el reino del Padre en Michigan y más allá.
         </p>
 
-        {/* Tabs */}
-        <div className="flex gap-2 justify-center mb-6 flex-wrap">
-          {tabs.map((tab, i) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(i)}
-              className={`font-sans text-[13px] font-semibold px-6 py-2.5 rounded-full border transition-all duration-200 ${
-                i === activeTab
-                  ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold"
-                  : "bg-transparent text-white/55 border-white/20 hover:border-white/40"
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-
-        {/* Amount chips */}
-        <div className="flex gap-2 justify-center flex-wrap mb-6">
-          {amounts.map((a) => (
-            <button
-              key={a}
-              onClick={() => setActiveAmount(a)}
-              className={`font-sans text-[13px] font-semibold px-5 py-2 rounded-full border transition-all duration-200 ${
-                a === activeAmount
-                  ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold"
-                  : "bg-[rgba(209,171,92,0.1)] text-ndfm-gold border-[rgba(209,171,92,0.35)] hover:bg-ndfm-gold hover:text-ndfm-dark hover:border-ndfm-gold"
-              }`}
-            >
-              ${a}
-            </button>
-          ))}
-        </div>
-
-        <button className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[16px] px-12 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all duration-200">
-          Dar Ahora ❤
-        </button>
+        {!showEmbed ? (
+          <button
+            onClick={() => setShowEmbed(true)}
+            className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[16px] px-12 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all duration-200"
+          >
+            Dar Ahora ❤
+          </button>
+        ) : (
+          <div className="mt-4">
+            <div className="relative rounded-3xl overflow-hidden border border-[rgba(209,171,92,0.35)] shadow-[0_0_60px_rgba(209,171,92,0.1)]">
+              <div className="h-1 w-full bg-gradient-to-r from-transparent via-ndfm-gold to-transparent" />
+              <div className="bg-[#1C1916] px-6 py-4 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <img
+                    src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
+                    alt="NDFM"
+                    className="h-8 w-8 rounded-full object-contain"
+                  />
+                  <div className="text-left">
+                    <p className="font-sans font-black text-[11px] tracking-[2px] text-ndfm-gold leading-none">NDFM</p>
+                    <p className="font-sans text-[9px] text-white/40 tracking-wide">Nación de Fe Michigan</p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setShowEmbed(false)}
+                  className="font-sans text-[11px] text-white/40 hover:text-white transition-colors px-3 py-1 rounded-full border border-white/10 hover:border-white/30"
+                >
+                  ✕ Cerrar
+                </button>
+              </div>
+              <iframe
+                src={TITHE_URL}
+                title="Dar a Nación de Fe Michigan"
+                className="w-full bg-white"
+                style={{ height: "620px", border: "none" }}
+                allow="payment"
+              />
+              <div className="h-1 w-full bg-gradient-to-r from-transparent via-ndfm-gold to-transparent" />
+            </div>
+            <p className="mt-4 font-sans text-[11px] text-white/30">
+              Transacciones seguras procesadas por{" "}
+              <span className="text-ndfm-gold/60">Tithe.ly</span>. Tus datos están protegidos.
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );
