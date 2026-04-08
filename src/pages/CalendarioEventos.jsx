@@ -1,0 +1,280 @@
+import Nav from "../components/Nav";
+import BackButton from "../components/BackButton";
+import Footer from "../components/Footer";
+import { useState, useEffect, useRef } from "react";
+import { ChevronLeft, ChevronRight, Plus, X, Calendar } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay, addMonths, subMonths, isSameDay, parseISO, isToday } from "date-fns";
+
+const ES_MONTHS = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const ES_MONTHS_SHORT = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
+const ES_DAYS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+const ES_WEEKDAYS_LONG = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+
+const STATIC_EVENTS = [
+  { id: "s1", title: "Noche de Adoración", category: "Adoración", date: "2026-04-12", time: "7:00 PM", location: "Santuario Principal", description: "Una noche especial de alabanza y adoración para toda la familia.", image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80", featured: true },
+  { id: "s2", title: "Retiro de Jóvenes NDFM", category: "Jóvenes", date: "2026-04-19", time: "Sábado todo el día", location: "Camp Lake Michigan", description: "Un retiro transformador para los jóvenes. Dos días llenos de fe, aventura y comunidad.", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80", featured: true },
+  { id: "s3", title: "Conferencia de Familia", category: "Familia", date: "2026-04-26", time: "10:00 AM – 5:00 PM", location: "Salón Multiusos", description: "Un día dedicado a fortalecer el hogar con principios bíblicos.", image: "https://images.unsplash.com/photo-1511895426328-dc8714191011?w=700&q=80", featured: true },
+  { id: "s4", title: "Bautismos NDFM", category: "Celebración", date: "2026-05-03", time: "11:00 AM", location: "Santuario Principal", description: "Celebramos con quienes dan el paso de declarar públicamente su fe.", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80", featured: false },
+  { id: "s5", title: "Estudio Bíblico Intensivo", category: "Discipulado", date: "2026-05-10", time: "9:00 AM – 1:00 PM", location: "Salón de Clases A", description: "Profundiza en la Palabra con nuestros líderes.", image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=700&q=80", featured: false },
+  { id: "s6", title: "Noche de Parejas", category: "Matrimonios", date: "2026-05-17", time: "7:00 PM", location: "Salón Principal", description: "Una velada especial para fortalecer tu matrimonio en la fe y el amor.", image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=700&q=80", featured: false },
+];
+
+const CATEGORIES = ["Todos", "Adoración", "Jóvenes", "Familia", "Celebración", "Discipulado", "Matrimonios", "General"];
+const EMPTY_FORM = { title: "", description: "", date: "", time: "", location: "", category: "General", image_url: "", featured: false };
+
+export default function CalendarioEventos() {
+  const isAdmin = localStorage.getItem("ndfm_isAdmin") === "true";
+  const [view, setView] = useState("tiles");
+  const [activeCategory, setActiveCategory] = useState("Todos");
+  const [entityEvents, setEntityEvents] = useState([]);
+  const [currentDate, setCurrentDate] = useState(new Date());
+  const [showForm, setShowForm] = useState(false);
+  const [formData, setFormData] = useState(EMPTY_FORM);
+  const [saving, setSaving] = useState(false);
+  const [selectedDay, setSelectedDay] = useState(null);
+  const [visible, setVisible] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([e]) => { if (e.isIntersecting) setVisible(true); }, { threshold: 0.05 });
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    base44.entities.Evento.list("-date", 100).then(setEntityEvents).catch(() => {});
+  }, []);
+
+  const allEvents = [...entityEvents, ...STATIC_EVENTS];
+  const filtered = activeCategory === "Todos" ? allEvents : allEvents.filter(e => e.category === activeCategory);
+
+  const handleSave = async () => {
+    if (!formData.title || !formData.date) return;
+    setSaving(true);
+    const created = await base44.entities.Evento.create(formData);
+    setEntityEvents(prev => [created, ...prev]);
+    setShowForm(false);
+    setFormData(EMPTY_FORM);
+    setSaving(false);
+  };
+
+  const monthStart = startOfMonth(currentDate);
+  const monthEnd = endOfMonth(currentDate);
+  const days = eachDayOfInterval({ start: monthStart, end: monthEnd });
+  const startPad = getDay(monthStart);
+  const monthLabel = `${ES_MONTHS[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+
+  const getEventsForDay = (day) => allEvents.filter(ev => {
+    try { return isSameDay(parseISO(ev.date), day); } catch { return false; }
+  });
+
+  const dayEvents = selectedDay ? getEventsForDay(selectedDay) : [];
+
+  return (
+    <div className="bg-ndfm-dark min-h-screen">
+      <Nav />
+
+      <div className="relative pt-[72px]">
+        <div className="relative bg-[#1C1916] py-20 px-6 lg:px-20 overflow-hidden">
+          <div className="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&q=80" alt="" className="w-full h-full object-cover" />
+          </div>
+          <div className="relative z-10 max-w-[800px] mx-auto">
+            <BackButton />
+            <div className="text-center mt-8">
+              <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-3">PRÓXIMOS EVENTOS</span>
+              <h1 className="font-serif font-bold text-white mb-3" style={{ fontSize: "clamp(32px,5vw,56px)" }}>Calendario de Eventos</h1>
+              <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-6" />
+              <p className="font-serif text-white/65 text-[17px] leading-[1.85]">Únete a lo que el Padre está haciendo en nuestra comunidad.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-ndfm-dark py-6 px-6 lg:px-20 border-b border-white/5 sticky top-[72px] z-30">
+        <div className="max-w-[1200px] mx-auto">
+          <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
+            <div className="flex gap-2">
+              <button onClick={() => setView("tiles")} className={`flex items-center gap-2 font-sans text-[12px] font-semibold px-5 py-2 rounded-full border transition-all ${view === "tiles" ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "text-white/55 border-white/20 hover:border-white/40"}`}>
+                🗂 Eventos
+              </button>
+              <button onClick={() => setView("calendar")} className={`flex items-center gap-2 font-sans text-[12px] font-semibold px-5 py-2 rounded-full border transition-all ${view === "calendar" ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "text-white/55 border-white/20 hover:border-white/40"}`}>
+                <Calendar size={13} /> Calendario
+              </button>
+            </div>
+            {isAdmin && (
+              <button onClick={() => setShowForm(true)} className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+                <Plus size={14} /> Agregar Evento
+              </button>
+            )}
+          </div>
+          {view === "tiles" && (
+            <div className="flex gap-2 flex-wrap">
+              {CATEGORIES.map((cat) => (
+                <button key={cat} onClick={() => setActiveCategory(cat)} className={`font-sans text-[11px] font-semibold px-4 py-2 rounded-full border transition-all duration-200 ${cat === activeCategory ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "bg-transparent text-white/55 border-white/20 hover:border-white/40"}`}>
+                  {cat}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {view === "tiles" && (
+        <div ref={ref} className="py-16 px-6 lg:px-20">
+          <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filtered.map((ev, i) => (
+              <div key={ev.id} className={`bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: `${i * 60}ms` }}>
+                <div className="relative h-[200px] overflow-hidden">
+                  <img src={ev.image_url || ev.image || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt={ev.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[rgba(23,20,17,0.6)] to-transparent" />
+                  <span className="absolute top-4 left-4 bg-ndfm-gold text-ndfm-dark font-sans text-[9px] font-bold tracking-wider px-3 py-1 rounded-full">{ev.category}</span>
+                </div>
+                <div className="p-5 flex gap-4 items-start">
+                  <div className="flex-shrink-0 text-center w-14">
+                    <span className="block font-sans font-black text-ndfm-gold text-[26px] leading-none">
+                      {ev.date ? parseISO(ev.date).getDate() : "—"}
+                    </span>
+                    <span className="font-sans text-[10px] font-bold tracking-wider text-white/40 uppercase">
+                      {ev.date ? ES_MONTHS_SHORT[parseISO(ev.date).getMonth()] : ""}
+                    </span>
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="font-serif font-bold text-white text-[16px] mb-1">{ev.title}</h4>
+                    <p className="font-sans text-[12px] text-white/50 mb-2">{ev.time}{ev.location ? ` · ${ev.location}` : ""}</p>
+                    <p className="font-serif text-white/55 text-[13px] leading-relaxed mb-3 line-clamp-2">{ev.description}</p>
+                    <a href="/registro-eventos" className="font-sans text-[12px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">Registrarme →</a>
+                  </div>
+                </div>
+              </div>
+            ))}
+            {filtered.length === 0 && (
+              <div className="col-span-3 text-center py-20">
+                <Calendar size={48} className="text-white/20 mx-auto mb-4" />
+                <p className="font-serif text-white/40 text-[18px]">No hay eventos en esta categoría.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {view === "calendar" && (
+        <div className="py-12 px-6 lg:px-20">
+          <div className="max-w-[1000px] mx-auto">
+            <div className="flex items-center justify-between mb-8">
+              <button onClick={() => setCurrentDate(subMonths(currentDate, 1))} className="p-2 rounded-full border border-white/15 hover:border-ndfm-gold text-white/60 hover:text-ndfm-gold transition-all">
+                <ChevronLeft size={18} />
+              </button>
+              <h2 className="font-serif font-bold text-white text-[22px] capitalize">{monthLabel}</h2>
+              <button onClick={() => setCurrentDate(addMonths(currentDate, 1))} className="p-2 rounded-full border border-white/15 hover:border-ndfm-gold text-white/60 hover:text-ndfm-gold transition-all">
+                <ChevronRight size={18} />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-7 mb-2">
+              {ES_DAYS.map(d => (
+                <div key={d} className="text-center font-sans text-[11px] font-bold text-white/35 uppercase tracking-wider py-2">{d}</div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-7 gap-1">
+              {Array.from({ length: startPad }).map((_, i) => (
+                <div key={`pad-${i}`} className="aspect-square" />
+              ))}
+              {days.map(day => {
+                const dayEvts = getEventsForDay(day);
+                const isSelected = selectedDay && isSameDay(day, selectedDay);
+                const todayClass = isToday(day);
+                return (
+                  <button
+                    key={day.toISOString()}
+                    onClick={() => setSelectedDay(isSelected ? null : day)}
+                    className={`aspect-square rounded-xl flex flex-col items-center justify-start pt-1.5 gap-0.5 transition-all duration-200 border text-center relative ${
+                      isSelected ? "bg-ndfm-gold/20 border-ndfm-gold" :
+                      todayClass ? "bg-[rgba(209,171,92,0.08)] border-[rgba(209,171,92,0.4)]" :
+                      "border-white/5 hover:border-[rgba(209,171,92,0.3)] hover:bg-white/5"
+                    }`}
+                  >
+                    <span className={`font-sans text-[12px] font-bold ${todayClass ? "text-ndfm-gold" : "text-white/70"}`}>
+                      {format(day, "d")}
+                    </span>
+                    {dayEvts.length > 0 && (
+                      <div className="flex gap-0.5 flex-wrap justify-center px-1">
+                        {dayEvts.slice(0, 3).map((_, idx) => (
+                          <div key={idx} className="w-1.5 h-1.5 rounded-full bg-ndfm-gold" />
+                        ))}
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {selectedDay && (
+              <div className="mt-8 bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-serif font-bold text-white text-[18px]">
+                    {`${ES_WEEKDAYS_LONG[selectedDay.getDay()]}, ${selectedDay.getDate()} de ${ES_MONTHS[selectedDay.getMonth()]}`}
+                  </h3>
+                  {isAdmin && (
+                    <button onClick={() => { setFormData({ ...EMPTY_FORM, date: format(selectedDay, "yyyy-MM-dd") }); setShowForm(true); }} className="flex items-center gap-1.5 font-sans text-[12px] font-semibold text-ndfm-gold border border-[rgba(209,171,92,0.4)] px-4 py-2 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark transition-all">
+                      <Plus size={13} /> Agregar
+                    </button>
+                  )}
+                </div>
+                {dayEvents.length === 0 ? (
+                  <p className="font-serif text-white/40 text-[14px]">No hay eventos en este día.</p>
+                ) : (
+                  <div className="space-y-3">
+                    {dayEvents.map(ev => (
+                      <div key={ev.id} className="flex gap-4 items-start p-4 bg-white/5 rounded-xl">
+                        <span className="font-sans text-[10px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-2 py-1 rounded-full whitespace-nowrap">{ev.category}</span>
+                        <div>
+                          <p className="font-serif font-bold text-white text-[15px]">{ev.title}</p>
+                          {ev.time && <p className="font-sans text-[12px] text-white/50">{ev.time}{ev.location ? ` · ${ev.location}` : ""}</p>}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {showForm && (
+        <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6" onClick={() => setShowForm(false)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[560px] w-full shadow-2xl max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="font-serif font-bold text-white text-[20px]">Nuevo Evento</h3>
+              <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40 transition-colors"><X size={18} /></button>
+            </div>
+            <div className="space-y-4">
+              <input value={formData.title} onChange={e => setFormData({ ...formData, title: e.target.value })} placeholder="Título del evento *" className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
+              <div className="grid grid-cols-2 gap-3">
+                <input type="date" value={formData.date} onChange={e => setFormData({ ...formData, date: e.target.value })} className="px-4 py-3 font-sans text-[13px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
+                <input value={formData.time} onChange={e => setFormData({ ...formData, time: e.target.value })} placeholder="Hora (ej: 7:00 PM)" className="px-4 py-3 font-sans text-[13px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
+              </div>
+              <input value={formData.location} onChange={e => setFormData({ ...formData, location: e.target.value })} placeholder="Lugar" className="w-full px-4 py-3 font-sans text-[13px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
+              <select value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })} className="w-full px-4 py-3 font-sans text-[13px] text-white bg-ndfm-surface border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all">
+                {CATEGORIES.filter(c => c !== "Todos").map(c => <option key={c} value={c} className="bg-ndfm-dark">{c}</option>)}
+              </select>
+              <textarea value={formData.description} onChange={e => setFormData({ ...formData, description: e.target.value })} placeholder="Descripción" rows={3} className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all resize-none" />
+              <input value={formData.image_url} onChange={e => setFormData({ ...formData, image_url: e.target.value })} placeholder="URL de imagen (opcional)" className="w-full px-4 py-3 font-sans text-[12px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
+              <div className="flex gap-3 pt-2">
+                <button onClick={() => setShowForm(false)} className="flex-1 py-3 rounded-full border border-white/15 font-sans font-bold text-[13px] text-white/55 hover:border-white/30 transition-all">Cancelar</button>
+                <button onClick={handleSave} disabled={saving || !formData.title || !formData.date} className="flex-1 py-3 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-40">
+                  {saving ? "Guardando..." : "Guardar Evento"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <Footer />
+    </div>
+  );
+}
