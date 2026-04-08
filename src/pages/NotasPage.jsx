@@ -2,10 +2,16 @@ import { useState, useEffect, useRef } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { Plus, Search, Trash2, Tag, BookOpen, Star, StarOff, ChevronDown, X, Edit3, CheckSquare, Square } from "lucide-react";
+import { Plus, Search, Trash2, Tag, BookOpen, Star, StarOff, X, Edit3, CheckSquare, Square, Image, Type } from "lucide-react";
+import { base44 } from "@/api/base44Client";
 
 const CATEGORIES = ["Todas", "Sermón", "Devocional", "Oración", "Estudio Bíblico", "Personal", "Versículos"];
 const COLORS = ["#D1AB5C", "#6B9FD4", "#7BC49B", "#D47B7B", "#9B7BC4", "#D4A17B"];
+const FONTS = [
+  { key: "font-serif", label: "Serif" },
+  { key: "font-sans", label: "Sans" },
+  { key: "font-mono", label: "Mono" },
+];
 
 const defaultNotes = [
   {
@@ -61,7 +67,9 @@ export default function NotasPage() {
   const [selectedNote, setSelectedNote] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
   const [showNew, setShowNew] = useState(false);
-  const [newNote, setNewNote] = useState({ title: "", body: "", category: "Personal", color: "#D1AB5C", tags: "", checklist: [] });
+  const [newNote, setNewNote] = useState({ title: "", body: "", category: "Personal", color: "#D1AB5C", tags: "", checklist: [], font: "font-serif" });
+  const [uploadingImage, setUploadingImage] = useState(false);
+  const fileInputRef = useRef(null);
   const [newCheckItem, setNewCheckItem] = useState("");
   const textareaRef = useRef(null);
 
@@ -82,6 +90,18 @@ export default function NotasPage() {
 
   const starred = notes.filter((n) => n.starred);
 
+  const handleImageUpload = async (file, noteId) => {
+    if (!file) return;
+    setUploadingImage(true);
+    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    if (noteId) {
+      const note = notes.find(n => n.id === noteId);
+      const newBody = (note?.body || "") + `\n\n![imagen](${file_url})`;
+      updateNote(noteId, { body: newBody });
+    }
+    setUploadingImage(false);
+  };
+
   const createNote = () => {
     if (!newNote.title.trim()) return;
     const note = {
@@ -94,6 +114,7 @@ export default function NotasPage() {
       date: new Date().toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" }),
       tags: newNote.tags.split(",").map((t) => t.trim()).filter(Boolean),
       checklist: newNote.checklist,
+      font: newNote.font || "font-serif",
     };
     setNotes([note, ...notes]);
     setNewNote({ title: "", body: "", category: "Personal", color: "#D1AB5C", tags: "", checklist: [] });
@@ -258,17 +279,35 @@ export default function NotasPage() {
                     <h2 className="font-serif font-bold text-white text-[22px] mb-4">{selectedNote.title}</h2>
                   )}
 
+                {/* Font selector in edit mode */}
+                  {isEditing && (
+                    <div className="flex items-center gap-2 mb-3">
+                      <Type size={12} className="text-white/30" />
+                      {FONTS.map(f => (
+                        <button key={f.key} onClick={() => updateNote(selectedNote.id, { font: f.key })} className={`font-sans text-[11px] px-3 py-1 rounded-full border transition-all ${(selectedNote.font || "font-serif") === f.key ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "border-white/15 text-white/45 hover:border-white/30"}`}>{f.label}</button>
+                      ))}
+                      <button onClick={() => fileInputRef.current?.click()} disabled={uploadingImage} className="ml-auto flex items-center gap-1.5 font-sans text-[11px] text-white/40 hover:text-ndfm-gold transition-colors border border-white/10 hover:border-ndfm-gold/40 px-3 py-1 rounded-full">
+                        <Image size={11} />{uploadingImage ? "Subiendo..." : "Foto"}
+                      </button>
+                      <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={e => e.target.files?.[0] && handleImageUpload(e.target.files[0], selectedNote.id)} />
+                    </div>
+                  )}
+
                   {isEditing ? (
                     <textarea
                       ref={textareaRef}
                       value={selectedNote.body}
                       onChange={(e) => updateNote(selectedNote.id, { body: e.target.value })}
                       rows={10}
-                      className="w-full font-serif text-white/80 text-[15px] leading-[1.85] bg-white/5 border border-white/10 rounded-xl p-4 focus:outline-none focus:border-ndfm-gold transition-all resize-none"
+                      className={`w-full text-white/80 text-[15px] leading-[1.85] bg-white/5 border border-white/10 rounded-xl p-4 focus:outline-none focus:border-ndfm-gold transition-all resize-none ${selectedNote.font || "font-serif"}`}
                     />
                   ) : (
-                    <div className="font-serif text-white/70 text-[15px] leading-[1.85] whitespace-pre-wrap mb-6 min-h-[80px]">
-                      {selectedNote.body || <span className="text-white/25 italic">Sin contenido...</span>}
+                    <div className={`text-white/70 text-[15px] leading-[1.85] mb-6 min-h-[80px] ${selectedNote.font || "font-serif"}`}>
+                      {selectedNote.body ? selectedNote.body.split('\n').map((line, i) => {
+                        const imgMatch = line.match(/!\[.*?\]\((.*?)\)/);
+                        if (imgMatch) return <img key={i} src={imgMatch[1]} alt="nota" className="max-w-full rounded-xl my-2 border border-white/10" />;
+                        return <span key={i} className="block">{line || '\u00A0'}</span>;
+                      }) : <span className="text-white/25 italic">Sin contenido...</span>}
                     </div>
                   )}
 

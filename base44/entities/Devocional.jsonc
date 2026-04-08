@@ -1,0 +1,55 @@
+{
+  "name": "Devocional",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "subtitulo": {
+      "type": "string",
+      "title": "Subt\u00edtulo"
+    },
+    "dia": {
+      "type": "string",
+      "title": "D\u00eda"
+    },
+    "fecha": {
+      "type": "string",
+      "title": "Fecha (ej: 8 ABR)"
+    },
+    "versiculo": {
+      "type": "string",
+      "title": "Vers\u00edculo referencia"
+    },
+    "texto": {
+      "type": "string",
+      "title": "Texto b\u00edblico"
+    },
+    "reflexion": {
+      "type": "string",
+      "title": "Reflexi\u00f3n"
+    },
+    "aplicacion": {
+      "type": "string",
+      "title": "Aplicaci\u00f3n pr\u00e1ctica"
+    },
+    "categoria": {
+      "type": "string",
+      "title": "Categor\u00eda"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Imagen URL"
+    },
+    "published": {
+      "type": "boolean",
+      "title": "Publicado"
+    }
+  },
+  "required": [
+    "title",
+    "reflexion",
+    "categoria"
+  ]
+}

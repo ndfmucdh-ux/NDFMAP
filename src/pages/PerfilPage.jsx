@@ -1,14 +1,26 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { User, Mail, Phone, MapPin, Bell, Shield, LogOut, Edit3, Save, X, CheckCircle, BookOpen, Heart, Calendar, Star } from "lucide-react";
+import { User, Mail, Phone, MapPin, Bell, Shield, LogOut, Edit3, Save, X, CheckCircle, BookOpen, Heart, Calendar, Star, Lock, ShieldCheck } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+
+const ADMIN_CODE = "NDFM2026ADMIN";
 
 const MINISTERIOS = ["SuperKids", "YouthVerse", "Hijas del Rey", "Hijos del Rey", "Matrimonios de Influencia", "Voluntarios", "Casa de Vida"];
 
 export default function PerfilPage() {
   const [editMode, setEditMode] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(() => localStorage.getItem("ndfm_isAdmin") === "true");
+  const [adminCode, setAdminCode] = useState("");
+  const [adminCodeError, setAdminCodeError] = useState("");
+  const [adminCodeSuccess, setAdminCodeSuccess] = useState(false);
+  const [currentUser, setCurrentUser] = useState(null);
+
+  useEffect(() => {
+    base44.auth.me().then(setCurrentUser).catch(() => {});
+  }, []);
   const [profile, setProfile] = useState({
     nombre: "Nombre Apellido",
     email: "correo@ejemplo.com",
@@ -38,9 +50,30 @@ export default function PerfilPage() {
     setEditMode(false);
   };
 
+  const notesCount = (() => {
+    try { const n = localStorage.getItem("ndfm_notes"); return n ? JSON.parse(n).length : 0; } catch { return 0; }
+  })();
+
+  const handleAdminCode = () => {
+    if (adminCode.trim() === ADMIN_CODE) {
+      localStorage.setItem("ndfm_isAdmin", "true");
+      setIsAdmin(true);
+      setAdminCodeSuccess(true);
+      setAdminCodeError("");
+    } else {
+      setAdminCodeError("Código incorrecto. Verifica con el administrador.");
+    }
+  };
+
+  const handleRevokeAdmin = () => {
+    localStorage.removeItem("ndfm_isAdmin");
+    setIsAdmin(false);
+    setAdminCodeSuccess(false);
+  };
+
   const stats = [
     { label: "Devocionales", value: "24", icon: BookOpen, color: "text-amber-400" },
-    { label: "Notas", value: "12", icon: Star, color: "text-ndfm-gold" },
+    { label: "Notas", value: notesCount, icon: Star, color: "text-ndfm-gold" },
     { label: "Peticiones", value: "7", icon: Heart, color: "text-rose-400" },
     { label: "Eventos", value: "15", icon: Calendar, color: "text-blue-400" },
   ];
@@ -63,13 +96,16 @@ export default function PerfilPage() {
           <BackButton />
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-6">
             <div className="flex items-center gap-5">
-              <div className="w-20 h-20 rounded-full bg-[rgba(209,171,92,0.15)] border-2 border-ndfm-gold flex items-center justify-center shadow-gold">
-                <span className="font-serif font-black text-ndfm-gold text-[28px]">{profile.nombre[0]}</span>
+            <div className="w-20 h-20 rounded-full bg-[rgba(209,171,92,0.15)] border-2 border-ndfm-gold flex items-center justify-center shadow-gold">
+              <span className="font-serif font-black text-ndfm-gold text-[28px]">{(currentUser?.full_name || profile.nombre)[0]}</span>
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h1 className="font-serif font-bold text-white text-[26px] leading-tight">{currentUser?.full_name || profile.nombre}</h1>
+                {isAdmin && <span className="flex items-center gap-1 bg-ndfm-gold/20 text-ndfm-gold font-sans text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-full border border-ndfm-gold/40"><ShieldCheck size={11} /> ADMIN</span>}
               </div>
-              <div>
-                <h1 className="font-serif font-bold text-white text-[26px] leading-tight">{profile.nombre}</h1>
-                <p className="font-sans text-[13px] text-ndfm-gold">{profile.ministerio}</p>
-                <p className="font-sans text-[12px] text-white/40 mt-0.5">NDFM-UCDH · Desde {profile.anioIngreso}</p>
+              <p className="font-sans text-[13px] text-ndfm-gold">{profile.ministerio}</p>
+              <p className="font-sans text-[12px] text-white/40 mt-0.5">NDFM-UCDH · {currentUser?.email || profile.email}</p>
               </div>
             </div>
             {!editMode ? (
@@ -208,6 +244,37 @@ export default function PerfilPage() {
                   <span className={`font-sans text-[10px] font-bold px-3 py-1 rounded-full ${profile.bautizado ? "bg-green-900/30 text-green-300" : "bg-white/10 text-white/40"}`}>
                     {profile.bautizado ? "Activo" : "Pendiente"}
                   </span>
+                </div>
+
+                {/* Admin Access */}
+                <div className="p-5 bg-white/5 rounded-xl border border-[rgba(209,171,92,0.1)]">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Lock size={13} className="text-ndfm-gold" />
+                    <p className="font-sans font-bold text-white text-[14px]">Acceso de Administrador</p>
+                    {isAdmin && <span className="bg-green-900/30 text-green-300 font-sans text-[9px] font-bold px-2.5 py-0.5 rounded-full">ACTIVO</span>}
+                  </div>
+                  {isAdmin ? (
+                    <div>
+                      <p className="font-sans text-[12px] text-white/50 mb-3">Tienes acceso completo de administrador. Puedes crear eventos, devocionales y más.</p>
+                      <button onClick={handleRevokeAdmin} className="font-sans text-[12px] font-semibold text-red-400 hover:text-red-300 transition-colors">Revocar acceso admin →</button>
+                    </div>
+                  ) : (
+                    <div>
+                      <p className="font-sans text-[12px] text-white/50 mb-3">Ingresa el código de administrador provisto por el líder de NDFM.</p>
+                      <div className="flex gap-2">
+                        <input
+                          type="password"
+                          value={adminCode}
+                          onChange={e => { setAdminCode(e.target.value); setAdminCodeError(""); }}
+                          onKeyDown={e => e.key === "Enter" && handleAdminCode()}
+                          placeholder="Código de administrador"
+                          className="flex-1 px-4 py-2.5 font-sans text-[13px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all"
+                        />
+                        <button onClick={handleAdminCode} className="px-4 py-2.5 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] rounded-xl hover:bg-ndfm-gold-light transition-all">Activar</button>
+                      </div>
+                      {adminCodeError && <p className="font-sans text-[11px] text-red-400 mt-2">{adminCodeError}</p>}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

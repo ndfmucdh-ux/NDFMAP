@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -28,7 +28,7 @@ import MinisteriosHub from './pages/MinisteriosHub';
 import MensajesHub from './pages/MensajesHub';
 import CentroDescargas from './pages/CentroDescargas';
 import RegistroEventos from './pages/RegistroEventos';
-import MuroOracion from './pages/MuroOracion';
+
 import SistemaTransmision from './pages/SistemaTransmision';
 import TestimoniosMultimedia from './pages/TestimoniosMultimedia';
 import NotasPage from './pages/NotasPage';
@@ -83,7 +83,7 @@ const AuthenticatedApp = () => {
       <Route path="/mensajes-hub" element={<MensajesHub />} />
       <Route path="/descargas" element={<CentroDescargas />} />
       <Route path="/registro-eventos" element={<RegistroEventos />} />
-      <Route path="/muro-oracion" element={<MuroOracion />} />
+      <Route path="/muro-oracion" element={<Navigate to="/oracion" replace />} />
       <Route path="/transmision" element={<SistemaTransmision />} />
       <Route path="/testimonios-multimedia" element={<TestimoniosMultimedia />} />
       <Route path="/notas" element={<NotasPage />} />

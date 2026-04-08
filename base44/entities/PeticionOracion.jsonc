@@ -1,0 +1,31 @@
+{
+  "name": "PeticionOracion",
+  "type": "object",
+  "properties": {
+    "nombre": {
+      "type": "string",
+      "title": "Nombre"
+    },
+    "categoria": {
+      "type": "string",
+      "title": "Categor\u00eda"
+    },
+    "texto": {
+      "type": "string",
+      "title": "Petici\u00f3n"
+    },
+    "anonimo": {
+      "type": "boolean",
+      "title": "An\u00f3nimo"
+    },
+    "praying_count": {
+      "type": "number",
+      "title": "Orando por ti",
+      "default": 0
+    }
+  },
+  "required": [
+    "texto",
+    "categoria"
+  ]
+}

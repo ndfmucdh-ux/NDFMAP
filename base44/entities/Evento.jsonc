@@ -1,0 +1,42 @@
+{
+  "name": "Evento",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha (YYYY-MM-DD)"
+    },
+    "time": {
+      "type": "string",
+      "title": "Hora"
+    },
+    "location": {
+      "type": "string",
+      "title": "Lugar"
+    },
+    "category": {
+      "type": "string",
+      "title": "Categor\u00eda"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Imagen URL"
+    },
+    "featured": {
+      "type": "boolean",
+      "title": "Destacado (mostrar como tile)"
+    }
+  },
+  "required": [
+    "title",
+    "date"
+  ]
+}
