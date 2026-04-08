@@ -1,0 +1,50 @@
+import { useNavigate } from "react-router-dom";
+
+export default function Footer() {
+  const navigate = useNavigate();
+
+  const links = [
+    { label: "Inicio", href: "/" },
+    { label: "Mensajes", href: "/mensajes-hub" },
+    { label: "Ministerios", href: "/ministerios-hub" },
+    { label: "Comunidad", href: "/comunidad" },
+    { label: "Calendario", href: "/calendario" },
+    { label: "En Vivo", href: "/transmision" },
+    { label: "Peticiones", href: "/peticiones" },
+    { label: "Devocionales", href: "/devocionales" },
+  ];
+
+  return (
+    <footer className="bg-ndfm-deeper border-t border-[rgba(209,171,92,0.12)] py-16 px-6 lg:px-20">
+      <div className="max-w-[1200px] mx-auto">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 mb-10">
+          <div className="flex items-center gap-4">
+            <img
+              src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
+              alt="NDFM"
+              className="h-14 w-14 rounded-full object-cover"
+            />
+            <div>
+              <p className="font-sans font-black text-ndfm-gold tracking-[3px] text-[14px]">NDFM</p>
+              <p className="font-serif text-white/50 text-[12px]">Nación de Fe Michigan</p>
+              <p className="font-sans text-white/30 text-[10px] tracking-wider">UCDH — Universidad Cristiana de Habla Hispana</p>
+            </div>
+          </div>
+          <nav className="flex flex-wrap gap-x-6 gap-y-3">
+            {links.map(l => (
+              <button key={l.label} onClick={() => { navigate(l.href); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="font-sans text-[12px] text-white/45 hover:text-ndfm-gold transition-colors">
+                {l.label}
+              </button>
+            ))}
+          </nav>
+        </div>
+        <div className="border-t border-white/8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="font-sans text-[11px] text-white/25">© {new Date().getFullYear()} Nación de Fe Michigan. Todos los derechos reservados.</p>
+          <a href="https://www.youtube.com/@naciondefe" target="_blank" rel="noopener noreferrer" className="font-sans text-[11px] text-ndfm-gold/50 hover:text-ndfm-gold transition-colors">
+            YouTube →
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}

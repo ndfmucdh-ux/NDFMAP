@@ -1,0 +1,200 @@
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+
+const navLinks = [
+{
+  label: "INICIO",
+  href: "/",
+  items: null
+},
+{
+  label: "MENSAJES",
+  href: "/mensajes-hub",
+  items: [
+  { label: "Blog de Predicaciones", href: "/blog-predicaciones" },
+  { label: "Series de Predicaciones", href: "/series-predicaciones" },
+  { label: "Predicadores", href: "/predicadores" },
+  { label: "Galería y Media", href: "/galeria" }]
+},
+{
+  label: "MINISTERIOS",
+  href: "/ministerios-hub",
+  items: [
+  { label: "SuperKids", href: "/superkids" },
+  { label: "YouthVerse", href: "/youthverse" },
+  { label: "Hijas del Rey", href: "/hijas-del-rey" },
+  { label: "Hijos del Rey", href: "/hijos-del-rey" },
+  { label: "Matrimonios de Influencia", href: "/matrimonios" },
+  { label: "Voluntarios", href: "/voluntarios" }]
+},
+{
+  label: "COMUNIDAD",
+  href: "/comunidad",
+  items: [
+  { label: "Casas de Vida", href: "/casas-de-vida" },
+  { label: "Sistema de Oración", href: "/oracion" },
+  { label: "Testimonios", href: "/testimonios" },
+  { label: "Nuevos — Onboarding", href: "/onboarding" }]
+},
+{ label: "CALENDARIO", href: "/calendario", items: null },
+{ label: "EN VIVO", href: "/transmision", items: null },
+{ label: "DAR", href: "/#generosidad", items: null }];
+
+
+export default function Nav() {
+  const navigate = useNavigate();
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState(null);
+
+  useEffect(() => {
+    const handler = () => setScrolled(window.scrollY > 60);
+    window.addEventListener("scroll", handler, { passive: true });
+    return () => window.removeEventListener("scroll", handler);
+  }, []);
+
+  const scrollTo = (href) => {
+    setMobileOpen(false);
+    setActiveDropdown(null);
+    if (href === '/') {
+      navigate('/');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (href.startsWith('/#')) {
+      const hash = href.substring(1);
+      if (window.location.pathname === '/') {
+        const el = document.querySelector(hash);
+        if (el) window.scrollTo({ top: el.offsetTop - 72, behavior: 'smooth' });
+      } else {
+        navigate('/');
+        setTimeout(() => {
+          const el = document.querySelector(hash);
+          if (el) window.scrollTo({ top: el.offsetTop - 72, behavior: 'smooth' });
+        }, 400);
+      }
+      return;
+    }
+    if (href.startsWith('/')) {
+      navigate(href);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const el = document.querySelector(href);
+    if (el) window.scrollTo({ top: el.offsetTop - 72, behavior: 'smooth' });
+  };
+
+  return (
+    <>
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 lg:px-16 h-[72px] transition-all duration-400 ${
+          scrolled
+            ? "bg-[rgba(23,20,17,0.92)] backdrop-blur-xl border-b border-[rgba(209,171,92,0.15)]"
+            : "bg-transparent"
+        }`}
+      >
+        {/* Brand */}
+        <button onClick={() => scrollTo("/")} className="flex items-center gap-3">
+          <img
+            src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
+            alt="Nación de Fe Michigan"
+            className="h-12 w-12 object-contain rounded-full"
+          />
+          <div className="flex flex-col gap-0.5">
+            <span className="font-sans text-[13px] font-black tracking-[3px] text-ndfm-gold leading-none">NDFM</span>
+            <div className="h-px bg-[rgba(209,171,92,0.3)]" />
+            <span className="font-sans text-[9px] font-semibold tracking-[2.5px] text-ndfm-gray leading-none">UCDH</span>
+          </div>
+        </button>
+
+        {/* Desktop links */}
+        <ul className="hidden lg:flex items-center gap-1 list-none">
+          {navLinks.map((link) =>
+          <li
+            key={link.label}
+            className="relative"
+            onMouseEnter={() => link.items && setActiveDropdown(link.label)}
+            onMouseLeave={() => setActiveDropdown(null)}>
+            
+              <button
+              onClick={() => link.items ? setActiveDropdown(activeDropdown === link.label ? null : link.label) : scrollTo(link.href)}
+              className="font-sans text-[12px] font-medium text-white/80 px-3 py-2 hover:text-ndfm-gold transition-colors duration-200 relative group">
+              
+                {link.label}
+                <span className="absolute bottom-1 left-3 w-0 h-px bg-ndfm-gold group-hover:w-[calc(100%-24px)] transition-all duration-300" />
+              </button>
+
+              {link.items && activeDropdown === link.label &&
+            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-64 bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl shadow-2xl py-3 z-50">
+                  {link.items.map((item) =>
+              <button
+                key={item.label}
+                onClick={() => scrollTo(item.href)}
+                className="w-full text-left px-4 py-2.5 font-sans text-[13px] text-white/70 hover:text-ndfm-gold hover:bg-[rgba(209,171,92,0.08)] transition-all duration-150 flex items-center gap-2">
+                
+                      <span className="w-1 h-1 rounded-full bg-ndfm-gold/40" />
+                      {item.label}
+                    </button>
+              )}
+                </div>
+            }
+            </li>
+          )}
+        </ul>
+
+        {/* Right */}
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => scrollTo("/#visita")}
+            className="hidden lg:flex items-center gap-1 bg-ndfm-gold text-ndfm-dark font-sans text-[13px] font-bold px-5 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all duration-200">
+            
+            Planear Mi Visita →
+          </button>
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="lg:hidden p-2 text-white">
+            
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile overlay */}
+      {mobileOpen &&
+      <div className="fixed inset-0 z-40 bg-ndfm-dark flex flex-col pt-[72px] px-6 pb-10 overflow-y-auto">
+          {navLinks.map((link) =>
+        <div key={link.label}>
+              <button
+            onClick={() => link.items ? null : scrollTo(link.href)}
+            className="w-full text-left py-4 font-sans text-[18px] font-semibold text-white border-b border-white/10 flex items-center justify-between">
+            
+                {link.label}
+                {link.items && <span className="text-ndfm-gold text-sm">›</span>}
+              </button>
+              {link.items &&
+          <div className="pl-4 bg-white/5 mb-1 rounded-b-xl">
+                  {link.items.map((item) =>
+            <button
+              key={item.label}
+              onClick={() => scrollTo(item.href)}
+              className="w-full text-left py-3 font-sans text-[14px] text-white/60 border-b border-white/5 last:border-0">
+              
+                      {item.label}
+                    </button>
+            )}
+                </div>
+          }
+            </div>
+        )}
+          <button
+          onClick={() => scrollTo("/#visita")}
+          className="mt-8 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[15px] py-4 rounded-full">
+          
+            Planear Mi Visita →
+          </button>
+        </div>
+      }
+    </>);
+
+}
