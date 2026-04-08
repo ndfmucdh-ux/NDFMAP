@@ -1,0 +1,100 @@
+import { useState, useEffect } from "react";
+import Nav from "../components/Nav";
+import Footer from "../components/Footer";
+import BackButton from "../components/BackButton";
+import { useAuth } from "@/lib/AuthContext";
+import { base44 } from "@/api/base44Client";
+import { CalendarCheck, Shield } from "lucide-react";
+
+export default function Asistencia() {
+  const { user } = useAuth();
+  const [eventos, setEventos] = useState([]);
+  const [asistencia, setAsistencia] = useState([]);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+      base44.entities.Evento.list("-date", 20).then(setEventos).catch(() => {});
+      base44.entities.Asistencia.filter({ user_email: user.email }, "-date", 50).then(setAsistencia).catch(() => {});
+    }
+  }, [user]);
+
+  const registrar = async (evento) => {
+    if (asistencia.find(a => a.event_name === evento.title)) return;
+    setSaving(true);
+    const nueva = await base44.entities.Asistencia.create({
+      user_name: user.full_name,
+      user_email: user.email,
+      event_name: evento.title,
+      date: new Date().toISOString().split('T')[0],
+      status: "presente"
+    });
+    setAsistencia([nueva, ...asistencia]);
+    
+    try {
+      await base44.auth.updateMe({ points: (user.points || 0) + 20 });
+    } catch(e) {}
+    
+    setSaving(false);
+  };
+
+  if (!user) {
+    return (
+      <div className="bg-ndfm-dark min-h-screen">
+        <Nav />
+        <div className="py-48 px-6 text-center max-w-[600px] mx-auto">
+            <Shield size={56} className="text-ndfm-gold/50 mx-auto mb-6" />
+            <h2 className="font-serif font-black text-white text-[28px] mb-4">Registro de Asistencia</h2>
+            <p className="font-serif text-white/60 text-[16px] mb-8">Debes iniciar sesión para registrar tu asistencia a eventos y servicios.</p>
+            <button onClick={() => base44.auth.redirectToLogin(window.location.href)} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-3.5 rounded-full shadow-gold">
+              Iniciar Sesión
+            </button>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-ndfm-dark min-h-screen">
+      <Nav />
+      <div className="pt-32 px-6 max-w-[800px] mx-auto min-h-[600px]">
+        <BackButton />
+        <div className="mt-8 flex items-center justify-between mb-8 border-b border-white/10 pb-6">
+          <div>
+            <h1 className="font-serif font-black text-white text-[32px]">Registro de Asistencia</h1>
+            <p className="font-sans text-white/50 text-[14px]">Marca tu asistencia para ganar puntos de fe y mantenerte conectado.</p>
+          </div>
+          <CalendarCheck size={32} className="text-ndfm-gold opacity-50" />
+        </div>
+        
+        <div className="space-y-6">
+          <h2 className="font-serif font-bold text-white text-[20px]">Próximos y Recientes Eventos</h2>
+          <div className="grid md:grid-cols-2 gap-4">
+            {eventos.map(e => {
+              const asistio = asistencia.find(a => a.event_name === e.title);
+              return (
+                <div key={e.id} className="bg-ndfm-surface border border-white/10 p-5 rounded-2xl flex flex-col justify-between">
+                  <div>
+                    <h3 className="font-serif font-bold text-white text-[16px] mb-1">{e.title}</h3>
+                    <p className="font-sans text-white/40 text-[12px] mb-4">{e.date} · {e.location || 'NDFM'}</p>
+                  </div>
+                  {asistio ? (
+                    <div className="bg-green-500/10 border border-green-500/20 text-green-400 font-sans font-bold text-[12px] px-4 py-2 rounded-xl text-center flex items-center justify-center gap-2">
+                      <CalendarCheck size={14} /> Asistencia Registrada
+                    </div>
+                  ) : (
+                    <button onClick={() => registrar(e)} disabled={saving} className="bg-ndfm-gold/10 hover:bg-ndfm-gold text-ndfm-gold hover:text-ndfm-dark border border-ndfm-gold/30 font-sans font-bold text-[12px] px-4 py-2 rounded-xl text-center transition-all disabled:opacity-50">
+                      Registrar Asistencia
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+      <Footer />
+    </div>
+  );
+}

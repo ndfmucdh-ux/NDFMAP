@@ -1,0 +1,42 @@
+{
+  "name": "Notificacion",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "message": {
+      "type": "string",
+      "title": "Mensaje"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "evento",
+        "mensaje",
+        "grupo",
+        "sistema"
+      ],
+      "default": "sistema"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha"
+    },
+    "read": {
+      "type": "boolean",
+      "default": false
+    },
+    "user_email": {
+      "type": "string",
+      "title": "Email (vac\u00edo=todos)"
+    }
+  },
+  "required": [
+    "title",
+    "message",
+    "type",
+    "date"
+  ]
+}

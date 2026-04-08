@@ -1,0 +1,32 @@
+{
+  "name": "Asistencia",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "event_name": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "presente",
+        "ausente"
+      ],
+      "default": "presente"
+    }
+  },
+  "required": [
+    "user_email",
+    "user_name",
+    "event_name",
+    "date"
+  ]
+}

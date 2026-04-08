@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Menu, X, Search } from "lucide-react";
+import { Menu, X, Search, Bell } from "lucide-react";
 import SearchModal from "./SearchModal";
 
 const navLinks = [
@@ -150,6 +150,13 @@ export default function Nav() {
 
         {/* Right */}
         <div className="flex items-center gap-3">
+          <button 
+            onClick={() => navigate('/notificaciones')}
+            className="p-2 text-white/70 hover:text-ndfm-gold transition-colors relative"
+          >
+            <Bell size={18} />
+            <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-red-500 rounded-full"></span>
+          </button>
           <button 
             onClick={() => setSearchOpen(true)}
             className="p-2 text-white/70 hover:text-ndfm-gold transition-colors"

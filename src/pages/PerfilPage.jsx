@@ -2,7 +2,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
-import { User, Mail, LogOut, Award, Star, Zap } from "lucide-react";
+import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
 export default function PerfilPage() {
@@ -25,6 +25,24 @@ export default function PerfilPage() {
   const points = user?.points || 0;
   const level = user?.level || getNextLevel(points);
   const progress = getProgress(points);
+
+  const requestPushPermission = () => {
+    if ('Notification' in window) {
+      Notification.requestPermission().then(permission => {
+        if (permission === 'granted') {
+          base44.auth.updateMe({ push_enabled: true });
+          alert("Notificaciones Push activadas exitosamente.");
+        }
+      });
+    } else {
+      alert("Tu navegador no soporta notificaciones push.");
+    }
+  };
+
+  const togglePref = async (key) => {
+    const val = !(user?.[key] ?? true);
+    await base44.auth.updateMe({ [key]: val });
+  };
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
@@ -82,6 +100,44 @@ export default function PerfilPage() {
                 />
               </div>
               <p className="text-right font-sans text-[10px] text-white/40">Gana puntos asistiendo, orando y sirviendo</p>
+            </div>
+
+            {/* Notification Preferences */}
+            <div className="bg-black/20 border border-white/5 rounded-2xl p-6 mb-8 mt-2">
+              <h3 className="font-serif font-bold text-white text-[16px] mb-4 flex items-center gap-2">
+                <Settings size={16} className="text-ndfm-gold" /> Preferencias de Notificación
+              </h3>
+              
+              <div className="space-y-4">
+                {[
+                  { id: "notif_eventos", label: "Nuevos Eventos" },
+                  { id: "notif_mensajes", label: "Mensajes de Líderes" },
+                  { id: "notif_grupos", label: "Cambios en Grupos Pequeños" }
+                ].map(pref => {
+                  const isChecked = user?.[pref.id] ?? true;
+                  return (
+                    <div key={pref.id} className="flex items-center justify-between">
+                      <span className="font-sans text-[13px] text-white/70">{pref.label}</span>
+                      <button 
+                        onClick={() => togglePref(pref.id)}
+                        className={`w-10 h-5 rounded-full relative transition-colors ${isChecked ? 'bg-ndfm-gold' : 'bg-white/10'}`}
+                      >
+                        <span className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform ${isChecked ? 'translate-x-5' : 'translate-x-0'}`} />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="border-t border-white/10 mt-5 pt-5">
+                <button 
+                  onClick={requestPushPermission}
+                  className="flex items-center justify-center gap-2 w-full bg-white/5 hover:bg-white/10 text-white font-sans text-[12px] py-3 rounded-xl transition-colors border border-white/10"
+                >
+                  <BellRing size={14} className={user?.push_enabled ? "text-green-400" : "text-white/50"} />
+                  {user?.push_enabled ? "Notificaciones Push Activas" : "Activar Notificaciones Push"}
+                </button>
+              </div>
             </div>
 
             <div className="border-t border-white/10 pt-6 text-center">
