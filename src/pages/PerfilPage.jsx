@@ -42,8 +42,10 @@ export default function PerfilPage() {
         ) : (
           <div className="text-center py-12">
             <User size={48} className="text-white/20 mx-auto mb-4" />
-            <p className="font-serif text-white/40 text-[18px] mb-6">Inicia sesión para ver tu perfil.</p>
-            <button onClick={() => base44.auth.redirectToLogin(window.location.href)} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-8 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+            <p className="font-serif text-white/40 text-[18px] mb-8 leading-relaxed max-w-[400px] mx-auto">
+              Inicia sesión de forma segura utilizando tu correo, número de teléfono, o con un solo clic usando tu cuenta de Google o Apple.
+            </p>
+            <button onClick={() => base44.auth.redirectToLogin(window.location.href)} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[15px] px-10 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.02] active:scale-[0.98] transition-all">
               Iniciar Sesión
             </button>
           </div>

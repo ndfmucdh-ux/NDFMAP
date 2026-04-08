@@ -2,7 +2,9 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState } from "react";
-import { Plus, Trash2, Save } from "lucide-react";
+import { Plus, Trash2, Save, Calendar as CalendarIcon, Edit3 } from "lucide-react";
+import ReactQuill from "react-quill";
+import "react-quill/dist/quill.snow.css";
 
 export default function NotasPage() {
   const [notas, setNotas] = useState(() => {
@@ -12,11 +14,28 @@ export default function NotasPage() {
   const [texto, setTexto] = useState("");
   const [titulo, setTitulo] = useState("");
 
+  const modules = {
+    toolbar: [
+      [{ 'header': [1, 2, 3, false] }],
+      ['bold', 'italic', 'underline', 'strike', 'blockquote'],
+      [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+      ['link'],
+      ['clean']
+    ],
+  };
+
+  const formats = [
+    'header',
+    'bold', 'italic', 'underline', 'strike', 'blockquote',
+    'list', 'bullet',
+    'link'
+  ];
+
   const guardar = () => {
-    if (!titulo && !texto) return;
+    if (!titulo && (!texto || texto === '<p><br></p>')) return;
     const nuevas = activa !== null
       ? notas.map((n, i) => i === activa ? { ...n, titulo, texto, fecha: new Date().toLocaleDateString("es") } : n)
-      : [...notas, { titulo: titulo || "Sin título", texto, fecha: new Date().toLocaleDateString("es") }];
+      : [{ titulo: titulo || "Sin título", texto, fecha: new Date().toLocaleDateString("es") }, ...notas];
     setNotas(nuevas);
     localStorage.setItem("ndfm_notas", JSON.stringify(nuevas));
     setActiva(null); setTexto(""); setTitulo("");
@@ -34,47 +53,77 @@ export default function NotasPage() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center">
-        <div className="max-w-[680px] mx-auto">
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="absolute inset-0">
+          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-15" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ndfm-dark via-[rgba(15,13,11,0.8)] to-transparent" />
+        </div>
+        <div className="relative z-10 max-w-[680px] mx-auto">
           <BackButton />
           <div className="mt-8">
-            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">NOTAS</span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Mis Notas</h1>
+            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">STUDIO</span>
+            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Notas de Estudio</h1>
             <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px]">Guarda tus apuntes de mensajes, devocionales y estudios bíblicos.</p>
+            <p className="font-serif text-white/65 text-[17px]">Captura revelaciones, mensajes y apuntes personales en un solo lugar.</p>
           </div>
         </div>
       </div>
 
-      <div className="py-12 px-6 lg:px-20 max-w-[1100px] mx-auto">
-        <div className="grid lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-1">
-            <button onClick={() => { setActiva(null); setTitulo(""); setTexto(""); }} className="flex items-center gap-2 w-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-5 py-3 rounded-xl shadow-gold hover:bg-ndfm-gold-light transition-all mb-4">
-              <Plus size={16} /> Nueva Nota
+      <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">
+        <div className="grid lg:grid-cols-12 gap-8">
+          
+          {/* Sidebar */}
+          <div className="lg:col-span-4 flex flex-col h-[600px]">
+            <button onClick={() => { setActiva(null); setTitulo(""); setTexto(""); }} className="flex items-center justify-center gap-2 w-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-5 py-4 rounded-2xl shadow-gold hover:bg-ndfm-gold-light transition-all mb-6">
+              <Plus size={18} /> Escribir Nueva Nota
             </button>
-            <div className="space-y-2">
-              {notas.length === 0 && <p className="font-serif text-white/30 text-[13px] text-center py-6">No hay notas aún.</p>}
+            <div className="flex-1 overflow-y-auto space-y-3 pr-2 scrollbar-hide">
+              {notas.length === 0 && (
+                <div className="text-center py-12 border border-white/5 border-dashed rounded-2xl">
+                  <Edit3 size={32} className="text-white/20 mx-auto mb-3" />
+                  <p className="font-serif text-white/40 text-[14px]">Tu libreta está vacía.</p>
+                </div>
+              )}
               {notas.map((n, i) => (
-                <div key={i} onClick={() => abrir(n, i)} className={`flex items-start justify-between p-4 rounded-xl border cursor-pointer transition-all ${activa === i ? "bg-ndfm-surface border-ndfm-gold" : "border-white/10 hover:border-white/25"}`}>
-                  <div>
-                    <p className="font-serif font-bold text-white text-[14px]">{n.titulo}</p>
-                    <p className="font-sans text-[11px] text-white/40">{n.fecha}</p>
+                <div key={i} onClick={() => abrir(n, i)} className={`group relative flex flex-col p-5 rounded-2xl border cursor-pointer transition-all duration-300 ${activa === i ? "bg-[rgba(209,171,92,0.08)] border-[rgba(209,171,92,0.4)]" : "bg-ndfm-surface border-white/5 hover:border-white/20"}`}>
+                  <h3 className={`font-serif font-bold text-[16px] mb-2 pr-6 truncate ${activa === i ? "text-ndfm-gold" : "text-white"}`}>{n.titulo}</h3>
+                  <div dangerouslySetInnerHTML={{ __html: n.texto }} className="font-sans text-[12px] text-white/40 line-clamp-2 mb-3 max-h-10 overflow-hidden" />
+                  <div className="flex items-center gap-1.5 font-sans text-[10px] text-white/30 font-bold tracking-wider uppercase mt-auto">
+                    <CalendarIcon size={12} /> {n.fecha}
                   </div>
-                  <button onClick={e => { e.stopPropagation(); eliminar(i); }} className="p-1.5 text-white/25 hover:text-red-400 transition-colors"><Trash2 size={14} /></button>
+                  <button onClick={e => { e.stopPropagation(); eliminar(i); }} className="absolute top-4 right-4 p-2 text-white/20 hover:text-red-400 bg-black/20 hover:bg-black/40 rounded-full opacity-0 group-hover:opacity-100 transition-all"><Trash2 size={14} /></button>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-2 bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl p-6">
-            <input value={titulo} onChange={e => setTitulo(e.target.value)} placeholder="Título de la nota..." className="w-full font-serif font-bold text-white text-[20px] bg-transparent border-0 border-b border-white/10 pb-3 mb-4 focus:outline-none focus:border-ndfm-gold transition-colors placeholder:text-white/25" />
-            <textarea value={texto} onChange={e => setTexto(e.target.value)} placeholder="Escribe aquí tus apuntes..." rows={14} className="w-full font-serif text-white/80 text-[15px] bg-transparent focus:outline-none resize-none leading-relaxed placeholder:text-white/20" />
-            <div className="flex justify-end pt-4 border-t border-white/10">
-              <button onClick={guardar} disabled={!titulo && !texto} className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-40">
-                <Save size={14} /> Guardar
+          {/* Editor */}
+          <div className="lg:col-span-8 bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl p-6 lg:p-10 flex flex-col h-[600px] shadow-2xl relative">
+            <input value={titulo} onChange={e => setTitulo(e.target.value)} placeholder="Título de la revelación..." className="w-full font-serif font-black text-white text-[28px] lg:text-[36px] bg-transparent border-0 pb-4 focus:outline-none placeholder:text-white/15" />
+            <div className="flex-1 flex flex-col mt-4 min-h-0 bg-white/5 rounded-2xl overflow-hidden border border-white/5 relative z-10">
+              <style dangerouslySetInnerHTML={{__html: `
+                .ql-toolbar { background: rgba(255,255,255,0.05); border: none !important; border-bottom: 1px solid rgba(255,255,255,0.05) !important; padding: 12px 16px !important; }
+                .ql-container { border: none !important; font-family: 'Playfair Display', serif !important; font-size: 16px !important; color: rgba(255,255,255,0.85); overflow-y: auto; }
+                .ql-editor { padding: 24px !important; min-height: 100%; line-height: 1.8; }
+                .ql-editor.ql-blank::before { color: rgba(255,255,255,0.2) !important; font-style: normal; }
+                .ql-stroke { stroke: rgba(255,255,255,0.6) !important; }
+                .ql-fill { fill: rgba(255,255,255,0.6) !important; }
+                .ql-picker { color: rgba(255,255,255,0.6) !important; }
+                button.ql-active .ql-stroke { stroke: #D1AB5C !important; }
+                button.ql-active .ql-fill { fill: #D1AB5C !important; }
+                .ql-editor h1, .ql-editor h2, .ql-editor h3 { font-family: 'Playfair Display', serif; font-weight: 800; color: #fff; margin-bottom: 16px; margin-top: 24px; }
+                .ql-editor p { margin-bottom: 12px; }
+                .ql-editor blockquote { border-left: 2px solid #D1AB5C; padding-left: 16px; font-style: italic; color: rgba(255,255,255,0.6); }
+              `}} />
+              <ReactQuill theme="snow" value={texto} onChange={setTexto} placeholder="Comienza a escribir tus apuntes aquí..." modules={modules} formats={formats} className="h-full flex flex-col" />
+            </div>
+            <div className="flex justify-end pt-6 mt-auto">
+              <button onClick={guardar} disabled={!titulo && (!texto || texto === '<p><br></p>')} className="flex items-center gap-2 bg-white text-ndfm-dark font-sans font-bold text-[14px] px-8 py-3.5 rounded-full shadow-lg hover:bg-gray-200 transition-all disabled:opacity-40">
+                <Save size={16} /> Guardar Nota
               </button>
             </div>
           </div>
+          
         </div>
       </div>
       <Footer />

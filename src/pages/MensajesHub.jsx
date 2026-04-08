@@ -2,13 +2,14 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { Link } from "react-router-dom";
-import { Play, BookOpen, Users, Image } from "lucide-react";
+import { Play, BookOpen, Users, Image, Download } from "lucide-react";
 
 const SECTIONS = [
   { icon: Play, label: "Blog de Predicaciones", desc: "Los mensajes más recientes de NDFM.", href: "/blog-predicaciones", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=80" },
   { icon: BookOpen, label: "Series de Predicaciones", desc: "Colecciones temáticas de mensajes.", href: "/series-predicaciones", image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=700&q=80" },
   { icon: Users, label: "Predicadores", desc: "Conoce a los líderes que comparten la Palabra.", href: "/predicadores", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80" },
   { icon: Image, label: "Galería y Media", desc: "Fotos y contenido multimedia de NDFM.", href: "/galeria", image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80" },
+  { icon: Download, label: "Centro de Descargas", desc: "Recursos, guías y materiales de estudio.", href: "/descargas", image: "https://images.unsplash.com/photo-1511895426328-dc8714191011?w=700&q=80" },
 ];
 
 export default function MensajesHub() {
