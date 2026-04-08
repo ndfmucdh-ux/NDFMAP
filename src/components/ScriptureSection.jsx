@@ -2,11 +2,11 @@ import { useState, useEffect, useRef } from "react";
 
 const scriptures = [
   {
-    text: "Mas Dios muestra su amor para con nosotros, en que siendo aún pecadores, Cristo murió por nosotros.",
+    text: "Mas el Padre muestra su amor para con nosotros, en que siendo aún pecadores, Cristo murió por nosotros.",
     ref: "Romanos 5:8",
   },
   {
-    text: "Porque también Cristo padeció una sola vez por los pecados, el justo por los injustos, para llevarnos a Dios.",
+    text: "Porque también Cristo padeció una sola vez por los pecados, el justo por los injustos, para llevarnos al Padre.",
     ref: "1 Pedro 3:18",
   },
   {
@@ -14,7 +14,7 @@ const scriptures = [
     ref: "Lucas 19:10",
   },
   {
-    text: "Mas a todos los que le recibieron, a los que creen en su nombre, les dio potestad de ser hechos hijos de Dios.",
+    text: "Mas a todos los que le recibieron, a los que creen en su nombre, les dio potestad de ser hechos hijos del Padre.",
     ref: "Juan 1:12",
   },
 ];
@@ -62,8 +62,12 @@ export default function ScriptureSection() {
           {scriptures.map((s, i) => (
             <div
               key={i}
-              className={`max-w-[840px] mx-auto text-center pb-16 border-b border-[rgba(209,171,92,0.1)] last:border-0 last:pb-0 transition-opacity duration-700 ${isVisible.includes(i) ? "opacity-100" : "opacity-0"}`}
-              style={{ transitionDelay: `${i * 0.15}s` }}
+              className={`max-w-[840px] mx-auto text-center pb-16 border-b border-[rgba(209,171,92,0.1)] last:border-0 last:pb-0 transition-all duration-700 ${
+                isVisible.includes(i)
+                  ? "opacity-100 translate-y-0 scale-100"
+                  : i % 2 === 0 ? "opacity-0 translate-y-10 scale-95" : "opacity-0 -translate-y-10 scale-95"
+              }`}
+              style={{ transitionDelay: `${i * 0.2}s` }}
             >
               <span className="block font-serif font-black text-ndfm-gold mb-6" style={{ fontSize: "72px", lineHeight: 0.5 }}>"</span>
               <blockquote className="font-serif italic text-white/88 leading-[1.72] mb-7" style={{ fontSize: "clamp(20px,2.8vw,30px)" }}>

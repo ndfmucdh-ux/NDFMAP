@@ -1,15 +1,16 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
 {
   label: "INICIO",
-  href: "#inicio",
+  href: "/",
   items: null
 },
 {
   label: "MENSAJES",
-  href: "/blog-predicaciones",
+  href: "/mensajes-hub",
   items: [
   { label: "Blog de Predicaciones", href: "/blog-predicaciones" },
   { label: "Series de Predicaciones", href: "/series-predicaciones" },
@@ -18,7 +19,7 @@ const navLinks = [
 },
 {
   label: "MINISTERIOS",
-  href: "/superkids",
+  href: "/ministerios-hub",
   items: [
   { label: "SuperKids", href: "/superkids" },
   { label: "YouthVerse", href: "/youthverse" },
@@ -29,7 +30,7 @@ const navLinks = [
 },
 {
   label: "COMUNIDAD",
-  href: "/casas-de-vida",
+  href: "/comunidad",
   items: [
   { label: "Casas de Vida", href: "/casas-de-vida" },
   { label: "Sistema de Oración", href: "/oracion" },
@@ -37,11 +38,12 @@ const navLinks = [
   { label: "Nuevos — Onboarding", href: "/onboarding" }]
 },
 { label: "CALENDARIO", href: "/calendario", items: null },
-{ label: "EN VIVO", href: "#envivo", items: null },
-{ label: "DAR", href: "#generosidad", items: null }];
+{ label: "EN VIVO", href: "/transmision", items: null },
+{ label: "DAR", href: "/#generosidad", items: null }];
 
 
 export default function Nav() {
+  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
@@ -53,16 +55,34 @@ export default function Nav() {
   }, []);
 
   const scrollTo = (href) => {
-    if (href.startsWith("/")) {
-      window.location.href = href;
-      setMobileOpen(false);
+    setMobileOpen(false);
+    setActiveDropdown(null);
+    if (href === '/') {
+      navigate('/');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (href.startsWith('/#')) {
+      const hash = href.substring(1);
+      if (window.location.pathname === '/') {
+        const el = document.querySelector(hash);
+        if (el) window.scrollTo({ top: el.offsetTop - 72, behavior: 'smooth' });
+      } else {
+        navigate('/');
+        setTimeout(() => {
+          const el = document.querySelector(hash);
+          if (el) window.scrollTo({ top: el.offsetTop - 72, behavior: 'smooth' });
+        }, 400);
+      }
+      return;
+    }
+    if (href.startsWith('/')) {
+      navigate(href);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     const el = document.querySelector(href);
-    if (el) {
-      window.scrollTo({ top: el.offsetTop - 72, behavior: "smooth" });
-    }
-    setMobileOpen(false);
+    if (el) window.scrollTo({ top: el.offsetTop - 72, behavior: 'smooth' });
   };
 
   return (
@@ -104,7 +124,7 @@ export default function Nav() {
             onMouseLeave={() => setActiveDropdown(null)}>
             
               <button
-              onClick={() => scrollTo(link.href)}
+              onClick={() => link.items ? setActiveDropdown(activeDropdown === link.label ? null : link.label) : scrollTo(link.href)}
               className="font-sans text-[12px] font-medium text-white/80 px-3 py-2 hover:text-ndfm-gold transition-colors duration-200 relative group">
               
                 {link.label}
@@ -152,7 +172,7 @@ export default function Nav() {
           {navLinks.map((link) =>
         <div key={link.label}>
               <button
-            onClick={() => scrollTo(link.href)}
+            onClick={() => link.items ? null : scrollTo(link.href)}
             className="w-full text-left py-4 font-sans text-[18px] font-semibold text-white border-b border-white/10 flex items-center justify-between">
             
                 {link.label}

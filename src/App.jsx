@@ -33,6 +33,7 @@ import SistemaTransmision from './pages/SistemaTransmision';
 import TestimoniosMultimedia from './pages/TestimoniosMultimedia';
 import NotasPage from './pages/NotasPage';
 import PerfilPage from './pages/PerfilPage';
+import ComunidadHub from './pages/ComunidadHub';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -87,6 +88,7 @@ const AuthenticatedApp = () => {
       <Route path="/testimonios-multimedia" element={<TestimoniosMultimedia />} />
       <Route path="/notas" element={<NotasPage />} />
       <Route path="/perfil" element={<PerfilPage />} />
+      <Route path="/comunidad" element={<ComunidadHub />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

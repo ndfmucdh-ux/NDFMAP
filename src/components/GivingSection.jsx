@@ -26,22 +26,24 @@ export default function GivingSection() {
           Tu generosidad impulsa el reino del Padre en Michigan y más allá.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="flex flex-col sm:flex-row gap-5 justify-center items-stretch">
           <a
             href={TITHE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[16px] px-10 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 text-center"
+            className="flex flex-col items-center justify-center gap-3 bg-[#1e2a4a] border-2 border-[#1e2a4a] text-white font-sans font-bold text-[15px] px-10 py-5 rounded-2xl hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 text-center min-w-[220px] shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
           >
-            Dar con Tithe.ly ❤️
+            <span className="font-sans text-[11px] font-semibold tracking-[2px] text-white/60 uppercase">Sembrar en</span>
+            <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/c4a13389b_uuid9DB66BB1-2E32-4F56-8CAA-C780AFD4164Acode001library1type1mode1loctruecaptrue.jpg" alt="Tithe.ly" className="h-10 object-contain" />
           </a>
           <a
             href={AUTOBOOKS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-transparent border-2 border-ndfm-gold text-ndfm-gold font-sans font-bold text-[16px] px-10 py-4 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 text-center"
+            className="flex flex-col items-center justify-center gap-3 bg-white border-2 border-white text-ndfm-dark font-sans font-bold text-[15px] px-10 py-5 rounded-2xl hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 text-center min-w-[220px] shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
           >
-            Dar con Autobooks 🏪
+            <span className="font-sans text-[11px] font-semibold tracking-[2px] text-ndfm-dark/50 uppercase">Sembrar en</span>
+            <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b97d02512_uuid873CAAE0-C908-4CAA-8513-11EA4C50DBF9code001library1type1mode1loctruecaptrue.jpeg" alt="Mercantile Bank of Michigan" className="h-10 object-contain" />
           </a>
         </div>
 
