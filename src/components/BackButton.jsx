@@ -5,16 +5,18 @@ export default function BackButton({ fallback = "/" }) {
   const navigate = useNavigate();
   const location = useLocation();
   
-  const handleBack = () => {
-    if (location.key !== "default") {
+  const handleBack = (e) => {
+    e.preventDefault();
+    if (window.history.length > 2) {
       navigate(-1);
     } else {
-      navigate(fallback, { replace: true });
+      navigate(fallback);
     }
   };
 
   return (
     <button
+      type="button"
       onClick={handleBack}
       className="inline-flex items-center gap-2 font-sans text-[12px] font-semibold text-white/45 hover:text-ndfm-gold transition-colors duration-200"
     >
