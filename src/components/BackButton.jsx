@@ -6,7 +6,7 @@ export default function BackButton({ fallback = "/" }) {
   const location = useLocation();
   
   const handleBack = () => {
-    if (window.history.state && window.history.state.idx > 0) {
+    if (window.history.length > 2) {
       navigate(-1);
     } else {
       navigate(fallback, { replace: true });

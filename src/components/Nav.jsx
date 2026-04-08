@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Search } from "lucide-react";
+import SearchModal from "./SearchModal";
 
 const navLinks = [
 {
@@ -49,6 +50,7 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 60);
@@ -147,6 +149,12 @@ export default function Nav() {
 
         {/* Right */}
         <div className="flex items-center gap-3">
+          <button 
+            onClick={() => setSearchOpen(true)}
+            className="p-2 text-white/70 hover:text-ndfm-gold transition-colors"
+          >
+            <Search size={18} />
+          </button>
           <button
             onClick={() => scrollTo("/#visita")}
             className="hidden lg:flex items-center gap-1 bg-ndfm-gold text-ndfm-dark font-sans text-[13px] font-bold px-5 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all duration-200">
@@ -161,6 +169,8 @@ export default function Nav() {
           </button>
         </div>
       </nav>
+
+      <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
 
       {/* Mobile overlay */}
       {mobileOpen &&

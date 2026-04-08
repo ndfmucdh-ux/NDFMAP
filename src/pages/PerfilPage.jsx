@@ -2,11 +2,29 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
-import { User, Mail, LogOut } from "lucide-react";
+import { User, Mail, LogOut, Award, Star, Zap } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
 export default function PerfilPage() {
   const { user, logout } = useAuth();
+
+  const getNextLevel = (points) => {
+    if (points >= 1000) return "Líder Espiritual";
+    if (points >= 500) return "Discipulador";
+    if (points >= 200) return "Miembro Activo";
+    return "Creyente";
+  };
+
+  const getProgress = (points) => {
+    if (points >= 1000) return 100;
+    if (points >= 500) return ((points - 500) / 500) * 100;
+    if (points >= 200) return ((points - 200) / 300) * 100;
+    return (points / 200) * 100;
+  };
+
+  const points = user?.points || 0;
+  const level = user?.level || getNextLevel(points);
+  const progress = getProgress(points);
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
@@ -24,17 +42,50 @@ export default function PerfilPage() {
 
       <div className="py-16 px-6 lg:px-20 max-w-[600px] mx-auto">
         {user ? (
-          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl p-8">
-            <div className="w-20 h-20 rounded-full bg-ndfm-gold/20 flex items-center justify-center mx-auto mb-6">
-              <User size={36} className="text-ndfm-gold" />
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl p-8 shadow-2xl">
+            <div className="w-24 h-24 rounded-full bg-gradient-to-br from-ndfm-gold/40 to-ndfm-gold/5 flex items-center justify-center mx-auto mb-6 border-2 border-ndfm-gold/30 relative">
+              <User size={40} className="text-ndfm-gold" />
+              <div className="absolute -bottom-2 -right-2 bg-ndfm-dark border border-ndfm-gold/50 rounded-full p-2 shadow-lg">
+                <Award size={16} className="text-ndfm-gold" />
+              </div>
             </div>
-            <h2 className="font-serif font-black text-white text-[24px] text-center mb-1">{user.full_name}</h2>
-            <div className="flex items-center justify-center gap-2 text-white/50 font-sans text-[13px] mb-2">
+            
+            <h2 className="font-serif font-black text-white text-[28px] text-center mb-1">{user.full_name}</h2>
+            <div className="flex items-center justify-center gap-2 text-white/50 font-sans text-[13px] mb-4">
               <Mail size={13} />{user.email}
             </div>
-            <p className="text-center font-sans text-[11px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-3 py-1 rounded-full w-fit mx-auto mb-8 capitalize">{user.role || "Miembro"}</p>
+            <p className="text-center font-sans text-[11px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-4 py-1.5 rounded-full w-fit mx-auto mb-8 capitalize border border-ndfm-gold/20 shadow-[0_0_15px_rgba(209,171,92,0.15)]">
+              {user.role || "Miembro"}
+            </p>
+            
+            {/* Gamification Section */}
+            <div className="bg-black/20 border border-white/5 rounded-2xl p-6 mb-8 mt-2">
+              <div className="flex justify-between items-end mb-4">
+                <div>
+                  <p className="font-sans text-[10px] font-bold text-ndfm-gold tracking-wider uppercase mb-1">Nivel Actual</p>
+                  <p className="font-serif font-bold text-white text-[18px] flex items-center gap-2">
+                    <Star size={16} className="text-ndfm-gold fill-ndfm-gold" /> {level}
+                  </p>
+                </div>
+                <div className="text-right">
+                  <p className="font-sans text-[10px] font-bold text-white/40 tracking-wider uppercase mb-1">Puntos de Fe</p>
+                  <p className="font-serif font-black text-ndfm-gold text-[24px] leading-none flex items-center justify-end gap-1">
+                    {points} <Zap size={14} className="text-ndfm-gold fill-ndfm-gold/50" />
+                  </p>
+                </div>
+              </div>
+              
+              <div className="relative h-2 bg-white/10 rounded-full overflow-hidden mb-2">
+                <div 
+                  className="absolute top-0 left-0 bottom-0 bg-gradient-to-r from-ndfm-gold/50 to-ndfm-gold rounded-full transition-all duration-1000"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+              <p className="text-right font-sans text-[10px] text-white/40">Gana puntos asistiendo, orando y sirviendo</p>
+            </div>
+
             <div className="border-t border-white/10 pt-6 text-center">
-              <button onClick={() => logout()} className="flex items-center gap-2 text-white/50 hover:text-red-400 font-sans text-[13px] transition-colors mx-auto">
+              <button onClick={() => logout()} className="flex items-center gap-2 text-white/50 hover:text-red-400 font-sans text-[13px] transition-colors mx-auto font-bold bg-white/5 px-6 py-2.5 rounded-full hover:bg-white/10">
                 <LogOut size={15} /> Cerrar sesión
               </button>
             </div>

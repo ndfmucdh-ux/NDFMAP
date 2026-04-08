@@ -1,0 +1,16 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "points": {
+      "type": "number",
+      "default": 0,
+      "description": "Puntos de gamificaci\u00f3n del usuario"
+    },
+    "level": {
+      "type": "string",
+      "default": "Nuevo Creyente",
+      "description": "Nivel actual en el sistema de gamificaci\u00f3n"
+    }
+  }
+}

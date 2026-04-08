@@ -24,6 +24,14 @@ export default function SistemaOracion() {
     setSending(true);
     const created = await base44.entities.PeticionOracion.create({ ...form, praying_count: 0 });
     setPeticiones(prev => [created, ...prev]);
+    
+    try {
+      const me = await base44.auth.me();
+      if (me) {
+        await base44.auth.updateMe({ points: (me.points || 0) + 10 });
+      }
+    } catch(e) {}
+    
     setForm({ nombre: "", categoria: "Sanidad", texto: "", anonimo: false });
     setSending(false);
     setSent(true);

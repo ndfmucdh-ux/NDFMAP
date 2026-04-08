@@ -1,0 +1,26 @@
+{
+  "name": "Ministerio",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Nombre"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Imagen URL"
+    },
+    "href": {
+      "type": "string",
+      "title": "Enlace (Ej: /superkids)"
+    }
+  },
+  "required": [
+    "name",
+    "href"
+  ]
+}
