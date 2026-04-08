@@ -37,6 +37,7 @@ const navLinks = [
   { label: "Casas de Vida", href: "/casas-de-vida" },
   { label: "Sistema de Oración", href: "/oracion" },
   { label: "Testimonios", href: "/testimonios" },
+  { label: "Directorio de Miembros", href: "/directorio" },
   { label: "Nuevos — Onboarding", href: "/onboarding" }]
 },
 { label: "NOTICIAS", href: "/noticias", items: null },
