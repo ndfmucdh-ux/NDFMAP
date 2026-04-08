@@ -1,0 +1,36 @@
+{
+  "name": "TurnoVoluntario",
+  "type": "object",
+  "properties": {
+    "voluntario_email": {
+      "type": "string",
+      "title": "Email del Voluntario"
+    },
+    "area": {
+      "type": "string",
+      "title": "\u00c1rea de Servicio"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha"
+    },
+    "time": {
+      "type": "string",
+      "title": "Hora"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "confirmado",
+        "pendiente",
+        "completado"
+      ],
+      "default": "pendiente"
+    }
+  },
+  "required": [
+    "voluntario_email",
+    "area",
+    "date"
+  ]
+}

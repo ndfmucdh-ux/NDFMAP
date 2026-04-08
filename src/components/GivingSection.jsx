@@ -23,14 +23,12 @@ export default function GivingSection() {
         <p className="font-serif text-white/60 text-[16px] leading-[1.9] mb-10">
           Tu ofrenda es una semilla que transforma vidas, comunidades y naciones. Cada dólar que siembras en NDFM es un paso de fe hacia el propósito de Dios.
         </p>
-        <a
-          href="https://www.paypal.com"
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          onClick={() => { window.location.href = "/donaciones"; }}
           className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-10 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all"
         >
           <Heart size={16} /> Dar Ahora
-        </a>
+        </button>
         <p className="font-sans text-[11px] text-white/25 mt-4">Transacción segura · También puedes dar en persona</p>
       </div>
     </section>

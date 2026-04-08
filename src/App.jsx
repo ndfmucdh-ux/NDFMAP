@@ -34,6 +34,9 @@ import TestimoniosMultimedia from './pages/TestimoniosMultimedia';
 import NotasPage from './pages/NotasPage';
 import PerfilPage from './pages/PerfilPage';
 import ComunidadHub from './pages/ComunidadHub';
+import Noticias from './pages/Noticias';
+import Donaciones from './pages/Donaciones';
+import PanelVoluntarios from './pages/PanelVoluntarios';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -89,6 +92,9 @@ const AuthenticatedApp = () => {
       <Route path="/notas" element={<NotasPage />} />
       <Route path="/perfil" element={<PerfilPage />} />
       <Route path="/comunidad" element={<ComunidadHub />} />
+      <Route path="/noticias" element={<Noticias />} />
+      <Route path="/donaciones" element={<Donaciones />} />
+      <Route path="/panel-voluntarios" element={<PanelVoluntarios />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

@@ -5,13 +5,13 @@ export default function Footer() {
 
   const links = [
     { label: "Inicio", href: "/" },
+    { label: "Noticias", href: "/noticias" },
     { label: "Mensajes", href: "/mensajes-hub" },
     { label: "Ministerios", href: "/ministerios-hub" },
     { label: "Comunidad", href: "/comunidad" },
     { label: "Calendario", href: "/calendario" },
     { label: "En Vivo", href: "/transmision" },
-    { label: "Peticiones", href: "/peticiones" },
-    { label: "Devocionales", href: "/devocionales" },
+    { label: "Donaciones", href: "/donaciones" },
   ];
 
   return (

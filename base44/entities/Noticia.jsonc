@@ -1,0 +1,38 @@
+{
+  "name": "Noticia",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "category": {
+      "type": "string",
+      "title": "Categor\u00eda"
+    },
+    "excerpt": {
+      "type": "string",
+      "title": "Resumen"
+    },
+    "content": {
+      "type": "string",
+      "title": "Contenido"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Imagen URL"
+    },
+    "featured": {
+      "type": "boolean",
+      "title": "Destacada"
+    }
+  },
+  "required": [
+    "title",
+    "content"
+  ]
+}

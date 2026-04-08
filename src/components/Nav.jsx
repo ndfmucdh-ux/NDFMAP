@@ -26,7 +26,8 @@ const navLinks = [
   { label: "Hijas del Rey", href: "/hijas-del-rey" },
   { label: "Hijos del Rey", href: "/hijos-del-rey" },
   { label: "Matrimonios de Influencia", href: "/matrimonios" },
-  { label: "Voluntarios", href: "/voluntarios" }]
+  { label: "Voluntarios", href: "/voluntarios" },
+  { label: "Panel Voluntarios", href: "/panel-voluntarios" }]
 },
 {
   label: "COMUNIDAD",
@@ -37,9 +38,10 @@ const navLinks = [
   { label: "Testimonios", href: "/testimonios" },
   { label: "Nuevos — Onboarding", href: "/onboarding" }]
 },
+{ label: "NOTICIAS", href: "/noticias", items: null },
 { label: "CALENDARIO", href: "/calendario", items: null },
 { label: "EN VIVO", href: "/transmision", items: null },
-{ label: "DAR", href: "/#generosidad", items: null }];
+{ label: "DAR", href: "/donaciones", items: null }];
 
 
 export default function Nav() {
