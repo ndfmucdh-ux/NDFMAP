@@ -1,9 +1,11 @@
 import { useState } from "react";
 
 const TITHE_URL = "https://give.tithe.ly/?formId=cad441dc-fe65-4b80-a519-3404ff3a70ec";
+const AUTOBOOKS_URL = "https://app.autobooks.co/pay/nacion-de-fe-una-casa-de-hijos";
 
 export default function GivingSection() {
   const [showEmbed, setShowEmbed] = useState(false);
+  const [showAutobooks, setShowAutobooks] = useState(false);
 
   return (
     <section id="generosidad" className="relative py-24 px-6 lg:px-20 overflow-hidden">
@@ -29,14 +31,26 @@ export default function GivingSection() {
           Tu generosidad impulsa el reino del Padre en Michigan y más allá.
         </p>
 
-        {!showEmbed ? (
-          <button
-            onClick={() => setShowEmbed(true)}
-            className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[16px] px-12 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all duration-200"
-          >
-            Dar Ahora ❤
-          </button>
-        ) : (
+        {/* Giving method buttons */}
+        {!showEmbed && !showAutobooks && (
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <button
+              onClick={() => setShowEmbed(true)}
+              className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[16px] px-10 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all duration-200"
+            >
+              Dar con Tithe.ly ❤
+            </button>
+            <button
+              onClick={() => setShowAutobooks(true)}
+              className="bg-transparent border-2 border-ndfm-gold text-ndfm-gold font-sans font-bold text-[16px] px-10 py-4 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark hover:scale-[1.03] active:scale-[0.97] transition-all duration-200"
+            >
+              Dar con Autobooks 🏦
+            </button>
+          </div>
+        )}
+
+        {/* Tithe.ly embed */}
+        {showEmbed && (
           <div className="mt-4">
             <div className="relative rounded-3xl overflow-hidden border border-[rgba(209,171,92,0.35)] shadow-[0_0_60px_rgba(209,171,92,0.1)]">
               <div className="h-1 w-full bg-gradient-to-r from-transparent via-ndfm-gold to-transparent" />
@@ -71,6 +85,46 @@ export default function GivingSection() {
             <p className="mt-4 font-sans text-[11px] text-white/30">
               Transacciones seguras procesadas por{" "}
               <span className="text-ndfm-gold/60">Tithe.ly</span>. Tus datos están protegidos.
+            </p>
+          </div>
+        )}
+
+        {/* Autobooks embed */}
+        {showAutobooks && (
+          <div className="mt-4">
+            <div className="relative rounded-3xl overflow-hidden border border-[rgba(209,171,92,0.35)] shadow-[0_0_60px_rgba(209,171,92,0.1)]">
+              <div className="h-1 w-full bg-gradient-to-r from-transparent via-ndfm-gold to-transparent" />
+              <div className="bg-[#1C1916] px-6 py-4 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <img
+                    src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
+                    alt="NDFM"
+                    className="h-8 w-8 rounded-full object-cover"
+                  />
+                  <div>
+                    <p className="font-sans text-[12px] font-bold text-white leading-none">Nación de Fe Michigan</p>
+                    <p className="font-sans text-[10px] text-ndfm-gold/70 leading-none mt-0.5">Dar con Autobooks</p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setShowAutobooks(false)}
+                  className="font-sans text-[11px] text-white/40 hover:text-white transition-colors px-3 py-1 rounded-full border border-white/10 hover:border-white/30"
+                >
+                  ✕ Cerrar
+                </button>
+              </div>
+              <iframe
+                src={AUTOBOOKS_URL}
+                title="Dar a Nación de Fe Michigan - Autobooks"
+                className="w-full bg-white"
+                style={{ height: "700px", border: "none" }}
+                allow="payment"
+              />
+              <div className="h-1 w-full bg-gradient-to-r from-transparent via-ndfm-gold to-transparent" />
+            </div>
+            <p className="mt-4 font-sans text-[11px] text-white/30">
+              Transacciones seguras procesadas por{" "}
+              <span className="text-ndfm-gold/60">Autobooks</span>. Tus datos están protegidos.
             </p>
           </div>
         )}
