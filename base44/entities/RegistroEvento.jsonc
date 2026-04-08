@@ -1,0 +1,29 @@
+{
+  "name": "RegistroEvento",
+  "type": "object",
+  "properties": {
+    "nombre": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "telefono": {
+      "type": "string"
+    },
+    "evento": {
+      "type": "string"
+    },
+    "personas": {
+      "type": "string"
+    },
+    "notas": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "nombre",
+    "email",
+    "evento"
+  ]
+}

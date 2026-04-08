@@ -3,13 +3,15 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState } from "react";
 import { CheckCircle, Send } from "lucide-react";
+import { base44 } from "@/api/base44Client";
 
 export default function RegistroEventos() {
   const [form, setForm] = useState({ nombre: "", email: "", telefono: "", evento: "", personas: "1", notas: "" });
   const [sent, setSent] = useState(false);
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!form.nombre || !form.email || !form.evento) return;
+    await base44.entities.RegistroEvento.create(form);
     setSent(true);
   };
 

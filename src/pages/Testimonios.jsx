@@ -2,7 +2,8 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState } from "react";
-import { Send, Star } from "lucide-react";
+import { Send, Star, Video } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const SAMPLE = [
   { nombre: "María G.", texto: "Dios restauró mi familia completamente. Lo que parecía imposible, Él lo hizo posible.", categoria: "Restauración" },
@@ -34,6 +35,10 @@ export default function Testimonios() {
             <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)" }}>Testimonios</h1>
             <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
             <p className="font-serif text-white/65 text-[17px] leading-relaxed">Historias reales de lo que Dios está haciendo en nuestra comunidad.</p>
+            <Link to="/testimonios-multimedia" className="inline-flex items-center gap-2 mt-6 bg-white/5 border border-white/10 hover:border-ndfm-gold text-white px-6 py-3 rounded-full font-sans font-bold text-[13px] transition-all hover:bg-white/10">
+              <Video size={16} className="text-ndfm-gold" />
+              Ver Testimonios en Video
+            </Link>
           </div>
         </div>
       </div>

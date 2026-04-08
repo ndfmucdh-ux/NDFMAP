@@ -1,10 +1,11 @@
 import { useNavigate } from "react-router-dom";
-import { Calendar, Play, BookOpen, Heart, Download, MessageCircle, Users, Edit3 } from "lucide-react";
+import { Calendar, Play, BookOpen, Heart, Download, MessageCircle, Users, Edit3, ClipboardCheck } from "lucide-react";
 
 const ITEMS = [
   { icon: MessageCircle, label: "Mensajes", href: "/mensajes-hub" },
   { icon: Users, label: "Ministerios", href: "/ministerios-hub" },
   { icon: Calendar, label: "Eventos", href: "/calendario" },
+  { icon: ClipboardCheck, label: "Check-in", href: "/asistencia" },
   { icon: Play, label: "En Vivo", href: "/transmision" },
   { icon: BookOpen, label: "Devocionales", href: "/devocionales" },
   { icon: Heart, label: "Oración", href: "/oracion" },

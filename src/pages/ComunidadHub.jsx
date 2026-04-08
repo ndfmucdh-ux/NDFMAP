@@ -2,12 +2,13 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { Link } from "react-router-dom";
-import { Home, Heart, Star, Users } from "lucide-react";
+import { Home, Heart, Star, Users, Video } from "lucide-react";
 
 const SECTIONS = [
   { icon: Home, label: "Casas de Vida", desc: "Grupos pequeños que se reúnen en hogares para crecer en comunidad.", href: "/casas-de-vida", color: "from-amber-900/40 to-amber-700/10", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80" },
   { icon: Heart, label: "Sistema de Oración", desc: "Únete a la red de intercesión de NDFM y presenta tus peticiones.", href: "/oracion", color: "from-rose-900/40 to-rose-700/10", image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80" },
-  { icon: Star, label: "Testimonios", desc: "Lee y comparte historias de lo que Dios está haciendo en nuestra comunidad.", href: "/testimonios", color: "from-yellow-900/40 to-yellow-700/10", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80" },
+  { icon: Star, label: "Testimonios Escritos", desc: "Lee y comparte historias de lo que Dios está haciendo en nuestra comunidad.", href: "/testimonios", color: "from-yellow-900/40 to-yellow-700/10", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80" },
+  { icon: Video, label: "Testimonios Multimedia", desc: "Muro de testimonios en video con historias reales de transformación.", href: "/testimonios-multimedia", color: "from-purple-900/40 to-purple-700/10", image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=700&q=80" },
   { icon: Users, label: "Nuevos — Onboarding", desc: "¿Eres nuevo en NDFM? Conoce los pasos para conectarte a la familia.", href: "/onboarding", color: "from-blue-900/40 to-blue-700/10", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=80" },
 ];
 
