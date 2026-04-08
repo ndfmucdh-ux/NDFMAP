@@ -27,10 +27,16 @@ export default function Donaciones() {
               <CreditCard size={28} className="text-ndfm-gold" />
             </div>
             <h2 className="font-serif font-bold text-white text-[22px] mb-3">Dar en Línea</h2>
-            <p className="font-serif text-white/55 text-[15px] mb-8 leading-relaxed">Puedes realizar tu donación de forma segura a través de tarjeta de crédito, débito o PayPal.</p>
-            <a href="https://www.paypal.com" target="_blank" rel="noopener noreferrer" className="w-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all flex items-center justify-center gap-2">
-              <Heart size={16} /> Donar Ahora
-            </a>
+            <p className="font-serif text-white/55 text-[15px] mb-8 leading-relaxed">Puedes realizar tu aportación de forma segura a través de nuestras plataformas verificadas.</p>
+            
+            <div className="w-full space-y-4">
+              <a href="https://app.autobooks.co/pay/nacion-de-fe-una-casa-de-hijos" target="_blank" rel="noopener noreferrer" className="w-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all flex items-center justify-center gap-2">
+                <Heart size={16} /> Dar a través de Autobooks
+              </a>
+              <a href="https://give.tithe.ly/?formId=cad441dc-fe65-4b80-a519-3404ff3a70ec" target="_blank" rel="noopener noreferrer" className="w-full bg-white/5 border border-[rgba(209,171,92,0.3)] text-ndfm-gold font-sans font-bold text-[14px] px-8 py-4 rounded-full hover:bg-[rgba(209,171,92,0.1)] transition-all flex items-center justify-center gap-2">
+                <CreditCard size={16} /> Dar a través de Tithe.ly
+              </a>
+            </div>
           </div>
 
           {/* Other Methods */}
@@ -62,6 +68,18 @@ export default function Donaciones() {
                 </ul>
               </div>
             </div>
+
+            {/* Prayer Panel Banner */}
+            <a href="/oracion" target="_blank" rel="noopener noreferrer" className="block bg-ndfm-gold/10 border border-[rgba(209,171,92,0.3)] rounded-2xl p-6 flex items-start gap-5 hover:bg-ndfm-gold/15 transition-all cursor-pointer text-left">
+              <div className="w-12 h-12 rounded-full bg-ndfm-gold/20 flex items-center justify-center flex-shrink-0">
+                <Heart size={20} className="text-ndfm-gold" />
+              </div>
+              <div>
+                <h3 className="font-serif font-bold text-white text-[18px] mb-1">Panel de Oración Interactiva</h3>
+                <p className="font-sans text-[13px] text-white/60 mb-2">Únete a nuestra red de intercesión. Deja tu petición y oremos juntos como familia.</p>
+                <span className="font-sans text-[12px] font-bold text-ndfm-gold">Ingresar al panel →</span>
+              </div>
+            </a>
           </div>
         </div>
 
