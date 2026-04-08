@@ -21,14 +21,11 @@ const STATIC_EVENTS = [
 ];
 
 const CATEGORIES = ["Todos", "Adoración", "Jóvenes", "Familia", "Celebración", "Discipulado", "Matrimonios", "General"];
-
-const ADMIN_CODE = "NDFM2026ADMIN";
-
 const EMPTY_FORM = { title: "", description: "", date: "", time: "", location: "", category: "General", image_url: "", featured: false };
 
 export default function CalendarioEventos() {
   const isAdmin = localStorage.getItem("ndfm_isAdmin") === "true";
-  const [view, setView] = useState("tiles"); // "tiles" | "calendar"
+  const [view, setView] = useState("tiles");
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [entityEvents, setEntityEvents] = useState([]);
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -50,9 +47,7 @@ export default function CalendarioEventos() {
   }, []);
 
   const allEvents = [...entityEvents, ...STATIC_EVENTS];
-
   const filtered = activeCategory === "Todos" ? allEvents : allEvents.filter(e => e.category === activeCategory);
-  const featuredEvents = STATIC_EVENTS.filter(e => e.featured);
 
   const handleSave = async () => {
     if (!formData.title || !formData.date) return;
@@ -64,11 +59,10 @@ export default function CalendarioEventos() {
     setSaving(false);
   };
 
-  // Calendar grid
   const monthStart = startOfMonth(currentDate);
   const monthEnd = endOfMonth(currentDate);
   const days = eachDayOfInterval({ start: monthStart, end: monthEnd });
-  const startPad = getDay(monthStart); // 0=Sun
+  const startPad = getDay(monthStart);
   const monthLabel = `${ES_MONTHS[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
 
   const getEventsForDay = (day) => allEvents.filter(ev => {
@@ -81,7 +75,6 @@ export default function CalendarioEventos() {
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
 
-      {/* Hero */}
       <div className="relative pt-[72px]">
         <div className="relative bg-[#1C1916] py-20 px-6 lg:px-20 overflow-hidden">
           <div className="absolute inset-0 opacity-10">
@@ -99,7 +92,6 @@ export default function CalendarioEventos() {
         </div>
       </div>
 
-      {/* View toggle + Admin + Filter */}
       <div className="bg-ndfm-dark py-6 px-6 lg:px-20 border-b border-white/5 sticky top-[72px] z-30">
         <div className="max-w-[1200px] mx-auto">
           <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
@@ -129,7 +121,6 @@ export default function CalendarioEventos() {
         </div>
       </div>
 
-      {/* TILES VIEW */}
       {view === "tiles" && (
         <div ref={ref} className="py-16 px-6 lg:px-20">
           <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -143,15 +134,15 @@ export default function CalendarioEventos() {
                 <div className="p-5 flex gap-4 items-start">
                   <div className="flex-shrink-0 text-center w-14">
                     <span className="block font-sans font-black text-ndfm-gold text-[26px] leading-none">
-                      {ev.date ? parseISO(ev.date).getDate() : (ev.day || "—")}
+                      {ev.date ? parseISO(ev.date).getDate() : "—"}
                     </span>
                     <span className="font-sans text-[10px] font-bold tracking-wider text-white/40 uppercase">
-                      {ev.date ? ES_MONTHS_SHORT[parseISO(ev.date).getMonth()] : (ev.month || "")}
+                      {ev.date ? ES_MONTHS_SHORT[parseISO(ev.date).getMonth()] : ""}
                     </span>
                   </div>
                   <div className="flex-1">
                     <h4 className="font-serif font-bold text-white text-[16px] mb-1">{ev.title}</h4>
-                    <p className="font-sans text-[12px] text-white/50 mb-2">{ev.time} {ev.location ? `· ${ev.location}` : ""}</p>
+                    <p className="font-sans text-[12px] text-white/50 mb-2">{ev.time}{ev.location ? ` · ${ev.location}` : ""}</p>
                     <p className="font-serif text-white/55 text-[13px] leading-relaxed mb-3 line-clamp-2">{ev.description}</p>
                     <a href="/registro-eventos" className="font-sans text-[12px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">Registrarme →</a>
                   </div>
@@ -168,11 +159,9 @@ export default function CalendarioEventos() {
         </div>
       )}
 
-      {/* CALENDAR VIEW */}
       {view === "calendar" && (
         <div className="py-12 px-6 lg:px-20">
           <div className="max-w-[1000px] mx-auto">
-            {/* Month nav */}
             <div className="flex items-center justify-between mb-8">
               <button onClick={() => setCurrentDate(subMonths(currentDate, 1))} className="p-2 rounded-full border border-white/15 hover:border-ndfm-gold text-white/60 hover:text-ndfm-gold transition-all">
                 <ChevronLeft size={18} />
@@ -183,20 +172,16 @@ export default function CalendarioEventos() {
               </button>
             </div>
 
-            {/* Day headers */}
             <div className="grid grid-cols-7 mb-2">
               {ES_DAYS.map(d => (
                 <div key={d} className="text-center font-sans text-[11px] font-bold text-white/35 uppercase tracking-wider py-2">{d}</div>
               ))}
             </div>
 
-            {/* Calendar grid */}
             <div className="grid grid-cols-7 gap-1">
-              {/* Empty pads */}
               {Array.from({ length: startPad }).map((_, i) => (
                 <div key={`pad-${i}`} className="aspect-square" />
               ))}
-              {/* Days */}
               {days.map(day => {
                 const dayEvts = getEventsForDay(day);
                 const isSelected = selectedDay && isSameDay(day, selectedDay);
@@ -221,17 +206,11 @@ export default function CalendarioEventos() {
                         ))}
                       </div>
                     )}
-                    {isAdmin && (
-                      <div className="absolute top-0.5 right-0.5 opacity-0 group-hover:opacity-100">
-                        <Plus size={10} className="text-white/30" />
-                      </div>
-                    )}
                   </button>
                 );
               })}
             </div>
 
-            {/* Selected day events */}
             {selectedDay && (
               <div className="mt-8 bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl p-6">
                 <div className="flex items-center justify-between mb-4">
@@ -245,7 +224,7 @@ export default function CalendarioEventos() {
                   )}
                 </div>
                 {dayEvents.length === 0 ? (
-                  <p className="font-serif text-white/40 text-[14px]">No hay eventos en este día.{isAdmin ? " Haz clic en + Agregar para crear uno." : ""}</p>
+                  <p className="font-serif text-white/40 text-[14px]">No hay eventos en este día.</p>
                 ) : (
                   <div className="space-y-3">
                     {dayEvents.map(ev => (
@@ -253,7 +232,7 @@ export default function CalendarioEventos() {
                         <span className="font-sans text-[10px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-2 py-1 rounded-full whitespace-nowrap">{ev.category}</span>
                         <div>
                           <p className="font-serif font-bold text-white text-[15px]">{ev.title}</p>
-                          {ev.time && <p className="font-sans text-[12px] text-white/50">{ev.time} {ev.location ? `· ${ev.location}` : ""}</p>}
+                          {ev.time && <p className="font-sans text-[12px] text-white/50">{ev.time}{ev.location ? ` · ${ev.location}` : ""}</p>}
                         </div>
                       </div>
                     ))}
@@ -265,7 +244,6 @@ export default function CalendarioEventos() {
         </div>
       )}
 
-      {/* Admin Add Event Modal */}
       {showForm && (
         <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6" onClick={() => setShowForm(false)}>
           <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[560px] w-full shadow-2xl max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
