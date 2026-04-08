@@ -30,45 +30,23 @@ export default function Donaciones() {
             <p className="font-serif text-white/55 text-[15px] mb-8 leading-relaxed">Puedes realizar tu aportación de forma segura a través de nuestras plataformas verificadas.</p>
             
             <div className="w-full space-y-4">
-              <a href="https://app.autobooks.co/pay/nacion-de-fe-una-casa-de-hijos" target="_blank" rel="noopener noreferrer" className="w-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all flex items-center justify-center gap-2">
-                <Heart size={16} /> Dar a través de Autobooks
+              <a href="https://app.autobooks.co/pay/nacion-de-fe-una-casa-de-hijos" target="_blank" rel="noopener noreferrer" className="w-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all flex items-center justify-center gap-3">
+                <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b97d02512_uuid873CAAE0-C908-4CAA-8513-11EA4C50DBF9code001library1type1mode1loctruecaptrue.jpeg" alt="Mercantile Bank" className="h-5 rounded-sm object-contain" />
+                Dar a través de Autobooks
               </a>
-              <a href="https://give.tithe.ly/?formId=cad441dc-fe65-4b80-a519-3404ff3a70ec" target="_blank" rel="noopener noreferrer" className="w-full bg-white/5 border border-[rgba(209,171,92,0.3)] text-ndfm-gold font-sans font-bold text-[14px] px-8 py-4 rounded-full hover:bg-[rgba(209,171,92,0.1)] transition-all flex items-center justify-center gap-2">
-                <CreditCard size={16} /> Dar a través de Tithe.ly
+              <a href="https://give.tithe.ly/?formId=cad441dc-fe65-4b80-a519-3404ff3a70ec" target="_blank" rel="noopener noreferrer" className="w-full bg-white/5 border border-[rgba(209,171,92,0.3)] text-ndfm-gold font-sans font-bold text-[14px] px-8 py-4 rounded-full hover:bg-[rgba(209,171,92,0.1)] transition-all flex items-center justify-center gap-3">
+                <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/c4a13389b_uuid9DB66BB1-2E32-4F56-8CAA-C780AFD4164Acode001library1type1mode1loctruecaptrue.jpg" alt="Tithe.ly" className="h-5 rounded-sm object-contain" />
+                Dar a través de Tithe.ly
+              </a>
+              <a href="https://cash.app/$NDFMUCDH" target="_blank" rel="noopener noreferrer" className="w-full bg-white/5 border border-[rgba(209,171,92,0.3)] text-ndfm-gold font-sans font-bold text-[14px] px-8 py-4 rounded-full hover:bg-[rgba(209,171,92,0.1)] transition-all flex items-center justify-center gap-3">
+                <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/4ba43275c_Image6.jpg" alt="Cash App" className="h-5 rounded-sm object-contain" />
+                Dar a través de Cash App
               </a>
             </div>
           </div>
 
           {/* Other Methods */}
           <div className="space-y-6">
-            <div className="bg-[#1C1916] border border-white/10 rounded-2xl p-6 flex items-start gap-5">
-              <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center flex-shrink-0">
-                <Smartphone size={20} className="text-white/70" />
-              </div>
-              <div>
-                <h3 className="font-serif font-bold text-white text-[18px] mb-1">Zelle / CashApp</h3>
-                <p className="font-sans text-[13px] text-white/50 mb-2">Envía tu donación directamente usando nuestro correo oficial:</p>
-                <div className="bg-ndfm-dark border border-white/5 rounded-lg px-4 py-2 font-sans font-mono text-[14px] text-ndfm-gold select-all">
-                  dar@naciondefe.org
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-[#1C1916] border border-white/10 rounded-2xl p-6 flex items-start gap-5">
-              <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center flex-shrink-0">
-                <Building size={20} className="text-white/70" />
-              </div>
-              <div>
-                <h3 className="font-serif font-bold text-white text-[18px] mb-1">Transferencia Bancaria</h3>
-                <p className="font-sans text-[13px] text-white/50 mb-3">Puedes realizar una transferencia directa a nuestras cuentas:</p>
-                <ul className="space-y-2 font-sans text-[12px] text-white/70">
-                  <li><span className="text-white/40">Banco:</span> Bank of America</li>
-                  <li><span className="text-white/40">Cuenta:</span> 1234567890</li>
-                  <li><span className="text-white/40">Ruta:</span> 098765432</li>
-                </ul>
-              </div>
-            </div>
-
             {/* Prayer Panel Banner */}
             <a href="/oracion" target="_blank" rel="noopener noreferrer" className="block bg-ndfm-gold/10 border border-[rgba(209,171,92,0.3)] rounded-2xl p-6 flex items-start gap-5 hover:bg-ndfm-gold/15 transition-all cursor-pointer text-left">
               <div className="w-12 h-12 rounded-full bg-ndfm-gold/20 flex items-center justify-center flex-shrink-0">
