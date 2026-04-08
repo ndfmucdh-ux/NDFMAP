@@ -5,7 +5,11 @@ import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, Plus, X, Calendar } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay, addMonths, subMonths, isSameDay, parseISO, isToday } from "date-fns";
-import { es } from "date-fns/locale";
+
+const ES_MONTHS = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const ES_MONTHS_SHORT = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
+const ES_DAYS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+const ES_WEEKDAYS_LONG = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 
 const STATIC_EVENTS = [
   { id: "s1", title: "Noche de Adoración", category: "Adoración", date: "2026-04-12", time: "7:00 PM", location: "Santuario Principal", description: "Una noche especial de alabanza y adoración para toda la familia.", image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80", featured: true },
@@ -65,7 +69,7 @@ export default function CalendarioEventos() {
   const monthEnd = endOfMonth(currentDate);
   const days = eachDayOfInterval({ start: monthStart, end: monthEnd });
   const startPad = getDay(monthStart); // 0=Sun
-  const monthLabel = format(currentDate, "MMMM yyyy", { locale: es });
+  const monthLabel = `${ES_MONTHS[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
 
   const getEventsForDay = (day) => allEvents.filter(ev => {
     try { return isSameDay(parseISO(ev.date), day); } catch { return false; }
@@ -139,10 +143,10 @@ export default function CalendarioEventos() {
                 <div className="p-5 flex gap-4 items-start">
                   <div className="flex-shrink-0 text-center w-14">
                     <span className="block font-sans font-black text-ndfm-gold text-[26px] leading-none">
-                      {ev.date ? format(parseISO(ev.date), "d") : (ev.day || "—")}
+                      {ev.date ? parseISO(ev.date).getDate() : (ev.day || "—")}
                     </span>
                     <span className="font-sans text-[10px] font-bold tracking-wider text-white/40 uppercase">
-                      {ev.date ? format(parseISO(ev.date), "MMM", { locale: es }) : (ev.month || "")}
+                      {ev.date ? ES_MONTHS_SHORT[parseISO(ev.date).getMonth()] : (ev.month || "")}
                     </span>
                   </div>
                   <div className="flex-1">
@@ -181,7 +185,7 @@ export default function CalendarioEventos() {
 
             {/* Day headers */}
             <div className="grid grid-cols-7 mb-2">
-              {["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"].map(d => (
+              {ES_DAYS.map(d => (
                 <div key={d} className="text-center font-sans text-[11px] font-bold text-white/35 uppercase tracking-wider py-2">{d}</div>
               ))}
             </div>
@@ -232,7 +236,7 @@ export default function CalendarioEventos() {
               <div className="mt-8 bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl p-6">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-serif font-bold text-white text-[18px]">
-                    {format(selectedDay, "EEEE, d 'de' MMMM", { locale: es })}
+                    {`${ES_WEEKDAYS_LONG[selectedDay.getDay()]}, ${selectedDay.getDate()} de ${ES_MONTHS[selectedDay.getMonth()]}`}
                   </h3>
                   {isAdmin && (
                     <button onClick={() => { setFormData({ ...EMPTY_FORM, date: format(selectedDay, "yyyy-MM-dd") }); setShowForm(true); }} className="flex items-center gap-1.5 font-sans text-[12px] font-semibold text-ndfm-gold border border-[rgba(209,171,92,0.4)] px-4 py-2 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark transition-all">
