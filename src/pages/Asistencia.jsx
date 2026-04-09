@@ -4,11 +4,13 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import { CalendarCheck, Shield } from "lucide-react";
+import { CalendarCheck, Shield, QrCode } from "lucide-react";
+import QRScanner from "../components/QRScanner";
 
 export default function Asistencia() {
   const { user } = useAuth();
   const [eventos, setEventos] = useState([]);
+  const [scanningEvent, setScanningEvent] = useState(null);
   const [asistencia, setAsistencia] = useState([]);
   const [saving, setSaving] = useState(false);
 
@@ -36,6 +38,36 @@ export default function Asistencia() {
     } catch(e) {}
     
     setSaving(false);
+  };
+
+  const handleScan = async (email) => {
+    const currentEvent = scanningEvent;
+    setScanningEvent(null);
+    
+    if (!email || !email.includes('@')) {
+      alert('Código QR inválido.');
+      return;
+    }
+    
+    try {
+      const users = await base44.entities.User.filter({ email });
+      if (users.length > 0) {
+         const scannedUser = users[0];
+         await base44.entities.Asistencia.create({
+           user_name: scannedUser.full_name,
+           user_email: scannedUser.email,
+           event_name: currentEvent.title,
+           date: new Date().toISOString().split('T')[0],
+           status: "presente"
+         });
+         alert(`✅ Asistencia registrada exitosamente para ${scannedUser.full_name}`);
+      } else {
+        alert('Usuario no encontrado en la base de datos.');
+      }
+    } catch (e) {
+      console.error(e);
+      alert('Error al registrar asistencia. Verifica que tienes permisos de administrador.');
+    }
   };
 
   if (!user) {
@@ -69,6 +101,7 @@ export default function Asistencia() {
         </div>
         
         <div className="space-y-6">
+          {scanningEvent && <QRScanner onScan={handleScan} onClose={() => setScanningEvent(null)} />}
           <h2 className="font-serif font-bold text-white text-[20px]">Próximos y Recientes Eventos</h2>
           <div className="grid md:grid-cols-2 gap-4">
             {eventos.map(e => {
@@ -86,6 +119,11 @@ export default function Asistencia() {
                   ) : (
                     <button onClick={() => registrar(e)} disabled={saving} className="bg-ndfm-gold/10 hover:bg-ndfm-gold text-ndfm-gold hover:text-ndfm-dark border border-ndfm-gold/30 font-sans font-bold text-[12px] px-4 py-2 rounded-xl text-center transition-all disabled:opacity-50">
                       Registrar Asistencia
+                    </button>
+                  )}
+                  {user.role === 'admin' && (
+                    <button onClick={() => setScanningEvent(e)} className="mt-2 flex justify-center items-center gap-2 bg-white/5 hover:bg-white/10 text-white border border-white/10 font-sans font-bold text-[12px] px-4 py-2 rounded-xl text-center transition-all">
+                      <QrCode size={14} /> Escanear QR (Admin)
                     </button>
                   )}
                 </div>

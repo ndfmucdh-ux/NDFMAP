@@ -67,6 +67,19 @@ export default function PerfilPage() {
                 <Award size={16} className="text-ndfm-gold" />
               </div>
             </div>
+
+            {/* QR Code Section */}
+            <div className="bg-ndfm-dark/50 border border-white/5 rounded-2xl p-6 mb-8 text-center">
+              <h3 className="font-serif font-bold text-white text-[16px] mb-2">Pase Rápido de Miembro</h3>
+              <p className="font-sans text-[12px] text-white/50 mb-4">Usa este código QR para registrar tu asistencia rápida en eventos y reuniones.</p>
+              <div className="inline-block p-3 bg-white rounded-xl shadow-lg hover:scale-105 transition-transform">
+                <img 
+                  src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(user.email)}`} 
+                  alt="Tu Código QR de Miembro"
+                  className="w-[120px] h-[120px] mix-blend-multiply"
+                />
+              </div>
+            </div>
             
             <h2 className="font-serif font-black text-white text-[28px] text-center mb-1">{user.full_name}</h2>
             <div className="flex items-center justify-center gap-2 text-white/50 font-sans text-[13px] mb-4">
