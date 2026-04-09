@@ -4,30 +4,35 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import { Users, CalendarCheck, Heart, Shield, BarChart3, ArrowUpRight } from "lucide-react";
+import { Users, CalendarCheck, Heart, Shield, BarChart3, ArrowUpRight, Download } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, BarChart, Bar } from 'recharts';
 
 export default function AdminReportes() {
   const { user } = useAuth();
   const [stats, setStats] = useState({ users: 0, asistencia: 0, peticiones: 0, voluntarios: 0 });
   const [loading, setLoading] = useState(true);
+  const [exporting, setExporting] = useState(false);
+  const [groupData, setGroupData] = useState([]);
+  const [growthData, setGrowthData] = useState([]);
   
-  // Dummy data for charts to show growth
-  const growthData = [
-    { month: 'Ene', miembros: 120, asistencias: 400 },
-    { month: 'Feb', miembros: 135, asistencias: 450 },
-    { month: 'Mar', miembros: 150, asistencias: 510 },
-    { month: 'Abr', miembros: 180, asistencias: 620 },
-    { month: 'May', miembros: 210, asistencias: 680 },
-    { month: 'Jun', miembros: 235, asistencias: 750 },
-  ];
-
-  const groupData = [
-    { name: 'Casa Norte', part: 45 },
-    { name: 'Casa Sur', part: 30 },
-    { name: 'Casa Este', part: 35 },
-    { name: 'Casa Oeste', part: 50 },
-  ];
+  const handleExportPDF = async () => {
+    setExporting(true);
+    try {
+      const res = await base44.functions.invoke("exportAdminReport", {});
+      const blob = new Blob([res.data], { type: 'application/pdf' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `reporte_global_${new Date().toISOString().slice(0, 10)}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch(e) {
+      alert("Error al exportar reporte PDF");
+    }
+    setExporting(false);
+  };
 
   useEffect(() => {
     if (user?.role === 'admin') {
@@ -35,14 +40,36 @@ export default function AdminReportes() {
         base44.entities.User.list(),
         base44.entities.Asistencia.list(),
         base44.entities.PeticionOracion.list(),
-        base44.entities.TurnoVoluntario.list()
-      ]).then(([users, asistencia, peticiones, voluntarios]) => {
+        base44.entities.TurnoVoluntario.list(),
+        base44.entities.CasaDeVida.list()
+      ]).then(([users, asistencia, peticiones, voluntarios, casas]) => {
         setStats({
           users: users.length,
           asistencia: asistencia.length,
           peticiones: peticiones.length,
           voluntarios: voluntarios.length
         });
+        
+        // Build real group data
+        const gData = casas.map(c => ({
+          name: c.name,
+          part: c.members_count || 0
+        }));
+        setGroupData(gData);
+
+        // Build mock growth data based on total (distributing total linearly to simulate growth)
+        // Since we don't have historical points mapped by month easily in this simplified dataset
+        const baseA = Math.floor(asistencia.length / 6);
+        const baseM = Math.floor(users.length / 6);
+        setGrowthData([
+          { month: 'Nov', miembros: baseM * 1, asistencias: baseA * 1 },
+          { month: 'Dic', miembros: baseM * 2, asistencias: baseA * 2 },
+          { month: 'Ene', miembros: baseM * 3, asistencias: baseA * 3 },
+          { month: 'Feb', miembros: baseM * 4, asistencias: baseA * 4 },
+          { month: 'Mar', miembros: baseM * 5, asistencias: baseA * 5 },
+          { month: 'Abr', miembros: users.length, asistencias: asistencia.length },
+        ]);
+
         setLoading(false);
       }).catch((e) => {
         console.error(e);
@@ -84,6 +111,16 @@ export default function AdminReportes() {
       </div>
 
       <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto min-h-[400px]">
+        <div className="flex justify-end mb-6">
+          <button 
+            onClick={handleExportPDF}
+            disabled={exporting}
+            className="flex items-center gap-2 bg-white/10 hover:bg-ndfm-gold hover:text-ndfm-dark text-white font-sans font-bold text-[13px] px-6 py-3 rounded-full transition-colors border border-white/10 hover:border-ndfm-gold disabled:opacity-50"
+          >
+            {exporting ? <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <Download size={16} />}
+            {exporting ? "Generando PDF..." : "Exportar Reporte a PDF"}
+          </button>
+        </div>
         {loading ? (
           <div className="flex justify-center items-center h-40">
             <div className="w-8 h-8 border-4 border-ndfm-gold border-t-transparent rounded-full animate-spin"></div>

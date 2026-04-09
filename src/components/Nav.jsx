@@ -179,11 +179,7 @@ export default function Nav() {
 
         {/* Right */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <div className="relative flex items-center justify-center mr-1 sm:mr-2 opacity-80 hover:opacity-100 transition-opacity overflow-hidden" style={{ minWidth: '30px', minHeight: '30px' }}>
-            <Globe size={18} className="text-white/80 absolute pointer-events-none" />
-            {/* Hacemos que el elemento de Google Translate ocupe el mismo espacio y sea transparente para atrapar los clics */}
-            <div id="google_translate_element" className="opacity-0 z-10 w-full h-full cursor-pointer" style={{ transform: 'scale(2)', transformOrigin: 'center' }} />
-          </div>
+          <div id="google_translate_element" className="mr-1 sm:mr-2 opacity-80 hover:opacity-100 transition-opacity" />
           <button 
             onClick={() => navigate('/notificaciones')}
             className="p-2 text-white/70 hover:text-ndfm-gold transition-colors relative"

@@ -1,0 +1,38 @@
+{
+  "name": "Donacion",
+  "type": "object",
+  "properties": {
+    "user_name": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "date": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "project_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completada",
+        "pendiente"
+      ],
+      "default": "completada"
+    }
+  },
+  "required": [
+    "user_name",
+    "user_email",
+    "amount",
+    "date"
+  ]
+}

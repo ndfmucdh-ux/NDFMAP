@@ -4,6 +4,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { base44 } from "@/api/base44Client";
 import { motion, AnimatePresence } from "framer-motion";
 
 const VERSIONS = [
@@ -305,7 +306,7 @@ export default function BibliaPage() {
               )}
 
               {/* Navigation Footer */}
-              <div className="mt-16 pt-8 border-t border-[#E0D6C2]/50 flex items-center justify-between max-w-[800px] mx-auto">
+              <div className="mt-16 pt-8 border-t border-[#E0D6C2]/50 flex items-center justify-between max-w-[800px] mx-auto flex-wrap gap-4">
                 <button 
                   disabled={chapter === 1 || loading}
                   onClick={() => { setChapter(c => Math.max(1, c - 1)); setVerses([]); window.scrollTo({ top: 300, behavior: 'smooth' }); }}
@@ -313,10 +314,37 @@ export default function BibliaPage() {
                 >
                   <ChevronRight size={18} className="rotate-180" /> <span className="hidden sm:inline">Anterior</span>
                 </button>
-                <div className="flex items-center gap-2 text-[#A09B92]">
-                  <Info size={16} />
-                  <span className="font-serif italic text-[12px] md:text-[14px]">Selecciona un versículo para interactuar</span>
+                
+                <div className="flex flex-col items-center gap-2">
+                  <div className="flex items-center gap-2 text-[#A09B92] mb-1">
+                    <Info size={16} />
+                    <span className="font-serif italic text-[12px] md:text-[14px]">Selecciona un versículo para interactuar</span>
+                  </div>
+                  <button 
+                    onClick={async () => {
+                      try {
+                        const me = await base44.auth.me();
+                        if (me) {
+                          await base44.auth.updateMe({ points: (me.points || 0) + 5 });
+                          alert("¡Capítulo completado! Has ganado 5 Puntos de Fe. 🌱");
+                        } else {
+                          alert("¡Capítulo completado! Inicia sesión para ganar puntos de fe por tu lectura.");
+                        }
+                        if (chapter < book.chapters) {
+                          setChapter(c => Math.min(book.chapters, c + 1));
+                          setVerses([]);
+                          window.scrollTo({ top: 300, behavior: 'smooth' });
+                        }
+                      } catch (e) {
+                        alert("Error al registrar lectura.");
+                      }
+                    }}
+                    className="font-sans font-bold text-[11px] uppercase tracking-wider bg-[#D1AB5C]/10 text-[#A6801C] border border-[#D1AB5C]/30 px-5 py-2.5 rounded-full hover:bg-[#D1AB5C] hover:text-white transition-colors flex items-center gap-2"
+                  >
+                    <CheckCircle2 size={16} /> Marcar como Leído (+5 Pts)
+                  </button>
                 </div>
+
                 <button 
                   disabled={chapter === book.chapters || loading}
                   onClick={() => { setChapter(c => Math.min(book.chapters, c + 1)); setVerses([]); window.scrollTo({ top: 300, behavior: 'smooth' }); }}

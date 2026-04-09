@@ -67,7 +67,14 @@ export default function Mentoria() {
         goals: form.goals,
         status: "pendiente"
       });
-      alert("Solicitud de mentoría enviada con éxito.");
+      
+      // Ganar puntos
+      const me = await base44.auth.me();
+      if (me) {
+        await base44.auth.updateMe({ points: (me.points || 0) + 50 }); // 50 pts por solicitar mentoria
+      }
+
+      alert("Solicitud de mentoría enviada con éxito. ¡Ganaste 50 Puntos de Fe!");
       setForm({ area: "Crecimiento Espiritual", goals: "" });
       loadData();
     } catch(e) { alert("Error al enviar solicitud."); }
