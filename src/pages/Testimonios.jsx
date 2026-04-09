@@ -41,7 +41,7 @@ export default function Testimonios() {
       });
       setForm({ nombre: "", categoria: "General", texto: "" });
       setSent(true);
-      setTimeout(() => setSent(false), 3000);
+      setTimeout(() => setSent(false), 6000);
       loadData();
     } catch (e) {
       alert("Error al enviar el testimonio");
@@ -86,8 +86,9 @@ export default function Testimonios() {
           <div className="space-y-4">
             <input value={form.nombre} onChange={e => setForm({...form, nombre: e.target.value})} placeholder="Tu nombre *" className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
             <textarea value={form.texto} onChange={e => setForm({...form, texto: e.target.value})} placeholder="Cuenta lo que Dios hizo en tu vida *" rows={4} className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all resize-none" />
-            <button onClick={handleSubmit} disabled={!form.texto || !form.nombre} className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-8 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-40">
-              <Send size={14} /> {sent ? "¡Gracias!" : "Compartir"}
+            {sent && <p className="font-sans text-[12px] text-ndfm-gold mt-2 font-bold mb-3">¡Gracias! Tu testimonio ha sido enviado y está pendiente de revisión pastoral para ser publicado.</p>}
+            <button onClick={handleSubmit} disabled={!form.texto || !form.nombre || sent} className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-8 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-40">
+              <Send size={14} /> {sent ? "Enviado" : "Compartir"}
             </button>
           </div>
         </div>

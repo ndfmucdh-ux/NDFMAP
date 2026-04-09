@@ -6,12 +6,12 @@ import { Play, Clock, Search, X, Plus, Trash2, QrCode } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 
-const CATEGORIES = ["Todos", "Identidad", "Reino", "Paternidad", "Comunidad"];
-
 export default function BlogPredicaciones() {
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin';
   const [sermons, setSermons] = useState([]);
+  const [preachers, setPreachers] = useState([]);
+  const [categories, setCategories] = useState(["Todos", "Identidad", "Reino", "Paternidad", "Comunidad"]);
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [searchQuery, setSearchQuery] = useState("");
   const [visible, setVisible] = useState(false);
@@ -24,8 +24,18 @@ export default function BlogPredicaciones() {
 
   const loadData = async () => {
     try {
-      const data = await base44.entities.Sermon.list("-created_date", 100);
-      setSermons(data);
+      const [sermonsData, preachersData] = await Promise.all([
+        base44.entities.Sermon.list("-created_date", 100),
+        base44.entities.Predicador.list()
+      ]);
+      setSermons(sermonsData);
+      setPreachers(preachersData);
+      
+      const dynamicCategories = new Set(["Todos", "Identidad", "Reino", "Paternidad", "Comunidad"]);
+      sermonsData.forEach(s => {
+        if (s.category) dynamicCategories.add(s.category);
+      });
+      setCategories(Array.from(dynamicCategories));
     } catch(e) {}
   };
 
@@ -152,7 +162,7 @@ export default function BlogPredicaciones() {
           </div>
           {/* Category filter */}
           <div className="flex gap-2 flex-wrap">
-            {CATEGORIES.map(cat => (
+            {categories.map(cat => (
               <button key={cat} onClick={() => setActiveCategory(cat)} className={`font-sans text-[11px] font-semibold px-4 py-2 rounded-full border transition-all duration-200 ${cat === activeCategory ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "text-white/55 border-white/20 hover:border-white/40"}`}>
                 {cat}
               </button>
@@ -229,16 +239,24 @@ export default function BlogPredicaciones() {
             <div className="space-y-4">
               <input value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} placeholder="Título *" className="w-full px-4 py-3 font-serif text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
               <div className="grid grid-cols-2 gap-4">
-                <input value={formData.speaker} onChange={e => setFormData({...formData, speaker: e.target.value})} placeholder="Predicador *" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                <div className="relative w-full">
+                  <input list="preachers-list" value={formData.speaker} onChange={e => setFormData({...formData, speaker: e.target.value})} placeholder="Predicador *" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                  <datalist id="preachers-list">
+                    {preachers.map(p => <option key={p.id} value={p.name} />)}
+                  </datalist>
+                </div>
                 <input value={formData.series} onChange={e => setFormData({...formData, series: e.target.value})} placeholder="Serie" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <input value={formData.date} onChange={e => setFormData({...formData, date: e.target.value})} placeholder="Fecha (ej: 30 Mar 2026)" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
                 <input value={formData.duration} onChange={e => setFormData({...formData, duration: e.target.value})} placeholder="Duración (ej: 52 min)" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
               </div>
-              <select value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] text-white bg-ndfm-surface border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all">
-                {CATEGORIES.filter(c => c !== "Todos").map(c => <option key={c} value={c} className="bg-ndfm-dark">{c}</option>)}
-              </select>
+              <div className="relative w-full">
+                <input list="categories-list" value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} placeholder="Categoría (escribe o selecciona) *" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                <datalist id="categories-list">
+                  {categories.filter(c => c !== "Todos").map(c => <option key={c} value={c} />)}
+                </datalist>
+              </div>
               <input value={formData.video_url} onChange={e => setFormData({...formData, video_url: e.target.value})} placeholder="URL del Video (YouTube) *" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
               
               <div className="space-y-2">

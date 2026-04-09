@@ -3,7 +3,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { BookOpen, Plus, X, Trash2, QrCode, ArrowLeft } from "lucide-react";
+import { BookOpen, Plus, X, Trash2, QrCode, ArrowLeft, Wand2 } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
@@ -19,6 +19,48 @@ export default function Devocionales() {
   const [formData, setFormData] = useState({ title: "", subtitulo: "", dia: "", fecha: "", versiculo: "", reflexion: "", aplicacion: "", categoria: "General", published: true, image_url: "" });
   const [saving, setSaving] = useState(false);
   const [qrData, setQrData] = useState(null);
+  const [extracting, setExtracting] = useState(false);
+
+  const handleExtractFromDocument = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setExtracting(true);
+    try {
+      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      const res = await base44.integrations.Core.ExtractDataFromUploadedFile({
+        file_url,
+        json_schema: {
+          type: "object",
+          properties: {
+            title: { type: "string" },
+            subtitulo: { type: "string" },
+            dia: { type: "string" },
+            versiculo: { type: "string" },
+            reflexion: { type: "string", description: "Contenido en formato HTML para renderizado rico (p, b, i, h1, h2)" },
+            aplicacion: { type: "string", description: "Contenido en formato HTML para renderizado rico" }
+          }
+        }
+      });
+      if (res.status === "success" && res.output) {
+        setFormData(prev => ({
+          ...prev,
+          title: res.output.title || prev.title,
+          subtitulo: res.output.subtitulo || prev.subtitulo,
+          dia: res.output.dia || prev.dia,
+          versiculo: res.output.versiculo || prev.versiculo,
+          reflexion: res.output.reflexion || prev.reflexion,
+          aplicacion: res.output.aplicacion || prev.aplicacion
+        }));
+        alert("Contenido interactivo generado con éxito.");
+      } else {
+        alert("No se pudo extraer el contenido del documento.");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error al analizar el documento.");
+    }
+    setExtracting(false);
+  };
 
   const loadData = () => {
     base44.entities.Devocional.filter(isAdmin ? {} : { published: true }, "-created_date", 50).then(data => {
@@ -182,7 +224,14 @@ export default function Devocionales() {
           <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-6 md:p-8 max-w-[800px] w-full shadow-2xl max-h-[95vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
               <h3 className="font-serif font-bold text-white text-[22px]">Crear Devocional Enriquecido</h3>
-              <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button>
+              <div className="flex items-center gap-3">
+                <label className={`flex items-center gap-2 ${extracting ? 'bg-purple-500/50' : 'bg-purple-500'} hover:bg-purple-400 text-white font-sans font-bold text-[12px] px-4 py-2 rounded-full cursor-pointer transition-colors shadow-lg`}>
+                  {extracting ? <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <Wand2 size={14} />}
+                  {extracting ? "Analizando..." : "Extraer desde Archivo (IA)"}
+                  <input type="file" accept=".txt,.pdf,.docx,.doc" onChange={handleExtractFromDocument} disabled={extracting} className="hidden" />
+                </label>
+                <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button>
+              </div>
             </div>
             
             <div className="space-y-5">
