@@ -28,6 +28,7 @@ import MinisteriosHub from './pages/MinisteriosHub';
 import MensajesHub from './pages/MensajesHub';
 import CentroDescargas from './pages/CentroDescargas';
 import RegistroEventos from './pages/RegistroEventos';
+import PlanificadorEventos from './pages/PlanificadorEventos';
 
 import SistemaTransmision from './pages/SistemaTransmision';
 import TestimoniosMultimedia from './pages/TestimoniosMultimedia';
@@ -110,6 +111,7 @@ const AuthenticatedApp = () => {
       <Route path="/admin/reportes" element={<AdminReportes />} />
       <Route path="/admin/pastoral" element={<AdminPastoral />} />
       <Route path="/admin/analisis" element={<AdminAnalisis />} />
+      <Route path="/admin/planificador" element={<PlanificadorEventos />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

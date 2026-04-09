@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Menu, X, Search, Bell, User } from "lucide-react";
 import SearchModal from "./SearchModal";
 import { useAuth } from "@/lib/AuthContext";
+import { base44 } from "@/api/base44Client";
 
 const navLinks = [
 {
@@ -43,7 +44,10 @@ const navLinks = [
   { label: "Nuevos — Onboarding", href: "/onboarding" }]
 },
 { label: "NOTICIAS", href: "/noticias", items: null },
-{ label: "CALENDARIO", href: "/calendario", items: null },
+{ label: "CALENDARIO", href: "/calendario", items: [
+  { label: "Próximos Eventos", href: "/calendario" },
+  { label: "Planificador (Admin)", href: "/admin/planificador" }
+]},
 { label: "EN VIVO", href: "/transmision", items: null },
 { label: "DAR", href: "/donaciones", items: null }];
 
@@ -55,6 +59,21 @@ export default function Nav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  useEffect(() => {
+    if (user) {
+      const fetchNotifs = () => {
+        base44.entities.Notificacion.list("-date", 50).then(res => {
+          const myNotifs = res.filter(n => !n.user_email || n.user_email === user.email);
+          setUnreadCount(myNotifs.filter(n => !n.read).length);
+        });
+      };
+      fetchNotifs();
+      const interval = setInterval(fetchNotifs, 10000);
+      return () => clearInterval(interval);
+    }
+  }, [user]);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 60);
@@ -155,12 +174,17 @@ export default function Nav() {
 
         {/* Right */}
         <div className="flex items-center gap-3">
+          <div id="google_translate_element" className="hidden md:block mr-2" />
           <button 
             onClick={() => navigate('/notificaciones')}
             className="p-2 text-white/70 hover:text-ndfm-gold transition-colors relative"
           >
             <Bell size={18} />
-            <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-red-500 rounded-full"></span>
+            {unreadCount > 0 && (
+              <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full flex items-center justify-center">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+              </span>
+            )}
           </button>
           <button 
             onClick={() => setSearchOpen(true)}

@@ -41,8 +41,8 @@ export default function EventsSection() {
             Ver todos los eventos →
           </button>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-          {events.slice(0, 9).map((ev, i) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+          {events.slice(0, 4).map((ev, i) => {
             let day = "—", month = "";
             try { const d = parseISO(ev.date); day = d.getDate(); month = ES_MONTHS_SHORT[d.getMonth()]; } catch {}
             return (
