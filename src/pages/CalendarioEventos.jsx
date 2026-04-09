@@ -138,7 +138,11 @@ export default function CalendarioEventos() {
   const monthLabel = `${ES_MONTHS[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
 
   const getEventsForDay = (day) => allEvents.filter(ev => {
-    try { return isSameDay(parseISO(ev.date), day); } catch { return false; }
+    try {
+      const eventDate = ev.date.split('T')[0];
+      const dayString = format(day, "yyyy-MM-dd");
+      return eventDate === dayString;
+    } catch { return false; }
   });
 
   const dayEvents = selectedDay ? getEventsForDay(selectedDay) : [];
@@ -258,9 +262,9 @@ export default function CalendarioEventos() {
               ))}
             </div>
 
-            <div className="grid grid-cols-7 gap-1">
+            <div className="grid grid-cols-7 gap-2">
               {Array.from({ length: startPad }).map((_, i) => (
-                <div key={`pad-${i}`} className="aspect-square" />
+                <div key={`pad-${i}`} className="aspect-square bg-transparent rounded-xl" />
               ))}
               {days.map(day => {
                 const dayEvts = getEventsForDay(day);
@@ -270,22 +274,34 @@ export default function CalendarioEventos() {
                   <button
                     key={day.toISOString()}
                     onClick={() => setSelectedDay(isSelected ? null : day)}
-                    className={`aspect-square rounded-xl flex flex-col items-center justify-start pt-1.5 gap-0.5 transition-all duration-200 border text-center relative ${
-                      isSelected ? "bg-ndfm-gold/20 border-ndfm-gold" :
+                    className={`aspect-square min-h-[80px] lg:min-h-[120px] rounded-xl flex flex-col items-start justify-start p-2 transition-all duration-300 border text-left relative overflow-hidden group ${
+                      isSelected ? "bg-[rgba(209,171,92,0.15)] border-ndfm-gold shadow-[0_0_20px_rgba(209,171,92,0.1)] scale-[1.02] z-10" :
                       todayClass ? "bg-[rgba(209,171,92,0.08)] border-[rgba(209,171,92,0.4)]" :
-                      "border-white/5 hover:border-[rgba(209,171,92,0.3)] hover:bg-white/5"
+                      "bg-ndfm-surface/50 border-white/5 hover:border-[rgba(209,171,92,0.3)] hover:bg-white/5"
                     }`}
                   >
-                    <span className={`font-sans text-[12px] font-bold ${todayClass ? "text-ndfm-gold" : "text-white/70"}`}>
-                      {format(day, "d")}
-                    </span>
-                    {dayEvts.length > 0 && (
-                      <div className="flex gap-0.5 flex-wrap justify-center px-1">
-                        {dayEvts.slice(0, 3).map((_, idx) => (
-                          <div key={idx} className="w-1.5 h-1.5 rounded-full bg-ndfm-gold" />
-                        ))}
-                      </div>
-                    )}
+                    <div className="flex items-center justify-between w-full mb-1">
+                      <span className={`font-sans text-[12px] md:text-[14px] font-bold ${todayClass ? "text-ndfm-gold" : "text-white/70"} ${isSelected ? "text-ndfm-gold" : ""}`}>
+                        {format(day, "d")}
+                      </span>
+                      {dayEvts.length > 0 && (
+                        <span className="font-sans text-[9px] text-white/40 md:hidden">{dayEvts.length}</span>
+                      )}
+                    </div>
+                    
+                    <div className="w-full flex-1 flex flex-col gap-1 overflow-y-auto overflow-x-hidden pr-1 scrollbar-hide">
+                      {dayEvts.slice(0, 3).map((ev, idx) => (
+                        <div key={idx} className="w-full bg-[rgba(209,171,92,0.1)] border border-[rgba(209,171,92,0.2)] rounded px-1.5 py-0.5 truncate text-[9px] md:text-[10px] text-white font-sans flex items-center gap-1 group-hover:bg-[rgba(209,171,92,0.2)] transition-colors">
+                          <div className="w-1.5 h-1.5 rounded-full bg-ndfm-gold flex-shrink-0" />
+                          <span className="truncate">{ev.title}</span>
+                        </div>
+                      ))}
+                      {dayEvts.length > 3 && (
+                        <div className="text-[9px] text-ndfm-gold font-sans font-bold pl-1">
+                          +{dayEvts.length - 3} más
+                        </div>
+                      )}
+                    </div>
                   </button>
                 );
               })}

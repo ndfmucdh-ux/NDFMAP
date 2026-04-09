@@ -1,0 +1,27 @@
+{
+  "name": "Testimonio",
+  "type": "object",
+  "properties": {
+    "nombre": {
+      "type": "string",
+      "title": "Nombre"
+    },
+    "categoria": {
+      "type": "string",
+      "title": "Categor\u00eda"
+    },
+    "texto": {
+      "type": "string",
+      "title": "Testimonio"
+    },
+    "aprobado": {
+      "type": "boolean",
+      "title": "Aprobado",
+      "default": false
+    }
+  },
+  "required": [
+    "nombre",
+    "texto"
+  ]
+}

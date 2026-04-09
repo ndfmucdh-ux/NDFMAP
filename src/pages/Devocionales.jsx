@@ -3,18 +3,46 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { BookOpen } from "lucide-react";
+import { BookOpen, Plus, X, Trash2 } from "lucide-react";
+import { useAuth } from "@/lib/AuthContext";
 
 export default function Devocionales() {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
   const [devocionales, setDevocionales] = useState([]);
   const [selected, setSelected] = useState(null);
+  
+  const [showForm, setShowForm] = useState(false);
+  const [formData, setFormData] = useState({ title: "", subtitulo: "", dia: "", fecha: "", versiculo: "", texto: "", reflexion: "", aplicacion: "", categoria: "General", published: true });
+  const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
-    base44.entities.Devocional.filter({ published: true }, "-created_date", 30).then(data => {
+  const loadData = () => {
+    base44.entities.Devocional.filter(isAdmin ? {} : { published: true }, "-created_date", 50).then(data => {
       setDevocionales(data);
       if (data.length > 0) setSelected(data[0]);
     }).catch(() => {});
-  }, []);
+  };
+
+  useEffect(() => { loadData(); }, []);
+
+  const handleSave = async () => {
+    if(!formData.title || !formData.reflexion) return;
+    setSaving(true);
+    try {
+      await base44.entities.Devocional.create(formData);
+      setShowForm(false);
+      setFormData({ title: "", subtitulo: "", dia: "", fecha: "", versiculo: "", texto: "", reflexion: "", aplicacion: "", categoria: "General", published: true });
+      loadData();
+    } catch(e) {}
+    setSaving(false);
+  };
+
+  const handleDelete = async (id) => {
+    if(!confirm("¿Eliminar este devocional?")) return;
+    await base44.entities.Devocional.delete(id);
+    setSelected(null);
+    loadData();
+  };
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
@@ -27,6 +55,11 @@ export default function Devocionales() {
             <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Devocionales</h1>
             <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
             <p className="font-serif text-white/65 text-[17px] leading-relaxed">Reflexiones diarias para acercarte al corazón del Padre.</p>
+            {isAdmin && (
+              <button onClick={() => setShowForm(true)} className="mt-6 flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light mx-auto transition-all">
+                <Plus size={14} /> Añadir Devocional
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -41,14 +74,21 @@ export default function Devocionales() {
           <div className="grid lg:grid-cols-3 gap-8">
             <div className="lg:col-span-1 space-y-3">
               {devocionales.map(d => (
-                <button key={d.id} onClick={() => setSelected(d)} className={`w-full text-left p-4 rounded-xl border transition-all ${selected?.id === d.id ? "bg-ndfm-surface border-ndfm-gold" : "border-white/10 hover:border-white/25"}`}>
-                  <span className="block font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-wider mb-1">{d.fecha || d.dia}</span>
-                  <span className="font-serif font-bold text-white text-[14px]">{d.title}</span>
-                </button>
+                <div key={d.id} className="relative group">
+                  <button onClick={() => setSelected(d)} className={`w-full text-left p-4 rounded-xl border transition-all ${selected?.id === d.id ? "bg-ndfm-surface border-ndfm-gold" : "border-white/10 hover:border-white/25"}`}>
+                    <span className="block font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-wider mb-1">{d.fecha || d.dia}</span>
+                    <span className="font-serif font-bold text-white text-[14px]">{d.title}</span>
+                  </button>
+                  {isAdmin && (
+                    <button onClick={() => handleDelete(d.id)} className="absolute top-4 right-4 text-red-500 hover:bg-red-500/20 p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Trash2 size={14} />
+                    </button>
+                  )}
+                </div>
               ))}
             </div>
             {selected && (
-              <div className="lg:col-span-2 bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl p-8">
+              <div className="lg:col-span-2 bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl p-8 relative">
                 <span className="block font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-wider mb-2">{selected.fecha || selected.dia}</span>
                 <h2 className="font-serif font-black text-white text-[28px] mb-1">{selected.title}</h2>
                 {selected.subtitulo && <h3 className="font-serif text-white/60 text-[17px] mb-4">{selected.subtitulo}</h3>}
@@ -66,6 +106,34 @@ export default function Devocionales() {
           </div>
         )}
       </div>
+
+      {showForm && (
+        <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6" onClick={() => setShowForm(false)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[600px] w-full shadow-2xl max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="font-serif font-bold text-white text-[20px]">Añadir Devocional</h3>
+              <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button>
+            </div>
+            <div className="space-y-4">
+              <input value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} placeholder="Título *" className="w-full px-4 py-3 font-serif text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+              <input value={formData.subtitulo} onChange={e => setFormData({...formData, subtitulo: e.target.value})} placeholder="Subtítulo" className="w-full px-4 py-3 font-serif text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+              <div className="flex gap-4">
+                <input value={formData.dia} onChange={e => setFormData({...formData, dia: e.target.value})} placeholder="Día (ej: Día 1)" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                <input value={formData.fecha} onChange={e => setFormData({...formData, fecha: e.target.value})} placeholder="Fecha (ej: 8 ABR)" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+              </div>
+              <input value={formData.versiculo} onChange={e => setFormData({...formData, versiculo: e.target.value})} placeholder="Versículo referencia (ej: Juan 3:16)" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+              <textarea value={formData.texto} onChange={e => setFormData({...formData, texto: e.target.value})} placeholder="Texto bíblico completo" rows={3} className="w-full px-4 py-3 font-serif text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white resize-none" />
+              <textarea value={formData.reflexion} onChange={e => setFormData({...formData, reflexion: e.target.value})} placeholder="Reflexión *" rows={6} className="w-full px-4 py-3 font-serif text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white resize-none" />
+              <textarea value={formData.aplicacion} onChange={e => setFormData({...formData, aplicacion: e.target.value})} placeholder="Aplicación práctica" rows={3} className="w-full px-4 py-3 font-serif text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white resize-none" />
+              
+              <button onClick={handleSave} disabled={saving || !formData.title || !formData.reflexion} className="w-full py-3 mt-4 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40">
+                {saving ? "Guardando..." : "Publicar Devocional"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <Footer />
     </div>
   );

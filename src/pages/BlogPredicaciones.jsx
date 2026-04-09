@@ -2,37 +2,63 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect, useRef } from "react";
-import { Play, Clock, Search, X } from "lucide-react";
-
-const sermons = [
-  { id: 1, title: "Diseño y Propósito del Padre", speaker: "Pastor Principal", series: "Identidad en el Reino", date: "30 Mar 2026", duration: "52 min", category: "Identidad", thumbnail: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=80", featured: true },
-  { id: 2, title: "El Hijo que Gobierna", speaker: "Pastor Principal", series: "Gobierno del Reino", date: "23 Mar 2026", duration: "48 min", category: "Reino", thumbnail: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80", featured: false },
-  { id: 3, title: "Paternidad Espiritual", speaker: "Pastor Principal", series: "Paternidad", date: "16 Mar 2026", duration: "55 min", category: "Paternidad", thumbnail: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=700&q=80", featured: false },
-  { id: 4, title: "Identidad de Hijo", speaker: "Líder de Jóvenes", series: "YouthVerse", date: "9 Mar 2026", duration: "40 min", category: "Identidad", thumbnail: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80", featured: false },
-  { id: 5, title: "La Nación del Padre", speaker: "Pastor Principal", series: "Identidad en el Reino", date: "2 Mar 2026", duration: "58 min", category: "Reino", thumbnail: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80", featured: false },
-  { id: 6, title: "Casas que Transforman", speaker: "Equipo de Liderazgo", series: "Casas de Vida", date: "23 Feb 2026", duration: "44 min", category: "Comunidad", thumbnail: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80", featured: false },
-];
+import { Play, Clock, Search, X, Plus, Trash2 } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
 
 const CATEGORIES = ["Todos", "Identidad", "Reino", "Paternidad", "Comunidad"];
 
 export default function BlogPredicaciones() {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
+  const [sermons, setSermons] = useState([]);
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [searchQuery, setSearchQuery] = useState("");
   const [visible, setVisible] = useState(false);
   const ref = useRef(null);
+  
+  const [showForm, setShowForm] = useState(false);
+  const [formData, setFormData] = useState({ title: "", speaker: "", series: "", date: "", duration: "", category: "Identidad", thumbnail: "", video_url: "", featured: false });
+  const [saving, setSaving] = useState(false);
+
+  const loadData = async () => {
+    try {
+      const data = await base44.entities.Sermon.list("-created_date", 100);
+      setSermons(data);
+    } catch(e) {}
+  };
 
   useEffect(() => {
+    loadData();
     const observer = new IntersectionObserver(([e]) => { if (e.isIntersecting) setVisible(true); }, { threshold: 0.05 });
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
+
+  const handleSave = async () => {
+    if(!formData.title || !formData.speaker) return;
+    setSaving(true);
+    try {
+      await base44.entities.Sermon.create(formData);
+      setShowForm(false);
+      setFormData({ title: "", speaker: "", series: "", date: "", duration: "", category: "Identidad", thumbnail: "", video_url: "", featured: false });
+      loadData();
+    } catch(e) {}
+    setSaving(false);
+  };
+
+  const handleDelete = async (id) => {
+    if(!confirm("¿Eliminar este mensaje?")) return;
+    await base44.entities.Sermon.delete(id);
+    loadData();
+  };
 
   const featured = sermons.find(s => s.featured);
   const q = searchQuery.toLowerCase();
   const filtered = sermons
     .filter(s => !s.featured)
     .filter(s => activeCategory === "Todos" || s.category === activeCategory)
-    .filter(s => !q || s.title.toLowerCase().includes(q) || s.speaker.toLowerCase().includes(q) || s.series.toLowerCase().includes(q));
+    .filter(s => !q || s.title.toLowerCase().includes(q) || s.speaker.toLowerCase().includes(q) || s.series?.toLowerCase().includes(q));
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
@@ -50,6 +76,11 @@ export default function BlogPredicaciones() {
             <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)", lineHeight: 1.05 }}>Blog de Mensajes</h1>
             <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
             <p className="font-serif text-white/65 text-[17px] leading-relaxed">Mensajes que edifican, transforman y revelan el corazón del Padre.</p>
+            {isAdmin && (
+              <button onClick={() => setShowForm(true)} className="mt-6 flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light mx-auto transition-all">
+                <Plus size={14} /> Añadir Mensaje
+              </button>
+            )}
           </div>
         </div>
       </section>
@@ -78,10 +109,15 @@ export default function BlogPredicaciones() {
                   <span>·</span>
                   <span className="flex items-center gap-1"><Clock size={11} />{featured.duration}</span>
                 </div>
-                <a href="https://www.youtube.com/@naciondefe" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all w-fit">
+                <a href={featured.video_url || "https://www.youtube.com/@naciondefe"} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all w-fit">
                   <Play size={14} /> Ver Mensaje
                 </a>
               </div>
+              {isAdmin && (
+                <button onClick={() => handleDelete(featured.id)} className="absolute top-4 right-4 bg-red-500/80 text-white p-2 rounded-full hover:bg-red-500 transition-colors">
+                  <Trash2 size={14} />
+                </button>
+              )}
             </div>
           </div>
         </section>
@@ -125,18 +161,25 @@ export default function BlogPredicaciones() {
           )}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((s, i) => (
-              <div key={s.id} className={`bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 cursor-pointer ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: `${i * 60}ms` }}>
+              <a key={s.id} href={s.video_url || "https://www.youtube.com/@naciondefe"} target="_blank" rel="noopener noreferrer" className={`relative bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 cursor-pointer block ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: `${i * 60}ms` }}>
+                {isAdmin && (
+                  <button onClick={(e) => { e.preventDefault(); handleDelete(s.id); }} className="absolute top-2 right-2 z-10 bg-red-500/80 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+                    <Trash2 size={12} />
+                  </button>
+                )}
                 <div className="relative h-[180px] overflow-hidden">
-                  <img src={s.thumbnail} alt={s.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+                  <img src={s.thumbnail || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt={s.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                   <div className="absolute inset-0 bg-[rgba(15,13,11,0.45)]" />
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <div className="w-12 h-12 rounded-full bg-ndfm-gold/90 flex items-center justify-center shadow-gold">
                       <Play size={18} className="text-ndfm-dark ml-0.5" />
                     </div>
                   </div>
-                  <span className="absolute bottom-3 right-3 flex items-center gap-1 bg-[rgba(15,13,11,0.8)] text-white/70 font-sans text-[10px] font-bold px-2 py-0.5 rounded-full">
-                    <Clock size={9} />{s.duration}
-                  </span>
+                  {s.duration && (
+                    <span className="absolute bottom-3 right-3 flex items-center gap-1 bg-[rgba(15,13,11,0.8)] text-white/70 font-sans text-[10px] font-bold px-2 py-0.5 rounded-full">
+                      <Clock size={9} />{s.duration}
+                    </span>
+                  )}
                 </div>
                 <div className="p-5">
                   <span className="block font-sans text-[9px] font-bold text-ndfm-gold uppercase tracking-wider mb-1">{s.series}</span>
@@ -144,7 +187,7 @@ export default function BlogPredicaciones() {
                   <p className="font-sans font-semibold text-ndfm-gold text-[12px] mb-1">{s.speaker}</p>
                   <p className="font-sans text-[11px] text-white/35">{s.date}</p>
                 </div>
-              </div>
+              </a>
             ))}
             {filtered.length === 0 && (
               <div className="col-span-3 text-center py-16">
@@ -156,6 +199,45 @@ export default function BlogPredicaciones() {
           </div>
         </div>
       </section>
+
+      {showForm && (
+        <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6" onClick={() => setShowForm(false)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[600px] w-full shadow-2xl max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="font-serif font-bold text-white text-[20px]">Añadir Mensaje</h3>
+              <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button>
+            </div>
+            <div className="space-y-4">
+              <input value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} placeholder="Título *" className="w-full px-4 py-3 font-serif text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+              <div className="grid grid-cols-2 gap-4">
+                <input value={formData.speaker} onChange={e => setFormData({...formData, speaker: e.target.value})} placeholder="Predicador *" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                <input value={formData.series} onChange={e => setFormData({...formData, series: e.target.value})} placeholder="Serie" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <input value={formData.date} onChange={e => setFormData({...formData, date: e.target.value})} placeholder="Fecha (ej: 30 Mar 2026)" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                <input value={formData.duration} onChange={e => setFormData({...formData, duration: e.target.value})} placeholder="Duración (ej: 52 min)" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+              </div>
+              <select value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] text-white bg-ndfm-surface border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all">
+                {CATEGORIES.filter(c => c !== "Todos").map(c => <option key={c} value={c} className="bg-ndfm-dark">{c}</option>)}
+              </select>
+              <input value={formData.video_url} onChange={e => setFormData({...formData, video_url: e.target.value})} placeholder="URL del Video (YouTube) *" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+              <input value={formData.thumbnail} onChange={e => setFormData({...formData, thumbnail: e.target.value})} placeholder="URL de miniatura de imagen" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+              
+              <label className="flex items-center gap-2 cursor-pointer mt-4 group">
+                <div className={`w-5 h-5 rounded border ${formData.featured ? 'bg-ndfm-gold border-ndfm-gold' : 'border-white/30 group-hover:border-ndfm-gold'} flex items-center justify-center transition-colors`}>
+                  {formData.featured && <svg className="w-3 h-3 text-ndfm-dark" viewBox="0 0 12 12" fill="none"><path d="M10 3L4.5 8.5L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}
+                </div>
+                <span className="font-sans text-[13px] text-white/70">Marcar como Destacado (solo puede haber uno)</span>
+                <input type="checkbox" className="hidden" checked={formData.featured} onChange={e => setFormData({...formData, featured: e.target.checked})} />
+              </label>
+
+              <button onClick={handleSave} disabled={saving || !formData.title || !formData.speaker || !formData.video_url} className="w-full py-3 mt-4 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40">
+                {saving ? "Guardando..." : "Publicar Mensaje"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <Footer />
     </div>

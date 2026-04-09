@@ -1,0 +1,47 @@
+{
+  "name": "Sermon",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "speaker": {
+      "type": "string",
+      "title": "Predicador"
+    },
+    "series": {
+      "type": "string",
+      "title": "Serie"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha (ej: 30 Mar 2026)"
+    },
+    "duration": {
+      "type": "string",
+      "title": "Duraci\u00f3n (ej: 52 min)"
+    },
+    "category": {
+      "type": "string",
+      "title": "Categor\u00eda"
+    },
+    "thumbnail": {
+      "type": "string",
+      "title": "URL de Imagen Miniatura"
+    },
+    "video_url": {
+      "type": "string",
+      "title": "URL del Video (YouTube o MP4)"
+    },
+    "featured": {
+      "type": "boolean",
+      "title": "Destacado",
+      "default": false
+    }
+  },
+  "required": [
+    "title",
+    "speaker"
+  ]
+}

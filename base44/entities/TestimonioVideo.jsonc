@@ -1,0 +1,30 @@
+{
+  "name": "TestimonioVideo",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "persona": {
+      "type": "string",
+      "title": "Persona"
+    },
+    "thumbnail": {
+      "type": "string",
+      "title": "URL de Imagen Miniatura"
+    },
+    "video_url": {
+      "type": "string",
+      "title": "URL del Video"
+    },
+    "duracion": {
+      "type": "string",
+      "title": "Duraci\u00f3n (ej: 5 min)"
+    }
+  },
+  "required": [
+    "title",
+    "persona"
+  ]
+}

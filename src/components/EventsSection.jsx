@@ -24,8 +24,8 @@ export default function EventsSection() {
   }, []);
 
   useEffect(() => {
-    base44.entities.Evento.filter({ featured: true }, "-date", 6).then(data => {
-      if (data.length > 0) setEvents([...data, ...STATIC].slice(0, 6));
+    base44.entities.Evento.list("-date", 10).then(data => {
+      if (data.length > 0) setEvents([...data, ...STATIC].slice(0, 9));
     }).catch(() => {});
   }, []);
 
@@ -38,17 +38,17 @@ export default function EventsSection() {
             <h2 className="font-serif font-bold text-white" style={{ fontSize: "clamp(28px,4vw,44px)" }}>Próximos Eventos</h2>
           </div>
           <button onClick={() => { navigate("/calendario"); window.scrollTo({ top: 0 }); }} className="hidden md:block font-sans text-[13px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">
-            Ver calendario →
+            Ver todos los eventos →
           </button>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {events.slice(0, 3).map((ev, i) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+          {events.slice(0, 9).map((ev, i) => {
             let day = "—", month = "";
             try { const d = parseISO(ev.date); day = d.getDate(); month = ES_MONTHS_SHORT[d.getMonth()]; } catch {}
             return (
               <div key={ev.id} className={`bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 cursor-pointer ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: `${i * 80}ms` }} onClick={() => { navigate("/calendario"); window.scrollTo({ top: 0 }); }}>
                 <div className="relative h-[180px] overflow-hidden">
-                  <img src={ev.image_url || ev.image || STATIC[0].image} alt={ev.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+                  <img src={ev.image_url || ev.image || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt={ev.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[rgba(23,20,17,0.6)] to-transparent" />
                   <span className="absolute top-4 left-4 bg-ndfm-gold text-ndfm-dark font-sans text-[9px] font-bold tracking-wider px-3 py-1 rounded-full">{ev.category}</span>
                 </div>
@@ -65,6 +65,17 @@ export default function EventsSection() {
               </div>
             );
           })}
+        </div>
+        
+        <div className="text-center md:hidden mt-8">
+          <button onClick={() => { navigate("/calendario"); window.scrollTo({ top: 0 }); }} className="bg-ndfm-gold/10 border border-[rgba(209,171,92,0.3)] text-ndfm-gold font-sans font-bold text-[13px] px-8 py-3 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark transition-all w-full sm:w-auto">
+            Ver todos los eventos →
+          </button>
+        </div>
+        <div className="text-center hidden md:block mt-8">
+          <button onClick={() => { navigate("/calendario"); window.scrollTo({ top: 0 }); }} className="bg-ndfm-gold/10 border border-[rgba(209,171,92,0.3)] text-ndfm-gold font-sans font-bold text-[13px] px-8 py-3 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark transition-all">
+            Cargar Más Eventos
+          </button>
         </div>
       </div>
     </section>

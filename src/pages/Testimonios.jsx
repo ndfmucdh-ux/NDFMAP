@@ -1,28 +1,65 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { useState } from "react";
-import { Send, Star, Video } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Send, Star, Video, Check, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
-
-const SAMPLE = [
-  { nombre: "María G.", texto: "Dios restauró mi familia completamente. Lo que parecía imposible, Él lo hizo posible.", categoria: "Restauración" },
-  { nombre: "Carlos R.", texto: "Encontré mi identidad como hijo de Dios en NDFM. Nunca más seré el mismo.", categoria: "Identidad" },
-  { nombre: "Ana L.", texto: "Fui sanada de una enfermedad que los médicos no podían explicar. ¡Dios es fiel!", categoria: "Sanidad" },
-];
+import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
 
 export default function Testimonios() {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
   const [form, setForm] = useState({ nombre: "", categoria: "General", texto: "" });
-  const [testimonios, setTestimonios] = useState(SAMPLE);
+  const [testimonios, setTestimonios] = useState([]);
   const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(true);
 
-  const handleSubmit = () => {
-    if (!form.texto || !form.nombre) return;
-    setTestimonios(prev => [form, ...prev]);
-    setForm({ nombre: "", categoria: "General", texto: "" });
-    setSent(true);
-    setTimeout(() => setSent(false), 3000);
+  const loadData = async () => {
+    try {
+      const data = await base44.entities.Testimonio.list("-created_date", 100);
+      setTestimonios(data);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+    }
   };
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const handleSubmit = async () => {
+    if (!form.texto || !form.nombre) return;
+    try {
+      await base44.entities.Testimonio.create({
+        nombre: form.nombre,
+        categoria: form.categoria || "General",
+        texto: form.texto,
+        aprobado: isAdmin // Admins autos-approve
+      });
+      setForm({ nombre: "", categoria: "General", texto: "" });
+      setSent(true);
+      setTimeout(() => setSent(false), 3000);
+      loadData();
+    } catch (e) {
+      alert("Error al enviar el testimonio");
+    }
+  };
+
+  const handleApprove = async (id) => {
+    await base44.entities.Testimonio.update(id, { aprobado: true });
+    loadData();
+  };
+
+  const handleDelete = async (id) => {
+    if(!confirm("¿Eliminar este testimonio?")) return;
+    await base44.entities.Testimonio.delete(id);
+    loadData();
+  };
+
+  const visibleTestimonios = testimonios.filter(t => t.aprobado || isAdmin);
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
@@ -56,13 +93,28 @@ export default function Testimonios() {
         </div>
 
         <div className="space-y-5">
-          {testimonios.map((t, i) => (
-            <div key={i} className="bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl p-6">
+          {loading ? (
+             <div className="text-center py-10"><div className="w-6 h-6 border-2 border-white/20 border-t-ndfm-gold rounded-full animate-spin mx-auto" /></div>
+          ) : visibleTestimonios.length === 0 ? (
+             <p className="text-center text-white/40 font-serif">Aún no hay testimonios publicados.</p>
+          ) : visibleTestimonios.map((t) => (
+            <div key={t.id} className={`bg-ndfm-surface border rounded-2xl p-6 relative ${!t.aprobado ? "border-red-500/30 opacity-70" : "border-[rgba(209,171,92,0.12)]"}`}>
+              {isAdmin && (
+                <div className="absolute top-4 right-4 flex gap-2">
+                  {!t.aprobado && (
+                    <button onClick={() => handleApprove(t.id)} className="bg-green-500/20 text-green-400 p-2 rounded-full hover:bg-green-500/40 transition-colors" title="Aprobar"><Check size={14}/></button>
+                  )}
+                  <button onClick={() => handleDelete(t.id)} className="bg-red-500/20 text-red-400 p-2 rounded-full hover:bg-red-500/40 transition-colors" title="Eliminar"><Trash2 size={14}/></button>
+                </div>
+              )}
               <div className="flex items-center gap-1 mb-3">
                 {[...Array(5)].map((_, j) => <Star key={j} size={12} className="text-ndfm-gold fill-ndfm-gold" />)}
               </div>
               <p className="font-serif text-white/80 text-[15px] leading-relaxed mb-3 italic">"{t.texto}"</p>
-              <span className="font-sans font-bold text-ndfm-gold text-[12px]">{t.nombre}</span>
+              <div className="flex items-center gap-3">
+                <span className="font-sans font-bold text-ndfm-gold text-[12px]">{t.nombre}</span>
+                {!t.aprobado && isAdmin && <span className="font-sans text-[10px] text-red-400 bg-red-400/10 px-2 py-0.5 rounded-full">Pendiente de Aprobación</span>}
+              </div>
             </div>
           ))}
         </div>

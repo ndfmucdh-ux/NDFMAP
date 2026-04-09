@@ -3,13 +3,13 @@ import { useNavigate } from "react-router-dom";
 
 const SLIDES = [
   {
-    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1800&q=85",
+    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/97fe21b56_generated_image.png",
     tag: "NACIÓN DE FE MICHIGAN",
     title: "Somos hijos del Padre",
     subtitle: "Una iglesia que discipula naciones desde Michigan.",
   },
   {
-    image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1800&q=85",
+    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/124c1223d_generated_image.png",
     tag: "DOMINGOS 11:00 AM",
     title: "Ven y experimenta",
     subtitle: "Adoración, Palabra y comunidad genuina te esperan.",
