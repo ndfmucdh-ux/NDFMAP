@@ -49,17 +49,17 @@ export default function Devocionales() {
         setSaving(true);
         for (const item of array) {
           await base44.entities.Devocional.create({
-            title: item.title || item.titulo || item.nombre || "",
-            subtitulo: item.subtitulo || item.subtitle || "",
-            dia: item.dia || item.day || "",
-            fecha: item.fecha || item.date || "",
-            versiculo: item.versiculo || item.verse || "",
-            texto: item.texto || item.text || item.biblia || "",
-            reflexion: item.reflexion || item.reflection || item.description || item.contenido || "",
-            aplicacion: item.aplicacion || item.application || item.aplicacion_practica || "",
-            categoria: item.categoria || item.category || "General",
+            title: String(item.title || item.titulo || item.nombre || ""),
+            subtitulo: String(item.subtitulo || item.subtitle || ""),
+            dia: String(item.dia || item.day || ""),
+            fecha: String(item.fecha || item.date || ""),
+            versiculo: String(item.versiculo || item.verse || ""),
+            texto: String(item.texto || item.text || item.biblia || ""),
+            reflexion: typeof item.reflexion === 'object' ? JSON.stringify(item.reflexion) : String(item.reflexion || item.reflection || item.description || item.contenido || ""),
+            aplicacion: typeof item.aplicacion === 'object' ? JSON.stringify(item.aplicacion) : String(item.aplicacion || item.application || item.aplicacion_practica || ""),
+            categoria: String(item.categoria || item.category || "General"),
             published: true,
-            image_url: item.image_url || item.image || item.imagen || ""
+            image_url: String(item.image_url || item.image || item.imagen || "")
           });
         }
         alert("Devocionales cargados exitosamente desde el archivo.");

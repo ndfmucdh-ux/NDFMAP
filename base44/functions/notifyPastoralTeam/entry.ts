@@ -1,22 +1,34 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 
 Deno.serve(async (req) => {
-    try {
-        const payload = await req.json();
-        const base44 = createClientFromRequest(req);
-        
-        const { event, data } = payload;
-        
-        if (event.type === 'create') {
-            await base44.asServiceRole.integrations.Core.SendEmail({
-                to: "pastores@naciondefe.com",
-                subject: `Nueva Petición de Oración: ${data.categoria}`,
-                body: `Se ha registrado una nueva petición de oración en la plataforma.\n\nDe: ${data.anonimo ? 'Anónimo' : (data.nombre || 'Anónimo')}\nCategoría: ${data.categoria}\nPetición: ${data.texto}\n\nPor favor, unámonos en oración por esta necesidad.`
-            });
-        }
-        
-        return Response.json({ success: true });
-    } catch (error) {
-        return Response.json({ error: error.message }, { status: 500 });
+  try {
+    const base44 = createClientFromRequest(req);
+    const body = await req.json();
+    
+    // Extraemos la petición desde el payload del evento de la entidad
+    const { data: peticion } = body;
+    if (!peticion) return Response.json({ success: true });
+
+    // Buscar a los administradores (equipo pastoral)
+    const users = await base44.asServiceRole.entities.User.list();
+    const admins = users.filter(u => u.role === 'admin');
+    
+    const emailBody = `Nueva petición de oración recibida en el sistema:\n\n` +
+      `De: ${peticion.anonimo ? 'Anónimo' : (peticion.nombre || 'Sin nombre')}\n` +
+      `Categoría: ${peticion.categoria || 'General'}\n` +
+      `Petición: ${peticion.texto}\n\n` +
+      `Por favor, mantén a esta persona en tus oraciones.`;
+      
+    for (const admin of admins) {
+       await base44.asServiceRole.integrations.Core.SendEmail({
+          to: admin.email,
+          subject: "Nueva Petición de Oración - NDFM",
+          body: emailBody
+       });
     }
+
+    return Response.json({ success: true });
+  } catch (error) {
+    return Response.json({ error: error.message }, { status: 500 });
+  }
 });
