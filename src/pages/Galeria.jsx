@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { X, Image as ImageIcon, Upload, Plus, Trash2 } from "lucide-react";
+import { X, Image as ImageIcon, Upload, Plus, Trash2, Wand2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -15,8 +15,11 @@ export default function Galeria() {
   
   const [uploading, setUploading] = useState(false);
   const [showUploadForm, setShowUploadForm] = useState(false);
+  const [showGenerateForm, setShowGenerateForm] = useState(false);
   const [formData, setFormData] = useState({ title: '', category: '' });
   const [selectedFile, setSelectedFile] = useState(null);
+  const [prompt, setPrompt] = useState("");
+  const [generating, setGenerating] = useState(false);
 
   const handleUpload = async () => {
     if (!selectedFile) return;
@@ -37,6 +40,27 @@ export default function Galeria() {
       alert("Error subiendo foto");
     }
     setUploading(false);
+  };
+
+  const handleGenerate = async () => {
+    if (!prompt) return;
+    setGenerating(true);
+    try {
+      const { url } = await base44.integrations.Core.GenerateImage({ prompt });
+      const nueva = await base44.entities.GaleriaMedia.create({
+        title: formData.title || "Imagen Generada",
+        category: formData.category || "Generativo",
+        image_url: url
+      });
+      setPhotos([nueva, ...photos]);
+      setShowGenerateForm(false);
+      setFormData({ title: '', category: '' });
+      setPrompt("");
+    } catch (e) {
+      console.error(e);
+      alert("Error generando foto");
+    }
+    setGenerating(false);
   };
 
   useEffect(() => {
@@ -68,9 +92,14 @@ export default function Galeria() {
             <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
             <p className="font-serif text-white/65 text-[17px] leading-relaxed">Momentos de fe, comunidad y la presencia de Dios en nuestra iglesia.</p>
             {isAdmin && (
-              <button onClick={() => setShowUploadForm(true)} className="mt-6 flex items-center gap-2 mx-auto bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-                <Upload size={14} /> Subir Nueva Foto
-              </button>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+                <button onClick={() => setShowUploadForm(true)} className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+                  <Upload size={14} /> Subir Nueva Foto
+                </button>
+                <button onClick={() => setShowGenerateForm(true)} className="flex items-center gap-2 bg-purple-500 text-white font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-[0_4px_15px_rgba(168,85,247,0.4)] hover:bg-purple-400 transition-all">
+                  <Wand2 size={14} /> Generar con IA
+                </button>
+              </div>
             )}
           </div>
         </div>
@@ -124,6 +153,29 @@ export default function Galeria() {
                 <button onClick={() => setShowUploadForm(false)} className="flex-1 py-3 rounded-full border border-white/15 font-sans font-bold text-[13px] text-white/55 hover:border-white/30 transition-all">Cancelar</button>
                 <button onClick={handleUpload} disabled={uploading || !selectedFile} className="flex-1 py-3 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-40 flex items-center justify-center gap-2">
                   {uploading ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin" /> : "Subir Foto"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showGenerateForm && (
+        <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6" onClick={() => setShowGenerateForm(false)}>
+          <div className="bg-ndfm-surface border border-purple-500/30 rounded-3xl p-8 max-w-[500px] w-full shadow-[0_10px_40px_rgba(168,85,247,0.15)]" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="font-serif font-bold text-white text-[20px] flex items-center gap-2"><Wand2 size={20} className="text-purple-400"/> Generar con IA</h3>
+              <button onClick={() => setShowGenerateForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40 transition-colors"><X size={18} /></button>
+            </div>
+            <div className="space-y-4">
+              <textarea value={prompt} onChange={e => setPrompt(e.target.value)} placeholder="Describe la imagen que deseas generar detalladamente..." rows={4} className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-purple-400 transition-all resize-none" />
+              <input value={formData.title} onChange={e => setFormData({ ...formData, title: e.target.value })} placeholder="Título de la imagen" className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-purple-400 transition-all" />
+              <input value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })} placeholder="Categoría (ej: Arte, Creativo)" className="w-full px-4 py-3 font-sans text-[13px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-purple-400 transition-all" />
+              
+              <div className="flex gap-3 pt-4">
+                <button onClick={() => setShowGenerateForm(false)} className="flex-1 py-3 rounded-full border border-white/15 font-sans font-bold text-[13px] text-white/55 hover:border-white/30 transition-all">Cancelar</button>
+                <button onClick={handleGenerate} disabled={generating || !prompt} className="flex-1 py-3 rounded-full bg-purple-500 text-white font-sans font-bold text-[13px] hover:bg-purple-400 transition-all disabled:opacity-40 flex items-center justify-center gap-2">
+                  {generating ? <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> : "Generar Foto"}
                 </button>
               </div>
             </div>

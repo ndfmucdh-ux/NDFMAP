@@ -207,7 +207,7 @@ export default function Devocionales() {
               
               <div className="grid grid-cols-2 gap-4">
                 <input value={formData.dia} onChange={e => setFormData({...formData, dia: e.target.value})} placeholder="Día (ej: Día 1)" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
-                <input value={formData.fecha} onChange={e => setFormData({...formData, fecha: e.target.value})} placeholder="Fecha (ej: 8 ABR)" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                <input type="date" value={formData.fecha} onChange={e => setFormData({...formData, fecha: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
               </div>
               
               <textarea value={formData.versiculo} onChange={e => setFormData({...formData, versiculo: e.target.value})} placeholder="Versículo Clave (Ej: Porque de tal manera amó Dios... Juan 3:16)" rows={2} className="w-full px-4 py-3 font-serif italic text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white resize-none" />

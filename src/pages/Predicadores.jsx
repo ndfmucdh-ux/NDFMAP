@@ -122,7 +122,14 @@ export default function Predicadores() {
             </div>
             <div className="space-y-4">
               <input value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} placeholder="Nombre completo *" className="w-full px-4 py-3 font-serif text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
-              <input value={formData.role} onChange={e => setFormData({...formData, role: e.target.value})} placeholder="Cargo (Ej: Pastor Senior)" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+              <select value={formData.role} onChange={e => setFormData({...formData, role: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-ndfm-surface border border-white/10 rounded-xl focus:border-ndfm-gold text-white">
+                <option value="">Selecciona un Ministerio...</option>
+                <option value="Apóstol">Apóstol</option>
+                <option value="Profeta">Profeta</option>
+                <option value="Pastor">Pastor</option>
+                <option value="Evangelista">Evangelista</option>
+                <option value="Maestro">Maestro</option>
+              </select>
               <textarea value={formData.bio} onChange={e => setFormData({...formData, bio: e.target.value})} placeholder="Biografía breve" rows={4} className="w-full px-4 py-3 font-serif text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white resize-none" />
               
               <div className="space-y-2 pt-2 border-t border-white/10">
