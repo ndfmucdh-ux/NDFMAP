@@ -1,0 +1,20 @@
+{
+  "name": "VisitanteCasa",
+  "type": "object",
+  "properties": {
+    "casa_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "casa_id",
+    "name",
+    "date"
+  ]
+}

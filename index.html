@@ -27,11 +27,10 @@
       /* Hide top bar from google translate */
       .skiptranslate iframe { display: none !important; }
       body { top: 0 !important; }
-      #google_translate_element { display: flex; align-items: center; }
-      .translate-widget-container { min-width: 50px; }
-      .goog-te-gadget-simple { background-color: transparent !important; border: none !important; font-family: 'DM Sans', sans-serif !important; display: flex !important; align-items: center; padding: 0 !important; }
-      .goog-te-gadget-simple .goog-te-menu-value { color: rgba(255,255,255,0.8) !important; text-decoration: none !important; font-size: 12px; font-weight: bold; }
-      .goog-te-gadget-simple .goog-te-menu-value:hover { color: #D1AB5C !important; }
+      #google_translate_element { z-index: 9999; }
+      .translate-widget-container { min-width: auto; }
+      .goog-te-gadget-simple { background-color: transparent !important; border: none !important; font-family: 'DM Sans', sans-serif !important; padding: 0 !important; display: flex !important; align-items: center; }
+      .goog-te-gadget-simple .goog-te-menu-value { color: #D1AB5C !important; font-size: 12px; font-weight: bold; text-decoration: none !important; margin: 0 !important; padding: 0 !important; }
       .goog-te-gadget-simple img { display: none !important; }
       .goog-te-menu-value span { color: inherit !important; }
       .goog-te-menu-value span[aria-hidden="true"] { display: none !important; }

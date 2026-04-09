@@ -30,14 +30,21 @@ export default function CasasDeVida() {
   const [phone, setPhone] = useState("");
   const [joining, setJoining] = useState(false);
   const [broadcastMsg, setBroadcastMsg] = useState("");
+  const [visitorName, setVisitorName] = useState("");
+  const [visitors, setVisitors] = useState([]);
+  const [generatingReport, setGeneratingReport] = useState(false);
 
   const loadData = async () => {
     try {
       const data = await base44.entities.CasaDeVida.list("-created_date", 100);
       setCasas(data);
       if (isLeader) {
-        const sols = await base44.entities.CasaDeVidaSolicitud.list("-created_date", 500);
+        const [sols, vis] = await Promise.all([
+           base44.entities.CasaDeVidaSolicitud.list("-created_date", 500),
+           base44.entities.VisitanteCasa.list("-created_date", 500)
+        ]);
         setSolicitudes(sols);
+        setVisitors(vis);
       }
     } catch(e) {}
     setLoading(false);
@@ -75,6 +82,39 @@ export default function CasasDeVida() {
   const handleLogAttendance = async (casa) => {
     alert("Se ha registrado una asistencia exitosa para esta semana en la casa " + casa.name);
     // Simulating attendance log
+  };
+
+  const handleAddVisitor = async () => {
+    if(!visitorName.trim()) return;
+    try {
+      const v = await base44.entities.VisitanteCasa.create({
+        casa_id: showManageForm.id,
+        name: visitorName,
+        date: new Date().toLocaleDateString()
+      });
+      setVisitors([v, ...visitors]);
+      setVisitorName("");
+      alert("Visitante registrado con éxito");
+    } catch(e) { alert("Error registrando visitante"); }
+  };
+
+  const handleGenerateReport = async (casa) => {
+    setGeneratingReport(true);
+    try {
+      const res = await base44.functions.invoke("getGroupReportPDF", { casaId: casa.id });
+      const blob = new Blob([res.data], { type: 'application/pdf' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Salud_${casa.name.replace(/\s+/g, '_')}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch(e) {
+      alert("Error descargando reporte.");
+    }
+    setGeneratingReport(false);
   };
 
   const handleSendBroadcast = async () => {
@@ -231,11 +271,22 @@ export default function CasasDeVida() {
             
             <div className="space-y-6">
               <div className="bg-black/20 rounded-2xl p-5 border border-white/5">
-                <h4 className="font-sans font-bold text-[13px] text-white mb-2 flex items-center gap-2"><Check className="text-ndfm-gold" size={16} /> Registro Semanal</h4>
-                <p className="font-sans text-[11px] text-white/50 mb-4">Marca la asistencia de tu grupo correspondiente a esta semana.</p>
-                <button onClick={() => handleLogAttendance(showManageForm)} className="w-full py-2.5 rounded-xl border border-ndfm-gold/30 text-ndfm-gold font-sans font-bold text-[12px] hover:bg-ndfm-gold hover:text-ndfm-dark transition-all">
-                  Registrar Asistencia Hoy
-                </button>
+                <h4 className="font-sans font-bold text-[13px] text-white mb-2 flex items-center gap-2"><Check className="text-ndfm-gold" size={16} /> Registro Semanal y Salud</h4>
+                <p className="font-sans text-[11px] text-white/50 mb-4">Registra nuevos visitantes y descarga el reporte mensual de la casa.</p>
+                
+                <div className="flex gap-2 mb-4">
+                  <input value={visitorName} onChange={e => setVisitorName(e.target.value)} placeholder="Nombre del visitante" className="flex-1 px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white font-sans text-[12px] focus:border-ndfm-gold focus:outline-none" />
+                  <button onClick={handleAddVisitor} disabled={!visitorName.trim()} className="px-4 py-2 bg-white/10 text-white rounded-lg text-[12px] font-bold hover:bg-white/20 disabled:opacity-50">Añadir</button>
+                </div>
+                
+                <div className="grid grid-cols-2 gap-3">
+                  <button onClick={() => handleLogAttendance(showManageForm)} className="py-2.5 rounded-xl border border-ndfm-gold/30 text-ndfm-gold font-sans font-bold text-[11px] hover:bg-ndfm-gold hover:text-ndfm-dark transition-all">
+                    Asistencia de Hoy
+                  </button>
+                  <button onClick={() => handleGenerateReport(showManageForm)} disabled={generatingReport} className="py-2.5 rounded-xl border border-blue-400/30 text-blue-400 font-sans font-bold text-[11px] hover:bg-blue-400 hover:text-white transition-all disabled:opacity-50">
+                    {generatingReport ? "Generando..." : "Reporte Mensual PDF"}
+                  </button>
+                </div>
               </div>
 
               <div className="bg-black/20 rounded-2xl p-5 border border-white/5">

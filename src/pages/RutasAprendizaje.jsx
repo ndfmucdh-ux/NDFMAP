@@ -164,8 +164,31 @@ export default function RutasAprendizaje() {
                           <div className="relative h-2 bg-white/10 rounded-full overflow-hidden mb-4">
                             <div className={`absolute top-0 left-0 bottom-0 rounded-full ${isCompleted ? 'bg-green-500' : 'bg-gradient-to-r from-ndfm-gold/50 to-ndfm-gold'}`} style={{ width: `${percent}%` }} />
                           </div>
-                          <button className="w-full bg-white/5 hover:bg-white/10 text-white font-sans font-bold text-[13px] py-3 rounded-xl transition-all flex items-center justify-center gap-2 border border-white/10 group-hover:border-ndfm-gold/30">
-                            {isCompleted ? "Ver Certificado" : "Continuar Ruta"} <ChevronRight size={16} />
+                          <button 
+                            onClick={async (e) => {
+                              e.stopPropagation();
+                              if (isCompleted) {
+                                try {
+                                  const res = await base44.functions.invoke("getCertificatePDF", { rutaId: ruta.id });
+                                  const blob = new Blob([res.data], { type: 'application/pdf' });
+                                  const url = window.URL.createObjectURL(blob);
+                                  const a = document.createElement('a');
+                                  a.href = url;
+                                  a.download = `Certificado_${ruta.title.replace(/\s+/g, '_')}.pdf`;
+                                  document.body.appendChild(a);
+                                  a.click();
+                                  window.URL.revokeObjectURL(url);
+                                  document.body.removeChild(a);
+                                } catch(err) {
+                                  alert("Error descargando certificado");
+                                }
+                              } else {
+                                setActiveRuta(ruta);
+                              }
+                            }}
+                            className="w-full bg-white/5 hover:bg-white/10 text-white font-sans font-bold text-[13px] py-3 rounded-xl transition-all flex items-center justify-center gap-2 border border-white/10 group-hover:border-ndfm-gold/30"
+                          >
+                            {isCompleted ? "Descargar Certificado (PDF)" : "Continuar Ruta"} <ChevronRight size={16} />
                           </button>
                         </div>
                       ) : (

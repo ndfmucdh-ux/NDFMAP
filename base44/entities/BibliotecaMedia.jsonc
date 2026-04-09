@@ -1,0 +1,37 @@
+{
+  "name": "BibliotecaMedia",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "predicacion",
+        "curso",
+        "musica"
+      ]
+    },
+    "category": {
+      "type": "string"
+    },
+    "ministry": {
+      "type": "string"
+    },
+    "video_url": {
+      "type": "string"
+    },
+    "thumbnail": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "type",
+    "video_url"
+  ]
+}
