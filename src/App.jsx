@@ -41,6 +41,7 @@ import Noticias from './pages/Noticias';
 import Donaciones from './pages/Donaciones';
 import PanelVoluntarios from './pages/PanelVoluntarios';
 import AdminReportes from './pages/AdminReportes';
+import ChatWidget from './components/ChatWidget';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -116,6 +117,7 @@ function App() {
       <QueryClientProvider client={queryClientInstance}>
         <Router>
           <AuthenticatedApp />
+          <ChatWidget />
         </Router>
         <Toaster />
       </QueryClientProvider>
