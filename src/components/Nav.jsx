@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Menu, X, Search, Bell } from "lucide-react";
+import { Menu, X, Search, Bell, User } from "lucide-react";
 import SearchModal from "./SearchModal";
+import { useAuth } from "@/lib/AuthContext";
 
 const navLinks = [
 {
@@ -48,6 +49,7 @@ const navLinks = [
 
 export default function Nav() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
@@ -165,12 +167,17 @@ export default function Nav() {
           >
             <Search size={18} />
           </button>
-          <button
-            onClick={() => scrollTo("/#visita")}
-            className="hidden lg:flex items-center gap-1 bg-ndfm-gold text-ndfm-dark font-sans text-[13px] font-bold px-5 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all duration-200">
-            
-            Planear Mi Visita →
-          </button>
+          {user ? (
+            <button onClick={() => { navigate('/perfil'); window.scrollTo(0,0); }} className="hidden lg:flex items-center justify-center w-9 h-9 rounded-full bg-ndfm-gold/20 border border-ndfm-gold/50 overflow-hidden hover:scale-105 transition-transform ml-2">
+              {user.avatar_url ? <img src={user.avatar_url} className="w-full h-full object-cover" alt="Perfil" /> : <User size={16} className="text-ndfm-gold" />}
+            </button>
+          ) : (
+            <button
+              onClick={() => scrollTo("/#visita")}
+              className="hidden lg:flex items-center gap-1 bg-ndfm-gold text-ndfm-dark font-sans text-[13px] font-bold px-5 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 ml-2">
+              Planear Mi Visita →
+            </button>
+          )}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="lg:hidden p-2 text-white">

@@ -2,13 +2,42 @@ import { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { X, Image as ImageIcon } from "lucide-react";
+import { X, Image as ImageIcon, Upload, Plus } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
 
 export default function Galeria() {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
   const [lightbox, setLightbox] = useState(null);
   const [photos, setPhotos] = useState([]);
   const [loading, setLoading] = useState(true);
+  
+  const [uploading, setUploading] = useState(false);
+  const [showUploadForm, setShowUploadForm] = useState(false);
+  const [formData, setFormData] = useState({ title: '', category: '' });
+  const [selectedFile, setSelectedFile] = useState(null);
+
+  const handleUpload = async () => {
+    if (!selectedFile) return;
+    setUploading(true);
+    try {
+      const { file_url } = await base44.integrations.Core.UploadFile({ file: selectedFile });
+      const nueva = await base44.entities.GaleriaMedia.create({
+        title: formData.title,
+        category: formData.category,
+        image_url: file_url
+      });
+      setPhotos([nueva, ...photos]);
+      setShowUploadForm(false);
+      setFormData({ title: '', category: '' });
+      setSelectedFile(null);
+    } catch (e) {
+      console.error(e);
+      alert("Error subiendo foto");
+    }
+    setUploading(false);
+  };
 
   useEffect(() => {
     base44.entities.GaleriaMedia.list('-created_date', 50)
@@ -30,6 +59,11 @@ export default function Galeria() {
             <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)" }}>Galería y Media</h1>
             <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
             <p className="font-serif text-white/65 text-[17px] leading-relaxed">Momentos de fe, comunidad y la presencia de Dios en nuestra iglesia.</p>
+            {isAdmin && (
+              <button onClick={() => setShowUploadForm(true)} className="mt-6 flex items-center gap-2 mx-auto bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+                <Upload size={14} /> Subir Nueva Foto
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -60,6 +94,29 @@ export default function Galeria() {
           </div>
         )}
       </div>
+
+      {showUploadForm && (
+        <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6" onClick={() => setShowUploadForm(false)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[500px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="font-serif font-bold text-white text-[20px]">Subir Nueva Foto</h3>
+              <button onClick={() => setShowUploadForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40 transition-colors"><X size={18} /></button>
+            </div>
+            <div className="space-y-4">
+              <input type="file" accept="image/*" onChange={e => setSelectedFile(e.target.files?.[0])} className="w-full text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold hover:file:bg-ndfm-gold/30 cursor-pointer" />
+              <input value={formData.title} onChange={e => setFormData({ ...formData, title: e.target.value })} placeholder="Título de la imagen" className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
+              <input value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })} placeholder="Categoría (ej: Eventos, Jóvenes, General)" className="w-full px-4 py-3 font-sans text-[13px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
+              
+              <div className="flex gap-3 pt-4">
+                <button onClick={() => setShowUploadForm(false)} className="flex-1 py-3 rounded-full border border-white/15 font-sans font-bold text-[13px] text-white/55 hover:border-white/30 transition-all">Cancelar</button>
+                <button onClick={handleUpload} disabled={uploading || !selectedFile} className="flex-1 py-3 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-40 flex items-center justify-center gap-2">
+                  {uploading ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin" /> : "Subir Foto"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {lightbox && (
         <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.95)] flex items-center justify-center p-4 backdrop-blur-sm" onClick={() => setLightbox(null)}>

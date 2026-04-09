@@ -77,11 +77,11 @@ export default function AdminReportes() {
           </div>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] p-6 rounded-2xl flex flex-col items-center text-center hover:scale-105 transition-transform shadow-lg">
-              <Users size={32} className="text-ndfm-gold mb-4" />
-              <p className="font-sans text-[12px] text-white/60 font-bold uppercase tracking-wider mb-2">Miembros</p>
-              <p className="font-serif font-black text-white text-[40px] leading-none">{stats.users}</p>
-            </div>
+            <a href="/admin/pastoral" className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] p-6 rounded-2xl flex flex-col items-center text-center hover:scale-105 transition-transform shadow-lg block hover:border-ndfm-gold/60 cursor-pointer">
+              <Users size={32} className="text-ndfm-gold mb-4 mx-auto" />
+              <p className="font-sans text-[12px] text-white/60 font-bold uppercase tracking-wider mb-2 text-center">Miembros (Seguimiento)</p>
+              <p className="font-serif font-black text-white text-[40px] leading-none text-center">{stats.users}</p>
+            </a>
             <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] p-6 rounded-2xl flex flex-col items-center text-center hover:scale-105 transition-transform shadow-lg">
               <CalendarCheck size={32} className="text-ndfm-gold mb-4" />
               <p className="font-sans text-[12px] text-white/60 font-bold uppercase tracking-wider mb-2">Asistencias</p>

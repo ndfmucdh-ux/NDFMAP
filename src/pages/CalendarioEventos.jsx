@@ -33,6 +33,9 @@ export default function CalendarioEventos() {
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [selectedDay, setSelectedDay] = useState(null);
+  const [editingId, setEditingId] = useState(null);
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [recurrence, setRecurrence] = useState("none"); // none, weekly, monthly
   const [visible, setVisible] = useState(false);
   const ref = useRef(null);
 
@@ -52,11 +55,78 @@ export default function CalendarioEventos() {
   const handleSave = async () => {
     if (!formData.title || !formData.date) return;
     setSaving(true);
-    const created = await base44.entities.Evento.create(formData);
-    setEntityEvents(prev => [created, ...prev]);
+    
+    let finalImageUrl = formData.image_url;
+    if (selectedImage) {
+      try {
+        const res = await base44.integrations.Core.UploadFile({ file: selectedImage });
+        finalImageUrl = res.file_url;
+      } catch (e) {
+        console.error("Error al subir imagen:", e);
+      }
+    }
+    
+    const baseEventData = { ...formData, image_url: finalImageUrl };
+    
+    if (editingId) {
+      const updated = await base44.entities.Evento.update(editingId, baseEventData);
+      setEntityEvents(prev => prev.map(e => e.id === editingId ? updated : e));
+    } else {
+      // Generar eventos recurrentes básicos
+      const eventsToCreate = [];
+      eventsToCreate.push(baseEventData);
+      
+      let currentDateObj = parseISO(baseEventData.date);
+      for (let i = 1; i < 12; i++) { // Max 12 repeticiones
+        if (recurrence === "weekly") {
+           currentDateObj = addMonths(currentDateObj, 0); // Solo para no modificar la variable temporalmente
+           currentDateObj.setDate(currentDateObj.getDate() + 7);
+           eventsToCreate.push({ ...baseEventData, date: format(currentDateObj, "yyyy-MM-dd") });
+        } else if (recurrence === "monthly") {
+           currentDateObj = addMonths(currentDateObj, 1);
+           eventsToCreate.push({ ...baseEventData, date: format(currentDateObj, "yyyy-MM-dd") });
+        } else {
+          break;
+        }
+      }
+      
+      const createdEvents = [];
+      for (const evData of eventsToCreate) {
+        const created = await base44.entities.Evento.create(evData);
+        createdEvents.push(created);
+      }
+      setEntityEvents(prev => [...createdEvents, ...prev]);
+    }
+    
     setShowForm(false);
     setFormData(EMPTY_FORM);
+    setEditingId(null);
+    setSelectedImage(null);
+    setRecurrence("none");
     setSaving(false);
+  };
+
+  const handleDelete = async (id) => {
+    if (!confirm("¿Eliminar este evento permanentemente?")) return;
+    await base44.entities.Evento.delete(id);
+    setEntityEvents(prev => prev.filter(e => e.id !== id));
+  };
+
+  const openEdit = (ev) => {
+    setEditingId(ev.id);
+    setFormData({
+      title: ev.title || "",
+      description: ev.description || "",
+      date: ev.date || "",
+      time: ev.time || "",
+      location: ev.location || "",
+      category: ev.category || "General",
+      image_url: ev.image_url || ev.image || "",
+      featured: ev.featured || false
+    });
+    setRecurrence("none");
+    setSelectedImage(null);
+    setShowForm(true);
   };
 
   const monthStart = startOfMonth(currentDate);

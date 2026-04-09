@@ -41,6 +41,7 @@ import Noticias from './pages/Noticias';
 import Donaciones from './pages/Donaciones';
 import PanelVoluntarios from './pages/PanelVoluntarios';
 import AdminReportes from './pages/AdminReportes';
+import AdminPastoral from './pages/AdminPastoral';
 import ChatWidget from './components/ChatWidget';
 
 const AuthenticatedApp = () => {
@@ -104,6 +105,7 @@ const AuthenticatedApp = () => {
       <Route path="/donaciones" element={<Donaciones />} />
       <Route path="/panel-voluntarios" element={<PanelVoluntarios />} />
       <Route path="/admin/reportes" element={<AdminReportes />} />
+      <Route path="/admin/pastoral" element={<AdminPastoral />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

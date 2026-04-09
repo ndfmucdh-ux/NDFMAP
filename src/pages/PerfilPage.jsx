@@ -2,13 +2,37 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
-import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield } from "lucide-react";
+import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield, Camera, Edit2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 export default function PerfilPage() {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
+  const [uploading, setUploading] = useState(false);
+  const [editingName, setEditingName] = useState(false);
+  const [newName, setNewName] = useState(user?.full_name || "");
+
+  const handleAvatarUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      await base44.auth.updateMe({ avatar_url: file_url });
+    } catch (err) {
+      console.error(err);
+      alert("Error subiendo imagen.");
+    }
+    setUploading(false);
+  };
+
+  const handleNameSave = async () => {
+    if (!newName.trim()) return;
+    await base44.auth.updateMe({ full_name: newName });
+    setEditingName(false);
+  };
 
   const getNextLevel = (points) => {
     if (points >= 1000) return "Líder Espiritual";
@@ -63,8 +87,17 @@ export default function PerfilPage() {
       <div className="py-16 px-6 lg:px-20 max-w-[600px] mx-auto">
         {user ? (
           <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl p-8 shadow-2xl">
-            <div className="w-24 h-24 rounded-full bg-gradient-to-br from-ndfm-gold/40 to-ndfm-gold/5 flex items-center justify-center mx-auto mb-6 border-2 border-ndfm-gold/30 relative">
-              <User size={40} className="text-ndfm-gold" />
+            <div className="w-24 h-24 rounded-full bg-gradient-to-br from-ndfm-gold/40 to-ndfm-gold/5 flex items-center justify-center mx-auto mb-6 border-2 border-ndfm-gold/30 relative group">
+              {user.avatar_url ? (
+                <img src={user.avatar_url} alt="Perfil" className="w-full h-full object-cover rounded-full" />
+              ) : (
+                <User size={40} className="text-ndfm-gold" />
+              )}
+              <label className="absolute inset-0 bg-black/60 rounded-full flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                {uploading ? <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin" /> : <Camera size={20} className="text-white mb-1" />}
+                <span className="text-[9px] text-white font-sans uppercase">Cambiar</span>
+                <input type="file" accept="image/*" className="hidden" onChange={handleAvatarUpload} disabled={uploading} />
+              </label>
               <div className="absolute -bottom-2 -right-2 bg-ndfm-dark border border-ndfm-gold/50 rounded-full p-2 shadow-lg">
                 <Award size={16} className="text-ndfm-gold" />
               </div>
@@ -83,7 +116,19 @@ export default function PerfilPage() {
               </div>
             </div>
             
-            <h2 className="font-serif font-black text-white text-[28px] text-center mb-1">{user.full_name}</h2>
+            <div className="flex items-center justify-center gap-3 mb-1">
+              {editingName ? (
+                <div className="flex items-center gap-2">
+                  <input value={newName} onChange={e => setNewName(e.target.value)} className="bg-white/10 border border-ndfm-gold/50 rounded px-3 py-1 text-white font-serif text-[18px] focus:outline-none text-center max-w-[200px]" autoFocus />
+                  <button onClick={handleNameSave} className="bg-ndfm-gold text-ndfm-dark px-3 py-1 rounded text-[12px] font-sans font-bold">Guardar</button>
+                </div>
+              ) : (
+                <>
+                  <h2 className="font-serif font-black text-white text-[28px] text-center">{user.full_name}</h2>
+                  <button onClick={() => { setNewName(user.full_name); setEditingName(true); }} className="text-white/40 hover:text-ndfm-gold transition-colors"><Edit2 size={16} /></button>
+                </>
+              )}
+            </div>
             <div className="flex items-center justify-center gap-2 text-white/50 font-sans text-[13px] mb-4">
               <Mail size={13} />{user.email}
             </div>
