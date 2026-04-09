@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Menu, X, Search, Bell, User } from "lucide-react";
+import { Menu, X, Search, Bell, User, Globe } from "lucide-react";
 import SearchModal from "./SearchModal";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
@@ -177,7 +177,10 @@ export default function Nav() {
 
         {/* Right */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <div id="google_translate_element" className="mr-1 sm:mr-2 scale-90 sm:scale-100 origin-right" />
+          <div className="flex items-center gap-1.5 mr-1 sm:mr-2 opacity-80 hover:opacity-100 transition-opacity">
+            <Globe size={16} className="text-white/70" />
+            <div id="google_translate_element" className="scale-90 origin-left" />
+          </div>
           <button 
             onClick={() => navigate('/notificaciones')}
             className="p-2 text-white/70 hover:text-ndfm-gold transition-colors relative"

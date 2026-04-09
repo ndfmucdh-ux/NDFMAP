@@ -1,63 +1,52 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Share2, Info, ArrowRight } from "lucide-react";
+import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
 const VERSIONS = [
-  { id: "rv1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
-  { id: "nvi", name: "Nueva Versión Internacional (NVI)", lang: "es" },
-  { id: "kjv", name: "King James Version (KJV)", lang: "en" },
-  { id: "niv", name: "New International Version (NIV)", lang: "en" },
+  { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
+  { id: "NVI", name: "Nueva Versión Int. (NVI)", lang: "es" },
+  { id: "KJV", name: "King James Version (KJV)", lang: "en" },
+  { id: "NIV", name: "New International Version (NIV)", lang: "en" },
 ];
 
 const BOOKS = [
-  { id: "genesis", name: "Génesis", chapters: 50 },
-  { id: "exodus", name: "Éxodo", chapters: 40 },
-  { id: "psalms", name: "Salmos", chapters: 150 },
-  { id: "proverbs", name: "Proverbios", chapters: 31 },
-  { id: "isaiah", name: "Isaías", chapters: 66 },
-  { id: "matthew", name: "Mateo", chapters: 28 },
-  { id: "mark", name: "Marcos", chapters: 16 },
-  { id: "luke", name: "Lucas", chapters: 24 },
-  { id: "john", name: "Juan", chapters: 21 },
-  { id: "acts", name: "Hechos", chapters: 28 },
-  { id: "romans", name: "Romanos", chapters: 16 },
-  { id: "ephesians", name: "Efesios", chapters: 6 },
-  { id: "philippians", name: "Filipenses", chapters: 4 },
-  { id: "revelation", name: "Apocalipsis", chapters: 22 },
-];
-
-// Fallback verses for demo since we don't have a reliable full bible API without auth
-const DUMMY_VERSES = [
-  { num: 1, text: "En el principio creó Dios los cielos y la tierra." },
-  { num: 2, text: "Y la tierra estaba desordenada y vacía, y las tinieblas estaban sobre la faz del abismo, y el Espíritu de Dios se movía sobre la faz de las aguas." },
-  { num: 3, text: "Y dijo Dios: Sea la luz; y fue la luz." },
-  { num: 4, text: "Y vio Dios que la luz era buena; y separó Dios la luz de las tinieblas." },
-  { num: 5, text: "Y llamó Dios a la luz Día, y a las tinieblas llamó Noche. Y fue la tarde y la mañana un día." },
-  { num: 6, text: "Luego dijo Dios: Haya expansión en medio de las aguas, y separe las aguas de las aguas." },
-  { num: 7, text: "E hizo Dios la expansión, y separó las aguas que estaban debajo de la expansión, de las aguas que estaban sobre la expansión. Y fue así." },
-  { num: 8, text: "Y llamó Dios a la expansión Cielos. Y fue la tarde y la mañana el día segundo." },
-  { num: 9, text: "Dijo también Dios: Júntense las aguas que están debajo de los cielos en un lugar, y descúbrase lo seco. Y fue así." },
-  { num: 10, text: "Y llamó Dios a lo seco Tierra, y a la reunión de las aguas llamó Mares. Y vio Dios que era bueno." },
+  { id: 1, name: "Génesis", chapters: 50 },
+  { id: 2, name: "Éxodo", chapters: 40 },
+  { id: 19, name: "Salmos", chapters: 150 },
+  { id: 20, name: "Proverbios", chapters: 31 },
+  { id: 23, name: "Isaías", chapters: 66 },
+  { id: 40, name: "Mateo", chapters: 28 },
+  { id: 41, name: "Marcos", chapters: 16 },
+  { id: 42, name: "Lucas", chapters: 24 },
+  { id: 43, name: "Juan", chapters: 21 },
+  { id: 44, name: "Hechos", chapters: 28 },
+  { id: 45, name: "Romanos", chapters: 16 },
+  { id: 49, name: "Efesios", chapters: 6 },
+  { id: 50, name: "Filipenses", chapters: 4 },
+  { id: 66, name: "Apocalipsis", chapters: 22 },
 ];
 
 export default function BibliaPage() {
   const navigate = useNavigate();
-  const [version, setVersion] = useState("rv1960");
+  const [version, setVersion] = useState("RV1960");
   const [book, setBook] = useState(BOOKS[0]);
   const [chapter, setChapter] = useState(1);
-  const [verses, setVerses] = useState(DUMMY_VERSES);
+  const [verses, setVerses] = useState([]);
+  const [loading, setLoading] = useState(false);
   
   const [showBooks, setShowBooks] = useState(false);
   const [showChapters, setShowChapters] = useState(false);
+  const [showVersesSelector, setShowVersesSelector] = useState(false);
   
   const [highlighted, setHighlighted] = useState([]);
   const [copied, setCopied] = useState(null);
 
-  // Load highlights from local storage
+  const verseRefs = useRef({});
+
   useEffect(() => {
     const saved = localStorage.getItem("ndfm_bible_highlights");
     if (saved) setHighlighted(JSON.parse(saved));
@@ -71,9 +60,41 @@ export default function BibliaPage() {
   };
 
   const handleCopy = (verse) => {
-    navigator.clipboard.writeText(`"${verse.text}" - ${book.name} ${chapter}:${verse.num} (${version.toUpperCase()})`);
-    setCopied(verse.num);
+    navigator.clipboard.writeText(`"${verse.text}" - ${book.name} ${chapter}:${verse.verse} (${version})`);
+    setCopied(verse.verse);
     setTimeout(() => setCopied(null), 2000);
+  };
+
+  useEffect(() => {
+    const fetchChapter = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(`https://bolls.life/get-text/${version}/${book.id}/${chapter}/`);
+        if (response.ok) {
+          const data = await response.json();
+          const cleanedData = data.map(v => ({
+            ...v,
+            text: v.text.replace(/<[^>]+>/g, '').trim()
+          }));
+          setVerses(cleanedData);
+        } else {
+          setVerses([]);
+        }
+      } catch (error) {
+        console.error("Error fetching verses", error);
+        setVerses([]);
+      }
+      setLoading(false);
+    };
+    fetchChapter();
+  }, [version, book.id, chapter]);
+
+  const scrollToVerse = (verseNum) => {
+    setShowVersesSelector(false);
+    const el = verseRefs.current[verseNum];
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
   };
 
   return (
@@ -111,7 +132,7 @@ export default function BibliaPage() {
               <div className="relative">
                 <select 
                   value={version} 
-                  onChange={(e) => setVersion(e.target.value)}
+                  onChange={(e) => { setVersion(e.target.value); setVerses([]); }}
                   className="w-full appearance-none bg-[#F5F0E6] border border-[#E0D6C2] text-[#2E2A25] font-serif font-bold text-[14px] px-4 py-3 rounded-xl focus:outline-none focus:border-[#A6801C] focus:ring-1 focus:ring-[#A6801C] transition-all cursor-pointer"
                 >
                   {VERSIONS.map(v => <option key={v.id} value={v.id}>{v.name}</option>)}
@@ -120,13 +141,13 @@ export default function BibliaPage() {
               </div>
             </div>
 
-            {/* Navigation (Book/Chapter) */}
+            {/* Navigation (Book/Chapter/Verse) */}
             <div className="bg-white rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-[#E0D6C2]/30">
               <label className="font-sans text-[11px] font-bold text-[#A6801C] uppercase tracking-wider mb-3 block">Navegación</label>
               
               <button 
-                onClick={() => setShowBooks(!showBooks)}
-                className="w-full flex items-center justify-between bg-[#F5F0E6] border border-[#E0D6C2] hover:border-[#A6801C] text-[#2E2A25] font-serif font-bold text-[16px] px-4 py-3 rounded-xl transition-all mb-3"
+                onClick={() => { setShowBooks(!showBooks); setShowChapters(false); setShowVersesSelector(false); }}
+                className="w-full flex items-center justify-between bg-[#F5F0E6] border border-[#E0D6C2] hover:border-[#A6801C] text-[#2E2A25] font-serif font-bold text-[15px] px-4 py-3 rounded-xl transition-all mb-3"
               >
                 {book.name}
                 <ChevronRight size={18} className={`text-[#A6801C] transition-transform ${showBooks ? 'rotate-90' : ''}`} />
@@ -139,7 +160,7 @@ export default function BibliaPage() {
                       {BOOKS.map(b => (
                         <button 
                           key={b.id} 
-                          onClick={() => { setBook(b); setChapter(1); setShowBooks(false); }}
+                          onClick={() => { setBook(b); setChapter(1); setShowBooks(false); setVerses([]); }}
                           className={`w-full text-left px-4 py-2 rounded-lg font-serif text-[14px] transition-colors ${book.id === b.id ? 'bg-[#D1AB5C] text-white font-bold' : 'hover:bg-[#F5F0E6] text-[#4A4641]'}`}
                         >
                           {b.name}
@@ -151,8 +172,8 @@ export default function BibliaPage() {
               </AnimatePresence>
 
               <button 
-                onClick={() => setShowChapters(!showChapters)}
-                className="w-full flex items-center justify-between bg-[#F5F0E6] border border-[#E0D6C2] hover:border-[#A6801C] text-[#2E2A25] font-serif font-bold text-[16px] px-4 py-3 rounded-xl transition-all"
+                onClick={() => { setShowChapters(!showChapters); setShowBooks(false); setShowVersesSelector(false); }}
+                className="w-full flex items-center justify-between bg-[#F5F0E6] border border-[#E0D6C2] hover:border-[#A6801C] text-[#2E2A25] font-serif font-bold text-[15px] px-4 py-3 rounded-xl transition-all mb-3"
               >
                 Capítulo {chapter}
                 <ChevronRight size={18} className={`text-[#A6801C] transition-transform ${showChapters ? 'rotate-90' : ''}`} />
@@ -160,13 +181,13 @@ export default function BibliaPage() {
 
               <AnimatePresence>
                 {showChapters && (
-                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden mt-3">
-                    <div className="grid grid-cols-4 gap-2 max-h-[180px] overflow-y-auto pr-2 custom-scrollbar">
+                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden mb-4">
+                    <div className="grid grid-cols-6 md:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[180px] overflow-y-auto pr-2 custom-scrollbar">
                       {Array.from({ length: book.chapters }).map((_, i) => (
                         <button 
                           key={i} 
-                          onClick={() => { setChapter(i + 1); setShowChapters(false); }}
-                          className={`aspect-square flex items-center justify-center rounded-lg font-sans font-bold text-[14px] transition-colors ${chapter === i + 1 ? 'bg-[#D1AB5C] text-white shadow-md' : 'bg-[#F5F0E6] hover:bg-[#E0D6C2] text-[#4A4641]'}`}
+                          onClick={() => { setChapter(i + 1); setShowChapters(false); setVerses([]); }}
+                          className={`aspect-square flex items-center justify-center rounded-md font-sans font-bold text-[13px] transition-colors ${chapter === i + 1 ? 'bg-[#D1AB5C] text-white shadow-md' : 'bg-[#F5F0E6] hover:bg-[#E0D6C2] text-[#4A4641]'}`}
                         >
                           {i + 1}
                         </button>
@@ -175,6 +196,34 @@ export default function BibliaPage() {
                   </motion.div>
                 )}
               </AnimatePresence>
+
+              <button 
+                onClick={() => { setShowVersesSelector(!showVersesSelector); setShowBooks(false); setShowChapters(false); }}
+                className="w-full flex items-center justify-between bg-[#F5F0E6] border border-[#E0D6C2] hover:border-[#A6801C] text-[#2E2A25] font-serif font-bold text-[15px] px-4 py-3 rounded-xl transition-all"
+                disabled={loading || verses.length === 0}
+              >
+                Ir a un Versículo
+                <List size={18} className={`text-[#A6801C] transition-transform ${showVersesSelector ? 'rotate-180' : ''}`} />
+              </button>
+
+              <AnimatePresence>
+                {showVersesSelector && !loading && verses.length > 0 && (
+                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden mt-3">
+                    <div className="grid grid-cols-6 md:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[180px] overflow-y-auto pr-2 custom-scrollbar">
+                      {verses.map(v => (
+                        <button 
+                          key={v.verse} 
+                          onClick={() => scrollToVerse(v.verse)}
+                          className="aspect-square flex items-center justify-center rounded-md font-sans font-bold text-[13px] transition-colors bg-[#F5F0E6] hover:bg-[#D1AB5C] hover:text-white text-[#4A4641]"
+                        >
+                          {v.verse}
+                        </button>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
             </div>
 
             {/* Action Card */}
@@ -193,81 +242,87 @@ export default function BibliaPage() {
 
           {/* Main Reading Area */}
           <div className="lg:col-span-9">
-            <div className="bg-white rounded-[2.5rem] p-8 md:p-14 shadow-[0_15px_50px_rgba(0,0,0,0.05)] border border-[#E0D6C2]/50 min-h-[70vh]">
+            <div className="bg-white rounded-[2.5rem] p-6 md:p-14 shadow-[0_15px_50px_rgba(0,0,0,0.05)] border border-[#E0D6C2]/50 min-h-[70vh]">
               
-              <div className="text-center mb-12">
-                <h2 className="font-serif font-black text-[#2E2A25] text-[40px] md:text-[56px] leading-none mb-4">{book.name} {chapter}</h2>
+              <div className="text-center mb-10">
+                <h2 className="font-serif font-black text-[#2E2A25] text-[36px] md:text-[56px] leading-none mb-4">{book.name} {chapter}</h2>
                 <div className="w-16 h-1 bg-[#D1AB5C] mx-auto rounded-full" />
               </div>
 
-              <div className="max-w-[800px] mx-auto space-y-2">
-                {verses.map((v) => {
-                  const id = `${book.id}-${chapter}-${v.num}`;
-                  const isHigh = highlighted.includes(id);
-                  
-                  return (
-                    <motion.div 
-                      layout
-                      key={v.num}
-                      className={`relative group rounded-2xl p-4 md:px-6 transition-all duration-300 ${isHigh ? 'bg-[#FEF9E6] border border-[#F5E0AD]' : 'hover:bg-[#F9F7F2] border border-transparent'}`}
-                    >
-                      <div className="flex gap-4 items-start">
-                        <span className={`font-sans font-bold text-[12px] pt-1.5 w-6 text-right shrink-0 ${isHigh ? 'text-[#A6801C]' : 'text-[#A09B92]'}`}>
-                          {v.num}
-                        </span>
-                        <p className={`font-serif text-[18px] md:text-[21px] leading-[1.8] flex-1 ${isHigh ? 'text-[#5C4A26] font-medium' : 'text-[#4A4641]'}`}>
-                          {v.text}
-                        </p>
-                      </div>
+              {loading ? (
+                <div className="flex flex-col items-center justify-center py-20 text-[#A6801C]">
+                  <Loader2 size={40} className="animate-spin mb-4" />
+                  <p className="font-sans text-[13px] font-bold tracking-wider uppercase">Cargando Escrituras...</p>
+                </div>
+              ) : verses.length === 0 ? (
+                <div className="text-center py-20 text-[#A09B92]">
+                  <BookOpen size={48} className="mx-auto mb-4 opacity-50" />
+                  <p className="font-serif text-[18px]">No se pudo cargar este capítulo. Intenta con otra versión o verifica tu conexión.</p>
+                </div>
+              ) : (
+                <div className="max-w-[800px] mx-auto space-y-0">
+                  {verses.map((v) => {
+                    const id = `${version}-${book.id}-${chapter}-${v.verse}`;
+                    const isHigh = highlighted.includes(id);
+                    
+                    return (
+                      <motion.div 
+                        layout
+                        key={v.verse}
+                        ref={el => verseRefs.current[v.verse] = el}
+                        className={`relative group rounded-xl p-2 md:px-4 transition-all duration-300 ${isHigh ? 'bg-[#FEF9E6] border border-[#F5E0AD]' : 'hover:bg-[#F9F7F2] border border-transparent'}`}
+                      >
+                        <div className="flex gap-3 md:gap-4 items-start">
+                          <span className={`font-sans font-bold text-[12px] pt-[3px] md:pt-1 w-5 md:w-6 text-right shrink-0 ${isHigh ? 'text-[#A6801C]' : 'text-[#A09B92]'}`}>
+                            {v.verse}
+                          </span>
+                          <p className={`font-serif text-[17px] md:text-[20px] leading-relaxed flex-1 ${isHigh ? 'text-[#5C4A26] font-medium' : 'text-[#4A4641]'}`}>
+                            {v.text}
+                          </p>
+                        </div>
 
-                      {/* Interactive Floating Menu */}
-                      <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white shadow-lg rounded-full px-2 py-1 border border-[#E0D6C2]">
-                        <button 
-                          onClick={() => saveHighlight(id)}
-                          className={`p-2 rounded-full transition-colors ${isHigh ? 'text-[#D1AB5C] bg-[#FEF9E6]' : 'text-[#A09B92] hover:bg-[#F5F0E6] hover:text-[#A6801C]'}`}
-                          title="Resaltar"
-                        >
-                          <Highlighter size={16} />
-                        </button>
-                        <button 
-                          onClick={() => handleCopy(v)}
-                          className="p-2 rounded-full text-[#A09B92] hover:bg-[#F5F0E6] hover:text-[#A6801C] transition-colors"
-                          title="Copiar"
-                        >
-                          {copied === v.num ? <CheckCircle2 size={16} className="text-green-500" /> : <Copy size={16} />}
-                        </button>
-                        <button 
-                          onClick={() => navigate("/notas")}
-                          className="p-2 rounded-full text-[#A09B92] hover:bg-[#F5F0E6] hover:text-[#A6801C] transition-colors"
-                          title="Añadir Nota"
-                        >
-                          <BookOpen size={16} />
-                        </button>
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </div>
+                        {/* Interactive Floating Menu */}
+                        <div className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white shadow-lg rounded-full px-2 py-1 border border-[#E0D6C2]">
+                          <button 
+                            onClick={() => saveHighlight(id)}
+                            className={`p-2 rounded-full transition-colors ${isHigh ? 'text-[#D1AB5C] bg-[#FEF9E6]' : 'text-[#A09B92] hover:bg-[#F5F0E6] hover:text-[#A6801C]'}`}
+                            title="Resaltar"
+                          >
+                            <Highlighter size={16} />
+                          </button>
+                          <button 
+                            onClick={() => handleCopy(v)}
+                            className="p-2 rounded-full text-[#A09B92] hover:bg-[#F5F0E6] hover:text-[#A6801C] transition-colors"
+                            title="Copiar"
+                          >
+                            {copied === v.verse ? <CheckCircle2 size={16} className="text-green-500" /> : <Copy size={16} />}
+                          </button>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              )}
 
               {/* Navigation Footer */}
               <div className="mt-16 pt-8 border-t border-[#E0D6C2]/50 flex items-center justify-between max-w-[800px] mx-auto">
                 <button 
-                  disabled={chapter === 1}
-                  onClick={() => { setChapter(c => Math.max(1, c - 1)); window.scrollTo({ top: 300, behavior: 'smooth' }); }}
-                  className="font-sans font-bold text-[13px] text-[#A6801C] uppercase tracking-wider flex items-center gap-2 hover:opacity-70 disabled:opacity-30 transition-opacity"
+                  disabled={chapter === 1 || loading}
+                  onClick={() => { setChapter(c => Math.max(1, c - 1)); setVerses([]); window.scrollTo({ top: 300, behavior: 'smooth' }); }}
+                  className="font-sans font-bold text-[12px] md:text-[13px] text-[#A6801C] uppercase tracking-wider flex items-center gap-1.5 md:gap-2 hover:opacity-70 disabled:opacity-30 transition-opacity"
                 >
-                  <ChevronRight size={18} className="rotate-180" /> Anterior
+                  <ChevronRight size={18} className="rotate-180" /> <span className="hidden sm:inline">Anterior</span>
                 </button>
                 <div className="flex items-center gap-2 text-[#A09B92]">
                   <Info size={16} />
-                  <span className="font-serif italic text-[14px]">Selecciona un versículo para interactuar</span>
+                  <span className="font-serif italic text-[12px] md:text-[14px]">Selecciona un versículo para interactuar</span>
                 </div>
                 <button 
-                  disabled={chapter === book.chapters}
-                  onClick={() => { setChapter(c => Math.min(book.chapters, c + 1)); window.scrollTo({ top: 300, behavior: 'smooth' }); }}
-                  className="font-sans font-bold text-[13px] text-[#A6801C] uppercase tracking-wider flex items-center gap-2 hover:opacity-70 disabled:opacity-30 transition-opacity"
+                  disabled={chapter === book.chapters || loading}
+                  onClick={() => { setChapter(c => Math.min(book.chapters, c + 1)); setVerses([]); window.scrollTo({ top: 300, behavior: 'smooth' }); }}
+                  className="font-sans font-bold text-[12px] md:text-[13px] text-[#A6801C] uppercase tracking-wider flex items-center gap-1.5 md:gap-2 hover:opacity-70 disabled:opacity-30 transition-opacity"
                 >
-                  Siguiente <ChevronRight size={18} />
+                  <span className="hidden sm:inline">Siguiente</span> <ChevronRight size={18} />
                 </button>
               </div>
 
