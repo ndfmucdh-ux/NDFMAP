@@ -48,6 +48,7 @@ import AdminPastoral from './pages/AdminPastoral';
 import AdminAnalisis from './pages/AdminAnalisis';
 import Mentoria from './pages/Mentoria';
 import CirculosOracion from './pages/CirculosOracion';
+import RutasAprendizaje from './pages/RutasAprendizaje';
 import ChatWidget from './components/ChatWidget';
 
 const AuthenticatedApp = () => {
@@ -118,6 +119,7 @@ const AuthenticatedApp = () => {
       <Route path="/admin/pastoral" element={<AdminPastoral />} />
       <Route path="/admin/analisis" element={<AdminAnalisis />} />
       <Route path="/admin/planificador" element={<PlanificadorEventos />} />
+      <Route path="/rutas" element={<RutasAprendizaje />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

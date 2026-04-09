@@ -1,0 +1,23 @@
+{
+  "name": "RutaProgreso",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "ruta_id": {
+      "type": "string"
+    },
+    "completed_steps": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "user_email",
+    "ruta_id"
+  ]
+}

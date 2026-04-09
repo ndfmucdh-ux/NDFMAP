@@ -1,0 +1,48 @@
+{
+  "name": "RutaAprendizaje",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "sermon",
+              "reading",
+              "task"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "points": {
+            "type": "number",
+            "default": 10
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "title",
+    "steps"
+  ]
+}

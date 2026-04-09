@@ -40,6 +40,7 @@ const navLinks = [
   { label: "Notas Espirituales", href: "/notas" },
   { label: "Control de Asistencia", href: "/asistencia" },
   { label: "Chat Comunitario", href: "/chat" },
+  { label: "Rutas de Aprendizaje", href: "/rutas" },
   { label: "Sistema de Oración", href: "/oracion" },
   { label: "Círculos de Oración", href: "/circulos-oracion" },
   { label: "Mentoría", href: "/mentoria" },
@@ -179,7 +180,10 @@ export default function Nav() {
 
         {/* Right */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <div id="google_translate_element" className="mr-1 sm:mr-2 opacity-80 hover:opacity-100 transition-opacity" />
+          <div className="flex items-center gap-2 mr-1 sm:mr-2 opacity-90 hover:opacity-100 transition-opacity bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+            <Globe size={14} className="text-ndfm-gold" />
+            <div id="google_translate_element" className="translate-widget-container" />
+          </div>
           <button 
             onClick={() => navigate('/notificaciones')}
             className="p-2 text-white/70 hover:text-ndfm-gold transition-colors relative"

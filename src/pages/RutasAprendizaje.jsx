@@ -1,0 +1,311 @@
+import React, { useState, useEffect } from "react";
+import Nav from "../components/Nav";
+import Footer from "../components/Footer";
+import BackButton from "../components/BackButton";
+import { BookOpen, Video, Target, CheckCircle, ChevronRight, Lock, Map, PlayCircle, Plus } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
+
+export default function RutasAprendizaje() {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
+  const [rutas, setRutas] = useState([]);
+  const [progresos, setProgresos] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  // View state
+  const [activeRuta, setActiveRuta] = useState(null);
+
+  // Admin form
+  const [showAdminForm, setShowAdminForm] = useState(false);
+  const [formRuta, setFormRuta] = useState({ title: "", description: "", image_url: "", steps: [] });
+  const [newStep, setNewStep] = useState({ title: "", type: "reading", description: "", url: "", points: 10 });
+
+  const loadData = async () => {
+    try {
+      const dataRutas = await base44.entities.RutaAprendizaje.list("-created_date", 50);
+      setRutas(dataRutas);
+      
+      if (user) {
+        const dataProg = await base44.entities.RutaProgreso.filter({ user_email: user.email }, "-created_date", 50);
+        setProgresos(dataProg);
+      }
+    } catch(e) {}
+    setLoading(false);
+  };
+
+  useEffect(() => { loadData(); }, [user]);
+
+  const handleCreateRuta = async () => {
+    if (!formRuta.title || formRuta.steps.length === 0) return alert("Añade título y al menos un paso.");
+    try {
+      await base44.entities.RutaAprendizaje.create(formRuta);
+      setShowAdminForm(false);
+      setFormRuta({ title: "", description: "", image_url: "", steps: [] });
+      loadData();
+    } catch(e) { alert("Error creando ruta"); }
+  };
+
+  const handleAddStep = () => {
+    if (!newStep.title) return;
+    setFormRuta({ ...formRuta, steps: [...formRuta.steps, newStep] });
+    setNewStep({ title: "", type: "reading", description: "", url: "", points: 10 });
+  };
+
+  const handleEnroll = async (ruta) => {
+    if (!user) return alert("Inicia sesión para comenzar esta ruta.");
+    try {
+      const newProg = await base44.entities.RutaProgreso.create({
+        user_email: user.email,
+        ruta_id: ruta.id,
+        completed_steps: []
+      });
+      setProgresos([...progresos, newProg]);
+      setActiveRuta(ruta);
+    } catch(e) {}
+  };
+
+  const handleCompleteStep = async (stepIndex, points) => {
+    if (!user || !activeRuta) return;
+    const progress = progresos.find(p => p.ruta_id === activeRuta.id);
+    if (!progress) return;
+
+    if (progress.completed_steps.includes(stepIndex)) return;
+
+    try {
+      const newCompleted = [...progress.completed_steps, stepIndex];
+      const updatedProg = await base44.entities.RutaProgreso.update(progress.id, { completed_steps: newCompleted });
+      setProgresos(prev => prev.map(p => p.id === progress.id ? updatedProg : p));
+      
+      await base44.auth.updateMe({ points: (user.points || 0) + points });
+      alert(`¡Paso completado! Ganaste ${points} Puntos de Fe.`);
+    } catch(e) {}
+  };
+
+  const getIconForType = (type) => {
+    switch (type) {
+      case 'sermon': return <Video size={18} />;
+      case 'reading': return <BookOpen size={18} />;
+      case 'task': return <Target size={18} />;
+      default: return <BookOpen size={18} />;
+    }
+  };
+
+  return (
+    <div className="bg-ndfm-dark min-h-screen">
+      <Nav />
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center">
+        <div className="max-w-[680px] mx-auto">
+          <BackButton fallback="/ministerios-hub" />
+          <div className="mt-8">
+            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5 flex items-center justify-center gap-2 w-fit mx-auto">
+              <Map size={12} /> RUTAS DE APRENDIZAJE
+            </span>
+            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Camino del Discipulado</h1>
+            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
+            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Sigue un plan estructurado de crecimiento espiritual a tu propio ritmo. Completa pasos y gana puntos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">
+        {isAdmin && !activeRuta && (
+          <div className="mb-8 flex justify-end">
+            <button onClick={() => setShowAdminForm(true)} className="bg-white/10 hover:bg-ndfm-gold hover:text-ndfm-dark text-white px-6 py-2.5 rounded-full font-sans font-bold text-[13px] flex items-center gap-2 transition-colors">
+              <Plus size={16} /> Crear Nueva Ruta
+            </button>
+          </div>
+        )}
+
+        {!activeRuta ? (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {loading ? (
+              <div className="col-span-full flex justify-center py-20"><div className="w-8 h-8 border-4 border-ndfm-gold border-t-transparent rounded-full animate-spin" /></div>
+            ) : rutas.length === 0 ? (
+              <div className="col-span-full text-center py-20 bg-ndfm-surface rounded-3xl border border-white/5">
+                <Map size={48} className="text-white/20 mx-auto mb-4" />
+                <p className="font-serif text-[18px] text-white/50">Aún no hay rutas de aprendizaje publicadas.</p>
+              </div>
+            ) : rutas.map(ruta => {
+              const myProg = progresos.find(p => p.ruta_id === ruta.id);
+              const isEnrolled = !!myProg;
+              const percent = myProg ? (myProg.completed_steps.length / ruta.steps.length) * 100 : 0;
+              const isCompleted = myProg && myProg.completed_steps.length === ruta.steps.length;
+
+              return (
+                <div key={ruta.id} className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] hover:border-[rgba(209,171,92,0.4)] rounded-[2rem] overflow-hidden flex flex-col group transition-all duration-300 shadow-xl cursor-pointer" onClick={() => isEnrolled ? setActiveRuta(ruta) : handleEnroll(ruta)}>
+                  {ruta.image_url && (
+                    <div className="h-48 relative overflow-hidden bg-black">
+                      <img src={ruta.image_url} alt="" className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface to-transparent" />
+                      {isEnrolled && (
+                        <div className="absolute top-4 right-4 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[10px] uppercase px-3 py-1 rounded-full shadow-lg">
+                          En Progreso
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  <div className="p-8 flex-1 flex flex-col">
+                    <h3 className="font-serif font-black text-white text-[22px] mb-2 group-hover:text-ndfm-gold transition-colors">{ruta.title}</h3>
+                    <p className="font-sans text-[13px] text-white/60 leading-relaxed mb-6 line-clamp-3">{ruta.description}</p>
+                    
+                    <div className="mt-auto">
+                      <div className="flex items-center gap-2 mb-4">
+                        <BookOpen size={14} className="text-white/40" />
+                        <span className="font-sans text-[12px] text-white/50">{ruta.steps.length} Pasos en total</span>
+                      </div>
+
+                      {isEnrolled ? (
+                        <div>
+                          <div className="flex justify-between font-sans font-bold text-[11px] mb-2 uppercase tracking-wider">
+                            <span className={isCompleted ? "text-green-400" : "text-ndfm-gold"}>{isCompleted ? "Completado" : `${Math.round(percent)}% Completado`}</span>
+                            <span className="text-white/40">{myProg.completed_steps.length}/{ruta.steps.length}</span>
+                          </div>
+                          <div className="relative h-2 bg-white/10 rounded-full overflow-hidden mb-4">
+                            <div className={`absolute top-0 left-0 bottom-0 rounded-full ${isCompleted ? 'bg-green-500' : 'bg-gradient-to-r from-ndfm-gold/50 to-ndfm-gold'}`} style={{ width: `${percent}%` }} />
+                          </div>
+                          <button className="w-full bg-white/5 hover:bg-white/10 text-white font-sans font-bold text-[13px] py-3 rounded-xl transition-all flex items-center justify-center gap-2 border border-white/10 group-hover:border-ndfm-gold/30">
+                            {isCompleted ? "Ver Certificado" : "Continuar Ruta"} <ChevronRight size={16} />
+                          </button>
+                        </div>
+                      ) : (
+                        <button className="w-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] py-3 rounded-xl transition-all shadow-gold hover:bg-ndfm-gold-light">
+                          Comenzar Ruta
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="max-w-[800px] mx-auto animate-fade-up">
+            <button onClick={() => setActiveRuta(null)} className="flex items-center gap-2 text-white/50 hover:text-ndfm-gold font-sans text-[13px] mb-8 transition-colors">
+               ← Volver al catálogo de rutas
+            </button>
+
+            <div className="bg-gradient-to-br from-ndfm-surface to-[#1A1714] rounded-[2.5rem] p-8 md:p-12 border border-[rgba(209,171,92,0.3)] shadow-[0_20px_60px_rgba(0,0,0,0.4)] mb-12 relative overflow-hidden">
+              <div className="absolute right-0 top-0 w-64 h-64 bg-ndfm-gold/5 rounded-full blur-3xl" />
+              <div className="relative z-10">
+                <span className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[3px] bg-ndfm-gold/10 px-4 py-1.5 rounded-full mb-4 inline-block">RUTA ACTIVA</span>
+                <h2 className="font-serif font-black text-white text-[36px] md:text-[44px] mb-4 leading-tight">{activeRuta.title}</h2>
+                <p className="font-serif text-white/70 text-[18px] leading-relaxed max-w-[600px] mb-8">{activeRuta.description}</p>
+                
+                {(() => {
+                  const myProg = progresos.find(p => p.ruta_id === activeRuta.id);
+                  const percent = myProg ? (myProg.completed_steps.length / activeRuta.steps.length) * 100 : 0;
+                  return (
+                    <div className="bg-black/30 rounded-2xl p-6 border border-white/5">
+                      <div className="flex justify-between items-end mb-3">
+                         <span className="font-sans font-bold text-[13px] text-white">Tu Progreso</span>
+                         <span className="font-serif font-black text-ndfm-gold text-[24px] leading-none">{Math.round(percent)}%</span>
+                      </div>
+                      <div className="relative h-3 bg-white/10 rounded-full overflow-hidden">
+                        <div className="absolute top-0 left-0 bottom-0 bg-gradient-to-r from-ndfm-gold/50 to-ndfm-gold rounded-full transition-all duration-1000" style={{ width: `${percent}%` }} />
+                      </div>
+                    </div>
+                  );
+                })()}
+              </div>
+            </div>
+
+            <div className="space-y-6 relative before:absolute before:inset-0 before:ml-7 md:before:ml-[2.25rem] before:-translate-x-px md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-ndfm-gold before:via-ndfm-gold/30 before:to-transparent">
+              {activeRuta.steps.map((step, index) => {
+                const myProg = progresos.find(p => p.ruta_id === activeRuta.id);
+                const isCompleted = myProg?.completed_steps.includes(index);
+                const isLocked = index > 0 && !myProg?.completed_steps.includes(index - 1);
+                
+                return (
+                  <div key={index} className="relative flex items-start gap-6">
+                    <div className={`w-14 h-14 rounded-full flex items-center justify-center shrink-0 z-10 shadow-lg border-4 border-ndfm-dark transition-colors duration-500 ${isCompleted ? 'bg-green-500 text-white' : isLocked ? 'bg-white/10 text-white/30' : 'bg-ndfm-gold text-ndfm-dark'}`}>
+                       {isCompleted ? <CheckCircle size={20} /> : isLocked ? <Lock size={20} /> : getIconForType(step.type)}
+                    </div>
+                    
+                    <div className={`flex-1 bg-ndfm-surface border ${isCompleted ? 'border-green-500/30' : isLocked ? 'border-white/5 opacity-60' : 'border-ndfm-gold/40 shadow-[0_10px_30px_rgba(209,171,92,0.1)]'} rounded-3xl p-6 md:p-8 transition-all`}>
+                      <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
+                        <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-ndfm-gold">Paso {index + 1}</span>
+                        <span className="font-sans text-[10px] font-bold bg-white/5 px-3 py-1 rounded-full text-white/50 flex items-center gap-1">
+                          +{step.points || 10} Pts
+                        </span>
+                      </div>
+                      
+                      <h4 className="font-serif font-bold text-white text-[20px] mb-3">{step.title}</h4>
+                      <p className="font-sans text-[14px] text-white/60 mb-6 leading-relaxed">{step.description}</p>
+                      
+                      {step.url && !isLocked && (
+                        <div className="bg-black/20 p-4 rounded-2xl border border-white/5 mb-6 flex items-center gap-3">
+                          <PlayCircle className="text-ndfm-gold" size={24} />
+                          <a href={step.url} target="_blank" rel="noopener noreferrer" className="font-sans font-bold text-[13px] text-white hover:text-ndfm-gold underline transition-colors">
+                            Acceder al Material de Estudio
+                          </a>
+                        </div>
+                      )}
+                      
+                      {!isLocked && !isCompleted && (
+                        <button onClick={() => handleCompleteStep(index, step.points || 10)} className="bg-white/5 hover:bg-green-500 hover:text-white border border-white/10 hover:border-green-500 text-white/80 font-sans font-bold text-[13px] px-6 py-3 rounded-xl transition-all flex items-center gap-2">
+                          <CheckCircle size={16} /> Marcar como completado
+                        </button>
+                      )}
+                      {isCompleted && (
+                        <div className="inline-flex items-center gap-2 text-green-400 font-sans font-bold text-[12px] bg-green-500/10 px-4 py-2 rounded-lg">
+                          <CheckCircle size={14} /> Completado
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Admin Form Modal */}
+      {showAdminForm && (
+        <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setShowAdminForm(false)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[600px] w-full shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar" onClick={e => e.stopPropagation()}>
+            <h3 className="font-serif font-bold text-white text-[22px] mb-6">Crear Ruta de Aprendizaje</h3>
+            
+            <div className="space-y-4 mb-8 border-b border-white/10 pb-8">
+              <input value={formRuta.title} onChange={e => setFormRuta({...formRuta, title: e.target.value})} placeholder="Título de la Ruta" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-serif focus:border-ndfm-gold" />
+              <textarea value={formRuta.description} onChange={e => setFormRuta({...formRuta, description: e.target.value})} placeholder="Descripción..." rows={3} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold resize-none" />
+              <input value={formRuta.image_url} onChange={e => setFormRuta({...formRuta, image_url: e.target.value})} placeholder="URL Imagen de portada (opcional)" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold" />
+            </div>
+
+            <h4 className="font-serif font-bold text-ndfm-gold text-[18px] mb-4">Pasos de la Ruta ({formRuta.steps.length})</h4>
+            <div className="space-y-4 mb-8">
+              {formRuta.steps.map((s, i) => (
+                <div key={i} className="bg-black/20 p-4 rounded-xl border border-white/5">
+                  <span className="font-bold text-[12px] text-white/50">Paso {i+1}:</span> {s.title} ({s.points} pts)
+                </div>
+              ))}
+            </div>
+
+            <div className="bg-white/5 p-5 rounded-2xl border border-white/10 space-y-4 mb-8">
+              <h5 className="font-sans font-bold text-[12px] uppercase text-white/60">Añadir Nuevo Paso</h5>
+              <input value={newStep.title} onChange={e => setNewStep({...newStep, title: e.target.value})} placeholder="Título del paso" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px]" />
+              <div className="grid grid-cols-2 gap-4">
+                <select value={newStep.type} onChange={e => setNewStep({...newStep, type: e.target.value})} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px]">
+                  <option value="reading">Lectura</option>
+                  <option value="sermon">Video / Sermón</option>
+                  <option value="task">Tarea Práctica</option>
+                </select>
+                <input type="number" value={newStep.points} onChange={e => setNewStep({...newStep, points: parseInt(e.target.value)||10})} placeholder="Puntos" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px]" />
+              </div>
+              <textarea value={newStep.description} onChange={e => setNewStep({...newStep, description: e.target.value})} placeholder="Instrucciones..." rows={2} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px]" />
+              <input value={newStep.url} onChange={e => setNewStep({...newStep, url: e.target.value})} placeholder="URL del recurso (opcional)" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px]" />
+              <button onClick={handleAddStep} className="w-full bg-white/10 hover:bg-white/20 text-white font-bold text-[12px] py-2 rounded-lg transition-colors">Añadir a la secuencia</button>
+            </div>
+
+            <button onClick={handleCreateRuta} className="w-full py-4 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] rounded-xl hover:bg-ndfm-gold-light transition-colors">
+              Guardar y Publicar Ruta
+            </button>
+          </div>
+        </div>
+      )}
+
+      <Footer />
+    </div>
+  );
+}

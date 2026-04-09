@@ -182,6 +182,19 @@ export default function PanelVoluntarios() {
                           <CheckCircle size={14} /> Confirmar Asistencia
                         </button>
                       )}
+                      {turno.status === "confirmado" && (
+                        <button 
+                          onClick={async () => {
+                            const updated = await base44.entities.TurnoVoluntario.update(turno.id, { status: "completado" });
+                            setTurnos(prev => prev.map(t => t.id === turno.id ? updated : t));
+                            await base44.auth.updateMe({ points: (user.points || 0) + 50 });
+                            alert("¡Servicio registrado! Has ganado 50 Puntos de Fe por servir en la congregación.");
+                          }}
+                          className="flex items-center justify-center gap-2 bg-green-500/20 text-green-400 border border-green-500/30 font-sans font-bold text-[12px] px-6 py-2.5 rounded-full hover:bg-green-500 hover:text-white transition-all whitespace-nowrap"
+                        >
+                          <CheckCircle size={14} /> Registrar Servicio Terminado (+50 Pts)
+                        </button>
+                      )}
                     </div>
                   ))
                 )}
