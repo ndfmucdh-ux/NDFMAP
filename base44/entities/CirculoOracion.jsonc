@@ -1,0 +1,29 @@
+{
+  "name": "CirculoOracion",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "leader_email": {
+      "type": "string"
+    },
+    "leader_name": {
+      "type": "string"
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "name",
+    "leader_email"
+  ]
+}

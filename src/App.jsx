@@ -46,6 +46,8 @@ import PanelVoluntarios from './pages/PanelVoluntarios';
 import AdminReportes from './pages/AdminReportes';
 import AdminPastoral from './pages/AdminPastoral';
 import AdminAnalisis from './pages/AdminAnalisis';
+import Mentoria from './pages/Mentoria';
+import CirculosOracion from './pages/CirculosOracion';
 import ChatWidget from './components/ChatWidget';
 
 const AuthenticatedApp = () => {
@@ -110,6 +112,8 @@ const AuthenticatedApp = () => {
       <Route path="/noticias" element={<Noticias />} />
       <Route path="/donaciones" element={<Donaciones />} />
       <Route path="/panel-voluntarios" element={<PanelVoluntarios />} />
+      <Route path="/mentoria" element={<Mentoria />} />
+      <Route path="/circulos-oracion" element={<CirculosOracion />} />
       <Route path="/admin/reportes" element={<AdminReportes />} />
       <Route path="/admin/pastoral" element={<AdminPastoral />} />
       <Route path="/admin/analisis" element={<AdminAnalisis />} />

@@ -33,6 +33,11 @@
     "featured": {
       "type": "boolean",
       "title": "Destacado (mostrar como tile)"
+    },
+    "capacity": {
+      "type": "number",
+      "title": "Capacidad M\u00e1xima",
+      "default": 100
     }
   },
   "required": [

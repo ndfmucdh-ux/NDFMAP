@@ -15,7 +15,8 @@
       "type": "string"
     },
     "personas": {
-      "type": "string"
+      "type": "number",
+      "default": 1
     },
     "notas": {
       "type": "string"

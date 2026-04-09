@@ -1,0 +1,41 @@
+{
+  "name": "MentoriaSolicitud",
+  "type": "object",
+  "properties": {
+    "user_name": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "area": {
+      "type": "string"
+    },
+    "mentor_email": {
+      "type": "string"
+    },
+    "mentor_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pendiente",
+        "activa",
+        "completada"
+      ],
+      "default": "pendiente"
+    },
+    "goals": {
+      "type": "string"
+    },
+    "milestones": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_name",
+    "user_email",
+    "area"
+  ]
+}
