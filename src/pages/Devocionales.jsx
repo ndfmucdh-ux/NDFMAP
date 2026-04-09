@@ -49,17 +49,17 @@ export default function Devocionales() {
         setSaving(true);
         for (const item of array) {
           await base44.entities.Devocional.create({
-            title: item.title || "",
-            subtitulo: item.subtitulo || "",
-            dia: item.dia || "",
-            fecha: item.fecha || "",
-            versiculo: item.versiculo || "",
-            texto: item.texto || "",
-            reflexion: item.reflexion || "",
-            aplicacion: item.aplicacion || "",
-            categoria: item.categoria || "General",
+            title: item.title || item.titulo || item.nombre || "",
+            subtitulo: item.subtitulo || item.subtitle || "",
+            dia: item.dia || item.day || "",
+            fecha: item.fecha || item.date || "",
+            versiculo: item.versiculo || item.verse || "",
+            texto: item.texto || item.text || item.biblia || "",
+            reflexion: item.reflexion || item.reflection || item.description || item.contenido || "",
+            aplicacion: item.aplicacion || item.application || item.aplicacion_practica || "",
+            categoria: item.categoria || item.category || "General",
             published: true,
-            image_url: item.image_url || ""
+            image_url: item.image_url || item.image || item.imagen || ""
           });
         }
         alert("Devocionales cargados exitosamente desde el archivo.");
@@ -119,9 +119,12 @@ export default function Devocionales() {
             <div className="lg:col-span-1 space-y-3">
               {devocionales.map(d => (
                 <div key={d.id} className="relative group">
-                  <button onClick={() => setSelected(d)} className={`w-full text-left p-4 rounded-xl border transition-all ${selected?.id === d.id ? "bg-ndfm-surface border-ndfm-gold" : "border-white/10 hover:border-white/25"}`}>
-                    <span className="block font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-wider mb-1">{d.fecha || d.dia}</span>
-                    <span className="font-serif font-bold text-white text-[14px]">{d.title}</span>
+                  <button onClick={() => setSelected(d)} className={`w-full text-left p-4 rounded-xl border transition-all ${selected?.id === d.id ? "bg-ndfm-surface border-ndfm-gold" : "bg-white/5 border-white/10 hover:border-white/25 hover:bg-white/10"}`}>
+                    <span className="block font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-wider mb-1">{d.fecha || d.dia || "Diario"}</span>
+                    <span className="block font-serif font-bold text-white text-[15px] mb-2">{d.title || "Devocional Especial"}</span>
+                    <span className="block font-sans text-[12px] text-white/50 line-clamp-2 leading-relaxed">
+                      {d.reflexion || d.texto || d.subtitulo || "Haz clic para leer la reflexión completa de este devocional y conectarte con la palabra."}
+                    </span>
                   </button>
                   {isAdmin && (
                     <button onClick={() => handleDelete(d.id)} className="absolute top-4 right-4 text-red-500 hover:bg-red-500/20 p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">

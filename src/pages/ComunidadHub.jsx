@@ -4,7 +4,10 @@ import BackButton from "../components/BackButton";
 import { Link } from "react-router-dom";
 import { Home, Heart, Star, Users, Video } from "lucide-react";
 
+import { MessageCircle } from "lucide-react";
+
 const SECTIONS = [
+  { icon: MessageCircle, label: "Chat Comunitario", desc: "Únete a canales en tiempo real para oración, eventos y discipulado.", href: "/chat", color: "from-indigo-900/40 to-indigo-700/10", image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&q=80" },
   { icon: Home, label: "Casas de Vida", desc: "Grupos pequeños que se reúnen en hogares para crecer en comunidad.", href: "/casas-de-vida", color: "from-amber-900/40 to-amber-700/10", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80" },
   { icon: Heart, label: "Sistema de Oración", desc: "Únete a la red de intercesión de NDFM y presenta tus peticiones.", href: "/oracion", color: "from-rose-900/40 to-rose-700/10", image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80" },
   { icon: Star, label: "Testimonios Escritos", desc: "Lee y comparte historias de lo que Dios está haciendo en nuestra comunidad.", href: "/testimonios", color: "from-yellow-900/40 to-yellow-700/10", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80" },

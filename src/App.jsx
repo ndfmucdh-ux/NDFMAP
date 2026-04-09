@@ -36,6 +36,7 @@ import Notificaciones from './pages/Notificaciones';
 import Asistencia from './pages/Asistencia';
 import NotasPage from './pages/NotasPage';
 import PerfilPage from './pages/PerfilPage';
+import ChatComunitario from './pages/ChatComunitario';
 import ComunidadHub from './pages/ComunidadHub';
 import Noticias from './pages/Noticias';
 import Donaciones from './pages/Donaciones';
@@ -102,6 +103,7 @@ const AuthenticatedApp = () => {
       <Route path="/directorio" element={<DirectorioMiembros />} />
       <Route path="/notificaciones" element={<Notificaciones />} />
       <Route path="/asistencia" element={<Asistencia />} />
+      <Route path="/chat" element={<ChatComunitario />} />
       <Route path="/noticias" element={<Noticias />} />
       <Route path="/donaciones" element={<Donaciones />} />
       <Route path="/panel-voluntarios" element={<PanelVoluntarios />} />
