@@ -2,7 +2,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState } from "react";
-import { Plus, Trash2, Save, Calendar as CalendarIcon, Edit3 } from "lucide-react";
+import { Plus, Trash2, Save, Calendar as CalendarIcon, Edit3, QrCode } from "lucide-react";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 
@@ -13,6 +13,7 @@ export default function NotasPage() {
   const [activa, setActiva] = useState(null);
   const [texto, setTexto] = useState("");
   const [titulo, setTitulo] = useState("");
+  const [qrData, setQrData] = useState(null);
 
   const modules = {
     toolbar: [
@@ -99,7 +100,17 @@ export default function NotasPage() {
 
           {/* Editor */}
           <div className="lg:col-span-8 bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl p-6 lg:p-10 flex flex-col h-[600px] shadow-2xl relative">
-            <input value={titulo} onChange={e => setTitulo(e.target.value)} placeholder="Título de la revelación..." className="w-full font-serif font-black text-white text-[28px] lg:text-[36px] bg-transparent border-0 pb-4 focus:outline-none placeholder:text-white/15" />
+            <div className="flex items-center justify-between gap-4 pb-4 border-b border-white/5">
+              <input value={titulo} onChange={e => setTitulo(e.target.value)} placeholder="Título de la revelación..." className="flex-1 font-serif font-black text-white text-[28px] lg:text-[36px] bg-transparent border-0 focus:outline-none placeholder:text-white/15" />
+              {activa !== null && (
+                <button onClick={() => {
+                  const url = `${window.location.origin}/notas?compartir=${encodeURIComponent(titulo)}`;
+                  setQrData({ url, title: titulo });
+                }} className="p-3 bg-white/5 hover:bg-ndfm-gold text-white hover:text-ndfm-dark rounded-full transition-colors" title="Compartir QR">
+                  <QrCode size={18} />
+                </button>
+              )}
+            </div>
             <div className="flex-1 flex flex-col mt-4 min-h-0 bg-white/5 rounded-2xl overflow-hidden border border-white/5 relative z-10">
               <style dangerouslySetInnerHTML={{__html: `
                 .ql-toolbar { background: rgba(255,255,255,0.05); border: none !important; border-bottom: 1px solid rgba(255,255,255,0.05) !important; padding: 12px 16px !important; }
@@ -126,6 +137,26 @@ export default function NotasPage() {
           
         </div>
       </div>
+      {qrData && (
+        <div className="fixed inset-0 z-[200] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setQrData(null)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[320px] w-full text-center shadow-2xl" onClick={e => e.stopPropagation()}>
+            <h3 className="font-serif font-bold text-white text-[18px] mb-2">{qrData.title}</h3>
+            <p className="font-sans text-[12px] text-white/50 mb-6">Comparte el acceso a tus notas</p>
+            <div className="bg-white p-4 rounded-2xl inline-block mx-auto mb-6 shadow-lg">
+              <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData.url)}`} alt="QR" className="w-[180px] h-[180px] object-contain" />
+            </div>
+            <div className="flex flex-col gap-3">
+              <button onClick={() => { navigator.clipboard.writeText(qrData.url); alert("Enlace copiado al portapapeles"); }} className="w-full bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/30 hover:bg-ndfm-gold hover:text-ndfm-dark font-sans font-bold text-[13px] py-2.5 rounded-full transition-all">
+                Copiar Enlace
+              </button>
+              <button onClick={() => setQrData(null)} className="w-full text-white/40 hover:text-white font-sans text-[12px] py-2 transition-colors">
+                Cerrar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <Footer />
     </div>
   );

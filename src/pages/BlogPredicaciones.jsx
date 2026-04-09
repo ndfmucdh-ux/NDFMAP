@@ -2,7 +2,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect, useRef } from "react";
-import { Play, Clock, Search, X, Plus, Trash2 } from "lucide-react";
+import { Play, Clock, Search, X, Plus, Trash2, QrCode } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -20,6 +20,7 @@ export default function BlogPredicaciones() {
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({ title: "", speaker: "", series: "", date: "", duration: "", category: "Identidad", thumbnail: "", video_url: "", featured: false });
   const [saving, setSaving] = useState(false);
+  const [qrData, setQrData] = useState(null);
 
   const loadData = async () => {
     try {
@@ -109,9 +110,17 @@ export default function BlogPredicaciones() {
                   <span>·</span>
                   <span className="flex items-center gap-1"><Clock size={11} />{featured.duration}</span>
                 </div>
-                <a href={featured.video_url || "https://www.youtube.com/@naciondefe"} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all w-fit">
-                  <Play size={14} /> Ver Mensaje
-                </a>
+                <div className="flex gap-3 mt-2">
+                  <a href={featured.video_url || "https://www.youtube.com/@naciondefe"} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all w-fit">
+                    <Play size={14} /> Ver Mensaje
+                  </a>
+                  <button onClick={() => {
+                    const url = `${window.location.origin}/blog-predicaciones?sermon=${featured.id}`;
+                    setQrData({ url, title: featured.title });
+                  }} className="inline-flex items-center justify-center w-12 h-12 bg-white/5 border border-white/10 text-white rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark hover:border-ndfm-gold transition-all">
+                    <QrCode size={18} />
+                  </button>
+                </div>
               </div>
               {isAdmin && (
                 <button onClick={() => handleDelete(featured.id)} className="absolute top-4 right-4 bg-red-500/80 text-white p-2 rounded-full hover:bg-red-500 transition-colors">
@@ -167,6 +176,16 @@ export default function BlogPredicaciones() {
                     <Trash2 size={12} />
                   </button>
                 )}
+                <div className="absolute top-2 left-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <button onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const url = `${window.location.origin}/blog-predicaciones?sermon=${s.id}`;
+                    setQrData({ url, title: s.title });
+                  }} className="p-2 bg-black/50 hover:bg-ndfm-gold text-white hover:text-ndfm-dark rounded-full backdrop-blur-sm transition-colors">
+                    <QrCode size={14} />
+                  </button>
+                </div>
                 <div className="relative h-[180px] overflow-hidden">
                   <img src={s.thumbnail || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt={s.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                   <div className="absolute inset-0 bg-[rgba(15,13,11,0.45)]" />
@@ -233,6 +252,26 @@ export default function BlogPredicaciones() {
 
               <button onClick={handleSave} disabled={saving || !formData.title || !formData.speaker || !formData.video_url} className="w-full py-3 mt-4 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40">
                 {saving ? "Guardando..." : "Publicar Mensaje"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {qrData && (
+        <div className="fixed inset-0 z-[200] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setQrData(null)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[320px] w-full text-center shadow-2xl" onClick={e => e.stopPropagation()}>
+            <h3 className="font-serif font-bold text-white text-[18px] mb-2">{qrData.title}</h3>
+            <p className="font-sans text-[12px] text-white/50 mb-6">Escanea o comparte este código</p>
+            <div className="bg-white p-4 rounded-2xl inline-block mx-auto mb-6 shadow-lg">
+              <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData.url)}`} alt="QR" className="w-[180px] h-[180px] object-contain" />
+            </div>
+            <div className="flex flex-col gap-3">
+              <button onClick={() => { navigator.clipboard.writeText(qrData.url); alert("Enlace copiado al portapapeles"); }} className="w-full bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/30 hover:bg-ndfm-gold hover:text-ndfm-dark font-sans font-bold text-[13px] py-2.5 rounded-full transition-all">
+                Copiar Enlace
+              </button>
+              <button onClick={() => setQrData(null)} className="w-full text-white/40 hover:text-white font-sans text-[12px] py-2 transition-colors">
+                Cerrar
               </button>
             </div>
           </div>

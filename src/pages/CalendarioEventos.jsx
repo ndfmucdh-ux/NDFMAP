@@ -4,7 +4,8 @@ import Footer from "../components/Footer";
 import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, Plus, X, Calendar } from "lucide-react";
 import { base44 } from "@/api/base44Client";
-import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay, addMonths, subMonths, isSameDay, parseISO, isToday } from "date-fns";
+import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay, addMonths, subMonths, isSameDay, parseISO, isToday, compareAsc } from "date-fns";
+import { QrCode } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 
 const ES_MONTHS = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
@@ -39,6 +40,7 @@ export default function CalendarioEventos() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [recurrence, setRecurrence] = useState("none"); // none, weekly, monthly
   const [visible, setVisible] = useState(false);
+  const [qrData, setQrData] = useState(null);
   const ref = useRef(null);
 
   useEffect(() => {
@@ -53,6 +55,20 @@ export default function CalendarioEventos() {
 
   const allEvents = [...entityEvents, ...STATIC_EVENTS];
   const filtered = activeCategory === "Todos" ? allEvents : allEvents.filter(e => e.category === activeCategory);
+
+  const sortedEvents = [...filtered].sort((a, b) => {
+    try { return compareAsc(parseISO(a.date), parseISO(b.date)); } catch { return 0; }
+  });
+
+  const groupedEvents = sortedEvents.reduce((acc, ev) => {
+    try {
+      const d = parseISO(ev.date);
+      const monthYear = `${ES_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+      if (!acc[monthYear]) acc[monthYear] = [];
+      acc[monthYear].push(ev);
+    } catch {}
+    return acc;
+  }, {});
 
   const handleSave = async () => {
     if (!formData.title || !formData.date) return;
@@ -199,45 +215,62 @@ export default function CalendarioEventos() {
 
       {view === "tiles" && (
         <div ref={ref} className="py-16 px-6 lg:px-20">
-          <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((ev, i) => (
-              <div key={ev.id} className={`bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: `${i * 60}ms` }}>
-                <div className="relative h-[200px] overflow-hidden">
-                  <img src={ev.image_url || ev.image || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt={ev.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[rgba(23,20,17,0.6)] to-transparent" />
-                  <span className="absolute top-4 left-4 bg-ndfm-gold text-ndfm-dark font-sans text-[9px] font-bold tracking-wider px-3 py-1 rounded-full">{ev.category}</span>
-                </div>
-                <div className="p-5 flex gap-4 items-start">
-                  <div className="flex-shrink-0 text-center w-14">
-                    <span className="block font-sans font-black text-ndfm-gold text-[26px] leading-none">
-                      {ev.date ? parseISO(ev.date).getDate() : "—"}
-                    </span>
-                    <span className="font-sans text-[10px] font-bold tracking-wider text-white/40 uppercase">
-                      {ev.date ? ES_MONTHS_SHORT[parseISO(ev.date).getMonth()] : ""}
-                    </span>
-                  </div>
-                  <div className="flex-1">
-                    <h4 className="font-serif font-bold text-white text-[16px] mb-1">{ev.title}</h4>
-                    <p className="font-sans text-[12px] text-white/50 mb-2">{ev.time}{ev.location ? ` · ${ev.location}` : ""}</p>
-                    <p className="font-serif text-white/55 text-[13px] leading-relaxed mb-3 line-clamp-2">{ev.description}</p>
-                    <div className="flex items-center justify-between">
-                      <a href="/registro-eventos" className="font-sans text-[12px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">Registrarme →</a>
-                      {isAdmin && !ev.id.startsWith("s") && (
-                        <div className="flex items-center gap-2">
-                          <button onClick={() => openEdit(ev)} className="text-white/40 hover:text-ndfm-gold transition-colors font-sans text-[11px]">Editar</button>
-                          <button onClick={() => handleDelete(ev.id)} className="text-white/40 hover:text-red-400 transition-colors font-sans text-[11px]">Eliminar</button>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-            {filtered.length === 0 && (
-              <div className="col-span-3 text-center py-20">
+          <div className="max-w-[1200px] mx-auto">
+            {Object.keys(groupedEvents).length === 0 ? (
+              <div className="text-center py-20">
                 <Calendar size={48} className="text-white/20 mx-auto mb-4" />
                 <p className="font-serif text-white/40 text-[18px]">No hay eventos en esta categoría.</p>
               </div>
+            ) : (
+              Object.entries(groupedEvents).map(([monthName, monthEvents]) => (
+                <div key={monthName} className="mb-14">
+                  <h3 className="font-serif font-bold text-white text-[24px] mb-6 border-b border-white/10 pb-3">{monthName}</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {monthEvents.map((ev, i) => (
+                      <div key={ev.id} className={`bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: `${(i % 10) * 40}ms` }}>
+                        <div className="relative h-[160px] overflow-hidden">
+                          <img src={ev.image_url || ev.image || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt={ev.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[rgba(23,20,17,0.6)] to-transparent" />
+                          <span className="absolute top-3 left-3 bg-ndfm-gold text-ndfm-dark font-sans text-[9px] font-bold tracking-wider px-2 py-0.5 rounded-full">{ev.category}</span>
+                          
+                          <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onClick={(e) => {
+                                e.stopPropagation();
+                                const url = `${window.location.origin}/calendario?evento=${ev.id}`;
+                                setQrData({ url, title: ev.title });
+                            }} className="p-1.5 bg-black/50 hover:bg-ndfm-gold text-white hover:text-ndfm-dark rounded-full backdrop-blur-sm transition-colors">
+                              <QrCode size={14} />
+                            </button>
+                          </div>
+                        </div>
+                        <div className="p-4 flex gap-3 items-start">
+                          <div className="flex-shrink-0 text-center w-12">
+                            <span className="block font-sans font-black text-ndfm-gold text-[22px] leading-none">
+                              {ev.date ? parseISO(ev.date).getDate() : "—"}
+                            </span>
+                            <span className="font-sans text-[9px] font-bold tracking-wider text-white/40 uppercase">
+                              {ev.date ? ES_MONTHS_SHORT[parseISO(ev.date).getMonth()] : ""}
+                            </span>
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-serif font-bold text-white text-[14px] mb-1 line-clamp-2">{ev.title}</h4>
+                            <p className="font-sans text-[11px] text-white/50 mb-2">{ev.time}</p>
+                            <div className="flex items-center justify-between mt-2">
+                              <a href="/registro-eventos" className="font-sans text-[11px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">Registrarme →</a>
+                              {isAdmin && !ev.id.startsWith("s") && (
+                                <div className="flex items-center gap-2">
+                                  <button onClick={() => openEdit(ev)} className="text-white/40 hover:text-ndfm-gold transition-colors font-sans text-[10px]">Editar</button>
+                                  <button onClick={() => handleDelete(ev.id)} className="text-white/40 hover:text-red-400 transition-colors font-sans text-[10px]">Eliminar</button>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))
             )}
           </div>
         </div>
@@ -385,6 +418,26 @@ export default function CalendarioEventos() {
                   {saving ? "Guardando..." : editingId ? "Actualizar Evento" : "Guardar Evento"}
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {qrData && (
+        <div className="fixed inset-0 z-[200] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setQrData(null)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[320px] w-full text-center shadow-2xl" onClick={e => e.stopPropagation()}>
+            <h3 className="font-serif font-bold text-white text-[18px] mb-2">{qrData.title}</h3>
+            <p className="font-sans text-[12px] text-white/50 mb-6">Escanea o comparte este código</p>
+            <div className="bg-white p-4 rounded-2xl inline-block mx-auto mb-6 shadow-lg">
+              <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData.url)}`} alt="QR" className="w-[180px] h-[180px] object-contain" />
+            </div>
+            <div className="flex flex-col gap-3">
+              <button onClick={() => { navigator.clipboard.writeText(qrData.url); alert("Enlace copiado al portapapeles"); }} className="w-full bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/30 hover:bg-ndfm-gold hover:text-ndfm-dark font-sans font-bold text-[13px] py-2.5 rounded-full transition-all">
+                Copiar Enlace
+              </button>
+              <button onClick={() => setQrData(null)} className="w-full text-white/40 hover:text-white font-sans text-[12px] py-2 transition-colors">
+                Cerrar
+              </button>
             </div>
           </div>
         </div>
