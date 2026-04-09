@@ -45,59 +45,17 @@ export default function Donaciones() {
             </div>
           </div>
 
-          {/* Other Methods */}
-          <div>
-            <h2 className="font-serif font-bold text-white text-[22px] mb-6 flex items-center gap-3">
-              <Building className="text-ndfm-gold" size={24} /> Otros Métodos
-            </h2>
-            <div className="space-y-4">
-              
-              {/* Zelle Tile */}
-              <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl p-6 flex items-center gap-5 hover:border-[rgba(209,171,92,0.35)] transition-all group">
-                <div className="w-14 h-14 rounded-2xl bg-ndfm-gold/10 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
-                  <Smartphone size={24} className="text-ndfm-gold" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-serif font-bold text-white text-[18px] mb-1">Zelle</h3>
-                  <p className="font-sans text-[13px] text-white/50 mb-2">Donación directa por correo</p>
-                  <div className="inline-flex items-center gap-2 bg-ndfm-dark border border-white/10 rounded-lg px-4 py-2 font-sans font-mono text-[14px] text-ndfm-gold select-all">
-                    <Mail size={14} className="text-white/30" /> dar@naciondefe.org
-                  </div>
-                </div>
-              </div>
-
-              {/* Bank Transfer Tile */}
-              <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl p-6 flex items-center gap-5 hover:border-[rgba(209,171,92,0.35)] transition-all group">
-                <div className="w-14 h-14 rounded-2xl bg-ndfm-gold/10 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
-                  <Building size={24} className="text-ndfm-gold" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-serif font-bold text-white text-[18px] mb-1">Transferencia Bancaria</h3>
-                  <p className="font-sans text-[13px] text-white/50 mb-3">Bank of America</p>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="bg-ndfm-dark border border-white/10 rounded-lg px-3 py-2">
-                      <p className="font-sans text-[10px] text-white/40 uppercase mb-0.5">Cuenta</p>
-                      <p className="font-sans font-mono text-[13px] text-white select-all">1234567890</p>
-                    </div>
-                    <div className="bg-ndfm-dark border border-white/10 rounded-lg px-3 py-2">
-                      <p className="font-sans text-[10px] text-white/40 uppercase mb-0.5">Ruta</p>
-                      <p className="font-sans font-mono text-[13px] text-white select-all">098765432</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Prayer Panel Banner */}
-              <a href="/oracion" className="block bg-ndfm-gold/10 border border-[rgba(209,171,92,0.3)] rounded-3xl p-6 flex items-center gap-5 hover:bg-ndfm-gold/20 transition-all cursor-pointer mt-6 group">
-                <div className="w-14 h-14 rounded-2xl bg-ndfm-gold flex items-center justify-center flex-shrink-0 shadow-gold group-hover:scale-105 transition-transform">
-                  <Heart size={24} className="text-ndfm-dark fill-ndfm-dark" />
+          {/* Prayer Panel Section */}
+          <div className="flex flex-col justify-center">
+              <a href="/oracion" className="block bg-ndfm-gold/10 border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 flex items-center gap-6 hover:bg-ndfm-gold/20 transition-all cursor-pointer group">
+                <div className="w-16 h-16 rounded-2xl bg-ndfm-gold flex items-center justify-center flex-shrink-0 shadow-gold group-hover:scale-105 transition-transform">
+                  <Heart size={28} className="text-ndfm-dark fill-ndfm-dark" />
                 </div>
                 <div>
-                  <h3 className="font-serif font-bold text-white text-[18px] mb-1">Panel de Oración</h3>
-                  <p className="font-sans text-[13px] text-white/70">Deja tu petición y oremos juntos.</p>
+                  <h3 className="font-serif font-bold text-white text-[20px] mb-2">Panel de Oración</h3>
+                  <p className="font-sans text-[14px] text-white/70 leading-relaxed">Únete a nuestra red de intercesión. Deja tu petición y oremos juntos como familia.</p>
                 </div>
               </a>
-            </div>
           </div>
 
         </div>
