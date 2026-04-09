@@ -36,12 +36,15 @@ const navLinks = [
   label: "COMUNIDAD",
   href: "/comunidad",
   items: [
+  { label: "La Biblia Interactiva", href: "/biblia" },
+  { label: "Notas Espirituales", href: "/notas" },
+  { label: "Control de Asistencia", href: "/asistencia" },
   { label: "Chat Comunitario", href: "/chat" },
-  { label: "Casas de Vida", href: "/casas-de-vida" },
   { label: "Sistema de Oración", href: "/oracion" },
+  { label: "Casas de Vida", href: "/casas-de-vida" },
   { label: "Testimonios", href: "/testimonios" },
-  { label: "Directorio de Miembros", href: "/directorio" },
-  { label: "Nuevos — Onboarding", href: "/onboarding" }]
+  { label: "Directorio", href: "/directorio" },
+  { label: "Onboarding", href: "/onboarding" }]
 },
 { label: "NOTICIAS", href: "/noticias", items: null },
 { label: "CALENDARIO", href: "/calendario", items: [
@@ -173,8 +176,8 @@ export default function Nav() {
         </ul>
 
         {/* Right */}
-        <div className="flex items-center gap-3">
-          <div id="google_translate_element" className="hidden md:block mr-2" />
+        <div className="flex items-center gap-2 sm:gap-3">
+          <div id="google_translate_element" className="mr-1 sm:mr-2 scale-90 sm:scale-100 origin-right" />
           <button 
             onClick={() => navigate('/notificaciones')}
             className="p-2 text-white/70 hover:text-ndfm-gold transition-colors relative"

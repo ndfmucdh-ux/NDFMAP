@@ -9,6 +9,7 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import Home from './pages/Home';
 import CalendarioEventos from './pages/CalendarioEventos';
 import PeticionesOracion from './pages/PeticionesOracion';
+import BibliaPage from './pages/BibliaPage';
 import Devocionales from './pages/Devocionales';
 import SuperKids from './pages/SuperKids';
 import YouthVerse from './pages/YouthVerse';
@@ -76,6 +77,7 @@ const AuthenticatedApp = () => {
       <Route path="/" element={<Home />} />
       <Route path="/calendario" element={<CalendarioEventos />} />
       <Route path="/peticiones" element={<PeticionesOracion />} />
+      <Route path="/biblia" element={<BibliaPage />} />
       <Route path="/devocionales" element={<Devocionales />} />
       <Route path="/superkids" element={<SuperKids />} />
       <Route path="/youthverse" element={<YouthVerse />} />
