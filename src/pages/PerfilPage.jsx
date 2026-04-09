@@ -12,7 +12,7 @@ export default function PerfilPage() {
   const { user, logout, checkAppState } = useAuth();
   const [uploading, setUploading] = useState(false);
   const [editingName, setEditingName] = useState(false);
-  const [newName, setNewName] = useState(user?.full_name || "");
+  const [newName, setNewName] = useState(user?.profile_name || user?.full_name || "");
 
   const handleAvatarUpload = async (e) => {
     const file = e.target.files?.[0];
@@ -31,7 +31,7 @@ export default function PerfilPage() {
 
   const handleNameSave = async () => {
     if (!newName.trim()) return;
-    await base44.auth.updateMe({ full_name: newName });
+    await base44.auth.updateMe({ profile_name: newName });
     await checkAppState();
     setEditingName(false);
   };
@@ -126,8 +126,8 @@ export default function PerfilPage() {
                 </div>
               ) : (
                 <>
-                  <h2 className="font-serif font-black text-white text-[28px] text-center">{user.full_name}</h2>
-                  <button onClick={() => { setNewName(user.full_name); setEditingName(true); }} className="text-white/40 hover:text-ndfm-gold transition-colors"><Edit2 size={16} /></button>
+                  <h2 className="font-serif font-black text-white text-[28px] text-center">{user.profile_name || user.full_name}</h2>
+                  <button onClick={() => { setNewName(user.profile_name || user.full_name); setEditingName(true); }} className="text-white/40 hover:text-ndfm-gold transition-colors"><Edit2 size={16} /></button>
                 </>
               )}
             </div>
@@ -247,8 +247,20 @@ export default function PerfilPage() {
               </div>
             </div>
 
-            <div className="border-t border-white/10 pt-6 text-center">
-              <button onClick={() => logout()} className="flex items-center gap-2 text-white/50 hover:text-red-400 font-sans text-[13px] transition-colors mx-auto font-bold bg-white/5 px-6 py-2.5 rounded-full hover:bg-white/10">
+            <div className="border-t border-white/10 pt-6 text-center flex flex-col items-center gap-4">
+              {user.role !== 'admin' && (
+                <button 
+                  onClick={async () => {
+                    await base44.functions.invoke("claimAdminRights", {});
+                    alert("¡Ahora eres administrador! Recargando la página...");
+                    window.location.reload();
+                  }}
+                  className="flex items-center justify-center gap-2 bg-ndfm-gold/20 text-ndfm-gold border border-ndfm-gold/50 hover:bg-ndfm-gold hover:text-ndfm-dark font-sans text-[13px] transition-colors mx-auto font-bold px-6 py-2.5 rounded-full"
+                >
+                  <Shield size={15} /> Obtener Permisos de Administrador (Test)
+                </button>
+              )}
+              <button onClick={() => logout()} className="flex items-center justify-center gap-2 text-white/50 hover:text-red-400 font-sans text-[13px] transition-colors mx-auto font-bold bg-white/5 px-6 py-2.5 rounded-full hover:bg-white/10">
                 <LogOut size={15} /> Cerrar sesión
               </button>
             </div>

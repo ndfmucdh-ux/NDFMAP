@@ -48,7 +48,7 @@ export default function CalendarioEventos() {
   }, []);
 
   useEffect(() => {
-    base44.entities.Evento.list("-date", 100).then(setEntityEvents).catch(() => {});
+    base44.entities.Evento.list("-date", 2500).then(setEntityEvents).catch(() => {});
   }, []);
 
   const allEvents = [...entityEvents, ...STATIC_EVENTS];
