@@ -2,18 +2,22 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
-import { Send, Heart, Users, Flame, BookOpen, HandHeart, Sparkles } from "lucide-react";
+import { Send, Heart, Users, Flame, BookOpen, HandHeart, Sparkles, Bell } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { useAuth } from "@/lib/AuthContext";
 
 const CATEGORIAS = ["Sanidad", "Familia", "Trabajo", "Fe", "Finanzas", "Otros"];
 
 export default function SistemaOracion() {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
   const [peticiones, setPeticiones] = useState([]);
   const [form, setForm] = useState({ nombre: "", categoria: "Sanidad", texto: "", anonimo: false });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [notifyingId, setNotifyingId] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -42,6 +46,25 @@ export default function SistemaOracion() {
   const handlePray = async (p) => {
     const updated = await base44.entities.PeticionOracion.update(p.id, { praying_count: (p.praying_count || 0) + 1 });
     setPeticiones(prev => prev.map(x => x.id === p.id ? updated : x));
+  };
+
+  const handleNotifyPastoral = async (p) => {
+    if (!p.created_by) return alert("Esta petición fue creada de forma anónima o sin cuenta registrada.");
+    setNotifyingId(p.id);
+    try {
+      await base44.entities.Notificacion.create({
+        title: "Estamos orando por ti",
+        message: `El equipo pastoral de NDFM está intercediendo por tu petición: "${p.texto.substring(0, 50)}..."`,
+        type: "sistema",
+        date: new Date().toISOString(),
+        read: false,
+        user_email: p.created_by
+      });
+      alert("Notificación de oración enviada exitosamente al usuario.");
+    } catch(e) {
+      alert("Error enviando la notificación.");
+    }
+    setNotifyingId(null);
   };
 
   return (
@@ -161,13 +184,26 @@ export default function SistemaOracion() {
                       <p className="font-serif text-white/90 text-[16px] md:text-[18px] leading-relaxed mb-4 italic">"{p.texto}"</p>
                     </div>
                     
-                    <button 
-                      onClick={() => handlePray(p)} 
-                      className={`flex flex-col items-center justify-center gap-2 w-[72px] h-[72px] rounded-2xl transition-all shadow-lg border ${p.praying_count > 0 ? 'bg-ndfm-gold/10 border-ndfm-gold/40 text-ndfm-gold' : 'bg-black/30 border-white/10 text-white/40 hover:bg-ndfm-gold/10 hover:border-ndfm-gold/40 hover:text-ndfm-gold'}`}
-                    >
-                      <Heart size={24} className={p.praying_count > 0 ? "fill-ndfm-gold" : ""} />
-                      <span className="font-sans text-[13px] font-black">{p.praying_count || 0}</span>
-                    </button>
+                    <div className="flex flex-col gap-2 shrink-0">
+                      <button 
+                        onClick={() => handlePray(p)} 
+                        className={`flex flex-col items-center justify-center gap-2 w-[72px] h-[72px] rounded-2xl transition-all shadow-lg border ${p.praying_count > 0 ? 'bg-ndfm-gold/10 border-ndfm-gold/40 text-ndfm-gold' : 'bg-black/30 border-white/10 text-white/40 hover:bg-ndfm-gold/10 hover:border-ndfm-gold/40 hover:text-ndfm-gold'}`}
+                      >
+                        <Heart size={24} className={p.praying_count > 0 ? "fill-ndfm-gold" : ""} />
+                        <span className="font-sans text-[13px] font-black">{p.praying_count || 0}</span>
+                      </button>
+                      
+                      {isAdmin && p.created_by && (
+                        <button 
+                          onClick={() => handleNotifyPastoral(p)}
+                          disabled={notifyingId === p.id}
+                          className="flex items-center justify-center gap-1 w-[72px] py-2 rounded-xl bg-ndfm-gold/20 text-ndfm-gold border border-ndfm-gold/30 hover:bg-ndfm-gold hover:text-ndfm-dark transition-colors font-sans text-[9px] uppercase font-bold text-center leading-tight disabled:opacity-50"
+                          title="Enviar Notificación Privada"
+                        >
+                          {notifyingId === p.id ? "..." : <><Bell size={12}/> Notificar</>}
+                        </button>
+                      )}
+                    </div>
                   </motion.div>
                 ))}
               </AnimatePresence>

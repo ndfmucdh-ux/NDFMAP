@@ -4,7 +4,8 @@
   "properties": {
     "voluntario_email": {
       "type": "string",
-      "title": "Email del Voluntario"
+      "title": "Email del Voluntario",
+      "default": ""
     },
     "area": {
       "type": "string",
@@ -21,16 +22,17 @@
     "status": {
       "type": "string",
       "enum": [
+        "disponible",
         "confirmado",
         "pendiente",
         "completado"
       ],
-      "default": "pendiente"
+      "default": "disponible"
     }
   },
   "required": [
-    "voluntario_email",
     "area",
-    "date"
+    "date",
+    "time"
   ]
 }
