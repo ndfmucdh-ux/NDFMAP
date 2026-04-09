@@ -35,6 +35,7 @@ const navLinks = [
   label: "COMUNIDAD",
   href: "/comunidad",
   items: [
+  { label: "Chat Comunitario", href: "/chat" },
   { label: "Casas de Vida", href: "/casas-de-vida" },
   { label: "Sistema de Oración", href: "/oracion" },
   { label: "Testimonios", href: "/testimonios" },

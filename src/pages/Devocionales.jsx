@@ -119,7 +119,10 @@ export default function Devocionales() {
             <div className="lg:col-span-1 space-y-3">
               {devocionales.map(d => (
                 <div key={d.id} className="relative group">
-                  <button onClick={() => setSelected(d)} className={`w-full text-left p-4 rounded-xl border transition-all ${selected?.id === d.id ? "bg-ndfm-surface border-ndfm-gold" : "bg-white/5 border-white/10 hover:border-white/25 hover:bg-white/10"}`}>
+                  <button onClick={() => {
+                    setSelected(d);
+                    setTimeout(() => document.getElementById('devocional-detalle')?.scrollIntoView({ behavior: 'smooth' }), 150);
+                  }} className={`w-full text-left p-4 rounded-xl border transition-all ${selected?.id === d.id ? "bg-ndfm-surface border-ndfm-gold" : "bg-white/5 border-white/10 hover:border-white/25 hover:bg-white/10"}`}>
                     <span className="block font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-wider mb-1">{d.fecha || d.dia || "Diario"}</span>
                     <span className="block font-serif font-bold text-white text-[15px] mb-2">{d.title || "Devocional Especial"}</span>
                     <span className="block font-sans text-[12px] text-white/50 line-clamp-2 leading-relaxed">
@@ -135,7 +138,7 @@ export default function Devocionales() {
               ))}
             </div>
             {selected && (
-              <div className="lg:col-span-2 bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl p-8 relative">
+              <div id="devocional-detalle" className="lg:col-span-2 bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl p-8 relative scroll-mt-24">
                 <span className="block font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-wider mb-2">{selected.fecha || selected.dia}</span>
                 <div className="flex items-center justify-between mb-1">
                   <h2 className="font-serif font-black text-white text-[28px]">{selected.title}</h2>

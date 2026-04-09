@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 const SLIDES = [
   {
-    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/ff99019e9_generated_image.png",
+    image: "https://images.unsplash.com/photo-1544427920-c49ccbc8e29e?w=1800&q=85",
     tag: "NACIÓN DE FE MICHIGAN",
     title: "Somos hijos del Padre",
     subtitle: "Una iglesia que discipula naciones desde Michigan.",

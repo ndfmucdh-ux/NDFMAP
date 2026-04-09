@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { X, Image as ImageIcon, Upload, Plus } from "lucide-react";
+import { X, Image as ImageIcon, Upload, Plus, Trash2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -48,6 +48,14 @@ export default function Galeria() {
       .catch(() => setLoading(false));
   }, []);
 
+  const handleDelete = async (id, e) => {
+    e.stopPropagation();
+    if (!confirm("¿Eliminar esta foto permanentemente?")) return;
+    await base44.entities.GaleriaMedia.delete(id);
+    setPhotos(photos.filter(p => p.id !== id));
+    setLightbox(null);
+  };
+
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
@@ -82,6 +90,11 @@ export default function Galeria() {
           <div className="max-w-[1200px] mx-auto columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
             {photos.map((item) => (
               <div key={item.id} className="break-inside-avoid cursor-pointer overflow-hidden rounded-2xl group relative" onClick={() => setLightbox(item)}>
+                {isAdmin && (
+                  <button onClick={(e) => handleDelete(item.id, e)} className="absolute top-3 right-3 z-10 bg-red-500/90 text-white p-2.5 rounded-full opacity-0 group-hover:opacity-100 transition-all hover:bg-red-500 hover:scale-110 shadow-lg">
+                    <Trash2 size={14} />
+                  </button>
+                )}
                 <img src={item.image_url} alt={item.title || "Foto"} className="w-full h-auto object-cover group-hover:scale-[1.04] transition-transform duration-500 rounded-2xl" />
                 {item.title && (
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 pt-12 opacity-0 group-hover:opacity-100 transition-opacity duration-300">

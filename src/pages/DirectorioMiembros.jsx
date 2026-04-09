@@ -4,7 +4,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import { Users, Home, Shield, Mail, MapPin, User, Search } from "lucide-react";
+import { Users, Home, Shield, Mail, MapPin, User, Search, Award, Zap, Star } from "lucide-react";
 
 // The static casas from CasasDeVida.jsx
 const CASAS = [
@@ -142,22 +142,47 @@ export default function DirectorioMiembros() {
                   <input type="text" value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar miembros por nombre o correo..." className="w-full bg-ndfm-surface border border-white/10 rounded-2xl py-3.5 pl-12 pr-4 text-white font-sans text-[14px] focus:outline-none focus:border-ndfm-gold transition-colors shadow-inner" />
                 </div>
                 <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
-                  {filteredMembers.map(m => (
-                    <div key={m.id} className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] hover:border-[rgba(209,171,92,0.4)] hover:shadow-lg transition-all duration-300 rounded-2xl p-5 group">
-                      <div className="flex items-center gap-4 mb-4">
-                        <div className="w-12 h-12 bg-gradient-to-br from-ndfm-gold/30 to-ndfm-gold/5 border border-ndfm-gold/30 rounded-full flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
-                          <User size={20} className="text-ndfm-gold" />
+                  {filteredMembers.map(m => {
+                    const pts = m.points || 0;
+                    let badge = null;
+                    if (pts >= 1000) badge = { icon: "👑", text: "Líder" };
+                    else if (pts >= 500) badge = { icon: "🛡️", text: "Guardián" };
+                    else if (pts >= 200) badge = { icon: "🔥", text: "Consistente" };
+                    else if (pts > 0) badge = { icon: "🌱", text: "Paso de Fe" };
+
+                    return (
+                      <div key={m.id} className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] hover:border-[rgba(209,171,92,0.4)] hover:shadow-lg transition-all duration-300 rounded-2xl p-5 group relative">
+                        <div className="flex items-center gap-4 mb-4">
+                          <div className="relative w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform bg-black/20 border border-[rgba(209,171,92,0.3)]">
+                            {m.avatar_url ? (
+                              <img src={m.avatar_url} alt="" className="w-full h-full rounded-full object-cover" />
+                            ) : (
+                              <User size={24} className="text-ndfm-gold" />
+                            )}
+                            {badge && (
+                              <div className="absolute -bottom-1 -right-1 bg-ndfm-dark border border-ndfm-gold/50 text-[10px] w-6 h-6 rounded-full flex items-center justify-center shadow-lg" title={badge.text}>
+                                {badge.icon}
+                              </div>
+                            )}
+                          </div>
+                          <div className="overflow-hidden flex-1">
+                            <p className="font-serif font-bold text-white text-[16px] truncate" title={m.profile_name || m.full_name}>{m.profile_name || m.full_name}</p>
+                            <div className="flex items-center gap-2 mt-1">
+                              <span className="inline-block font-sans text-[9px] uppercase font-bold tracking-wider text-ndfm-gold bg-ndfm-gold/10 px-2 py-0.5 rounded-full">{m.role || "Miembro"}</span>
+                              {pts > 0 && (
+                                <span className="flex items-center gap-1 font-sans text-[10px] text-ndfm-gold font-bold">
+                                  <Zap size={10} className="fill-ndfm-gold/50" /> {pts}
+                                </span>
+                              )}
+                            </div>
+                          </div>
                         </div>
-                        <div className="overflow-hidden">
-                          <p className="font-serif font-bold text-white text-[16px] truncate">{m.full_name}</p>
-                          <span className="inline-block mt-1 font-sans text-[10px] uppercase font-bold tracking-wider text-ndfm-gold bg-ndfm-gold/10 px-2 py-0.5 rounded-full">{m.role || "Miembro"}</span>
+                        <div className="flex items-center gap-2 text-white/50 font-sans text-[12px] truncate pt-3 border-t border-white/5">
+                          <Mail size={12} className="flex-shrink-0" /> {m.email}
                         </div>
                       </div>
-                      <div className="flex items-center gap-2 text-white/50 font-sans text-[12px] truncate pt-3 border-t border-white/5">
-                        <Mail size={12} className="flex-shrink-0" /> {m.email}
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                   {filteredMembers.length === 0 && (
                     <div className="col-span-full text-center py-16 bg-ndfm-surface border border-white/5 rounded-3xl">
                        <Search size={40} className="text-white/20 mx-auto mb-4" />

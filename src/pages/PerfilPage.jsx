@@ -182,29 +182,34 @@ export default function PerfilPage() {
               {/* Logros (Badges) */}
               <div className="border-t border-white/10 pt-5">
                 <p className="font-sans text-[11px] font-bold text-white/50 tracking-wider uppercase mb-4 text-left">Tus Medallas y Logros</p>
-                <div className="flex flex-wrap gap-3">
-                  <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col items-center gap-1 min-w-[80px]">
-                    <div className="w-10 h-10 rounded-full bg-ndfm-gold/20 flex items-center justify-center text-ndfm-gold">🌱</div>
-                    <span className="font-sans text-[9px] text-white/70">Paso de Fe</span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className={`relative bg-gradient-to-b from-white/10 to-white/5 border ${points >= 0 ? 'border-ndfm-gold/40 shadow-[0_0_15px_rgba(209,171,92,0.15)]' : 'border-white/10 opacity-50'} rounded-2xl p-4 flex flex-col items-center text-center gap-2 overflow-hidden`}>
+                    <div className="w-12 h-12 rounded-full bg-ndfm-dark border border-ndfm-gold/30 flex items-center justify-center text-2xl z-10">🌱</div>
+                    <span className="font-serif font-bold text-[13px] text-white z-10">Paso de Fe</span>
+                    <span className="font-sans text-[9px] text-white/50 z-10">Desbloqueado</span>
+                    <div className="absolute -top-4 -right-4 w-16 h-16 bg-ndfm-gold/10 rounded-full blur-xl" />
                   </div>
-                  {points >= 200 && (
-                    <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col items-center gap-1 min-w-[80px]">
-                      <div className="w-10 h-10 rounded-full bg-ndfm-gold/20 flex items-center justify-center text-ndfm-gold">🔥</div>
-                      <span className="font-sans text-[9px] text-white/70">Consistente</span>
-                    </div>
-                  )}
-                  {points >= 500 && (
-                    <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col items-center gap-1 min-w-[80px]">
-                      <div className="w-10 h-10 rounded-full bg-ndfm-gold/20 flex items-center justify-center text-ndfm-gold">🛡️</div>
-                      <span className="font-sans text-[9px] text-white/70">Guardián</span>
-                    </div>
-                  )}
-                  {points >= 1000 && (
-                    <div className="bg-white/5 border border-ndfm-gold/30 shadow-[0_0_15px_rgba(209,171,92,0.2)] rounded-xl p-3 flex flex-col items-center gap-1 min-w-[80px]">
-                      <div className="w-10 h-10 rounded-full bg-ndfm-gold flex items-center justify-center text-ndfm-dark font-black text-lg">👑</div>
-                      <span className="font-sans text-[9px] text-ndfm-gold font-bold">Líder</span>
-                    </div>
-                  )}
+                  
+                  <div className={`relative bg-gradient-to-b from-white/10 to-white/5 border ${points >= 200 ? 'border-orange-500/40 shadow-[0_0_15px_rgba(249,115,22,0.15)]' : 'border-white/10 opacity-40 grayscale'} rounded-2xl p-4 flex flex-col items-center text-center gap-2 overflow-hidden transition-all duration-500`}>
+                    <div className="w-12 h-12 rounded-full bg-ndfm-dark border border-orange-500/30 flex items-center justify-center text-2xl z-10">🔥</div>
+                    <span className="font-serif font-bold text-[13px] text-white z-10">Consistente</span>
+                    <span className="font-sans text-[9px] text-white/50 z-10">200 Puntos</span>
+                    {points >= 200 && <div className="absolute -top-4 -right-4 w-16 h-16 bg-orange-500/20 rounded-full blur-xl" />}
+                  </div>
+
+                  <div className={`relative bg-gradient-to-b from-white/10 to-white/5 border ${points >= 500 ? 'border-blue-400/40 shadow-[0_0_15px_rgba(96,165,250,0.15)]' : 'border-white/10 opacity-40 grayscale'} rounded-2xl p-4 flex flex-col items-center text-center gap-2 overflow-hidden transition-all duration-500`}>
+                    <div className="w-12 h-12 rounded-full bg-ndfm-dark border border-blue-400/30 flex items-center justify-center text-2xl z-10">🛡️</div>
+                    <span className="font-serif font-bold text-[13px] text-white z-10">Guardián</span>
+                    <span className="font-sans text-[9px] text-white/50 z-10">500 Puntos</span>
+                    {points >= 500 && <div className="absolute -top-4 -right-4 w-16 h-16 bg-blue-400/20 rounded-full blur-xl" />}
+                  </div>
+
+                  <div className={`relative bg-gradient-to-b from-white/10 to-white/5 border ${points >= 1000 ? 'border-purple-500/50 shadow-[0_0_20px_rgba(168,85,247,0.25)]' : 'border-white/10 opacity-40 grayscale'} rounded-2xl p-4 flex flex-col items-center text-center gap-2 overflow-hidden transition-all duration-500`}>
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-ndfm-gold to-purple-500 flex items-center justify-center text-2xl z-10 shadow-lg">👑</div>
+                    <span className="font-serif font-bold text-[13px] text-white z-10">Líder</span>
+                    <span className="font-sans text-[9px] text-white/50 z-10">1000 Puntos</span>
+                    {points >= 1000 && <div className="absolute -top-4 -right-4 w-20 h-20 bg-purple-500/30 rounded-full blur-xl" />}
+                  </div>
                 </div>
               </div>
             </div>
