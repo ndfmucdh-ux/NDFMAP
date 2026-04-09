@@ -131,7 +131,8 @@ export default function Nav() {
               </button>
 
               {link.items && activeDropdown === link.label &&
-            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-64 bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl shadow-2xl py-3 z-50">
+            <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-64 z-50">
+              <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl shadow-2xl py-3">
                   {link.items.map((item) =>
               <button
                 key={item.label}
@@ -142,7 +143,8 @@ export default function Nav() {
                       {item.label}
                     </button>
               )}
-                </div>
+              </div>
+            </div>
             }
             </li>
           )}
