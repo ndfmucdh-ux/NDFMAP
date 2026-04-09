@@ -240,7 +240,23 @@ export default function BlogPredicaciones() {
                 {CATEGORIES.filter(c => c !== "Todos").map(c => <option key={c} value={c} className="bg-ndfm-dark">{c}</option>)}
               </select>
               <input value={formData.video_url} onChange={e => setFormData({...formData, video_url: e.target.value})} placeholder="URL del Video (YouTube) *" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
-              <input value={formData.thumbnail} onChange={e => setFormData({...formData, thumbnail: e.target.value})} placeholder="URL de miniatura de imagen" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+              
+              <div className="space-y-2">
+                <label className="block font-sans text-[12px] text-white/50">Subir Miniatura (opcional)</label>
+                <input type="file" accept="image/*" onChange={async (e) => {
+                  const file = e.target.files[0];
+                  if (!file) return;
+                  setSaving(true);
+                  try {
+                    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+                    setFormData({...formData, thumbnail: file_url});
+                  } catch (err) {
+                    alert("Error subiendo imagen");
+                  }
+                  setSaving(false);
+                }} className="w-full text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold hover:file:bg-ndfm-gold/30 cursor-pointer" />
+              </div>
+              {formData.thumbnail && <img src={formData.thumbnail} alt="Miniatura" className="h-20 rounded-lg object-cover" />}
               
               <label className="flex items-center gap-2 cursor-pointer mt-4 group">
                 <div className={`w-5 h-5 rounded border ${formData.featured ? 'bg-ndfm-gold border-ndfm-gold' : 'border-white/30 group-hover:border-ndfm-gold'} flex items-center justify-center transition-colors`}>
