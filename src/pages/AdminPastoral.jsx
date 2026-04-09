@@ -4,24 +4,27 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import { Shield, Search, User, Mail, MessageCircle, AlertCircle, Heart } from "lucide-react";
+import { Shield, Search, User, Mail, MessageCircle, AlertCircle, Heart, Calendar, Clock, Activity, Video } from "lucide-react";
 
 export default function AdminPastoral() {
   const { user } = useAuth();
   const [miembros, setMiembros] = useState([]);
   const [peticiones, setPeticiones] = useState([]);
+  const [calendly, setCalendly] = useState(null);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
-  const [tab, setTab] = useState("miembros");
+  const [tab, setTab] = useState("dashboard");
 
   useEffect(() => {
     if (user?.role === 'admin') {
       Promise.all([
         base44.entities.User.list(),
-        base44.entities.PeticionOracion.list('-created_date', 30)
-      ]).then(([users, petitions]) => {
+        base44.entities.PeticionOracion.list('-created_date', 30),
+        base44.functions.invoke("getCalendlyMeetings", {}).catch(() => ({ data: null }))
+      ]).then(([users, petitions, calRes]) => {
         setMiembros(users);
         setPeticiones(petitions);
+        setCalendly(calRes?.data);
         setLoading(false);
       }).catch(() => setLoading(false));
     } else {
@@ -68,10 +71,42 @@ export default function AdminPastoral() {
           </div>
         ) : (
           <>
-            <div className="flex items-center gap-4 mb-8 border-b border-white/10 pb-4">
-              <button onClick={() => setTab("miembros")} className={`font-sans text-[14px] font-bold px-6 py-2 rounded-full transition-all ${tab === "miembros" ? "bg-ndfm-gold text-ndfm-dark" : "text-white/50 hover:bg-white/5"}`}>Miembros</button>
-              <button onClick={() => setTab("peticiones")} className={`font-sans text-[14px] font-bold px-6 py-2 rounded-full transition-all ${tab === "peticiones" ? "bg-ndfm-gold text-ndfm-dark" : "text-white/50 hover:bg-white/5"}`}>Últimas Peticiones</button>
+            <div className="flex flex-wrap items-center gap-3 mb-8 border-b border-white/10 pb-4">
+              <button onClick={() => setTab("dashboard")} className={`font-sans text-[13px] font-bold px-5 py-2 rounded-full transition-all ${tab === "dashboard" ? "bg-ndfm-gold text-ndfm-dark" : "text-white/50 hover:bg-white/5"}`}>Dashboard</button>
+              <button onClick={() => setTab("miembros")} className={`font-sans text-[13px] font-bold px-5 py-2 rounded-full transition-all ${tab === "miembros" ? "bg-ndfm-gold text-ndfm-dark" : "text-white/50 hover:bg-white/5"}`}>Miembros</button>
+              <button onClick={() => setTab("peticiones")} className={`font-sans text-[13px] font-bold px-5 py-2 rounded-full transition-all ${tab === "peticiones" ? "bg-ndfm-gold text-ndfm-dark" : "text-white/50 hover:bg-white/5"}`}>Últimas Peticiones</button>
+              <button onClick={() => setTab("reuniones")} className={`font-sans text-[13px] font-bold px-5 py-2 rounded-full transition-all ${tab === "reuniones" ? "bg-ndfm-gold text-ndfm-dark" : "text-white/50 hover:bg-white/5"}`}>Discipulado (Calendly)</button>
+              <button onClick={() => setTab("horarios")} className={`font-sans text-[13px] font-bold px-5 py-2 rounded-full transition-all ${tab === "horarios" ? "bg-ndfm-gold text-ndfm-dark" : "text-white/50 hover:bg-white/5"}`}>Horarios Disponibles</button>
             </div>
+
+            {tab === "dashboard" && (
+              <div className="grid md:grid-cols-3 gap-6 mb-8">
+                <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl p-6">
+                  <div className="flex justify-between items-start mb-4">
+                    <div className="p-3 bg-ndfm-gold/10 rounded-xl"><User size={24} className="text-ndfm-gold"/></div>
+                    <span className="font-sans text-[12px] font-bold text-green-400 bg-green-400/10 px-2 py-1 rounded">Activo</span>
+                  </div>
+                  <h3 className="font-sans text-[13px] text-white/50 mb-1 uppercase tracking-wider font-bold">Total Miembros</h3>
+                  <p className="font-serif font-black text-white text-[32px]">{miembros.length}</p>
+                </div>
+                <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl p-6">
+                  <div className="flex justify-between items-start mb-4">
+                    <div className="p-3 bg-ndfm-gold/10 rounded-xl"><Heart size={24} className="text-ndfm-gold"/></div>
+                    <span className="font-sans text-[12px] font-bold text-blue-400 bg-blue-400/10 px-2 py-1 rounded">Recientes</span>
+                  </div>
+                  <h3 className="font-sans text-[13px] text-white/50 mb-1 uppercase tracking-wider font-bold">Peticiones de Oración</h3>
+                  <p className="font-serif font-black text-white text-[32px]">{peticiones.length}</p>
+                </div>
+                <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl p-6">
+                  <div className="flex justify-between items-start mb-4">
+                    <div className="p-3 bg-ndfm-gold/10 rounded-xl"><Video size={24} className="text-ndfm-gold"/></div>
+                    <span className="font-sans text-[12px] font-bold text-purple-400 bg-purple-400/10 px-2 py-1 rounded">Esta Semana</span>
+                  </div>
+                  <h3 className="font-sans text-[13px] text-white/50 mb-1 uppercase tracking-wider font-bold">Reuniones Programadas</h3>
+                  <p className="font-serif font-black text-white text-[32px]">{calendly?.scheduledEvents?.length || 0}</p>
+                </div>
+              </div>
+            )}
 
             {tab === "miembros" && (
               <div>
@@ -117,6 +152,71 @@ export default function AdminPastoral() {
                   </div>
                 ))}
                 {peticiones.length === 0 && <p className="text-white/50 font-serif">No hay peticiones recientes.</p>}
+              </div>
+            )}
+
+            {tab === "reuniones" && (
+              <div className="space-y-6">
+                <h2 className="font-serif font-bold text-white text-[22px] text-left">Cronograma Semanal de Discipulado</h2>
+                {!calendly ? (
+                  <p className="text-white/50 font-serif text-left">Cargando datos de Calendly...</p>
+                ) : calendly.scheduledEvents?.length === 0 ? (
+                  <p className="text-white/50 font-serif text-left">No hay reuniones programadas para los próximos 7 días.</p>
+                ) : (
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {calendly.scheduledEvents.map((ev, i) => (
+                      <div key={i} className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl p-5 text-left flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center gap-2 mb-3">
+                            <span className="font-sans text-[10px] font-bold text-ndfm-dark bg-ndfm-gold px-3 py-1 rounded-full uppercase">{ev.name}</span>
+                            <span className="font-sans text-[11px] text-green-400 bg-green-400/10 px-2 py-0.5 rounded">{ev.status}</span>
+                          </div>
+                          <p className="font-sans text-[14px] text-white/80 mb-2 flex items-center gap-2"><Calendar size={14} className="text-ndfm-gold"/> {new Date(ev.start_time).toLocaleDateString()}</p>
+                          <p className="font-sans text-[14px] text-white/80 mb-4 flex items-center gap-2"><Clock size={14} className="text-ndfm-gold"/> {new Date(ev.start_time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})} - {new Date(ev.end_time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</p>
+                        </div>
+                        {ev.location?.join_url && (
+                           <a href={ev.location.join_url} target="_blank" rel="noreferrer" className="mt-2 text-center w-full py-2 bg-ndfm-gold/10 hover:bg-ndfm-gold text-ndfm-gold hover:text-ndfm-dark rounded-xl font-sans text-[12px] font-bold transition-all">Unirse a la Reunión</a>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {tab === "horarios" && (
+              <div className="space-y-6">
+                <h2 className="font-serif font-bold text-white text-[22px] text-left">Horarios Disponibles (Próximos 7 días)</h2>
+                {!calendly ? (
+                  <p className="text-white/50 font-serif text-left">Cargando datos de Calendly...</p>
+                ) : calendly.availableSlots?.length === 0 ? (
+                  <p className="text-white/50 font-serif text-left">No hay horarios disponibles.</p>
+                ) : (
+                  <div className="grid lg:grid-cols-2 gap-6">
+                    {calendly.availableSlots.map((type, i) => (
+                      <div key={i} className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl p-6 text-left">
+                        <h3 className="font-serif font-bold text-white text-[18px] mb-1">{type.event_type}</h3>
+                        <p className="font-sans text-[12px] text-white/50 mb-4">Duración: {type.duration} min</p>
+                        {type.slots?.length > 0 ? (
+                           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                             {type.slots.slice(0, 12).map((slot, j) => (
+                               <div key={j} className="bg-white/5 border border-white/10 rounded-lg p-2 text-center text-[12px] font-sans text-white/70">
+                                 {new Date(slot.start_time).toLocaleString([], {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'})}
+                               </div>
+                             ))}
+                             {type.slots.length > 12 && (
+                               <div className="bg-white/5 border border-white/10 rounded-lg p-2 text-center text-[12px] font-sans text-ndfm-gold font-bold">
+                                 +{type.slots.length - 12} más
+                               </div>
+                             )}
+                           </div>
+                        ) : (
+                          <p className="font-sans text-[12px] text-white/40">Sin horarios en esta semana.</p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </>
