@@ -2,10 +2,12 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
-import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings } from "lucide-react";
+import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { useNavigate } from "react-router-dom";
 
 export default function PerfilPage() {
+  const navigate = useNavigate();
   const { user, logout } = useAuth();
 
   const getNextLevel = (points) => {
@@ -88,6 +90,17 @@ export default function PerfilPage() {
             <p className="text-center font-sans text-[11px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-4 py-1.5 rounded-full w-fit mx-auto mb-8 capitalize border border-ndfm-gold/20 shadow-[0_0_15px_rgba(209,171,92,0.15)]">
               {user.role || "Miembro"}
             </p>
+
+            {user.role === 'admin' && (
+              <div className="bg-ndfm-gold/10 border border-ndfm-gold/30 rounded-2xl p-6 mb-8 text-center shadow-[0_0_20px_rgba(209,171,92,0.1)]">
+                <Shield size={28} className="text-ndfm-gold mx-auto mb-3" />
+                <h3 className="font-serif font-bold text-white text-[16px] mb-2">Panel de Administración</h3>
+                <p className="font-sans text-[12px] text-white/60 mb-4">Accede a las métricas y reportes globales de la iglesia.</p>
+                <button onClick={() => { navigate("/admin/reportes"); window.scrollTo(0,0); }} className="inline-block bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full hover:bg-ndfm-gold-light transition-all">
+                  Ver Reportes Admin
+                </button>
+              </div>
+            )}
             
             {/* Gamification Section */}
             <div className="bg-black/20 border border-white/5 rounded-2xl p-6 mb-8 mt-2">

@@ -40,6 +40,7 @@ import ComunidadHub from './pages/ComunidadHub';
 import Noticias from './pages/Noticias';
 import Donaciones from './pages/Donaciones';
 import PanelVoluntarios from './pages/PanelVoluntarios';
+import AdminReportes from './pages/AdminReportes';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -101,6 +102,7 @@ const AuthenticatedApp = () => {
       <Route path="/noticias" element={<Noticias />} />
       <Route path="/donaciones" element={<Donaciones />} />
       <Route path="/panel-voluntarios" element={<PanelVoluntarios />} />
+      <Route path="/admin/reportes" element={<AdminReportes />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
