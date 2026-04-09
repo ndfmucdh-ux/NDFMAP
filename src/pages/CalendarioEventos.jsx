@@ -214,7 +214,15 @@ export default function CalendarioEventos() {
                     <h4 className="font-serif font-bold text-white text-[16px] mb-1">{ev.title}</h4>
                     <p className="font-sans text-[12px] text-white/50 mb-2">{ev.time}{ev.location ? ` · ${ev.location}` : ""}</p>
                     <p className="font-serif text-white/55 text-[13px] leading-relaxed mb-3 line-clamp-2">{ev.description}</p>
-                    <a href="/registro-eventos" className="font-sans text-[12px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">Registrarme →</a>
+                    <div className="flex items-center justify-between">
+                      <a href="/registro-eventos" className="font-sans text-[12px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">Registrarme →</a>
+                      {isAdmin && !ev.id.startsWith("s") && (
+                        <div className="flex items-center gap-2">
+                          <button onClick={() => openEdit(ev)} className="text-white/40 hover:text-ndfm-gold transition-colors font-sans text-[11px]">Editar</button>
+                          <button onClick={() => handleDelete(ev.id)} className="text-white/40 hover:text-red-400 transition-colors font-sans text-[11px]">Eliminar</button>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -300,10 +308,16 @@ export default function CalendarioEventos() {
                     {dayEvents.map(ev => (
                       <div key={ev.id} className="flex gap-4 items-start p-4 bg-white/5 rounded-xl">
                         <span className="font-sans text-[10px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-2 py-1 rounded-full whitespace-nowrap">{ev.category}</span>
-                        <div>
+                        <div className="flex-1">
                           <p className="font-serif font-bold text-white text-[15px]">{ev.title}</p>
                           {ev.time && <p className="font-sans text-[12px] text-white/50">{ev.time}{ev.location ? ` · ${ev.location}` : ""}</p>}
                         </div>
+                        {isAdmin && !ev.id.startsWith("s") && (
+                          <div className="flex flex-col items-end gap-1">
+                            <button onClick={() => openEdit(ev)} className="text-white/30 hover:text-ndfm-gold transition-colors text-[10px] font-sans">Editar</button>
+                            <button onClick={() => handleDelete(ev.id)} className="text-white/30 hover:text-red-400 transition-colors text-[10px] font-sans">Eliminar</button>
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -333,10 +347,24 @@ export default function CalendarioEventos() {
               </select>
               <textarea value={formData.description} onChange={e => setFormData({ ...formData, description: e.target.value })} placeholder="Descripción" rows={3} className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all resize-none" />
               <input value={formData.image_url} onChange={e => setFormData({ ...formData, image_url: e.target.value })} placeholder="URL de imagen (opcional)" className="w-full px-4 py-3 font-sans text-[12px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
+              <div className="space-y-2">
+                <label className="block font-sans text-[12px] text-white/50">Recurrencia (opcional)</label>
+                <select value={recurrence} onChange={e => setRecurrence(e.target.value)} disabled={!!editingId} className="w-full px-4 py-3 font-sans text-[13px] text-white bg-ndfm-surface border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all">
+                  <option value="none">Sin repetición</option>
+                  <option value="weekly">Semanal</option>
+                  <option value="monthly">Mensual</option>
+                </select>
+              </div>
+
+              <div className="space-y-2">
+                <label className="block font-sans text-[12px] text-white/50">Subir Imagen (reemplaza URL si se selecciona)</label>
+                <input type="file" accept="image/*" onChange={e => setSelectedImage(e.target.files[0])} className="w-full text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold hover:file:bg-ndfm-gold/30 cursor-pointer" />
+              </div>
+
               <div className="flex gap-3 pt-2">
                 <button onClick={() => setShowForm(false)} className="flex-1 py-3 rounded-full border border-white/15 font-sans font-bold text-[13px] text-white/55 hover:border-white/30 transition-all">Cancelar</button>
                 <button onClick={handleSave} disabled={saving || !formData.title || !formData.date} className="flex-1 py-3 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-40">
-                  {saving ? "Guardando..." : "Guardar Evento"}
+                  {saving ? "Guardando..." : editingId ? "Actualizar Evento" : "Guardar Evento"}
                 </button>
               </div>
             </div>
