@@ -5,6 +5,7 @@ import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, Plus, X, Calendar } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay, addMonths, subMonths, isSameDay, parseISO, isToday } from "date-fns";
+import { useAuth } from "@/lib/AuthContext";
 
 const ES_MONTHS = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 const ES_MONTHS_SHORT = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
@@ -24,7 +25,8 @@ const CATEGORIES = ["Todos", "Adoración", "Jóvenes", "Familia", "Celebración"
 const EMPTY_FORM = { title: "", description: "", date: "", time: "", location: "", category: "General", image_url: "", featured: false };
 
 export default function CalendarioEventos() {
-  const isAdmin = localStorage.getItem("ndfm_isAdmin") === "true";
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
   const [view, setView] = useState("tiles");
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [entityEvents, setEntityEvents] = useState([]);

@@ -9,7 +9,7 @@ import { useState } from "react";
 
 export default function PerfilPage() {
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const { user, logout, checkAppState } = useAuth();
   const [uploading, setUploading] = useState(false);
   const [editingName, setEditingName] = useState(false);
   const [newName, setNewName] = useState(user?.full_name || "");
@@ -21,6 +21,7 @@ export default function PerfilPage() {
     try {
       const { file_url } = await base44.integrations.Core.UploadFile({ file });
       await base44.auth.updateMe({ avatar_url: file_url });
+      await checkAppState();
     } catch (err) {
       console.error(err);
       alert("Error subiendo imagen.");
@@ -31,6 +32,7 @@ export default function PerfilPage() {
   const handleNameSave = async () => {
     if (!newName.trim()) return;
     await base44.auth.updateMe({ full_name: newName });
+    await checkAppState();
     setEditingName(false);
   };
 
@@ -141,9 +143,14 @@ export default function PerfilPage() {
                 <Shield size={28} className="text-ndfm-gold mx-auto mb-3" />
                 <h3 className="font-serif font-bold text-white text-[16px] mb-2">Panel de Administración</h3>
                 <p className="font-sans text-[12px] text-white/60 mb-4">Accede a las métricas y reportes globales de la iglesia.</p>
-                <button onClick={() => { navigate("/admin/reportes"); window.scrollTo(0,0); }} className="inline-block bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full hover:bg-ndfm-gold-light transition-all">
-                  Ver Reportes Admin
-                </button>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <button onClick={() => { navigate("/admin/reportes"); window.scrollTo(0,0); }} className="inline-block bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full hover:bg-ndfm-gold-light transition-all w-full sm:w-auto">
+                    Ver Reportes
+                  </button>
+                  <button onClick={() => { navigate("/admin/analisis"); window.scrollTo(0,0); }} className="inline-block bg-ndfm-surface border border-ndfm-gold/50 text-ndfm-gold font-sans font-bold text-[13px] px-6 py-2.5 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark transition-all w-full sm:w-auto">
+                    Análisis Ministerial
+                  </button>
+                </div>
               </div>
             )}
             
@@ -170,7 +177,36 @@ export default function PerfilPage() {
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <p className="text-right font-sans text-[10px] text-white/40">Gana puntos asistiendo, orando y sirviendo</p>
+              <p className="text-right font-sans text-[10px] text-white/40 mb-6">Gana puntos asistiendo, orando y sirviendo</p>
+
+              {/* Logros (Badges) */}
+              <div className="border-t border-white/10 pt-5">
+                <p className="font-sans text-[11px] font-bold text-white/50 tracking-wider uppercase mb-4 text-left">Tus Medallas y Logros</p>
+                <div className="flex flex-wrap gap-3">
+                  <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col items-center gap-1 min-w-[80px]">
+                    <div className="w-10 h-10 rounded-full bg-ndfm-gold/20 flex items-center justify-center text-ndfm-gold">🌱</div>
+                    <span className="font-sans text-[9px] text-white/70">Paso de Fe</span>
+                  </div>
+                  {points >= 200 && (
+                    <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col items-center gap-1 min-w-[80px]">
+                      <div className="w-10 h-10 rounded-full bg-ndfm-gold/20 flex items-center justify-center text-ndfm-gold">🔥</div>
+                      <span className="font-sans text-[9px] text-white/70">Consistente</span>
+                    </div>
+                  )}
+                  {points >= 500 && (
+                    <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col items-center gap-1 min-w-[80px]">
+                      <div className="w-10 h-10 rounded-full bg-ndfm-gold/20 flex items-center justify-center text-ndfm-gold">🛡️</div>
+                      <span className="font-sans text-[9px] text-white/70">Guardián</span>
+                    </div>
+                  )}
+                  {points >= 1000 && (
+                    <div className="bg-white/5 border border-ndfm-gold/30 shadow-[0_0_15px_rgba(209,171,92,0.2)] rounded-xl p-3 flex flex-col items-center gap-1 min-w-[80px]">
+                      <div className="w-10 h-10 rounded-full bg-ndfm-gold flex items-center justify-center text-ndfm-dark font-black text-lg">👑</div>
+                      <span className="font-sans text-[9px] text-ndfm-gold font-bold">Líder</span>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
 
             {/* Notification Preferences */}
