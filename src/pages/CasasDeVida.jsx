@@ -1,16 +1,79 @@
+import React, { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { Home, MapPin } from "lucide-react";
+import { Home, MapPin, UserPlus, CheckCircle, Navigation, Users } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import 'leaflet/dist/leaflet.css';
+import L from 'leaflet';
 
-const CASAS = [
-  { nombre: "Casa de Vida Norte", lider: "Familia García", dia: "Miércoles", hora: "7:00 PM", zona: "North Michigan", miembros: 12 },
-  { nombre: "Casa de Vida Sur", lider: "Familia Rodríguez", dia: "Jueves", hora: "7:00 PM", zona: "South Michigan", miembros: 8 },
-  { nombre: "Casa de Vida Este", lider: "Familia Martínez", dia: "Viernes", hora: "7:30 PM", zona: "East Michigan", miembros: 10 },
-  { nombre: "Casa de Vida Oeste", lider: "Familia López", dia: "Sábado", hora: "6:00 PM", zona: "West Michigan", miembros: 9 },
-];
+// Fix leaflet icon issues
+delete L.Icon.Default.prototype._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
+  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+});
 
 export default function CasasDeVida() {
+  const { user } = useAuth();
+  const isLeader = user?.role === 'admin'; // Simplify leadership role to admin for now
+  
+  const [casas, setCasas] = useState([]);
+  const [solicitudes, setSolicitudes] = useState([]);
+  const [loading, setLoading] = useState(true);
+  
+  const [showJoinForm, setShowJoinForm] = useState(null);
+  const [phone, setPhone] = useState("");
+  const [joining, setJoining] = useState(false);
+
+  const loadData = async () => {
+    try {
+      const data = await base44.entities.CasaDeVida.list("-created_date", 100);
+      setCasas(data);
+      if (isLeader) {
+        const sols = await base44.entities.CasaDeVidaSolicitud.list("-created_date", 50);
+        setSolicitudes(sols);
+      }
+    } catch(e) {}
+    setLoading(false);
+  };
+
+  useEffect(() => { loadData(); }, [isLeader]);
+
+  const handleJoin = async () => {
+    if(!user) return alert("Debes iniciar sesión para unirte.");
+    setJoining(true);
+    try {
+      await base44.entities.CasaDeVidaSolicitud.create({
+        casa_id: showJoinForm.id,
+        user_name: user.full_name || user.profile_name || "Usuario",
+        user_email: user.email,
+        user_phone: phone,
+        status: "pendiente"
+      });
+      alert("Solicitud enviada exitosamente. El líder se contactará pronto.");
+      setShowJoinForm(null);
+      setPhone("");
+    } catch(e) {
+      alert("Error enviando solicitud.");
+    }
+    setJoining(false);
+  };
+
+  const handleApprove = async (solId, casaId) => {
+    await base44.entities.CasaDeVidaSolicitud.update(solId, { status: "aprobada" });
+    const casa = casas.find(c => c.id === casaId);
+    if (casa) {
+      await base44.entities.CasaDeVida.update(casaId, { members_count: (casa.members_count || 0) + 1 });
+    }
+    loadData();
+  };
+
+  const michiganCenter = [42.7325, -84.5555]; // Default map center
+
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
@@ -25,39 +88,109 @@ export default function CasasDeVida() {
             <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">GRUPOS PEQUEÑOS</span>
             <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)" }}>Casas de Vida</h1>
             <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Grupos pequeños donde la comunidad real y el discipulado suceden en el hogar.</p>
+            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Grupos pequeños donde la comunidad real y el discipulado suceden en el hogar. Encuentra tu casa de vida más cercana.</p>
           </div>
         </div>
       </div>
 
-      <div className="py-16 px-6 lg:px-20 max-w-[1000px] mx-auto">
-        <div className="grid md:grid-cols-2 gap-6 mb-12">
-          {CASAS.map(c => (
-            <div key={c.nombre} className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl p-6 group hover:border-[rgba(209,171,92,0.45)] transition-all duration-300">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-ndfm-gold/10 flex items-center justify-center flex-shrink-0">
-                  <Home size={18} className="text-ndfm-gold" />
-                </div>
-                <div>
-                  <h3 className="font-serif font-bold text-white text-[17px] mb-1">{c.nombre}</h3>
-                  <p className="font-sans text-ndfm-gold text-[12px] font-semibold mb-2">{c.lider}</p>
-                  <div className="flex items-center gap-2 text-white/50 font-sans text-[12px] mb-1">
-                    <MapPin size={11} />{c.zona}
+      <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">
+        <div className="grid lg:grid-cols-12 gap-8 mb-12">
+          
+          {/* Map Section */}
+          <div className="lg:col-span-7 bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl overflow-hidden h-[500px] z-0">
+            <MapContainer center={michiganCenter} zoom={7} style={{ height: '100%', width: '100%', zIndex: 1 }}>
+              <TileLayer
+                url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+              />
+              {casas.filter(c => c.lat && c.lng).map(c => (
+                <Marker key={c.id} position={[c.lat, c.lng]}>
+                  <Popup className="custom-popup">
+                    <div className="font-serif font-bold text-ndfm-dark">{c.name}</div>
+                    <div className="font-sans text-[11px] text-gray-600">{c.leader}</div>
+                    <button onClick={() => setShowJoinForm(c)} className="mt-2 bg-ndfm-gold text-ndfm-dark px-3 py-1 rounded text-[11px] font-bold w-full">Unirme</button>
+                  </Popup>
+                </Marker>
+              ))}
+            </MapContainer>
+          </div>
+
+          {/* List Section */}
+          <div className="lg:col-span-5 space-y-4 max-h-[500px] overflow-y-auto custom-scrollbar pr-2">
+            <h3 className="font-serif font-bold text-white text-[20px] mb-4 sticky top-0 bg-ndfm-dark z-10 pb-2">Directorio de Casas</h3>
+            {loading ? (
+              <div className="flex justify-center p-8"><div className="w-6 h-6 border-2 border-ndfm-gold border-t-transparent rounded-full animate-spin" /></div>
+            ) : casas.length === 0 ? (
+               <p className="text-white/50 text-[14px]">Aún no hay casas registradas en el mapa.</p>
+            ) : casas.map(c => (
+              <div key={c.id} className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl p-5 group hover:border-[rgba(209,171,92,0.45)] transition-all duration-300">
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-ndfm-gold/10 flex items-center justify-center flex-shrink-0 mt-1">
+                    <Home size={18} className="text-ndfm-gold" />
                   </div>
-                  <p className="font-sans text-white/50 text-[12px]">{c.dia} a las {c.hora} · {c.miembros} miembros</p>
+                  <div className="flex-1">
+                    <h3 className="font-serif font-bold text-white text-[16px] mb-1">{c.name}</h3>
+                    <p className="font-sans text-ndfm-gold text-[12px] font-semibold mb-2">{c.leader}</p>
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-white/50 font-sans text-[11px] mb-3">
+                      <span className="flex items-center gap-1"><MapPin size={11} />{c.zone}</span>
+                      <span className="flex items-center gap-1"><Navigation size={11} />{c.day} a las {c.time}</span>
+                      <span className="flex items-center gap-1"><Users size={11} />{c.members_count || 0} miembros</span>
+                    </div>
+                    <button onClick={() => setShowJoinForm(c)} className="flex items-center gap-2 bg-white/5 hover:bg-ndfm-gold hover:text-ndfm-dark text-white text-[11px] font-bold px-4 py-2 rounded-full transition-colors border border-white/10 hover:border-ndfm-gold w-fit">
+                      <UserPlus size={12} /> Solicitar Unirse
+                    </button>
+                  </div>
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+
+        {isLeader && solicitudes.length > 0 && (
+          <div className="mt-16 bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl p-8">
+            <h3 className="font-serif font-bold text-white text-[22px] mb-6 flex items-center gap-2">
+              <UserPlus className="text-ndfm-gold" /> Solicitudes Pendientes (Admin/Líder)
+            </h3>
+            <div className="space-y-3">
+              {solicitudes.filter(s => s.status === 'pendiente').map(s => (
+                <div key={s.id} className="flex items-center justify-between bg-black/20 p-4 rounded-xl border border-white/5">
+                  <div>
+                    <p className="font-serif font-bold text-white text-[15px]">{s.user_name}</p>
+                    <p className="font-sans text-[12px] text-white/50">{s.user_email} · {s.user_phone}</p>
+                    <p className="font-sans text-[10px] text-ndfm-gold mt-1">Casa Solicitada: {casas.find(c => c.id === s.casa_id)?.name || "Desconocida"}</p>
+                  </div>
+                  <button onClick={() => handleApprove(s.id, s.casa_id)} className="bg-green-500/20 text-green-400 hover:bg-green-500/40 p-2 rounded-full transition-colors" title="Aprobar Solicitud">
+                    <CheckCircle size={18} />
+                  </button>
+                </div>
+              ))}
+              {solicitudes.filter(s => s.status === 'pendiente').length === 0 && (
+                <p className="text-white/40 text-[14px]">No hay solicitudes pendientes.</p>
+              )}
             </div>
-          ))}
-        </div>
-        <div className="text-center bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl p-8">
-          <h3 className="font-serif font-bold text-white text-[22px] mb-3">¿Quieres unirte a una casa?</h3>
-          <p className="font-serif text-white/60 text-[15px] mb-6">Conecta con la Casa de Vida más cercana a tu área.</p>
-          <a href="/onboarding" className="inline-flex bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-8 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-            Conectarme →
-          </a>
-        </div>
+          </div>
+        )}
       </div>
+
+      {showJoinForm && (
+        <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setShowJoinForm(null)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[400px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>
+            <h3 className="font-serif font-bold text-white text-[20px] mb-2">Unirse a {showJoinForm.name}</h3>
+            <p className="font-sans text-[12px] text-white/60 mb-6">El líder de la casa ({showJoinForm.leader}) se comunicará contigo.</p>
+            
+            <div className="space-y-4">
+              <input value={phone} onChange={e => setPhone(e.target.value)} placeholder="Tu número de teléfono *" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+              
+              <div className="flex gap-3 pt-2">
+                <button onClick={() => setShowJoinForm(null)} className="flex-1 py-3 rounded-full border border-white/15 font-sans font-bold text-[13px] text-white/55 hover:border-white/30 transition-all">Cancelar</button>
+                <button onClick={handleJoin} disabled={joining || !phone} className="flex-1 py-3 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40">
+                  {joining ? "Enviando..." : "Enviar Solicitud"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
       <Footer />
     </div>
   );
