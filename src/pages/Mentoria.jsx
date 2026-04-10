@@ -314,7 +314,7 @@ export default function Mentoria() {
                   </div>
                 </div>
                   </>
-                ) : (
+                ) : activeTab === 'sessions' ? (
                   <div className="flex-1 p-6 overflow-y-auto space-y-4 custom-scrollbar bg-gradient-to-b from-transparent to-black/10">
                     <div className="flex justify-between items-center mb-4">
                       <h3 className="font-serif font-bold text-white">Sesiones de Mentoría</h3>

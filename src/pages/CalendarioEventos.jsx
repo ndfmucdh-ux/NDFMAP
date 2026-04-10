@@ -41,7 +41,17 @@ export default function CalendarioEventos() {
   const [recurrence, setRecurrence] = useState("none"); // none, weekly, monthly
   const [visible, setVisible] = useState(false);
   const [qrData, setQrData] = useState(null);
+  const [selectedEvent, setSelectedEvent] = useState(null);
   const ref = useRef(null);
+
+  const googleCalendarUrl = (ev) => {
+    if (!ev) return "#";
+    const text = encodeURIComponent(ev.title);
+    const details = encodeURIComponent(ev.description || '');
+    const location = encodeURIComponent(ev.location || '');
+    const dateStr = ev.date ? ev.date.replace(/-/g, '') : '';
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&details=${details}&location=${location}&dates=${dateStr}/${dateStr}`;
+  };
 
   useEffect(() => {
     const observer = new IntersectionObserver(([e]) => { if (e.isIntersecting) setVisible(true); }, { threshold: 0.05 });
@@ -224,7 +234,7 @@ export default function CalendarioEventos() {
               <>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                   {limitedEvents.map((ev, i) => (
-                    <div key={ev.id} className={`bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: `${(i % 8) * 40}ms` }}>
+                    <div key={ev.id} onClick={() => setSelectedEvent(ev)} className={`cursor-pointer bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: `${(i % 8) * 40}ms` }}>
                       <div className="relative h-[160px] overflow-hidden">
                         <img src={ev.image_url || ev.image || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt={ev.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                         <div className="absolute inset-0 bg-gradient-to-t from-[rgba(23,20,17,0.6)] to-transparent" />
@@ -253,7 +263,7 @@ export default function CalendarioEventos() {
                           <h4 className="font-serif font-bold text-white text-[14px] mb-1 line-clamp-2">{ev.title}</h4>
                           <p className="font-sans text-[11px] text-white/50 mb-2">{ev.time}</p>
                           <div className="flex items-center justify-between mt-2">
-                            <a href="/registro-eventos" className="font-sans text-[11px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">Registrarme →</a>
+                            <a href={`/registro-eventos?evento=${encodeURIComponent(ev.title)}`} onClick={(e) => e.stopPropagation()} className="font-sans text-[11px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">Registrarme →</a>
                             {isAdmin && !ev.id.startsWith("s") && (
                               <div className="flex items-center gap-2">
                                 <button onClick={() => openEdit(ev)} className="text-white/40 hover:text-ndfm-gold transition-colors font-sans text-[10px]">Editar</button>
@@ -286,7 +296,7 @@ export default function CalendarioEventos() {
                     <h3 className="font-serif font-bold text-white text-[24px] mb-6 border-b border-white/10 pb-3">{monthName}</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                       {monthEvents.map((ev, i) => (
-                        <div key={ev.id} className={`bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: `${(i % 10) * 40}ms` }}>
+                        <div key={ev.id} onClick={() => setSelectedEvent(ev)} className={`cursor-pointer bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: `${(i % 10) * 40}ms` }}>
                           <div className="relative h-[160px] overflow-hidden">
                             <img src={ev.image_url || ev.image || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt={ev.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                             <div className="absolute inset-0 bg-gradient-to-t from-[rgba(23,20,17,0.6)] to-transparent" />
@@ -315,7 +325,7 @@ export default function CalendarioEventos() {
                               <h4 className="font-serif font-bold text-white text-[14px] mb-1 line-clamp-2">{ev.title}</h4>
                               <p className="font-sans text-[11px] text-white/50 mb-2">{ev.time}</p>
                               <div className="flex items-center justify-between mt-2">
-                                <a href="/registro-eventos" className="font-sans text-[11px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">Registrarme →</a>
+                                <a href={`/registro-eventos?evento=${encodeURIComponent(ev.title)}`} onClick={(e) => e.stopPropagation()} className="font-sans text-[11px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">Registrarme →</a>
                                 {isAdmin && !ev.id.startsWith("s") && (
                                   <div className="flex items-center gap-2">
                                     <button onClick={() => openEdit(ev)} className="text-white/40 hover:text-ndfm-gold transition-colors font-sans text-[10px]">Editar</button>
@@ -417,7 +427,7 @@ export default function CalendarioEventos() {
                 ) : (
                   <div className="space-y-3">
                     {dayEvents.map(ev => (
-                      <div key={ev.id} className="flex gap-4 items-start p-4 bg-white/5 rounded-xl">
+                      <div key={ev.id} onClick={() => setSelectedEvent(ev)} className="flex gap-4 items-start p-4 bg-white/5 rounded-xl cursor-pointer hover:bg-white/10 transition-colors">
                         <span className="font-sans text-[10px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-2 py-1 rounded-full whitespace-nowrap">{ev.category}</span>
                         <div className="flex-1">
                           <p className="font-serif font-bold text-white text-[15px]">{ev.title}</p>
@@ -425,8 +435,8 @@ export default function CalendarioEventos() {
                         </div>
                         {isAdmin && !ev.id.startsWith("s") && (
                           <div className="flex flex-col items-end gap-1">
-                            <button onClick={() => openEdit(ev)} className="text-white/30 hover:text-ndfm-gold transition-colors text-[10px] font-sans">Editar</button>
-                            <button onClick={() => handleDelete(ev.id)} className="text-white/30 hover:text-red-400 transition-colors text-[10px] font-sans">Eliminar</button>
+                            <button onClick={(e) => { e.stopPropagation(); openEdit(ev); }} className="text-white/30 hover:text-ndfm-gold transition-colors text-[10px] font-sans">Editar</button>
+                            <button onClick={(e) => { e.stopPropagation(); handleDelete(ev.id); }} className="text-white/30 hover:text-red-400 transition-colors text-[10px] font-sans">Eliminar</button>
                           </div>
                         )}
                       </div>
@@ -477,6 +487,69 @@ export default function CalendarioEventos() {
                 <button onClick={handleSave} disabled={saving || !formData.title || !formData.date} className="flex-1 py-3 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-40">
                   {saving ? "Guardando..." : editingId ? "Actualizar Evento" : "Guardar Evento"}
                 </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {selectedEvent && (
+        <div className="fixed inset-0 z-[150] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setSelectedEvent(null)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl max-w-[600px] w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]" onClick={e => e.stopPropagation()}>
+            {selectedEvent.image_url || selectedEvent.image ? (
+              <div className="h-48 w-full relative shrink-0">
+                <img src={selectedEvent.image_url || selectedEvent.image} alt={selectedEvent.title} className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface to-transparent" />
+                <button onClick={() => setSelectedEvent(null)} className="absolute top-4 right-4 p-2 bg-black/50 hover:bg-black/80 rounded-full text-white transition-colors">
+                  <X size={18} />
+                </button>
+              </div>
+            ) : (
+              <div className="flex justify-end p-4 shrink-0 border-b border-white/10">
+                <button onClick={() => setSelectedEvent(null)} className="p-2 rounded-full hover:bg-white/10 text-white/40 transition-colors"><X size={18} /></button>
+              </div>
+            )}
+            
+            <div className="p-6 overflow-y-auto custom-scrollbar space-y-6">
+              <div>
+                <span className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-wider mb-2 block">{selectedEvent.category}</span>
+                <h3 className="font-serif font-bold text-white text-[24px] mb-2">{selectedEvent.title}</h3>
+                <p className="font-sans text-[13px] text-white/70 flex flex-wrap gap-x-4 gap-y-2">
+                  <span className="flex items-center gap-1.5"><Calendar size={14} className="text-ndfm-gold" /> {selectedEvent.date} {selectedEvent.time}</span>
+                  {selectedEvent.location && <span className="flex items-center gap-1.5">📍 {selectedEvent.location}</span>}
+                </p>
+              </div>
+              
+              {selectedEvent.description && (
+                <div>
+                  <h4 className="font-sans font-bold text-[12px] text-white/40 uppercase tracking-wider mb-2">Acerca del evento</h4>
+                  <p className="font-serif text-[15px] text-white/80 leading-relaxed">{selectedEvent.description}</p>
+                </div>
+              )}
+              
+              {selectedEvent.location && (
+                <div>
+                  <h4 className="font-sans font-bold text-[12px] text-white/40 uppercase tracking-wider mb-2">Ubicación</h4>
+                  <div className="w-full h-[200px] rounded-xl overflow-hidden border border-white/10">
+                    <iframe
+                      width="100%"
+                      height="100%"
+                      frameBorder="0"
+                      style={{ border: 0 }}
+                      src={`https://maps.google.com/maps?q=${encodeURIComponent(selectedEvent.location)}&output=embed`}
+                      allowFullScreen
+                    ></iframe>
+                  </div>
+                </div>
+              )}
+              
+              <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-white/10">
+                <a href={`/registro-eventos?evento=${encodeURIComponent(selectedEvent.title)}`} className="flex-1 flex justify-center items-center gap-2 py-3 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light transition-all">
+                  Confirmar Asistencia (RSVP)
+                </a>
+                <a href={googleCalendarUrl(selectedEvent)} target="_blank" rel="noopener noreferrer" className="flex-1 flex justify-center items-center gap-2 py-3 rounded-full border border-[rgba(209,171,92,0.4)] text-ndfm-gold font-sans font-bold text-[13px] hover:bg-ndfm-gold hover:text-ndfm-dark transition-all">
+                  <Calendar size={14} /> Añadir a Calendario
+                </a>
               </div>
             </div>
           </div>

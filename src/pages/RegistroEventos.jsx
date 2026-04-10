@@ -6,7 +6,7 @@ import { CheckCircle, Send, Calendar, Users, Info } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
 export default function RegistroEventos() {
-  const [form, setForm] = useState({ nombre: "", email: "", telefono: "", evento: "", personas: 1, notas: "" });
+  const [form, setForm] = useState({ nombre: "", email: "", telefono: "", evento: new URLSearchParams(window.location.search).get('evento') || "", personas: 1, notas: "" });
   const [sent, setSent] = useState(false);
   const [eventos, setEventos] = useState([]);
   const [registros, setRegistros] = useState([]);
