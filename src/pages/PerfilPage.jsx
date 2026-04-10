@@ -2,10 +2,10 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
-import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield, Camera, Edit2 } from "lucide-react";
+import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield, Camera, Edit2, Users, Plus, X, AlertTriangle } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function PerfilPage() {
   const navigate = useNavigate();
@@ -13,6 +13,43 @@ export default function PerfilPage() {
   const [uploading, setUploading] = useState(false);
   const [editingName, setEditingName] = useState(false);
   const [newName, setNewName] = useState(user?.profile_name || user?.full_name || "");
+  
+  const [family, setFamily] = useState([]);
+  const [showAddKid, setShowAddKid] = useState(false);
+  const [kidForm, setKidForm] = useState({ name: "", allergies: "", avatar_url: "" });
+  const [savingKid, setSavingKid] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+      base44.entities.MiembroFamilia.filter({ adult_email: user.email }).then(data => setFamily(data)).catch(() => {});
+    }
+  }, [user]);
+
+  const handleAddKid = async () => {
+    if (!kidForm.name) return;
+    setSavingKid(true);
+    try {
+      const newKid = await base44.entities.MiembroFamilia.create({
+        ...kidForm,
+        adult_email: user.email
+      });
+      setFamily([...family, newKid]);
+      setShowAddKid(false);
+      setKidForm({ name: "", allergies: "", avatar_url: "" });
+      alert("Miembro añadido exitosamente.");
+    } catch(e) {
+      alert("Error al añadir miembro.");
+    }
+    setSavingKid(false);
+  };
+
+  const handleRemoveKid = async (id) => {
+    if(!confirm("¿Eliminar este miembro?")) return;
+    try {
+      await base44.entities.MiembroFamilia.delete(id);
+      setFamily(family.filter(f => f.id !== id));
+    } catch(e) {}
+  };
 
   const handleAvatarUpload = async (e) => {
     const file = e.target.files?.[0];
@@ -105,17 +142,18 @@ export default function PerfilPage() {
               </div>
             </div>
 
-            {/* QR Code Section */}
-            <div className="bg-ndfm-dark/50 border border-white/5 rounded-2xl p-6 mb-8 text-center">
-              <h3 className="font-serif font-bold text-white text-[16px] mb-2">Pase Rápido de Miembro</h3>
-              <p className="font-sans text-[12px] text-white/50 mb-4">Usa este código QR para registrar tu asistencia rápida en eventos y reuniones.</p>
-              <div className="inline-block p-3 bg-white rounded-xl shadow-lg hover:scale-105 transition-transform">
+            {/* QR Code Section - Unified with Check-in */}
+            <div className="bg-ndfm-dark/50 border border-white/5 rounded-2xl p-6 mb-8 text-center shadow-lg">
+              <h3 className="font-serif font-bold text-white text-[16px] mb-2">Código Personal (Check-In)</h3>
+              <p className="font-sans text-[12px] text-white/50 mb-4">Muestra este código al llegar a NDFM para registrar tu asistencia o la de toda tu familia de forma automática.</p>
+              <div className="inline-block p-3 bg-white rounded-xl shadow-[0_0_20px_rgba(209,171,92,0.15)] hover:scale-105 transition-transform cursor-pointer border border-[#E0D6C2]">
                 <img 
-                  src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(user.email)}`} 
-                  alt="Tu Código QR de Miembro"
-                  className="w-[120px] h-[120px] mix-blend-multiply"
+                  src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(`${window.location.origin}/checkin?adult_email=${user.email}`)}`} 
+                  alt="Tu Código QR de Check-In"
+                  className="w-[130px] h-[130px] mix-blend-multiply"
                 />
               </div>
+              <p className="font-sans text-[10px] text-ndfm-gold uppercase tracking-widest mt-4 font-bold">Titular: {user.full_name}</p>
             </div>
             
             <div className="flex items-center justify-center gap-3 mb-1">
@@ -154,6 +192,72 @@ export default function PerfilPage() {
               </div>
             )}
             
+            {/* Family & Check-In Kids Section */}
+            <div className="bg-black/20 border border-white/5 rounded-2xl p-6 mb-8">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-serif font-bold text-white text-[18px] flex items-center gap-2">
+                  <Users size={18} className="text-ndfm-gold" /> Mi Familia (Kids Check-In)
+                </h3>
+                <button onClick={() => setShowAddKid(true)} className="flex items-center gap-1 font-sans text-[11px] font-bold bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full transition-colors text-white">
+                  <Plus size={14} /> Añadir Menor
+                </button>
+              </div>
+              <p className="font-sans text-[12px] text-white/50 mb-6">Añade a tus hijos para agilizar su registro y garantizar su seguridad en NDFM Kids.</p>
+              
+              {showAddKid && (
+                <div className="bg-black/30 border border-ndfm-gold/30 rounded-xl p-5 mb-6">
+                  <div className="flex items-center justify-between mb-4">
+                     <h4 className="font-sans font-bold text-[13px] text-white">Registrar Menor</h4>
+                     <button onClick={() => setShowAddKid(false)} className="text-white/40 hover:text-white"><X size={16}/></button>
+                  </div>
+                  <div className="space-y-3">
+                    <input value={kidForm.name} onChange={e => setKidForm({...kidForm, name: e.target.value})} placeholder="Nombre completo del menor *" className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+                    <input value={kidForm.allergies} onChange={e => setKidForm({...kidForm, allergies: e.target.value})} placeholder="Alergias o condiciones médicas importantes" className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+                    <div>
+                      <label className="block text-[11px] text-white/50 mb-2">Foto reciente (Seguridad)</label>
+                      <input type="file" accept="image/*" onChange={async (e) => {
+                        const file = e.target.files[0];
+                        if (!file) return;
+                        setSavingKid(true);
+                        try {
+                          const { file_url } = await base44.integrations.Core.UploadFile({ file });
+                          setKidForm({...kidForm, avatar_url: file_url});
+                        } catch (err) { alert("Error subiendo foto"); }
+                        setSavingKid(false);
+                      }} className="w-full text-[12px] text-white/70 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-[11px] file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold cursor-pointer" />
+                    </div>
+                    {kidForm.avatar_url && <img src={kidForm.avatar_url} className="w-16 h-16 rounded-lg object-cover mt-2" />}
+                    <button onClick={handleAddKid} disabled={!kidForm.name || savingKid} className="w-full py-2.5 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] rounded-lg mt-2 disabled:opacity-50 hover:bg-ndfm-gold-light transition-colors">
+                      {savingKid ? "Guardando..." : "Guardar Registro"}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {family.length === 0 ? (
+                <div className="text-center py-6 border-t border-white/5 border-dashed">
+                   <p className="text-[12px] text-white/40">No tienes menores registrados.</p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {family.map(kid => (
+                    <div key={kid.id} className="flex items-center gap-4 bg-white/5 border border-white/10 rounded-xl p-4 relative group">
+                      <div className="w-12 h-12 rounded-full bg-ndfm-dark overflow-hidden shrink-0 border border-white/10">
+                        {kid.avatar_url ? <img src={kid.avatar_url} className="w-full h-full object-cover" /> : <User size={20} className="m-auto mt-2.5 text-white/40" />}
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-serif font-bold text-white text-[15px]">{kid.name}</h4>
+                        {kid.allergies && <p className="font-sans text-[10px] text-red-400 mt-0.5 flex items-center gap-1"><AlertTriangle size={10}/> {kid.allergies}</p>}
+                      </div>
+                      <button onClick={() => handleRemoveKid(kid.id)} className="p-2 bg-red-500/10 text-red-400 rounded-full opacity-0 group-hover:opacity-100 transition-opacity absolute right-4">
+                        <X size={14} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
             {/* Dashboard de Crecimiento Espiritual */}
             <div className="bg-black/20 border border-white/5 rounded-[2rem] p-8 mb-8 mt-2 shadow-2xl relative overflow-hidden">
               <div className="absolute top-0 right-0 p-8 opacity-5">

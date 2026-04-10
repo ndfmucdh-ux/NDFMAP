@@ -1,0 +1,20 @@
+{
+  "name": "MentoriaTarea",
+  "type": "object",
+  "properties": {
+    "solicitud_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "solicitud_id",
+    "title"
+  ]
+}

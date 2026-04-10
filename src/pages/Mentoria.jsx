@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { BookOpen, UserPlus, MessageCircle, Send, X, Shield } from "lucide-react";
+import { BookOpen, UserPlus, MessageCircle, Send, X, Shield, CheckSquare, Target, UserCheck } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -10,7 +10,8 @@ export default function Mentoria() {
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin';
   const [solicitudes, setSolicitudes] = useState([]);
-  const [form, setForm] = useState({ area: "Crecimiento Espiritual", goals: "" });
+  const [mentors, setMentors] = useState([]);
+  const [form, setForm] = useState({ area: "Crecimiento Espiritual", goals: "", mentor_email: "" });
   const [requesting, setRequesting] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -19,6 +20,8 @@ export default function Mentoria() {
   const [messages, setMessages] = useState([]);
   const [chatInput, setChatInput] = useState("");
   const [sessions, setSessions] = useState([]);
+  const [tasks, setTasks] = useState([]);
+  const [newTask, setNewTask] = useState("");
   const [showSessionForm, setShowSessionForm] = useState(false);
   const [sessionData, setSessionData] = useState({ date: "", notes: "" });
   const [activeTab, setActiveTab] = useState("chat");
@@ -28,7 +31,12 @@ export default function Mentoria() {
   const loadData = async () => {
     if (!user) { setLoading(false); return; }
     try {
-      const data = await base44.entities.MentoriaSolicitud.list("-created_date", 50);
+      const [data, mentorsData] = await Promise.all([
+        base44.entities.MentoriaSolicitud.list("-created_date", 50),
+        base44.entities.MentorPerfil.list()
+      ]);
+      setMentors(mentorsData);
+      
       if (isAdmin) setSolicitudes(data);
       else setSolicitudes(data.filter(d => d.user_email === user.email || d.mentor_email === user.email));
     } catch(e) {}
@@ -41,12 +49,34 @@ export default function Mentoria() {
     setActiveChat(solicitud);
     setActiveTab("chat");
     try {
-      const [msgs, sess] = await Promise.all([
+      const [msgs, sess, tasksData] = await Promise.all([
         base44.entities.MensajeChat.filter({ canal: `mentoria_${solicitud.id}` }, "-created_date", 50),
-        base44.entities.MentoriaSesion.filter({ solicitud_id: solicitud.id }, "-date", 50)
+        base44.entities.MentoriaSesion.filter({ solicitud_id: solicitud.id }, "-date", 50),
+        base44.entities.MentoriaTarea.filter({ solicitud_id: solicitud.id })
       ]);
       setMessages(msgs.reverse());
       setSessions(sess);
+      setTasks(tasksData);
+    } catch(e) {}
+  };
+
+  const handleAddTask = async () => {
+    if (!newTask.trim() || !activeChat) return;
+    try {
+      const t = await base44.entities.MentoriaTarea.create({
+        solicitud_id: activeChat.id,
+        title: newTask,
+        completed: false
+      });
+      setTasks([...tasks, t]);
+      setNewTask("");
+    } catch(e) {}
+  };
+
+  const toggleTask = async (task) => {
+    try {
+      const updated = await base44.entities.MentoriaTarea.update(task.id, { completed: !task.completed });
+      setTasks(tasks.map(t => t.id === task.id ? updated : t));
     } catch(e) {}
   };
 
@@ -90,7 +120,9 @@ export default function Mentoria() {
         user_email: user.email,
         area: form.area,
         goals: form.goals,
-        status: "pendiente"
+        status: form.mentor_email ? "pendiente" : "pendiente",
+        mentor_email: form.mentor_email || undefined,
+        mentor_name: form.mentor_email ? mentors.find(m => m.user_email === form.mentor_email)?.full_name : undefined
       });
       
       // Ganar puntos
@@ -150,14 +182,34 @@ export default function Mentoria() {
                 <h2 className="font-serif font-bold text-white text-[22px] mb-6 flex items-center gap-2"><UserPlus className="text-ndfm-gold"/> Solicitar Mentor</h2>
                 <div className="space-y-4">
                   <div>
-                    <label className="block font-sans text-[11px] text-white/50 uppercase tracking-wider mb-2">Área de Mentoría</label>
+                    <label className="block font-sans text-[11px] text-white/50 uppercase tracking-wider mb-2">Mentor Específico (Opcional)</label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 max-h-[250px] overflow-y-auto pr-2 custom-scrollbar">
+                      <div onClick={() => setForm({...form, mentor_email: ""})} className={`p-4 border rounded-xl cursor-pointer transition-colors text-center flex flex-col justify-center ${!form.mentor_email ? 'border-ndfm-gold bg-ndfm-gold/10' : 'border-white/10 bg-black/20 hover:border-white/30'}`}>
+                        <p className="font-serif font-bold text-[14px] text-white">Asignación Automática</p>
+                        <p className="font-sans text-[11px] text-white/50 mt-1">El equipo te asignará uno</p>
+                      </div>
+                      {mentors.map(m => (
+                        <div key={m.user_email} onClick={() => setForm({...form, mentor_email: m.user_email})} className={`p-4 border rounded-xl cursor-pointer transition-colors flex items-center gap-3 ${form.mentor_email === m.user_email ? 'border-ndfm-gold bg-ndfm-gold/10' : 'border-white/10 bg-black/20 hover:border-white/30'}`}>
+                          <div className="w-10 h-10 rounded-full bg-ndfm-dark border border-ndfm-gold/30 shrink-0 overflow-hidden">
+                            {m.avatar_url ? <img src={m.avatar_url} className="w-full h-full object-cover" /> : <UserCheck className="w-full h-full p-2 text-ndfm-gold"/>}
+                          </div>
+                          <div>
+                            <p className="font-serif font-bold text-[14px] text-white">{m.full_name}</p>
+                            <p className="font-sans text-[10px] text-ndfm-gold uppercase tracking-wider mt-0.5">{m.specialties}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block font-sans text-[11px] text-white/50 uppercase tracking-wider mb-2">Área Principal de Enfoque</label>
                     <select value={form.area} onChange={e => setForm({...form, area: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold">
                       {areas.map(a => <option key={a} value={a} className="bg-ndfm-dark">{a}</option>)}
                     </select>
                   </div>
                   <div>
                     <label className="block font-sans text-[11px] text-white/50 uppercase tracking-wider mb-2">Metas o Necesidades</label>
-                    <textarea value={form.goals} onChange={e => setForm({...form, goals: e.target.value})} placeholder="¿Qué esperas lograr con esta mentoría?..." rows={4} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold resize-none" />
+                    <textarea value={form.goals} onChange={e => setForm({...form, goals: e.target.value})} placeholder="¿Qué esperas lograr con esta mentoría?..." rows={3} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold resize-none" />
                   </div>
                   <button onClick={handleRequest} disabled={requesting || !form.goals} className="w-full py-4 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 transition-all mt-2">
                     Enviar Solicitud
@@ -229,13 +281,14 @@ export default function Mentoria() {
                 
                 <div className="flex border-b border-white/5 shrink-0 bg-black/10">
                   <button onClick={() => setActiveTab('chat')} className={`flex-1 py-3 text-[12px] font-bold font-sans transition-colors ${activeTab === 'chat' ? 'text-ndfm-gold border-b-2 border-ndfm-gold' : 'text-white/40 hover:text-white'}`}>Chat Privado</button>
-                  <button onClick={() => setActiveTab('sessions')} className={`flex-1 py-3 text-[12px] font-bold font-sans transition-colors ${activeTab === 'sessions' ? 'text-ndfm-gold border-b-2 border-ndfm-gold' : 'text-white/40 hover:text-white'}`}>Seguimiento</button>
+                  <button onClick={() => setActiveTab('sessions')} className={`flex-1 py-3 text-[12px] font-bold font-sans transition-colors ${activeTab === 'sessions' ? 'text-ndfm-gold border-b-2 border-ndfm-gold' : 'text-white/40 hover:text-white'}`}>Sesiones</button>
+                  <button onClick={() => setActiveTab('tareas')} className={`flex-1 py-3 text-[12px] font-bold font-sans transition-colors ${activeTab === 'tareas' ? 'text-ndfm-gold border-b-2 border-ndfm-gold' : 'text-white/40 hover:text-white'}`}>Metas y Tareas</button>
                 </div>
 
                 {activeTab === 'chat' ? (
                   <>
                     <div className="flex-1 p-6 overflow-y-auto space-y-4 custom-scrollbar bg-gradient-to-b from-transparent to-black/10">
-                  {messages.length === 0 ? (
+                      {messages.length === 0 ? (
                     <p className="text-white/30 text-[13px] text-center mt-10">Envía el primer mensaje para comenzar la mentoría.</p>
                   ) : (
                     messages.map(m => {
@@ -292,7 +345,34 @@ export default function Mentoria() {
                       ))
                     )}
                   </div>
-                )}
+                ) : activeTab === 'tareas' ? (
+                  <div className="flex-1 p-6 overflow-y-auto space-y-4 custom-scrollbar bg-gradient-to-b from-transparent to-black/10">
+                    <div className="flex items-center gap-3 bg-black/20 p-4 rounded-xl border border-white/5 mb-6">
+                      <Target className="text-ndfm-gold" size={24} />
+                      <div>
+                        <h4 className="font-serif font-bold text-white text-[16px]">Seguimiento Espiritual</h4>
+                        <p className="font-sans text-[12px] text-white/50">Crea y completa las metas para tu crecimiento personal.</p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex gap-2 mb-6">
+                      <input value={newTask} onChange={e => setNewTask(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleAddTask()} placeholder="Añadir una nueva meta o tarea..." className="flex-1 px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+                      <button onClick={handleAddTask} disabled={!newTask.trim()} className="px-5 py-2.5 bg-ndfm-gold text-ndfm-dark rounded-xl font-bold font-sans text-[13px] hover:bg-ndfm-gold-light disabled:opacity-50">Añadir</button>
+                    </div>
+
+                    <div className="space-y-3">
+                      {tasks.map(t => (
+                        <div key={t.id} onClick={() => toggleTask(t)} className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-colors ${t.completed ? 'bg-green-500/10 border-green-500/20' : 'bg-white/5 border-white/10 hover:border-ndfm-gold/30'}`}>
+                           <div className={`w-6 h-6 rounded-full flex items-center justify-center border-2 shrink-0 ${t.completed ? 'bg-green-500 border-green-500' : 'border-white/20'}`}>
+                             {t.completed && <CheckSquare size={14} className="text-white" />}
+                           </div>
+                           <p className={`font-serif text-[15px] flex-1 ${t.completed ? 'text-green-400/70 line-through' : 'text-white'}`}>{t.title}</p>
+                        </div>
+                      ))}
+                      {tasks.length === 0 && <p className="text-white/30 text-[13px] text-center py-6">No has definido ninguna meta todavía.</p>}
+                    </div>
+                  </div>
+                ) : null}
               </>
             ) : (
               <div className="flex-1 flex flex-col items-center justify-center p-10 text-center opacity-50">

@@ -30,6 +30,7 @@ import MensajesHub from './pages/MensajesHub';
 import CentroDescargas from './pages/CentroDescargas';
 import RegistroEventos from './pages/RegistroEventos';
 import PlanificadorEventos from './pages/PlanificadorEventos';
+import CheckInScanner from './pages/CheckInScanner';
 
 import SistemaTransmision from './pages/SistemaTransmision';
 import TestimoniosMultimedia from './pages/TestimoniosMultimedia';
@@ -101,6 +102,7 @@ const AuthenticatedApp = () => {
       <Route path="/mensajes-hub" element={<MensajesHub />} />
       <Route path="/descargas" element={<CentroDescargas />} />
       <Route path="/registro-eventos" element={<RegistroEventos />} />
+      <Route path="/checkin" element={<CheckInScanner />} />
       <Route path="/muro-oracion" element={<Navigate to="/oracion" replace />} />
       <Route path="/transmision" element={<SistemaTransmision />} />
       <Route path="/testimonios-multimedia" element={<TestimoniosMultimedia />} />

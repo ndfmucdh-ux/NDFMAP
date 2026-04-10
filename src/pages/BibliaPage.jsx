@@ -344,7 +344,7 @@ export default function BibliaPage() {
                         </div>
 
                         {/* Interactive Floating Menu */}
-                        <div className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 hover:opacity-100 transition-opacity bg-white shadow-lg rounded-full px-2 py-1 border border-[#E0D6C2] z-10">
+                        <div className={`absolute right-2 md:right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 transition-opacity bg-white shadow-lg rounded-full px-2 py-1 border border-[#E0D6C2] ${showCopyMenu === v.verse ? 'opacity-100 z-50' : 'opacity-0 group-hover:opacity-100 focus-within:opacity-100 hover:opacity-100 z-10'}`}>
                           <div className="group/colors relative flex items-center">
                             <button 
                               onClick={() => saveHighlight(id, "yellow")}
@@ -353,11 +353,13 @@ export default function BibliaPage() {
                             >
                               <Highlighter size={16} />
                             </button>
-                            <div className="absolute bottom-full right-0 mb-2 hidden group-hover/colors:flex hover:flex gap-1 bg-white p-2 rounded-full shadow-xl border border-gray-100">
-                              <button onClick={() => saveHighlight(id, "yellow")} className="w-5 h-5 rounded-full bg-yellow-300 hover:scale-110 transition-transform" />
-                              <button onClick={() => saveHighlight(id, "pink")} className="w-5 h-5 rounded-full bg-pink-300 hover:scale-110 transition-transform" />
-                              <button onClick={() => saveHighlight(id, "green")} className="w-5 h-5 rounded-full bg-green-300 hover:scale-110 transition-transform" />
-                              <button onClick={() => saveHighlight(id, "blue")} className="w-5 h-5 rounded-full bg-blue-300 hover:scale-110 transition-transform" />
+                            <div className="absolute bottom-full right-0 pb-2 hidden group-hover/colors:flex hover:flex flex-col items-end">
+                              <div className="flex gap-1 bg-white p-2 rounded-full shadow-xl border border-gray-100">
+                                <button onClick={() => saveHighlight(id, "yellow")} className="w-5 h-5 rounded-full bg-yellow-300 hover:scale-110 transition-transform" />
+                                <button onClick={() => saveHighlight(id, "pink")} className="w-5 h-5 rounded-full bg-pink-300 hover:scale-110 transition-transform" />
+                                <button onClick={() => saveHighlight(id, "green")} className="w-5 h-5 rounded-full bg-green-300 hover:scale-110 transition-transform" />
+                                <button onClick={() => saveHighlight(id, "blue")} className="w-5 h-5 rounded-full bg-blue-300 hover:scale-110 transition-transform" />
+                              </div>
                             </div>
                           </div>
                           
@@ -380,16 +382,18 @@ export default function BibliaPage() {
                               {copied === v.verse ? <CheckCircle2 size={16} className="text-green-500" /> : <Copy size={16} />}
                             </button>
                             {showCopyMenu === v.verse && (
-                              <div className="absolute top-full right-0 mt-2 bg-white rounded-xl shadow-2xl border border-gray-200 p-3 min-w-[200px] z-50">
-                                <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Copiar Versículos</p>
-                                <button onClick={() => handleCopyMultiple(v, v.verse)} className="w-full text-left px-3 py-2 text-[13px] font-sans text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
-                                  Solo el versículo {v.verse}
-                                </button>
-                                <div className="mt-2 pt-2 border-t border-gray-100">
-                                  <p className="text-[11px] text-gray-400 mb-2">Copiar desde el {v.verse} hasta:</p>
-                                  <div className="flex gap-2">
-                                    <input type="number" min={v.verse} max={verses.length} value={copyEndVerse || ''} onChange={e => setCopyEndVerse(e.target.value)} placeholder="Versículo" className="flex-1 px-2 py-1 text-[13px] border rounded" />
-                                    <button onClick={() => handleCopyMultiple(v, copyEndVerse)} disabled={!copyEndVerse} className="bg-ndfm-gold text-white px-3 py-1 rounded font-bold text-[12px] disabled:opacity-50">OK</button>
+                              <div className="absolute top-full right-0 pt-2 z-50">
+                                <div className="bg-white rounded-xl shadow-2xl border border-gray-200 p-3 min-w-[200px]">
+                                  <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Copiar Versículos</p>
+                                  <button onClick={() => handleCopyMultiple(v, v.verse)} className="w-full text-left px-3 py-2 text-[13px] font-sans text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+                                    Solo el versículo {v.verse}
+                                  </button>
+                                  <div className="mt-2 pt-2 border-t border-gray-100">
+                                    <p className="text-[11px] text-gray-400 mb-2">Copiar desde el {v.verse} hasta:</p>
+                                    <div className="flex gap-2">
+                                      <input type="number" min={v.verse} max={verses.length} value={copyEndVerse || ''} onChange={e => setCopyEndVerse(e.target.value)} placeholder="Versículo" className="flex-1 px-2 py-1 text-[13px] border rounded" />
+                                      <button onClick={() => handleCopyMultiple(v, copyEndVerse)} disabled={!copyEndVerse} className="bg-ndfm-gold text-white px-3 py-1 rounded font-bold text-[12px] disabled:opacity-50">OK</button>
+                                    </div>
                                   </div>
                                 </div>
                               </div>

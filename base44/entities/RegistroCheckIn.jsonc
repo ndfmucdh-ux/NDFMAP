@@ -1,0 +1,36 @@
+{
+  "name": "RegistroCheckIn",
+  "type": "object",
+  "properties": {
+    "kid_id": {
+      "type": "string"
+    },
+    "kid_name": {
+      "type": "string"
+    },
+    "adult_email": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "checked_in",
+        "checked_out"
+      ],
+      "default": "checked_in"
+    },
+    "date": {
+      "type": "string"
+    },
+    "time": {
+      "type": "string"
+    },
+    "processed_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "kid_id",
+    "date"
+  ]
+}

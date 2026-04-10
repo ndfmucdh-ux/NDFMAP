@@ -1,0 +1,22 @@
+{
+  "name": "MiembroFamilia",
+  "type": "object",
+  "properties": {
+    "adult_email": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "allergies": {
+      "type": "string"
+    },
+    "avatar_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "adult_email",
+    "name"
+  ]
+}
