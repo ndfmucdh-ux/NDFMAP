@@ -185,7 +185,8 @@ export default function Nav() {
             <button className="p-2 text-white/70 hover:text-ndfm-gold transition-colors flex items-center gap-1">
               <Globe size={18} />
             </button>
-            <div className="absolute top-full right-0 mt-2 w-32 bg-ndfm-surface border border-white/10 rounded-xl shadow-2xl py-2 hidden group-hover:block hover:block">
+            <div className="absolute top-full right-0 mt-0 pt-2 w-32 bg-transparent hidden group-hover:block hover:block">
+              <div className="bg-ndfm-surface border border-white/10 rounded-xl shadow-2xl py-2">
                {['es|Español', 'en|English', 'pt|Português', 'fr|Français', 'it|Italiano'].map(lang => {
                  const [code, name] = lang.split('|');
                  return (
@@ -205,6 +206,7 @@ export default function Nav() {
                })}
                {/* Hidden div to mount Google Translate correctly without breaking the UI */}
                <div id="google_translate_element" className="hidden" />
+              </div>
             </div>
           </div>
           <button 
