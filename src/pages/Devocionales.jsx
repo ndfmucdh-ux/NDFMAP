@@ -28,7 +28,7 @@ export default function Devocionales() {
     try {
       const { file_url } = await base44.integrations.Core.UploadFile({ file });
       const res = await base44.integrations.Core.InvokeLLM({
-        prompt: `Eres un extractor de devocionales super avanzado. El usuario ha subido un documento o archivo de datos (puede ser texto plano, HTML, JSON, Word, PDF u otro formato de datos). Tu tarea es leerlo e interpretarlo profundamente, sin importar si es contenido crudo, código HTML, texto desordenado o un devocional antiguo que necesita mejoras. Extrae la información clave, nota los cambios o mejoras sugeridas, y formula un devocional interactivo, rico y detallado siguiendo EXACTAMENTE esta estructura JSON. Extrae la esencia y transfórmalo en algo sumamente profesional y aplicable. Añade una sección de "Action Points" o "Puntos de Acción" a la aplicación práctica basándote en la sabiduría del texto original.`,
+        prompt: `Eres un extractor y redactor de devocionales de inteligencia artificial de nivel experto. El usuario ha subido un documento o archivo de datos (puede ser Markdown .md, texto plano, HTML, JSON, Word, PDF, CSV o cualquier otro formato). Tu tarea es leer, analizar y renderizar/interpretar perfectamente su contenido. No importa si es contenido crudo, código, texto desordenado o un devocional en bruto: extrae la información clave, mejórala sustancialmente y formula un devocional interactivo, rico y detallado siguiendo EXACTAMENTE esta estructura JSON. Preserva y respeta el formato original si es Markdown o HTML, adaptándolo a un HTML semántico y limpio. Extrae la esencia y transfórmalo en una obra maestra espiritual y aplicable. Añade una sección de "Action Points" o "Puntos de Acción" a la aplicación práctica basándote en la sabiduría del texto original.`,
         file_urls: [file_url],
         model: "automatic",
         response_json_schema: {
@@ -248,7 +248,7 @@ export default function Devocionales() {
                 <label className={`flex items-center gap-2 ${extracting ? 'bg-purple-500/50' : 'bg-purple-500'} hover:bg-purple-400 text-white font-sans font-bold text-[12px] px-4 py-2 rounded-full cursor-pointer transition-colors shadow-lg`}>
                   {extracting ? <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <Wand2 size={14} />}
                   {extracting ? "Analizando..." : "Extraer desde Archivo (IA)"}
-                  <input type="file" accept=".txt,.pdf,.docx,.doc" onChange={handleExtractFromDocument} disabled={extracting} className="hidden" />
+                  <input type="file" accept=".txt,.pdf,.docx,.doc,.md,.markdown,.json,.html,.csv" onChange={handleExtractFromDocument} disabled={extracting} className="hidden" />
                 </label>
                 <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button>
               </div>
