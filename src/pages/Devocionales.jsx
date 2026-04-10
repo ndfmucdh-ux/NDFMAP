@@ -79,6 +79,12 @@ export default function Devocionales() {
   const loadData = () => {
     base44.entities.Devocional.filter(isAdmin ? {} : { published: true }, "-created_date", 50).then(data => {
       setDevocionales(data);
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      if (id) {
+        const d = data.find(x => x.id === id);
+        if (d) setSelected(d);
+      }
     }).catch(() => {});
   };
 

@@ -249,7 +249,18 @@ export default function BibliotecaMultimedia() {
               </div>
 
               <input value={form.ministry} onChange={e => setForm({...form, ministry: e.target.value})} placeholder="Ministerio (Ej: SuperKids, Matrimonios)" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
-              <input value={form.video_url} onChange={e => setForm({...form, video_url: e.target.value})} placeholder="URL del Video/Audio *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
+              <div className="space-y-2">
+                <label className="block font-sans text-[12px] text-white/50">Subir Archivo o Video</label>
+                <input type="file" accept="video/*,audio/*,.pdf,.doc,.docx" onChange={async (e) => {
+                  const file = e.target.files[0];
+                  if (!file) return;
+                  try {
+                    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+                    setForm({...form, video_url: file_url});
+                  } catch (err) { alert("Error subiendo archivo"); }
+                }} className="w-full text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold cursor-pointer" />
+              </div>
+              <input value={form.video_url} onChange={e => setForm({...form, video_url: e.target.value})} placeholder="O ingresa la URL directamente *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
               <input value={form.thumbnail} onChange={e => setForm({...form, thumbnail: e.target.value})} placeholder="URL de Miniatura (Opcional)" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
               
               <textarea value={form.description} onChange={e => setForm({...form, description: e.target.value})} placeholder="Descripción breve" rows={3} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold resize-none outline-none" />

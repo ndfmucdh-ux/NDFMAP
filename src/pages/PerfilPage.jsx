@@ -154,60 +154,90 @@ export default function PerfilPage() {
               </div>
             )}
             
-            {/* Gamification Section */}
-            <div className="bg-black/20 border border-white/5 rounded-2xl p-6 mb-8 mt-2">
-              <div className="flex justify-between items-end mb-4">
-                <div>
+            {/* Dashboard de Crecimiento Espiritual */}
+            <div className="bg-black/20 border border-white/5 rounded-[2rem] p-8 mb-8 mt-2 shadow-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-8 opacity-5">
+                <Star size={120} />
+              </div>
+              <h3 className="font-serif font-black text-white text-[24px] mb-6 flex items-center gap-3 relative z-10">
+                <Award className="text-ndfm-gold" size={28} /> Dashboard de Crecimiento
+              </h3>
+
+              <div className="grid sm:grid-cols-2 gap-6 mb-8 relative z-10">
+                <div className="bg-ndfm-dark/50 border border-white/5 rounded-2xl p-5">
                   <p className="font-sans text-[10px] font-bold text-ndfm-gold tracking-wider uppercase mb-1">Nivel Actual</p>
-                  <p className="font-serif font-bold text-white text-[18px] flex items-center gap-2">
-                    <Star size={16} className="text-ndfm-gold fill-ndfm-gold" /> {level}
+                  <p className="font-serif font-bold text-white text-[20px] flex items-center gap-2">
+                    <Star size={18} className="text-ndfm-gold fill-ndfm-gold" /> {level}
                   </p>
+                  <div className="mt-4 relative h-2 bg-white/10 rounded-full overflow-hidden">
+                    <div className="absolute top-0 left-0 bottom-0 bg-gradient-to-r from-ndfm-gold/50 to-ndfm-gold rounded-full transition-all duration-1000" style={{ width: `${progress}%` }} />
+                  </div>
+                  <p className="text-right font-sans text-[10px] text-white/40 mt-2">Próximo nivel en {Math.round(100 - progress)}%</p>
                 </div>
-                <div className="text-right">
-                  <p className="font-sans text-[10px] font-bold text-white/40 tracking-wider uppercase mb-1">Puntos de Fe</p>
-                  <p className="font-serif font-black text-ndfm-gold text-[24px] leading-none flex items-center justify-end gap-1">
-                    {points} <Zap size={14} className="text-ndfm-gold fill-ndfm-gold/50" />
+
+                <div className="bg-ndfm-dark/50 border border-white/5 rounded-2xl p-5 flex flex-col justify-center items-center text-center">
+                  <p className="font-sans text-[10px] font-bold text-white/40 tracking-wider uppercase mb-2">Puntos de Fe</p>
+                  <p className="font-serif font-black text-ndfm-gold text-[36px] leading-none flex items-center justify-center gap-2">
+                    {points} <Zap size={20} className="text-ndfm-gold fill-ndfm-gold/50" />
                   </p>
+                  <p className="font-sans text-[11px] text-white/50 mt-2">Ranking de Iglesia: <strong className="text-white">Top 15%</strong></p>
                 </div>
               </div>
-              
-              <div className="relative h-2 bg-white/10 rounded-full overflow-hidden mb-2">
-                <div 
-                  className="absolute top-0 left-0 bottom-0 bg-gradient-to-r from-ndfm-gold/50 to-ndfm-gold rounded-full transition-all duration-1000"
-                  style={{ width: `${progress}%` }}
-                />
+
+              {/* Progress Bars for specific habits */}
+              <div className="space-y-5 mb-8 relative z-10">
+                <p className="font-sans text-[11px] font-bold text-white/50 tracking-wider uppercase mb-2">Hábitos Espirituales Semanales</p>
+                
+                <div>
+                  <div className="flex justify-between font-sans text-[12px] mb-1">
+                    <span className="text-white">Lectura Bíblica</span>
+                    <span className="text-ndfm-gold font-bold">5/7 Capítulos</span>
+                  </div>
+                  <div className="relative h-2.5 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                    <div className="absolute top-0 left-0 bottom-0 bg-blue-400 rounded-full" style={{ width: '71%' }} />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex justify-between font-sans text-[12px] mb-1">
+                    <span className="text-white">Asistencia a Grupos</span>
+                    <span className="text-ndfm-gold font-bold">1/1 Asistencia</span>
+                  </div>
+                  <div className="relative h-2.5 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                    <div className="absolute top-0 left-0 bottom-0 bg-green-400 rounded-full" style={{ width: '100%' }} />
+                  </div>
+                </div>
               </div>
-              <p className="text-right font-sans text-[10px] text-white/40 mb-6">Gana puntos asistiendo, orando y sirviendo</p>
 
               {/* Logros (Badges) */}
-              <div className="border-t border-white/10 pt-5">
-                <p className="font-sans text-[11px] font-bold text-white/50 tracking-wider uppercase mb-4 text-left">Tus Medallas y Logros</p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="border-t border-white/10 pt-6 relative z-10">
+                <p className="font-sans text-[11px] font-bold text-white/50 tracking-wider uppercase mb-4 text-left">Insignias y Hitos Alcanzados</p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   <div className={`relative bg-gradient-to-b from-white/10 to-white/5 border ${points >= 0 ? 'border-ndfm-gold/40 shadow-[0_0_15px_rgba(209,171,92,0.15)]' : 'border-white/10 opacity-50'} rounded-2xl p-4 flex flex-col items-center text-center gap-2 overflow-hidden`}>
-                    <div className="w-12 h-12 rounded-full bg-ndfm-dark border border-ndfm-gold/30 flex items-center justify-center text-2xl z-10">🌱</div>
-                    <span className="font-serif font-bold text-[13px] text-white z-10">Paso de Fe</span>
-                    <span className="font-sans text-[9px] text-white/50 z-10">Desbloqueado</span>
+                    <div className="w-12 h-12 rounded-full bg-ndfm-dark border border-ndfm-gold/30 flex items-center justify-center text-2xl z-10 shadow-lg">🌱</div>
+                    <span className="font-serif font-bold text-[13px] text-white z-10 leading-tight">Paso de Fe</span>
+                    <span className="font-sans text-[9px] text-white/50 z-10 leading-tight">Inició la aventura</span>
                     <div className="absolute -top-4 -right-4 w-16 h-16 bg-ndfm-gold/10 rounded-full blur-xl" />
                   </div>
                   
-                  <div className={`relative bg-gradient-to-b from-white/10 to-white/5 border ${points >= 200 ? 'border-orange-500/40 shadow-[0_0_15px_rgba(249,115,22,0.15)]' : 'border-white/10 opacity-40 grayscale'} rounded-2xl p-4 flex flex-col items-center text-center gap-2 overflow-hidden transition-all duration-500`}>
-                    <div className="w-12 h-12 rounded-full bg-ndfm-dark border border-orange-500/30 flex items-center justify-center text-2xl z-10">🔥</div>
-                    <span className="font-serif font-bold text-[13px] text-white z-10">Consistente</span>
-                    <span className="font-sans text-[9px] text-white/50 z-10">200 Puntos</span>
-                    {points >= 200 && <div className="absolute -top-4 -right-4 w-16 h-16 bg-orange-500/20 rounded-full blur-xl" />}
+                  <div className={`relative bg-gradient-to-b from-white/10 to-white/5 border ${points >= 100 ? 'border-blue-400/40 shadow-[0_0_15px_rgba(96,165,250,0.15)]' : 'border-white/10 opacity-40 grayscale'} rounded-2xl p-4 flex flex-col items-center text-center gap-2 overflow-hidden transition-all duration-500`}>
+                    <div className="w-12 h-12 rounded-full bg-ndfm-dark border border-blue-400/30 flex items-center justify-center text-2xl z-10 shadow-lg">📖</div>
+                    <span className="font-serif font-bold text-[13px] text-white z-10 leading-tight">Lector Constante</span>
+                    <span className="font-sans text-[9px] text-white/50 z-10 leading-tight">10 Capítulos leídos</span>
+                    {points >= 100 && <div className="absolute -top-4 -right-4 w-16 h-16 bg-blue-400/20 rounded-full blur-xl" />}
                   </div>
 
-                  <div className={`relative bg-gradient-to-b from-white/10 to-white/5 border ${points >= 500 ? 'border-blue-400/40 shadow-[0_0_15px_rgba(96,165,250,0.15)]' : 'border-white/10 opacity-40 grayscale'} rounded-2xl p-4 flex flex-col items-center text-center gap-2 overflow-hidden transition-all duration-500`}>
-                    <div className="w-12 h-12 rounded-full bg-ndfm-dark border border-blue-400/30 flex items-center justify-center text-2xl z-10">🛡️</div>
-                    <span className="font-serif font-bold text-[13px] text-white z-10">Guardián</span>
-                    <span className="font-sans text-[9px] text-white/50 z-10">500 Puntos</span>
-                    {points >= 500 && <div className="absolute -top-4 -right-4 w-16 h-16 bg-blue-400/20 rounded-full blur-xl" />}
+                  <div className={`relative bg-gradient-to-b from-white/10 to-white/5 border ${points >= 300 ? 'border-orange-500/40 shadow-[0_0_15px_rgba(249,115,22,0.15)]' : 'border-white/10 opacity-40 grayscale'} rounded-2xl p-4 flex flex-col items-center text-center gap-2 overflow-hidden transition-all duration-500`}>
+                    <div className="w-12 h-12 rounded-full bg-ndfm-dark border border-orange-500/30 flex items-center justify-center text-2xl z-10 shadow-lg">🤝</div>
+                    <span className="font-serif font-bold text-[13px] text-white z-10 leading-tight">Mentor Activo</span>
+                    <span className="font-sans text-[9px] text-white/50 z-10 leading-tight">Completó mentoría</span>
+                    {points >= 300 && <div className="absolute -top-4 -right-4 w-16 h-16 bg-orange-500/20 rounded-full blur-xl" />}
                   </div>
 
                   <div className={`relative bg-gradient-to-b from-white/10 to-white/5 border ${points >= 1000 ? 'border-purple-500/50 shadow-[0_0_20px_rgba(168,85,247,0.25)]' : 'border-white/10 opacity-40 grayscale'} rounded-2xl p-4 flex flex-col items-center text-center gap-2 overflow-hidden transition-all duration-500`}>
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-ndfm-gold to-purple-500 flex items-center justify-center text-2xl z-10 shadow-lg">👑</div>
-                    <span className="font-serif font-bold text-[13px] text-white z-10">Líder</span>
-                    <span className="font-sans text-[9px] text-white/50 z-10">1000 Puntos</span>
+                    <span className="font-serif font-bold text-[13px] text-white z-10 leading-tight">Hijo de Rey</span>
+                    <span className="font-sans text-[9px] text-white/50 z-10 leading-tight">Alcanzó 1000 Puntos</span>
                     {points >= 1000 && <div className="absolute -top-4 -right-4 w-20 h-20 bg-purple-500/30 rounded-full blur-xl" />}
                   </div>
                 </div>

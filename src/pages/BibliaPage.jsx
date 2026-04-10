@@ -2,10 +2,11 @@ import React, { useState, useEffect, useRef } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List } from "lucide-react";
+import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { motion, AnimatePresence } from "framer-motion";
+import confetti from "canvas-confetti";
 
 const VERSIONS = [
   { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
@@ -45,6 +46,7 @@ export default function BibliaPage() {
   
   const [highlighted, setHighlighted] = useState({});
   const [copied, setCopied] = useState(null);
+  const [qrData, setQrData] = useState(null);
   
   // Multi-verse copy state
   const [showCopyMenu, setShowCopyMenu] = useState(null);
@@ -53,6 +55,17 @@ export default function BibliaPage() {
   const verseRefs = useRef({});
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const bId = params.get('book');
+    const ch = params.get('chapter');
+    if (bId && ch) {
+      const foundBook = BOOKS.find(x => x.id === parseInt(bId));
+      if (foundBook) {
+        setBook(foundBook);
+        setChapter(parseInt(ch));
+      }
+    }
+
     const loadHighlights = async () => {
       try {
         const me = await base44.auth.me();
@@ -331,7 +344,7 @@ export default function BibliaPage() {
                         </div>
 
                         {/* Interactive Floating Menu */}
-                        <div className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white shadow-lg rounded-full px-2 py-1 border border-[#E0D6C2] z-10">
+                        <div className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 hover:opacity-100 transition-opacity bg-white shadow-lg rounded-full px-2 py-1 border border-[#E0D6C2] z-10">
                           <div className="group/colors relative flex items-center">
                             <button 
                               onClick={() => saveHighlight(id, "yellow")}
@@ -340,7 +353,7 @@ export default function BibliaPage() {
                             >
                               <Highlighter size={16} />
                             </button>
-                            <div className="absolute bottom-full right-0 mb-2 hidden group-hover/colors:flex gap-1 bg-white p-2 rounded-full shadow-xl border border-gray-100">
+                            <div className="absolute bottom-full right-0 mb-2 hidden group-hover/colors:flex hover:flex gap-1 bg-white p-2 rounded-full shadow-xl border border-gray-100">
                               <button onClick={() => saveHighlight(id, "yellow")} className="w-5 h-5 rounded-full bg-yellow-300 hover:scale-110 transition-transform" />
                               <button onClick={() => saveHighlight(id, "pink")} className="w-5 h-5 rounded-full bg-pink-300 hover:scale-110 transition-transform" />
                               <button onClick={() => saveHighlight(id, "green")} className="w-5 h-5 rounded-full bg-green-300 hover:scale-110 transition-transform" />
@@ -348,6 +361,16 @@ export default function BibliaPage() {
                             </div>
                           </div>
                           
+                          <button 
+                            onClick={() => {
+                              const url = `${window.location.origin}/biblia?book=${book.id}&chapter=${chapter}&verse=${v.verse}`;
+                              setQrData({ url, title: `${book.name} ${chapter}:${v.verse}`, text: v.text });
+                            }}
+                            className="p-2 rounded-full text-[#A09B92] hover:bg-[#F5F0E6] hover:text-[#A6801C] transition-colors"
+                            title="Compartir QR"
+                          >
+                            <QrCode size={16} />
+                          </button>
                           <div className="relative">
                             <button 
                               onClick={() => setShowCopyMenu(showCopyMenu === v.verse ? null : v.verse)}
@@ -397,17 +420,13 @@ export default function BibliaPage() {
                   <button 
                     onClick={async () => {
                       try {
+                        confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 }, colors: ['#D1AB5C', '#ffffff', '#A6801C'] });
                         const me = await base44.auth.me();
                         if (me) {
                           await base44.auth.updateMe({ points: (me.points || 0) + 5 });
                           alert("¡Capítulo completado! Has ganado 5 Puntos de Fe. 🌱");
                         } else {
                           alert("¡Capítulo completado! Inicia sesión para ganar puntos de fe por tu lectura.");
-                        }
-                        if (chapter < book.chapters) {
-                          setChapter(c => Math.min(book.chapters, c + 1));
-                          setVerses([]);
-                          window.scrollTo({ top: 300, behavior: 'smooth' });
                         }
                       } catch (e) {
                         alert("Error al registrar lectura.");
@@ -433,6 +452,27 @@ export default function BibliaPage() {
 
         </div>
       </div>
+
+      {qrData && (
+        <div className="fixed inset-0 z-[200] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setQrData(null)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[400px] w-full text-center shadow-2xl overflow-hidden relative" onClick={e => e.stopPropagation()}>
+            <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=600&q=80')] bg-cover opacity-10 mix-blend-overlay"></div>
+            <h3 className="font-serif font-black text-ndfm-gold text-[22px] mb-2 relative z-10">{qrData.title}</h3>
+            <p className="font-serif text-[16px] text-white/90 mb-6 italic relative z-10">"{qrData.text}"</p>
+            <div className="bg-white p-4 rounded-2xl inline-block mx-auto mb-6 shadow-lg relative z-10">
+              <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData.url)}`} alt="QR" className="w-[180px] h-[180px] object-contain" />
+            </div>
+            <div className="flex flex-col gap-3 relative z-10">
+              <button onClick={() => { navigator.clipboard.writeText(qrData.url); alert("Enlace copiado al portapapeles"); }} className="w-full bg-ndfm-gold text-ndfm-dark hover:bg-ndfm-gold-light font-sans font-bold text-[13px] py-3 rounded-full transition-all shadow-gold">
+                Copiar Enlace
+              </button>
+              <button onClick={() => setQrData(null)} className="w-full text-white/40 hover:text-white font-sans text-[12px] py-2 transition-colors">
+                Cerrar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       
       <Footer />
     </div>

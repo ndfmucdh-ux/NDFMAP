@@ -36,6 +36,13 @@ export default function BlogPredicaciones() {
         if (s.category) dynamicCategories.add(s.category);
       });
       setCategories(Array.from(dynamicCategories));
+
+      const params = new URLSearchParams(window.location.search);
+      const sermonId = params.get('sermon');
+      if (sermonId) {
+        const s = sermonsData.find(x => x.id === sermonId);
+        if (s && s.video_url) window.location.href = s.video_url;
+      }
     } catch(e) {}
   };
 

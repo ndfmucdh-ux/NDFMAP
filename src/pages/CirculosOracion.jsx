@@ -16,6 +16,7 @@ export default function CirculosOracion() {
   const [activeCircle, setActiveCircle] = useState(null);
   const [chat, setChat] = useState([]);
   const [msg, setMsg] = useState("");
+  const [circleTab, setCircleTab] = useState("chat");
 
   const loadData = async () => {
     if (!user) { setLoading(false); return; }
@@ -158,9 +159,32 @@ export default function CirculosOracion() {
                   <Heart size={12} className="fill-ndfm-gold"/> Sala Privada
                 </div>
               </div>
+
+              <div className="flex border-b border-white/5 bg-black/10 shrink-0">
+                <button onClick={() => setCircleTab("chat")} className={`flex-1 py-3 text-[13px] font-bold font-sans border-b-2 transition-colors ${circleTab === "chat" ? "border-ndfm-gold text-ndfm-gold" : "border-transparent text-white/40 hover:text-white"}`}>Chat Grupal</button>
+                <button onClick={() => setCircleTab("peticiones")} className={`flex-1 py-3 text-[13px] font-bold font-sans border-b-2 transition-colors ${circleTab === "peticiones" ? "border-ndfm-gold text-ndfm-gold" : "border-transparent text-white/40 hover:text-white"}`}>Peticiones</button>
+                <button onClick={() => setCircleTab("miembros")} className={`flex-1 py-3 text-[13px] font-bold font-sans border-b-2 transition-colors ${circleTab === "miembros" ? "border-ndfm-gold text-ndfm-gold" : "border-transparent text-white/40 hover:text-white"}`}>Miembros ({activeCircle.members.length})</button>
+              </div>
               
               <div className="flex-1 p-6 overflow-y-auto space-y-4 custom-scrollbar bg-gradient-to-b from-transparent to-black/10">
-                {chat.map(m => {
+                {circleTab === "miembros" && (
+                  <div className="space-y-3">
+                    {activeCircle.members.map(m => (
+                       <div key={m} className="bg-white/5 border border-white/10 p-3 rounded-xl flex items-center gap-3">
+                         <div className="w-8 h-8 rounded-full bg-ndfm-gold/20 flex items-center justify-center"><Users size={14} className="text-ndfm-gold"/></div>
+                         <span className="font-sans text-[13px] text-white">{m}</span>
+                       </div>
+                    ))}
+                  </div>
+                )}
+                {circleTab === "peticiones" && (
+                  <div className="space-y-4">
+                     <p className="text-center font-serif text-[14px] text-white/50 py-10">
+                       Las peticiones específicas del grupo se centralizan aquí. <br/>Para compartir una nueva, usa el chat grupal.
+                     </p>
+                  </div>
+                )}
+                {circleTab === "chat" && chat.map(m => {
                   const isMe = m.user_email === user.email;
                   return (
                     <div key={m.id} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
@@ -173,7 +197,16 @@ export default function CirculosOracion() {
                 })}
               </div>
               
+              {circleTab === "chat" && (
               <div className="p-4 border-t border-white/10 bg-black/20 shrink-0">
+                <div className="flex items-center gap-2 bg-ndfm-dark border border-white/10 rounded-full p-1.5 pl-4 focus-within:border-ndfm-gold transition-colors shadow-inner">
+                  <input value={msg} onChange={e => setMsg(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSend()} placeholder="Comparte una petición o palabra de ánimo..." className="flex-1 bg-transparent text-[14px] font-serif text-white focus:outline-none placeholder:text-white/30" />
+                  <button onClick={handleSend} disabled={!msg.trim()} className="w-10 h-10 rounded-full bg-ndfm-gold flex items-center justify-center text-ndfm-dark hover:bg-ndfm-gold-light disabled:opacity-50 shrink-0 transition-colors">
+                    <Send size={16} className="ml-0.5" />
+                  </button>
+                </div>
+              </div>
+              )}
                 <div className="flex items-center gap-2 bg-ndfm-dark border border-white/10 rounded-full p-1.5 pl-4 focus-within:border-ndfm-gold transition-colors shadow-inner">
                   <input value={msg} onChange={e => setMsg(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSend()} placeholder="Comparte una petición o palabra de ánimo..." className="flex-1 bg-transparent text-[14px] font-serif text-white focus:outline-none placeholder:text-white/30" />
                   <button onClick={handleSend} disabled={!msg.trim()} className="w-10 h-10 rounded-full bg-ndfm-gold flex items-center justify-center text-ndfm-dark hover:bg-ndfm-gold-light disabled:opacity-50 shrink-0 transition-colors">

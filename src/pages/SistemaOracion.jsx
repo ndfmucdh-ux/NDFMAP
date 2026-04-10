@@ -2,9 +2,10 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
-import { Send, Heart, Users, Flame, BookOpen, HandHeart, Sparkles, Bell } from "lucide-react";
+import { Send, Heart, Users, Flame, BookOpen, HandHeart, Sparkles, Bell, CheckCircle2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
+import confetti from "canvas-confetti";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -18,6 +19,7 @@ export default function SistemaOracion() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [notifyingId, setNotifyingId] = useState(null);
+  const [tab, setTab] = useState("activo");
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -46,7 +48,16 @@ export default function SistemaOracion() {
   const handlePray = async (p) => {
     const updated = await base44.entities.PeticionOracion.update(p.id, { praying_count: (p.praying_count || 0) + 1 });
     setPeticiones(prev => prev.map(x => x.id === p.id ? updated : x));
+    confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 }, colors: ['#D1AB5C', '#ffffff'] });
   };
+
+  const handleAnswered = async (p) => {
+    const updated = await base44.entities.PeticionOracion.update(p.id, { status: 'respondida' });
+    setPeticiones(prev => prev.map(x => x.id === p.id ? updated : x));
+    confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 }, colors: ['#4ade80', '#ffffff', '#D1AB5C'] });
+  };
+
+  const displayedPeticiones = peticiones.filter(p => tab === 'activo' ? p.status !== 'respondida' : p.status === 'respondida');
 
   const handleNotifyPastoral = async (p) => {
     if (!p.created_by) return alert("Esta petición fue creada de forma anónima o sin cuenta registrada.");
@@ -156,18 +167,23 @@ export default function SistemaOracion() {
 
           {/* Right Column: Wall */}
           <div className="lg:col-span-7 md:mt-10 lg:mt-0">
-            <div className="flex items-center justify-between mb-8 px-2">
-              <h2 className="font-serif font-black text-white text-[28px] flex items-center gap-3">
-                Muro Activo <span className="relative flex h-3 w-3"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span><span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span></span>
-              </h2>
+            <div className="flex items-center justify-between mb-8 px-2 flex-wrap gap-4">
+              <div className="flex gap-6 border-b border-white/10 pb-2 w-full sm:w-auto">
+                <button onClick={() => setTab("activo")} className={`font-serif font-black text-[22px] md:text-[28px] flex items-center gap-3 transition-colors ${tab === "activo" ? "text-white" : "text-white/40 hover:text-white/70"}`}>
+                  Muro Activo {tab === "activo" && <span className="relative flex h-3 w-3"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span><span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span></span>}
+                </button>
+                <button onClick={() => setTab("respondidas")} className={`font-serif font-black text-[22px] md:text-[28px] transition-colors ${tab === "respondidas" ? "text-ndfm-gold" : "text-white/40 hover:text-white/70"}`}>
+                  Testimonios
+                </button>
+              </div>
               <span className="bg-ndfm-surface border border-ndfm-gold/30 text-ndfm-gold font-sans font-bold text-[12px] px-4 py-1.5 rounded-full shadow-lg">
-                {peticiones.length} Clamores
+                {displayedPeticiones.length} {tab === 'activo' ? 'Clamores' : 'Milagros'}
               </span>
             </div>
             
             <div className="space-y-5">
               <AnimatePresence>
-                {peticiones.map((p, i) => (
+                {displayedPeticiones.map((p, i) => (
                   <motion.div 
                     initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}
                     key={p.id} 
@@ -193,7 +209,8 @@ export default function SistemaOracion() {
                         <span className="font-sans text-[13px] font-black">{p.praying_count || 0}</span>
                       </button>
                       
-                      {isAdmin && p.created_by && (
+                      {isAdmin && p.created_by && tab === "activo" && (
+                        <>
                         <button 
                           onClick={() => handleNotifyPastoral(p)}
                           disabled={notifyingId === p.id}
@@ -202,6 +219,14 @@ export default function SistemaOracion() {
                         >
                           {notifyingId === p.id ? "..." : <><Bell size={12}/> Notificar</>}
                         </button>
+                        <button 
+                          onClick={() => handleAnswered(p)}
+                          className="flex items-center justify-center gap-1 w-[72px] py-2 rounded-xl bg-green-500/20 text-green-400 border border-green-500/30 hover:bg-green-500 hover:text-white transition-colors font-sans text-[9px] uppercase font-bold text-center leading-tight mt-2"
+                          title="Marcar como Respondida"
+                        >
+                          <CheckCircle2 size={12}/> Milagro
+                        </button>
+                        </>
                       )}
                     </div>
                   </motion.div>

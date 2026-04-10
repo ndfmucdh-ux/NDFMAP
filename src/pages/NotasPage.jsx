@@ -120,6 +120,9 @@ export default function NotasPage() {
                 .ql-stroke { stroke: rgba(255,255,255,0.7) !important; }
                 .ql-fill { fill: rgba(255,255,255,0.7) !important; }
                 .ql-picker { color: rgba(255,255,255,0.7) !important; }
+                .ql-picker-options { background-color: #211F1A !important; border: 1px solid rgba(255,255,255,0.1) !important; border-radius: 8px; padding: 4px 0 !important; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+                .ql-picker-item { color: rgba(255,255,255,0.8) !important; padding: 8px 16px !important; transition: all 0.2s; }
+                .ql-picker-item:hover { background-color: rgba(209,171,92,0.1) !important; color: #D1AB5C !important; }
                 button.ql-active .ql-stroke { stroke: #D1AB5C !important; }
                 button.ql-active .ql-fill { fill: #D1AB5C !important; }
                 .ql-editor h1, .ql-editor h2, .ql-editor h3 { font-family: 'Playfair Display', serif; font-weight: 900; color: #D1AB5C; margin-bottom: 16px; margin-top: 24px; letter-spacing: -0.5px; }
