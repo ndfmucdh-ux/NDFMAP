@@ -198,22 +198,15 @@ export default function CirculosOracion() {
               </div>
               
               {circleTab === "chat" && (
-              <div className="p-4 border-t border-white/10 bg-black/20 shrink-0">
-                <div className="flex items-center gap-2 bg-ndfm-dark border border-white/10 rounded-full p-1.5 pl-4 focus-within:border-ndfm-gold transition-colors shadow-inner">
-                  <input value={msg} onChange={e => setMsg(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSend()} placeholder="Comparte una petición o palabra de ánimo..." className="flex-1 bg-transparent text-[14px] font-serif text-white focus:outline-none placeholder:text-white/30" />
-                  <button onClick={handleSend} disabled={!msg.trim()} className="w-10 h-10 rounded-full bg-ndfm-gold flex items-center justify-center text-ndfm-dark hover:bg-ndfm-gold-light disabled:opacity-50 shrink-0 transition-colors">
-                    <Send size={16} className="ml-0.5" />
-                  </button>
+                <div className="p-4 border-t border-white/10 bg-black/20 shrink-0">
+                  <div className="flex items-center gap-2 bg-ndfm-dark border border-white/10 rounded-full p-1.5 pl-4 focus-within:border-ndfm-gold transition-colors shadow-inner">
+                    <input value={msg} onChange={e => setMsg(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSend()} placeholder="Comparte una petición o palabra de ánimo..." className="flex-1 bg-transparent text-[14px] font-serif text-white focus:outline-none placeholder:text-white/30" />
+                    <button onClick={handleSend} disabled={!msg.trim()} className="w-10 h-10 rounded-full bg-ndfm-gold flex items-center justify-center text-ndfm-dark hover:bg-ndfm-gold-light disabled:opacity-50 shrink-0 transition-colors">
+                      <Send size={16} className="ml-0.5" />
+                    </button>
+                  </div>
                 </div>
-              </div>
               )}
-                <div className="flex items-center gap-2 bg-ndfm-dark border border-white/10 rounded-full p-1.5 pl-4 focus-within:border-ndfm-gold transition-colors shadow-inner">
-                  <input value={msg} onChange={e => setMsg(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSend()} placeholder="Comparte una petición o palabra de ánimo..." className="flex-1 bg-transparent text-[14px] font-serif text-white focus:outline-none placeholder:text-white/30" />
-                  <button onClick={handleSend} disabled={!msg.trim()} className="w-10 h-10 rounded-full bg-ndfm-gold flex items-center justify-center text-ndfm-dark hover:bg-ndfm-gold-light disabled:opacity-50 shrink-0 transition-colors">
-                    <Send size={16} className="ml-0.5" />
-                  </button>
-                </div>
-              </div>
             </>
           ) : (
             <div className="flex-1 flex flex-col items-center justify-center p-10 text-center opacity-50">
