@@ -8,6 +8,7 @@ const ITEMS = [
   { icon: Calendar, label: "Eventos", href: "/calendario" },
   { icon: ClipboardCheck, label: "Check-in", href: "/asistencia" },
   { icon: Play, label: "En Vivo", href: "/transmision" },
+  { icon: BookOpen, label: "Biblia", href: "/biblia" },
   { icon: BookOpen, label: "Devocionales", href: "/devocionales" },
   { icon: Heart, label: "Oración", href: "/oracion" },
   { icon: Edit3, label: "Notas", href: "/notas" },

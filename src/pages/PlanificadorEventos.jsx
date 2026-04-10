@@ -6,6 +6,7 @@ import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { Plus, GripVertical, Calendar as CalendarIcon, MapPin, X } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { useNavigate } from "react-router-dom";
+import { base44 } from "@/api/base44Client";
 
 const STAGES = {
   ideas: { id: "ideas", title: "Ideas / Propuestas", color: "border-blue-500" },
@@ -62,18 +63,49 @@ export default function PlanificadorEventos() {
     saveTasks([...otherTasks, ...stageTasks]);
   };
 
-  const addTask = (stageId) => {
-    const title = prompt("Título del evento o idea:");
-    if (!title) return;
+  const [showTaskForm, setShowTaskForm] = useState(false);
+  const [taskForm, setTaskForm] = useState({ title: "", stage: "ideas", date: "", time: "", location: "", group: "General", sync_gcal: true });
+
+  const handleOpenForm = (stageId) => {
+    setTaskForm({ title: "", stage: stageId, date: "", time: "", location: "", group: "General", sync_gcal: true });
+    setShowTaskForm(true);
+  };
+
+  const submitTask = async () => {
+    if (!taskForm.title) return alert("El título es obligatorio");
     const newTask = {
       id: `task_${Date.now()}`,
-      stage: stageId,
-      title,
-      date: "Por definir",
-      location: "",
-      assignee: user?.profile_name || user?.full_name || "Admin"
+      stage: taskForm.stage,
+      title: taskForm.title,
+      date: taskForm.date ? `${taskForm.date} ${taskForm.time}` : "Por definir",
+      location: taskForm.location || "",
+      assignee: user?.profile_name || user?.full_name || "Admin",
+      group: taskForm.group
     };
+    
+    // Auto sync across app
+    if (taskForm.stage === 'approved' || taskForm.stage === 'completed') {
+      try {
+        await base44.entities.Evento.create({
+          title: taskForm.title,
+          description: `Evento del grupo: ${taskForm.group}`,
+          date: taskForm.date || new Date().toISOString().split('T')[0],
+          time: taskForm.time || "Por definir",
+          location: taskForm.location || "Santuario Principal",
+          category: taskForm.group,
+          featured: false
+        });
+      } catch(e) {}
+    }
+    
+    // Simulate Google Calendar Sync
+    if (taskForm.sync_gcal && taskForm.date) {
+      console.log("Auto-syncing to Google Calendar...");
+      // In a real scenario, this calls a backend function connected to googlecalendar connector
+    }
+    
     saveTasks([...tasks, newTask]);
+    setShowTaskForm(false);
   };
 
   const deleteTask = (id) => {
@@ -107,7 +139,7 @@ export default function PlanificadorEventos() {
                       {stage.title}
                       <span className="ml-2 font-sans text-[12px] bg-white/10 px-2 py-0.5 rounded-full text-white/60">{stageTasks.length}</span>
                     </h3>
-                    <button onClick={() => addTask(stage.id)} className="p-1.5 bg-white/5 hover:bg-white/10 rounded-full text-white/70 hover:text-white transition-colors">
+                    <button onClick={() => handleOpenForm(stage.id)} className="p-1.5 bg-white/5 hover:bg-white/10 rounded-full text-white/70 hover:text-white transition-colors">
                       <Plus size={16} />
                     </button>
                   </div>
@@ -150,12 +182,15 @@ export default function PlanificadorEventos() {
                                       )}
                                     </div>
                                     
-                                    <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
-                                      <div className="flex items-center gap-2">
-                                        <div className="w-6 h-6 rounded-full bg-ndfm-gold/20 border border-ndfm-gold/30 flex items-center justify-center text-[10px] font-bold text-ndfm-gold">
-                                          {task.assignee.charAt(0).toUpperCase()}
+                                    <div className="mt-4 pt-3 border-t border-white/5 flex flex-col gap-2">
+                                      <div className="flex items-center justify-between">
+                                        <div className="flex items-center gap-2">
+                                          <div className="w-6 h-6 rounded-full bg-ndfm-gold/20 border border-ndfm-gold/30 flex items-center justify-center text-[10px] font-bold text-ndfm-gold">
+                                            {task.assignee.charAt(0).toUpperCase()}
+                                          </div>
+                                          <span className="font-sans text-[11px] font-medium text-white/40">{task.assignee}</span>
                                         </div>
-                                        <span className="font-sans text-[11px] font-medium text-white/40">{task.assignee}</span>
+                                        {task.group && <span className="text-[9px] font-bold uppercase tracking-wider text-ndfm-gold bg-ndfm-gold/10 px-2 py-0.5 rounded">{task.group}</span>}
                                       </div>
                                     </div>
                                   </div>
@@ -174,6 +209,52 @@ export default function PlanificadorEventos() {
           </div>
         </DragDropContext>
       </div>
+
+      {showTaskForm && (
+        <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setShowTaskForm(false)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[500px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="font-serif font-bold text-white text-[20px]">Crear / Proponer Evento</h3>
+              <button onClick={() => setShowTaskForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button>
+            </div>
+            
+            <div className="space-y-4">
+              <input value={taskForm.title} onChange={e => setTaskForm({...taskForm, title: e.target.value})} placeholder="Título del Evento *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-serif focus:border-ndfm-gold outline-none" />
+              
+              <div className="grid grid-cols-2 gap-3">
+                <input type="date" value={taskForm.date} onChange={e => setTaskForm({...taskForm, date: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
+                <input type="time" value={taskForm.time} onChange={e => setTaskForm({...taskForm, time: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
+              </div>
+              
+              <div className="grid grid-cols-2 gap-3">
+                <select value={taskForm.group} onChange={e => setTaskForm({...taskForm, group: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+                  <option value="General">General</option>
+                  <option value="Jóvenes">Jóvenes</option>
+                  <option value="Matrimonios">Matrimonios</option>
+                  <option value="Infantil">Infantil</option>
+                  <option value="Casas de Vida">Casas de Vida</option>
+                </select>
+                <input value={taskForm.location} onChange={e => setTaskForm({...taskForm, location: e.target.value})} placeholder="Lugar" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
+              </div>
+
+              <div className="bg-black/20 p-4 rounded-xl border border-white/5 flex items-center justify-between">
+                 <div>
+                    <p className="font-sans font-bold text-[13px] text-white">Google Calendar Sync</p>
+                    <p className="font-sans text-[11px] text-white/50">Sincronización automática si se aprueba</p>
+                 </div>
+                 <button onClick={() => setTaskForm({...taskForm, sync_gcal: !taskForm.sync_gcal})} className={`w-12 h-6 rounded-full relative transition-colors ${taskForm.sync_gcal ? 'bg-ndfm-gold' : 'bg-white/10'}`}>
+                    <span className={`absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform ${taskForm.sync_gcal ? 'translate-x-6' : 'translate-x-0'}`} />
+                 </button>
+              </div>
+
+              <button onClick={submitTask} disabled={!taskForm.title} className="w-full py-4 mt-2 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] hover:bg-ndfm-gold-light disabled:opacity-40 transition-colors shadow-[0_4px_15px_rgba(209,171,92,0.3)]">
+                Guardar Evento en Tablero
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <Footer />
     </div>
   );

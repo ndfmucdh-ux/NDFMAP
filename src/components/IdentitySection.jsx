@@ -28,7 +28,7 @@ export default function IdentitySection() {
             </h2>
             <div className="w-8 h-0.5 bg-ndfm-gold mb-6" />
             <p className="font-serif text-white/65 text-[16px] leading-[1.9] mb-8">
-              Nación de Fe Michigan es una iglesia hispana en el corazón de Michigan, comprometida con revelar el corazón del Padre a cada generación. Somos parte de la Universidad Cristiana de Habla Hispana (UCDH).
+              Nación de Fe Michigan es una iglesia hispana en el corazón de Michigan, comprometida con revelar el corazón del Padre a cada generación. Somos parte de la Red Apostólica Nacion de Fe y también fundadores de la red Apostólica UCDH.
             </p>
             <blockquote className="border-l-2 border-ndfm-gold pl-6 font-serif italic text-white/55 text-[15px] leading-relaxed">
               "Porque somos hechura suya, creados en Cristo Jesús para buenas obras."<br />

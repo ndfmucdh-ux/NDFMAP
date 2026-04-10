@@ -27,31 +27,45 @@ export default function Devocionales() {
     setExtracting(true);
     try {
       const { file_url } = await base44.integrations.Core.UploadFile({ file });
-      const res = await base44.integrations.Core.ExtractDataFromUploadedFile({
-        file_url,
-        json_schema: {
+      const res = await base44.integrations.Core.InvokeLLM({
+        prompt: `Eres un extractor de devocionales avanzado. El usuario ha subido un documento (archivo adjunto). Tu tarea es leerlo, extraer la información clave, y formular un devocional interactivo rico y detallado siguiendo EXACTAMENTE esta estructura JSON. Extrae la esencia y transfórmalo en algo muy profesional. Añade "Action Points" a la aplicación práctica.`,
+        file_urls: [file_url],
+        model: "automatic",
+        response_json_schema: {
           type: "object",
           properties: {
-            title: { type: "string" },
+            title: { type: "string", description: "Ej: El corazón de un hijo conoce la voz del Padre - Parte 1" },
             subtitulo: { type: "string" },
-            dia: { type: "string" },
-            versiculo: { type: "string" },
-            reflexion: { type: "string", description: "Contenido en formato HTML para renderizado rico (p, b, i, h1, h2)" },
-            aplicacion: { type: "string", description: "Contenido en formato HTML para renderizado rico" }
+            dia: { type: "string", description: "Ej: Día 1, Semana 3" },
+            versiculo: { type: "string", description: "El versículo clave, si no existe créalo. Ej: 1 Samuel 3:4-5 (RVR1960)" },
+            reflexion: { type: "string", description: "Contenido en formato HTML rico (h2, p, strong, blockquote). Incluye las secciones: Idea Central, Introducción, Escritura y Explicación." },
+            aplicacion: { type: "string", description: "Contenido HTML rico con la sección 'Action Points' usando ul y li." },
+            prompt_imagen: { type: "string", description: "Crea un prompt en inglés muy detallado y poético para generar una imagen AI sobre este devocional. Ej: cinematic shot, dramatic lighting..." }
           }
         }
       });
-      if (res.status === "success" && res.output) {
+      if (res) {
+        let generatedImageUrl = "";
+        try {
+          if (res.prompt_imagen) {
+            const imgRes = await base44.integrations.Core.GenerateImage({ prompt: res.prompt_imagen });
+            if (imgRes && imgRes.url) generatedImageUrl = imgRes.url;
+          }
+        } catch (e) {
+          console.error("Error generando imagen", e);
+        }
+        
         setFormData(prev => ({
           ...prev,
-          title: res.output.title || prev.title,
-          subtitulo: res.output.subtitulo || prev.subtitulo,
-          dia: res.output.dia || prev.dia,
-          versiculo: res.output.versiculo || prev.versiculo,
-          reflexion: res.output.reflexion || prev.reflexion,
-          aplicacion: res.output.aplicacion || prev.aplicacion
+          title: res.title || prev.title,
+          subtitulo: res.subtitulo || prev.subtitulo,
+          dia: res.dia || prev.dia,
+          versiculo: res.versiculo || prev.versiculo,
+          reflexion: res.reflexion || prev.reflexion,
+          aplicacion: res.aplicacion || prev.aplicacion,
+          image_url: generatedImageUrl || prev.image_url
         }));
-        alert("Contenido interactivo generado con éxito.");
+        alert("Contenido interactivo y arte generado con éxito.");
       } else {
         alert("No se pudo extraer el contenido del documento.");
       }

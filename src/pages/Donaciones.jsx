@@ -107,8 +107,8 @@ export default function Donaciones() {
                   <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b97d02512_uuid873CAAE0-C908-4CAA-8513-11EA4C50DBF9code001library1type1mode1loctruecaptrue.jpeg" alt="Mercantile Bank" className="w-[80%] h-[80%] object-contain" />
                 </a>
                 
-                <a href="https://give.tithe.ly/?formId=cad441dc-fe65-4b80-a519-3404ff3a70ec" target="_blank" rel="noopener noreferrer" className="relative h-28 bg-[#1A2530] rounded-3xl overflow-hidden hover:scale-[1.03] hover:shadow-[0_12px_40px_rgba(209,171,92,0.2)] transition-all duration-300 flex items-center justify-center group border border-[rgba(209,171,92,0.2)]">
-                  <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/c4a13389b_uuid9DB66BB1-2E32-4F56-8CAA-C780AFD4164Acode001library1type1mode1loctruecaptrue.jpg" alt="Tithe.ly" className="w-[65%] h-[65%] object-contain" />
+                <a href="https://give.tithe.ly/?formId=cad441dc-fe65-4b80-a519-3404ff3a70ec" target="_blank" rel="noopener noreferrer" className="relative h-28 bg-white rounded-3xl overflow-hidden hover:scale-[1.03] hover:shadow-[0_12px_40px_rgba(209,171,92,0.2)] transition-all duration-300 flex items-center justify-center group border border-[rgba(209,171,92,0.2)]">
+                  <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/35c56281b_Image7.jpeg" alt="Tithe.ly" className="w-[80%] h-[80%] object-contain mix-blend-multiply" />
                 </a>
 
                 <a href="https://cash.app/$NDFMUCDH" target="_blank" rel="noopener noreferrer" className="relative h-28 bg-white rounded-3xl overflow-hidden hover:scale-[1.03] hover:shadow-[0_12px_40px_rgba(209,171,92,0.2)] transition-all duration-300 flex items-center justify-center group border border-[rgba(209,171,92,0.2)]">

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { Home, MapPin, UserPlus, CheckCircle, Navigation, Users, Mail, Check } from "lucide-react";
+import { Home, MapPin, UserPlus, CheckCircle, Navigation, Users, Mail, Check, X } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
@@ -33,6 +33,8 @@ export default function CasasDeVida() {
   const [visitorName, setVisitorName] = useState("");
   const [visitors, setVisitors] = useState([]);
   const [generatingReport, setGeneratingReport] = useState(false);
+  const [showAdminForm, setShowAdminForm] = useState(false);
+  const [adminForm, setAdminForm] = useState({ name: "", leader: "", day: "Jueves", time: "19:00", zone: "", address: "", lat: "", lng: "" });
 
   const loadData = async () => {
     try {
@@ -117,6 +119,30 @@ export default function CasasDeVida() {
     setGeneratingReport(false);
   };
 
+  const handleAddCasa = async () => {
+    if (!adminForm.name || !adminForm.zone) return;
+    try {
+      const lat = parseFloat(adminForm.lat) || 42.7325 + (Math.random() - 0.5) * 2;
+      const lng = parseFloat(adminForm.lng) || -84.5555 + (Math.random() - 0.5) * 2;
+      
+      const c = await base44.entities.CasaDeVida.create({
+         name: adminForm.name,
+         leader: adminForm.leader || "Pendiente",
+         day: adminForm.day,
+         time: adminForm.time,
+         zone: adminForm.zone,
+         address: adminForm.address,
+         lat,
+         lng,
+         members_count: 0
+      });
+      setCasas([c, ...casas]);
+      setShowAdminForm(false);
+      setAdminForm({ name: "", leader: "", day: "Jueves", time: "19:00", zone: "", address: "", lat: "", lng: "" });
+      alert("Casa de Vida añadida correctamente al mapa.");
+    } catch(e) { alert("Error añadiendo casa"); }
+  };
+
   const handleSendBroadcast = async () => {
     if(!broadcastMsg.trim()) return;
     const members = solicitudes.filter(s => s.casa_id === showManageForm.id && s.status === 'aprobada');
@@ -185,8 +211,15 @@ export default function CasasDeVida() {
           </div>
 
           {/* List Section */}
-          <div className="lg:col-span-5 space-y-4 max-h-[500px] overflow-y-auto custom-scrollbar pr-2">
-            <h3 className="font-serif font-bold text-white text-[20px] mb-4 sticky top-0 bg-ndfm-dark z-10 pb-2">Directorio de Casas</h3>
+          <div className="lg:col-span-5 space-y-4 max-h-[500px] overflow-y-auto custom-scrollbar pr-2 relative">
+            <div className="sticky top-0 bg-ndfm-dark z-10 pb-2 flex items-center justify-between">
+              <h3 className="font-serif font-bold text-white text-[20px]">Directorio de Casas</h3>
+              {isLeader && (
+                <button onClick={() => setShowAdminForm(true)} className="bg-white/10 hover:bg-ndfm-gold hover:text-ndfm-dark text-white px-4 py-2 rounded-full font-sans font-bold text-[11px] transition-colors shadow-lg">
+                  Añadir Casa
+                </button>
+              )}
+            </div>
             {loading ? (
               <div className="flex justify-center p-8"><div className="w-6 h-6 border-2 border-ndfm-gold border-t-transparent rounded-full animate-spin" /></div>
             ) : casas.length === 0 ? (
@@ -257,6 +290,47 @@ export default function CasasDeVida() {
               <input value={phone} onChange={e => setPhone(e.target.value)} placeholder="Tu número de teléfono *" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
               <button onClick={handleJoin} disabled={joining || !phone} className="w-full py-3 mt-2 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40">
                 {joining ? "Enviando..." : "Enviar Solicitud"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showAdminForm && (
+        <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setShowAdminForm(false)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[500px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="font-serif font-bold text-white text-[20px]">Añadir Nueva Casa de Vida</h3>
+              <button onClick={() => setShowAdminForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button>
+            </div>
+            
+            <div className="space-y-4">
+              <input value={adminForm.name} onChange={e => setAdminForm({...adminForm, name: e.target.value})} placeholder="Nombre del Grupo *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+              <input value={adminForm.leader} onChange={e => setAdminForm({...adminForm, leader: e.target.value})} placeholder="Líder a cargo" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+              
+              <div className="grid grid-cols-2 gap-3">
+                <select value={adminForm.day} onChange={e => setAdminForm({...adminForm, day: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold">
+                  <option value="Lunes">Lunes</option>
+                  <option value="Martes">Martes</option>
+                  <option value="Miércoles">Miércoles</option>
+                  <option value="Jueves">Jueves</option>
+                  <option value="Viernes">Viernes</option>
+                  <option value="Sábado">Sábado</option>
+                  <option value="Domingo">Domingo</option>
+                </select>
+                <input type="time" value={adminForm.time} onChange={e => setAdminForm({...adminForm, time: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+              </div>
+              
+              <input value={adminForm.zone} onChange={e => setAdminForm({...adminForm, zone: e.target.value})} placeholder="Zona / Ciudad *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+              <input value={adminForm.address} onChange={e => setAdminForm({...adminForm, address: e.target.value})} placeholder="Dirección referencial" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+              
+              <div className="grid grid-cols-2 gap-3">
+                <input type="number" step="0.0001" value={adminForm.lat} onChange={e => setAdminForm({...adminForm, lat: e.target.value})} placeholder="Latitud (Ej: 42.7325)" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+                <input type="number" step="0.0001" value={adminForm.lng} onChange={e => setAdminForm({...adminForm, lng: e.target.value})} placeholder="Longitud (Ej: -84.5555)" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+              </div>
+
+              <button onClick={handleAddCasa} disabled={!adminForm.name || !adminForm.zone} className="w-full py-4 mt-4 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] rounded-xl hover:bg-ndfm-gold-light disabled:opacity-40 transition-colors">
+                Publicar Casa en Mapa
               </button>
             </div>
           </div>

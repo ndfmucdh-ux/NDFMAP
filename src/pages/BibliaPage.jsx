@@ -43,26 +43,64 @@ export default function BibliaPage() {
   const [showChapters, setShowChapters] = useState(false);
   const [showVersesSelector, setShowVersesSelector] = useState(false);
   
-  const [highlighted, setHighlighted] = useState([]);
+  const [highlighted, setHighlighted] = useState({});
   const [copied, setCopied] = useState(null);
+  
+  // Multi-verse copy state
+  const [showCopyMenu, setShowCopyMenu] = useState(null);
+  const [copyEndVerse, setCopyEndVerse] = useState(null);
 
   const verseRefs = useRef({});
 
   useEffect(() => {
-    const saved = localStorage.getItem("ndfm_bible_highlights");
-    if (saved) setHighlighted(JSON.parse(saved));
+    const loadHighlights = async () => {
+      try {
+        const me = await base44.auth.me();
+        if (me && me.bible_highlights) {
+          setHighlighted(JSON.parse(me.bible_highlights));
+        } else {
+          const saved = localStorage.getItem("ndfm_bible_highlights");
+          if (saved) setHighlighted(JSON.parse(saved));
+        }
+      } catch(e) {}
+    };
+    loadHighlights();
   }, []);
 
-  const saveHighlight = (id) => {
-    const isHigh = highlighted.includes(id);
-    const newH = isHigh ? highlighted.filter(h => h !== id) : [...highlighted, id];
+  const saveHighlight = async (id, color = "yellow") => {
+    const newH = { ...highlighted };
+    if (newH[id] && newH[id] === color) {
+      delete newH[id];
+    } else {
+      newH[id] = color;
+    }
     setHighlighted(newH);
-    localStorage.setItem("ndfm_bible_highlights", JSON.stringify(newH));
+    try {
+      const me = await base44.auth.me();
+      if (me) {
+        await base44.auth.updateMe({ bible_highlights: JSON.stringify(newH) });
+      } else {
+        localStorage.setItem("ndfm_bible_highlights", JSON.stringify(newH));
+      }
+    } catch(e) {}
   };
 
-  const handleCopy = (verse) => {
-    navigator.clipboard.writeText(`"${verse.text}" - ${book.name} ${chapter}:${verse.verse} (${version})`);
-    setCopied(verse.verse);
+  const handleCopyMultiple = (startVerseObj, endVerseNum) => {
+    const vStart = parseInt(startVerseObj.verse);
+    const vEnd = parseInt(endVerseNum);
+    if (isNaN(vStart) || isNaN(vEnd)) return;
+    
+    const minV = Math.min(vStart, vEnd);
+    const maxV = Math.max(vStart, vEnd);
+    
+    const versesToCopy = verses.filter(v => parseInt(v.verse) >= minV && parseInt(v.verse) <= maxV);
+    const textToCopy = versesToCopy.map(v => `${v.verse} ${v.text}`).join("\n");
+    const reference = `${book.name} ${chapter}:${minV}${minV !== maxV ? `-${maxV}` : ""} (${version})`;
+    
+    navigator.clipboard.writeText(`"${textToCopy}"\n— ${reference}`);
+    setCopied(startVerseObj.verse);
+    setShowCopyMenu(null);
+    setCopyEndVerse(null);
     setTimeout(() => setCopied(null), 2000);
   };
 
@@ -264,40 +302,76 @@ export default function BibliaPage() {
                 <div className="max-w-[800px] mx-auto space-y-0">
                   {verses.map((v) => {
                     const id = `${version}-${book.id}-${chapter}-${v.verse}`;
-                    const isHigh = highlighted.includes(id);
+                    const hlColor = highlighted[id];
+                    const isHigh = !!hlColor;
+                    
+                    const colorStyles = {
+                      yellow: 'bg-[#FEF9E6] border-[#F5E0AD] text-[#5C4A26]',
+                      pink: 'bg-pink-50 border-pink-200 text-pink-900',
+                      green: 'bg-green-50 border-green-200 text-green-900',
+                      blue: 'bg-blue-50 border-blue-200 text-blue-900',
+                    };
+                    
+                    const currentStyle = isHigh ? colorStyles[hlColor] : 'hover:bg-[#F9F7F2] border-transparent text-[#4A4641]';
                     
                     return (
                       <motion.div 
                         layout
                         key={v.verse}
                         ref={el => verseRefs.current[v.verse] = el}
-                        className={`relative group rounded-xl p-2 md:px-4 transition-all duration-300 ${isHigh ? 'bg-[#FEF9E6] border border-[#F5E0AD]' : 'hover:bg-[#F9F7F2] border border-transparent'}`}
+                        className={`relative group rounded-xl p-2 md:px-4 transition-all duration-300 border ${currentStyle}`}
                       >
                         <div className="flex gap-3 md:gap-4 items-start">
-                          <span className={`font-sans font-bold text-[12px] pt-[3px] md:pt-1 w-5 md:w-6 text-right shrink-0 ${isHigh ? 'text-[#A6801C]' : 'text-[#A09B92]'}`}>
+                          <span className={`font-sans font-bold text-[12px] pt-[3px] md:pt-1 w-5 md:w-6 text-right shrink-0 ${isHigh ? '' : 'text-[#A09B92]'}`}>
                             {v.verse}
                           </span>
-                          <p className={`font-serif text-[17px] md:text-[20px] leading-relaxed flex-1 ${isHigh ? 'text-[#5C4A26] font-medium' : 'text-[#4A4641]'}`}>
+                          <p className={`font-serif text-[17px] md:text-[20px] leading-relaxed flex-1 ${isHigh ? 'font-medium' : ''}`}>
                             {v.text}
                           </p>
                         </div>
 
                         {/* Interactive Floating Menu */}
-                        <div className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white shadow-lg rounded-full px-2 py-1 border border-[#E0D6C2]">
-                          <button 
-                            onClick={() => saveHighlight(id)}
-                            className={`p-2 rounded-full transition-colors ${isHigh ? 'text-[#D1AB5C] bg-[#FEF9E6]' : 'text-[#A09B92] hover:bg-[#F5F0E6] hover:text-[#A6801C]'}`}
-                            title="Resaltar"
-                          >
-                            <Highlighter size={16} />
-                          </button>
-                          <button 
-                            onClick={() => handleCopy(v)}
-                            className="p-2 rounded-full text-[#A09B92] hover:bg-[#F5F0E6] hover:text-[#A6801C] transition-colors"
-                            title="Copiar"
-                          >
-                            {copied === v.verse ? <CheckCircle2 size={16} className="text-green-500" /> : <Copy size={16} />}
-                          </button>
+                        <div className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white shadow-lg rounded-full px-2 py-1 border border-[#E0D6C2] z-10">
+                          <div className="group/colors relative flex items-center">
+                            <button 
+                              onClick={() => saveHighlight(id, "yellow")}
+                              className={`p-2 rounded-full transition-colors text-[#A09B92] hover:bg-[#F5F0E6] hover:text-[#A6801C]`}
+                              title="Resaltar"
+                            >
+                              <Highlighter size={16} />
+                            </button>
+                            <div className="absolute bottom-full right-0 mb-2 hidden group-hover/colors:flex gap-1 bg-white p-2 rounded-full shadow-xl border border-gray-100">
+                              <button onClick={() => saveHighlight(id, "yellow")} className="w-5 h-5 rounded-full bg-yellow-300 hover:scale-110 transition-transform" />
+                              <button onClick={() => saveHighlight(id, "pink")} className="w-5 h-5 rounded-full bg-pink-300 hover:scale-110 transition-transform" />
+                              <button onClick={() => saveHighlight(id, "green")} className="w-5 h-5 rounded-full bg-green-300 hover:scale-110 transition-transform" />
+                              <button onClick={() => saveHighlight(id, "blue")} className="w-5 h-5 rounded-full bg-blue-300 hover:scale-110 transition-transform" />
+                            </div>
+                          </div>
+                          
+                          <div className="relative">
+                            <button 
+                              onClick={() => setShowCopyMenu(showCopyMenu === v.verse ? null : v.verse)}
+                              className="p-2 rounded-full text-[#A09B92] hover:bg-[#F5F0E6] hover:text-[#A6801C] transition-colors"
+                              title="Copiar"
+                            >
+                              {copied === v.verse ? <CheckCircle2 size={16} className="text-green-500" /> : <Copy size={16} />}
+                            </button>
+                            {showCopyMenu === v.verse && (
+                              <div className="absolute top-full right-0 mt-2 bg-white rounded-xl shadow-2xl border border-gray-200 p-3 min-w-[200px] z-50">
+                                <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Copiar Versículos</p>
+                                <button onClick={() => handleCopyMultiple(v, v.verse)} className="w-full text-left px-3 py-2 text-[13px] font-sans text-gray-700 hover:bg-gray-50 rounded-lg transition-colors">
+                                  Solo el versículo {v.verse}
+                                </button>
+                                <div className="mt-2 pt-2 border-t border-gray-100">
+                                  <p className="text-[11px] text-gray-400 mb-2">Copiar desde el {v.verse} hasta:</p>
+                                  <div className="flex gap-2">
+                                    <input type="number" min={v.verse} max={verses.length} value={copyEndVerse || ''} onChange={e => setCopyEndVerse(e.target.value)} placeholder="Versículo" className="flex-1 px-2 py-1 text-[13px] border rounded" />
+                                    <button onClick={() => handleCopyMultiple(v, copyEndVerse)} disabled={!copyEndVerse} className="bg-ndfm-gold text-white px-3 py-1 rounded font-bold text-[12px] disabled:opacity-50">OK</button>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+                          </div>
                         </div>
                       </motion.div>
                     );

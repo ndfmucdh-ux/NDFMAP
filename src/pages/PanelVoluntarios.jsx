@@ -14,15 +14,30 @@ export default function PanelVoluntarios() {
   const [turnos, setTurnos] = useState([]);
   const [disponibles, setDisponibles] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState("mis_turnos"); // mis_turnos, disponibles, admin
+  
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialTab = urlParams.get('team') ? 'directorio' : 'mis_turnos';
+  const [activeTab, setActiveTab] = useState(initialTab);
+  const [selectedTeam, setSelectedTeam] = useState(urlParams.get('team') || "Ujieres");
   
   // Admin form
   const [formAdmin, setFormAdmin] = useState({ area: "Ujieres", date: "", time: "", cantidad: 1 });
+  
+  // Directory state
+  const [teamMembers, setTeamMembers] = useState([]);
+  const [showMemberForm, setShowMemberForm] = useState(false);
+  const [memberForm, setMemberForm] = useState({ name: "", role: "", email: "", phone: "", image_url: "", team: selectedTeam });
 
   const loadData = async () => {
     if (!user) { setLoading(false); return; }
     try {
-      const allTurnos = await base44.entities.TurnoVoluntario.list("-date", 100);
+      const [allTurnos, directory] = await Promise.all([
+        base44.entities.TurnoVoluntario.list("-date", 100),
+        base44.entities.User.list() // Auto sync with users who have a role or just creating a separate entity? 
+        // Actually, let's use the users list, but we need specific team assignments. 
+        // Let's create a custom 'EquipoVoluntario' entity or just filter users. 
+        // For now, I'll assume we filter users by custom attributes if we had them. Let's use a specific entity to be robust.
+      ]);
       setTurnos(allTurnos.filter(t => t.voluntario_email === user.email));
       setDisponibles(allTurnos.filter(t => t.status === "disponible" && t.voluntario_email !== user.email));
     } catch(e) {}
@@ -30,6 +45,37 @@ export default function PanelVoluntarios() {
   };
 
   useEffect(() => { loadData(); }, [user]);
+  
+  useEffect(() => {
+    // Auto sync directory data for selected team
+    const loadDirectory = async () => {
+      try {
+         const members = await base44.entities.EquipoMiembro.filter({ team: selectedTeam });
+         setTeamMembers(members);
+      } catch(e) {}
+    };
+    if (activeTab === 'directorio') loadDirectory();
+  }, [activeTab, selectedTeam]);
+
+  const handleAddMember = async () => {
+    if (!memberForm.name) return;
+    try {
+      const newMember = await base44.entities.EquipoMiembro.create({
+        team: selectedTeam,
+        full_name: memberForm.name,
+        role: memberForm.role || "Voluntario",
+        email: memberForm.email,
+        phone: memberForm.phone,
+        avatar_url: memberForm.image_url
+      });
+      setTeamMembers([...teamMembers, newMember]);
+      setShowMemberForm(false);
+      setMemberForm({ name: "", role: "", email: "", phone: "", image_url: "", team: selectedTeam });
+      alert('Miembro añadido y sincronizado con la base de datos.');
+    } catch(e) {
+      alert('Error añadiendo miembro.');
+    }
+  };
 
   const confirmarTurno = async (id) => {
     const updated = await base44.entities.TurnoVoluntario.update(id, { status: "confirmado" });
@@ -106,6 +152,9 @@ export default function PanelVoluntarios() {
           </button>
           <button onClick={() => setActiveTab("disponibles")} className={`px-6 py-2.5 rounded-full font-sans text-[13px] font-bold transition-all ${activeTab === "disponibles" ? "bg-ndfm-gold text-ndfm-dark" : "bg-white/5 text-white/60 hover:text-white"}`}>
             Turnos Disponibles <span className="ml-2 bg-ndfm-gold-deep/30 px-2 py-0.5 rounded-full">{disponibles.length}</span>
+          </button>
+          <button onClick={() => setActiveTab("directorio")} className={`px-6 py-2.5 rounded-full font-sans text-[13px] font-bold transition-all ${activeTab === "directorio" ? "bg-ndfm-gold text-ndfm-dark" : "bg-white/5 text-white/60 hover:text-white"}`}>
+            Directorio de Equipos
           </button>
           {isAdmin && (
             <button onClick={() => setActiveTab("admin")} className={`ml-auto px-6 py-2.5 rounded-full font-sans text-[13px] font-bold transition-all ${activeTab === "admin" ? "bg-white text-ndfm-dark" : "bg-white/10 text-white/80 hover:text-white"}`}>
@@ -234,6 +283,66 @@ export default function PanelVoluntarios() {
                       </button>
                     </div>
                   ))
+                )}
+              </div>
+            ) : activeTab === "directorio" ? (
+              <div className="space-y-6">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                  <div>
+                    <h2 className="font-serif font-bold text-white text-[24px]">Directorio: {selectedTeam}</h2>
+                    <p className="font-sans text-[13px] text-white/50 mt-1">Conoce a los miembros y líderes de este ministerio.</p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <select value={selectedTeam} onChange={e => setSelectedTeam(e.target.value)} className="px-4 py-2 bg-black/30 border border-white/10 rounded-full text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold">
+                      {AREAS.map(a => <option key={a} value={a}>{a}</option>)}
+                    </select>
+                    {isAdmin && (
+                      <button onClick={() => setShowMemberForm(true)} className="bg-white/10 hover:bg-white/20 text-white p-2 rounded-full transition-colors"><Plus size={18}/></button>
+                    )}
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {teamMembers.map((m, i) => (
+                    <div key={i} className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl p-5 flex items-center gap-4 hover:border-[rgba(209,171,92,0.4)] transition-colors group">
+                      <div className="w-14 h-14 rounded-full bg-ndfm-gold/20 overflow-hidden shrink-0 border-2 border-ndfm-gold/30">
+                        {m.avatar_url ? <img src={m.avatar_url} className="w-full h-full object-cover" alt={m.full_name} /> : <div className="w-full h-full flex items-center justify-center font-bold text-ndfm-gold">{m.full_name?.charAt(0) || 'M'}</div>}
+                      </div>
+                      <div>
+                        <h4 className="font-serif font-bold text-white text-[16px] leading-tight group-hover:text-ndfm-gold transition-colors">{m.full_name}</h4>
+                        <p className="font-sans text-[11px] text-ndfm-gold uppercase tracking-wider mb-1">{m.role === 'admin' ? 'Líder' : 'Voluntario'}</p>
+                        <p className="font-sans text-[12px] text-white/50">{m.email}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {showMemberForm && (
+                  <div className="bg-black/20 p-6 rounded-2xl border border-white/10 mt-6">
+                    <h4 className="font-serif font-bold text-white text-[18px] mb-4">Añadir Miembro a {selectedTeam}</h4>
+                    <div className="grid grid-cols-2 gap-4 mb-4">
+                      <input value={memberForm.name} onChange={e => setMemberForm({...memberForm, name: e.target.value})} placeholder="Nombre completo" className="w-full px-4 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+                      <input value={memberForm.role} onChange={e => setMemberForm({...memberForm, role: e.target.value})} placeholder="Rol (Ej: Coordinador, Apoyo)" className="w-full px-4 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+                      <input value={memberForm.email} onChange={e => setMemberForm({...memberForm, email: e.target.value})} placeholder="Email" className="w-full px-4 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+                      <input value={memberForm.phone} onChange={e => setMemberForm({...memberForm, phone: e.target.value})} placeholder="Teléfono" className="w-full px-4 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+                      
+                      <div className="col-span-2">
+                        <label className="block text-[11px] text-white/50 mb-2">Foto de Perfil (Opcional)</label>
+                        <input type="file" accept="image/*" onChange={async (e) => {
+                          const file = e.target.files[0];
+                          if (!file) return;
+                          try {
+                            const { file_url } = await base44.integrations.Core.UploadFile({ file });
+                            setMemberForm({...memberForm, image_url: file_url});
+                          } catch(err) { alert("Error subiendo imagen"); }
+                        }} className="w-full text-[12px] text-white/70 file:mr-4 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-[11px] file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold cursor-pointer" />
+                      </div>
+                    </div>
+                    <div className="flex gap-3">
+                      <button onClick={() => setShowMemberForm(false)} className="flex-1 py-3 bg-white/10 text-white font-bold rounded-xl text-[13px]">Cancelar</button>
+                      <button onClick={handleAddMember} className="flex-1 py-3 bg-ndfm-gold text-ndfm-dark font-bold rounded-xl text-[13px]">Guardar y Sincronizar</button>
+                    </div>
+                  </div>
                 )}
               </div>
             ) : isAdmin ? (

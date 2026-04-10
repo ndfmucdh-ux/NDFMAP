@@ -27,7 +27,7 @@ export default function Footer() {
             <div>
               <p className="font-sans font-black text-ndfm-gold tracking-[3px] text-[14px]">NDFM</p>
               <p className="font-serif text-white/50 text-[12px]">Nación de Fe Michigan</p>
-              <p className="font-sans text-white/30 text-[10px] tracking-wider">UCDH — Universidad Cristiana de Habla Hispana</p>
+              <p className="font-sans text-white/30 text-[10px] tracking-wider">UCDH — Casa Apostólica de Avivamiento</p>
             </div>
           </div>
           <nav className="flex flex-wrap gap-x-6 gap-y-3">

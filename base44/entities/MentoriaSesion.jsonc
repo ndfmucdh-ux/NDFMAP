@@ -1,0 +1,19 @@
+{
+  "name": "MentoriaSesion",
+  "type": "object",
+  "properties": {
+    "solicitud_id": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "solicitud_id",
+    "date"
+  ]
+}

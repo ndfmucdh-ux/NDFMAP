@@ -18,6 +18,10 @@ export default function Mentoria() {
   const [activeChat, setActiveChat] = useState(null);
   const [messages, setMessages] = useState([]);
   const [chatInput, setChatInput] = useState("");
+  const [sessions, setSessions] = useState([]);
+  const [showSessionForm, setShowSessionForm] = useState(false);
+  const [sessionData, setSessionData] = useState({ date: "", notes: "" });
+  const [activeTab, setActiveTab] = useState("chat");
 
   const areas = ["Crecimiento Espiritual", "Matrimonio", "Finanzas Bíblicas", "Liderazgo", "Jóvenes"];
 
@@ -35,10 +39,31 @@ export default function Mentoria() {
 
   const loadChat = async (solicitud) => {
     setActiveChat(solicitud);
+    setActiveTab("chat");
     try {
-      const msgs = await base44.entities.MensajeChat.filter({ canal: `mentoria_${solicitud.id}` }, "-created_date", 50);
+      const [msgs, sess] = await Promise.all([
+        base44.entities.MensajeChat.filter({ canal: `mentoria_${solicitud.id}` }, "-created_date", 50),
+        base44.entities.MentoriaSesion.filter({ solicitud_id: solicitud.id }, "-date", 50)
+      ]);
       setMessages(msgs.reverse());
+      setSessions(sess);
     } catch(e) {}
+  };
+
+  const handleAddSession = async () => {
+    if (!sessionData.date || !activeChat) return;
+    try {
+      const newSess = await base44.entities.MentoriaSesion.create({
+        solicitud_id: activeChat.id,
+        date: sessionData.date,
+        notes: sessionData.notes
+      });
+      setSessions([newSess, ...sessions]);
+      setSessionData({ date: "", notes: "" });
+      setShowSessionForm(false);
+    } catch(e) {
+      alert("Error guardando la sesión.");
+    }
   };
 
   const handleSendMsg = async () => {
@@ -178,7 +203,7 @@ export default function Mentoria() {
                       
                       {s.status === 'activa' && (
                          <button onClick={() => loadChat(s)} className="flex items-center gap-1 font-sans text-[11px] font-bold text-white/50 hover:text-white border border-white/20 px-3 py-1.5 rounded-full transition-colors">
-                           <MessageCircle size={12}/> Abrir Chat
+                           <MessageCircle size={12}/> Abrir Espacio
                          </button>
                       )}
                     </div>
@@ -188,13 +213,13 @@ export default function Mentoria() {
             </div>
           </div>
 
-          {/* Right Panel: Chat */}
+          {/* Right Panel: Chat / Sessions */}
           <div className="bg-ndfm-surface border border-white/10 rounded-3xl overflow-hidden flex flex-col relative shadow-2xl h-[600px] md:h-[700px] lg:h-auto">
             {activeChat ? (
               <>
                 <div className="p-6 border-b border-white/10 bg-black/20 flex items-center justify-between shrink-0">
                   <div>
-                    <h2 className="font-serif font-bold text-white text-[18px]">Chat de Mentoría</h2>
+                    <h2 className="font-serif font-bold text-white text-[18px]">Espacio de Mentoría</h2>
                     <p className="font-sans text-[12px] text-ndfm-gold mt-1">Mentor: {activeChat.mentor_name} | Aprendiz: {activeChat.user_name}</p>
                   </div>
                   <button onClick={() => setActiveChat(null)} className="p-2 bg-white/5 rounded-full text-white/50 hover:text-white hover:bg-white/10 transition-colors">
@@ -202,7 +227,14 @@ export default function Mentoria() {
                   </button>
                 </div>
                 
-                <div className="flex-1 p-6 overflow-y-auto space-y-4 custom-scrollbar bg-gradient-to-b from-transparent to-black/10">
+                <div className="flex border-b border-white/5 shrink-0 bg-black/10">
+                  <button onClick={() => setActiveTab('chat')} className={`flex-1 py-3 text-[12px] font-bold font-sans transition-colors ${activeTab === 'chat' ? 'text-ndfm-gold border-b-2 border-ndfm-gold' : 'text-white/40 hover:text-white'}`}>Chat Privado</button>
+                  <button onClick={() => setActiveTab('sessions')} className={`flex-1 py-3 text-[12px] font-bold font-sans transition-colors ${activeTab === 'sessions' ? 'text-ndfm-gold border-b-2 border-ndfm-gold' : 'text-white/40 hover:text-white'}`}>Seguimiento</button>
+                </div>
+
+                {activeTab === 'chat' ? (
+                  <>
+                    <div className="flex-1 p-6 overflow-y-auto space-y-4 custom-scrollbar bg-gradient-to-b from-transparent to-black/10">
                   {messages.length === 0 ? (
                     <p className="text-white/30 text-[13px] text-center mt-10">Envía el primer mensaje para comenzar la mentoría.</p>
                   ) : (
@@ -228,6 +260,39 @@ export default function Mentoria() {
                     </button>
                   </div>
                 </div>
+                  </>
+                ) : (
+                  <div className="flex-1 p-6 overflow-y-auto space-y-4 custom-scrollbar bg-gradient-to-b from-transparent to-black/10">
+                    <div className="flex justify-between items-center mb-4">
+                      <h3 className="font-serif font-bold text-white">Sesiones de Mentoría</h3>
+                      {(isAdmin || user.email === activeChat.mentor_email) && (
+                        <button onClick={() => setShowSessionForm(!showSessionForm)} className="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full font-sans text-[11px] font-bold transition-colors">Registrar Sesión</button>
+                      )}
+                    </div>
+
+                    {showSessionForm && (
+                      <div className="bg-black/30 p-4 rounded-xl border border-ndfm-gold/30 mb-6">
+                        <input type="date" value={sessionData.date} onChange={e => setSessionData({...sessionData, date: e.target.value})} className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white font-sans text-[12px] mb-3 focus:outline-none focus:border-ndfm-gold" />
+                        <textarea value={sessionData.notes} onChange={e => setSessionData({...sessionData, notes: e.target.value})} placeholder="Notas y progreso de la sesión..." rows="3" className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white font-sans text-[12px] mb-3 focus:outline-none focus:border-ndfm-gold resize-none" />
+                        <div className="flex justify-end gap-2">
+                          <button onClick={() => setShowSessionForm(false)} className="text-white/50 text-[11px] hover:text-white px-3 py-2">Cancelar</button>
+                          <button onClick={handleAddSession} disabled={!sessionData.date} className="bg-ndfm-gold text-ndfm-dark px-4 py-2 rounded-lg font-bold text-[11px]">Guardar</button>
+                        </div>
+                      </div>
+                    )}
+
+                    {sessions.length === 0 ? (
+                      <p className="text-white/30 text-[13px] text-center mt-10">No hay sesiones registradas.</p>
+                    ) : (
+                      sessions.map(sess => (
+                        <div key={sess.id} className="bg-white/5 border border-white/10 p-4 rounded-xl">
+                          <p className="font-sans font-bold text-ndfm-gold text-[11px] mb-2">{new Date(sess.date).toLocaleDateString()}</p>
+                          <p className="font-serif text-[14px] text-white/80 leading-relaxed">{sess.notes}</p>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                )}
               </>
             ) : (
               <div className="flex-1 flex flex-col items-center justify-center p-10 text-center opacity-50">

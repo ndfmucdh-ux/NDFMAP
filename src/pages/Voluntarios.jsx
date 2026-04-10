@@ -4,15 +4,18 @@ import BackButton from "../components/BackButton";
 import { Heart, Music, Users, Camera, Home, Shield, Award } from "lucide-react";
 
 const AREAS = [
-  { title: "Adoración", desc: "Músicos, cantantes y técnicos de sonido.", icon: Music, color: "text-purple-400", bg: "bg-purple-400/10" },
-  { title: "Ujieres y Hospitalidad", desc: "El primer rostro que da la bienvenida a NDFM.", icon: Users, color: "text-blue-400", bg: "bg-blue-400/10" },
-  { title: "SuperKids", desc: "Maestros y auxiliares del ministerio infantil.", icon: Heart, color: "text-rose-400", bg: "bg-rose-400/10" },
-  { title: "Transmisión y Medios", desc: "Cámara, streaming, pantallas y redes sociales.", icon: Camera, color: "text-emerald-400", bg: "bg-emerald-400/10" },
-  { title: "Casas de Vida", desc: "Líderes y anfitriones de grupos pequeños.", icon: Home, color: "text-amber-400", bg: "bg-amber-400/10" },
-  { title: "Oración e Intercesión", desc: "Equipo de cobertura espiritual y respuesta a peticiones.", icon: Shield, color: "text-indigo-400", bg: "bg-indigo-400/10" },
+  { id: "adoracion", title: "Adoración", desc: "Músicos, cantantes y técnicos de sonido.", icon: Music, color: "text-purple-400", bg: "bg-purple-400/10" },
+  { id: "ujieres", title: "Ujieres y Hospitalidad", desc: "El primer rostro que da la bienvenida a NDFM.", icon: Users, color: "text-blue-400", bg: "bg-blue-400/10" },
+  { id: "superkids", title: "SuperKids", desc: "Maestros y auxiliares del ministerio infantil.", icon: Heart, color: "text-rose-400", bg: "bg-rose-400/10" },
+  { id: "transmision", title: "Transmisión y Medios", desc: "Cámara, streaming, pantallas y redes sociales.", icon: Camera, color: "text-emerald-400", bg: "bg-emerald-400/10" },
+  { id: "casas", title: "Casas de Vida", desc: "Líderes y anfitriones de grupos pequeños.", icon: Home, color: "text-amber-400", bg: "bg-amber-400/10" },
+  { id: "oracion", title: "Oración e Intercesión", desc: "Equipo de cobertura espiritual y respuesta a peticiones.", icon: Shield, color: "text-indigo-400", bg: "bg-indigo-400/10" },
 ];
 
+import { useNavigate } from "react-router-dom";
+
 export default function Voluntarios() {
+  const navigate = useNavigate();
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
@@ -42,12 +45,15 @@ export default function Voluntarios() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {AREAS.map((a, i) => (
-            <div key={a.title} className="bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-3xl p-8 hover:border-[rgba(209,171,92,0.4)] hover:shadow-[0_10px_30px_rgba(209,171,92,0.1)] transition-all duration-300 group">
-              <div className={`w-14 h-14 rounded-2xl ${a.bg} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
+            <div key={a.id} onClick={() => { navigate(`/panel-voluntarios?team=${a.title}`); window.scrollTo({top:0}); }} className="bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-3xl p-8 hover:border-[rgba(209,171,92,0.4)] hover:shadow-[0_10px_30px_rgba(209,171,92,0.1)] transition-all duration-300 group cursor-pointer relative overflow-hidden">
+              <div className={`absolute top-0 right-0 w-32 h-32 ${a.bg} rounded-full blur-[60px] opacity-0 group-hover:opacity-60 transition-opacity`} />
+              <div className={`w-14 h-14 rounded-2xl ${a.bg} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform relative z-10`}>
                 <a.icon size={24} className={a.color} />
               </div>
-              <h3 className="font-serif font-bold text-white text-[20px] mb-3">{a.title}</h3>
-              <p className="font-sans text-white/50 text-[14px] leading-relaxed">{a.desc}</p>
+              <h3 className="font-serif font-bold text-white text-[20px] mb-3 relative z-10 flex items-center justify-between">
+                {a.title} <span className="font-sans text-[12px] text-white/30 group-hover:text-ndfm-gold transition-colors">Directorio →</span>
+              </h3>
+              <p className="font-sans text-white/50 text-[14px] leading-relaxed relative z-10">{a.desc}</p>
             </div>
           ))}
         </div>

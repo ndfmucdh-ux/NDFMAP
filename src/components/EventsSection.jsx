@@ -67,13 +67,8 @@ export default function EventsSection() {
           })}
         </div>
         
-        <div className="text-center md:hidden mt-8">
-          <button onClick={() => { navigate("/calendario"); window.scrollTo({ top: 0 }); }} className="bg-ndfm-gold/10 border border-[rgba(209,171,92,0.3)] text-ndfm-gold font-sans font-bold text-[13px] px-8 py-3 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark transition-all w-full sm:w-auto">
-            Ver todos los eventos →
-          </button>
-        </div>
-        <div className="text-center hidden md:block mt-8">
-          <button onClick={() => { navigate("/calendario"); window.scrollTo({ top: 0 }); }} className="bg-ndfm-gold/10 border border-[rgba(209,171,92,0.3)] text-ndfm-gold font-sans font-bold text-[13px] px-8 py-3 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark transition-all">
+        <div className="text-center mt-8">
+          <button onClick={() => { navigate("/calendario"); window.scrollTo({ top: 0 }); }} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-8 py-3 rounded-full hover:bg-ndfm-gold-light transition-all shadow-[0_4px_14px_rgba(209,171,92,0.4)]">
             Ver todos los eventos →
           </button>
         </div>

@@ -20,7 +20,7 @@ export default function NotasPage() {
       [{ 'header': [1, 2, 3, false] }],
       ['bold', 'italic', 'underline', 'strike', 'blockquote'],
       [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-      ['link'],
+      ['link', 'image'],
       ['clean']
     ],
   };
@@ -29,7 +29,7 @@ export default function NotasPage() {
     'header',
     'bold', 'italic', 'underline', 'strike', 'blockquote',
     'list', 'bullet',
-    'link'
+    'link', 'image'
   ];
 
   const guardar = () => {
@@ -99,38 +99,39 @@ export default function NotasPage() {
           </div>
 
           {/* Editor */}
-          <div className="lg:col-span-8 bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl p-6 lg:p-10 flex flex-col h-[600px] shadow-2xl relative">
-            <div className="flex items-center justify-between gap-4 pb-4 border-b border-white/5">
-              <input value={titulo} onChange={e => setTitulo(e.target.value)} placeholder="Título de la revelación..." className="flex-1 font-serif font-black text-white text-[28px] lg:text-[36px] bg-transparent border-0 focus:outline-none placeholder:text-white/15" />
+          <div className="lg:col-span-8 bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl p-6 lg:p-10 flex flex-col h-[600px] shadow-[0_20px_60px_-15px_rgba(209,171,92,0.1)] relative">
+            <div className="flex items-center justify-between gap-4 pb-6 border-b border-white/5">
+              <input value={titulo} onChange={e => setTitulo(e.target.value)} placeholder="Título de tu revelación..." className="flex-1 font-serif font-black text-white text-[28px] lg:text-[40px] leading-tight bg-transparent border-0 focus:outline-none placeholder:text-white/10" />
               {activa !== null && (
                 <button onClick={() => {
                   const url = `${window.location.origin}/notas?compartir=${encodeURIComponent(titulo)}`;
                   setQrData({ url, title: titulo });
-                }} className="p-3 bg-white/5 hover:bg-ndfm-gold text-white hover:text-ndfm-dark rounded-full transition-colors" title="Compartir QR">
-                  <QrCode size={18} />
+                }} className="p-3 bg-ndfm-gold/10 text-ndfm-gold hover:bg-ndfm-gold hover:text-ndfm-dark rounded-full transition-all border border-ndfm-gold/30" title="Compartir QR">
+                  <QrCode size={20} />
                 </button>
               )}
             </div>
-            <div className="flex-1 flex flex-col mt-4 min-h-0 bg-white/5 rounded-2xl overflow-hidden border border-white/5 relative z-10">
+            <div className="flex-1 flex flex-col mt-6 min-h-0 bg-black/20 rounded-2xl overflow-hidden border border-white/5 relative z-10">
               <style dangerouslySetInnerHTML={{__html: `
-                .ql-toolbar { background: rgba(255,255,255,0.05); border: none !important; border-bottom: 1px solid rgba(255,255,255,0.05) !important; padding: 12px 16px !important; }
-                .ql-container { border: none !important; font-family: 'Playfair Display', serif !important; font-size: 16px !important; color: rgba(255,255,255,0.85); overflow-y: auto; }
-                .ql-editor { padding: 24px !important; min-height: 100%; line-height: 1.8; }
-                .ql-editor.ql-blank::before { color: rgba(255,255,255,0.2) !important; font-style: normal; }
-                .ql-stroke { stroke: rgba(255,255,255,0.6) !important; }
-                .ql-fill { fill: rgba(255,255,255,0.6) !important; }
-                .ql-picker { color: rgba(255,255,255,0.6) !important; }
+                .ql-toolbar { background: rgba(209,171,92,0.05); border: none !important; border-bottom: 1px solid rgba(255,255,255,0.05) !important; padding: 14px 20px !important; }
+                .ql-container { border: none !important; font-family: 'Playfair Display', serif !important; font-size: 17px !important; color: rgba(255,255,255,0.9); overflow-y: auto; }
+                .ql-editor { padding: 30px !important; min-height: 100%; line-height: 1.8; }
+                .ql-editor.ql-blank::before { color: rgba(255,255,255,0.15) !important; font-style: italic; }
+                .ql-stroke { stroke: rgba(255,255,255,0.7) !important; }
+                .ql-fill { fill: rgba(255,255,255,0.7) !important; }
+                .ql-picker { color: rgba(255,255,255,0.7) !important; }
                 button.ql-active .ql-stroke { stroke: #D1AB5C !important; }
                 button.ql-active .ql-fill { fill: #D1AB5C !important; }
-                .ql-editor h1, .ql-editor h2, .ql-editor h3 { font-family: 'Playfair Display', serif; font-weight: 800; color: #fff; margin-bottom: 16px; margin-top: 24px; }
-                .ql-editor p { margin-bottom: 12px; }
-                .ql-editor blockquote { border-left: 2px solid #D1AB5C; padding-left: 16px; font-style: italic; color: rgba(255,255,255,0.6); }
+                .ql-editor h1, .ql-editor h2, .ql-editor h3 { font-family: 'Playfair Display', serif; font-weight: 900; color: #D1AB5C; margin-bottom: 16px; margin-top: 24px; letter-spacing: -0.5px; }
+                .ql-editor p { margin-bottom: 14px; }
+                .ql-editor blockquote { border-left: 3px solid #D1AB5C; padding-left: 20px; font-style: italic; color: rgba(255,255,255,0.6); background: rgba(209,171,92,0.05); border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 16px 0; }
+                .ql-editor img { border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); max-width: 100%; margin: 16px 0; }
               `}} />
-              <ReactQuill theme="snow" value={texto} onChange={setTexto} placeholder="Comienza a escribir tus apuntes aquí..." modules={modules} formats={formats} className="h-full flex flex-col" />
+              <ReactQuill theme="snow" value={texto} onChange={setTexto} placeholder="Plasma aquí la Palabra de Dios y tus reflexiones..." modules={modules} formats={formats} className="h-full flex flex-col" />
             </div>
-            <div className="flex justify-end pt-6 mt-auto">
-              <button onClick={guardar} disabled={!titulo && (!texto || texto === '<p><br></p>')} className="flex items-center gap-2 bg-white text-ndfm-dark font-sans font-bold text-[14px] px-8 py-3.5 rounded-full shadow-lg hover:bg-gray-200 transition-all disabled:opacity-40">
-                <Save size={16} /> Guardar Nota
+            <div className="flex justify-end pt-6 mt-auto border-t border-white/5">
+              <button onClick={guardar} disabled={!titulo && (!texto || texto === '<p><br></p>')} className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-10 py-3.5 rounded-full shadow-[0_4px_20px_rgba(209,171,92,0.3)] hover:bg-ndfm-gold-light transition-all disabled:opacity-30 disabled:shadow-none">
+                <Save size={18} /> Guardar Nota
               </button>
             </div>
           </div>

@@ -1,0 +1,28 @@
+{
+  "name": "EquipoMiembro",
+  "type": "object",
+  "properties": {
+    "team": {
+      "type": "string"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "avatar_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "team",
+    "full_name"
+  ]
+}
