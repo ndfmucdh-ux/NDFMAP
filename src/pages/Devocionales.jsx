@@ -3,7 +3,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { BookOpen, Plus, X, Wand2, Bell, Search, Edit } from "lucide-react";
+import { BookOpen, Plus, X, Wand2, Bell, Search } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
@@ -312,23 +312,17 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
           ) : (
             <div className="space-y-6">
               {filteredDevos.map(d => (
-                <div key={d.id} className="relative group/card">
-                  {isAdmin && (
-                    <div className="absolute top-4 right-16 z-20 flex gap-2 opacity-0 group-hover/card:opacity-100 transition-opacity">
-                      <button onClick={() => handleEdit(d)} className="p-2 bg-white/80 rounded-full text-black hover:bg-white shadow-lg"><Edit size={14}/></button>
-                    </div>
-                  )}
-                  <DevocionalCard
-                    d={d}
-                    isOpen={expandedId === d.id}
-                    onToggle={() => setExpandedId(expandedId === d.id ? null : d.id)}
-                    isAdmin={isAdmin}
-                    onEdit={handleEdit}
-                    onDelete={handleDelete}
-                  >
-                    <DevocionalExpandedContent d={d} qrData={qrData} setQrData={setQrData} />
-                  </DevocionalCard>
-                </div>
+                <DevocionalCard
+                  key={d.id}
+                  d={d}
+                  isOpen={expandedId === d.id}
+                  onToggle={() => setExpandedId(expandedId === d.id ? null : d.id)}
+                  isAdmin={isAdmin}
+                  onEdit={handleEdit}
+                  onDelete={handleDelete}
+                >
+                  <DevocionalExpandedContent d={d} setQrData={setQrData} />
+                </DevocionalCard>
               ))}
             </div>
           );

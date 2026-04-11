@@ -3,7 +3,12 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { BookOpen, Play, Pause, FastForward, Bookmark, QrCode, Share, CheckCircle, MessageSquare, Heart, Send, User } from "lucide-react";
 
-export default function DevocionalExpandedContent({ d, qrData, setQrData }) {
+/* 
+  Devotional content is stored as HTML (from ReactQuill). 
+  We apply the same visual styling as ClaseCard via CSS classes.
+*/
+
+export default function DevocionalExpandedContent({ d, setQrData }) {
   const { user } = useAuth();
   const [favoritos, setFavoritos] = useState([]);
   const [comentarios, setComentarios] = useState([]);
@@ -81,7 +86,7 @@ export default function DevocionalExpandedContent({ d, qrData, setQrData }) {
   return (
     <div className="px-6 md:px-10 py-8 md:py-10">
       {/* Toolbar */}
-      <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
+      <div className="flex items-center justify-between mb-8 flex-wrap gap-3">
         <div className="flex items-center gap-3 bg-ndfm-gold/10 border border-ndfm-gold/20 p-2 px-3 rounded-full">
           <button onClick={toggleTTS} className="w-9 h-9 rounded-full bg-ndfm-gold text-white flex items-center justify-center hover:scale-105 transition-transform shadow-md">
             {isPlaying ? <Pause size={14} className="fill-current" /> : <Play size={14} className="fill-current ml-0.5" />}
@@ -109,23 +114,23 @@ export default function DevocionalExpandedContent({ d, qrData, setQrData }) {
       </div>
 
       {/* Subtitulo */}
-      {d.subtitulo && <p className="font-serif italic text-white/50 text-[16px] mb-6">{d.subtitulo}</p>}
+      {d.subtitulo && (
+        <p className="font-serif italic text-white/50 text-[16px] mb-8">{d.subtitulo}</p>
+      )}
 
-      {/* Versículo */}
+      {/* Versículo — styled like ClaseCard blockquote */}
       {d.versiculo && (
         <div className="bg-ndfm-gold/8 border-l-4 border-ndfm-gold rounded-r-2xl p-6 mb-8">
           <p className="font-sans font-bold text-[11px] text-ndfm-gold uppercase tracking-widest mb-2">📖 Versículo Clave</p>
-          <p className="font-serif italic text-white/80 text-[16px] leading-relaxed">{d.versiculo}</p>
+          <p className="font-serif text-white/80 text-[15px] md:text-[16px] leading-[1.9]">{d.versiculo}</p>
         </div>
       )}
 
-      {/* Reflexion — rendered as rich HTML with styled sections */}
-      <div className="devocional-content max-w-none">
-        <div
-          className="prose prose-invert prose-lg prose-headings:font-serif prose-headings:text-ndfm-gold prose-headings:border-b prose-headings:border-ndfm-gold/15 prose-headings:pb-3 prose-headings:mt-10 prose-headings:mb-4 prose-p:font-serif prose-p:text-white/80 prose-p:text-[15px] prose-p:leading-[1.9] prose-p:mb-6 prose-strong:text-ndfm-gold prose-blockquote:bg-ndfm-gold/8 prose-blockquote:border-l-ndfm-gold prose-blockquote:rounded-r-2xl prose-blockquote:p-6 prose-blockquote:not-italic prose-li:text-white/75 prose-a:text-ndfm-gold max-w-none"
-          dangerouslySetInnerHTML={{ __html: d.reflexion }}
-        />
-      </div>
+      {/* Reflexion — HTML content styled to match ClaseCard Markdown look */}
+      <div
+        className="devocional-clase-content"
+        dangerouslySetInnerHTML={{ __html: d.reflexion }}
+      />
 
       {/* Aplicacion */}
       {d.aplicacion && (
@@ -136,7 +141,10 @@ export default function DevocionalExpandedContent({ d, qrData, setQrData }) {
             </div>
             <h3 className="font-serif font-bold text-[20px] text-ndfm-gold">Aplicación Práctica</h3>
           </div>
-          <div className="font-serif text-white/70 text-[15px] leading-relaxed" dangerouslySetInnerHTML={{ __html: d.aplicacion }} />
+          <div
+            className="devocional-clase-content"
+            dangerouslySetInnerHTML={{ __html: d.aplicacion }}
+          />
         </div>
       )}
 

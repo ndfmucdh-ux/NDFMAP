@@ -90,6 +90,91 @@ html.light .bg-white\/5 { background-color: rgba(46, 42, 37, 0.05); }
 html.light .bg-white\/10 { background-color: rgba(46, 42, 37, 0.08); }
 html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
 
+/* Devocional expanded content — matches ClaseCard markdown styling for HTML content */
+.devocional-clase-content h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 900;
+  color: #D1AB5C;
+  font-size: clamp(18px, 2.5vw, 20px);
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(209,171,92,0.15);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.devocional-clase-content h3:first-child {
+  margin-top: 0;
+}
+.devocional-clase-content p {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: rgba(255,255,255,0.8);
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+}
+.devocional-clase-content strong {
+  color: #D1AB5C;
+  font-weight: 700;
+}
+.devocional-clase-content blockquote {
+  background: rgba(209,171,92,0.08);
+  border-left: 4px solid #D1AB5C;
+  border-radius: 0 1rem 1rem 0;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  font-style: normal;
+}
+.devocional-clase-content blockquote p {
+  margin-bottom: 0;
+}
+.devocional-clase-content ul,
+.devocional-clase-content ol {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.devocional-clase-content li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  font-family: 'DM Sans', sans-serif;
+  color: rgba(255,255,255,0.75);
+  font-size: 14px;
+  line-height: 1.6;
+  transition: background 0.2s;
+}
+.devocional-clase-content li:hover {
+  background: rgba(255,255,255,0.05);
+}
+.devocional-clase-content li::before {
+  content: '✓';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background: rgba(209,171,92,0.15);
+  color: #D1AB5C;
+  font-weight: 700;
+  font-size: 11px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.devocional-clase-content a {
+  color: #D1AB5C;
+  text-decoration: underline;
+}
+
 /* Identity card reveal */
 .identity-card {
   opacity: 0;
