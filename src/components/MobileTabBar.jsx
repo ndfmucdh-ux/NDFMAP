@@ -13,8 +13,8 @@ export default function MobileTabBar() {
   ];
 
   return (
-    <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-[rgba(23,20,17,0.92)] backdrop-blur-xl border-t border-[rgba(209,171,92,0.15)] z-[60]" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-      <div className="flex justify-around items-center h-16 px-2">
+    <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-[rgba(20,17,14,0.75)] backdrop-blur-2xl saturate-[1.8] border-t border-[rgba(255,255,255,0.08)] shadow-[0_-10px_40px_rgba(0,0,0,0.4)] z-[60]" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+      <div className="flex justify-around items-center h-[56px] px-2">
         {tabs.map((tab) => {
           const active = location.pathname === tab.path;
           return (

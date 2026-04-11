@@ -26,13 +26,13 @@ export default function StepsSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {STEPS.map((s, i) => (
             <motion.div 
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ delay: i * 0.1, duration: 0.6 }}
+              viewport={{ once: true, margin: "0px" }}
+              transition={{ duration: 0.4 }}
               key={s.num} 
               onClick={() => { navigate(s.href); window.scrollTo({ top: 0 }); }} 
-              className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-[2rem] p-8 cursor-pointer group hover:border-[rgba(209,171,92,0.6)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.4)] transition-all duration-500 relative overflow-hidden flex flex-col h-full"
+              className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-[2rem] p-8 cursor-pointer group hover:border-[rgba(209,171,92,0.6)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.4)] transition-all duration-300 relative overflow-hidden flex flex-col h-full"
             >
               <div className="absolute -right-6 -top-6 text-white/5 group-hover:text-ndfm-gold/10 transition-colors duration-500">
                 <s.icon size={140} strokeWidth={1} />

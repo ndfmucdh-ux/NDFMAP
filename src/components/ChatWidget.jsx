@@ -71,13 +71,13 @@ export default function ChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[100] flex flex-col items-end">
+    <div className="fixed bottom-6 max-lg:bottom-24 right-6 z-[100] flex flex-col items-end">
       {isOpen && (
         <div className="w-[350px] max-w-[calc(100vw-48px)] h-[500px] max-h-[70vh] bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-2xl mb-4 flex flex-col shadow-2xl overflow-hidden animate-fade-up">
           <div className="bg-ndfm-dark p-4 border-b border-white/10 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-ndfm-gold/20 flex items-center justify-center text-ndfm-gold">
-                <MessageCircle size={16} />
+              <div className="w-8 h-8 rounded-full overflow-hidden border border-ndfm-gold/30 flex items-center justify-center bg-black shrink-0">
+                <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/c7110ae07_IMG_1323.jpg" alt="Ap Dan" className="w-full h-full object-cover" />
               </div>
               <div>
                 <h3 className="font-serif font-bold text-white text-[14px]">Ap Dan</h3>
@@ -131,9 +131,9 @@ export default function ChatWidget() {
       
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-14 h-14 rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(209,171,92,0.4)] transition-transform hover:scale-105 ${isOpen ? 'bg-ndfm-dark text-white border border-white/10' : 'bg-ndfm-gold text-ndfm-dark'}`}
+        className={`w-14 h-14 rounded-full overflow-hidden flex items-center justify-center shadow-[0_4px_20px_rgba(209,171,92,0.4)] transition-transform hover:scale-105 ${isOpen ? 'bg-ndfm-dark text-white border border-white/10' : 'bg-black border border-ndfm-gold/30'}`}
       >
-        {isOpen ? <X size={24} /> : <MessageCircle size={28} className="fill-ndfm-dark" />}
+        {isOpen ? <X size={24} /> : <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/c7110ae07_IMG_1323.jpg" alt="Ap Dan" className="w-full h-full object-cover" />}
       </button>
     </div>
   );

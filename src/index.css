@@ -97,9 +97,12 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
 
 /* Mobile Optimizations for App Store (Only applies to Mobile/Tablet) */
 @media (max-width: 1024px) {
-  body {
-    /* Accounts for the new bottom tab bar and the iPhone bottom indicator */
-    padding-bottom: calc(64px + env(safe-area-inset-bottom)) !important;
+  html, body {
+    background-color: #171411;
+  }
+  #root {
+    /* Accounts for the new bottom tab bar and the iPhone bottom indicator natively */
+    padding-bottom: calc(56px + env(safe-area-inset-bottom)) !important;
   }
   
   /* Accessibility: Ensure minimum contrast (4.5:1) for Apple guidelines on mobile */

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { X, Image as ImageIcon, Upload, Trash2, Wand2, Filter, Layers } from "lucide-react";
+import { X, Image as ImageIcon, Upload, Trash2, Wand2, Layers, Folder, CheckSquare, MoveRight, ArrowLeft } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
@@ -12,13 +12,20 @@ export default function Galeria() {
   const isAdmin = user?.role === 'admin';
   const [lightbox, setLightbox] = useState(null);
   const [photos, setPhotos] = useState([]);
-  const [categories, setCategories] = useState(["Todos"]);
-  const [activeCategory, setActiveCategory] = useState("Todos");
   const [loading, setLoading] = useState(true);
   
+  const [view, setView] = useState('albums'); // 'albums' | 'photos'
+  const [activeAlbum, setActiveAlbum] = useState(null);
+  
+  // Selection mode
+  const [selectionMode, setSelectionMode] = useState(false);
+  const [selectedIds, setSelectedIds] = useState(new Set());
+
   const [uploading, setUploading] = useState(false);
   const [showUploadForm, setShowUploadForm] = useState(false);
   const [showGenerateForm, setShowGenerateForm] = useState(false);
+  const [showMoveModal, setShowMoveModal] = useState(false);
+
   const [formData, setFormData] = useState({ title: '', category: 'Eventos' });
   const [selectedFiles, setSelectedFiles] = useState([]);
   const [prompt, setPrompt] = useState("");
@@ -26,39 +33,41 @@ export default function Galeria() {
 
   const loadData = async () => {
     try {
-      const res = await base44.entities.GaleriaMedia.list('-created_date', 100);
+      const res = await base44.entities.GaleriaMedia.list('-created_date', 500);
       setPhotos(res);
-      const cats = new Set(["Todos"]);
-      res.forEach(p => { if (p.category) cats.add(p.category) });
-      setCategories(Array.from(cats));
     } catch(e) {}
     setLoading(false);
   };
 
   useEffect(() => { loadData(); }, []);
 
+  // Compute albums
+  const albums = {};
+  photos.forEach(p => {
+    const cat = p.category || 'Eventos Generales';
+    if (!albums[cat]) albums[cat] = [];
+    albums[cat].push(p);
+  });
+  const albumNames = Object.keys(albums).sort();
+
   const handleUpload = async () => {
     if (!selectedFiles || selectedFiles.length === 0) return;
     setUploading(true);
     try {
-      // Optimización: Subida de fotos en paralelo
       const uploadPromises = selectedFiles.map(async (file) => {
         const { file_url } = await base44.integrations.Core.UploadFile({ file });
         return base44.entities.GaleriaMedia.create({
           title: formData.title || file.name,
-          category: formData.category || 'Eventos',
+          category: formData.category || 'Eventos Generales',
           image_url: file_url
         });
       });
-      
       await Promise.all(uploadPromises);
-
       setShowUploadForm(false);
-      setFormData({ title: '', category: 'Eventos' });
+      setFormData({ title: '', category: 'Eventos Generales' });
       setSelectedFiles([]);
       loadData();
     } catch (e) {
-      console.error(e);
       alert("Error subiendo foto(s)");
     }
     setUploading(false);
@@ -71,11 +80,11 @@ export default function Galeria() {
       const { url } = await base44.integrations.Core.GenerateImage({ prompt });
       await base44.entities.GaleriaMedia.create({
         title: formData.title || "Imagen Generada",
-        category: formData.category || "Arte",
+        category: formData.category || "Arte y Fe",
         image_url: url
       });
       setShowGenerateForm(false);
-      setFormData({ title: '', category: 'Arte' });
+      setFormData({ title: '', category: 'Arte y Fe' });
       setPrompt("");
       loadData();
     } catch (e) {
@@ -84,20 +93,40 @@ export default function Galeria() {
     setGenerating(false);
   };
 
-  const handleDelete = async (id, e) => {
-    e.stopPropagation();
-    if (!confirm("¿Eliminar esta foto permanentemente?")) return;
-    await base44.entities.GaleriaMedia.delete(id);
+  const handleDeleteSelected = async () => {
+    if (!confirm(`¿Eliminar ${selectedIds.size} fotos permanentemente?`)) return;
+    const promises = Array.from(selectedIds).map(id => base44.entities.GaleriaMedia.delete(id));
+    await Promise.all(promises);
+    setSelectedIds(new Set());
+    setSelectionMode(false);
     loadData();
-    setLightbox(null);
   };
 
-  const filteredPhotos = activeCategory === "Todos" ? photos : photos.filter(p => p.category === activeCategory);
+  const handleMoveSelected = async (newCategory) => {
+    if (!newCategory.trim()) return;
+    const promises = Array.from(selectedIds).map(id => base44.entities.GaleriaMedia.update(id, { category: newCategory }));
+    await Promise.all(promises);
+    setSelectedIds(new Set());
+    setSelectionMode(false);
+    setShowMoveModal(false);
+    loadData();
+    if (activeAlbum) setActiveAlbum(newCategory);
+  };
+
+  const toggleSelection = (id) => {
+    const newSel = new Set(selectedIds);
+    if (newSel.has(id)) newSel.delete(id);
+    else newSel.add(id);
+    setSelectedIds(newSel);
+  };
+
+  const albumPhotos = activeAlbum ? albums[activeAlbum] || [] : [];
 
   return (
-    <div className="bg-ndfm-dark min-h-screen font-serif text-white">
+    <div className="bg-ndfm-dark min-h-screen font-serif text-white pb-24">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center">
+      {/* Hero Header */}
+      <div className="relative bg-ndfm-deeper py-24 pt-32 px-6 text-center">
         <div className="absolute inset-0">
           <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-20 mix-blend-luminosity" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/80 to-ndfm-dark" />
@@ -110,14 +139,14 @@ export default function Galeria() {
             </span>
             <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)", lineHeight: 1 }}>Álbumes de Eventos</h1>
             <div className="w-12 h-1 bg-ndfm-gold mx-auto mb-6 rounded-full" />
-            <p className="font-serif text-white/70 text-[18px] md:text-[20px] leading-relaxed">Momentos de fe, comunidad y la presencia de Dios en nuestra iglesia organizados por eventos.</p>
+            <p className="font-serif text-white/70 text-[18px] md:text-[20px] leading-relaxed">Revive los momentos, retiros y servicios que han marcado a nuestra congregación.</p>
             {isAdmin && (
               <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
                 <button onClick={() => setShowUploadForm(true)} className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-                  <Upload size={14} /> Subir Nueva Foto
+                  <Upload size={14} /> Subir Fotos
                 </button>
                 <button onClick={() => setShowGenerateForm(true)} className="flex items-center gap-2 bg-purple-500 text-white font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-[0_4px_15px_rgba(168,85,247,0.4)] hover:bg-purple-400 transition-all">
-                  <Wand2 size={14} /> Generar con IA
+                  <Wand2 size={14} /> Generar Arte con IA
                 </button>
               </div>
             )}
@@ -125,61 +154,97 @@ export default function Galeria() {
         </div>
       </div>
 
-      <div className="py-12 px-6 lg:px-20 max-w-[1400px] mx-auto">
-        
-        {/* Category Tabs */}
-        {!loading && photos.length > 0 && (
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-10 pb-4 border-b border-white/10">
-            <Filter size={16} className="text-white/40 mr-2" />
-            {categories.map(cat => (
-              <button 
-                key={cat} 
-                onClick={() => setActiveCategory(cat)} 
-                className={`font-sans text-[12px] font-bold px-6 py-2.5 rounded-full transition-all border ${activeCategory === cat ? 'bg-ndfm-gold border-ndfm-gold text-ndfm-dark shadow-[0_0_15px_rgba(209,171,92,0.3)]' : 'bg-transparent border-white/10 text-white/60 hover:border-ndfm-gold/50 hover:text-white'}`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        )}
-
+      <div className="py-10 px-6 lg:px-20 max-w-[1400px] mx-auto">
         {loading ? (
           <div className="flex justify-center items-center h-40">
             <div className="w-8 h-8 border-4 border-white/20 border-t-ndfm-gold rounded-full animate-spin"></div>
           </div>
-        ) : filteredPhotos.length === 0 ? (
-          <div className="text-center py-20 bg-ndfm-surface border border-white/5 rounded-3xl max-w-[800px] mx-auto">
-             <ImageIcon size={48} className="text-white/20 mx-auto mb-4" />
-             <p className="font-serif text-white/50 text-[18px]">No hay fotos en esta categoría.</p>
+        ) : view === 'albums' ? (
+          /* ALBUMS VIEW */
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {albumNames.length === 0 ? (
+               <div className="col-span-full text-center py-20 text-white/50">No hay álbumes creados aún. Sube fotos para comenzar.</div>
+            ) : (
+              albumNames.map(name => {
+                const albumPics = albums[name];
+                const cover = albumPics[Math.floor(Math.random() * albumPics.length)]?.image_url;
+                return (
+                  <motion.div 
+                    key={name}
+                    initial={{opacity: 0, y: 20}} animate={{opacity: 1, y: 0}}
+                    onClick={() => { setActiveAlbum(name); setView('photos'); }}
+                    className="relative group cursor-pointer bg-ndfm-surface border border-white/10 rounded-[2rem] overflow-hidden aspect-[4/3] flex flex-col justify-end hover:border-ndfm-gold transition-colors shadow-xl"
+                  >
+                    <div className="absolute inset-0">
+                       <img src={cover} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={name} />
+                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />
+                    </div>
+                    <div className="relative z-10 p-6">
+                       <div className="flex items-center gap-2 mb-2">
+                          <Folder size={16} className="text-ndfm-gold" />
+                          <span className="font-sans text-[11px] font-bold tracking-wider text-ndfm-gold uppercase">{albumPics.length} Fotos</span>
+                       </div>
+                       <h3 className="font-serif font-bold text-[24px] text-white leading-tight">{name}</h3>
+                    </div>
+                  </motion.div>
+                )
+              })
+            )}
           </div>
         ) : (
-          <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6">
-            <AnimatePresence>
-              {filteredPhotos.map((item, idx) => (
-                <motion.div 
-                  layout
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.3, delay: idx * 0.05 }}
-                  key={item.id} 
-                  className="break-inside-avoid cursor-pointer rounded-2xl group relative overflow-hidden bg-black/20 border border-white/10 hover:border-ndfm-gold/50 transition-colors" 
-                  onClick={() => setLightbox(item)}
-                >
-                  {isAdmin && (
-                    <button onClick={(e) => handleDelete(item.id, e)} className="absolute top-3 right-3 z-10 bg-red-500/90 text-white p-2.5 rounded-full opacity-0 group-hover:opacity-100 transition-all hover:bg-red-500 hover:scale-110 shadow-lg">
-                      <Trash2 size={14} />
-                    </button>
-                  )}
-                  <img src={item.image_url} alt={item.title || "Foto"} className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700" />
-                  
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
-                    {item.category && <span className="font-sans text-[10px] font-bold tracking-wider text-ndfm-gold uppercase mb-1">{item.category}</span>}
-                    <h3 className="font-serif font-bold text-white text-[16px] leading-tight">{item.title || "Captura"}</h3>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
+          /* PHOTOS VIEW */
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-8 bg-ndfm-surface p-4 rounded-2xl border border-white/10 sticky top-[72px] z-40 backdrop-blur-xl">
+               <button onClick={() => { setView('albums'); setActiveAlbum(null); setSelectionMode(false); setSelectedIds(new Set()); }} className="flex items-center gap-2 text-white/60 hover:text-ndfm-gold font-sans text-[13px] font-bold transition-colors">
+                 <ArrowLeft size={16} /> Álbumes
+               </button>
+               <h2 className="font-serif font-bold text-[24px] flex-1 text-center md:text-left md:ml-6">{activeAlbum}</h2>
+               {isAdmin && (
+                 <div className="flex items-center gap-2 md:gap-3 ml-auto">
+                   {selectionMode ? (
+                     <>
+                       <span className="font-sans text-[11px] md:text-[12px] text-ndfm-gold bg-ndfm-gold/10 px-3 py-1 rounded-full hidden md:inline-block">{selectedIds.size} seleccionadas</span>
+                       <button onClick={() => setShowMoveModal(true)} disabled={selectedIds.size===0} className="flex items-center gap-1 text-[11px] md:text-[12px] bg-blue-500/20 text-blue-400 hover:bg-blue-500/30 px-3 py-2 rounded-lg disabled:opacity-30 transition-colors"><MoveRight size={14}/> Mover</button>
+                       <button onClick={handleDeleteSelected} disabled={selectedIds.size===0} className="flex items-center gap-1 text-[11px] md:text-[12px] bg-red-500/20 text-red-400 hover:bg-red-500/30 px-3 py-2 rounded-lg disabled:opacity-30 transition-colors"><Trash2 size={14}/> Borrar</button>
+                       <button onClick={() => { setSelectionMode(false); setSelectedIds(new Set()); }} className="text-white/50 hover:text-white font-sans text-[11px] md:text-[12px] px-2">Cancelar</button>
+                     </>
+                   ) : (
+                     <button onClick={() => setSelectionMode(true)} className="flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-xl text-[12px] font-sans font-bold hover:bg-white/10 transition-colors">
+                       <CheckSquare size={14} /> Gestión Masiva
+                     </button>
+                   )}
+                 </div>
+               )}
+            </div>
+
+            <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6">
+              <AnimatePresence>
+                {albumPhotos.map((item) => (
+                  <motion.div 
+                    layout
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    key={item.id} 
+                    className={`break-inside-avoid cursor-pointer rounded-2xl group relative overflow-hidden bg-black/20 border transition-all ${selectionMode && selectedIds.has(item.id) ? 'border-ndfm-gold ring-2 ring-ndfm-gold/50 shadow-[0_0_20px_rgba(209,171,92,0.4)]' : 'border-white/10 hover:border-ndfm-gold/50'}`}
+                    onClick={() => selectionMode ? toggleSelection(item.id) : setLightbox(item)}
+                  >
+                    {selectionMode && (
+                      <div className={`absolute top-4 left-4 z-20 w-7 h-7 rounded-full border-2 flex items-center justify-center transition-colors ${selectedIds.has(item.id) ? 'bg-ndfm-gold border-ndfm-gold text-ndfm-dark' : 'bg-black/50 border-white/50 text-transparent'}`}>
+                        <CheckSquare size={14} />
+                      </div>
+                    )}
+                    <img src={item.image_url} alt={item.title || "Foto"} className={`w-full h-auto object-cover transition-transform duration-700 ${selectionMode && selectedIds.has(item.id) ? 'scale-105 opacity-80' : 'group-hover:scale-105'}`} />
+                    {!selectionMode && (
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                        <h3 className="font-serif font-bold text-white text-[16px] leading-tight">{item.title || "Captura"}</h3>
+                      </div>
+                    )}
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </div>
+            {albumPhotos.length === 0 && <div className="text-center py-20 text-white/50">El álbum está vacío.</div>}
           </div>
         )}
       </div>
@@ -188,7 +253,7 @@ export default function Galeria() {
         <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setShowUploadForm(false)}>
           <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[500px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
-              <h3 className="font-serif font-bold text-white text-[20px]">Subir Fotos de Evento</h3>
+              <h3 className="font-serif font-bold text-white text-[20px]">Subir Fotos</h3>
               <button onClick={() => setShowUploadForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40 transition-colors"><X size={18} /></button>
             </div>
             <div className="space-y-4">
@@ -196,15 +261,15 @@ export default function Galeria() {
               {selectedFiles.length > 0 && <p className="text-[11px] text-ndfm-gold">{selectedFiles.length} archivo(s) seleccionado(s)</p>}
               
               <div className="relative">
-                <input list="categories-list" value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })} placeholder="Nombre del Evento (Ej: Retiro Jóvenes 2026)" className="w-full px-4 py-3 font-sans text-[13px] text-white bg-black/40 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
+                <input list="categories-list" value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })} placeholder="Nombre del Álbum o Evento (Ej: Retiro Jóvenes)" className="w-full px-4 py-3 font-sans text-[13px] text-white bg-black/40 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
                 <datalist id="categories-list">
-                  {categories.map(c => <option key={c} value={c} />)}
+                  {albumNames.map(c => <option key={c} value={c} />)}
                 </datalist>
               </div>
               <input value={formData.title} onChange={e => setFormData({ ...formData, title: e.target.value })} placeholder="Título o descripción (Opcional)" className="w-full px-4 py-3 font-serif text-[14px] text-white bg-black/40 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
               
               <button onClick={handleUpload} disabled={uploading || selectedFiles.length === 0 || !formData.category} className="w-full py-4 mt-2 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-40 flex items-center justify-center gap-2">
-                {uploading ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin" /> : "Subir Foto(s) al Evento"}
+                {uploading ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin" /> : "Procesar y Subir"}
               </button>
             </div>
           </div>
@@ -221,7 +286,7 @@ export default function Galeria() {
             <div className="space-y-4">
               <textarea value={prompt} onChange={e => setPrompt(e.target.value)} placeholder="Describe la imagen que deseas generar detalladamente..." rows={4} className="w-full px-4 py-3 font-serif text-[14px] text-white bg-black/40 border border-white/10 rounded-xl focus:outline-none focus:border-purple-400 transition-all resize-none" />
               <input value={formData.title} onChange={e => setFormData({ ...formData, title: e.target.value })} placeholder="Título de la imagen" className="w-full px-4 py-3 font-serif text-[14px] text-white bg-black/40 border border-white/10 rounded-xl focus:outline-none focus:border-purple-400 transition-all" />
-              <input value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })} placeholder="Categoría (Ej: Arte, Creativo)" className="w-full px-4 py-3 font-sans text-[13px] text-white bg-black/40 border border-white/10 rounded-xl focus:outline-none focus:border-purple-400 transition-all" />
+              <input list="categories-list" value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })} placeholder="Asignar al Álbum (Ej: Arte)" className="w-full px-4 py-3 font-sans text-[13px] text-white bg-black/40 border border-white/10 rounded-xl focus:outline-none focus:border-purple-400 transition-all" />
               
               <button onClick={handleGenerate} disabled={generating || !prompt} className="w-full py-4 mt-2 rounded-xl bg-purple-500 text-white font-sans font-bold text-[14px] hover:bg-purple-400 transition-all disabled:opacity-40 flex items-center justify-center gap-2">
                 {generating ? <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> : "Generar Foto"}
@@ -229,6 +294,34 @@ export default function Galeria() {
             </div>
           </div>
         </div>
+      )}
+
+      {showMoveModal && (
+         <div className="fixed inset-0 z-[110] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setShowMoveModal(false)}>
+           <div className="bg-ndfm-surface border border-white/20 rounded-3xl p-8 max-w-[400px] w-full shadow-2xl" onClick={e=>e.stopPropagation()}>
+              <h3 className="font-serif font-bold text-[20px] mb-4">Mover {selectedIds.size} fotos a:</h3>
+              <div className="space-y-2 max-h-[300px] overflow-y-auto custom-scrollbar pr-2">
+                 {albumNames.filter(n => n !== activeAlbum).map(name => (
+                    <button key={name} onClick={() => handleMoveSelected(name)} className="w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-ndfm-gold/20 hover:text-ndfm-gold font-sans text-[14px] transition-colors flex justify-between items-center group">
+                      {name}
+                      <ArrowLeft size={14} className="opacity-0 group-hover:opacity-100 rotate-180" />
+                    </button>
+                 ))}
+                 <div className="mt-4 pt-4 border-t border-white/10">
+                    <p className="text-[12px] text-white/50 mb-3">O crear nuevo álbum:</p>
+                    <div className="flex gap-2">
+                      <input type="text" id="newAlbumName" placeholder="Nombre del nuevo álbum" className="flex-1 px-4 py-2.5 bg-black/40 border border-white/10 rounded-xl text-sm focus:outline-none focus:border-ndfm-gold" onKeyDown={e => {
+                         if (e.key === 'Enter' && e.target.value) handleMoveSelected(e.target.value);
+                      }} />
+                      <button onClick={() => {
+                        const val = document.getElementById('newAlbumName').value;
+                        if(val) handleMoveSelected(val);
+                      }} className="bg-ndfm-gold text-ndfm-dark px-4 rounded-xl font-bold">Ir</button>
+                    </div>
+                 </div>
+              </div>
+           </div>
+         </div>
       )}
 
       {lightbox && (
