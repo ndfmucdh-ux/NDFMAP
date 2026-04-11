@@ -68,7 +68,7 @@ export default function EditableHeader({
       {isAdmin && (
         <button 
           onClick={() => { setForm(data); setEditing(true); }}
-          className="absolute top-24 right-4 md:right-8 z-30 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full text-white font-sans text-[12px] font-bold flex items-center gap-2 transition-colors hidden lg:flex"
+          className="absolute top-24 right-4 md:right-8 z-30 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full text-white font-sans text-[12px] font-bold flex items-center gap-2 transition-colors"
         >
           <Edit2 size={14} /> Editar Encabezado
         </button>

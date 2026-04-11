@@ -113,6 +113,12 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
     color: rgba(255, 255, 255, 0.65) !important;
   }
   
+  /* Fix massive black spaces between sections on mobile */
+  section {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+  
   /* Performance: Optimize expensive transitions to avoid frame drops (jank) on mobile */
   .transition-all {
     transition-property: opacity, transform, background-color, border-color, color !important;

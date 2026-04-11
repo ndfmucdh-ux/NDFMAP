@@ -3,7 +3,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
-import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X } from "lucide-react";
+import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X, Share2 } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
@@ -174,7 +174,7 @@ export default function BibliaPage() {
     setPersonalNotes(personalNotes.filter(n => n.id !== id));
   };
 
-  const handleCopyMultiple = (startVerseObj, endVerseNum) => {
+  const handleShareModal = (startVerseObj, endVerseNum) => {
     const vStart = parseInt(startVerseObj.verse);
     const vEnd = parseInt(endVerseNum);
     if (isNaN(vStart) || isNaN(vEnd)) return;
@@ -182,15 +182,30 @@ export default function BibliaPage() {
     const minV = Math.min(vStart, vEnd);
     const maxV = Math.max(vStart, vEnd);
     
-    const versesToCopy = verses.filter(v => parseInt(v.verse) >= minV && parseInt(v.verse) <= maxV);
-    const textToCopy = versesToCopy.map(v => `${v.verse} ${v.text}`).join("\n");
+    const versesToShare = verses.filter(v => parseInt(v.verse) >= minV && parseInt(v.verse) <= maxV);
+    const fullText = versesToShare.map(v => `${v.verse} ${v.text}`).join("\n");
     const reference = `${book.name} ${chapter}:${minV}${minV !== maxV ? `-${maxV}` : ""} (${version})`;
     
-    navigator.clipboard.writeText(`"${textToCopy}"\n— ${reference}`);
-    setCopied(startVerseObj.verse);
+    setQrData({
+      title: reference,
+      text: fullText.length > 120 ? fullText.substring(0, 120) + '...' : fullText,
+      fullText: fullText,
+      url: `${window.location.origin}/biblia?book=${book.id}&chapter=${chapter}`
+    });
+    
     setShowCopyMenu(null);
     setCopyEndVerse(null);
-    setTimeout(() => setCopied(null), 2000);
+  };
+
+  const pressTimer = useRef(null);
+  const handleTouchStart = (v) => {
+    pressTimer.current = setTimeout(() => {
+      handleShareModal(v, v.verse);
+      if (window.navigator && window.navigator.vibrate) window.navigator.vibrate(50);
+    }, 600);
+  };
+  const handleTouchEnd = () => {
+    if (pressTimer.current) clearTimeout(pressTimer.current);
   };
 
   useEffect(() => {
@@ -510,7 +525,10 @@ export default function BibliaPage() {
                         layout
                         key={v.verse}
                         ref={el => verseRefs.current[v.verse] = el}
-                        className={`relative group rounded-xl p-3 md:px-5 transition-all duration-300 border ${currentStyle}`}
+                        className={`relative group rounded-xl p-3 md:px-5 transition-all duration-300 border ${currentStyle} select-none`}
+                        onTouchStart={() => handleTouchStart(v)}
+                        onTouchEnd={handleTouchEnd}
+                        onTouchMove={handleTouchEnd}
                       >
                         <div className="flex gap-3 md:gap-4 items-start">
                           <span className={`font-sans font-bold text-[12px] pt-[3px] md:pt-1 w-5 md:w-6 text-right shrink-0 ${isHigh ? '' : 'text-[#A09B92]'}`}>
@@ -565,21 +583,21 @@ export default function BibliaPage() {
                           </button>
 
                           <div className="relative">
-                            <button onClick={() => setShowCopyMenu(showCopyMenu === v.verse ? null : v.verse)} className="p-2 rounded-full text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold transition-colors" title="Copiar">
-                              {copied === v.verse ? <CheckCircle2 size={16} className="text-green-500" /> : <Copy size={16} />}
+                            <button onClick={() => setShowCopyMenu(showCopyMenu === v.verse ? null : v.verse)} className="p-2 rounded-full text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold transition-colors" title="Compartir/Copiar">
+                              <Share2 size={16} />
                             </button>
                             {showCopyMenu === v.verse && (
                               <div className="absolute top-full right-0 pt-2 z-50">
                                 <div className={`${isDark ? 'bg-[#2A261F] border-white/10' : 'bg-white border-gray-200'} rounded-xl shadow-2xl border p-3 min-w-[200px]`}>
-                                  <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Copiar Versículos</p>
-                                  <button onClick={() => handleCopyMultiple(v, v.verse)} className={`w-full text-left px-3 py-2 text-[13px] font-sans rounded-lg transition-colors ${isDark ? 'text-white/80 hover:bg-white/10' : 'text-gray-700 hover:bg-gray-50'}`}>
+                                  <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Compartir o Copiar</p>
+                                  <button onClick={() => handleShareModal(v, v.verse)} className={`w-full text-left px-3 py-2 text-[13px] font-sans rounded-lg transition-colors ${isDark ? 'text-white/80 hover:bg-white/10' : 'text-gray-700 hover:bg-gray-50'}`}>
                                     Solo el versículo {v.verse}
                                   </button>
                                   <div className={`mt-2 pt-2 border-t ${isDark ? 'border-white/10' : 'border-gray-100'}`}>
-                                    <p className="text-[11px] text-gray-400 mb-2">Copiar desde el {v.verse} hasta:</p>
+                                    <p className="text-[11px] text-gray-400 mb-2">Seleccionar rango:</p>
                                     <div className="flex gap-2">
                                       <input type="number" min={v.verse} max={verses.length} value={copyEndVerse || ''} onChange={e => setCopyEndVerse(e.target.value)} placeholder="Nº" className={`flex-1 px-2 py-1 text-[13px] border rounded ${isDark ? 'bg-black/50 border-white/20 text-white' : 'bg-white'}`} />
-                                      <button onClick={() => handleCopyMultiple(v, copyEndVerse)} disabled={!copyEndVerse} className="bg-ndfm-gold text-white px-3 py-1 rounded font-bold text-[12px] disabled:opacity-50">OK</button>
+                                      <button onClick={() => handleShareModal(v, copyEndVerse)} disabled={!copyEndVerse} className="bg-ndfm-gold text-white px-3 py-1 rounded font-bold text-[12px] disabled:opacity-50">OK</button>
                                     </div>
                                   </div>
                                 </div>
@@ -658,11 +676,29 @@ export default function BibliaPage() {
             <h3 className="font-serif font-black text-ndfm-gold text-[22px] mb-2 relative z-10">{qrData.title}</h3>
             <p className="font-serif text-[16px] text-white/90 mb-6 italic relative z-10">"{qrData.text}"</p>
             <div className="bg-white p-4 rounded-2xl inline-block mx-auto mb-6 shadow-lg relative z-10">
-              <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData.url)}`} alt="QR" className="w-[180px] h-[180px] object-contain" />
+              <div className="relative">
+                <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData.url)}&margin=1`} alt="QR" className="w-[180px] h-[180px] object-contain" />
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center p-1 shadow-lg border border-gray-100">
+                    <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg" className="w-full h-full object-cover rounded-full" alt="NDFM" />
+                  </div>
+                </div>
+              </div>
             </div>
             <div className="flex flex-col gap-3 relative z-10">
-              <button onClick={() => { navigator.clipboard.writeText(qrData.url); alert("Enlace copiado al portapapeles"); }} className="w-full bg-ndfm-gold text-ndfm-dark hover:bg-ndfm-gold-light font-sans font-bold text-[13px] py-3 rounded-full transition-all shadow-gold">
-                Copiar Enlace
+              {navigator.share && (
+                <button onClick={() => {
+                  navigator.share({
+                    title: qrData.title,
+                    text: `"${qrData.fullText}"\n— ${qrData.title}`,
+                    url: qrData.url
+                  }).catch(() => {});
+                }} className="w-full bg-[#25D366] text-white hover:bg-[#20b858] font-sans font-bold text-[13px] py-3 rounded-full transition-all shadow-md flex items-center justify-center gap-2">
+                  <Share2 size={16} /> Compartir Versículo
+                </button>
+              )}
+              <button onClick={() => { navigator.clipboard.writeText(`"${qrData.fullText}"\n— ${qrData.title}\n${qrData.url}`); alert("Texto y enlace copiado"); }} className="w-full bg-ndfm-gold text-ndfm-dark hover:bg-ndfm-gold-light font-sans font-bold text-[13px] py-3 rounded-full transition-all shadow-gold">
+                Copiar Texto y Enlace
               </button>
               <button onClick={() => setQrData(null)} className="w-full text-white/40 hover:text-white font-sans text-[12px] py-2 transition-colors">
                 Cerrar
