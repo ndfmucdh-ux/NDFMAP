@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
-import { BookOpen, Play, Pause, FastForward, Bookmark, QrCode, Share, CheckCircle, MessageSquare, Heart, Send, User } from "lucide-react";
+import { BookOpen, Play, Pause, FastForward, Bookmark, QrCode, Share, CheckCircle, MessageSquare, Heart, Send, User, FileDown } from "lucide-react";
 
 /* 
   Devotional content is stored as HTML (from ReactQuill). 
@@ -149,7 +149,7 @@ export default function DevocionalExpandedContent({ d, setQrData }) {
       )}
 
       {/* Action Bar */}
-      <div className="mt-10 flex flex-col sm:flex-row gap-3 items-center justify-center border-t border-white/8 pt-8">
+      <div className="mt-10 flex flex-col sm:flex-row gap-3 items-center justify-center border-t border-white/8 pt-8 flex-wrap">
         <a href={`/peticiones?oracion=${encodeURIComponent(d.title)}`} className="flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
           🙏 Orar esta Intercesión
         </a>
@@ -159,6 +159,17 @@ export default function DevocionalExpandedContent({ d, setQrData }) {
           alert("¡Devocional completado! +10 Puntos de Fe");
         }} className={`flex items-center justify-center gap-2 font-sans font-bold text-[12px] px-6 py-3 rounded-full transition-all ${completed ? 'bg-green-500 text-white' : 'bg-white/5 text-white/60 border border-white/10 hover:border-ndfm-gold/30'}`}>
           <CheckCircle size={14} /> {completed ? 'Completado' : 'Marcar Completado'}
+        </button>
+        <button onClick={async () => {
+          try {
+            const res = await base44.functions.invoke('exportDevocionalPDF', { devocionalId: d.id });
+            const blob = new Blob([res.data], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = `devocional-${d.id}.pdf`; a.click();
+            URL.revokeObjectURL(url);
+          } catch(e) { alert('Error generando PDF'); }
+        }} className="flex items-center justify-center gap-2 bg-white/5 text-white/60 font-sans font-bold text-[12px] px-6 py-3 rounded-full border border-white/10 hover:border-ndfm-gold/30 transition-all">
+          <FileDown size={14} /> Descargar PDF
         </button>
       </div>
 

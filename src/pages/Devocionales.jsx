@@ -296,7 +296,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
           </div>
         </div>
 
-        {/* Devotional Cards — Expand In Place */}
+        {/* Devotional Cards — Grouped by Category when "Todos" selected */}
         {(() => {
           const filteredDevos = devocionales.filter(d => {
             const catMatch = activeCategory === "Todos" || (d.categoria || "General") === activeCategory;
@@ -304,23 +304,80 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
             const searchMatch = !searchQuery || (d.title||"").toLowerCase().includes(q) || (d.versiculo||"").toLowerCase().includes(q) || (d.fecha||d.dia||"").toLowerCase().includes(q);
             return catMatch && searchMatch;
           });
-          return filteredDevos.length === 0 ? (
-            <div className="text-center py-20">
-              <BookOpen size={48} className="text-white/20 mx-auto mb-4" />
-              <p className="font-serif text-white/40 text-[18px]">Aún no hay devocionales disponibles.</p>
-            </div>
-          ) : (
+
+          if (filteredDevos.length === 0) {
+            return (
+              <div className="text-center py-20">
+                <BookOpen size={48} className="text-white/20 mx-auto mb-4" />
+                <p className="font-serif text-white/40 text-[18px]">Aún no hay devocionales disponibles.</p>
+              </div>
+            );
+          }
+
+          // If specific category selected, show flat list
+          if (activeCategory !== "Todos") {
+            return (
+              <div className="space-y-6">
+                {filteredDevos.map(d => (
+                  <DevocionalCard key={d.id} d={d} isOpen={expandedId === d.id}
+                    onToggle={() => setExpandedId(expandedId === d.id ? null : d.id)}
+                    isAdmin={isAdmin} onEdit={handleEdit} onDelete={handleDelete}>
+                    <DevocionalExpandedContent d={d} setQrData={setQrData} />
+                  </DevocionalCard>
+                ))}
+              </div>
+            );
+          }
+
+          // Group by category for "Todos" view
+          const groups = {};
+          filteredDevos.forEach(d => {
+            const cat = d.categoria || "General";
+            if (!groups[cat]) groups[cat] = [];
+            groups[cat].push(d);
+          });
+
+          const CAT_IMAGES = {
+            General: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=700&q=80",
+            Fe: "https://images.unsplash.com/photo-1445445290350-18a3b86e0b5a?w=700&q=80",
+            Esperanza: "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=700&q=80",
+            Liderazgo: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=700&q=80",
+            Matrimonios: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=700&q=80",
+            "J\u00f3venes": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80",
+            "Prop\u00f3sito": "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80",
+            Sanidad: "https://images.unsplash.com/photo-1508963493744-76fce69379c0?w=700&q=80",
+          };
+
+          // If no category is expanded, show category tiles
+          if (!expandedId) {
+            return (
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                {Object.entries(groups).map(([cat, items]) => (
+                  <button key={cat} onClick={() => setActiveCategory(cat)}
+                    className="relative h-[160px] md:h-[200px] rounded-[1.5rem] overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all">
+                    <img src={CAT_IMAGES[cat] || CAT_IMAGES.General} alt={cat} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/50 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-5">
+                      <h3 className="font-serif font-black text-white text-[18px] md:text-[22px] leading-tight">{cat}</h3>
+                      <p className="font-sans text-[11px] text-white/50 mt-1">{items.length} devocionales</p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            );
+          }
+
+          // If a card is expanded, show the flat list of that card's category
+          const expandedDevo = filteredDevos.find(d => d.id === expandedId);
+          const expandedCat = expandedDevo?.categoria || "General";
+          const catDevos = filteredDevos.filter(d => (d.categoria || "General") === expandedCat);
+
+          return (
             <div className="space-y-6">
-              {filteredDevos.map(d => (
-                <DevocionalCard
-                  key={d.id}
-                  d={d}
-                  isOpen={expandedId === d.id}
+              {catDevos.map(d => (
+                <DevocionalCard key={d.id} d={d} isOpen={expandedId === d.id}
                   onToggle={() => setExpandedId(expandedId === d.id ? null : d.id)}
-                  isAdmin={isAdmin}
-                  onEdit={handleEdit}
-                  onDelete={handleDelete}
-                >
+                  isAdmin={isAdmin} onEdit={handleEdit} onDelete={handleDelete}>
                   <DevocionalExpandedContent d={d} setQrData={setQrData} />
                 </DevocionalCard>
               ))}

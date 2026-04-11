@@ -1,0 +1,48 @@
+{
+  "name": "PlanLecturaProgreso",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "plan_id": {
+      "type": "string"
+    },
+    "plan_title": {
+      "type": "string"
+    },
+    "current_day": {
+      "type": "number",
+      "default": 1
+    },
+    "completed_days": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "default": []
+    },
+    "started_date": {
+      "type": "string"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_private": {
+      "type": "boolean",
+      "default": false
+    },
+    "friends": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "user_email",
+    "plan_id"
+  ]
+}

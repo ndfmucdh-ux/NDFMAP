@@ -43,6 +43,7 @@ const navLinks = [
   { label: "Control de Asistencia", href: "/asistencia" },
   { label: "Chat Comunitario", href: "/chat" },
   { label: "Rutas de Aprendizaje", href: "/rutas" },
+  { label: "Planes de Lectura", href: "/planes-lectura" },
   { label: "Sistema de Oración", href: "/oracion" },
   { label: "Círculos de Oración", href: "/circulos-oracion" },
   { label: "Mentoría", href: "/mentoria" },

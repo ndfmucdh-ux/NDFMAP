@@ -1,0 +1,65 @@
+{
+  "name": "PlanLectura",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Oraci\u00f3n",
+        "Biblia Completa",
+        "Libros B\u00edblicos",
+        "Fe",
+        "Familia",
+        "Liderazgo",
+        "J\u00f3venes",
+        "Sanidad",
+        "Prop\u00f3sito",
+        "Comunidad"
+      ]
+    },
+    "duration_days": {
+      "type": "number"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "Principiante",
+        "Intermedio",
+        "Avanzado"
+      ]
+    },
+    "points_reward": {
+      "type": "number",
+      "default": 100
+    },
+    "badge_name": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "participants_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "title",
+    "category",
+    "duration_days",
+    "content"
+  ]
+}

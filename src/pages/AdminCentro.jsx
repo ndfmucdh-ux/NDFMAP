@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import { Shield, Menu } from "lucide-react";
+import { Shield, LayoutDashboard, Users, ShieldCheck, Award, Heart } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import AdminSidebar from "../components/admin/AdminSidebar";
 import AdminStatsGrid from "../components/admin/AdminStatsGrid";
@@ -100,55 +100,69 @@ export default function AdminCentro() {
     }
   };
 
-  const TAB_LABELS = { dashboard: "Dashboard", usuarios: "Usuarios", moderacion: "Moderación", badges: "Badges", mentoria: "Mentoría" };
+  const TABS = [
+    { key: "dashboard", label: "Dashboard", icon: LayoutDashboard, color: "from-ndfm-gold to-amber-600" },
+    { key: "usuarios", label: "Usuarios", icon: Users, color: "from-blue-500 to-indigo-600" },
+    { key: "moderacion", label: "Moderación", icon: ShieldCheck, color: "from-purple-500 to-violet-600" },
+    { key: "badges", label: "Badges", icon: Award, color: "from-emerald-500 to-teal-600" },
+    { key: "mentoria", label: "Mentoría", icon: Heart, color: "from-pink-500 to-rose-600" },
+  ];
 
   return (
     <div className="bg-ndfm-dark min-h-screen flex">
-      <AdminSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
+      {/* Desktop Sidebar */}
+      <div className="hidden lg:block">
+        <AdminSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
+      </div>
       
       <main className="flex-1 overflow-y-auto">
-        {/* Top bar */}
-        <div className="sticky top-0 z-40 bg-[rgba(23,20,17,0.92)] backdrop-blur-xl border-b border-white/10 px-6 py-4 flex items-center justify-between" style={{ paddingTop: "calc(env(safe-area-inset-top) + 16px)" }}>
-          <div className="flex items-center gap-4">
-            <button onClick={() => setSidebarCollapsed(!sidebarCollapsed)} className="lg:hidden p-2 text-white/70 hover:text-white">
-              <Menu size={20} />
-            </button>
-            <div>
-              <h1 className="font-serif font-black text-white text-[20px] lg:text-[24px]">Centro de Comando</h1>
-              <p className="font-sans text-[11px] text-white/40">Bienvenido, {user.full_name || "Admin"}</p>
-            </div>
+        {/* Header with Image */}
+        <div className="relative">
+          <div className="absolute inset-0 h-[160px] lg:h-[120px]">
+            <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-30" />
+            <div className="absolute inset-0 bg-gradient-to-b from-ndfm-dark/60 to-ndfm-dark" />
           </div>
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-ndfm-gold/20 border border-ndfm-gold/40 flex items-center justify-center overflow-hidden">
-              {user.avatar_url ? <img src={user.avatar_url} className="w-full h-full object-cover" /> : <Shield size={14} className="text-ndfm-gold" />}
+          <div className="relative z-10 px-6 pt-6 pb-4" style={{ paddingTop: "calc(env(safe-area-inset-top) + 16px)" }}>
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[3px] mb-1">ADMINISTRACIÓN</p>
+                <h1 className="font-serif font-black text-white text-[22px] lg:text-[28px]">Centro de Comando</h1>
+                <p className="font-sans text-[12px] text-white/50 mt-1">Bienvenido, {user.full_name || "Admin"}</p>
+              </div>
+              <div className="w-10 h-10 rounded-full bg-ndfm-gold/20 border border-ndfm-gold/40 flex items-center justify-center overflow-hidden">
+                {user.avatar_url ? <img src={user.avatar_url} className="w-full h-full object-cover" /> : <Shield size={16} className="text-ndfm-gold" />}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Mobile Tabs */}
-        <div className="lg:hidden flex gap-1 px-4 pt-4 pb-2 overflow-x-auto">
-          {Object.entries(TAB_LABELS).map(([key, label]) => (
-            <button
-              key={key}
-              onClick={() => { 
-                if (key === "dashboard") navigate("/admin/centro");
-                else navigate(`/admin/centro?tab=${key}`);
-              }}
-              className={`font-sans text-[11px] font-bold px-4 py-2 rounded-full whitespace-nowrap transition-all ${
-                (tab || "dashboard") === key ? "bg-ndfm-gold text-ndfm-dark" : "text-white/50 bg-white/5"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+        {/* Mobile Tile Navigation */}
+        <div className="lg:hidden px-4 py-4">
+          <div className="grid grid-cols-3 gap-3">
+            {TABS.map(t => {
+              const Icon = t.icon;
+              const active = (tab || "dashboard") === t.key;
+              return (
+                <button key={t.key}
+                  onClick={() => t.key === "dashboard" ? navigate("/admin/centro") : navigate(`/admin/centro?tab=${t.key}`)}
+                  className={`flex flex-col items-center gap-2 p-4 rounded-2xl border transition-all ${
+                    active ? "bg-ndfm-gold/15 border-ndfm-gold/40 shadow-lg" : "bg-ndfm-surface border-white/8 hover:border-white/15"
+                  }`}>
+                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${t.color} flex items-center justify-center shadow-md`}>
+                    <Icon size={18} className="text-white" />
+                  </div>
+                  <span className={`font-sans text-[11px] font-bold ${active ? "text-ndfm-gold" : "text-white/60"}`}>{t.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Content */}
         <div className="p-4 lg:p-8">
-          {/* Page title for sub-tabs */}
           {tab && tab !== "dashboard" && (
             <div className="mb-6">
-              <h2 className="font-serif font-bold text-white text-[22px]">{TAB_LABELS[tab] || "Dashboard"}</h2>
+              <h2 className="font-serif font-bold text-white text-[22px]">{TABS.find(t => t.key === tab)?.label || "Dashboard"}</h2>
               <div className="w-8 h-0.5 bg-ndfm-gold mt-2" />
             </div>
           )}
@@ -160,16 +174,6 @@ export default function AdminCentro() {
           ) : renderContent()}
         </div>
       </main>
-
-      {/* Mobile sidebar overlay */}
-      {!sidebarCollapsed && (
-        <div className="lg:hidden fixed inset-0 z-50">
-          <div className="absolute inset-0 bg-black/60" onClick={() => setSidebarCollapsed(true)} />
-          <div className="absolute left-0 top-0 bottom-0 w-[240px] bg-ndfm-deeper border-r border-white/10 overflow-y-auto" style={{ paddingTop: "env(safe-area-inset-top)" }}>
-            <AdminSidebar collapsed={false} onToggle={() => setSidebarCollapsed(true)} />
-          </div>
-        </div>
-      )}
     </div>
   );
 }

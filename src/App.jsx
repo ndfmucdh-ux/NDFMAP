@@ -61,6 +61,7 @@ import PrimerosPasosHub from './pages/PrimerosPasosHub';
 import MinisterioMentores from './pages/MinisterioMentores';
 import ClasesDiscipulado from './pages/ClasesDiscipulado';
 import AdminCentro from './pages/AdminCentro';
+import PlanesLectura from './pages/PlanesLectura';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -151,6 +152,7 @@ const AuthenticatedApp = () => {
       <Route path="/ministerio-mentores" element={<MinisterioMentores />} />
       <Route path="/clases-discipulado" element={<ClasesDiscipulado />} />
       <Route path="/admin/centro" element={<AdminCentro />} />
+      <Route path="/planes-lectura" element={<PlanesLectura />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
       </motion.div>
