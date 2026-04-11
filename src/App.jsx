@@ -65,6 +65,7 @@ import PlanesLectura from './pages/PlanesLectura';
 import MisDescargas from './pages/MisDescargas';
 import Encuestas from './pages/Encuestas';
 import Formularios from './pages/Formularios';
+import MuroDeFe from './pages/MuroDeFe';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -159,6 +160,7 @@ const AuthenticatedApp = () => {
       <Route path="/mis-descargas" element={<MisDescargas />} />
       <Route path="/encuestas" element={<Encuestas />} />
       <Route path="/formularios" element={<Formularios />} />
+      <Route path="/muro-de-fe" element={<MuroDeFe />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
       </motion.div>

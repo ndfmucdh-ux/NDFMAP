@@ -18,6 +18,27 @@
       "type": "boolean",
       "title": "Aprobado",
       "default": false
+    },
+    "likes": {
+      "type": "number",
+      "default": 0,
+      "title": "Me gusta"
+    },
+    "liked_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "title": "Likes por"
+    },
+    "user_email": {
+      "type": "string",
+      "title": "Email del autor"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Imagen"
     }
   },
   "required": [

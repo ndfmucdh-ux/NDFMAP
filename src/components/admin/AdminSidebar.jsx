@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Users, Shield, BarChart3, Award, MessageSquare, Calendar, FileText, Heart, ChevronLeft, Send, ClipboardList, FileCheck } from "lucide-react";
+import { LayoutDashboard, Users, Shield, BarChart3, Award, MessageSquare, Calendar, FileText, Heart, ChevronLeft, Send, ClipboardList, FileCheck, Flame } from "lucide-react";
 
 const LINKS = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/admin/centro" },
@@ -10,7 +10,8 @@ const LINKS = [
   { icon: Send, label: "Telegram", href: "/admin/centro?tab=telegram" },
   { icon: ClipboardList, label: "Encuestas", href: "/admin/centro?tab=encuestas" },
   { icon: FileCheck, label: "Formularios", href: "/admin/centro?tab=formularios" },
-  { icon: BarChart3, label: "Métricas", href: "/admin/reportes" },
+  { icon: BarChart3, label: "Reportes", href: "/admin/centro?tab=reportes" },
+  { icon: Flame, label: "Muro de Fe", href: "/muro-de-fe" },
   { icon: FileText, label: "Análisis", href: "/admin/analisis" },
   { icon: MessageSquare, label: "Pastoral", href: "/admin/pastoral" },
   { icon: Calendar, label: "Planificador", href: "/admin/planificador" },

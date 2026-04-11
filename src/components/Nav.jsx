@@ -51,6 +51,7 @@ const navLinks = [
   { label: "Biblioteca Multimedia", href: "/biblioteca" },
   { label: "Encuestas", href: "/encuestas" },
   { label: "Formularios", href: "/formularios" },
+  { label: "Muro de Fe", href: "/muro-de-fe" },
   { label: "Testimonios", href: "/testimonios" },
   { label: "Directorio", href: "/directorio" },
   { label: "Onboarding", href: "/onboarding" }]

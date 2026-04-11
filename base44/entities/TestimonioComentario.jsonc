@@ -1,0 +1,27 @@
+{
+  "name": "TestimonioComentario",
+  "type": "object",
+  "properties": {
+    "testimonio_id": {
+      "type": "string",
+      "title": "ID Testimonio"
+    },
+    "user_email": {
+      "type": "string",
+      "title": "Email"
+    },
+    "user_name": {
+      "type": "string",
+      "title": "Nombre"
+    },
+    "text": {
+      "type": "string",
+      "title": "Comentario"
+    }
+  },
+  "required": [
+    "testimonio_id",
+    "user_email",
+    "text"
+  ]
+}
