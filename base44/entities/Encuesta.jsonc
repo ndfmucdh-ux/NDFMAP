@@ -1,0 +1,75 @@
+{
+  "name": "Encuesta",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Mensaje",
+        "Necesidades",
+        "Evento",
+        "General",
+        "Liderazgo"
+      ],
+      "title": "Categor\u00eda"
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "opcion_multiple",
+              "escala",
+              "texto_libre"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "title": "Preguntas"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "borrador",
+        "activa",
+        "cerrada"
+      ],
+      "default": "borrador",
+      "title": "Estado"
+    },
+    "responses_count": {
+      "type": "number",
+      "default": 0,
+      "title": "Total Respuestas"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Imagen"
+    }
+  },
+  "required": [
+    "title",
+    "questions",
+    "category"
+  ]
+}

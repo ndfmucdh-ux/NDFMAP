@@ -1,0 +1,46 @@
+{
+  "name": "RespuestaEncuesta",
+  "type": "object",
+  "properties": {
+    "encuesta_id": {
+      "type": "string",
+      "title": "ID Encuesta"
+    },
+    "encuesta_title": {
+      "type": "string",
+      "title": "T\u00edtulo Encuesta"
+    },
+    "user_email": {
+      "type": "string",
+      "title": "Email Usuario"
+    },
+    "user_name": {
+      "type": "string",
+      "title": "Nombre Usuario"
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question_index": {
+            "type": "number"
+          },
+          "answer": {
+            "type": "string"
+          }
+        }
+      },
+      "title": "Respuestas"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha"
+    }
+  },
+  "required": [
+    "encuesta_id",
+    "user_email",
+    "answers"
+  ]
+}
