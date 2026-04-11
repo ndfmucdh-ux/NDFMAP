@@ -2,7 +2,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
-import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield, Camera, Edit2, Users, Plus, X, AlertTriangle } from "lucide-react";
+import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield, Camera, Edit2, Users, Plus, X, AlertTriangle, Bookmark, BookOpen } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
@@ -18,10 +18,12 @@ export default function PerfilPage() {
   const [showAddKid, setShowAddKid] = useState(false);
   const [kidForm, setKidForm] = useState({ name: "", allergies: "", avatar_url: "" });
   const [savingKid, setSavingKid] = useState(false);
+  const [misFavoritos, setMisFavoritos] = useState([]);
 
   useEffect(() => {
     if (user) {
       base44.entities.MiembroFamilia.filter({ adult_email: user.email }).then(data => setFamily(data)).catch(() => {});
+      base44.entities.DevocionalFavorito.filter({ user_email: user.email }).then(setMisFavoritos).catch(() => {});
     }
   }, [user]);
 
@@ -287,6 +289,34 @@ export default function PerfilPage() {
                   <p className="font-sans text-[11px] text-white/50 mt-2">Ranking de Iglesia: <strong className="text-white">Top 15%</strong></p>
                 </div>
               </div>
+
+            {/* Biblioteca Personal (Favoritos) */}
+            <div className="bg-black/20 border border-white/5 rounded-[2rem] p-6 sm:p-8 mb-8 shadow-2xl">
+              <h3 className="font-serif font-bold text-white text-[18px] flex items-center gap-2 mb-4">
+                <Bookmark className="text-ndfm-gold" size={18} /> Mi Biblioteca Personal
+              </h3>
+              <p className="font-sans text-[12px] text-white/50 mb-6">Tus devocionales y reflexiones guardadas para un acceso rápido.</p>
+              
+              {misFavoritos.length === 0 ? (
+                <div className="text-center py-6 border-t border-white/5 border-dashed">
+                   <p className="text-[12px] text-white/40">No tienes devocionales guardados.</p>
+                </div>
+              ) : (
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {misFavoritos.map(fav => (
+                    <div key={fav.id} onClick={() => { navigate(`/devocionales?id=${fav.devocional_id}`); window.scrollTo(0,0); }} className="bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-4 cursor-pointer transition-colors group flex items-start gap-3 shadow-lg">
+                      <div className="w-8 h-8 rounded-lg bg-ndfm-gold/10 flex items-center justify-center shrink-0 border border-ndfm-gold/20">
+                         <BookOpen size={14} className="text-ndfm-gold" />
+                      </div>
+                      <div>
+                        <h4 className="font-serif font-bold text-white text-[14px] leading-tight group-hover:text-ndfm-gold transition-colors line-clamp-2 mb-1">{fav.devocional_title}</h4>
+                        <span className="text-[10px] text-ndfm-gold font-sans uppercase tracking-widest">Leer ahora →</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
 
               {/* Progress Bars for specific habits */}
               <div className="space-y-5 mb-8 relative z-10">

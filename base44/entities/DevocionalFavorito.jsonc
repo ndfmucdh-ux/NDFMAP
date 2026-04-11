@@ -1,0 +1,19 @@
+{
+  "name": "DevocionalFavorito",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "devocional_id": {
+      "type": "string"
+    },
+    "devocional_title": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_email",
+    "devocional_id"
+  ]
+}

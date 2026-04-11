@@ -3,7 +3,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { BookOpen, Plus, X, Trash2, QrCode, ArrowLeft, Wand2, Bell } from "lucide-react";
+import { BookOpen, Plus, X, Trash2, QrCode, ArrowLeft, Wand2, Bell, Search, Bookmark, MessageSquare, Heart, Send, User } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
@@ -23,6 +23,11 @@ export default function Devocionales() {
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [suscrito, setSuscrito] = useState(false);
   const [suscribing, setSuscribing] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [favoritos, setFavoritos] = useState([]);
+  const [comentarios, setComentarios] = useState([]);
+  const [newComment, setNewComment] = useState("");
+  const [sendingComment, setSendingComment] = useState(false);
   
   const CATEGORIES = ["Todos", "General", "Fe", "Esperanza", "Liderazgo", "Matrimonios", "Jóvenes", "Propósito", "Sanidad"];
 
@@ -33,8 +38,63 @@ export default function Devocionales() {
           setSuscrito(true);
         }
       }).catch(() => {});
+      base44.entities.DevocionalFavorito.filter({ user_email: user.email }).then(setFavoritos).catch(() => {});
     }
   }, [user]);
+
+  useEffect(() => {
+    if (selected) {
+      base44.entities.DevocionalComentario.filter({ devocional_id: selected.id }, "-date", 100).then(setComentarios).catch(() => {});
+    }
+  }, [selected]);
+
+  const handleToggleFavorito = async () => {
+    if (!user) { alert("Inicia sesión para guardar."); return; }
+    const existing = favoritos.find(f => f.devocional_id === selected.id);
+    if (existing) {
+      await base44.entities.DevocionalFavorito.delete(existing.id);
+      setFavoritos(favoritos.filter(f => f.id !== existing.id));
+    } else {
+      const fav = await base44.entities.DevocionalFavorito.create({
+        user_email: user.email,
+        devocional_id: selected.id,
+        devocional_title: selected.title
+      });
+      setFavoritos([...favoritos, fav]);
+    }
+  };
+
+  const handlePostComment = async () => {
+    if (!user || !newComment.trim()) return;
+    setSendingComment(true);
+    try {
+      const c = await base44.entities.DevocionalComentario.create({
+        devocional_id: selected.id,
+        user_email: user.email,
+        user_name: user.profile_name || user.full_name || "Usuario",
+        user_avatar: user.avatar_url || "",
+        text: newComment,
+        date: new Date().toISOString(),
+        likes: 0,
+        liked_by: []
+      });
+      setComentarios([c, ...comentarios]);
+      setNewComment("");
+    } catch(e) {}
+    setSendingComment(false);
+  };
+
+  const handleLikeComment = async (com) => {
+    if (!user) return;
+    const liked = com.liked_by?.includes(user.email);
+    const newLikes = liked ? com.likes - 1 : com.likes + 1;
+    const newLikedBy = liked ? com.liked_by.filter(e => e !== user.email) : [...(com.liked_by||[]), user.email];
+    
+    try {
+      const updated = await base44.entities.DevocionalComentario.update(com.id, { likes: newLikes, liked_by: newLikedBy });
+      setComentarios(comentarios.map(c => c.id === com.id ? updated : c));
+    } catch(e) {}
+  };
 
   const handleSubscribe = async () => {
     if (!user) {
@@ -241,27 +301,51 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
           {!selected ? (
             <motion.div key="grid" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
               
-              {/* Category Segregation */}
-              <div className="flex flex-wrap gap-2 justify-center mb-10">
-                {CATEGORIES.map(cat => (
-                  <button 
-                    key={cat}
-                    onClick={() => setActiveCategory(cat)}
-                    className={`px-5 py-2 rounded-full font-sans text-[12px] font-bold transition-all border ${activeCategory === cat ? 'bg-ndfm-gold text-ndfm-dark border-ndfm-gold shadow-gold' : 'bg-white/5 text-white/60 border-white/10 hover:border-ndfm-gold/50 hover:text-white'}`}
-                  >
-                    {cat}
-                  </button>
-                ))}
+              {/* Filters and Search */}
+              <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
+                <div className="flex flex-wrap gap-2 justify-center">
+                  {CATEGORIES.map(cat => (
+                    <button 
+                      key={cat}
+                      onClick={() => setActiveCategory(cat)}
+                      className={`px-5 py-2 rounded-full font-sans text-[12px] font-bold transition-all border ${activeCategory === cat ? 'bg-ndfm-gold text-ndfm-dark border-ndfm-gold shadow-gold' : 'bg-white/5 text-white/60 border-white/10 hover:border-ndfm-gold/50 hover:text-white'}`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+                <div className="relative w-full md:w-auto min-w-[280px]">
+                  <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40" />
+                  <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Buscar por palabra, título o versículo..." className="w-full bg-white/5 border border-white/10 text-white rounded-full pl-10 pr-4 py-2.5 font-sans text-[13px] focus:outline-none focus:border-ndfm-gold transition-colors" />
+                </div>
               </div>
 
-              {devocionales.filter(d => activeCategory === "Todos" || (d.categoria || "General") === activeCategory).length === 0 ? (
+              {devocionales.filter(d => {
+                const catMatch = activeCategory === "Todos" || (d.categoria || "General") === activeCategory;
+                const searchLower = searchQuery.toLowerCase();
+                const searchMatch = !searchQuery || 
+                  (d.title || "").toLowerCase().includes(searchLower) ||
+                  (d.versiculo || "").toLowerCase().includes(searchLower) ||
+                  (d.reflexion || "").toLowerCase().includes(searchLower) ||
+                  (d.fecha || d.dia || "").toLowerCase().includes(searchLower);
+                return catMatch && searchMatch;
+              }).length === 0 ? (
                 <div className="text-center py-20">
                   <BookOpen size={48} className="text-white/20 mx-auto mb-4" />
                   <p className="font-serif text-white/40 text-[18px]">Aún no hay devocionales disponibles.</p>
                 </div>
               ) : (
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {devocionales.filter(d => activeCategory === "Todos" || (d.categoria || "General") === activeCategory).map(d => (
+                  {devocionales.filter(d => {
+                    const catMatch = activeCategory === "Todos" || (d.categoria || "General") === activeCategory;
+                    const searchLower = searchQuery.toLowerCase();
+                    const searchMatch = !searchQuery || 
+                      (d.title || "").toLowerCase().includes(searchLower) ||
+                      (d.versiculo || "").toLowerCase().includes(searchLower) ||
+                      (d.reflexion || "").toLowerCase().includes(searchLower) ||
+                      (d.fecha || d.dia || "").toLowerCase().includes(searchLower);
+                    return catMatch && searchMatch;
+                  }).map(d => (
                     <motion.div key={d.id} whileHover={{ y: -5 }} className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl overflow-hidden cursor-pointer group shadow-lg" onClick={() => { setSelected(d); window.scrollTo({top:0, behavior:'smooth'}); }}>
                       {d.image_url && (
                         <div className="h-40 w-full overflow-hidden">
@@ -307,12 +391,17 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                     <span className="font-sans text-[11px] font-black text-ndfm-gold-deep uppercase tracking-[3px] bg-white/80 backdrop-blur px-3 py-1 rounded-full shadow-sm">
                       {selected.fecha || selected.dia}
                     </span>
-                    <button onClick={() => {
-                      const url = `${window.location.origin}/devocionales?id=${selected.id}`;
-                      setQrData({ url, title: selected.title });
-                    }} className="p-2.5 bg-white shadow-md text-ndfm-gold-deep hover:bg-ndfm-gold hover:text-white rounded-full transition-colors">
-                      <QrCode size={18} />
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <button onClick={handleToggleFavorito} className={`p-2.5 shadow-md rounded-full transition-colors ${favoritos.find(f => f.devocional_id === selected.id) ? 'bg-ndfm-gold text-white' : 'bg-white text-ndfm-gold-deep hover:bg-ndfm-gold hover:text-white'}`}>
+                        <Bookmark size={18} className={favoritos.find(f => f.devocional_id === selected.id) ? 'fill-white' : ''} />
+                      </button>
+                      <button onClick={() => {
+                        const url = `${window.location.origin}/devocionales?id=${selected.id}`;
+                        setQrData({ url, title: selected.title });
+                      }} className="p-2.5 bg-white shadow-md text-ndfm-gold-deep hover:bg-ndfm-gold hover:text-white rounded-full transition-colors">
+                        <QrCode size={18} />
+                      </button>
+                    </div>
                   </div>
                   
                   <h1 className="font-serif font-black text-[32px] md:text-[44px] leading-tight mb-2 text-[#2E2A25]">{selected.title}</h1>
@@ -340,6 +429,55 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                       <p className="font-serif text-[#4A4641] text-[16px] leading-relaxed" dangerouslySetInnerHTML={{ __html: selected.aplicacion }} />
                     </div>
                   )}
+
+                  {/* Comentarios */}
+                  <div className="mt-12 pt-10 border-t border-[#E0D6C2]/40">
+                    <h3 className="font-serif font-bold text-[22px] text-[#2E2A25] mb-6 flex items-center gap-2">
+                      <MessageSquare size={20} className="text-ndfm-gold-deep" /> Comentarios y Reflexiones
+                    </h3>
+                    
+                    {user ? (
+                      <div className="flex gap-3 mb-8">
+                        <div className="w-10 h-10 rounded-full bg-ndfm-gold/20 flex-shrink-0 overflow-hidden border border-ndfm-gold/30">
+                          {user.avatar_url ? <img src={user.avatar_url} className="w-full h-full object-cover" /> : <User size={20} className="m-auto mt-2 text-ndfm-gold-deep" />}
+                        </div>
+                        <div className="flex-1 relative">
+                          <textarea value={newComment} onChange={e => setNewComment(e.target.value)} placeholder="Comparte lo que Dios te habló a través de este devocional..." className="w-full bg-white border border-[#E0D6C2] rounded-2xl px-4 py-3 font-sans text-[14px] text-[#2E2A25] focus:outline-none focus:border-ndfm-gold resize-none" rows="2" />
+                          <button onClick={handlePostComment} disabled={!newComment.trim() || sendingComment} className="absolute bottom-3 right-3 bg-ndfm-gold hover:bg-ndfm-gold-deep text-white p-2 rounded-full disabled:opacity-50 transition-colors">
+                            <Send size={14} />
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="text-[13px] font-sans text-[#706B61] bg-white p-4 rounded-xl border border-[#E0D6C2] mb-8 text-center">Inicia sesión para unirte a la conversación y compartir.</p>
+                    )}
+                    
+                    <div className="space-y-4">
+                      {comentarios.length === 0 ? (
+                        <p className="text-center font-sans text-[13px] text-[#706B61] py-4">Sé el primero en compartir tu reflexión.</p>
+                      ) : (
+                        comentarios.map(com => (
+                          <div key={com.id} className="flex gap-3">
+                            <div className="w-10 h-10 rounded-full bg-slate-200 flex-shrink-0 overflow-hidden">
+                              {com.user_avatar ? <img src={com.user_avatar} className="w-full h-full object-cover" /> : <User size={20} className="m-auto mt-2 text-slate-400" />}
+                            </div>
+                            <div className="flex-1 bg-white p-4 rounded-2xl rounded-tl-sm border border-[#E0D6C2] shadow-sm">
+                              <div className="flex justify-between items-start mb-1">
+                                <span className="font-serif font-bold text-[14px] text-[#2E2A25]">{com.user_name}</span>
+                                <span className="font-sans text-[10px] text-[#706B61]">{new Date(com.date).toLocaleDateString()}</span>
+                              </div>
+                              <p className="font-serif text-[14px] text-[#4A4641] leading-relaxed mb-3">{com.text}</p>
+                              <div className="flex items-center gap-1">
+                                <button onClick={() => handleLikeComment(com)} className={`flex items-center gap-1.5 text-[11px] font-sans font-bold transition-colors ${com.liked_by?.includes(user?.email) ? 'text-red-500' : 'text-[#706B61] hover:text-red-500'}`}>
+                                  <Heart size={14} className={com.liked_by?.includes(user?.email) ? 'fill-red-500' : ''} /> {com.likes > 0 ? com.likes : 'Me gusta'}
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
             </motion.div>

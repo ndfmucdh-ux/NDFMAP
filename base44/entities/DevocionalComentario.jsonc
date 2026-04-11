@@ -1,0 +1,40 @@
+{
+  "name": "DevocionalComentario",
+  "type": "object",
+  "properties": {
+    "devocional_id": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "user_avatar": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "likes": {
+      "type": "number",
+      "default": 0
+    },
+    "liked_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "date": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "devocional_id",
+    "user_email",
+    "text"
+  ]
+}
