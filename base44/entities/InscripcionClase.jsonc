@@ -1,0 +1,22 @@
+{
+  "name": "InscripcionClase",
+  "type": "object",
+  "properties": {
+    "user_name": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_name",
+    "user_email"
+  ]
+}

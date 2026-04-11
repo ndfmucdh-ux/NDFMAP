@@ -273,6 +273,18 @@ export default function BibliaPage() {
 
             {activeSidebarTab === "read" && (
               <>
+                {/* BTX4 External Link */}
+                <a href="https://btx4-juan.sociedadbiblicaiberoamericana.net/?standalone=1" target="_blank" rel="noopener noreferrer" className={`flex items-center justify-between w-full p-4 rounded-3xl border ${isDark ? 'bg-gradient-to-r from-ndfm-gold/20 to-transparent border-ndfm-gold/30' : 'bg-gradient-to-r from-[#F5E0AD]/50 to-white border-[#D1AB5C]/30'} hover:scale-[1.02] transition-transform mb-6`}>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-ndfm-gold text-ndfm-dark flex items-center justify-center font-serif font-black shadow-gold shrink-0">B</div>
+                    <div className="text-left">
+                      <p className={`font-serif font-bold text-[15px] ${isDark ? 'text-white' : 'text-[#2E2A25]'}`}>Biblia Textual (BTX4)</p>
+                      <p className={`font-sans text-[11px] ${isDark ? 'text-white/50' : 'text-gray-500'}`}>Versión de Estudio Avanzada</p>
+                    </div>
+                  </div>
+                  <ArrowRight size={18} className="text-ndfm-gold" />
+                </a>
+
                 {/* Version Selector */}
                 <div className={`${bgCard} rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border transition-colors`}>
                   <label className="font-sans text-[11px] font-bold text-[#A6801C] uppercase tracking-wider mb-3 block">Traducción</label>

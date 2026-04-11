@@ -13,6 +13,7 @@ import TestimonialsSection from "../components/TestimonialsSection";
 import PrayerConnect from "../components/PrayerConnect";
 import QuickAccessSection from "../components/QuickAccessSection";
 import Footer from "../components/Footer";
+import DailyDevotionalWidget from "../components/DailyDevotionalWidget";
 import { BookOpen } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -48,6 +49,7 @@ export default function Home() {
         }
       `}</style>
       <BibleTile />
+      <DailyDevotionalWidget />
       <QuickAccessSection />
       <SermonGrid />
       <IdentitySection />

@@ -3,7 +3,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Plus, X, Heart, Shield, Users, Edit, Trash2 } from "lucide-react";
+import { Plus, X, Heart, Shield, Users, Edit, Trash2, ArrowRight } from "lucide-react";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -92,6 +92,27 @@ export default function MinisteriosHub() {
 
       <div className="py-20 px-6 lg:px-20 relative z-20 -mt-10">
         <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* Static Mentor Ministry Card */}
+          <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }}>
+            <Link to="/ministerio-mentores" className="relative flex flex-col h-full bg-ndfm-surface border border-[rgba(209,171,92,0.4)] rounded-[2rem] overflow-hidden group hover:shadow-[0_20px_50px_rgba(209,171,92,0.15)] transition-all duration-500">
+              <div className="relative h-[220px] overflow-hidden shrink-0">
+                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=700&q=80" alt="Mentoría" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-[rgba(15,13,11,0.4)] to-[rgba(15,13,11,0.2)]" />
+                <div className="absolute bottom-5 left-6 w-14 h-14 rounded-2xl bg-ndfm-gold border border-ndfm-gold/30 flex items-center justify-center shadow-lg shadow-gold">
+                  <Heart size={24} className="text-ndfm-dark" />
+                </div>
+              </div>
+              <div className="p-8 flex flex-col flex-1">
+                <span className="font-sans font-bold text-ndfm-gold text-[10px] uppercase tracking-wider mb-2 block">NUEVO MINISTERIO</span>
+                <h3 className="font-serif font-bold text-white text-[22px] mb-3 group-hover:text-ndfm-gold transition-colors">Ministerio de Mentores</h3>
+                <p className="font-sans text-white/60 text-[14px] leading-relaxed mb-6 flex-1">Acompañamiento personal para nuevos creyentes y líderes. Conéctate uno a uno.</p>
+                <div className="flex items-center gap-2 font-sans text-[13px] font-bold text-ndfm-gold mt-auto group-hover:translate-x-2 transition-transform">
+                  Ver Mentores <ArrowRight size={14} />
+                </div>
+              </div>
+            </Link>
+          </motion.div>
+
           {ministerios.map((m, i) => (
             <motion.div key={m.id || i} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 + (i * 0.1) }}>
               <Link to={m.href} className="relative flex flex-col h-full bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-[2rem] overflow-hidden group hover:border-[rgba(209,171,92,0.4)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)] transition-all duration-500">

@@ -1,0 +1,43 @@
+{
+  "name": "CitaMentoria",
+  "type": "object",
+  "properties": {
+    "mentor_id": {
+      "type": "string"
+    },
+    "mentor_name": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "time": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pendiente",
+        "confirmada",
+        "completada",
+        "cancelada"
+      ],
+      "default": "pendiente"
+    }
+  },
+  "required": [
+    "mentor_id",
+    "user_email",
+    "date",
+    "time"
+  ]
+}

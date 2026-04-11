@@ -5,13 +5,17 @@ import { useAuth } from "@/lib/AuthContext";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
-import { Compass, Users, Calendar, MapPin, MessageSquare, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Compass, Users, Calendar, MapPin, MessageSquare, ArrowRight, CheckCircle2, X } from "lucide-react";
 
 export default function PrimerosPasosHub() {
   const { user } = useAuth();
   const [mentores, setMentores] = useState([]);
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(true);
+  
+  const [showClassForm, setShowClassForm] = useState(false);
+  const [classForm, setClassForm] = useState({ name: "", email: "", phone: "", date: "" });
+  const [inscribiendo, setInscribiendo] = useState(false);
 
   useEffect(() => {
     // We fetch mentors from users with role 'leader' or 'admin' 
@@ -92,7 +96,7 @@ export default function PrimerosPasosHub() {
                 </div>
               </div>
             </div>
-            <button className="mt-4 bg-ndfm-gold text-ndfm-dark px-8 py-3.5 rounded-full font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light transition-all w-full md:w-auto">
+            <button onClick={() => setShowClassForm(true)} className="mt-4 bg-ndfm-gold text-ndfm-dark px-8 py-3.5 rounded-full font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light transition-all w-full md:w-auto">
               Inscribirme en la Clase
             </button>
           </div>
@@ -129,6 +133,52 @@ export default function PrimerosPasosHub() {
         </div>
 
       </div>
+
+      {/* Class Registration Modal */}
+      {showClassForm && (
+        <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setShowClassForm(false)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[400px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="font-serif font-bold text-white text-[20px]">Inscripción a Clase</h3>
+              <button onClick={() => setShowClassForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18} /></button>
+            </div>
+            <div className="space-y-4">
+              <input value={classForm.name} onChange={e => setClassForm({ ...classForm, name: e.target.value })} placeholder="Nombre Completo *" className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white font-sans text-[14px] outline-none focus:border-ndfm-gold" />
+              <input value={classForm.email} onChange={e => setClassForm({ ...classForm, email: e.target.value })} type="email" placeholder="Correo Electrónico *" className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white font-sans text-[14px] outline-none focus:border-ndfm-gold" />
+              <input value={classForm.phone} onChange={e => setClassForm({ ...classForm, phone: e.target.value })} placeholder="Teléfono" className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white font-sans text-[14px] outline-none focus:border-ndfm-gold" />
+              
+              <div>
+                <label className="block font-sans text-[11px] text-white/50 mb-1">Fecha de la clase a asistir</label>
+                <input type="date" value={classForm.date} onChange={e => setClassForm({ ...classForm, date: e.target.value })} className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white font-sans text-[14px] outline-none focus:border-ndfm-gold" />
+              </div>
+
+              <button 
+                onClick={async () => {
+                  if(!classForm.name || !classForm.email) return alert("Rellena los campos obligatorios");
+                  setInscribiendo(true);
+                  try {
+                    await base44.entities.InscripcionClase.create({
+                      user_name: classForm.name,
+                      user_email: classForm.email,
+                      phone: classForm.phone,
+                      date: classForm.date
+                    });
+                    alert("¡Inscripción confirmada! Te esperamos en la clase.");
+                    setShowClassForm(false);
+                    setClassForm({ name: "", email: "", phone: "", date: "" });
+                  } catch(e) {}
+                  setInscribiendo(false);
+                }} 
+                disabled={inscribiendo || !classForm.name || !classForm.email} 
+                className="w-full py-3.5 mt-2 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 transition-all flex items-center justify-center gap-2"
+              >
+                {inscribiendo ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin" /> : "Confirmar Inscripción"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <Footer />
     </div>
   );
