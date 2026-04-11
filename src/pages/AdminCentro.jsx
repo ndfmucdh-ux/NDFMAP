@@ -10,6 +10,7 @@ import RecentActivityFeed from "../components/admin/RecentActivityFeed";
 import UserManagement from "../components/admin/UserManagement";
 import ModerationPanel from "../components/admin/ModerationPanel";
 import BadgeManager from "../components/admin/BadgeManager";
+import LeaderHealthDashboard from "../components/admin/LeaderHealthDashboard";
 
 export default function AdminCentro() {
   const { user } = useAuth();
@@ -78,6 +79,8 @@ export default function AdminCentro() {
         return <ModerationPanel />;
       case "badges":
         return <BadgeManager />;
+      case "mentoria":
+        return <LeaderHealthDashboard />;
       default:
         return (
           <div className="space-y-8">
@@ -93,7 +96,7 @@ export default function AdminCentro() {
     }
   };
 
-  const TAB_LABELS = { dashboard: "Dashboard", usuarios: "Usuarios", moderacion: "Moderación", badges: "Badges" };
+  const TAB_LABELS = { dashboard: "Dashboard", usuarios: "Usuarios", moderacion: "Moderación", badges: "Badges", mentoria: "Mentoría" };
 
   return (
     <div className="bg-ndfm-dark min-h-screen flex">

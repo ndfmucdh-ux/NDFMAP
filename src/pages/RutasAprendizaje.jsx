@@ -24,7 +24,7 @@ export default function RutasAprendizaje() {
   const [showAdminForm, setShowAdminForm] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [formRuta, setFormRuta] = useState({ title: "", description: "", image_url: "", steps: [] });
-  const [newStep, setNewStep] = useState({ title: "", type: "reading", description: "", url: "", points: 10 });
+  const [newStep, setNewStep] = useState({ title: "", type: "reading", description: "", url: "", points: 10, bible_verse: "", bg_image: "" });
 
   const loadData = async () => {
     try {
@@ -70,7 +70,7 @@ export default function RutasAprendizaje() {
   const handleAddStep = () => {
     if (!newStep.title) return;
     setFormRuta({ ...formRuta, steps: [...formRuta.steps, newStep] });
-    setNewStep({ title: "", type: "reading", description: "", url: "", points: 10 });
+    setNewStep({ title: "", type: "reading", description: "", url: "", points: 10, bible_verse: "", bg_image: "" });
   };
 
   const handleEnroll = async (ruta) => {
@@ -272,6 +272,11 @@ export default function RutasAprendizaje() {
                       </div>
                       
                       <h4 className="font-serif font-bold text-white text-[20px] mb-3">{step.title}</h4>
+                      {step.bible_verse && (
+                        <div className="bg-ndfm-gold/5 border border-ndfm-gold/20 rounded-xl p-4 mb-4">
+                          <p className="font-serif text-[14px] text-ndfm-gold italic leading-relaxed">📖 {step.bible_verse}</p>
+                        </div>
+                      )}
                       <p className="font-sans text-[14px] text-white/60 mb-6 leading-relaxed">{step.description}</p>
                       
                       {step.url && !isLocked && (
@@ -375,6 +380,9 @@ export default function RutasAprendizaje() {
                       const steps = [...formRuta.steps]; steps[i] = {...steps[i], url: e.target.value}; setFormRuta({...formRuta, steps});
                     }} className="px-2 py-1.5 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[11px] outline-none" placeholder="URL recurso" />
                   </div>
+                  <input value={s.bible_verse || ''} onChange={e => {
+                    const steps = [...formRuta.steps]; steps[i] = {...steps[i], bible_verse: e.target.value}; setFormRuta({...formRuta, steps});
+                  }} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[11px] outline-none mt-2 focus:border-ndfm-gold" placeholder="📖 Versículo Bíblico (Ej: Romanos 8:28)" />
                 </div>
               ))}
             </div>
@@ -392,6 +400,7 @@ export default function RutasAprendizaje() {
               </div>
               <textarea value={newStep.description} onChange={e => setNewStep({...newStep, description: e.target.value})} placeholder="Instrucciones..." rows={2} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] outline-none" />
               <input value={newStep.url} onChange={e => setNewStep({...newStep, url: e.target.value})} placeholder="URL del recurso (opcional)" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] outline-none" />
+              <input value={newStep.bible_verse} onChange={e => setNewStep({...newStep, bible_verse: e.target.value})} placeholder="Versículo Bíblico (Ej: Romanos 8:28)" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] outline-none" />
               <button onClick={handleAddStep} className="w-full bg-white/10 hover:bg-white/20 text-white font-bold text-[12px] py-2 rounded-lg transition-colors">Añadir a la secuencia</button>
             </div>
 
