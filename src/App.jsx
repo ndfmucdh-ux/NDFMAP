@@ -56,6 +56,7 @@ import RutasAprendizaje from './pages/RutasAprendizaje';
 import BibliotecaMultimedia from './pages/BibliotecaMultimedia';
 import ChatWidget from './components/ChatWidget';
 import Suscripciones from './pages/Suscripciones';
+import PrimerosPasosHub from './pages/PrimerosPasosHub';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -132,6 +133,7 @@ const AuthenticatedApp = () => {
       <Route path="/rutas" element={<RutasAprendizaje />} />
       <Route path="/biblioteca" element={<BibliotecaMultimedia />} />
       <Route path="/suscripciones" element={<Suscripciones />} />
+      <Route path="/primeros-pasos-hub" element={<PrimerosPasosHub />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

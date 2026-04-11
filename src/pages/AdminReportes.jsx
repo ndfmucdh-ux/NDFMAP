@@ -57,18 +57,40 @@ export default function AdminReportes() {
         }));
         setGroupData(gData);
 
-        // Build mock growth data based on total (distributing total linearly to simulate growth)
-        // Since we don't have historical points mapped by month easily in this simplified dataset
-        const baseA = Math.floor(asistencia.length / 6);
-        const baseM = Math.floor(users.length / 6);
-        setGrowthData([
-          { month: 'Nov', miembros: baseM * 1, asistencias: baseA * 1 },
-          { month: 'Dic', miembros: baseM * 2, asistencias: baseA * 2 },
-          { month: 'Ene', miembros: baseM * 3, asistencias: baseA * 3 },
-          { month: 'Feb', miembros: baseM * 4, asistencias: baseA * 4 },
-          { month: 'Mar', miembros: baseM * 5, asistencias: baseA * 5 },
-          { month: 'Abr', miembros: users.length, asistencias: asistencia.length },
-        ]);
+        // Build real growth data grouped by month
+        const last6Months = Array.from({length: 6}).map((_, i) => {
+          const d = new Date();
+          d.setMonth(d.getMonth() - (5 - i));
+          return {
+            month: d.toLocaleString('es-ES', { month: 'short' }),
+            year: d.getFullYear(),
+            mIdx: d.getMonth()
+          };
+        });
+
+        const mappedGrowthData = last6Months.map(m => {
+          const asistenciasCount = asistencia.filter(a => {
+            const d = new Date(a.date || a.created_date);
+            return d.getMonth() === m.mIdx && d.getFullYear() === m.year;
+          }).length;
+          
+          const miembrosCount = users.filter(u => {
+            const d = new Date(u.created_date);
+            return d.getMonth() === m.mIdx && d.getFullYear() === m.year;
+          }).length;
+
+          return { month: m.month, miembros: miembrosCount, asistencias: asistenciasCount };
+        });
+
+        // Make it cumulative
+        let cM = 0, cA = 0;
+        const cumulativeGData = mappedGrowthData.map(d => {
+          cM += d.miembros;
+          cA += d.asistencias;
+          return { month: d.month, miembros: cM, asistencias: cA };
+        });
+
+        setGrowthData(cumulativeGData);
 
         setLoading(false);
       }).catch((e) => {

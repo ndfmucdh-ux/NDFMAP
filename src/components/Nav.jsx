@@ -181,34 +181,7 @@ export default function Nav() {
 
         {/* Right */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <div className="relative group">
-            <button className="p-2 text-white/70 hover:text-ndfm-gold transition-colors flex items-center gap-1">
-              <Globe size={18} />
-            </button>
-            <div className="absolute top-full right-0 mt-0 pt-2 w-32 bg-transparent hidden group-hover:block hover:block">
-              <div className="bg-ndfm-surface border border-white/10 rounded-xl shadow-2xl py-2">
-               {['es|Español', 'en|English', 'pt|Português', 'fr|Français', 'it|Italiano'].map(lang => {
-                 const [code, name] = lang.split('|');
-                 return (
-                   <button key={code} onClick={() => {
-                     const select = document.querySelector('.goog-te-combo');
-                     if (select) {
-                       select.value = code;
-                       select.dispatchEvent(new Event('change'));
-                     } else {
-                       window.location.hash = `#googtrans(es|${code})`;
-                       window.location.reload();
-                     }
-                   }} className="w-full text-left px-4 py-2 text-[12px] text-white/70 hover:bg-white/5 hover:text-ndfm-gold">
-                     {name}
-                   </button>
-                 );
-               })}
-               {/* Hidden div to mount Google Translate correctly without breaking the UI */}
-               <div id="google_translate_element" className="hidden" />
-              </div>
-            </div>
-          </div>
+
           <button 
             onClick={() => navigate('/notificaciones')}
             className="p-2 text-white/70 hover:text-ndfm-gold transition-colors relative"

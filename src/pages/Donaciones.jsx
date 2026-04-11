@@ -111,9 +111,6 @@ export default function Donaciones() {
               <p className="font-sans text-[13px] text-white/60 mb-6">Gracias a tus aportes regulares, estamos sosteniendo ministerios, orfanatos y misiones alrededor del mundo.</p>
               
               <div className="flex flex-wrap gap-4">
-                <button onClick={() => alert("Configurando ofrenda recurrente automática...")} className="bg-ndfm-gold hover:bg-ndfm-gold-light text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full flex items-center gap-2 transition-all shadow-gold">
-                  <RefreshCw size={16} /> Configurar Siembra Automática
-                </button>
                 {donaciones.length > 0 && (
                   <button onClick={() => alert("Generando reporte anual para impuestos...")} className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-sans font-bold text-[13px] px-6 py-3 rounded-full flex items-center gap-2 transition-all">
                     <Download size={16} /> Obtener Reporte Anual de Impuestos

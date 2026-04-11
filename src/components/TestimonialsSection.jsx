@@ -33,7 +33,7 @@ export default function TestimonialsSection() {
       <div className="max-w-[1200px] mx-auto px-6 lg:px-20">
         <div className="text-center mb-12">
           <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-3">TESTIMONIOS</span>
-          <h2 className="font-serif font-bold text-white" style={{ fontSize: "clamp(28px,4vw,44px)" }}>Lo que El Padre Está Haciendo</h2>
+          <h2 className="font-serif font-bold text-white" style={{ fontSize: "clamp(28px,4vw,44px)" }}>Lo que El Padre Está Manifestando</h2>
         </div>
       </div>
 

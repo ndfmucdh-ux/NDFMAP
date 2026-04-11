@@ -107,6 +107,9 @@ export default function PerfilPage() {
       }
       setShowTalentoForm(false);
       alert("Información guardada. ¡Gracias por querer servir!");
+      try {
+        await base44.functions.invoke("notifyInterestGroupLeaders", { talentoForm: payload });
+      } catch(err) {}
     } catch(e) {}
   };
 
@@ -303,7 +306,7 @@ export default function PerfilPage() {
               {/* Conexión por Intereses */}
               <div className="bg-ndfm-gold/10 border border-ndfm-gold/30 rounded-3xl p-8">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-serif font-bold text-white text-[20px] flex items-center gap-2"><Zap className="text-ndfm-gold" size={20}/> Conexión por Intereses</h3>
+                  <h3 className="font-serif font-bold text-white text-[20px] flex items-center gap-2"><Zap className="text-ndfm-gold" size={20}/> Conecta tus talentos!</h3>
                   <button onClick={() => { setTalentoForm(miTalento || { talents: "", availability: "", phone: "" }); setShowTalentoForm(true); }} className="font-sans font-bold text-[11px] bg-ndfm-gold text-ndfm-dark px-4 py-2 rounded-full hover:bg-ndfm-gold-light">Actualizar Mi Perfil de Servicio</button>
                 </div>
                 <p className="font-sans text-[13px] text-white/70 mb-4">Nuestros líderes buscan constantemente nuevos talentos (música, cocina, tecnología, enseñanza, etc.) para servir en el Reino.</p>
