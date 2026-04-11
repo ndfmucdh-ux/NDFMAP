@@ -7,6 +7,7 @@ import { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
+import MinistryProgressPanel from "../components/MinistryProgressPanel";
 
 export default function SuperKids() {
   const [form, setForm] = useState({ parentName: "", childName: "", email: "", phone: "", age: "" });
@@ -103,6 +104,7 @@ export default function SuperKids() {
             )}
           </motion.div>
         </div>
+        <MinistryProgressPanel ministryId="superkids" categoryName="Infantil" title="Panel de Padres: SuperKids" />
       </div>
       <Footer />
     </div>

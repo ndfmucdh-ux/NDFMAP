@@ -6,6 +6,7 @@ import { Heart, Users, BookOpen, ArrowRight, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
+import MinistryProgressPanel from "../components/MinistryProgressPanel";
 import { base44 } from "@/api/base44Client";
 
 export default function MatrimoniosInfluencia() {
@@ -101,6 +102,7 @@ export default function MatrimoniosInfluencia() {
             )}
           </motion.div>
         </div>
+        <MinistryProgressPanel ministryId="matrimonios" categoryName="Matrimonios" title="Panel: Matrimonios de Influencia" />
       </div>
       <Footer />
     </div>

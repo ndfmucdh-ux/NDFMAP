@@ -6,6 +6,7 @@ import { Crown, Heart, Sparkles, Users, ArrowRight, CheckCircle2 } from "lucide-
 import { useState } from "react";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
+import MinistryProgressPanel from "../components/MinistryProgressPanel";
 import { base44 } from "@/api/base44Client";
 
 export default function HijasDelRey() {
@@ -99,6 +100,7 @@ export default function HijasDelRey() {
             )}
           </motion.div>
         </div>
+        <MinistryProgressPanel ministryId="hijas-del-rey" categoryName="Mujeres" title="Mi Progreso: Hijas del Rey" />
       </div>
       <Footer />
     </div>

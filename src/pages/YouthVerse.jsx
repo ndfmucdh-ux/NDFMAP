@@ -6,6 +6,7 @@ import { Flame, Shield, Users, ArrowRight, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
+import MinistryProgressPanel from "../components/MinistryProgressPanel";
 import { base44 } from "@/api/base44Client";
 
 export default function YouthVerse() {
@@ -101,6 +102,7 @@ export default function YouthVerse() {
             )}
           </motion.div>
         </div>
+        <MinistryProgressPanel ministryId="youthverse" categoryName="Jóvenes" title="Mi Progreso: YouthVerse" />
       </div>
       <Footer />
     </div>
