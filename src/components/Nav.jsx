@@ -227,15 +227,20 @@ export default function Nav() {
             <Search size={18} />
           </button>
           {user ? (
-            <button onClick={() => { navigate('/perfil'); window.scrollTo(0,0); }} className="hidden lg:flex items-center justify-center w-9 h-9 rounded-full bg-ndfm-gold/20 border border-ndfm-gold/50 overflow-hidden hover:scale-105 transition-transform ml-2">
+            <button onClick={() => { navigate('/perfil'); window.scrollTo(0,0); }} className="flex items-center justify-center w-8 h-8 lg:w-9 lg:h-9 rounded-full bg-ndfm-gold/20 border border-ndfm-gold/50 overflow-hidden hover:scale-105 transition-transform ml-1 lg:ml-2 shrink-0">
               {user.avatar_url ? <img src={user.avatar_url} className="w-full h-full object-cover" alt="Perfil" /> : <User size={16} className="text-ndfm-gold" />}
             </button>
           ) : (
-            <button
-              onClick={() => scrollTo("/#visita")}
-              className="hidden lg:flex items-center gap-1 bg-ndfm-gold text-ndfm-dark font-sans text-[13px] font-bold px-5 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 ml-2">
-              Planear Mi Visita →
-            </button>
+            <>
+              <button
+                onClick={() => scrollTo("/#visita")}
+                className="hidden lg:flex items-center gap-1 bg-ndfm-gold text-ndfm-dark font-sans text-[13px] font-bold px-5 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 ml-2">
+                Planear Mi Visita →
+              </button>
+              <button onClick={() => { navigate('/perfil'); window.scrollTo(0,0); }} className="flex lg:hidden items-center justify-center w-8 h-8 rounded-full bg-white/10 border border-white/20 ml-1 shrink-0">
+                <User size={14} className="text-white/70" />
+              </button>
+            </>
           )}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}

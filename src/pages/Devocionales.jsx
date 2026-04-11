@@ -27,7 +27,7 @@ export default function Devocionales() {
     setExtracting(true);
     try {
       let fileText = "";
-      const isTextFile = file.name.match(/\.(md|markdown|txt|json|csv|html)$/i);
+      const isTextFile = file.name.match(/\.(md|markdown|txt|json|csv|html|rtf)$/i);
       
       let file_url = null;
       if (isTextFile) {
@@ -42,10 +42,17 @@ export default function Devocionales() {
         file_url = uploadRes.file_url;
       }
 
-      let promptText = `Eres un extractor y redactor de devocionales de inteligencia artificial de nivel experto. El usuario ha subido un documento o archivo de datos. Tu tarea es leer, analizar y renderizar/interpretar perfectamente su contenido. No importa si es contenido crudo, código, texto desordenado o un devocional en bruto: extrae la información clave, mejórala sustancialmente y formula un devocional interactivo, rico y detallado siguiendo EXACTAMENTE esta estructura JSON. Preserva y respeta el formato original si es Markdown o HTML, adaptándolo a un HTML semántico y limpio. Extrae la esencia y transfórmalo en una obra maestra espiritual y aplicable. Añade una sección de "Action Points" o "Puntos de Acción" a la aplicación práctica basándote en la sabiduría del texto original.`;
+      let promptText = `Eres un extractor y redactor de devocionales de inteligencia artificial de nivel experto. El usuario ha subido un documento o archivo de datos. 
+TU TAREA ES LEER, ANALIZAR Y RENDERIZAR TODO EL CONTENIDO SIN EXCEPCIÓN. 
+REGLAS CRÍTICAS:
+1. NO RESUMAS la información. Procesa y renderiza el texto COMPLETO en tu respuesta.
+2. Si el documento contiene múltiples idiomas, múltiples opciones, o secciones extensas, DEBES incluirlas y estructurarlas absolutamente TODAS. No recortes ni abrevies.
+3. Preserva y respeta el formato original (especialmente si es Markdown, RTF o HTML), adaptándolo a un HTML semántico y limpio dentro del campo 'reflexion'.
+4. Extrae la esencia de forma profesional y formula el devocional siguiendo EXACTAMENTE esta estructura JSON.
+5. Añade una sección de "Action Points" o "Puntos de Acción" a la aplicación práctica basándote en la sabiduría de la totalidad del texto.`;
       
       if (fileText) {
-        promptText += `\n\nAquí tienes el contenido completo del archivo para que lo analices detalladamente:\n\n${fileText}`;
+        promptText += `\n\nAquí tienes el contenido COMPLETO del archivo. Por favor asimílalo en su totalidad y plásmalo detalladamente sin resumir:\n\n${fileText}`;
       }
 
       const res = await base44.integrations.Core.InvokeLLM({
@@ -269,7 +276,7 @@ export default function Devocionales() {
                 <label className={`flex items-center gap-2 ${extracting ? 'bg-purple-500/50' : 'bg-purple-500'} hover:bg-purple-400 text-white font-sans font-bold text-[12px] px-4 py-2 rounded-full cursor-pointer transition-colors shadow-lg`}>
                   {extracting ? <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <Wand2 size={14} />}
                   {extracting ? "Analizando..." : "Extraer desde Archivo (IA)"}
-                  <input type="file" accept=".txt,.pdf,.docx,.doc,.md,.markdown,.json,.html,.csv" onChange={handleExtractFromDocument} disabled={extracting} className="hidden" />
+                  <input type="file" accept=".txt,.pdf,.docx,.doc,.md,.markdown,.json,.html,.csv,.rtf" onChange={handleExtractFromDocument} disabled={extracting} className="hidden" />
                 </label>
                 <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button>
               </div>
