@@ -121,11 +121,11 @@ export default function RutasAprendizaje() {
         </div>
         <MobileHeader title="Rutas de Aprendizaje" />
         <EditableHeader 
-          pageId="rutas-aprendizaje"
-          icon={Map}
-          defaultTag="RUTAS DE APRENDIZAJE"
-          defaultTitle="Camino del Discipulado"
-          defaultSubtitle="Sigue un plan estructurado de crecimiento espiritual a tu propio ritmo. Completa pasos y gana puntos."
+           pageId="rutas-aprendizaje"
+           icon={Map}
+           defaultTag="RUTAS DE APRENDIZAJE"
+           defaultTitle="Camino del Discipulado"
+           defaultSubtitle="Sigue un plan estructurado de crecimiento espiritual a tu propio ritmo. Completa pasos y gana puntos de fe."
           defaultImage="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=1600&q=80"
         />
       </div>

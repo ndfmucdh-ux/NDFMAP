@@ -3,7 +3,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import { useState, useEffect } from "react";
-import { Send, Heart, Users, Flame, BookOpen, HandHeart, Sparkles, Bell, CheckCircle2 } from "lucide-react";
+import { Send, Heart, Users, Flame, BookOpen, HandHeart, Sparkles, Bell, CheckCircle2, Wand2, Loader2 } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
@@ -24,6 +24,8 @@ export default function SistemaOracion() {
   const [sent, setSent] = useState(false);
   const [notifyingId, setNotifyingId] = useState(null);
   const [tab, setTab] = useState("activo");
+  const [aiGeneratingId, setAiGeneratingId] = useState(null);
+  const [aiReflection, setAiReflection] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -62,6 +64,58 @@ export default function SistemaOracion() {
   };
 
   const displayedPeticiones = peticiones.filter(p => tab === 'activo' ? p.status !== 'respondida' : p.status === 'respondida');
+
+  const handleAiPrayer = async (p) => {
+    setAiGeneratingId(p.id);
+    setAiReflection(null);
+    try {
+      const result = await base44.integrations.Core.InvokeLLM({
+        prompt: `Eres un consejero pastoral compasivo de la iglesia Nación de Fe Michigan. Analiza esta petición de oración y genera una reflexión bíblica breve y personalizada de aliento.
+
+Petición: "${p.texto}"
+Categoría: ${p.categoria}
+
+IMPORTANTE: Usa "Padre" en vez de "Dios". Usa "Las Escrituras del Padre" en vez de "Palabra de Dios".
+
+Genera:
+1. Un versículo bíblico de aliento relevante (cita completa)
+2. Una reflexión pastoral breve (2-3 oraciones máximo) conectando el versículo con la situación
+3. Una oración corta de intercesión personalizada (2 oraciones)`,
+        response_json_schema: {
+          type: "object",
+          properties: {
+            versiculo: { type: "string" },
+            reflexion: { type: "string" },
+            oracion: { type: "string" }
+          },
+          required: ["versiculo", "reflexion", "oracion"]
+        }
+      });
+      setAiReflection({ ...result, peticionId: p.id, peticionUser: p.created_by, peticionTexto: p.texto });
+    } catch(e) {
+      alert("Error generando reflexión. Intenta de nuevo.");
+    }
+    setAiGeneratingId(null);
+  };
+
+  const handleSendAiReflection = async () => {
+    if (!aiReflection || !aiReflection.peticionUser) return;
+    try {
+      const message = `📖 ${aiReflection.versiculo}\n\n${aiReflection.reflexion}\n\n🙏 ${aiReflection.oracion}`;
+      await base44.entities.Notificacion.create({
+        title: "Reflexión Pastoral para ti",
+        message: message,
+        type: "sistema",
+        date: new Date().toISOString(),
+        read: false,
+        user_email: aiReflection.peticionUser
+      });
+      alert("Reflexión bíblica enviada exitosamente al usuario.");
+      setAiReflection(null);
+    } catch(e) {
+      alert("Error enviando la reflexión.");
+    }
+  };
 
   const handleNotifyPastoral = async (p) => {
     if (!p.created_by) return alert("Esta petición fue creada de forma anónima o sin cuenta registrada.");
@@ -216,8 +270,16 @@ export default function SistemaOracion() {
                           {notifyingId === p.id ? "..." : <><Bell size={12}/> Notificar</>}
                         </button>
                         <button 
+                          onClick={() => handleAiPrayer(p)}
+                          disabled={aiGeneratingId === p.id}
+                          className="flex items-center justify-center gap-1 w-[72px] py-2 rounded-xl bg-purple-500/20 text-purple-400 border border-purple-500/30 hover:bg-purple-500 hover:text-white transition-colors font-sans text-[9px] uppercase font-bold text-center leading-tight"
+                          title="Generar Reflexión con IA"
+                        >
+                          {aiGeneratingId === p.id ? <Loader2 size={12} className="animate-spin"/> : <><Wand2 size={12}/> IA</>}
+                        </button>
+                        <button 
                           onClick={() => handleAnswered(p)}
-                          className="flex items-center justify-center gap-1 w-[72px] py-2 rounded-xl bg-green-500/20 text-green-400 border border-green-500/30 hover:bg-green-500 hover:text-white transition-colors font-sans text-[9px] uppercase font-bold text-center leading-tight mt-2"
+                          className="flex items-center justify-center gap-1 w-[72px] py-2 rounded-xl bg-green-500/20 text-green-400 border border-green-500/30 hover:bg-green-500 hover:text-white transition-colors font-sans text-[9px] uppercase font-bold text-center leading-tight"
                           title="Marcar como Respondida"
                         >
                           <CheckCircle2 size={12}/> Milagro
@@ -235,7 +297,7 @@ export default function SistemaOracion() {
                     <Heart size={40} className="text-ndfm-gold/50" />
                   </div>
                   <h3 className="font-serif font-bold text-white text-[24px] mb-2">Sé el primero</h3>
-                  <p className="font-serif text-white/50 text-[18px]">Comparte tu petición y dejemos que Dios obre.</p>
+                  <p className="font-serif text-white/50 text-[18px]">Comparte tu petición y dejemos que el Padre obre.</p>
                 </motion.div>
               )}
             </div>
@@ -244,6 +306,48 @@ export default function SistemaOracion() {
         </div>
       </div>
       </PullToRefresh>
+
+      {/* AI Reflection Modal */}
+      {aiReflection && (
+        <div className="fixed inset-0 z-[200] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setAiReflection(null)}>
+          <div className="bg-ndfm-surface border border-purple-500/30 rounded-3xl p-8 max-w-[500px] w-full shadow-[0_20px_60px_rgba(168,85,247,0.15)]" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="font-serif font-bold text-white text-[20px] flex items-center gap-2"><Wand2 size={20} className="text-purple-400"/> Reflexión Generada por IA</h3>
+              <button onClick={() => setAiReflection(null)} className="text-white/40 hover:text-white">✕</button>
+            </div>
+            
+            <div className="bg-black/30 rounded-2xl p-5 border border-white/5 mb-4">
+              <p className="font-sans text-[11px] text-white/40 uppercase tracking-wider mb-2">Petición Original</p>
+              <p className="font-serif text-white/70 text-[14px] italic">"{aiReflection.peticionTexto?.substring(0, 100)}..."</p>
+            </div>
+
+            <div className="space-y-4 mb-6">
+              <div className="bg-ndfm-gold/10 border border-ndfm-gold/20 rounded-2xl p-5">
+                <p className="font-sans text-[10px] text-ndfm-gold font-bold uppercase tracking-wider mb-2">📖 Versículo de Aliento</p>
+                <p className="font-serif text-white text-[16px] italic leading-relaxed">{aiReflection.versiculo}</p>
+              </div>
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-5">
+                <p className="font-sans text-[10px] text-white/50 font-bold uppercase tracking-wider mb-2">💬 Reflexión Pastoral</p>
+                <p className="font-serif text-white/90 text-[15px] leading-relaxed">{aiReflection.reflexion}</p>
+              </div>
+              <div className="bg-purple-500/10 border border-purple-500/20 rounded-2xl p-5">
+                <p className="font-sans text-[10px] text-purple-300 font-bold uppercase tracking-wider mb-2">🙏 Oración de Intercesión</p>
+                <p className="font-serif text-white/80 text-[14px] italic leading-relaxed">{aiReflection.oracion}</p>
+              </div>
+            </div>
+
+            <div className="flex gap-3">
+              <button onClick={() => { handleAiPrayer({ id: aiReflection.peticionId, texto: aiReflection.peticionTexto, categoria: 'General', created_by: aiReflection.peticionUser }); }} className="flex-1 py-3 rounded-xl border border-purple-500/30 text-purple-300 font-sans font-bold text-[12px] hover:bg-purple-500/20 transition-colors">
+                Regenerar
+              </button>
+              <button onClick={handleSendAiReflection} className="flex-1 py-3 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] hover:bg-ndfm-gold-light transition-colors shadow-gold flex items-center justify-center gap-2">
+                <Send size={14}/> Enviar al Usuario
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <Footer />
     </div>
   );

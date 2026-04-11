@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { Home, MapPin, UserPlus, CheckCircle, Navigation, Users, Mail, Check, X } from "lucide-react";
+import { Home, MapPin, UserPlus, CheckCircle, Navigation, Users, Mail, Check, X, BookOpen } from "lucide-react";
+import { Link } from "react-router-dom";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import { base44 } from "@/api/base44Client";
@@ -215,11 +216,16 @@ export default function CasasDeVida() {
           <div className="lg:col-span-5 space-y-4 max-h-[500px] overflow-y-auto custom-scrollbar pr-2 relative">
             <div className="sticky top-0 bg-ndfm-dark z-10 pb-2 flex items-center justify-between">
               <h3 className="font-serif font-bold text-white text-[20px]">Directorio de Casas</h3>
-              {isLeader && (
-                <button onClick={() => setShowAdminForm(true)} className="bg-white/10 hover:bg-ndfm-gold hover:text-ndfm-dark text-white px-4 py-2 rounded-full font-sans font-bold text-[11px] transition-colors shadow-lg">
-                  Añadir Casa
-                </button>
-              )}
+              <div className="flex items-center gap-2">
+                <Link to="/clases-discipulado" className="bg-ndfm-gold/20 hover:bg-ndfm-gold hover:text-ndfm-dark text-ndfm-gold px-4 py-2 rounded-full font-sans font-bold text-[11px] transition-colors shadow-lg flex items-center gap-1.5 border border-ndfm-gold/30">
+                  <BookOpen size={12}/> Clases Semanales
+                </Link>
+                {isLeader && (
+                  <button onClick={() => setShowAdminForm(true)} className="bg-white/10 hover:bg-ndfm-gold hover:text-ndfm-dark text-white px-4 py-2 rounded-full font-sans font-bold text-[11px] transition-colors shadow-lg">
+                    Añadir Casa
+                  </button>
+                )}
+              </div>
             </div>
             {loading ? (
               <div className="flex justify-center p-8"><div className="w-6 h-6 border-2 border-ndfm-gold border-t-transparent rounded-full animate-spin" /></div>
