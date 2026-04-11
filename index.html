@@ -17,10 +17,19 @@
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
     <script type="text/javascript">
+      // Clear stale Google Translate cookies on load to prevent random language switching
+      (function() {
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + window.location.hostname + ';';
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + window.location.hostname + ';';
+        if (window.location.hash && window.location.hash.includes('googtrans')) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      })();
       function googleTranslateElementInit() {
         new google.translate.TranslateElement({
           pageLanguage: 'es',
-          includedLanguages: 'es,en,pt,it,fr',
+          includedLanguages: 'es,en,pt,fr',
           layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
           autoDisplay: false,
         }, 'google_translate_element');

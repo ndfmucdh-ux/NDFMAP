@@ -14,7 +14,7 @@ export default function PlanVisitSection() {
   }, []);
 
   return (
-    <section id="visita" ref={ref} className="pb-16 pt-0 lg:pt-0 px-6 lg:px-20 bg-ndfm-dark">
+    <section id="visita" ref={ref} className="pb-16 pt-4 lg:pt-8 px-6 lg:px-20 bg-ndfm-dark">
       <div className={`max-w-[1000px] mx-auto bg-ndfm-surface border border-[rgba(209,171,92,0.25)] rounded-3xl overflow-hidden transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
         <div className="grid lg:grid-cols-2">
           <div className="relative h-[300px] lg:h-auto overflow-hidden">

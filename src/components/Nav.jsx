@@ -194,13 +194,19 @@ export default function Nav() {
                  const [code, name] = lang.split('|');
                  return (
                    <button key={code} onClick={() => {
+                     // Clear any stale Google Translate cookies first
+                     document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                     document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + window.location.hostname + ';';
+                     if (code === 'es') {
+                       // Reset to original language
+                       window.location.hash = '';
+                       window.location.reload();
+                       return;
+                     }
                      const select = document.querySelector('.goog-te-combo');
                      if (select) {
                        select.value = code;
                        select.dispatchEvent(new Event('change'));
-                     } else {
-                       window.location.hash = `#googtrans(es|${code})`;
-                       window.location.reload();
                      }
                    }} className="w-full text-left px-4 py-2 text-[12px] text-white/70 hover:bg-white/5 hover:text-ndfm-gold">
                      {name}

@@ -4,7 +4,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
-import { BookOpen, Video, Target, CheckCircle, ChevronRight, Lock, Map, PlayCircle, Plus, Edit } from "lucide-react";
+import { BookOpen, Video, Target, CheckCircle, ChevronRight, Lock, Map, PlayCircle, Plus, Edit, Upload, Trash2, GripVertical, X, Save } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { generateCertificate } from "@/utils/pdf";
@@ -308,33 +308,88 @@ export default function RutasAprendizaje() {
             <h3 className="font-serif font-bold text-white text-[22px] mb-6">{editingId ? "Editar" : "Crear"} Ruta de Aprendizaje</h3>
             
             <div className="space-y-4 mb-8 border-b border-white/10 pb-8">
-              <input value={formRuta.title} onChange={e => setFormRuta({...formRuta, title: e.target.value})} placeholder="Título de la Ruta" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-serif focus:border-ndfm-gold" />
-              <textarea value={formRuta.description} onChange={e => setFormRuta({...formRuta, description: e.target.value})} placeholder="Descripción..." rows={3} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold resize-none" />
-              <input value={formRuta.image_url} onChange={e => setFormRuta({...formRuta, image_url: e.target.value})} placeholder="URL Imagen de portada (opcional)" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold" />
+              <input value={formRuta.title} onChange={e => setFormRuta({...formRuta, title: e.target.value})} placeholder="Título de la Ruta" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-serif focus:border-ndfm-gold outline-none" />
+              <textarea value={formRuta.description} onChange={e => setFormRuta({...formRuta, description: e.target.value})} placeholder="Descripción..." rows={3} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold resize-none outline-none" />
+              <div>
+                <label className="block font-sans text-[11px] text-white/50 uppercase tracking-wider mb-2">Imagen de Portada</label>
+                {formRuta.image_url && <img src={formRuta.image_url} className="w-full h-32 object-cover rounded-xl mb-3 border border-white/10" />}
+                <label className="flex items-center justify-center gap-2 w-full bg-black/40 border border-white/20 rounded-xl py-3 cursor-pointer hover:bg-white/5 transition-colors">
+                  <Upload size={16} className="text-ndfm-gold" />
+                  <span className="font-sans text-[13px] font-bold text-white">Subir Imagen de Portada</span>
+                  <input type="file" className="hidden" accept="image/*" onChange={async (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    try {
+                      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+                      setFormRuta({...formRuta, image_url: file_url});
+                    } catch(err) { alert("Error subiendo imagen"); }
+                  }} />
+                </label>
+              </div>
             </div>
 
             <h4 className="font-serif font-bold text-ndfm-gold text-[18px] mb-4">Pasos de la Ruta ({formRuta.steps.length})</h4>
-            <div className="space-y-4 mb-8">
+            <div className="space-y-3 mb-8">
               {formRuta.steps.map((s, i) => (
-                <div key={i} className="bg-black/20 p-4 rounded-xl border border-white/5">
-                  <span className="font-bold text-[12px] text-white/50">Paso {i+1}:</span> {s.title} ({s.points} pts)
+                <div key={i} className="bg-black/20 p-4 rounded-xl border border-white/10 group/step">
+                  <div className="flex items-start justify-between gap-3 mb-2">
+                    <div className="flex items-center gap-2">
+                      <GripVertical size={14} className="text-white/20" />
+                      <span className="font-sans font-bold text-[11px] text-ndfm-gold uppercase">Paso {i+1} — {s.type}</span>
+                    </div>
+                    <div className="flex gap-1">
+                      <button onClick={() => {
+                        const steps = [...formRuta.steps];
+                        if (i > 0) { [steps[i-1], steps[i]] = [steps[i], steps[i-1]]; setFormRuta({...formRuta, steps}); }
+                      }} className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/40 hover:text-white text-[10px] font-bold">↑</button>
+                      <button onClick={() => {
+                        const steps = [...formRuta.steps];
+                        if (i < steps.length-1) { [steps[i], steps[i+1]] = [steps[i+1], steps[i]]; setFormRuta({...formRuta, steps}); }
+                      }} className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/40 hover:text-white text-[10px] font-bold">↓</button>
+                      <button onClick={() => {
+                        if (!confirm('¿Eliminar este paso?')) return;
+                        setFormRuta({...formRuta, steps: formRuta.steps.filter((_, idx) => idx !== i)});
+                      }} className="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/30 text-red-400"><Trash2 size={12}/></button>
+                    </div>
+                  </div>
+                  <input value={s.title} onChange={e => {
+                    const steps = [...formRuta.steps]; steps[i] = {...steps[i], title: e.target.value}; setFormRuta({...formRuta, steps});
+                  }} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] mb-2 outline-none focus:border-ndfm-gold" />
+                  <textarea value={s.description} onChange={e => {
+                    const steps = [...formRuta.steps]; steps[i] = {...steps[i], description: e.target.value}; setFormRuta({...formRuta, steps});
+                  }} rows={2} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[12px] mb-2 outline-none focus:border-ndfm-gold resize-none" />
+                  <div className="grid grid-cols-3 gap-2">
+                    <select value={s.type} onChange={e => {
+                      const steps = [...formRuta.steps]; steps[i] = {...steps[i], type: e.target.value}; setFormRuta({...formRuta, steps});
+                    }} className="px-2 py-1.5 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[11px]">
+                      <option value="reading">Lectura</option>
+                      <option value="sermon">Video</option>
+                      <option value="task">Tarea</option>
+                    </select>
+                    <input type="number" value={s.points} onChange={e => {
+                      const steps = [...formRuta.steps]; steps[i] = {...steps[i], points: parseInt(e.target.value)||10}; setFormRuta({...formRuta, steps});
+                    }} className="px-2 py-1.5 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[11px] outline-none" placeholder="Pts" />
+                    <input value={s.url || ''} onChange={e => {
+                      const steps = [...formRuta.steps]; steps[i] = {...steps[i], url: e.target.value}; setFormRuta({...formRuta, steps});
+                    }} className="px-2 py-1.5 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[11px] outline-none" placeholder="URL recurso" />
+                  </div>
                 </div>
               ))}
             </div>
 
             <div className="bg-white/5 p-5 rounded-2xl border border-white/10 space-y-4 mb-8">
               <h5 className="font-sans font-bold text-[12px] uppercase text-white/60">Añadir Nuevo Paso</h5>
-              <input value={newStep.title} onChange={e => setNewStep({...newStep, title: e.target.value})} placeholder="Título del paso" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px]" />
+              <input value={newStep.title} onChange={e => setNewStep({...newStep, title: e.target.value})} placeholder="Título del paso" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] outline-none" />
               <div className="grid grid-cols-2 gap-4">
                 <select value={newStep.type} onChange={e => setNewStep({...newStep, type: e.target.value})} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px]">
                   <option value="reading">Lectura</option>
                   <option value="sermon">Video / Sermón</option>
                   <option value="task">Tarea Práctica</option>
                 </select>
-                <input type="number" value={newStep.points} onChange={e => setNewStep({...newStep, points: parseInt(e.target.value)||10})} placeholder="Puntos" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px]" />
+                <input type="number" value={newStep.points} onChange={e => setNewStep({...newStep, points: parseInt(e.target.value)||10})} placeholder="Puntos" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] outline-none" />
               </div>
-              <textarea value={newStep.description} onChange={e => setNewStep({...newStep, description: e.target.value})} placeholder="Instrucciones..." rows={2} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px]" />
-              <input value={newStep.url} onChange={e => setNewStep({...newStep, url: e.target.value})} placeholder="URL del recurso (opcional)" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px]" />
+              <textarea value={newStep.description} onChange={e => setNewStep({...newStep, description: e.target.value})} placeholder="Instrucciones..." rows={2} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] outline-none" />
+              <input value={newStep.url} onChange={e => setNewStep({...newStep, url: e.target.value})} placeholder="URL del recurso (opcional)" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] outline-none" />
               <button onClick={handleAddStep} className="w-full bg-white/10 hover:bg-white/20 text-white font-bold text-[12px] py-2 rounded-lg transition-colors">Añadir a la secuencia</button>
             </div>
 
