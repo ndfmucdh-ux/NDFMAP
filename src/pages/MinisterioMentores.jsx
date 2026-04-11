@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
 import { Users, Calendar, MapPin, Search, Edit, Trash2, Plus, X, Heart, MessageSquare, Clock, ArrowRight, Link as LinkIcon, Camera } from "lucide-react";
+import AiImageGenerator from "../components/AiImageGenerator";
 
 export default function MinisterioMentores() {
   const { user } = useAuth();
@@ -286,6 +287,7 @@ export default function MinisterioMentores() {
                   setSaving(false);
                 }} className="w-full text-[12px] text-white/70 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-[11px] file:font-sans file:font-bold file:bg-white/10 file:text-white hover:file:bg-white/20 cursor-pointer bg-black/40 border border-white/10 rounded-xl" />
                 {formData.avatar_url && <img src={formData.avatar_url} alt="Previa" className="mt-3 w-16 h-16 rounded-full object-cover border border-white/10" />}
+                <AiImageGenerator onImageGenerated={(url) => setFormData({...formData, avatar_url: url})} contextHint="professional portrait photo of a church mentor" />
               </div>
               
               <button onClick={handleSave} disabled={saving || !formData.full_name || !formData.email} className="w-full py-4 mt-6 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] hover:bg-ndfm-gold-light disabled:opacity-40 transition-all shadow-gold flex justify-center items-center gap-2">

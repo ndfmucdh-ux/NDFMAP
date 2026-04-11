@@ -4,6 +4,7 @@ import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { Calendar, Clock, ShieldAlert, CheckCircle, Plus, Users, Search } from "lucide-react";
+import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
@@ -341,6 +342,7 @@ export default function PanelVoluntarios() {
                             setMemberForm({...memberForm, image_url: file_url});
                           } catch(err) { alert("Error subiendo imagen"); }
                         }} className="w-full text-[12px] text-white/70 file:mr-4 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-[11px] file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold cursor-pointer" />
+                        <AiImageGenerator onImageGenerated={(url) => setMemberForm({...memberForm, image_url: url})} contextHint="professional portrait photo of a church volunteer team member" />
                       </div>
                     </div>
                     <div className="flex gap-3">

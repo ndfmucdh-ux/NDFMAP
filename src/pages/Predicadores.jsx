@@ -5,6 +5,7 @@ import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
 import { Play, Plus, Trash2, Edit2, X } from "lucide-react";
+import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -153,6 +154,7 @@ export default function Predicadores() {
                 }} className="w-full text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold hover:file:bg-ndfm-gold/30 cursor-pointer" />
               </div>
               {formData.image && <img src={formData.image} alt="Foto" className="h-24 w-24 rounded-full object-cover border-2 border-ndfm-gold/50 mx-auto" />}
+              <AiImageGenerator onImageGenerated={(url) => setFormData({...formData, image: url})} contextHint="professional portrait photo of a church preacher/pastor" />
 
               <button onClick={handleSave} disabled={saving || !formData.name} className="w-full py-3 mt-4 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40">
                 {saving ? "Guardando..." : "Guardar Perfil"}
