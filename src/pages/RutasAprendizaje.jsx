@@ -155,7 +155,7 @@ export default function RutasAprendizaje() {
               const isCompleted = myProg && myProg.completed_steps.length === ruta.steps.length;
 
               return (
-                <div key={ruta.id} className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] hover:border-[rgba(209,171,92,0.4)] rounded-[2rem] overflow-hidden flex flex-col group transition-all duration-300 shadow-xl cursor-pointer" onClick={() => isEnrolled ? setActiveRuta(ruta) : handleEnroll(ruta)}>
+                <div key={ruta.id} className="bg-ndfm-surface border border-[rgba(209,171,92,0.12)] hover:border-[rgba(209,171,92,0.5)] rounded-[2rem] overflow-hidden flex flex-col group transition-all duration-500 shadow-[0_8px_32px_rgba(0,0,0,0.3)] hover:shadow-[0_16px_48px_rgba(209,171,92,0.15)] cursor-pointer" onClick={() => isEnrolled ? setActiveRuta(ruta) : handleEnroll(ruta)}>
                   {ruta.image_url && (
                     <div className="h-48 relative overflow-hidden bg-black">
                       <img src={ruta.image_url} alt="" className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" />
@@ -226,7 +226,7 @@ export default function RutasAprendizaje() {
                ← Volver al catálogo de rutas
             </button>
 
-            <div className="bg-gradient-to-br from-ndfm-surface to-[#1A1714] rounded-[2.5rem] p-8 md:p-12 border border-[rgba(209,171,92,0.3)] shadow-[0_20px_60px_rgba(0,0,0,0.4)] mb-12 relative overflow-hidden">
+            <div className="bg-gradient-to-br from-ndfm-surface via-[#1E1B17] to-[#1A1714] rounded-[2.5rem] p-8 md:p-12 border border-[rgba(209,171,92,0.25)] shadow-[0_20px_60px_rgba(0,0,0,0.5)] mb-12 relative overflow-hidden">
               <div className="absolute right-0 top-0 w-64 h-64 bg-ndfm-gold/5 rounded-full blur-3xl" />
               <div className="relative z-10">
                 <span className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[3px] bg-ndfm-gold/10 px-4 py-1.5 rounded-full mb-4 inline-block">RUTA ACTIVA</span>
@@ -263,7 +263,7 @@ export default function RutasAprendizaje() {
                        {isCompleted ? <CheckCircle size={20} /> : isLocked ? <Lock size={20} /> : getIconForType(step.type)}
                     </div>
                     
-                    <div className={`flex-1 bg-ndfm-surface border ${isCompleted ? 'border-green-500/30' : isLocked ? 'border-white/5 opacity-60' : 'border-ndfm-gold/40 shadow-[0_10px_30px_rgba(209,171,92,0.1)]'} rounded-3xl p-6 md:p-8 transition-all`}>
+                    <div className={`flex-1 bg-ndfm-surface border ${isCompleted ? 'border-green-500/30 shadow-[0_8px_24px_rgba(34,197,94,0.08)]' : isLocked ? 'border-white/5 opacity-60' : 'border-ndfm-gold/40 shadow-[0_10px_30px_rgba(209,171,92,0.1)]'} rounded-3xl p-6 md:p-8 transition-all hover:translate-y-[-2px]`}>
                       <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
                         <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-ndfm-gold">Paso {index + 1}</span>
                         <span className="font-sans text-[10px] font-bold bg-white/5 px-3 py-1 rounded-full text-white/50 flex items-center gap-1">

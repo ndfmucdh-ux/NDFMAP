@@ -130,7 +130,7 @@ export default function ChatComunitario() {
   return (
     <div className="bg-ndfm-dark min-h-screen flex flex-col">
       <Nav />
-      <MobileHeader title="Chat Comunitario" />
+      <div className="lg:hidden" style={{ height: 'calc(56px + env(safe-area-inset-top))' }} />
       
         <div className="relative bg-ndfm-deeper py-10 lg:py-28 pt-[calc(72px+env(safe-area-inset-top)+1rem)] lg:pt-36 px-6 text-center overflow-hidden shrink-0 hidden lg:block">
           <EditableHeader 
@@ -144,29 +144,26 @@ export default function ChatComunitario() {
         </div>
       
       <PullToRefresh onRefresh={async () => { await loadMessages(); }} className="flex-1 flex flex-col w-full">
-      <div className="flex-1 max-w-[1200px] w-full mx-auto p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6 overflow-hidden mt-0 lg:mt-0">
+      <div className="flex-1 max-w-[1200px] w-full mx-auto p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6 overflow-hidden">
         
         {/* Sidebar Channels */}
-        <div className="lg:col-span-1 bg-ndfm-surface border border-white/5 rounded-2xl p-4 flex flex-col shrink-0 overflow-y-auto h-[200px] lg:h-auto">
-          <h2 className="font-serif font-bold text-white text-[18px] mb-4 px-2">Canales</h2>
-          <div className="space-y-1 flex-1">
+        <div className="lg:col-span-1 bg-ndfm-surface border border-white/5 rounded-2xl p-3 lg:p-4 flex flex-col shrink-0 overflow-y-auto h-auto lg:h-auto">
+          <div className="flex lg:flex-col gap-1 lg:gap-1 overflow-x-auto lg:overflow-x-visible flex-1">
             {CANALES.map(c => (
               <button 
                 key={c.id} 
                 onClick={() => setActiveChannel(c)}
-                className={`w-full text-left px-4 py-3 rounded-xl transition-all flex items-center gap-3 ${activeChannel.id === c.id ? "bg-[rgba(209,171,92,0.15)] text-ndfm-gold" : "text-white/60 hover:bg-white/5 hover:text-white"}`}
+                className={`whitespace-nowrap text-left px-4 py-2.5 lg:py-3 rounded-xl transition-all flex items-center gap-2 lg:gap-3 ${activeChannel.id === c.id ? "bg-[rgba(209,171,92,0.15)] text-ndfm-gold" : "text-white/60 hover:bg-white/5 hover:text-white"}`}
               >
-                <Hash size={16} className={activeChannel.id === c.id ? "text-ndfm-gold" : "text-white/40"} />
-                <div>
-                  <span className="block font-sans font-bold text-[14px]">{c.name}</span>
-                </div>
+                <Hash size={14} className={activeChannel.id === c.id ? "text-ndfm-gold" : "text-white/40"} />
+                <span className="font-sans font-bold text-[13px]">{c.name}</span>
               </button>
             ))}
           </div>
         </div>
 
         {/* Chat Area */}
-        <div className="lg:col-span-3 bg-ndfm-surface border border-white/5 rounded-2xl flex flex-col overflow-hidden h-[600px] lg:h-[750px]">
+        <div className="lg:col-span-3 bg-ndfm-surface border border-white/5 rounded-2xl flex flex-col overflow-hidden h-[calc(100vh-220px)] lg:h-[750px]">
           {/* Header */}
           <div className="p-4 border-b border-white/5 bg-black/20 flex items-center justify-between shrink-0">
             <div>
