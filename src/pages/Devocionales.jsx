@@ -26,10 +26,31 @@ export default function Devocionales() {
     if (!file) return;
     setExtracting(true);
     try {
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      let fileText = "";
+      const isTextFile = file.name.match(/\.(md|markdown|txt|json|csv|html)$/i);
+      
+      let file_url = null;
+      if (isTextFile) {
+        fileText = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (e) => resolve(e.target.result);
+          reader.onerror = (e) => reject(e);
+          reader.readAsText(file);
+        });
+      } else {
+        const uploadRes = await base44.integrations.Core.UploadFile({ file });
+        file_url = uploadRes.file_url;
+      }
+
+      let promptText = `Eres un extractor y redactor de devocionales de inteligencia artificial de nivel experto. El usuario ha subido un documento o archivo de datos. Tu tarea es leer, analizar y renderizar/interpretar perfectamente su contenido. No importa si es contenido crudo, código, texto desordenado o un devocional en bruto: extrae la información clave, mejórala sustancialmente y formula un devocional interactivo, rico y detallado siguiendo EXACTAMENTE esta estructura JSON. Preserva y respeta el formato original si es Markdown o HTML, adaptándolo a un HTML semántico y limpio. Extrae la esencia y transfórmalo en una obra maestra espiritual y aplicable. Añade una sección de "Action Points" o "Puntos de Acción" a la aplicación práctica basándote en la sabiduría del texto original.`;
+      
+      if (fileText) {
+        promptText += `\n\nAquí tienes el contenido completo del archivo para que lo analices detalladamente:\n\n${fileText}`;
+      }
+
       const res = await base44.integrations.Core.InvokeLLM({
-        prompt: `Eres un extractor y redactor de devocionales de inteligencia artificial de nivel experto. El usuario ha subido un documento o archivo de datos (puede ser Markdown .md, texto plano, HTML, JSON, Word, PDF, CSV o cualquier otro formato). Tu tarea es leer, analizar y renderizar/interpretar perfectamente su contenido. No importa si es contenido crudo, código, texto desordenado o un devocional en bruto: extrae la información clave, mejórala sustancialmente y formula un devocional interactivo, rico y detallado siguiendo EXACTAMENTE esta estructura JSON. Preserva y respeta el formato original si es Markdown o HTML, adaptándolo a un HTML semántico y limpio. Extrae la esencia y transfórmalo en una obra maestra espiritual y aplicable. Añade una sección de "Action Points" o "Puntos de Acción" a la aplicación práctica basándote en la sabiduría del texto original.`,
-        file_urls: [file_url],
+        prompt: promptText,
+        ...(file_url && { file_urls: [file_url] }),
         model: "automatic",
         response_json_schema: {
           type: "object",
