@@ -132,10 +132,7 @@ export default function ChatComunitario() {
       <Nav />
       <MobileHeader title="Chat Comunitario" />
       
-        <div className="relative bg-ndfm-deeper py-16 lg:py-28 pt-8 lg:pt-36 px-6 text-center overflow-hidden shrink-0">
-          <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
-            <BackButton />
-          </div>
+        <div className="relative bg-ndfm-deeper py-10 lg:py-28 pt-[calc(72px+env(safe-area-inset-top)+1rem)] lg:pt-36 px-6 text-center overflow-hidden shrink-0 hidden lg:block">
           <EditableHeader 
             pageId="chat-comunitario"
             icon={MessageCircle}
@@ -147,7 +144,7 @@ export default function ChatComunitario() {
         </div>
       
       <PullToRefresh onRefresh={async () => { await loadMessages(); }} className="flex-1 flex flex-col w-full">
-      <div className="flex-1 max-w-[1200px] w-full mx-auto p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6 overflow-hidden">
+      <div className="flex-1 max-w-[1200px] w-full mx-auto p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6 overflow-hidden mt-0 lg:mt-0">
         
         {/* Sidebar Channels */}
         <div className="lg:col-span-1 bg-ndfm-surface border border-white/5 rounded-2xl p-4 flex flex-col shrink-0 overflow-y-auto h-[200px] lg:h-auto">

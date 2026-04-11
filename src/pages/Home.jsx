@@ -28,7 +28,7 @@ function BibleTile() {
         <div className="relative z-10 max-w-[500px]">
           <span className="inline-block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-4">REVELACIÓN DIARIA</span>
           <h2 className="font-serif font-black text-white text-[36px] lg:text-[48px] leading-tight mb-4 group-hover:text-ndfm-gold transition-colors">La Biblia Interactiva</h2>
-          <p className="font-serif text-white/60 text-[16px] md:text-[18px] leading-relaxed mb-8">Sumérgete en la Palabra, resalta lo que Dios te habla y gana Puntos de Fe mientras creces espiritualmente.</p>
+          <p className="font-serif text-white/60 text-[16px] md:text-[18px] leading-relaxed mb-8">Sumérgete en la Palabra, resalta lo que el Padre te habla y gana Puntos de Fe mientras creces espiritualmente.</p>
           <button className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-3.5 rounded-full flex items-center gap-3 hover:bg-ndfm-gold-light transition-colors shadow-gold">
             <BookOpen size={18} /> Explorar la Palabra
           </button>
