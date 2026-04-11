@@ -34,7 +34,7 @@ export default function Hero() {
   const slide = SLIDES[current];
 
   return (
-    <section id="inicio" className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+    <section id="inicio" className="relative h-[100dvh] min-h-[600px] flex items-center justify-center overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0">
         {SLIDES.map((s, i) => (

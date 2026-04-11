@@ -100,10 +100,7 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
   html, body {
     background-color: #171411;
   }
-  #root {
-    /* Accounts for the new bottom tab bar and the iPhone bottom indicator natively */
-    padding-bottom: calc(56px + env(safe-area-inset-bottom)) !important;
-  }
+  /* Removed root padding to fix black gap at bottom */
   
   /* Accessibility: Ensure minimum contrast (4.5:1) for Apple guidelines on mobile */
   .text-white\/35, .text-white\/40, .text-white\/50 {

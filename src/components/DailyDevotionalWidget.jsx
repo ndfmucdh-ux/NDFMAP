@@ -45,7 +45,7 @@ export default function DailyDevotionalWidget() {
   if (!devocional) return null;
 
   return (
-    <section className="py-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
+    <section className="py-4 lg:py-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
       <div className="bg-gradient-to-br from-ndfm-surface to-[#1A1714] border border-[rgba(209,171,92,0.3)] rounded-[2rem] p-8 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.4)] relative overflow-hidden flex flex-col lg:flex-row gap-8 items-center">
         <div className="absolute -top-10 -right-10 w-40 h-40 bg-ndfm-gold/20 rounded-full blur-3xl pointer-events-none" />
         

@@ -20,7 +20,7 @@ import { useNavigate } from "react-router-dom";
 function BibleTile() {
   const navigate = useNavigate();
   return (
-    <section className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">
+    <section className="py-6 lg:py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">
       <div onClick={() => navigate('/biblia')} className="relative bg-gradient-to-br from-[#1A1714] to-ndfm-dark border border-[rgba(209,171,92,0.3)] rounded-[2.5rem] p-10 lg:p-16 overflow-hidden cursor-pointer group shadow-2xl hover:shadow-[0_20px_60px_rgba(209,171,92,0.2)] transition-all duration-500">
         <div className="absolute right-0 top-0 w-1/2 h-full opacity-20 group-hover:scale-105 transition-transform duration-700 pointer-events-none">
            <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1200&q=80" alt="Bible" className="w-full h-full object-cover mask-image-l" style={{ maskImage: 'linear-gradient(to right, transparent, black)', WebkitMaskImage: 'linear-gradient(to right, transparent, black)' }}/>

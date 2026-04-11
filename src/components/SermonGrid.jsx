@@ -20,7 +20,7 @@ export default function SermonGrid() {
   }, []);
 
   return (
-    <section ref={ref} className="py-20 px-6 lg:px-20 bg-ndfm-deeper">
+    <section ref={ref} className="py-10 lg:py-20 px-6 lg:px-20 bg-ndfm-deeper">
       <div className="max-w-[1200px] mx-auto">
         <div className="flex items-end justify-between mb-10">
           <div>

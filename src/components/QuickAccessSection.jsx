@@ -59,7 +59,7 @@ export default function QuickAccessSection() {
   };
 
   return (
-    <section className="py-8 px-6 lg:px-20 bg-ndfm-deeper border-b border-[rgba(209,171,92,0.08)] relative">
+    <section className="py-4 lg:py-8 px-6 lg:px-20 bg-ndfm-deeper border-b border-[rgba(209,171,92,0.08)] relative">
       <div className="max-w-[1200px] mx-auto flex items-center">
         <div className="flex gap-3 overflow-x-auto pb-2 justify-start lg:justify-center scrollbar-hide flex-1">
           {items.map((item, idx) => {

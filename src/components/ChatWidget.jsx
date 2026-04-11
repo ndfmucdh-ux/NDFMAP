@@ -77,7 +77,7 @@ export default function ChatWidget() {
           <div className="bg-ndfm-dark p-4 border-b border-white/10 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full overflow-hidden border border-ndfm-gold/30 flex items-center justify-center bg-black shrink-0">
-                <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/c7110ae07_IMG_1323.jpg" alt="Ap Dan" className="w-full h-full object-cover" />
+                <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/e6dc854fc_IMG_1323.JPG" alt="Ap Dan" className="w-full h-full object-cover" />
               </div>
               <div>
                 <h3 className="font-serif font-bold text-white text-[14px]">Ap Dan</h3>
@@ -133,7 +133,7 @@ export default function ChatWidget() {
         onClick={() => setIsOpen(!isOpen)}
         className={`w-14 h-14 rounded-full overflow-hidden flex items-center justify-center shadow-[0_4px_20px_rgba(209,171,92,0.4)] transition-transform hover:scale-105 ${isOpen ? 'bg-ndfm-dark text-white border border-white/10' : 'bg-black border border-ndfm-gold/30'}`}
       >
-        {isOpen ? <X size={24} /> : <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/c7110ae07_IMG_1323.jpg" alt="Ap Dan" className="w-full h-full object-cover" />}
+        {isOpen ? <X size={24} /> : <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/e6dc854fc_IMG_1323.JPG" alt="Ap Dan" className="w-full h-full object-cover" />}
       </button>
     </div>
   );
