@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { 
   BookOpen, MessageSquare, Users, Heart, Calendar, Play, 
-  GraduationCap, Map, Award, Mic, HandHeart, Church 
+  GraduationCap, Map, Award, Mic, HandHeart, Church, ClipboardList 
 } from "lucide-react";
 
 const CATEGORIES = [
@@ -30,6 +30,7 @@ const CATEGORIES = [
       { icon: BookOpen, label: "Notas", href: "/notas" },
       { icon: Users, label: "Directorio", href: "/directorio" },
       { icon: Award, label: "Testimonios", href: "/testimonios" },
+      { icon: ClipboardList, label: "Encuestas", href: "/encuestas" },
     ]
   },
   {

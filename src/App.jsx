@@ -63,6 +63,7 @@ import ClasesDiscipulado from './pages/ClasesDiscipulado';
 import AdminCentro from './pages/AdminCentro';
 import PlanesLectura from './pages/PlanesLectura';
 import MisDescargas from './pages/MisDescargas';
+import Encuestas from './pages/Encuestas';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -155,6 +156,7 @@ const AuthenticatedApp = () => {
       <Route path="/admin/centro" element={<AdminCentro />} />
       <Route path="/planes-lectura" element={<PlanesLectura />} />
       <Route path="/mis-descargas" element={<MisDescargas />} />
+      <Route path="/encuestas" element={<Encuestas />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
       </motion.div>

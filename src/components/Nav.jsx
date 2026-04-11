@@ -49,6 +49,7 @@ const navLinks = [
   { label: "Mentoría", href: "/mentoria" },
   { label: "Casas de Vida", href: "/casas-de-vida" },
   { label: "Biblioteca Multimedia", href: "/biblioteca" },
+  { label: "Encuestas", href: "/encuestas" },
   { label: "Testimonios", href: "/testimonios" },
   { label: "Directorio", href: "/directorio" },
   { label: "Onboarding", href: "/onboarding" }]
