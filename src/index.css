@@ -57,6 +57,31 @@
   transform: translateY(0);
 }
 
+html.light body {
+  background-color: #FAF5EB;
+  color: #2E2A25;
+}
+html.light .bg-ndfm-dark { background-color: #FAF5EB !important; }
+html.light .bg-ndfm-deeper { background-color: #F5F0E6 !important; }
+html.light .bg-ndfm-surface { background-color: #FFFFFF !important; border-color: rgba(209,171,92,0.3) !important; }
+html.light .text-white { color: #2E2A25 !important; }
+html.light .text-white\/30 { color: rgba(46, 42, 37, 0.4) !important; }
+html.light .text-white\/35 { color: rgba(46, 42, 37, 0.45) !important; }
+html.light .text-white\/40 { color: rgba(46, 42, 37, 0.5) !important; }
+html.light .text-white\/50 { color: rgba(46, 42, 37, 0.6) !important; }
+html.light .text-white\/55 { color: rgba(46, 42, 37, 0.65) !important; }
+html.light .text-white\/60 { color: rgba(46, 42, 37, 0.7) !important; }
+html.light .text-white\/70 { color: rgba(46, 42, 37, 0.8) !important; }
+html.light .text-white\/80 { color: rgba(46, 42, 37, 0.9) !important; }
+html.light .bg-white\/5 { background-color: rgba(46, 42, 37, 0.05) !important; }
+html.light .bg-white\/10 { background-color: rgba(46, 42, 37, 0.08) !important; }
+html.light .bg-white\/20 { background-color: rgba(46, 42, 37, 0.12) !important; }
+html.light .border-white\/5 { border-color: rgba(46, 42, 37, 0.1) !important; }
+html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15) !important; }
+html.light .border-white\/20 { border-color: rgba(46, 42, 37, 0.2) !important; }
+html.light .bg-black\/20, html.light .bg-black\/30, html.light .bg-black\/40 { background-color: rgba(255, 255, 255, 0.5) !important; border: 1px solid rgba(209,171,92,0.3) !important; }
+html.light .bg-black { background-color: #F5F0E6 !important; }
+
 /* Identity card reveal */
 .identity-card {
   opacity: 0;

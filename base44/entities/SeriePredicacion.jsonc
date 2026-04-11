@@ -1,0 +1,25 @@
+{
+  "name": "SeriePredicacion",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "count": {
+      "type": "number",
+      "default": 0
+    },
+    "year": {
+      "type": "string"
+    },
+    "image": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title"
+  ]
+}

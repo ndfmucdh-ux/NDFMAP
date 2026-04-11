@@ -17,27 +17,31 @@ export default function Galeria() {
   const [showUploadForm, setShowUploadForm] = useState(false);
   const [showGenerateForm, setShowGenerateForm] = useState(false);
   const [formData, setFormData] = useState({ title: '', category: '' });
-  const [selectedFile, setSelectedFile] = useState(null);
+  const [selectedFiles, setSelectedFiles] = useState([]);
   const [prompt, setPrompt] = useState("");
   const [generating, setGenerating] = useState(false);
 
   const handleUpload = async () => {
-    if (!selectedFile) return;
+    if (!selectedFiles || selectedFiles.length === 0) return;
     setUploading(true);
     try {
-      const { file_url } = await base44.integrations.Core.UploadFile({ file: selectedFile });
-      const nueva = await base44.entities.GaleriaMedia.create({
-        title: formData.title,
-        category: formData.category,
-        image_url: file_url
-      });
-      setPhotos([nueva, ...photos]);
+      const nuevas = [];
+      for (const file of selectedFiles) {
+        const { file_url } = await base44.integrations.Core.UploadFile({ file });
+        const nueva = await base44.entities.GaleriaMedia.create({
+          title: formData.title || file.name,
+          category: formData.category || 'General',
+          image_url: file_url
+        });
+        nuevas.push(nueva);
+      }
+      setPhotos([...nuevas, ...photos]);
       setShowUploadForm(false);
       setFormData({ title: '', category: '' });
-      setSelectedFile(null);
+      setSelectedFiles([]);
     } catch (e) {
       console.error(e);
-      alert("Error subiendo foto");
+      alert("Error subiendo foto(s)");
     }
     setUploading(false);
   };
@@ -145,14 +149,16 @@ export default function Galeria() {
               <button onClick={() => setShowUploadForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40 transition-colors"><X size={18} /></button>
             </div>
             <div className="space-y-4">
-              <input type="file" accept="image/*" onChange={e => setSelectedFile(e.target.files?.[0])} className="w-full text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold hover:file:bg-ndfm-gold/30 cursor-pointer" />
+              <p className="font-sans text-[11px] text-white/50 mb-1 -mt-2">Puedes seleccionar múltiples fotos a la vez.</p>
+              <input type="file" accept="image/*" multiple onChange={e => setSelectedFiles(Array.from(e.target.files))} className="w-full text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold hover:file:bg-ndfm-gold/30 cursor-pointer" />
+              {selectedFiles.length > 0 && <p className="text-[11px] text-ndfm-gold">{selectedFiles.length} archivo(s) seleccionado(s)</p>}
               <input value={formData.title} onChange={e => setFormData({ ...formData, title: e.target.value })} placeholder="Título de la imagen" className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
               <input value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })} placeholder="Categoría (ej: Eventos, Jóvenes, General)" className="w-full px-4 py-3 font-sans text-[13px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
               
               <div className="flex gap-3 pt-4">
                 <button onClick={() => setShowUploadForm(false)} className="flex-1 py-3 rounded-full border border-white/15 font-sans font-bold text-[13px] text-white/55 hover:border-white/30 transition-all">Cancelar</button>
-                <button onClick={handleUpload} disabled={uploading || !selectedFile} className="flex-1 py-3 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-40 flex items-center justify-center gap-2">
-                  {uploading ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin" /> : "Subir Foto"}
+                <button onClick={handleUpload} disabled={uploading || selectedFiles.length === 0} className="flex-1 py-3 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-40 flex items-center justify-center gap-2">
+                  {uploading ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin" /> : "Subir Foto(s)"}
                 </button>
               </div>
             </div>

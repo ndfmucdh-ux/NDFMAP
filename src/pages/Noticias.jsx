@@ -24,14 +24,20 @@ export default function Noticias() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center">
-        <div className="max-w-[680px] mx-auto">
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="absolute inset-0">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-30 mix-blend-luminosity" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(15,13,11,0.85)] to-ndfm-dark" />
+        </div>
+        <div className="relative z-10 max-w-[680px] mx-auto">
           <BackButton />
-          <div className="mt-8">
-            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">ACTUALIDAD</span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Noticias y Anuncios</h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Mantente informado sobre lo último que está sucediendo en nuestra comunidad.</p>
+          <div className="mt-8 transition-all duration-700 opacity-100 translate-y-0">
+            <span className="inline-flex items-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full mb-5 shadow-lg backdrop-blur">
+              ACTUALIDAD
+            </span>
+            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1 }}>Noticias y Anuncios</h1>
+            <div className="w-12 h-1 bg-ndfm-gold mx-auto mb-6 rounded-full" />
+            <p className="font-serif text-white/70 text-[18px] md:text-[20px] leading-relaxed">Mantente informado sobre lo último que está sucediendo en nuestra comunidad y en la obra de Dios.</p>
           </div>
         </div>
       </div>

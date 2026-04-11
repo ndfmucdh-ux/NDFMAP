@@ -5,6 +5,11 @@
     <link rel="icon" type="image/jpeg" href="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="/manifest.json" />
+    <script>
+      if(localStorage.getItem('ndfm-theme') === 'light') {
+        document.documentElement.classList.add('light');
+      }
+    </script>
     <title>Nación de Fe Michigan — NDFM-UCDH</title>
     <meta name="description" content="Nación de Fe Michigan — Fe, Discipulado, Comunidad, Propósito. Universidad Cristiana de Habla Hispana." />
   </head>
@@ -14,6 +19,10 @@
     <!-- Google Translate Widget -->
     <script type="text/javascript">
       function googleTranslateElementInit() {
+        let cookie = document.cookie.match(/(^|;) ?googtrans=([^;]*)(;|$)/);
+        if (cookie && !['/es/es','/es/en','/es/pt','/es/it','/es/fr'].includes(cookie[2])) {
+          document.cookie = "googtrans=/es/es; path=/;";
+        }
         new google.translate.TranslateElement({
           pageLanguage: 'es',
           includedLanguages: 'es,en,pt,it,fr',

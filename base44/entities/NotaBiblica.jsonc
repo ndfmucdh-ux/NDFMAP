@@ -1,0 +1,28 @@
+{
+  "name": "NotaBiblica",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "book_id": {
+      "type": "number"
+    },
+    "chapter": {
+      "type": "number"
+    },
+    "verse": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_email",
+    "text"
+  ]
+}

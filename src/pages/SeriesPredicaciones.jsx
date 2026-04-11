@@ -1,18 +1,69 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { Play, BookOpen } from "lucide-react";
-
-const SERIES = [
-  { id: 1, title: "Identidad en el Reino", count: 6, year: "2026", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=80", description: "Descubriendo quiénes somos como hijos del Padre en el reino de Dios." },
-  { id: 2, title: "Gobierno del Reino", count: 4, year: "2026", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80", description: "Aprendiendo a gobernar desde la posición de hijos e hijas del Padre." },
-  { id: 3, title: "Paternidad", count: 5, year: "2025", image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=700&q=80", description: "El corazón del Padre revelado a través de su Palabra." },
-  { id: 4, title: "Casas de Vida", count: 3, year: "2025", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80", description: "Comunidades que transforman desde el hogar hacia la ciudad." },
-  { id: 5, title: "Fe que Mueve Montañas", count: 8, year: "2025", image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80", description: "Fundamentos de una fe viva y activa en lo cotidiano." },
-  { id: 6, title: "Nación de Fe", count: 7, year: "2024", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80", description: "La visión de una iglesia que impacta naciones." },
-];
+import { useState, useEffect } from "react";
+import { Play, BookOpen, Plus, Edit, Trash2, X } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
 
 export default function SeriesPredicaciones() {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
+  const [series, setSeries] = useState([]);
+  const [loading, setLoading] = useState(true);
+  
+  const [showForm, setShowForm] = useState(false);
+  const [formData, setFormData] = useState({ title: "", count: 0, year: "", image: "", description: "" });
+  const [saving, setSaving] = useState(false);
+
+  const loadData = async () => {
+    try {
+      const data = await base44.entities.SeriePredicacion.list("-created_date", 100);
+      setSeries(data);
+    } catch(e) {}
+    setLoading(false);
+  };
+
+  useEffect(() => { loadData(); }, []);
+
+  const handleSave = async () => {
+    if (!formData.title) return;
+    setSaving(true);
+    try {
+      if (formData.id) {
+        await base44.entities.SeriePredicacion.update(formData.id, formData);
+      } else {
+        await base44.entities.SeriePredicacion.create(formData);
+      }
+      setShowForm(false);
+      setFormData({ id: undefined, title: "", count: 0, year: "", image: "", description: "" });
+      loadData();
+    } catch(e) {}
+    setSaving(false);
+  };
+
+  const handleEdit = (e, s) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setFormData({
+      id: s.id,
+      title: s.title || "",
+      count: s.count || 0,
+      year: s.year || "",
+      image: s.image || "",
+      description: s.description || ""
+    });
+    setShowForm(true);
+  };
+
+  const handleDelete = async (e, id) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!confirm("¿Eliminar esta serie?")) return;
+    await base44.entities.SeriePredicacion.delete(id);
+    loadData();
+  };
+
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
@@ -24,16 +75,34 @@ export default function SeriesPredicaciones() {
             <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Series de Predicaciones</h1>
             <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
             <p className="font-serif text-white/65 text-[17px] leading-relaxed">Explora colecciones temáticas de mensajes que edifican y transforman.</p>
+            {isAdmin && (
+              <button onClick={() => setShowForm(true)} className="mt-6 flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light mx-auto transition-all">
+                <Plus size={14} /> Añadir Serie
+              </button>
+            )}
           </div>
         </div>
       </div>
 
       <div className="py-16 px-6 lg:px-20">
         <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SERIES.map(s => (
-            <div key={s.id} className="bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 cursor-pointer">
+          {loading ? (
+            <div className="col-span-full flex justify-center py-20"><div className="w-8 h-8 border-4 border-white/20 border-t-ndfm-gold rounded-full animate-spin"></div></div>
+          ) : series.length === 0 ? (
+            <div className="col-span-full text-center py-20">
+              <BookOpen size={48} className="mx-auto text-white/20 mb-4" />
+              <p className="font-serif text-white/50 text-[18px]">Aún no hay series registradas.</p>
+            </div>
+          ) : series.map(s => (
+            <div key={s.id} className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 cursor-pointer">
+              {isAdmin && (
+                <div className="absolute top-4 left-4 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <button onClick={(e) => handleEdit(e, s)} className="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-ndfm-dark hover:bg-white transition-colors"><Edit size={14}/></button>
+                  <button onClick={(e) => handleDelete(e, s.id)} className="w-8 h-8 rounded-full bg-red-500/80 flex items-center justify-center text-white hover:bg-red-500 transition-colors"><Trash2 size={14}/></button>
+                </div>
+              )}
               <div className="relative h-[200px] overflow-hidden">
-                <img src={s.image} alt={s.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+                <img src={s.image || "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=80"} alt={s.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                 <div className="absolute inset-0 bg-[rgba(15,13,11,0.5)]" />
                 <div className="absolute top-4 right-4 flex items-center gap-1.5 bg-[rgba(15,13,11,0.8)] text-white/70 font-sans text-[10px] font-bold px-2.5 py-1 rounded-full">
                   <BookOpen size={10} />{s.count} mensajes
@@ -43,7 +112,7 @@ export default function SeriesPredicaciones() {
                 <span className="block font-sans text-[10px] font-bold text-ndfm-gold/60 uppercase tracking-wider mb-1">{s.year}</span>
                 <h3 className="font-serif font-bold text-white text-[18px] mb-2">{s.title}</h3>
                 <p className="font-serif text-white/50 text-[13px] leading-relaxed mb-4">{s.description}</p>
-                <a href="https://www.youtube.com/@naciondefe" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-sans text-[12px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">
+                <a href={`/blog-predicaciones?search=${encodeURIComponent(s.title)}`} className="inline-flex items-center gap-2 font-sans text-[12px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">
                   <Play size={12} /> Ver Serie
                 </a>
               </div>
@@ -51,6 +120,45 @@ export default function SeriesPredicaciones() {
           ))}
         </div>
       </div>
+
+      {showForm && (
+        <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setShowForm(false)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[500px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="font-serif font-bold text-white text-[20px]">{formData.id ? "Editar Serie" : "Nueva Serie"}</h3>
+              <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40 transition-colors"><X size={18} /></button>
+            </div>
+            <div className="space-y-4">
+              <input value={formData.title} onChange={e => setFormData({ ...formData, title: e.target.value })} placeholder="Título de la Serie *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-serif focus:border-ndfm-gold outline-none" />
+              
+              <div className="grid grid-cols-2 gap-4">
+                <input type="number" value={formData.count} onChange={e => setFormData({ ...formData, count: parseInt(e.target.value)||0 })} placeholder="Cantidad de mensajes" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
+                <input value={formData.year} onChange={e => setFormData({ ...formData, year: e.target.value })} placeholder="Año (Ej: 2026)" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
+              </div>
+              
+              <div className="space-y-2">
+                <label className="block font-sans text-[12px] text-white/50">Imagen de Portada</label>
+                <input type="file" accept="image/*" onChange={async (e) => {
+                  const file = e.target.files[0];
+                  if (!file) return;
+                  setSaving(true);
+                  try {
+                    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+                    setFormData({...formData, image: file_url});
+                  } catch (err) { alert("Error subiendo imagen"); }
+                  setSaving(false);
+                }} className="w-full text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold cursor-pointer" />
+              </div>
+              <input value={formData.image} onChange={e => setFormData({ ...formData, image: e.target.value })} placeholder="O ingresa la URL de la imagen" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
+              <textarea value={formData.description} onChange={e => setFormData({ ...formData, description: e.target.value })} placeholder="Descripción" rows={3} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none resize-none" />
+
+              <button onClick={handleSave} disabled={saving || !formData.title} className="w-full py-3.5 mt-4 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 outline-none transition-all">
+                {saving ? "Procesando..." : "Guardar Cambios"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       <Footer />
     </div>
   );
