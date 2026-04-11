@@ -1,0 +1,44 @@
+{
+  "name": "EventoMaterial",
+  "type": "object",
+  "properties": {
+    "evento_id": {
+      "type": "string",
+      "title": "ID Evento"
+    },
+    "name": {
+      "type": "string",
+      "title": "Material"
+    },
+    "quantity_needed": {
+      "type": "number",
+      "default": 1,
+      "title": "Cantidad Necesaria"
+    },
+    "quantity_available": {
+      "type": "number",
+      "default": 0,
+      "title": "Cantidad Disponible"
+    },
+    "responsible_email": {
+      "type": "string",
+      "title": "Responsable"
+    },
+    "responsible_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pendiente",
+        "parcial",
+        "completo"
+      ],
+      "default": "pendiente"
+    }
+  },
+  "required": [
+    "evento_id",
+    "name"
+  ]
+}

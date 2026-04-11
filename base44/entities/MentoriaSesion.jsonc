@@ -10,6 +10,18 @@
     },
     "notes": {
       "type": "string"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "default": 60
+    },
+    "topics": {
+      "type": "string",
+      "title": "Temas Tratados"
+    },
+    "next_steps": {
+      "type": "string",
+      "title": "Pr\u00f3ximos Pasos"
     }
   },
   "required": [

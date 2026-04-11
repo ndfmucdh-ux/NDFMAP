@@ -1,0 +1,51 @@
+{
+  "name": "EventoTarea",
+  "type": "object",
+  "properties": {
+    "evento_id": {
+      "type": "string",
+      "title": "ID Evento"
+    },
+    "title": {
+      "type": "string",
+      "title": "Tarea"
+    },
+    "assigned_to": {
+      "type": "string",
+      "title": "Asignado a (email)"
+    },
+    "assigned_name": {
+      "type": "string",
+      "title": "Nombre Asignado"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pendiente",
+        "en_progreso",
+        "completada"
+      ],
+      "default": "pendiente"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "baja",
+        "media",
+        "alta"
+      ],
+      "default": "media"
+    },
+    "due_date": {
+      "type": "string",
+      "title": "Fecha L\u00edmite"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "evento_id",
+    "title"
+  ]
+}

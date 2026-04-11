@@ -1,0 +1,33 @@
+{
+  "name": "EventoChecklist",
+  "type": "object",
+  "properties": {
+    "evento_id": {
+      "type": "string",
+      "title": "ID Evento"
+    },
+    "user_email": {
+      "type": "string",
+      "title": "Email"
+    },
+    "user_name": {
+      "type": "string",
+      "title": "Nombre"
+    },
+    "confirmed": {
+      "type": "boolean",
+      "default": false
+    },
+    "confirmed_at": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string",
+      "title": "Rol en el evento"
+    }
+  },
+  "required": [
+    "evento_id",
+    "user_email"
+  ]
+}

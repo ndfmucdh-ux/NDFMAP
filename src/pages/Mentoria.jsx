@@ -7,6 +7,8 @@ import EditableHeader from "../components/EditableHeader";
 import { BookOpen, UserPlus, MessageCircle, Send, X, Shield, CheckSquare, Target, UserCheck, Users } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import MentorDashboard from "../components/mentoria/MentorDashboard";
+import MentorMatchingPanel from "../components/mentoria/MentorMatchingPanel";
 
 export default function Mentoria() {
   const { user } = useAuth();
@@ -27,8 +29,9 @@ export default function Mentoria() {
   const [showSessionForm, setShowSessionForm] = useState(false);
   const [sessionData, setSessionData] = useState({ date: "", notes: "" });
   const [activeTab, setActiveTab] = useState("chat");
+  const [selectedCategories, setSelectedCategories] = useState([]);
 
-  const areas = ["Crecimiento Espiritual", "Matrimonio", "Finanzas Bíblicas", "Liderazgo", "Jóvenes"];
+  const areas = ["Crecimiento Espiritual", "Matrimonio", "Finanzas Bíblicas", "Liderazgo", "Jóvenes", "Sanidad y Restauración"];
 
   const loadData = async () => {
     if (!user) { setLoading(false); return; }
@@ -179,6 +182,13 @@ export default function Mentoria() {
       </div>
 
       <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto">
+        {/* Mentor Dashboard for mentors */}
+        {user && solicitudes.some(s => s.mentor_email === user.email && s.status === 'activa') && (
+          <div className="mb-10">
+            <MentorDashboard user={user} solicitudes={solicitudes} onRefresh={loadData} />
+          </div>
+        )}
+
         <div className="grid lg:grid-cols-2 gap-10">
           
           <div className="space-y-10">
@@ -186,26 +196,13 @@ export default function Mentoria() {
               <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl p-8 shadow-2xl">
                 <h2 className="font-serif font-bold text-white text-[22px] mb-6 flex items-center gap-2"><UserPlus className="text-ndfm-gold"/> Solicitar Mentor</h2>
                 <div className="space-y-4">
-                  <div>
-                    <label className="block font-sans text-[11px] text-white/50 uppercase tracking-wider mb-2">Mentor Específico (Opcional)</label>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 max-h-[250px] overflow-y-auto pr-2 custom-scrollbar">
-                      <div onClick={() => setForm({...form, mentor_email: ""})} className={`p-4 border rounded-xl cursor-pointer transition-colors text-center flex flex-col justify-center ${!form.mentor_email ? 'border-ndfm-gold bg-ndfm-gold/10' : 'border-white/10 bg-black/20 hover:border-white/30'}`}>
-                        <p className="font-serif font-bold text-[14px] text-white">Asignación Automática</p>
-                        <p className="font-sans text-[11px] text-white/50 mt-1">El equipo te asignará uno</p>
-                      </div>
-                      {mentors.map(m => (
-                        <div key={m.user_email} onClick={() => setForm({...form, mentor_email: m.user_email})} className={`p-4 border rounded-xl cursor-pointer transition-colors flex items-center gap-3 ${form.mentor_email === m.user_email ? 'border-ndfm-gold bg-ndfm-gold/10' : 'border-white/10 bg-black/20 hover:border-white/30'}`}>
-                          <div className="w-10 h-10 rounded-full bg-ndfm-dark border border-ndfm-gold/30 shrink-0 overflow-hidden">
-                            {m.avatar_url ? <img src={m.avatar_url} className="w-full h-full object-cover" /> : <UserCheck className="w-full h-full p-2 text-ndfm-gold"/>}
-                          </div>
-                          <div>
-                            <p className="font-serif font-bold text-[14px] text-white">{m.full_name}</p>
-                            <p className="font-sans text-[10px] text-ndfm-gold uppercase tracking-wider mt-0.5">{m.specialties}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                  <MentorMatchingPanel
+                    mentors={mentors}
+                    selectedCategories={selectedCategories}
+                    onCategoriesChange={setSelectedCategories}
+                    selectedMentor={form.mentor_email}
+                    onMentorChange={(email) => setForm({...form, mentor_email: email})}
+                  />
                   <div>
                     <label className="block font-sans text-[11px] text-white/50 uppercase tracking-wider mb-2">Área Principal de Enfoque</label>
                     <select value={form.area} onChange={e => setForm({...form, area: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold">

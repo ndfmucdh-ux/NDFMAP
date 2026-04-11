@@ -30,7 +30,28 @@
       "type": "string"
     },
     "milestones": {
-      "type": "string"
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "completed": {
+            "type": "boolean",
+            "default": false
+          },
+          "completed_date": {
+            "type": "string"
+          }
+        }
+      },
+      "default": [],
+      "title": "Hitos de Discipulado"
+    },
+    "progress_percent": {
+      "type": "number",
+      "default": 0
     }
   },
   "required": [

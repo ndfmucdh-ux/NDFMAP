@@ -16,7 +16,9 @@
         "evento",
         "mensaje",
         "grupo",
-        "sistema"
+        "sistema",
+        "ministerio",
+        "mentoria"
       ],
       "default": "sistema"
     },
@@ -31,6 +33,14 @@
     "user_email": {
       "type": "string",
       "title": "Email (vac\u00edo=todos)"
+    },
+    "segment": {
+      "type": "string",
+      "title": "Segmento (ministerio, edad, etc.)"
+    },
+    "sent_by": {
+      "type": "string",
+      "title": "Enviado por"
     }
   },
   "required": [

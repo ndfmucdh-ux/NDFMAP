@@ -16,6 +16,22 @@
     },
     "bio": {
       "type": "string"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "title": "Categor\u00edas de Inter\u00e9s"
+    },
+    "max_mentees": {
+      "type": "number",
+      "default": 3
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
     }
   },
   "required": [
