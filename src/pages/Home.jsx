@@ -14,6 +14,9 @@ import PrayerConnect from "../components/PrayerConnect";
 import QuickAccessSection from "../components/QuickAccessSection";
 import Footer from "../components/Footer";
 import DailyDevotionalWidget from "../components/DailyDevotionalWidget";
+import MobileSideIcons from "../components/MobileSideIcons";
+import HomeNavigationTiles from "../components/HomeNavigationTiles";
+import LeaderboardSection from "../components/LeaderboardSection";
 import { BookOpen } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -48,12 +51,15 @@ export default function Home() {
           .identity-card { margin-top: 10px; }
         }
       `}</style>
+      <MobileSideIcons />
       <div className="home-sections">
         <BibleTile />
         <DailyDevotionalWidget />
+        <HomeNavigationTiles />
         <QuickAccessSection />
         <SermonGrid />
         <IdentitySection />
+        <LeaderboardSection />
         <PlanVisitSection />
         <EventsSection />
         <StepsSection />

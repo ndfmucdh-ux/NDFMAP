@@ -18,14 +18,26 @@ export default function IdentitySection() {
   }, []);
 
   return (
-    <section ref={ref} className="no-pad-bottom pt-16 pb-0 lg:pt-24 lg:pb-0 px-6 lg:px-20 bg-ndfm-dark">
+    <section ref={ref} className="no-pad-bottom pt-0 pb-0 lg:pt-24 lg:pb-0 px-0 lg:px-20 bg-ndfm-dark">
       <div className="max-w-[1200px] mx-auto w-full">
-        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-12 items-center lg:items-stretch">
+        {/* Hero Image Header for Quiénes Somos */}
+        <div className="relative h-[200px] md:h-[280px] lg:h-[320px] overflow-hidden lg:rounded-t-[2rem]">
+          <img src="https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=1600&q=80" alt="Iglesia Nación de Fe" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-ndfm-dark/40 via-transparent to-ndfm-dark" />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="text-center">
+              <span className="inline-flex items-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full backdrop-blur-md mb-4">
+                QUIÉNES SOMOS
+              </span>
+              <h2 className="font-serif font-black text-white text-[32px] md:text-[44px] leading-tight drop-shadow-2xl">
+                Una iglesia que <em className="text-ndfm-gold not-italic">discipula naciones</em>
+              </h2>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-12 items-center lg:items-stretch px-6 lg:px-0 pt-8 lg:pt-12">
           <div className={`flex flex-col justify-center transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-            <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-4">QUIÉNES SOMOS</span>
-            <h2 className="font-serif font-black text-white mb-6" style={{ fontSize: "clamp(32px,5vw,52px)", lineHeight: 1.08 }}>
-              Una iglesia que<br /><em className="text-ndfm-gold not-italic">discipula naciones</em>
-            </h2>
             <div className="w-8 h-0.5 bg-ndfm-gold mb-6" />
             <p className="font-serif text-white/65 text-[16px] leading-[1.9] mb-8">
               Nación de Fe Michigan es una iglesia hispana en el corazón de Michigan, comprometida con revelar el corazón del Padre a cada generación. Somos parte de la Red Apostólica Nacion de Fe y también fundadores de la red Apostólica UCDH.

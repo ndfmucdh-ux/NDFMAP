@@ -221,7 +221,7 @@ export default function Nav() {
           </div>
           <button 
             onClick={() => navigate('/notificaciones')}
-            className="p-2 text-white/70 hover:text-ndfm-gold transition-colors relative"
+            className="p-2 text-white/70 hover:text-ndfm-gold transition-colors relative hidden lg:block"
           >
             <Bell size={18} />
             {unreadCount > 0 && (
@@ -232,7 +232,7 @@ export default function Nav() {
           </button>
           <button 
             onClick={() => setSearchOpen(true)}
-            className="p-2 text-white/70 hover:text-ndfm-gold transition-colors"
+            className="p-2 text-white/70 hover:text-ndfm-gold transition-colors hidden lg:block"
           >
             <Search size={18} />
           </button>
