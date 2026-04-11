@@ -1,0 +1,46 @@
+{
+  "name": "FormularioRespuesta",
+  "type": "object",
+  "properties": {
+    "formulario_id": {
+      "type": "string",
+      "title": "ID Formulario"
+    },
+    "formulario_title": {
+      "type": "string",
+      "title": "T\u00edtulo Formulario"
+    },
+    "user_email": {
+      "type": "string",
+      "title": "Email"
+    },
+    "user_name": {
+      "type": "string",
+      "title": "Nombre"
+    },
+    "data": {
+      "type": "object",
+      "title": "Datos"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "recibida",
+        "en_revision",
+        "aprobada",
+        "rechazada"
+      ],
+      "default": "recibida",
+      "title": "Estado"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notas Admin"
+    }
+  },
+  "required": [
+    "formulario_id",
+    "user_email",
+    "data"
+  ]
+}

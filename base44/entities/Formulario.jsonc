@@ -1,0 +1,105 @@
+{
+  "name": "Formulario",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Eventos",
+        "Voluntariado",
+        "Membres\u00eda",
+        "Grupos",
+        "Oraci\u00f3n",
+        "Mentor\u00eda",
+        "Ministerios",
+        "General"
+      ],
+      "title": "Categor\u00eda"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Imagen"
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "email",
+              "phone",
+              "textarea",
+              "select",
+              "radio",
+              "checkbox",
+              "date",
+              "number",
+              "file"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "required": {
+            "type": "boolean",
+            "default": false
+          },
+          "placeholder": {
+            "type": "string"
+          }
+        }
+      },
+      "title": "Campos"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "borrador",
+        "activo",
+        "cerrado"
+      ],
+      "default": "borrador",
+      "title": "Estado"
+    },
+    "responses_count": {
+      "type": "number",
+      "default": 0,
+      "title": "Respuestas"
+    },
+    "requires_login": {
+      "type": "boolean",
+      "default": true,
+      "title": "Requiere Login"
+    },
+    "confirmation_message": {
+      "type": "string",
+      "title": "Mensaje de Confirmaci\u00f3n"
+    },
+    "notify_email": {
+      "type": "string",
+      "title": "Notificar a Email"
+    }
+  },
+  "required": [
+    "title",
+    "category",
+    "fields"
+  ]
+}
