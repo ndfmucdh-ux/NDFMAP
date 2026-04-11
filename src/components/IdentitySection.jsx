@@ -18,10 +18,10 @@ export default function IdentitySection() {
   }, []);
 
   return (
-    <section ref={ref} className="py-8 lg:py-16 px-6 lg:px-20 bg-ndfm-dark flex items-center">
+    <section ref={ref} className="py-16 lg:py-24 px-6 lg:px-20 bg-ndfm-dark">
       <div className="max-w-[1200px] mx-auto w-full">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
-          <div className={`flex flex-col justify-center transition-all duration-700 ${visible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"}`}>
+        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-12 items-center lg:items-stretch">
+          <div className={`flex flex-col justify-center transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
             <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-4">QUIÉNES SOMOS</span>
             <h2 className="font-serif font-black text-white mb-6" style={{ fontSize: "clamp(32px,5vw,52px)", lineHeight: 1.08 }}>
               Una iglesia que<br /><em className="text-ndfm-gold not-italic">discipula naciones</em>
@@ -35,9 +35,9 @@ export default function IdentitySection() {
               <span className="font-sans not-italic text-ndfm-gold/70 text-[11px] font-bold tracking-wider">— EFESIOS 2:10</span>
             </blockquote>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 content-center lg:mt-0 mt-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
             {PILLARS.map((p, i) => (
-              <div key={p.num} className={`identity-card flex flex-col justify-center bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl p-6 hover:border-[rgba(209,171,92,0.4)] hover:-translate-y-1 transition-all duration-300 ${visible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-6"}`} style={{ transitionDelay: `${i * 100 + 200}ms` }}>
+              <div key={p.num} className={`identity-card flex flex-col justify-center bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl p-6 hover:border-[rgba(209,171,92,0.4)] hover:-translate-y-1 transition-all duration-300 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`} style={{ transitionDelay: `${i * 100 + 200}ms` }}>
                 <span className="block font-serif font-black text-ndfm-gold/30 text-[28px] leading-none mb-3">{p.num}</span>
                 <h3 className="font-serif font-bold text-white text-[17px] mb-2">{p.title}</h3>
                 <p className="font-serif text-white/50 text-[13px] leading-relaxed">{p.desc}</p>

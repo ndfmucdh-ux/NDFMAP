@@ -30,7 +30,7 @@ export default function HijasDelRey() {
       <Nav />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
         <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1522881113653-999335ffcd66?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-30 mix-blend-luminosity" />
+          <img src="https://images.unsplash.com/photo-1522881113653-999335ffcd66?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-40" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/80 to-ndfm-dark" />
         </div>
         <div className="relative z-10 max-w-[680px] mx-auto">

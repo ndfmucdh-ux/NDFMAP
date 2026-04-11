@@ -2,9 +2,10 @@ import React, { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { Heart, FileText, Download, TrendingUp, DollarSign, Calendar, Lock } from "lucide-react";
+import { Heart, FileText, Download, TrendingUp, DollarSign, Calendar, Lock, ArrowRight, ShieldCheck, CreditCard, RefreshCw, HandHeart, Target } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { motion } from "framer-motion";
 
 export default function Donaciones() {
   const { user } = useAuth();
@@ -35,7 +36,6 @@ export default function Donaciones() {
     setDownloadingId(donacionId);
     try {
       const response = await base44.functions.invoke("getDonationReceipt", { donacionId });
-      
       const blob = new Blob([response.data], { type: 'application/pdf' });
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -78,35 +78,64 @@ export default function Donaciones() {
     } catch(e) {}
   };
 
+  const totalDonado = donaciones.reduce((acc, curr) => acc + curr.amount, 0);
+
   return (
-    <div className="bg-ndfm-dark min-h-screen">
+    <div className="bg-ndfm-dark min-h-screen font-serif text-white">
       <Nav />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
         <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-30 mix-blend-luminosity" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(15,13,11,0.85)] to-ndfm-dark" />
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-20 mix-blend-luminosity" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/80 to-ndfm-dark" />
         </div>
         <div className="relative z-10 max-w-[680px] mx-auto">
           <BackButton />
-          <div className="mt-8 transition-all duration-700 opacity-100 translate-y-0">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-8">
             <span className="inline-flex items-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full mb-5 shadow-lg backdrop-blur">
-              GENEROSIDAD
+              <HandHeart size={14} /> GENEROSIDAD
             </span>
             <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1 }}>Siembras</h1>
             <div className="w-12 h-1 bg-ndfm-gold mx-auto mb-6 rounded-full" />
             <p className="font-serif text-white/70 text-[18px] md:text-[20px] leading-relaxed">Tu generosidad hace posible que el mensaje de esperanza alcance a más personas y naciones.</p>
-          </div>
+          </motion.div>
         </div>
       </div>
 
       <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto">
+        
+        {user && (
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-gradient-to-br from-ndfm-surface to-[#1A1714] border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 mb-12 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center gap-8">
+            <div className="absolute -top-10 -right-10 w-40 h-40 bg-ndfm-gold/20 rounded-full blur-3xl" />
+            <div className="flex-1">
+              <h2 className="font-serif font-bold text-white text-[24px] mb-2 flex items-center gap-3">Mi Impacto Global</h2>
+              <p className="font-sans text-[13px] text-white/60 mb-6">Gracias a tus aportes regulares, estamos sosteniendo ministerios, orfanatos y misiones alrededor del mundo.</p>
+              
+              <div className="flex flex-wrap gap-4">
+                <button onClick={() => alert("Configurando ofrenda recurrente automática...")} className="bg-ndfm-gold hover:bg-ndfm-gold-light text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full flex items-center gap-2 transition-all shadow-gold">
+                  <RefreshCw size={16} /> Configurar Siembra Automática
+                </button>
+                {donaciones.length > 0 && (
+                  <button onClick={() => alert("Generando reporte anual para impuestos...")} className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-sans font-bold text-[13px] px-6 py-3 rounded-full flex items-center gap-2 transition-all">
+                    <Download size={16} /> Obtener Reporte Anual de Impuestos
+                  </button>
+                )}
+              </div>
+            </div>
+            
+            <div className="w-full md:w-auto bg-black/40 border border-white/10 rounded-2xl p-6 text-center shrink-0">
+              <p className="font-sans text-[11px] font-bold text-white/40 uppercase tracking-wider mb-2">Sembrado este año</p>
+              <p className="font-serif font-black text-ndfm-gold text-[36px]">${totalDonado.toLocaleString()}</p>
+              <p className="font-sans text-[12px] text-green-400 mt-2 flex items-center justify-center gap-1"><ShieldCheck size={12}/> Deducible de Impuestos</p>
+            </div>
+          </motion.div>
+        )}
+
         <div className="grid lg:grid-cols-12 gap-10">
-          
           {/* Proyectos y Plataformas */}
           <div className="lg:col-span-7 space-y-12">
             <div>
               <h2 className="font-serif font-bold text-white text-[22px] mb-6 flex items-center gap-3">
-                <Heart className="text-ndfm-gold" size={24} /> Sembrar en Línea
+                <CreditCard className="text-ndfm-gold" size={24} /> Sembrar en Línea
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <a href="https://app.autobooks.co/pay/nacion-de-fe-una-casa-de-hijos" target="_blank" rel="noopener noreferrer" className="col-span-1 relative h-28 bg-white rounded-3xl overflow-hidden hover:scale-[1.03] hover:shadow-[0_12px_40px_rgba(209,171,92,0.2)] transition-all duration-300 flex items-center justify-center group border border-[rgba(209,171,92,0.2)]">
@@ -126,7 +155,7 @@ export default function Donaciones() {
             <div>
               <div className="flex items-center justify-between mb-6">
                 <h2 className="font-serif font-bold text-white text-[22px] flex items-center gap-3">
-                  <TrendingUp className="text-ndfm-gold" size={24} /> Metas Financieras
+                  <Target className="text-ndfm-gold" size={24} /> Proyectos del Reino
                 </h2>
               </div>
               
@@ -136,7 +165,7 @@ export default function Donaciones() {
                 ) : proyectos.map(p => {
                   const percent = Math.min((p.raised_amount / p.target_amount) * 100, 100).toFixed(1);
                   return (
-                    <div key={p.id} className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl p-6 group transition-all">
+                    <div key={p.id} className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl p-6 group transition-all hover:border-[rgba(209,171,92,0.4)]">
                       <div className="flex flex-col md:flex-row gap-6">
                         {p.image_url && (
                           <div className="w-full md:w-32 h-32 rounded-2xl bg-black overflow-hidden shrink-0">
@@ -152,15 +181,15 @@ export default function Donaciones() {
                             <span className="text-ndfm-gold">Meta: ${p.target_amount.toLocaleString()}</span>
                           </div>
                           
-                          <div className="relative h-2.5 bg-white/10 rounded-full overflow-hidden mb-4">
+                          <div className="relative h-2.5 bg-white/10 rounded-full overflow-hidden mb-4 border border-white/5">
                             <div 
                               className="absolute top-0 left-0 bottom-0 bg-gradient-to-r from-ndfm-gold/50 to-ndfm-gold rounded-full"
                               style={{ width: `${percent}%` }}
                             />
                           </div>
                           
-                          <button onClick={() => handleSimulateDonation(p)} className="text-[11px] font-sans font-bold bg-ndfm-gold/10 text-ndfm-gold hover:bg-ndfm-gold hover:text-ndfm-dark px-4 py-2 rounded-full transition-colors border border-ndfm-gold/20">
-                            Sembrar en este proyecto
+                          <button onClick={() => handleSimulateDonation(p)} className="text-[11px] font-sans font-bold bg-ndfm-gold/10 text-ndfm-gold hover:bg-ndfm-gold hover:text-ndfm-dark px-4 py-2 rounded-full transition-colors border border-ndfm-gold/20 flex items-center gap-1">
+                            Sembrar en este proyecto <ArrowRight size={12} />
                           </button>
                         </div>
                       </div>
@@ -191,9 +220,6 @@ export default function Donaciones() {
                  <div className="flex-1 flex flex-col items-center justify-center text-center">
                    <DollarSign size={40} className="text-white/20 mb-3" />
                    <p className="text-white/40 text-[14px]">Aún no tienes siembras registradas en el sistema.</p>
-                   <button onClick={() => handleSimulateDonation(null)} className="mt-4 bg-ndfm-gold text-ndfm-dark px-6 py-2.5 rounded-full font-sans font-bold text-[13px]">
-                     Sembrar Ofrenda
-                   </button>
                  </div>
               ) : (
                 <div className="flex-1 overflow-y-auto pr-2 custom-scrollbar space-y-4">

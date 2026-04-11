@@ -11,15 +11,13 @@ import confetti from "canvas-confetti";
 const VERSIONS = [
   { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
   { id: "NVI", name: "Nueva Versión Int. (NVI)", lang: "es" },
+  { id: "DHH", name: "Dios Habla Hoy (DHH)", lang: "es" },
   { id: "LBLA", name: "Biblia de las Américas", lang: "es" },
   { id: "PDT", name: "Palabra de Dios para Todos", lang: "es" },
-  { id: "RVA", name: "Reina Valera Antigua", lang: "es" },
-  { id: "JBS", name: "Biblia del Jubileo (JBS)", lang: "es" },
   { id: "KJV", name: "King James Version (KJV)", lang: "en" },
-  { id: "AMP", name: "Amplified Bible (AMP)", lang: "en" },
-  { id: "AMPC", name: "Amplified Bible Classic", lang: "en" },
   { id: "NIV", name: "New International Version (NIV)", lang: "en" },
   { id: "ESV", name: "English Standard Version", lang: "en" },
+  { id: "NASB", name: "New American Standard", lang: "en" },
   { id: "NLT", name: "New Living Translation", lang: "en" },
 ];
 
@@ -511,9 +509,14 @@ export default function BibliaPage() {
                             {noteCount > 0 && (
                               <div className="mt-3 flex gap-2 flex-wrap">
                                 {personalNotes.filter(n => n.book_id === book.id && n.chapter === chapter && n.verse === v.verse).map((n, i) => (
-                                  <div key={i} className={`flex items-start gap-2 p-2 rounded-lg text-[12px] font-sans ${isDark ? 'bg-yellow-900/20 border border-yellow-700/30 text-yellow-100/80' : 'bg-yellow-50 border border-yellow-200 text-yellow-800'}`}>
-                                    <MessageSquare size={12} className="mt-0.5 shrink-0 text-ndfm-gold" />
-                                    <span>{n.text}</span>
+                                  <div key={i} className="group/note relative">
+                                    <button className={`p-1.5 rounded-full ${isDark ? 'bg-yellow-900/30 text-yellow-500' : 'bg-yellow-100 text-yellow-600'} hover:bg-yellow-500 hover:text-white transition-colors cursor-pointer`}>
+                                      <MessageSquare size={14} />
+                                    </button>
+                                    <div className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-[250px] p-3 rounded-xl opacity-0 invisible group-hover/note:opacity-100 group-hover/note:visible transition-all z-50 ${isDark ? 'bg-[#2A261F] border border-[#D1AB5C]/30 text-white/90 shadow-xl' : 'bg-white border border-gray-200 text-gray-800 shadow-lg'}`}>
+                                      <p className="text-[13px] font-sans leading-relaxed whitespace-pre-wrap">{n.text}</p>
+                                      <div className="absolute top-full left-1/2 -translate-x-1/2 border-8 border-transparent" style={{ borderTopColor: isDark ? '#2A261F' : '#ffffff' }}></div>
+                                    </div>
                                   </div>
                                 ))}
                               </div>
