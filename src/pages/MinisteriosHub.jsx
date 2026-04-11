@@ -97,6 +97,11 @@ export default function MinisteriosHub() {
           {/* Static Mentor Ministry Card */}
           <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }}>
             <Link to="/ministerio-mentores" className="relative flex flex-col h-full bg-ndfm-surface border border-[rgba(209,171,92,0.4)] rounded-[2rem] overflow-hidden group hover:shadow-[0_20px_50px_rgba(209,171,92,0.15)] transition-all duration-500">
+              {isAdmin && (
+                <div className="absolute top-4 right-4 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="w-8 h-8 rounded-full bg-white/60 flex items-center justify-center text-ndfm-dark text-[10px] font-bold" title="Tarjeta estática">✦</span>
+                </div>
+              )}
               <div className="relative h-[220px] overflow-hidden shrink-0">
                 <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=700&q=80" alt="Mentoría" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-[rgba(15,13,11,0.4)] to-[rgba(15,13,11,0.2)]" />

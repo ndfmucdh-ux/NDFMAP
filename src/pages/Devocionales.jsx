@@ -11,6 +11,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import AiImageGenerator from "../components/AiImageGenerator";
+import DevocionalCard from "../components/DevocionalCard";
 
 export default function Devocionales() {
   const { user } = useAuth();
@@ -401,62 +402,37 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                 </div>
               </div>
 
-              {devocionales.filter(d => {
-                const catMatch = activeCategory === "Todos" || (d.categoria || "General") === activeCategory;
-                const searchLower = searchQuery.toLowerCase();
-                const searchMatch = !searchQuery || 
-                  (d.title || "").toLowerCase().includes(searchLower) ||
-                  (d.versiculo || "").toLowerCase().includes(searchLower) ||
-                  (d.reflexion || "").toLowerCase().includes(searchLower) ||
-                  (d.fecha || d.dia || "").toLowerCase().includes(searchLower);
-                return catMatch && searchMatch;
-              }).length === 0 ? (
-                <div className="text-center py-20">
-                  <BookOpen size={48} className="text-white/20 mx-auto mb-4" />
-                  <p className="font-serif text-white/40 text-[18px]">Aún no hay devocionales disponibles.</p>
-                </div>
-              ) : (
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {devocionales.filter(d => {
-                    const catMatch = activeCategory === "Todos" || (d.categoria || "General") === activeCategory;
-                    const searchLower = searchQuery.toLowerCase();
-                    const searchMatch = !searchQuery || 
-                      (d.title || "").toLowerCase().includes(searchLower) ||
-                      (d.versiculo || "").toLowerCase().includes(searchLower) ||
-                      (d.reflexion || "").toLowerCase().includes(searchLower) ||
-                      (d.fecha || d.dia || "").toLowerCase().includes(searchLower);
-                    return catMatch && searchMatch;
-                  }).map(d => (
-                    <motion.div key={d.id} whileHover={{ y: -5 }} className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl overflow-hidden cursor-pointer group shadow-lg" onClick={() => { setSelected(d); window.scrollTo({top:0, behavior:'smooth'}); }}>
-                      {d.image_url && (
-                        <div className="h-40 w-full overflow-hidden">
-                          <img src={d.image_url} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                        </div>
-                      )}
-                      <div className="p-6">
-                        <span className="block font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-wider mb-2">{d.fecha || d.dia || "Diario"}</span>
-                        <h3 className="font-serif font-bold text-white text-[18px] mb-2 leading-tight group-hover:text-ndfm-gold transition-colors">{d.title}</h3>
-                        <div className="text-white/50 text-[13px] font-serif line-clamp-3 mb-4" dangerouslySetInnerHTML={{ __html: d.reflexion }} />
-                        <div className="pt-4 border-t border-white/5">
-                          <button className="w-full bg-white/5 hover:bg-ndfm-gold hover:text-ndfm-dark text-white font-sans text-[12px] font-bold py-2.5 rounded-xl transition-all border border-white/10 hover:border-ndfm-gold">
-                            Profundizar en la Palabra →
-                          </button>
-                        </div>
-                      </div>
-                      {isAdmin && (
-                        <div className="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-all z-10">
-                          <button onClick={(e) => { e.stopPropagation(); handleEdit(d); }} className="bg-white/80 hover:bg-white text-ndfm-dark p-2 rounded-full shadow-lg">
-                            <Edit size={12} />
-                          </button>
-                          <button onClick={(e) => { e.stopPropagation(); handleDelete(d.id); }} className="bg-red-500/80 hover:bg-red-500 text-white p-2 rounded-full shadow-lg">
-                            <Trash2 size={12} />
-                          </button>
-                        </div>
-                      )}
-                    </motion.div>
-                  ))}
-                </div>
-              )}
+              {(() => {
+                const filteredDevos = devocionales.filter(d => {
+                  const catMatch = activeCategory === "Todos" || (d.categoria || "General") === activeCategory;
+                  const searchLower = searchQuery.toLowerCase();
+                  const searchMatch = !searchQuery || 
+                    (d.title || "").toLowerCase().includes(searchLower) ||
+                    (d.versiculo || "").toLowerCase().includes(searchLower) ||
+                    (d.reflexion || "").toLowerCase().includes(searchLower) ||
+                    (d.fecha || d.dia || "").toLowerCase().includes(searchLower);
+                  return catMatch && searchMatch;
+                });
+                return filteredDevos.length === 0 ? (
+                  <div className="text-center py-20">
+                    <BookOpen size={48} className="text-white/20 mx-auto mb-4" />
+                    <p className="font-serif text-white/40 text-[18px]">Aún no hay devocionales disponibles.</p>
+                  </div>
+                ) : (
+                  <div className="max-w-[880px] mx-auto space-y-6">
+                    {filteredDevos.map(d => (
+                      <DevocionalCard
+                        key={d.id}
+                        d={d}
+                        onClick={(dev) => { setSelected(dev); window.scrollTo({top:0, behavior:'smooth'}); }}
+                        isAdmin={isAdmin}
+                        onEdit={handleEdit}
+                        onDelete={handleDelete}
+                      />
+                    ))}
+                  </div>
+                );
+              })()}
             </motion.div>
           ) : (
             <motion.div key="sheet" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -40 }} transition={{ type: "spring", stiffness: 200, damping: 20 }}>
