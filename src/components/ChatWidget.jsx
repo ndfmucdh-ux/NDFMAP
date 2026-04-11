@@ -80,7 +80,7 @@ export default function ChatWidget() {
                 <MessageCircle size={16} />
               </div>
               <div>
-                <h3 className="font-serif font-bold text-white text-[14px]">Guía NDFM</h3>
+                <h3 className="font-serif font-bold text-white text-[14px]">Ap Dan</h3>
                 <p className="font-sans text-[10px] text-ndfm-gold">Asistente Virtual</p>
               </div>
             </div>

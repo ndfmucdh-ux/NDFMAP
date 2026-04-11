@@ -41,21 +41,24 @@ export default function Galeria() {
     if (!selectedFiles || selectedFiles.length === 0) return;
     setUploading(true);
     try {
-      const nuevas = [];
-      for (const file of selectedFiles) {
+      // Optimización: Subida de fotos en paralelo
+      const uploadPromises = selectedFiles.map(async (file) => {
         const { file_url } = await base44.integrations.Core.UploadFile({ file });
-        const nueva = await base44.entities.GaleriaMedia.create({
+        return base44.entities.GaleriaMedia.create({
           title: formData.title || file.name,
           category: formData.category || 'Eventos',
           image_url: file_url
         });
-        nuevas.push(nueva);
-      }
+      });
+      
+      await Promise.all(uploadPromises);
+
       setShowUploadForm(false);
       setFormData({ title: '', category: 'Eventos' });
       setSelectedFiles([]);
       loadData();
     } catch (e) {
+      console.error(e);
       alert("Error subiendo foto(s)");
     }
     setUploading(false);
@@ -105,7 +108,7 @@ export default function Galeria() {
             <span className="inline-flex items-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full mb-5 shadow-lg backdrop-blur">
               <Layers size={14} /> MEDIA
             </span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)", lineHeight: 1 }}>Galería de Eventos</h1>
+            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)", lineHeight: 1 }}>Álbumes de Eventos</h1>
             <div className="w-12 h-1 bg-ndfm-gold mx-auto mb-6 rounded-full" />
             <p className="font-serif text-white/70 text-[18px] md:text-[20px] leading-relaxed">Momentos de fe, comunidad y la presencia de Dios en nuestra iglesia organizados por eventos.</p>
             {isAdmin && (
