@@ -15,6 +15,7 @@ const VERSIONS = [
   { id: "LBLA", name: "Biblia de las Américas", lang: "es" },
   { id: "PDT", name: "Palabra de Dios para Todos", lang: "es" },
   { id: "KJV", name: "King James Version (KJV)", lang: "en" },
+  { id: "AMP", name: "Amplified Bible (AMP)", lang: "en" },
   { id: "NIV", name: "New International Version (NIV)", lang: "en" },
   { id: "ESV", name: "English Standard Version", lang: "en" },
   { id: "NASB", name: "New American Standard", lang: "en" },
