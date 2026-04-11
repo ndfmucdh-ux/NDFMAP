@@ -2,7 +2,9 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState } from "react";
-import { Plus, Trash2, Save, Calendar as CalendarIcon, Edit3, QrCode } from "lucide-react";
+import { Plus, Trash2, Save, Calendar as CalendarIcon, Edit3, QrCode, BookOpen } from "lucide-react";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 
@@ -54,22 +56,19 @@ export default function NotasPage() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
+      <MobileHeader title="Notas" />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-30 mix-blend-luminosity" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(15,13,11,0.85)] to-ndfm-dark" />
-        </div>
-        <div className="relative z-10 max-w-[680px] mx-auto">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <div className="mt-8 transition-all duration-700 opacity-100 translate-y-0">
-            <span className="inline-flex items-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full mb-5 shadow-lg backdrop-blur">
-              STUDIO
-            </span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1 }}>Notas de Estudio</h1>
-            <div className="w-12 h-1 bg-ndfm-gold mx-auto mb-6 rounded-full" />
-            <p className="font-serif text-white/70 text-[18px] md:text-[20px] leading-relaxed">Captura revelaciones, mensajes y apuntes personales en un solo lugar seguro.</p>
-          </div>
         </div>
+        <EditableHeader 
+          pageId="notas-estudio"
+          icon={BookOpen}
+          defaultTag="STUDIO"
+          defaultTitle="Notas de Estudio"
+          defaultSubtitle="Captura revelaciones, mensajes y apuntes personales en un solo lugar seguro."
+          defaultImage="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&q=80"
+        />
       </div>
 
       <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">

@@ -11,6 +11,7 @@ export default function MinisterioMentores() {
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin';
   const [mentores, setMentores] = useState([]);
+  const [slots, setSlots] = useState([]);
   const [loading, setLoading] = useState(true);
   
   const [showForm, setShowForm] = useState(false);
@@ -27,8 +28,12 @@ export default function MinisterioMentores() {
 
   const loadData = async () => {
     try {
-      const data = await base44.entities.MentorPerfil.list("-created_date", 50);
+      const [data, calRes] = await Promise.all([
+        base44.entities.MentorPerfil.list("-created_date", 50),
+        base44.functions.invoke("getPublicCalendlySlots", {}).catch(() => ({ data: { availableSlots: [] } }))
+      ]);
       setMentores(data);
+      setSlots(calRes?.data?.availableSlots || []);
     } catch(e) {}
     setLoading(false);
   };
@@ -81,7 +86,7 @@ export default function MinisterioMentores() {
     setAgendando(true);
     try {
       // Creamos la cita
-      await base44.entities.CitaMentoria.create({
+      await base44.entities.SolicitudMentoria.create({
         mentor_id: selectedMentor.id,
         mentor_name: selectedMentor.full_name,
         user_email: user.email,
@@ -208,18 +213,32 @@ export default function MinisterioMentores() {
               <button onClick={() => setShowCitaModal(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18} /></button>
             </div>
             <div className="space-y-4">
-              <p className="font-sans text-[13px] text-white/60 mb-2">Selecciona una fecha y hora tentativa. El mentor confirmará la cita contigo.</p>
+              <p className="font-sans text-[13px] text-white/60 mb-2">Selecciona un espacio disponible para tu sesión. Los horarios son limitados.</p>
               
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block font-sans text-[11px] text-white/50 mb-1">Fecha</label>
-                  <input type="date" value={citaForm.date} onChange={e => setCitaForm({ ...citaForm, date: e.target.value })} className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none focus:border-ndfm-gold transition-colors" />
+              {slots.length === 0 ? (
+                <p className="font-sans text-[12px] text-ndfm-gold bg-ndfm-gold/10 p-3 rounded-xl border border-ndfm-gold/20">No hay horarios disponibles actualmente. Por favor, intenta más tarde.</p>
+              ) : (
+                <div className="max-h-[250px] overflow-y-auto custom-scrollbar pr-2 space-y-4">
+                  {slots.map((type, i) => (
+                    <div key={i}>
+                      <h4 className="font-serif font-bold text-white text-[14px] mb-2">{type.event_type}</h4>
+                      <div className="grid grid-cols-2 gap-2">
+                        {type.slots.length > 0 ? type.slots.map((s, j) => {
+                           const d = new Date(s.start_time);
+                           const dateStr = d.toLocaleDateString();
+                           const timeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                           const isSelected = citaForm.date === dateStr && citaForm.time === timeStr;
+                           return (
+                             <button key={j} onClick={() => setCitaForm({ ...citaForm, date: dateStr, time: timeStr })} className={`py-2 px-3 rounded-lg text-[12px] font-sans font-bold transition-colors border ${isSelected ? 'bg-ndfm-gold text-ndfm-dark border-ndfm-gold' : 'bg-black/30 border-white/10 text-white/70 hover:border-ndfm-gold/50 hover:text-white'}`}>
+                               {d.toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                             </button>
+                           );
+                        }) : <p className="col-span-2 text-[11px] text-white/30">Sin espacios para este tipo.</p>}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <div>
-                  <label className="block font-sans text-[11px] text-white/50 mb-1">Hora</label>
-                  <input type="time" value={citaForm.time} onChange={e => setCitaForm({ ...citaForm, time: e.target.value })} className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none focus:border-ndfm-gold transition-colors" />
-                </div>
-              </div>
+              )}
               
               <div>
                 <label className="block font-sans text-[11px] text-white/50 mb-1">¿Sobre qué te gustaría hablar? (Opcional)</label>

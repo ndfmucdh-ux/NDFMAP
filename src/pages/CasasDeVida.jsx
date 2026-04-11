@@ -3,6 +3,8 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { Home, MapPin, UserPlus, CheckCircle, Navigation, Users, Mail, Check, X } from "lucide-react";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
@@ -173,20 +175,19 @@ export default function CasasDeVida() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
+      <MobileHeader title="Casas de Vida" />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-20" />
-          <div className="absolute inset-0 bg-[rgba(15,13,11,0.75)]" />
-        </div>
-        <div className="relative z-10 max-w-[680px] mx-auto">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <div className="mt-8">
-            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">GRUPOS PEQUEÑOS</span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)" }}>Casas de Vida</h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Grupos pequeños donde la comunidad real y el discipulado suceden en el hogar. Encuentra tu casa de vida más cercana.</p>
-          </div>
         </div>
+        <EditableHeader 
+          pageId="casas-de-vida"
+          icon={Home}
+          defaultTag="GRUPOS PEQUEÑOS"
+          defaultTitle="Casas de Vida"
+          defaultSubtitle="Grupos pequeños donde la comunidad real y el discipulado suceden en el hogar. Encuentra tu casa de vida más cercana."
+          defaultImage="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80"
+        />
       </div>
 
       <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">

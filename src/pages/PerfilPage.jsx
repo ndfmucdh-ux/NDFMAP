@@ -3,7 +3,8 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import { useAuth } from "@/lib/AuthContext";
-import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield, Camera, Edit2, Users, Plus, X, AlertTriangle, Bookmark, BookOpen, MapPin, Calendar as CalendarIcon, MessageSquare, Trash2 } from "lucide-react";
+import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield, Camera, Edit2, Users, Plus, X, AlertTriangle, Bookmark, BookOpen, MapPin, Calendar as CalendarIcon, MessageSquare, Trash2, Download } from "lucide-react";
+import { generateCertificate } from "@/utils/pdf";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
@@ -29,6 +30,7 @@ export default function PerfilPage() {
   const [misEventos, setMisEventos] = useState([]);
   const [misVersos, setMisVersos] = useState([]);
   const [misNotas, setMisNotas] = useState([]);
+  const [rutasCompletadas, setRutasCompletadas] = useState([]);
   
   // Conexión por Intereses
   const [talentoForm, setTalentoForm] = useState({ talents: "", availability: "", phone: "" });
@@ -50,6 +52,16 @@ export default function PerfilPage() {
         const savedV = user.bible_saved ? JSON.parse(user.bible_saved) : [];
         setMisVersos(savedV);
       } catch(e) {}
+      
+      base44.entities.RutaAprendizaje.list().then(allRutas => {
+        base44.entities.RutaProgreso.filter({ user_email: user.email }).then(progresos => {
+          const completed = progresos.filter(p => {
+            const ruta = allRutas.find(r => r.id === p.ruta_id);
+            return ruta && p.completed_steps.length === ruta.steps.length;
+          }).map(p => allRutas.find(r => r.id === p.ruta_id));
+          setRutasCompletadas(completed);
+        });
+      });
     }
   }, [user]);
 
@@ -254,7 +266,7 @@ export default function PerfilPage() {
                   </div>
                   <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
                     <p className="font-sans text-[10px] font-bold text-white/40 uppercase mb-1">Cursos</p>
-                    <p className="font-serif font-black text-white text-[24px]">0</p>
+                    <p className="font-serif font-black text-white text-[24px]">{rutasCompletadas.length}</p>
                   </div>
                   <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
                     <p className="font-sans text-[10px] font-bold text-white/40 uppercase mb-1">Nivel</p>
@@ -262,6 +274,23 @@ export default function PerfilPage() {
                   </div>
                 </div>
               </div>
+
+              {/* Certificates */}
+              {rutasCompletadas.length > 0 && (
+                <div className="bg-ndfm-gold/10 border border-ndfm-gold/30 rounded-3xl p-8 shadow-xl">
+                  <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2 text-white"><Award className="text-ndfm-gold" size={20}/> Mis Certificados (Rutas Completadas)</h3>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {rutasCompletadas.map(r => (
+                      <div key={r.id} className="flex justify-between items-center bg-black/40 border border-ndfm-gold/20 rounded-xl p-4">
+                        <p className="font-serif font-bold text-[14px] text-white line-clamp-1">{r.title}</p>
+                        <button onClick={() => generateCertificate(user.profile_name || user.full_name, r.title)} className="p-2.5 bg-ndfm-gold text-ndfm-dark hover:bg-ndfm-gold-light rounded-full transition-colors">
+                          <Download size={14} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Biblioteca Grid */}
               <div className="grid md:grid-cols-2 gap-8">

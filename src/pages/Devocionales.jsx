@@ -8,6 +8,8 @@ import { useAuth } from "@/lib/AuthContext";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import { motion, AnimatePresence } from "framer-motion";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 
 export default function Devocionales() {
   const { user } = useAuth();
@@ -343,16 +345,22 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
       <Nav />
       
       {!selected && (
-        <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center shrink-0">
-          <div className="max-w-[680px] mx-auto">
+        <>
+        <MobileHeader title="Devocionales" />
+        <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden shrink-0">
+          <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
             <BackButton />
-            <div className="mt-8">
-              <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">DEVOCIONAL</span>
-              <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Reflexiones Diarias</h1>
-              <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-              <p className="font-serif text-white/65 text-[17px] leading-relaxed">Conéctate con la palabra y el corazón del Padre en todo momento.</p>
-              
-              <div className="mt-8 flex justify-center gap-4 flex-wrap">
+          </div>
+          <EditableHeader 
+            pageId="devocionales"
+            icon={BookOpen}
+            defaultTag="DEVOCIONAL"
+            defaultTitle="Reflexiones Diarias"
+            defaultSubtitle="Conéctate con la palabra y el corazón del Padre en todo momento."
+            defaultImage="https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=1600&q=80"
+          />
+          <div className="relative z-10 max-w-[680px] mx-auto mt-6">
+              <div className="flex justify-center gap-4 flex-wrap">
                 <button onClick={handleSubscribe} disabled={suscribing} className={`flex items-center justify-center gap-2 font-sans font-bold text-[13px] px-6 py-3 rounded-full transition-all ${suscrito ? 'bg-white/10 text-white/70 hover:bg-white/20 border border-white/20' : 'bg-white text-ndfm-dark hover:bg-white/90 shadow-lg'}`}>
                   <Bell size={16} /> {suscrito ? "Suscrito a Devocionales" : "Suscribirme a Novedades (Email/Push)"}
                 </button>
@@ -362,9 +370,9 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                   </button>
                 )}
               </div>
-            </div>
           </div>
         </div>
+        </>
       )}
 
       {/* Main Content Area */}

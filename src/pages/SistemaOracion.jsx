@@ -9,6 +9,7 @@ import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
 import { motion, AnimatePresence } from "framer-motion";
+import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
 import PullToRefresh from "../components/PullToRefresh";
 
@@ -84,33 +85,20 @@ export default function SistemaOracion() {
   return (
     <div className="bg-ndfm-dark min-h-screen overflow-hidden">
       <Nav />
-        <div className="relative bg-ndfm-deeper py-32 pt-40 px-6 text-center overflow-hidden">
-        <div className="absolute inset-0">
-          <motion.img 
-            initial={{ scale: 1.1 }} animate={{ scale: 1 }} transition={{ duration: 1.5 }}
-            src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1800&q=85" 
-            alt="Oración y Adoración" 
-            className="w-full h-full object-cover opacity-30 mix-blend-luminosity" 
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-ndfm-dark/80 via-ndfm-dark/60 to-ndfm-dark" />
-        </div>
         <MobileHeader title="Muro de Oración" />
-        <div className="relative z-10 max-w-[800px] mx-auto">
-          <div className="mb-6 hidden lg:block"><BackButton /></div>
-          <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }}>
-            <span className="inline-flex items-center gap-2 bg-ndfm-gold/10 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2.5 rounded-full mb-6 backdrop-blur-md">
-              <Flame size={14} /> MINISTERIO DE INTERCESIÓN
-            </span>
-            <h1 className="font-serif font-black text-white mb-6" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1.05 }}>
-              Muro de Oración
-            </h1>
-            <div className="w-12 h-1 bg-ndfm-gold mx-auto mb-6 rounded-full" />
-            <p className="font-serif text-white/70 text-[18px] md:text-[22px] leading-relaxed max-w-[650px] mx-auto">
-              No estás solo en tus batallas. Somos una familia que clama, intercede y cree en el poder milagroso de la oración unida.
-            </p>
-          </motion.div>
+        <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+          <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
+            <BackButton />
+          </div>
+          <EditableHeader 
+            pageId="sistema-oracion"
+            icon={Flame}
+            defaultTag="MINISTERIO DE INTERCESIÓN"
+            defaultTitle="Muro de Oración"
+            defaultSubtitle="No estás solo en tus batallas. Somos una familia que clama, intercede y cree en el poder milagroso de la oración unida."
+            defaultImage="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1800&q=85"
+          />
         </div>
-      </div>
 
       <PullToRefresh onRefresh={async () => { const d = await base44.entities.PeticionOracion.list("-created_date", 50); setPeticiones(d); }} className="w-full">
       <div className="pb-24 px-6 lg:px-20 max-w-[1300px] mx-auto -mt-10 relative z-20">

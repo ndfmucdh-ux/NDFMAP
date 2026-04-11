@@ -4,9 +4,10 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
-import { BookOpen, Video, Target, CheckCircle, ChevronRight, Lock, Map, PlayCircle, Plus } from "lucide-react";
+import { BookOpen, Video, Target, CheckCircle, ChevronRight, Lock, Map, PlayCircle, Plus, Edit } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { generateCertificate } from "@/utils/pdf";
 
 export default function RutasAprendizaje() {
   const { user } = useAuth();
@@ -20,6 +21,7 @@ export default function RutasAprendizaje() {
 
   // Admin form
   const [showAdminForm, setShowAdminForm] = useState(false);
+  const [editingId, setEditingId] = useState(null);
   const [formRuta, setFormRuta] = useState({ title: "", description: "", image_url: "", steps: [] });
   const [newStep, setNewStep] = useState({ title: "", type: "reading", description: "", url: "", points: 10 });
 
@@ -41,11 +43,27 @@ export default function RutasAprendizaje() {
   const handleCreateRuta = async () => {
     if (!formRuta.title || formRuta.steps.length === 0) return alert("Añade título y al menos un paso.");
     try {
-      await base44.entities.RutaAprendizaje.create(formRuta);
+      if (editingId) {
+        await base44.entities.RutaAprendizaje.update(editingId, formRuta);
+      } else {
+        await base44.entities.RutaAprendizaje.create(formRuta);
+      }
       setShowAdminForm(false);
       setFormRuta({ title: "", description: "", image_url: "", steps: [] });
+      setEditingId(null);
       loadData();
-    } catch(e) { alert("Error creando ruta"); }
+    } catch(e) { alert("Error guardando ruta"); }
+  };
+
+  const handleEditRuta = (ruta) => {
+    setEditingId(ruta.id);
+    setFormRuta({
+      title: ruta.title || "",
+      description: ruta.description || "",
+      image_url: ruta.image_url || "",
+      steps: ruta.steps || []
+    });
+    setShowAdminForm(true);
   };
 
   const handleAddStep = () => {
@@ -142,9 +160,14 @@ export default function RutasAprendizaje() {
                       <img src={ruta.image_url} alt="" className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" />
                       <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface to-transparent" />
                       {isEnrolled && (
-                        <div className="absolute top-4 right-4 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[10px] uppercase px-3 py-1 rounded-full shadow-lg">
+                        <div className="absolute top-4 right-4 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[10px] uppercase px-3 py-1 rounded-full shadow-lg z-10">
                           En Progreso
                         </div>
+                      )}
+                      {isAdmin && (
+                        <button onClick={(e) => { e.stopPropagation(); handleEditRuta(ruta); }} className="absolute top-4 left-4 bg-black/60 hover:bg-ndfm-gold text-white hover:text-ndfm-dark font-sans font-bold p-2 rounded-full shadow-lg z-10 transition-colors">
+                          <Edit size={14} />
+                        </button>
                       )}
                     </div>
                   )}
@@ -172,16 +195,7 @@ export default function RutasAprendizaje() {
                               e.stopPropagation();
                               if (isCompleted) {
                                 try {
-                                  const res = await base44.functions.invoke("getCertificatePDF", { rutaId: ruta.id });
-                                  const blob = new Blob([res.data], { type: 'application/pdf' });
-                                  const url = window.URL.createObjectURL(blob);
-                                  const a = document.createElement('a');
-                                  a.href = url;
-                                  a.download = `Certificado_${ruta.title.replace(/\s+/g, '_')}.pdf`;
-                                  document.body.appendChild(a);
-                                  a.click();
-                                  window.URL.revokeObjectURL(url);
-                                  document.body.removeChild(a);
+                                  generateCertificate(user.full_name, ruta.title);
                                 } catch(err) {
                                   alert("Error descargando certificado");
                                 }
@@ -291,7 +305,7 @@ export default function RutasAprendizaje() {
       {showAdminForm && (
         <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setShowAdminForm(false)}>
           <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[600px] w-full shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar" onClick={e => e.stopPropagation()}>
-            <h3 className="font-serif font-bold text-white text-[22px] mb-6">Crear Ruta de Aprendizaje</h3>
+            <h3 className="font-serif font-bold text-white text-[22px] mb-6">{editingId ? "Editar" : "Crear"} Ruta de Aprendizaje</h3>
             
             <div className="space-y-4 mb-8 border-b border-white/10 pb-8">
               <input value={formRuta.title} onChange={e => setFormRuta({...formRuta, title: e.target.value})} placeholder="Título de la Ruta" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-serif focus:border-ndfm-gold" />

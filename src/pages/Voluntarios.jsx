@@ -2,6 +2,8 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { Heart, Music, Users, Camera, Home, Shield, Award } from "lucide-react";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 
 const AREAS = [
   { id: "adoracion", title: "Adoración", desc: "Músicos, cantantes y técnicos de sonido.", icon: Music, color: "text-purple-400", bg: "bg-purple-400/10" },
@@ -19,20 +21,19 @@ export default function Voluntarios() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
+      <MobileHeader title="Voluntarios" />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-20" />
-          <div className="absolute inset-0 bg-[rgba(15,13,11,0.7)]" />
-        </div>
-        <div className="relative z-10 max-w-[680px] mx-auto">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <div className="mt-8">
-            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">SERVICIO</span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)" }}>Voluntarios</h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Servir es una expresión de quiénes somos como hijos del Padre.</p>
-          </div>
         </div>
+        <EditableHeader 
+          pageId="voluntarios"
+          icon={Award}
+          defaultTag="SERVICIO"
+          defaultTitle="Voluntarios"
+          defaultSubtitle="Servir es una expresión de quiénes somos como hijos del Padre."
+          defaultImage="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80"
+        />
       </div>
       <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto">
         <div className="text-center max-w-[800px] mx-auto mb-16">

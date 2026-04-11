@@ -18,7 +18,7 @@ export default function IdentitySection() {
   }, []);
 
   return (
-    <section ref={ref} className="pt-16 pb-8 lg:pt-24 lg:pb-12 px-6 lg:px-20 bg-ndfm-dark">
+    <section ref={ref} className="pt-16 pb-0 lg:pt-24 lg:pb-0 px-6 lg:px-20 bg-ndfm-dark">
       <div className="max-w-[1200px] mx-auto w-full">
         <div className="flex flex-col lg:grid lg:grid-cols-2 gap-12 items-center lg:items-stretch">
           <div className={`flex flex-col justify-center transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>

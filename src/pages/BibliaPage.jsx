@@ -6,6 +6,7 @@ import MobileHeader from "../components/MobileHeader";
 import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X, Share2 } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useNavigate } from "react-router-dom";
+import EditableHeader from "../components/EditableHeader";
 import { base44 } from "@/api/base44Client";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
@@ -253,28 +254,23 @@ export default function BibliaPage() {
       <Nav />
       
       {/* Hero Header */}
-      <div className="relative pt-32 pb-16 px-6 lg:px-20 text-center bg-ndfm-dark overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80" alt="Biblia" className="w-full h-full object-cover opacity-20 mix-blend-luminosity" />
-          <div className="absolute inset-0 bg-gradient-to-b from-ndfm-dark/80 to-ndfm-dark" />
+      <MobileHeader title="Biblia Interactiva" />
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
+          <BackButton />
         </div>
-        <MobileHeader title="Biblia Interactiva" />
-        <div className="relative z-10 max-w-[800px] mx-auto">
-          <div className="mb-6 hidden lg:block"><BackButton /></div>
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <span className="inline-flex items-center gap-2 bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/30 font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2.5 rounded-full backdrop-blur-sm">
-              <BookOpen size={14} /> Las Escrituras del Padre
-            </span>
-            <button onClick={() => setThemeMode(isDark ? "light" : "dark")} className="p-2.5 bg-white/5 border border-white/10 rounded-full text-white/70 hover:text-ndfm-gold hover:bg-white/10 transition-colors" title="Cambiar Tema de Lectura">
-              💡 {isDark ? "Modo Claro" : "Modo Oscuro"}
-            </button>
-          </div>
-          <h1 className="font-serif font-black text-white mb-6" style={{ fontSize: "clamp(40px,7vw,64px)", lineHeight: 1 }}>
-            Biblia Interactiva
-          </h1>
-          <p className="font-serif text-white/70 text-[18px] leading-relaxed max-w-[600px] mx-auto">
-            Sumérgete en las escrituras, resalta lo que te hable, guarda tus favoritos y toma notas directamente sobre la Palabra.
-          </p>
+        <EditableHeader 
+          pageId="bibliapage"
+          icon={BookOpen}
+          defaultTag="Las Escrituras del Padre"
+          defaultTitle="Biblia Interactiva"
+          defaultSubtitle="Sumérgete en las escrituras, resalta lo que te hable, guarda tus favoritos y toma notas directamente sobre la Palabra."
+          defaultImage="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80"
+        />
+        <div className="relative z-10 max-w-[680px] mx-auto mt-6">
+          <button onClick={() => setThemeMode(isDark ? "light" : "dark")} className="p-2.5 bg-white/5 border border-white/10 rounded-full text-white/70 hover:text-ndfm-gold hover:bg-white/10 transition-colors" title="Cambiar Tema de Lectura">
+            💡 {isDark ? "Modo Claro" : "Modo Oscuro"}
+          </button>
         </div>
       </div>
 

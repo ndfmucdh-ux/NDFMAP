@@ -2,28 +2,27 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { Clock, MapPin, Calendar, ArrowRight, Heart, BookOpen, Star } from "lucide-react";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 import { motion } from "framer-motion";
 
 export default function VisitaNDFM() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
+      <MobileHeader title="Visita NDFM" />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-20 mix-blend-luminosity" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/80 to-ndfm-dark" />
-        </div>
-        <div className="relative z-10 max-w-[680px] mx-auto">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }} className="mt-8">
-            <span className="inline-flex items-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full mb-5 shadow-lg backdrop-blur">
-              <MapPin size={14} /> NOS VEMOS PRONTO
-            </span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)", lineHeight: 1 }}>Visita NDFM</h1>
-            <div className="w-12 h-1 bg-ndfm-gold mx-auto mb-6 rounded-full" />
-            <p className="font-serif text-white/70 text-[18px] md:text-[20px] leading-relaxed">Te estamos esperando con los brazos abiertos. Conoce nuestros horarios y servicios.</p>
-          </motion.div>
         </div>
+        <EditableHeader 
+          pageId="visita-ndfm"
+          icon={MapPin}
+          defaultTag="NOS VEMOS PRONTO"
+          defaultTitle="Visita NDFM"
+          defaultSubtitle="Te estamos esperando con los brazos abiertos. Conoce nuestros horarios y servicios."
+          defaultImage="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1600&q=80"
+        />
       </div>
 
       <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto relative z-20">

@@ -4,6 +4,7 @@ import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import { useState, useEffect } from "react";
 import { Newspaper, ChevronRight, Edit, Trash2, Plus, X, Globe, Zap, Image as ImageIcon, ArrowRight } from "lucide-react";
+import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
 import PullToRefresh from "../components/PullToRefresh";
 import { base44 } from "@/api/base44Client";
@@ -57,29 +58,25 @@ export default function Noticias() {
   return (
     <div className="bg-ndfm-dark min-h-screen font-serif text-white">
       <Nav />
+      <MobileHeader title="Noticias" />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-20 mix-blend-luminosity" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/80 to-ndfm-dark" />
-        </div>
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
         </div>
-        <MobileHeader title="Noticias" />
-        <div className="relative z-10 max-w-[680px] mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-8 lg:mt-8 mt-4">
-            <span className="inline-flex items-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full mb-5 shadow-lg backdrop-blur">
-              <Globe size={14} /> ACTUALIDAD
-            </span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1 }}>Noticias y Anuncios</h1>
-            <div className="w-12 h-1 bg-ndfm-gold mx-auto mb-6 rounded-full" />
-            <p className="font-serif text-white/70 text-[18px] md:text-[20px] leading-relaxed">Mantente informado sobre lo último que está sucediendo en nuestra comunidad y en la obra de Dios.</p>
+        <EditableHeader 
+          pageId="noticias-anuncios"
+          icon={Globe}
+          defaultTag="ACTUALIDAD"
+          defaultTitle="Noticias y Anuncios"
+          defaultSubtitle="Mantente informado sobre lo último que está sucediendo en nuestra comunidad y en la obra de Dios."
+          defaultImage="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80"
+        />
+        <div className="relative z-10 max-w-[680px] mx-auto mt-6">
             {isAdmin && (
-              <button onClick={() => setShowForm(true)} className="mt-8 flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-8 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all mx-auto">
+              <button onClick={() => setShowForm(true)} className="flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-8 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all mx-auto">
                 <Plus size={14} /> Redactar Noticia
               </button>
             )}
-          </motion.div>
         </div>
       </div>
 
