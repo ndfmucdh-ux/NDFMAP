@@ -11,15 +11,15 @@ import confetti from "canvas-confetti";
 const VERSIONS = [
   { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
   { id: "NVI", name: "Nueva Versión Int. (NVI)", lang: "es" },
-  { id: "DHH", name: "Dios Habla Hoy (DHH)", lang: "es" },
   { id: "LBLA", name: "Biblia de las Américas", lang: "es" },
-  { id: "JBS", name: "Biblia del Jubileo (JBS)", lang: "es" },
   { id: "PDT", name: "Palabra de Dios para Todos", lang: "es" },
+  { id: "RVA", name: "Reina Valera Antigua", lang: "es" },
+  { id: "JBS", name: "Biblia del Jubileo (JBS)", lang: "es" },
   { id: "KJV", name: "King James Version (KJV)", lang: "en" },
+  { id: "AMP", name: "Amplified Bible (AMP)", lang: "en" },
+  { id: "AMPC", name: "Amplified Bible Classic", lang: "en" },
   { id: "NIV", name: "New International Version (NIV)", lang: "en" },
   { id: "ESV", name: "English Standard Version", lang: "en" },
-  { id: "NKJV", name: "New King James Version", lang: "en" },
-  { id: "NASB", name: "New American Standard", lang: "en" },
   { id: "NLT", name: "New Living Translation", lang: "en" },
 ];
 
@@ -157,8 +157,8 @@ export default function BibliaPage() {
         user_email: me.email,
         book_id: book.id,
         chapter: chapter,
-        verse: noteForm.verse,
-        text: noteForm.text,
+        verse: String(noteForm.verse),
+        text: String(noteForm.text),
         date: new Date().toISOString()
       });
       
@@ -199,10 +199,11 @@ export default function BibliaPage() {
         const response = await fetch(`https://bolls.life/get-text/${version}/${book.id}/${chapter}/`);
         if (response.ok) {
           const data = await response.json();
-          const cleanedData = data.map(v => ({
-            ...v,
-            text: v.text.replace(/<[^>]+>/g, '').replace(/^\d+\s*/, '').trim()
-          }));
+          const cleanedData = data.map(v => {
+            let txt = v.text.replace(/<[^>]+>/g, '').replace(/^\d+\s*/, '').trim();
+            if (version === 'KJV') txt = txt.replace(/\d+/g, '');
+            return { ...v, text: txt, verse: String(v.verse) };
+          });
           setVerses(cleanedData);
         } else {
           setVerses([]);

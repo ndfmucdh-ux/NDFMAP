@@ -9,7 +9,7 @@ export default function SistemaTransmision() {
       <Nav />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
         <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-30 mix-blend-luminosity" />
+          <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1600&q=80" alt="Iglesia" className="w-full h-full object-cover opacity-30 mix-blend-luminosity" />
           <div className="absolute inset-0 bg-gradient-to-b from-[rgba(15,13,11,0.85)] to-ndfm-dark" />
         </div>
         <div className="relative z-10 max-w-[680px] mx-auto">

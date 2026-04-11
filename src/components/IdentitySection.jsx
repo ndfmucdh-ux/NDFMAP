@@ -18,9 +18,9 @@ export default function IdentitySection() {
   }, []);
 
   return (
-    <section ref={ref} className="pt-12 pb-0 lg:py-16 px-6 lg:px-20 bg-ndfm-dark flex items-center">
+    <section ref={ref} className="py-8 lg:py-16 px-6 lg:px-20 bg-ndfm-dark flex items-center">
       <div className="max-w-[1200px] mx-auto w-full">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-stretch py-0 lg:py-4">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
           <div className={`flex flex-col justify-center transition-all duration-700 ${visible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"}`}>
             <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-4">QUIÉNES SOMOS</span>
             <h2 className="font-serif font-black text-white mb-6" style={{ fontSize: "clamp(32px,5vw,52px)", lineHeight: 1.08 }}>

@@ -2,7 +2,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
-import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield, Camera, Edit2, Users, Plus, X, AlertTriangle, Bookmark, BookOpen } from "lucide-react";
+import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield, Camera, Edit2, Users, Plus, X, AlertTriangle, Bookmark, BookOpen, MapPin, Calendar as CalendarIcon, MessageSquare } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
@@ -10,6 +10,9 @@ import { useState, useEffect } from "react";
 export default function PerfilPage() {
   const navigate = useNavigate();
   const { user, logout, checkAppState } = useAuth();
+  const isAdmin = user?.role === 'admin';
+  const isLeader = user?.role === 'leader' || isAdmin;
+  
   const [uploading, setUploading] = useState(false);
   const [editingName, setEditingName] = useState(false);
   const [newName, setNewName] = useState(user?.profile_name || user?.full_name || "");
@@ -18,12 +21,33 @@ export default function PerfilPage() {
   const [showAddKid, setShowAddKid] = useState(false);
   const [kidForm, setKidForm] = useState({ name: "", allergies: "", avatar_url: "" });
   const [savingKid, setSavingKid] = useState(false);
-  const [misFavoritos, setMisFavoritos] = useState([]);
+  
+  // Library data
+  const [misFavoritos, setMisFavoritos] = useState([]); // Devocionales
+  const [misEventos, setMisEventos] = useState([]);
+  const [misVersos, setMisVersos] = useState([]);
+  const [misNotas, setMisNotas] = useState([]);
+  
+  // Conexión por Intereses
+  const [talentoForm, setTalentoForm] = useState({ talents: "", availability: "", phone: "" });
+  const [showTalentoForm, setShowTalentoForm] = useState(false);
+  const [miTalento, setMiTalento] = useState(null);
 
   useEffect(() => {
     if (user) {
-      base44.entities.MiembroFamilia.filter({ adult_email: user.email }).then(data => setFamily(data)).catch(() => {});
+      base44.entities.MiembroFamilia.filter({ adult_email: user.email }).then(setFamily).catch(() => {});
       base44.entities.DevocionalFavorito.filter({ user_email: user.email }).then(setMisFavoritos).catch(() => {});
+      base44.entities.RegistroEvento.filter({ email: user.email }).then(setMisEventos).catch(() => {});
+      base44.entities.NotaBiblica.filter({ user_email: user.email }).then(setMisNotas).catch(() => {});
+      
+      base44.entities.TalentoUsuario.filter({ user_email: user.email }).then(data => {
+        if(data.length > 0) setMiTalento(data[0]);
+      }).catch(() => {});
+      
+      try {
+        const savedV = user.bible_saved ? JSON.parse(user.bible_saved) : [];
+        setMisVersos(savedV);
+      } catch(e) {}
     }
   }, [user]);
 
@@ -31,26 +55,18 @@ export default function PerfilPage() {
     if (!kidForm.name) return;
     setSavingKid(true);
     try {
-      const newKid = await base44.entities.MiembroFamilia.create({
-        ...kidForm,
-        adult_email: user.email
-      });
+      const newKid = await base44.entities.MiembroFamilia.create({ ...kidForm, adult_email: user.email });
       setFamily([...family, newKid]);
       setShowAddKid(false);
       setKidForm({ name: "", allergies: "", avatar_url: "" });
       alert("Miembro añadido exitosamente.");
-    } catch(e) {
-      alert("Error al añadir miembro.");
-    }
+    } catch(e) {}
     setSavingKid(false);
   };
 
   const handleRemoveKid = async (id) => {
     if(!confirm("¿Eliminar este miembro?")) return;
-    try {
-      await base44.entities.MiembroFamilia.delete(id);
-      setFamily(family.filter(f => f.id !== id));
-    } catch(e) {}
+    try { await base44.entities.MiembroFamilia.delete(id); setFamily(family.filter(f => f.id !== id)); } catch(e) {}
   };
 
   const handleAvatarUpload = async (e) => {
@@ -61,10 +77,7 @@ export default function PerfilPage() {
       const { file_url } = await base44.integrations.Core.UploadFile({ file });
       await base44.auth.updateMe({ avatar_url: file_url });
       await checkAppState();
-    } catch (err) {
-      console.error(err);
-      alert("Error subiendo imagen.");
-    }
+    } catch (err) {}
     setUploading(false);
   };
 
@@ -74,38 +87,31 @@ export default function PerfilPage() {
     await checkAppState();
     setEditingName(false);
   };
-
-  const getNextLevel = (points) => {
-    if (points >= 1000) return "Líder Espiritual";
-    if (points >= 500) return "Discipulador";
-    if (points >= 200) return "Miembro Activo";
-    return "Creyente";
-  };
-
-  const getProgress = (points) => {
-    if (points >= 1000) return 100;
-    if (points >= 500) return ((points - 500) / 500) * 100;
-    if (points >= 200) return ((points - 200) / 300) * 100;
-    return (points / 200) * 100;
+  
+  const handleGuardarTalento = async () => {
+    if(!talentoForm.talents) return;
+    try {
+      const payload = {
+        user_email: user.email,
+        user_name: user.full_name,
+        talents: talentoForm.talents.split(",").map(t => t.trim()),
+        availability: talentoForm.availability,
+        phone: talentoForm.phone
+      };
+      if (miTalento) {
+        const up = await base44.entities.TalentoUsuario.update(miTalento.id, payload);
+        setMiTalento(up);
+      } else {
+        const nw = await base44.entities.TalentoUsuario.create(payload);
+        setMiTalento(nw);
+      }
+      setShowTalentoForm(false);
+      alert("Información guardada. ¡Gracias por querer servir!");
+    } catch(e) {}
   };
 
   const points = user?.points || 0;
   const streak = user?.streak || 0;
-  const level = user?.level || getNextLevel(points);
-  const progress = getProgress(points);
-
-  const requestPushPermission = () => {
-    if ('Notification' in window) {
-      Notification.requestPermission().then(permission => {
-        if (permission === 'granted') {
-          base44.auth.updateMe({ push_enabled: true });
-          alert("Notificaciones Push activadas exitosamente.");
-        }
-      });
-    } else {
-      alert("Tu navegador no soporta notificaciones push.");
-    }
-  };
 
   const togglePref = async (key) => {
     const val = !(user?.[key] ?? true);
@@ -126,327 +132,262 @@ export default function PerfilPage() {
         </div>
       </div>
 
-      <div className="py-16 px-6 lg:px-20 max-w-[600px] mx-auto">
+      <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto">
         {user ? (
-          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl p-8 shadow-2xl">
-            <div className="w-24 h-24 rounded-full bg-gradient-to-br from-ndfm-gold/40 to-ndfm-gold/5 flex items-center justify-center mx-auto mb-6 border-2 border-ndfm-gold/30 relative group">
-              {user.avatar_url ? (
-                <img src={user.avatar_url} alt="Perfil" className="w-full h-full object-cover rounded-full" />
-              ) : (
-                <User size={40} className="text-ndfm-gold" />
-              )}
-              <label className="absolute inset-0 bg-black/60 rounded-full flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
-                {uploading ? <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin" /> : <Camera size={20} className="text-white mb-1" />}
-                <span className="text-[9px] text-white font-sans uppercase">Cambiar</span>
-                <input type="file" accept="image/*" className="hidden" onChange={handleAvatarUpload} disabled={uploading} />
-              </label>
-              <div className="absolute -bottom-2 -right-2 bg-ndfm-dark border border-ndfm-gold/50 rounded-full p-2 shadow-lg">
-                <Award size={16} className="text-ndfm-gold" />
-              </div>
-            </div>
-
-            {/* QR Code Section - Unified with Check-in */}
-            <div className="bg-ndfm-dark/50 border border-white/5 rounded-2xl p-6 mb-8 text-center shadow-lg">
-              <h3 className="font-serif font-bold text-white text-[16px] mb-2">Código Personal (Check-In)</h3>
-              <p className="font-sans text-[12px] text-white/50 mb-4">Muestra este código al llegar a NDFM para registrar tu asistencia o la de toda tu familia de forma automática.</p>
-              <div className="inline-block p-3 bg-white rounded-xl shadow-[0_0_20px_rgba(209,171,92,0.15)] hover:scale-105 transition-transform cursor-pointer border border-[#E0D6C2]">
-                <img 
-                  src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(`${window.location.origin}/checkin?adult_email=${user.email}`)}`} 
-                  alt="Tu Código QR de Check-In"
-                  className="w-[130px] h-[130px] mix-blend-multiply"
-                />
-              </div>
-              <p className="font-sans text-[10px] text-ndfm-gold uppercase tracking-widest mt-4 font-bold">Titular: {user.full_name}</p>
-            </div>
+          <div className="grid lg:grid-cols-12 gap-8">
             
-            <div className="flex items-center justify-center gap-3 mb-1">
-              {editingName ? (
-                <div className="flex items-center gap-2">
-                  <input value={newName} onChange={e => setNewName(e.target.value)} className="bg-white/10 border border-ndfm-gold/50 rounded px-3 py-1 text-white font-serif text-[18px] focus:outline-none text-center max-w-[200px]" autoFocus />
-                  <button onClick={handleNameSave} className="bg-ndfm-gold text-ndfm-dark px-3 py-1 rounded text-[12px] font-sans font-bold">Guardar</button>
-                </div>
-              ) : (
-                <>
-                  <h2 className="font-serif font-black text-white text-[28px] text-center">{user.profile_name || user.full_name}</h2>
-                  <button onClick={() => { setNewName(user.profile_name || user.full_name); setEditingName(true); }} className="text-white/40 hover:text-ndfm-gold transition-colors"><Edit2 size={16} /></button>
-                </>
-              )}
-            </div>
-            <div className="flex items-center justify-center gap-2 text-white/50 font-sans text-[13px] mb-4">
-              <Mail size={13} />{user.email}
-            </div>
-            <p className="text-center font-sans text-[11px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-4 py-1.5 rounded-full w-fit mx-auto mb-8 capitalize border border-ndfm-gold/20 shadow-[0_0_15px_rgba(209,171,92,0.15)]">
-              {user.role || "Miembro"}
-            </p>
-
-            {user.role === 'admin' && (
-              <div className="bg-ndfm-gold/10 border border-ndfm-gold/30 rounded-2xl p-6 mb-8 text-center shadow-[0_0_20px_rgba(209,171,92,0.1)]">
-                <Shield size={28} className="text-ndfm-gold mx-auto mb-3" />
-                <h3 className="font-serif font-bold text-white text-[16px] mb-2">Panel de Administración</h3>
-                <p className="font-sans text-[12px] text-white/60 mb-4">Accede a las métricas y reportes globales de la iglesia.</p>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                  <button onClick={() => { navigate("/admin/reportes"); window.scrollTo(0,0); }} className="inline-block bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full hover:bg-ndfm-gold-light transition-all w-full sm:w-auto">
-                    Ver Reportes
-                  </button>
-                  <button onClick={() => { navigate("/admin/analisis"); window.scrollTo(0,0); }} className="inline-block bg-ndfm-surface border border-ndfm-gold/50 text-ndfm-gold font-sans font-bold text-[13px] px-6 py-2.5 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark transition-all w-full sm:w-auto">
-                    Análisis Ministerial
-                  </button>
-                </div>
-              </div>
-            )}
-            
-            {/* Family & Check-In Kids Section */}
-            <div className="bg-black/20 border border-white/5 rounded-2xl p-6 mb-8">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="font-serif font-bold text-white text-[18px] flex items-center gap-2">
-                  <Users size={18} className="text-ndfm-gold" /> Mi Familia (Kids Check-In)
-                </h3>
-                <button onClick={() => setShowAddKid(true)} className="flex items-center gap-1 font-sans text-[11px] font-bold bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full transition-colors text-white">
-                  <Plus size={14} /> Añadir Menor
-                </button>
-              </div>
-              <p className="font-sans text-[12px] text-white/50 mb-6">Añade a tus hijos para agilizar su registro y garantizar su seguridad en NDFM Kids.</p>
-              
-              {showAddKid && (
-                <div className="bg-black/30 border border-ndfm-gold/30 rounded-xl p-5 mb-6">
-                  <div className="flex items-center justify-between mb-4">
-                     <h4 className="font-sans font-bold text-[13px] text-white">Registrar Menor</h4>
-                     <button onClick={() => setShowAddKid(false)} className="text-white/40 hover:text-white"><X size={16}/></button>
-                  </div>
-                  <div className="space-y-3">
-                    <input value={kidForm.name} onChange={e => setKidForm({...kidForm, name: e.target.value})} placeholder="Nombre completo del menor *" className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
-                    <input value={kidForm.allergies} onChange={e => setKidForm({...kidForm, allergies: e.target.value})} placeholder="Alergias o condiciones médicas importantes" className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
-                    <div>
-                      <label className="block text-[11px] text-white/50 mb-2">Foto reciente (Seguridad)</label>
-                      <input type="file" accept="image/*" onChange={async (e) => {
-                        const file = e.target.files[0];
-                        if (!file) return;
-                        setSavingKid(true);
-                        try {
-                          const { file_url } = await base44.integrations.Core.UploadFile({ file });
-                          setKidForm({...kidForm, avatar_url: file_url});
-                        } catch (err) { alert("Error subiendo foto"); }
-                        setSavingKid(false);
-                      }} className="w-full text-[12px] text-white/70 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-[11px] file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold cursor-pointer" />
-                    </div>
-                    {kidForm.avatar_url && <img src={kidForm.avatar_url} className="w-16 h-16 rounded-lg object-cover mt-2" />}
-                    <button onClick={handleAddKid} disabled={!kidForm.name || savingKid} className="w-full py-2.5 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] rounded-lg mt-2 disabled:opacity-50 hover:bg-ndfm-gold-light transition-colors">
-                      {savingKid ? "Guardando..." : "Guardar Registro"}
-                    </button>
+            {/* Left Sidebar (User Info) */}
+            <div className="lg:col-span-4 space-y-8">
+              <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl p-8 shadow-2xl text-center">
+                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-ndfm-gold/40 to-ndfm-gold/5 flex items-center justify-center mx-auto mb-6 border-2 border-ndfm-gold/30 relative group">
+                  {user.avatar_url ? (
+                    <img src={user.avatar_url} alt="Perfil" className="w-full h-full object-cover rounded-full" />
+                  ) : (
+                    <User size={40} className="text-ndfm-gold" />
+                  )}
+                  <label className="absolute inset-0 bg-black/60 rounded-full flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                    {uploading ? <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin" /> : <Camera size={20} className="text-white mb-1" />}
+                    <span className="text-[9px] text-white font-sans uppercase">Cambiar</span>
+                    <input type="file" accept="image/*" className="hidden" onChange={handleAvatarUpload} disabled={uploading} />
+                  </label>
+                  <div className="absolute -bottom-2 -right-2 bg-ndfm-dark border border-ndfm-gold/50 rounded-full p-2 shadow-lg">
+                    <Award size={16} className="text-ndfm-gold" />
                   </div>
                 </div>
-              )}
-
-              {family.length === 0 ? (
-                <div className="text-center py-6 border-t border-white/5 border-dashed">
-                   <p className="text-[12px] text-white/40">No tienes menores registrados.</p>
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  {family.map(kid => (
-                    <div key={kid.id} className="flex items-center gap-4 bg-white/5 border border-white/10 rounded-xl p-4 relative group">
-                      <div className="w-12 h-12 rounded-full bg-ndfm-dark overflow-hidden shrink-0 border border-white/10">
-                        {kid.avatar_url ? <img src={kid.avatar_url} className="w-full h-full object-cover" /> : <User size={20} className="m-auto mt-2.5 text-white/40" />}
-                      </div>
-                      <div className="flex-1">
-                        <h4 className="font-serif font-bold text-white text-[15px]">{kid.name}</h4>
-                        {kid.allergies && <p className="font-sans text-[10px] text-red-400 mt-0.5 flex items-center gap-1"><AlertTriangle size={10}/> {kid.allergies}</p>}
-                      </div>
-                      <button onClick={() => handleRemoveKid(kid.id)} className="p-2 bg-red-500/10 text-red-400 rounded-full opacity-0 group-hover:opacity-100 transition-opacity absolute right-4">
-                        <X size={14} />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Dashboard de Crecimiento Espiritual */}
-            <div className="bg-black/20 border border-white/5 rounded-[2rem] p-8 mb-8 mt-2 shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-8 opacity-5">
-                <Star size={120} />
-              </div>
-              <h3 className="font-serif font-black text-white text-[24px] mb-6 flex items-center gap-3 relative z-10">
-                <Award className="text-ndfm-gold" size={28} /> Dashboard de Crecimiento
-              </h3>
-
-              <div className="grid sm:grid-cols-2 gap-6 mb-8 relative z-10">
-                <div className="bg-ndfm-dark/50 border border-white/5 rounded-2xl p-5 col-span-1 sm:col-span-2 grid grid-cols-3 gap-4 text-center">
-                  <div>
-                    <p className="font-sans text-[10px] font-bold text-white/40 tracking-wider uppercase mb-1">Nivel</p>
-                    <p className="font-serif font-bold text-ndfm-gold text-[18px]">{level}</p>
-                  </div>
-                  <div className="border-x border-white/10">
-                    <p className="font-sans text-[10px] font-bold text-white/40 tracking-wider uppercase mb-1">Puntos</p>
-                    <p className="font-serif font-black text-white text-[24px] flex items-center justify-center gap-1">
-                      {points} <Zap size={14} className="text-ndfm-gold fill-ndfm-gold/50" />
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-sans text-[10px] font-bold text-white/40 tracking-wider uppercase mb-1">Racha Devocional</p>
-                    <p className="font-serif font-black text-orange-400 text-[24px] flex items-center justify-center gap-1">
-                      {streak} <span className="text-[14px]">Días</span> 
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-            {/* Biblioteca Personal (Favoritos) */}
-            <div className="bg-black/20 border border-white/5 rounded-[2rem] p-6 sm:p-8 mb-8 shadow-2xl">
-              <h3 className="font-serif font-bold text-white text-[18px] flex items-center gap-2 mb-4">
-                <Bookmark className="text-ndfm-gold" size={18} /> Mi Biblioteca Personal
-              </h3>
-              <p className="font-sans text-[12px] text-white/50 mb-6">Tus devocionales y reflexiones guardadas para un acceso rápido.</p>
-              
-              {misFavoritos.length === 0 ? (
-                <div className="text-center py-6 border-t border-white/5 border-dashed">
-                   <p className="text-[12px] text-white/40">No tienes devocionales guardados.</p>
-                </div>
-              ) : (
-                <div className="grid sm:grid-cols-2 gap-4">
-                  {misFavoritos.map(fav => (
-                    <div key={fav.id} onClick={() => { navigate(`/devocionales?id=${fav.devocional_id}`); window.scrollTo(0,0); }} className="bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-4 cursor-pointer transition-colors group flex items-start gap-3 shadow-lg">
-                      <div className="w-8 h-8 rounded-lg bg-ndfm-gold/10 flex items-center justify-center shrink-0 border border-ndfm-gold/20">
-                         <BookOpen size={14} className="text-ndfm-gold" />
-                      </div>
-                      <div>
-                        <h4 className="font-serif font-bold text-white text-[14px] leading-tight group-hover:text-ndfm-gold transition-colors line-clamp-2 mb-1">{fav.devocional_title}</h4>
-                        <span className="text-[10px] text-ndfm-gold font-sans uppercase tracking-widest">Leer ahora →</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-              {/* Progress Bars for specific habits */}
-              <div className="space-y-5 mb-8 relative z-10">
-                <p className="font-sans text-[11px] font-bold text-white/50 tracking-wider uppercase mb-2">Hábitos Espirituales Semanales</p>
                 
-                <div>
-                  <div className="flex justify-between font-sans text-[12px] mb-1">
-                    <span className="text-white">Lectura Bíblica</span>
-                    <span className="text-ndfm-gold font-bold">5/7 Capítulos</span>
-                  </div>
-                  <div className="relative h-2.5 bg-white/5 rounded-full overflow-hidden border border-white/5">
-                    <div className="absolute top-0 left-0 bottom-0 bg-blue-400 rounded-full" style={{ width: '71%' }} />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex justify-between font-sans text-[12px] mb-1">
-                    <span className="text-white">Asistencia a Grupos</span>
-                    <span className="text-ndfm-gold font-bold">1/1 Asistencia</span>
-                  </div>
-                  <div className="relative h-2.5 bg-white/5 rounded-full overflow-hidden border border-white/5">
-                    <div className="absolute top-0 left-0 bottom-0 bg-green-400 rounded-full" style={{ width: '100%' }} />
-                  </div>
-                </div>
-              </div>
-
-              {/* Logros (Badges) */}
-              <div className="border-t border-white/10 pt-6 relative z-10">
-                <p className="font-sans text-[11px] font-bold text-white/50 tracking-wider uppercase mb-4 text-left">Insignias y Hitos Alcanzados</p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  <div className={`relative bg-gradient-to-b from-white/10 to-white/5 border ${points >= 0 ? 'border-ndfm-gold/40 shadow-[0_0_15px_rgba(209,171,92,0.15)]' : 'border-white/10 opacity-50'} rounded-2xl p-4 flex flex-col items-center text-center gap-2 overflow-hidden`}>
-                    <div className="w-12 h-12 rounded-full bg-ndfm-dark border border-ndfm-gold/30 flex items-center justify-center text-2xl z-10 shadow-lg">🌱</div>
-                    <span className="font-serif font-bold text-[13px] text-white z-10 leading-tight">Paso de Fe</span>
-                    <span className="font-sans text-[9px] text-white/50 z-10 leading-tight">Inició la aventura</span>
-                    <div className="absolute -top-4 -right-4 w-16 h-16 bg-ndfm-gold/10 rounded-full blur-xl" />
-                  </div>
-                  
-                  <div className={`relative bg-gradient-to-b from-white/10 to-white/5 border ${points >= 100 ? 'border-blue-400/40 shadow-[0_0_15px_rgba(96,165,250,0.15)]' : 'border-white/10 opacity-40 grayscale'} rounded-2xl p-4 flex flex-col items-center text-center gap-2 overflow-hidden transition-all duration-500`}>
-                    <div className="w-12 h-12 rounded-full bg-ndfm-dark border border-blue-400/30 flex items-center justify-center text-2xl z-10 shadow-lg">📖</div>
-                    <span className="font-serif font-bold text-[13px] text-white z-10 leading-tight">Lector Constante</span>
-                    <span className="font-sans text-[9px] text-white/50 z-10 leading-tight">10 Capítulos leídos</span>
-                    {points >= 100 && <div className="absolute -top-4 -right-4 w-16 h-16 bg-blue-400/20 rounded-full blur-xl" />}
-                  </div>
-
-                  <div className={`relative bg-gradient-to-b from-white/10 to-white/5 border ${points >= 300 ? 'border-orange-500/40 shadow-[0_0_15px_rgba(249,115,22,0.15)]' : 'border-white/10 opacity-40 grayscale'} rounded-2xl p-4 flex flex-col items-center text-center gap-2 overflow-hidden transition-all duration-500`}>
-                    <div className="w-12 h-12 rounded-full bg-ndfm-dark border border-orange-500/30 flex items-center justify-center text-2xl z-10 shadow-lg">🤝</div>
-                    <span className="font-serif font-bold text-[13px] text-white z-10 leading-tight">Mentor Activo</span>
-                    <span className="font-sans text-[9px] text-white/50 z-10 leading-tight">Completó mentoría</span>
-                    {points >= 300 && <div className="absolute -top-4 -right-4 w-16 h-16 bg-orange-500/20 rounded-full blur-xl" />}
-                  </div>
-
-                  <div className={`relative bg-gradient-to-b from-white/10 to-white/5 border ${points >= 1000 ? 'border-purple-500/50 shadow-[0_0_20px_rgba(168,85,247,0.25)]' : 'border-white/10 opacity-40 grayscale'} rounded-2xl p-4 flex flex-col items-center text-center gap-2 overflow-hidden transition-all duration-500`}>
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-ndfm-gold to-purple-500 flex items-center justify-center text-2xl z-10 shadow-lg">👑</div>
-                    <span className="font-serif font-bold text-[13px] text-white z-10 leading-tight">Hijo de Rey</span>
-                    <span className="font-sans text-[9px] text-white/50 z-10 leading-tight">Alcanzó 1000 Puntos</span>
-                    {points >= 1000 && <div className="absolute -top-4 -right-4 w-20 h-20 bg-purple-500/30 rounded-full blur-xl" />}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Notification Preferences */}
-            <div className="bg-black/20 border border-white/5 rounded-2xl p-6 mb-8 mt-2">
-              <h3 className="font-serif font-bold text-white text-[16px] mb-4 flex items-center gap-2">
-                <Settings size={16} className="text-ndfm-gold" /> Preferencias de Notificación
-              </h3>
-              
-              <div className="space-y-4">
-                {[
-                  { id: "notif_eventos", label: "Nuevos Eventos" },
-                  { id: "notif_mensajes", label: "Mensajes de Líderes" },
-                  { id: "notif_grupos", label: "Cambios en Grupos Pequeños" }
-                ].map(pref => {
-                  const isChecked = user?.[pref.id] ?? true;
-                  return (
-                    <div key={pref.id} className="flex items-center justify-between">
-                      <span className="font-sans text-[13px] text-white/70">{pref.label}</span>
-                      <button 
-                        onClick={() => togglePref(pref.id)}
-                        className={`w-10 h-5 rounded-full relative transition-colors ${isChecked ? 'bg-ndfm-gold' : 'bg-white/10'}`}
-                      >
-                        <span className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform ${isChecked ? 'translate-x-5' : 'translate-x-0'}`} />
-                      </button>
+                <div className="flex items-center justify-center gap-3 mb-1">
+                  {editingName ? (
+                    <div className="flex items-center gap-2">
+                      <input value={newName} onChange={e => setNewName(e.target.value)} className="bg-white/10 border border-ndfm-gold/50 rounded px-3 py-1 text-white font-serif text-[18px] focus:outline-none text-center max-w-[200px]" autoFocus />
+                      <button onClick={handleNameSave} className="bg-ndfm-gold text-ndfm-dark px-3 py-1 rounded text-[12px] font-sans font-bold">Guardar</button>
                     </div>
-                  );
-                })}
+                  ) : (
+                    <>
+                      <h2 className="font-serif font-black text-white text-[28px] text-center">{user.profile_name || user.full_name}</h2>
+                      <button onClick={() => { setNewName(user.profile_name || user.full_name); setEditingName(true); }} className="text-white/40 hover:text-ndfm-gold transition-colors"><Edit2 size={16} /></button>
+                    </>
+                  )}
+                </div>
+                <div className="flex items-center justify-center gap-2 text-white/50 font-sans text-[13px] mb-4">
+                  <Mail size={13} />{user.email}
+                </div>
+                <p className="text-center font-sans text-[11px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-4 py-1.5 rounded-full w-fit mx-auto capitalize border border-ndfm-gold/20">
+                  {user.role === 'admin' ? 'Administrador' : user.role === 'leader' ? 'Líder / Encargado' : 'Miembro'}
+                </p>
+                
+                {/* QR Code */}
+                <div className="mt-8 border-t border-white/10 pt-6">
+                  <h3 className="font-serif font-bold text-white text-[16px] mb-2">Código Personal (Check-In)</h3>
+                  <p className="font-sans text-[12px] text-white/50 mb-4">Usa este código al llegar a NDFM.</p>
+                  <div className="inline-block p-3 bg-white rounded-xl shadow-[0_0_20px_rgba(209,171,92,0.15)] hover:scale-105 transition-transform cursor-pointer border border-[#E0D6C2]">
+                    <img src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(`${window.location.origin}/checkin?adult_email=${user.email}`)}`} className="w-[120px] h-[120px] mix-blend-multiply" />
+                  </div>
+                </div>
               </div>
 
-              <div className="border-t border-white/10 mt-5 pt-5">
-                <button 
-                  onClick={requestPushPermission}
-                  className="flex items-center justify-center gap-2 w-full bg-white/5 hover:bg-white/10 text-white font-sans text-[12px] py-3 rounded-xl transition-colors border border-white/10"
-                >
-                  <BellRing size={14} className={user?.push_enabled ? "text-green-400" : "text-white/50"} />
-                  {user?.push_enabled ? "Notificaciones Push Activas" : "Activar Notificaciones Push"}
-                </button>
+              {/* Family */}
+              <div className="bg-black/20 border border-white/5 rounded-3xl p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-serif font-bold text-white text-[18px] flex items-center gap-2">
+                    <Users size={18} className="text-ndfm-gold" /> Familia (Kids)
+                  </h3>
+                  <button onClick={() => setShowAddKid(true)} className="flex items-center gap-1 font-sans text-[11px] font-bold bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full text-white"><Plus size={14} /> Añadir</button>
+                </div>
+                
+                {showAddKid && (
+                  <div className="bg-black/30 border border-ndfm-gold/30 rounded-xl p-4 mb-4">
+                    <input value={kidForm.name} onChange={e => setKidForm({...kidForm, name: e.target.value})} placeholder="Nombre completo" className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white font-sans text-[13px] mb-2" />
+                    <input value={kidForm.allergies} onChange={e => setKidForm({...kidForm, allergies: e.target.value})} placeholder="Alergias" className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white font-sans text-[13px] mb-2" />
+                    <button onClick={handleAddKid} disabled={!kidForm.name} className="w-full py-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] rounded-lg mt-2">Guardar</button>
+                  </div>
+                )}
+                <div className="space-y-3">
+                  {family.length === 0 ? <p className="text-[12px] text-white/40 text-center py-2">Sin menores registrados.</p> : family.map(kid => (
+                    <div key={kid.id} className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-3 relative group">
+                      <div className="flex-1"><h4 className="font-serif font-bold text-white text-[14px]">{kid.name}</h4></div>
+                      <button onClick={() => handleRemoveKid(kid.id)} className="p-1.5 text-red-400 hover:bg-red-500/20 rounded-full opacity-0 group-hover:opacity-100"><X size={14} /></button>
+                    </div>
+                  ))}
+                </div>
               </div>
+
             </div>
 
-            <div className="border-t border-white/10 pt-6 text-center flex flex-col items-center gap-4">
-              {user.role !== 'admin' && (
-                <button 
-                  onClick={async () => {
-                    await base44.functions.invoke("claimAdminRights", {});
-                    alert("¡Ahora eres administrador! Recargando la página...");
-                    window.location.reload();
-                  }}
-                  className="flex items-center justify-center gap-2 bg-ndfm-gold/20 text-ndfm-gold border border-ndfm-gold/50 hover:bg-ndfm-gold hover:text-ndfm-dark font-sans text-[13px] transition-colors mx-auto font-bold px-6 py-2.5 rounded-full"
-                >
-                  <Shield size={15} /> Obtener Permisos de Administrador (Test)
-                </button>
+            {/* Right Side (Dashboard) */}
+            <div className="lg:col-span-8 space-y-8">
+              
+              {/* Leader / Admin Panel */}
+              {isLeader && (
+                <div className="bg-gradient-to-r from-ndfm-gold/20 to-ndfm-dark border border-ndfm-gold/30 rounded-3xl p-8 flex flex-col md:flex-row items-center gap-6 shadow-xl">
+                  <Shield size={40} className="text-ndfm-gold shrink-0" />
+                  <div className="flex-1 text-center md:text-left">
+                    <h3 className="font-serif font-bold text-white text-[20px] mb-1">Panel de Liderazgo</h3>
+                    <p className="font-sans text-[13px] text-white/70 mb-4">Administra tu ministerio, revisa reportes y aprueba voluntarios.</p>
+                    <div className="flex flex-wrap gap-3 justify-center md:justify-start">
+                      {isAdmin && <button onClick={() => navigate("/admin/reportes")} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-ndfm-gold-light">Métricas Globales</button>}
+                      <button onClick={() => navigate("/panel-voluntarios")} className="bg-white/10 border border-white/20 text-white font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-white/20">Gestionar Voluntarios</button>
+                    </div>
+                  </div>
+                </div>
               )}
-              <button onClick={() => logout()} className="flex items-center justify-center gap-2 text-white/50 hover:text-red-400 font-sans text-[13px] transition-colors mx-auto font-bold bg-white/5 px-6 py-2.5 rounded-full hover:bg-white/10">
-                <LogOut size={15} /> Cerrar sesión
-              </button>
+
+              {/* Growth Stats */}
+              <div className="bg-black/20 border border-white/5 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-8 opacity-5"><Star size={120} /></div>
+                <h3 className="font-serif font-black text-white text-[22px] mb-6 flex items-center gap-3 relative z-10"><Award className="text-ndfm-gold" size={24} /> Dashboard de Crecimiento</h3>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10 text-center">
+                  <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
+                    <p className="font-sans text-[10px] font-bold text-white/40 uppercase mb-1">Puntos de Fe</p>
+                    <p className="font-serif font-black text-ndfm-gold text-[24px]">{points}</p>
+                  </div>
+                  <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
+                    <p className="font-sans text-[10px] font-bold text-white/40 uppercase mb-1">Racha Devocional</p>
+                    <p className="font-serif font-black text-orange-400 text-[24px]">{streak} <span className="text-[12px]">Días</span></p>
+                  </div>
+                  <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
+                    <p className="font-sans text-[10px] font-bold text-white/40 uppercase mb-1">Cursos</p>
+                    <p className="font-serif font-black text-white text-[24px]">0</p>
+                  </div>
+                  <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
+                    <p className="font-sans text-[10px] font-bold text-white/40 uppercase mb-1">Nivel</p>
+                    <p className="font-serif font-black text-ndfm-gold text-[16px] mt-1 line-clamp-1">{points > 500 ? "Discipulador" : "Creyente"}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Biblioteca Grid */}
+              <div className="grid md:grid-cols-2 gap-8">
+                {/* Devocionales Guardados */}
+                <div className="bg-black/20 border border-white/5 rounded-3xl p-6">
+                  <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2"><Bookmark className="text-ndfm-gold" size={18}/> Devocionales Guardados</h3>
+                  <div className="space-y-3 max-h-[250px] overflow-y-auto pr-2 custom-scrollbar">
+                    {misFavoritos.length === 0 ? <p className="text-[12px] text-white/40">Sin devocionales guardados.</p> : misFavoritos.map(f => (
+                      <div key={f.id} onClick={() => navigate(`/devocionales?id=${f.devocional_id}`)} className="bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-3 cursor-pointer transition-colors flex items-center gap-3">
+                        <BookOpen size={16} className="text-ndfm-gold shrink-0"/>
+                        <p className="font-serif font-bold text-[14px] text-white line-clamp-1 flex-1">{f.devocional_title}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                
+                {/* Versículos Guardados */}
+                <div className="bg-black/20 border border-white/5 rounded-3xl p-6">
+                  <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2"><Star className="text-ndfm-gold" size={18}/> Versículos Guardados</h3>
+                  <div className="space-y-3 max-h-[250px] overflow-y-auto pr-2 custom-scrollbar">
+                    {misVersos.length === 0 ? <p className="text-[12px] text-white/40">Sin versículos guardados.</p> : misVersos.map((v, i) => (
+                      <div key={i} onClick={() => navigate(`/biblia?book=${v.bookId}&chapter=${v.chapter}`)} className="bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-3 cursor-pointer transition-colors">
+                        <p className="font-sans text-[10px] text-ndfm-gold font-bold mb-1 uppercase tracking-wider">{v.bookName} {v.chapter}:{v.verseNum}</p>
+                        <p className="font-serif text-[13px] text-white/80 line-clamp-2">"{v.text}"</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Eventos Registrados */}
+              <div className="bg-black/20 border border-white/5 rounded-3xl p-6">
+                <h3 className="font-serif font-bold text-white text-[18px] mb-4 flex items-center gap-2"><CalendarIcon className="text-ndfm-gold" size={18}/> Mis Eventos</h3>
+                {misEventos.length === 0 ? <p className="text-[12px] text-white/40">No te has registrado a ningún evento.</p> : (
+                  <div className="flex gap-4 overflow-x-auto pb-4 custom-scrollbar">
+                    {misEventos.map(e => (
+                      <div key={e.id} className="min-w-[200px] bg-white/5 border border-white/10 rounded-xl p-4 shrink-0">
+                        <MapPin size={16} className="text-ndfm-gold mb-2"/>
+                        <h4 className="font-serif font-bold text-white text-[15px] mb-1 truncate">{e.evento}</h4>
+                        <span className="font-sans text-[10px] bg-green-500/20 text-green-400 px-2 py-1 rounded">Registrado ({e.personas} pers.)</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Conexión por Intereses */}
+              <div className="bg-ndfm-gold/10 border border-ndfm-gold/30 rounded-3xl p-8">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-serif font-bold text-white text-[20px] flex items-center gap-2"><Zap className="text-ndfm-gold" size={20}/> Conexión por Intereses</h3>
+                  <button onClick={() => { setTalentoForm(miTalento || { talents: "", availability: "", phone: "" }); setShowTalentoForm(true); }} className="font-sans font-bold text-[11px] bg-ndfm-gold text-ndfm-dark px-4 py-2 rounded-full hover:bg-ndfm-gold-light">Actualizar Mi Perfil de Servicio</button>
+                </div>
+                <p className="font-sans text-[13px] text-white/70 mb-4">Nuestros líderes buscan constantemente nuevos talentos (música, cocina, tecnología, enseñanza, etc.) para servir en el Reino.</p>
+                {miTalento ? (
+                  <div className="flex flex-wrap gap-2">
+                    {miTalento.talents.map(t => <span key={t} className="bg-white/10 border border-white/20 text-white font-sans text-[12px] px-3 py-1 rounded-full">{t}</span>)}
+                    <span className="bg-ndfm-gold/20 text-ndfm-gold border border-ndfm-gold/30 font-sans text-[12px] px-3 py-1 rounded-full">Dispo: {miTalento.availability}</span>
+                  </div>
+                ) : <p className="text-[12px] text-ndfm-gold font-bold italic">No has registrado tus talentos aún.</p>}
+              </div>
+
+              {/* Notificaciones */}
+              <div className="bg-black/20 border border-white/5 rounded-3xl p-8">
+                <h3 className="font-serif font-bold text-white text-[18px] mb-6 flex items-center gap-2"><Settings size={18} className="text-ndfm-gold" /> Preferencias de Notificación</h3>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {[
+                    { id: "notif_eventos", label: "Nuevos Eventos y Retiros" },
+                    { id: "notif_mensajes", label: "Mensajes y Predicaciones" },
+                    { id: "notif_devocionales", label: "Devocionales Diarios" },
+                    { id: "notif_noticias", label: "Noticias y Anuncios" }
+                  ].map(pref => {
+                    const isChecked = user?.[pref.id] ?? true;
+                    return (
+                      <div key={pref.id} className="flex items-center justify-between bg-white/5 p-4 rounded-xl border border-white/10">
+                        <span className="font-sans text-[12px] text-white/70">{pref.label}</span>
+                        <button onClick={() => togglePref(pref.id)} className={`w-10 h-5 rounded-full relative transition-colors ${isChecked ? 'bg-ndfm-gold' : 'bg-white/10'}`}>
+                          <span className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform ${isChecked ? 'translate-x-5' : 'translate-x-0'}`} />
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="mt-6 flex justify-center">
+                  <button onClick={() => { if ('Notification' in window) { Notification.requestPermission().then(p => { if (p === 'granted') base44.auth.updateMe({ push_enabled: true }); }); } }} className="flex items-center gap-2 bg-ndfm-dark border border-white/20 text-white font-sans text-[12px] px-6 py-2.5 rounded-full hover:bg-white/5">
+                    <BellRing size={14} className={user?.push_enabled ? "text-green-400" : "text-white/50"} /> {user?.push_enabled ? "Push Activas" : "Activar Notificaciones Push"}
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex justify-center pt-8">
+                <button onClick={() => logout()} className="flex items-center gap-2 text-white/50 hover:text-red-400 font-sans text-[13px] font-bold bg-white/5 px-8 py-3 rounded-full hover:bg-white/10 transition-colors">
+                  <LogOut size={15} /> Cerrar sesión segura
+                </button>
+              </div>
+
             </div>
           </div>
-        ) : (
-          <div className="text-center py-12">
-            <User size={48} className="text-white/20 mx-auto mb-4" />
-            <p className="font-serif text-white/40 text-[18px] mb-8 leading-relaxed max-w-[400px] mx-auto">
-              Inicia sesión de forma segura utilizando tu correo, número de teléfono, o con un solo clic usando tu cuenta de Google o Apple.
-            </p>
-            <button onClick={() => base44.auth.redirectToLogin(window.location.href)} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[15px] px-10 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.02] active:scale-[0.98] transition-all">
-              Iniciar Sesión
-            </button>
-          </div>
-        )}
+        ) : null}
       </div>
+
+      {/* Modal Talento */}
+      {showTalentoForm && (
+        <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setShowTalentoForm(false)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[500px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="font-serif font-bold text-white text-[20px]">Mis Talentos y Dones</h3>
+              <button onClick={() => setShowTalentoForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button>
+            </div>
+            <div className="space-y-4">
+              <div>
+                <label className="block font-sans text-[11px] text-white/50 mb-2">Tus habilidades (separadas por comas)</label>
+                <input value={talentoForm.talents} onChange={e => setTalentoForm({...talentoForm, talents: e.target.value})} placeholder="Ej: Música, Fotografía, Cocina, Liderazgo..." className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block font-sans text-[11px] text-white/50 mb-2">Disponibilidad</label>
+                  <select value={talentoForm.availability} onChange={e => setTalentoForm({...talentoForm, availability: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+                    <option value="">Selecciona...</option>
+                    <option value="Domingos">Solo Domingos</option>
+                    <option value="Entre Semana">Entre Semana</option>
+                    <option value="Flexible">Flexible</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-sans text-[11px] text-white/50 mb-2">Teléfono de contacto</label>
+                  <input value={talentoForm.phone} onChange={e => setTalentoForm({...talentoForm, phone: e.target.value})} placeholder="Ej: +1 234 567 890" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
+                </div>
+              </div>
+              <button onClick={handleGuardarTalento} className="w-full py-3.5 mt-4 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] hover:bg-ndfm-gold-light transition-colors">Guardar Perfil de Servicio</button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <Footer />
     </div>
   );

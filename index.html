@@ -16,13 +16,9 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    <!-- Google Translate Widget -->
+    <!-- Google Translate Widget (Cookies Cleared for Stability) -->
     <script type="text/javascript">
       function googleTranslateElementInit() {
-        let cookie = document.cookie.match(/(^|;) ?googtrans=([^;]*)(;|$)/);
-        if (cookie && !['/es/es','/es/en','/es/pt','/es/it','/es/fr'].includes(cookie[2])) {
-          document.cookie = "googtrans=/es/es; path=/;";
-        }
         new google.translate.TranslateElement({
           pageLanguage: 'es',
           includedLanguages: 'es,en,pt,it,fr',

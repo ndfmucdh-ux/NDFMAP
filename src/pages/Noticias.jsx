@@ -2,7 +2,8 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
-import { Newspaper, ChevronRight } from "lucide-react";
+import { Newspaper, ChevronRight, Edit, Trash2, Plus, X } from "lucide-react";
+import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 
 const STATIC_NEWS = [
@@ -12,14 +13,49 @@ const STATIC_NEWS = [
 ];
 
 export default function Noticias() {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
   const [noticias, setNoticias] = useState([]);
+  const [showForm, setShowForm] = useState(false);
+  const [formData, setFormData] = useState({ title: "", category: "", excerpt: "", content: "", date: "", image_url: "" });
+  const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
+  const loadData = () => {
     base44.entities.Noticia.list("-created_date", 50).then(data => {
       if (data.length > 0) setNoticias(data);
       else setNoticias(STATIC_NEWS);
     }).catch(() => setNoticias(STATIC_NEWS));
+  };
+
+  useEffect(() => {
+    loadData();
   }, []);
+
+  const handleSave = async () => {
+    if (!formData.title) return;
+    setSaving(true);
+    try {
+      if (formData.id) await base44.entities.Noticia.update(formData.id, formData);
+      else await base44.entities.Noticia.create(formData);
+      setShowForm(false);
+      setFormData({ id: undefined, title: "", category: "", excerpt: "", content: "", date: "", image_url: "" });
+      loadData();
+    } catch(e) {}
+    setSaving(false);
+  };
+
+  const handleEdit = (e, n) => {
+    e.stopPropagation();
+    setFormData({ ...n });
+    setShowForm(true);
+  };
+
+  const handleDelete = async (e, id) => {
+    e.stopPropagation();
+    if (!confirm("¿Eliminar esta noticia?")) return;
+    await base44.entities.Noticia.delete(id);
+    loadData();
+  };
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
@@ -51,7 +87,13 @@ export default function Noticias() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {noticias.map((n, i) => (
-              <div key={n.id || i} className="bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.4)] transition-all duration-300">
+              <div key={n.id || i} className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.4)] transition-all duration-300 cursor-pointer">
+                {isAdmin && n.id && !n.id.startsWith("n") && (
+                  <div className="absolute top-3 right-3 z-10 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button onClick={(e) => handleEdit(e, n)} className="p-2 bg-white/80 rounded-full text-black hover:bg-white"><Edit size={12}/></button>
+                    <button onClick={(e) => handleDelete(e, n.id)} className="p-2 bg-red-500/80 rounded-full text-white hover:bg-red-500"><Trash2 size={12}/></button>
+                  </div>
+                )}
                 <div className="relative h-[220px] overflow-hidden">
                   <img src={n.image_url || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt={n.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[rgba(23,20,17,0.8)] to-transparent" />
@@ -76,6 +118,27 @@ export default function Noticias() {
           </div>
         )}
       </div>
+      {showForm && (
+        <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setShowForm(false)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[500px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="font-serif font-bold text-white text-[20px]">{formData.id ? "Editar Noticia" : "Nueva Noticia"}</h3>
+              <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18} /></button>
+            </div>
+            <div className="space-y-4">
+              <input value={formData.title} onChange={e => setFormData({ ...formData, title: e.target.value })} placeholder="Título *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none" />
+              <input value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })} placeholder="Categoría (Ej: Eventos)" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none" />
+              <input value={formData.date} onChange={e => setFormData({ ...formData, date: e.target.value })} placeholder="Fecha visible (Ej: 15 Abr 2026)" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none" />
+              <textarea value={formData.excerpt} onChange={e => setFormData({ ...formData, excerpt: e.target.value })} placeholder="Resumen / Contenido" rows={3} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none resize-none" />
+              <input value={formData.image_url} onChange={e => setFormData({ ...formData, image_url: e.target.value })} placeholder="URL de la Imagen" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none" />
+              
+              <button onClick={handleSave} disabled={saving || !formData.title} className="w-full py-3.5 mt-4 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] hover:bg-ndfm-gold-light disabled:opacity-40 transition-all">
+                Guardar Noticia
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       <Footer />
     </div>
   );

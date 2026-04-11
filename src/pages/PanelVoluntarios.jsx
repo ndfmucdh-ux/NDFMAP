@@ -10,7 +10,7 @@ const AREAS = ["Ujieres", "Media", "Alabanza", "SuperKids", "Seguridad", "Cafete
 
 export default function PanelVoluntarios() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isLeader = user?.role === 'admin' || user?.role === 'leader';
   const [turnos, setTurnos] = useState([]);
   const [disponibles, setDisponibles] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -160,7 +160,7 @@ export default function PanelVoluntarios() {
           <button onClick={() => setActiveTab("directorio")} className={`px-6 py-2.5 rounded-full font-sans text-[13px] font-bold transition-all ${activeTab === "directorio" ? "bg-ndfm-gold text-ndfm-dark" : "bg-white/5 text-white/60 hover:text-white"}`}>
             Directorio de Equipos
           </button>
-          {isAdmin && (
+          {isLeader && (
             <button onClick={() => setActiveTab("admin")} className={`ml-auto px-6 py-2.5 rounded-full font-sans text-[13px] font-bold transition-all ${activeTab === "admin" ? "bg-white text-ndfm-dark" : "bg-white/10 text-white/80 hover:text-white"}`}>
               Administrar
             </button>
@@ -300,7 +300,7 @@ export default function PanelVoluntarios() {
                     <select value={selectedTeam} onChange={e => setSelectedTeam(e.target.value)} className="px-4 py-2 bg-black/30 border border-white/10 rounded-full text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold">
                       {AREAS.map(a => <option key={a} value={a}>{a}</option>)}
                     </select>
-                    {isAdmin && (
+                    {isLeader && (
                       <button onClick={() => setShowMemberForm(true)} className="bg-white/10 hover:bg-white/20 text-white p-2 rounded-full transition-colors"><Plus size={18}/></button>
                     )}
                   </div>
@@ -349,7 +349,7 @@ export default function PanelVoluntarios() {
                   </div>
                 )}
               </div>
-            ) : isAdmin ? (
+            ) : isLeader ? (
               <div className="space-y-6">
                 <h2 className="font-serif font-bold text-white text-[20px] mb-4">Publicar Nuevos Turnos</h2>
                 <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl p-8">

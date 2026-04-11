@@ -1,0 +1,19 @@
+{
+  "name": "AccesoRapido",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string"
+    },
+    "href": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "label",
+    "href"
+  ]
+}

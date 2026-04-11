@@ -92,7 +92,7 @@ export default function Donaciones() {
             <span className="inline-flex items-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full mb-5 shadow-lg backdrop-blur">
               GENEROSIDAD
             </span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1 }}>Donaciones</h1>
+            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1 }}>Siembras</h1>
             <div className="w-12 h-1 bg-ndfm-gold mx-auto mb-6 rounded-full" />
             <p className="font-serif text-white/70 text-[18px] md:text-[20px] leading-relaxed">Tu generosidad hace posible que el mensaje de esperanza alcance a más personas y naciones.</p>
           </div>
