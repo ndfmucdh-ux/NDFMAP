@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
+import MobileHeader from "../components/MobileHeader";
+import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import { Users, Home, Shield, Mail, MapPin, User, Search, Award, Zap, Star } from "lucide-react";
@@ -63,15 +65,18 @@ export default function DirectorioMiembros() {
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="relative z-10 max-w-[680px] mx-auto">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <div className="mt-8">
-            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">COMUNIDAD PRIVADA</span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Directorio de Miembros</h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Conecta con la familia NDFM. Encuentra grupos pequeños, voluntarios y la red de miembros autorizados de forma segura.</p>
-          </div>
         </div>
+        <MobileHeader title="Directorio" />
+        <EditableHeader 
+          pageId="directorio-miembros"
+          icon={Users}
+          defaultTag="COMUNIDAD PRIVADA"
+          defaultTitle="Directorio de Miembros"
+          defaultSubtitle="Conecta con la familia NDFM. Encuentra grupos pequeños, voluntarios y la red de miembros autorizados de forma segura."
+          defaultImage="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1600&q=80"
+        />
       </div>
 
       <div className="py-12 px-6 lg:px-20 max-w-[1100px] mx-auto min-h-[500px]">

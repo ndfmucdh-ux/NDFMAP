@@ -1,6 +1,8 @@
 import Nav from "../components/Nav";
 import BackButton from "../components/BackButton";
 import Footer from "../components/Footer";
+import MobileHeader from "../components/MobileHeader";
+import EditableHeader from "../components/EditableHeader";
 import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, Plus, X, Calendar } from "lucide-react";
 import { base44 } from "@/api/base44Client";
@@ -51,6 +53,15 @@ export default function CalendarioEventos() {
     const location = encodeURIComponent(ev.location || '');
     const dateStr = ev.date ? ev.date.replace(/-/g, '') : '';
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&details=${details}&location=${location}&dates=${dateStr}/${dateStr}`;
+  };
+
+  const outlookCalendarUrl = (ev) => {
+    if (!ev) return "#";
+    const text = encodeURIComponent(ev.title);
+    const details = encodeURIComponent(ev.description || '');
+    const location = encodeURIComponent(ev.location || '');
+    const dateStr = ev.date || '';
+    return `https://outlook.live.com/calendar/0/deeplink/compose?subject=${text}&body=${details}&location=${location}&startdt=${dateStr}T00:00:00&enddt=${dateStr}T23:59:59&allday=true`;
   };
 
   useEffect(() => {
@@ -181,21 +192,19 @@ export default function CalendarioEventos() {
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
 
-      <div className="relative pt-[72px]">
-        <div className="relative bg-[#1C1916] py-20 px-6 lg:px-20 overflow-hidden">
-          <div className="absolute inset-0 opacity-10">
-            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&q=80" alt="" className="w-full h-full object-cover" />
-          </div>
-          <div className="relative z-10 max-w-[800px] mx-auto">
-            <BackButton />
-            <div className="text-center mt-8">
-              <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-3">PRÓXIMOS EVENTOS</span>
-              <h1 className="font-serif font-bold text-white mb-3" style={{ fontSize: "clamp(32px,5vw,56px)" }}>Calendario de Eventos</h1>
-              <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-6" />
-              <p className="font-serif text-white/65 text-[17px] leading-[1.85]">Únete a lo que el Padre está haciendo en nuestra comunidad.</p>
-            </div>
-          </div>
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
+          <BackButton />
         </div>
+        <MobileHeader title="Calendario" />
+        <EditableHeader 
+          pageId="calendario-eventos"
+          icon={Calendar}
+          defaultTag="PRÓXIMOS EVENTOS"
+          defaultTitle="Calendario de Eventos"
+          defaultSubtitle="Únete a lo que el Padre está haciendo en nuestra comunidad. Registrate y sincroniza tus fechas."
+          defaultImage="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&q=80"
+        />
       </div>
 
       <div className="bg-ndfm-dark py-6 px-6 lg:px-20 border-b border-white/5 sticky top-[72px] z-30">
@@ -548,7 +557,10 @@ export default function CalendarioEventos() {
                   Confirmar Asistencia (RSVP)
                 </a>
                 <a href={googleCalendarUrl(selectedEvent)} target="_blank" rel="noopener noreferrer" className="flex-1 flex justify-center items-center gap-2 py-3 rounded-full border border-[rgba(209,171,92,0.4)] text-ndfm-gold font-sans font-bold text-[13px] hover:bg-ndfm-gold hover:text-ndfm-dark transition-all">
-                  <Calendar size={14} /> Añadir a Calendario
+                  <Calendar size={14} /> Google Calendar
+                </a>
+                <a href={outlookCalendarUrl(selectedEvent)} target="_blank" rel="noopener noreferrer" className="flex-1 flex justify-center items-center gap-2 py-3 rounded-full border border-[rgba(209,171,92,0.4)] text-ndfm-gold font-sans font-bold text-[13px] hover:bg-ndfm-gold hover:text-ndfm-dark transition-all">
+                  <Calendar size={14} /> Outlook Calendar
                 </a>
               </div>
             </div>

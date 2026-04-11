@@ -3,10 +3,11 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
-import { X, Image as ImageIcon, Upload, Trash2, Wand2, Layers, Folder, CheckSquare, MoveRight, ArrowLeft } from "lucide-react";
+import { X, Image as ImageIcon, Upload, Trash2, Wand2, Layers, Folder, CheckSquare, MoveRight, ArrowLeft, Filter, Play, Video as VideoIcon } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
+import EditableHeader from "../components/EditableHeader";
 
 export default function Galeria() {
   const { user } = useAuth();
@@ -17,6 +18,7 @@ export default function Galeria() {
   
   const [view, setView] = useState('albums'); // 'albums' | 'photos'
   const [activeAlbum, setActiveAlbum] = useState(null);
+  const [filterType, setFilterType] = useState('all'); // all, image, video
   
   // Selection mode
   const [selectionMode, setSelectionMode] = useState(false);
@@ -57,10 +59,12 @@ export default function Galeria() {
     try {
       const uploadPromises = selectedFiles.map(async (file) => {
         const { file_url } = await base44.integrations.Core.UploadFile({ file });
+        const media_type = file.type.startsWith('video/') ? 'video' : 'image';
         return base44.entities.GaleriaMedia.create({
           title: formData.title || file.name,
           category: formData.category || 'Eventos Generales',
-          image_url: file_url
+          image_url: file_url,
+          media_type: media_type
         });
       });
       await Promise.all(uploadPromises);
@@ -122,37 +126,36 @@ export default function Galeria() {
   };
 
   const albumPhotos = activeAlbum ? albums[activeAlbum] || [] : [];
+  const filteredPhotos = albumPhotos.filter(p => filterType === 'all' || p.media_type === filterType || (!p.media_type && filterType === 'image'));
 
   return (
     <div className="bg-ndfm-dark min-h-screen font-serif text-white pb-24">
       <Nav />
       {/* Hero Header */}
-      <div className="relative bg-ndfm-deeper py-24 pt-32 px-6 text-center">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-20 mix-blend-luminosity" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/80 to-ndfm-dark" />
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
+          <BackButton />
         </div>
-        <MobileHeader title="Galería y Media" />
-        <div className="relative z-10 max-w-[680px] mx-auto">
-          <div className="hidden lg:block"><BackButton /></div>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-8 lg:mt-8 mt-4">
-            <span className="inline-flex items-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full mb-5 shadow-lg backdrop-blur">
-              <Layers size={14} /> MEDIA
-            </span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)", lineHeight: 1 }}>Álbumes de Eventos</h1>
-            <div className="w-12 h-1 bg-ndfm-gold mx-auto mb-6 rounded-full" />
-            <p className="font-serif text-white/70 text-[18px] md:text-[20px] leading-relaxed">Revive los momentos, retiros y servicios que han marcado a nuestra congregación.</p>
+        <MobileHeader title="Galería" />
+        <EditableHeader 
+          pageId="galeria"
+          icon={Layers}
+          defaultTag="MEDIA"
+          defaultTitle="Galería y Media"
+          defaultSubtitle="Revive los momentos, retiros y servicios que han marcado a nuestra congregación."
+          defaultImage="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&q=80"
+        />
+        <div className="relative z-10 max-w-[680px] mx-auto mt-6">
             {isAdmin && (
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+              <div className="flex flex-wrap items-center justify-center gap-4">
                 <button onClick={() => setShowUploadForm(true)} className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-                  <Upload size={14} /> Subir Fotos
+                  <Upload size={14} /> Subir Archivos
                 </button>
                 <button onClick={() => setShowGenerateForm(true)} className="flex items-center gap-2 bg-purple-500 text-white font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-[0_4px_15px_rgba(168,85,247,0.4)] hover:bg-purple-400 transition-all">
                   <Wand2 size={14} /> Generar Arte con IA
                 </button>
               </div>
             )}
-          </motion.div>
         </div>
       </div>
 
@@ -201,6 +204,13 @@ export default function Galeria() {
                  <ArrowLeft size={16} /> Álbumes
                </button>
                <h2 className="font-serif font-bold text-[24px] flex-1 text-center md:text-left md:ml-6">{activeAlbum}</h2>
+               
+               <div className="flex items-center gap-2 bg-black/40 rounded-xl p-1 border border-white/5 mr-4 hidden md:flex">
+                 <button onClick={() => setFilterType('all')} className={`px-4 py-1.5 rounded-lg text-[12px] font-bold font-sans transition-colors ${filterType === 'all' ? 'bg-ndfm-gold text-ndfm-dark' : 'text-white/50 hover:text-white'}`}>Todos</button>
+                 <button onClick={() => setFilterType('image')} className={`px-4 py-1.5 rounded-lg text-[12px] font-bold font-sans transition-colors ${filterType === 'image' ? 'bg-ndfm-gold text-ndfm-dark' : 'text-white/50 hover:text-white'}`}>Fotos</button>
+                 <button onClick={() => setFilterType('video')} className={`px-4 py-1.5 rounded-lg text-[12px] font-bold font-sans transition-colors flex items-center gap-1 ${filterType === 'video' ? 'bg-ndfm-gold text-ndfm-dark' : 'text-white/50 hover:text-white'}`}><Play size={12}/> Videos</button>
+               </div>
+
                {isAdmin && (
                  <div className="flex items-center gap-2 md:gap-3 ml-auto">
                    {selectionMode ? (
@@ -221,7 +231,7 @@ export default function Galeria() {
 
             <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6">
               <AnimatePresence>
-                {albumPhotos.map((item) => (
+                {filteredPhotos.map((item) => (
                   <motion.div 
                     layout
                     initial={{ opacity: 0, y: 20 }}
@@ -236,7 +246,16 @@ export default function Galeria() {
                         <CheckSquare size={14} />
                       </div>
                     )}
-                    <img src={item.image_url} alt={item.title || "Foto"} className={`w-full h-auto object-cover transition-transform duration-700 ${selectionMode && selectedIds.has(item.id) ? 'scale-105 opacity-80' : 'group-hover:scale-105'}`} />
+                    {item.media_type === 'video' ? (
+                      <div className="relative w-full h-auto bg-black flex items-center justify-center">
+                        <video src={item.image_url} className={`w-full h-auto max-h-[300px] object-cover transition-transform duration-700 ${selectionMode && selectedIds.has(item.id) ? 'scale-105 opacity-80' : 'group-hover:scale-105'}`} muted loop playsInline />
+                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                          <div className="w-12 h-12 rounded-full bg-black/60 flex items-center justify-center backdrop-blur-md border border-white/20"><Play size={20} className="text-ndfm-gold ml-1" /></div>
+                        </div>
+                      </div>
+                    ) : (
+                      <img src={item.image_url} alt={item.title || "Foto"} className={`w-full h-auto object-cover transition-transform duration-700 ${selectionMode && selectedIds.has(item.id) ? 'scale-105 opacity-80' : 'group-hover:scale-105'}`} />
+                    )}
                     {!selectionMode && (
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
                         <h3 className="font-serif font-bold text-white text-[16px] leading-tight">{item.title || "Captura"}</h3>
@@ -259,7 +278,7 @@ export default function Galeria() {
               <button onClick={() => setShowUploadForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40 transition-colors"><X size={18} /></button>
             </div>
             <div className="space-y-4">
-              <input type="file" accept="image/*" multiple onChange={e => setSelectedFiles(Array.from(e.target.files))} className="w-full text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold hover:file:bg-ndfm-gold/30 cursor-pointer" />
+              <input type="file" accept="image/*,video/*" multiple onChange={e => setSelectedFiles(Array.from(e.target.files))} className="w-full text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold hover:file:bg-ndfm-gold/30 cursor-pointer" />
               {selectedFiles.length > 0 && <p className="text-[11px] text-ndfm-gold">{selectedFiles.length} archivo(s) seleccionado(s)</p>}
               
               <div className="relative">
@@ -330,7 +349,11 @@ export default function Galeria() {
         <div className="fixed inset-0 z-[200] bg-[rgba(0,0,0,0.95)] flex items-center justify-center p-4 backdrop-blur-sm" onClick={() => setLightbox(null)}>
           <button className="absolute top-6 right-6 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors z-10"><X size={20} /></button>
           <div className="relative max-w-5xl w-full max-h-[90vh] group flex flex-col items-center">
-             <img src={lightbox.image_url} alt={lightbox.title || "Foto"} className="max-w-full max-h-[80vh] object-contain rounded-xl shadow-2xl" onClick={e => e.stopPropagation()} />
+             {lightbox.media_type === 'video' ? (
+               <video src={lightbox.image_url} controls autoPlay className="max-w-full max-h-[80vh] object-contain rounded-xl shadow-2xl bg-black" onClick={e => e.stopPropagation()} />
+             ) : (
+               <img src={lightbox.image_url} alt={lightbox.title || "Foto"} className="max-w-full max-h-[80vh] object-contain rounded-xl shadow-2xl" onClick={e => e.stopPropagation()} />
+             )}
              <div className="mt-6 text-center" onClick={e => e.stopPropagation()}>
                <h3 className="text-white font-serif font-bold text-[24px] mb-1">{lightbox.title || "Captura"}</h3>
                {lightbox.category && <span className="inline-block bg-ndfm-gold/20 text-ndfm-gold font-sans font-bold text-[11px] px-4 py-1.5 rounded-full uppercase tracking-wider">{lightbox.category}</span>}

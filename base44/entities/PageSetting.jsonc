@@ -1,0 +1,24 @@
+{
+  "name": "PageSetting",
+  "type": "object",
+  "properties": {
+    "page_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "tag": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "page_id"
+  ]
+}

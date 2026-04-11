@@ -1,6 +1,8 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
+import MobileHeader from "../components/MobileHeader";
+import EditableHeader from "../components/EditableHeader";
 import { useState, useEffect } from "react";
 import { Play, BookOpen, Plus, Edit, Trash2, X, BellRing } from "lucide-react";
 import { base44 } from "@/api/base44Client";
@@ -67,14 +69,20 @@ export default function SeriesPredicaciones() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center">
-        <div className="max-w-[680px] mx-auto">
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <div className="mt-8">
-            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">SERIES</span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Series de Predicaciones</h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed mb-6">Explora colecciones temáticas de mensajes que edifican y transforman.</p>
+        </div>
+        <MobileHeader title="Series" />
+        <EditableHeader 
+          pageId="series-predicaciones"
+          icon={BookOpen}
+          defaultTag="SERIES"
+          defaultTitle="Series de Predicaciones"
+          defaultSubtitle="Explora colecciones temáticas de mensajes que edifican y transforman."
+          defaultImage="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80"
+        />
+        <div className="relative z-10 max-w-[680px] mx-auto mt-6">
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button onClick={() => {
                   if (!user) { alert("Inicia sesión para recibir notificaciones."); return; }
@@ -92,7 +100,6 @@ export default function SeriesPredicaciones() {
                   </button>
                 )}
             </div>
-          </div>
         </div>
       </div>
 

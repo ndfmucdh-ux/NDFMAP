@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
+import MobileHeader from "../components/MobileHeader";
+import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import { CalendarCheck, Shield, QrCode } from "lucide-react";
@@ -90,15 +92,22 @@ export default function Asistencia() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
-      <div className="pt-32 px-6 max-w-[800px] mx-auto min-h-[600px]">
-        <BackButton />
-        <div className="mt-8 flex items-center justify-between mb-8 border-b border-white/10 pb-6">
-          <div>
-            <h1 className="font-serif font-black text-white text-[32px]">Registro de Asistencia</h1>
-            <p className="font-sans text-white/50 text-[14px]">Marca tu asistencia para ganar puntos de fe y mantenerte conectado.</p>
-          </div>
-          <CalendarCheck size={32} className="text-ndfm-gold opacity-50" />
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
+          <BackButton />
         </div>
+        <MobileHeader title="Asistencia" />
+        <EditableHeader 
+          pageId="asistencia"
+          icon={CalendarCheck}
+          defaultTag="CONTROL DE ASISTENCIA"
+          defaultTitle="Registro de Asistencia"
+          defaultSubtitle="Marca tu asistencia para ganar puntos de fe y mantenerte conectado."
+          defaultImage="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1600&q=80"
+        />
+      </div>
+
+      <div className="py-12 px-6 max-w-[800px] mx-auto min-h-[500px]">
         
         <div className="space-y-6">
           {scanningEvent && <QRScanner onScan={handleScan} onClose={() => setScanningEvent(null)} />}

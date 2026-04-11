@@ -1,6 +1,8 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
+import MobileHeader from "../components/MobileHeader";
+import EditableHeader from "../components/EditableHeader";
 import { useState, useEffect } from "react";
 import { Send, Star, Video, Check, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -64,19 +66,24 @@ export default function Testimonios() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center">
-        <div className="max-w-[680px] mx-auto">
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <div className="mt-8">
-            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">TESTIMONIOS</span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)" }}>Testimonios</h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Historias reales de lo que Dios está haciendo en nuestra comunidad.</p>
-            <Link to="/testimonios-multimedia" className="inline-flex items-center gap-2 mt-6 bg-white/5 border border-white/10 hover:border-ndfm-gold text-white px-6 py-3 rounded-full font-sans font-bold text-[13px] transition-all hover:bg-white/10">
-              <Video size={16} className="text-ndfm-gold" />
-              Ver Testimonios en Video
-            </Link>
-          </div>
+        </div>
+        <MobileHeader title="Testimonios" />
+        <EditableHeader 
+          pageId="testimonios"
+          icon={Star}
+          defaultTag="TESTIMONIOS"
+          defaultTitle="Testimonios"
+          defaultSubtitle="Historias reales de lo que Dios está haciendo en nuestra comunidad."
+          defaultImage="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80"
+        />
+        <div className="relative z-10 max-w-[680px] mx-auto mt-6">
+          <Link to="/testimonios-multimedia" className="inline-flex items-center gap-2 bg-white/5 border border-white/10 hover:border-ndfm-gold text-white px-6 py-3 rounded-full font-sans font-bold text-[13px] transition-all hover:bg-white/10">
+            <Video size={16} className="text-ndfm-gold" />
+            Ver Testimonios en Video
+          </Link>
         </div>
       </div>
 

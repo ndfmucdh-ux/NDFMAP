@@ -3,6 +3,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
+import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import { Send, Hash, MessageCircle, Smile, User, Check, Trash2 } from "lucide-react";
@@ -131,10 +132,19 @@ export default function ChatComunitario() {
       <Nav />
       <MobileHeader title="Chat Comunitario" />
       <PullToRefresh onRefresh={async () => { await loadMessages(); }} className="flex-1 flex flex-col w-full">
-        <div className="pt-24 pb-4 px-6 bg-ndfm-deeper border-b border-white/5 shrink-0 hidden lg:block">
-          <div className="max-w-[1200px] mx-auto">
+        
+        <div className="relative bg-ndfm-deeper py-16 lg:py-28 pt-8 lg:pt-36 px-6 text-center overflow-hidden shrink-0">
+          <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
             <BackButton />
           </div>
+          <EditableHeader 
+            pageId="chat-comunitario"
+            icon={MessageCircle}
+            defaultTag="COMUNIDAD NDFM"
+            defaultTitle="Chat Comunitario"
+            defaultSubtitle="Conéctate con otros hermanos y ministerios en tiempo real."
+            defaultImage="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80"
+          />
         </div>
       
       <div className="flex-1 max-w-[1200px] w-full mx-auto p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6 overflow-hidden">

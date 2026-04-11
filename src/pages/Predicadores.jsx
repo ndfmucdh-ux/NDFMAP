@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
+import MobileHeader from "../components/MobileHeader";
+import EditableHeader from "../components/EditableHeader";
 import { Play, Plus, Trash2, Edit2, X } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -59,20 +61,25 @@ export default function Predicadores() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center">
-        <div className="max-w-[680px] mx-auto">
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <div className="mt-8">
-            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">LIDERAZGO</span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)" }}>Predicadores</h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Conoce a los líderes que comparten la Palabra en NDFM.</p>
+        </div>
+        <MobileHeader title="Predicadores" />
+        <EditableHeader 
+          pageId="predicadores"
+          icon={Play}
+          defaultTag="LIDERAZGO"
+          defaultTitle="Predicadores"
+          defaultSubtitle="Conoce a los líderes que comparten la Palabra en NDFM."
+          defaultImage="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80"
+        />
+        <div className="relative z-10 max-w-[680px] mx-auto mt-6">
             {isAdmin && (
-              <button onClick={() => { setEditingId(null); setFormData({ name: "", role: "", bio: "", image: "" }); setShowForm(true); }} className="mt-6 flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light mx-auto transition-all">
+              <button onClick={() => { setEditingId(null); setFormData({ name: "", role: "", bio: "", image: "" }); setShowForm(true); }} className="flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light mx-auto transition-all">
                 <Plus size={14} /> Añadir Predicador
               </button>
             )}
-          </div>
         </div>
       </div>
       

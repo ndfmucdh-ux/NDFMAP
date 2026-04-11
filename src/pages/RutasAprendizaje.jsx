@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
+import MobileHeader from "../components/MobileHeader";
+import EditableHeader from "../components/EditableHeader";
 import { BookOpen, Video, Target, CheckCircle, ChevronRight, Lock, Map, PlayCircle, Plus } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -94,18 +96,19 @@ export default function RutasAprendizaje() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center">
-        <div className="max-w-[680px] mx-auto">
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton fallback="/ministerios-hub" />
-          <div className="mt-8">
-            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5 flex items-center justify-center gap-2 w-fit mx-auto">
-              <Map size={12} /> RUTAS DE APRENDIZAJE
-            </span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Camino del Discipulado</h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Sigue un plan estructurado de crecimiento espiritual a tu propio ritmo. Completa pasos y gana puntos.</p>
-          </div>
         </div>
+        <MobileHeader title="Rutas de Aprendizaje" />
+        <EditableHeader 
+          pageId="rutas-aprendizaje"
+          icon={Map}
+          defaultTag="RUTAS DE APRENDIZAJE"
+          defaultTitle="Camino del Discipulado"
+          defaultSubtitle="Sigue un plan estructurado de crecimiento espiritual a tu propio ritmo. Completa pasos y gana puntos."
+          defaultImage="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=1600&q=80"
+        />
       </div>
 
       <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">

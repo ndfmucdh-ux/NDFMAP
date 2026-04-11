@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
+import MobileHeader from "../components/MobileHeader";
+import EditableHeader from "../components/EditableHeader";
 import { Users, Lock, Plus, MessageCircle, Heart, X, Send } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -90,18 +92,19 @@ export default function CirculosOracion() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center">
-        <div className="max-w-[680px] mx-auto">
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <div className="mt-8">
-            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5 flex items-center justify-center gap-2 w-fit mx-auto">
-              <Lock size={12} /> CONFIDENCIAL
-            </span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Círculos de Estudio y Oración</h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Grupos cerrados para intercesión y crecimiento. Comparte devocionales y tus peticiones más profundas en un entorno íntimo y seguro.</p>
-          </div>
         </div>
+        <MobileHeader title="Círculos" />
+        <EditableHeader 
+          pageId="circulos-oracion"
+          icon={Lock}
+          defaultTag="CONFIDENCIAL"
+          defaultTitle="Círculos de Estudio y Oración"
+          defaultSubtitle="Grupos cerrados para intercesión y crecimiento. Comparte devocionales y tus peticiones más profundas en un entorno íntimo y seguro."
+          defaultImage="https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=1600&q=80"
+        />
       </div>
 
       <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto flex flex-col lg:flex-row gap-8">

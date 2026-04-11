@@ -8,11 +8,16 @@
     },
     "image_url": {
       "type": "string",
-      "title": "URL de Imagen"
+      "title": "URL de Imagen o Video"
     },
     "category": {
       "type": "string",
       "title": "Categor\u00eda"
+    },
+    "media_type": {
+      "type": "string",
+      "title": "Tipo de Medio",
+      "default": "image"
     }
   },
   "required": [
