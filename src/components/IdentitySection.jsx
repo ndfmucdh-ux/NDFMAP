@@ -35,7 +35,7 @@ export default function IdentitySection() {
               <span className="font-sans not-italic text-ndfm-gold/70 text-[11px] font-bold tracking-wider">— EFESIOS 2:10</span>
             </blockquote>
           </div>
-          <div className="grid grid-cols-2 gap-4 content-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 content-center lg:mt-0 mt-8">
             {PILLARS.map((p, i) => (
               <div key={p.num} className={`identity-card flex flex-col justify-center bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl p-6 hover:border-[rgba(209,171,92,0.4)] hover:-translate-y-1 transition-all duration-300 ${visible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-6"}`} style={{ transitionDelay: `${i * 100 + 200}ms` }}>
                 <span className="block font-serif font-black text-ndfm-gold/30 text-[28px] leading-none mb-3">{p.num}</span>

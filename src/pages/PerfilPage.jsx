@@ -90,6 +90,7 @@ export default function PerfilPage() {
   };
 
   const points = user?.points || 0;
+  const streak = user?.streak || 0;
   const level = user?.level || getNextLevel(points);
   const progress = getProgress(points);
 
@@ -270,23 +271,23 @@ export default function PerfilPage() {
               </h3>
 
               <div className="grid sm:grid-cols-2 gap-6 mb-8 relative z-10">
-                <div className="bg-ndfm-dark/50 border border-white/5 rounded-2xl p-5">
-                  <p className="font-sans text-[10px] font-bold text-ndfm-gold tracking-wider uppercase mb-1">Nivel Actual</p>
-                  <p className="font-serif font-bold text-white text-[20px] flex items-center gap-2">
-                    <Star size={18} className="text-ndfm-gold fill-ndfm-gold" /> {level}
-                  </p>
-                  <div className="mt-4 relative h-2 bg-white/10 rounded-full overflow-hidden">
-                    <div className="absolute top-0 left-0 bottom-0 bg-gradient-to-r from-ndfm-gold/50 to-ndfm-gold rounded-full transition-all duration-1000" style={{ width: `${progress}%` }} />
+                <div className="bg-ndfm-dark/50 border border-white/5 rounded-2xl p-5 col-span-1 sm:col-span-2 grid grid-cols-3 gap-4 text-center">
+                  <div>
+                    <p className="font-sans text-[10px] font-bold text-white/40 tracking-wider uppercase mb-1">Nivel</p>
+                    <p className="font-serif font-bold text-ndfm-gold text-[18px]">{level}</p>
                   </div>
-                  <p className="text-right font-sans text-[10px] text-white/40 mt-2">Próximo nivel en {Math.round(100 - progress)}%</p>
-                </div>
-
-                <div className="bg-ndfm-dark/50 border border-white/5 rounded-2xl p-5 flex flex-col justify-center items-center text-center">
-                  <p className="font-sans text-[10px] font-bold text-white/40 tracking-wider uppercase mb-2">Puntos de Fe</p>
-                  <p className="font-serif font-black text-ndfm-gold text-[36px] leading-none flex items-center justify-center gap-2">
-                    {points} <Zap size={20} className="text-ndfm-gold fill-ndfm-gold/50" />
-                  </p>
-                  <p className="font-sans text-[11px] text-white/50 mt-2">Ranking de Iglesia: <strong className="text-white">Top 15%</strong></p>
+                  <div className="border-x border-white/10">
+                    <p className="font-sans text-[10px] font-bold text-white/40 tracking-wider uppercase mb-1">Puntos</p>
+                    <p className="font-serif font-black text-white text-[24px] flex items-center justify-center gap-1">
+                      {points} <Zap size={14} className="text-ndfm-gold fill-ndfm-gold/50" />
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-sans text-[10px] font-bold text-white/40 tracking-wider uppercase mb-1">Racha Devocional</p>
+                    <p className="font-serif font-black text-orange-400 text-[24px] flex items-center justify-center gap-1">
+                      {streak} <span className="text-[14px]">Días</span> 
+                    </p>
+                  </div>
                 </div>
               </div>
 

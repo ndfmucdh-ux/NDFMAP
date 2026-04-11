@@ -2,7 +2,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect, useRef } from "react";
-import { Play, Clock, Search, X, Plus, Trash2, QrCode } from "lucide-react";
+import { Play, Clock, Search, X, Plus, Trash2, QrCode, Edit } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -57,12 +57,32 @@ export default function BlogPredicaciones() {
     if(!formData.title || !formData.speaker) return;
     setSaving(true);
     try {
-      await base44.entities.Sermon.create(formData);
+      if (formData.id) {
+        await base44.entities.Sermon.update(formData.id, formData);
+      } else {
+        await base44.entities.Sermon.create(formData);
+      }
       setShowForm(false);
-      setFormData({ title: "", speaker: "", series: "", date: "", duration: "", category: "Identidad", thumbnail: "", video_url: "", featured: false });
+      setFormData({ id: undefined, title: "", speaker: "", series: "", date: "", duration: "", category: "Identidad", thumbnail: "", video_url: "", featured: false });
       loadData();
     } catch(e) {}
     setSaving(false);
+  };
+
+  const handleEdit = (s) => {
+    setFormData({
+      id: s.id,
+      title: s.title || "",
+      speaker: s.speaker || "",
+      series: s.series || "",
+      date: s.date || "",
+      duration: s.duration || "",
+      category: s.category || "General",
+      thumbnail: s.thumbnail || "",
+      video_url: s.video_url || "",
+      featured: s.featured || false
+    });
+    setShowForm(true);
   };
 
   const handleDelete = async (id) => {
@@ -140,9 +160,14 @@ export default function BlogPredicaciones() {
                 </div>
               </div>
               {isAdmin && (
-                <button onClick={() => handleDelete(featured.id)} className="absolute top-4 right-4 bg-red-500/80 text-white p-2 rounded-full hover:bg-red-500 transition-colors">
-                  <Trash2 size={14} />
-                </button>
+                <div className="absolute top-4 right-4 flex gap-2">
+                  <button onClick={() => handleEdit(featured)} className="bg-white/80 text-ndfm-dark p-2 rounded-full hover:bg-white transition-colors">
+                    <Edit size={14} />
+                  </button>
+                  <button onClick={() => handleDelete(featured.id)} className="bg-red-500/80 text-white p-2 rounded-full hover:bg-red-500 transition-colors">
+                    <Trash2 size={14} />
+                  </button>
+                </div>
               )}
             </div>
           </div>
@@ -189,9 +214,14 @@ export default function BlogPredicaciones() {
             {filtered.map((s, i) => (
               <a key={s.id} href={s.video_url || "https://www.youtube.com/@naciondefe"} target="_blank" rel="noopener noreferrer" className={`relative bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 cursor-pointer block ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: `${i * 60}ms` }}>
                 {isAdmin && (
-                  <button onClick={(e) => { e.preventDefault(); handleDelete(s.id); }} className="absolute top-2 right-2 z-10 bg-red-500/80 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Trash2 size={12} />
-                  </button>
+                  <div className="absolute top-2 right-2 z-10 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleEdit(s); }} className="bg-white/80 text-ndfm-dark p-2 rounded-full hover:bg-white transition-colors shadow">
+                      <Edit size={12} />
+                    </button>
+                    <button onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleDelete(s.id); }} className="bg-red-500/80 text-white p-2 rounded-full hover:bg-red-500 transition-colors shadow">
+                      <Trash2 size={12} />
+                    </button>
+                  </div>
                 )}
                 <div className="absolute top-2 left-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
                   <button onClick={(e) => {
@@ -244,6 +274,7 @@ export default function BlogPredicaciones() {
               <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button>
             </div>
             <div className="space-y-4">
+              <p className="font-sans text-[11px] text-white/50 mb-2 -mt-2">Puedes pegar enlaces de YouTube o Google Drive. Si modificas un ítem existente, los cambios se reflejarán instantáneamente.</p>
               <input value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} placeholder="Título *" className="w-full px-4 py-3 font-serif text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
               <div className="grid grid-cols-2 gap-4">
                 <div className="relative w-full">
@@ -292,7 +323,7 @@ export default function BlogPredicaciones() {
               </label>
 
               <button onClick={handleSave} disabled={saving || !formData.title || !formData.speaker || !formData.video_url} className="w-full py-3 mt-4 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40">
-                {saving ? "Guardando..." : "Publicar Mensaje"}
+                {saving ? "Guardando..." : formData.id ? "Guardar Cambios" : "Publicar Mensaje y Notificar"}
               </button>
             </div>
           </div>

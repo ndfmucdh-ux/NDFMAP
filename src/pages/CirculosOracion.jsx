@@ -97,9 +97,9 @@ export default function CirculosOracion() {
             <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5 flex items-center justify-center gap-2 w-fit mx-auto">
               <Lock size={12} /> CONFIDENCIAL
             </span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Círculos de Oración</h1>
+            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Círculos de Estudio y Oración</h1>
             <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Grupos cerrados de intercesión. Comparte tus peticiones más profundas en un entorno íntimo y seguro.</p>
+            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Grupos cerrados para intercesión y crecimiento. Comparte devocionales y tus peticiones más profundas en un entorno íntimo y seguro.</p>
           </div>
         </div>
       </div>
@@ -180,7 +180,7 @@ export default function CirculosOracion() {
                 {circleTab === "peticiones" && (
                   <div className="space-y-4">
                      <p className="text-center font-serif text-[14px] text-white/50 py-10">
-                       Las peticiones específicas del grupo se centralizan aquí. <br/>Para compartir una nueva, usa el chat grupal.
+                       Para compartir un devocional en este círculo para su estudio, simplemente copia el enlace del devocional y pégalo en el chat grupal.
                      </p>
                   </div>
                 )}
@@ -200,7 +200,7 @@ export default function CirculosOracion() {
               {circleTab === "chat" && (
                 <div className="p-4 border-t border-white/10 bg-black/20 shrink-0">
                   <div className="flex items-center gap-2 bg-ndfm-dark border border-white/10 rounded-full p-1.5 pl-4 focus-within:border-ndfm-gold transition-colors shadow-inner">
-                    <input value={msg} onChange={e => setMsg(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSend()} placeholder="Comparte una petición o palabra de ánimo..." className="flex-1 bg-transparent text-[14px] font-serif text-white focus:outline-none placeholder:text-white/30" />
+                    <input value={msg} onChange={e => setMsg(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSend()} placeholder="Comparte un enlace de devocional, petición o palabra de ánimo..." className="flex-1 bg-transparent text-[14px] font-serif text-white focus:outline-none placeholder:text-white/30" />
                     <button onClick={handleSend} disabled={!msg.trim()} className="w-10 h-10 rounded-full bg-ndfm-gold flex items-center justify-center text-ndfm-dark hover:bg-ndfm-gold-light disabled:opacity-50 shrink-0 transition-colors">
                       <Send size={16} className="ml-0.5" />
                     </button>

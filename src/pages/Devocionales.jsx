@@ -3,7 +3,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { BookOpen, Plus, X, Trash2, QrCode, ArrowLeft, Wand2, Bell, Search, Bookmark, MessageSquare, Heart, Send, User } from "lucide-react";
+import { BookOpen, Plus, X, Trash2, QrCode, ArrowLeft, Wand2, Bell, Search, Bookmark, MessageSquare, Heart, Send, User, Play, Pause, Edit, FastForward, CheckCircle, Share } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
@@ -28,8 +28,69 @@ export default function Devocionales() {
   const [comentarios, setComentarios] = useState([]);
   const [newComment, setNewComment] = useState("");
   const [sendingComment, setSendingComment] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [playbackRate, setPlaybackRate] = useState(1);
+  const [completed, setCompleted] = useState(false);
   
   const CATEGORIES = ["Todos", "General", "Fe", "Esperanza", "Liderazgo", "Matrimonios", "Jóvenes", "Propósito", "Sanidad"];
+
+  useEffect(() => {
+    return () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
+  const toggleTTS = () => {
+    if (!('speechSynthesis' in window)) return alert("Tu navegador no soporta Text-to-Speech.");
+    
+    if (isPlaying) {
+      window.speechSynthesis.pause();
+      setIsPlaying(false);
+    } else {
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        setIsPlaying(true);
+      } else {
+        const text = new DOMParser().parseFromString(selected?.reflexion || "", 'text/html').body.textContent || "";
+        const utterance = new SpeechSynthesisUtterance((selected?.title || "") + ". " + text);
+        utterance.lang = 'es-ES';
+        utterance.rate = playbackRate;
+        utterance.onend = () => setIsPlaying(false);
+        window.speechSynthesis.speak(utterance);
+        setIsPlaying(true);
+      }
+    }
+  };
+
+  const changePlaybackRate = () => {
+    const nextRate = playbackRate === 1 ? 1.5 : playbackRate === 1.5 ? 2 : 1;
+    setPlaybackRate(nextRate);
+    if (isPlaying) {
+      window.speechSynthesis.cancel();
+      setIsPlaying(false);
+      setTimeout(toggleTTS, 100);
+    }
+  };
+
+  const handleEdit = (d) => {
+    setSelected(null);
+    setFormData({
+      id: d.id,
+      title: d.title || "",
+      subtitulo: d.subtitulo || "",
+      dia: d.dia || "",
+      fecha: d.fecha || "",
+      versiculo: d.versiculo || "",
+      reflexion: d.reflexion || "",
+      aplicacion: d.aplicacion || "",
+      categoria: d.categoria || "General",
+      published: d.published ?? true,
+      image_url: d.image_url || ""
+    });
+    setShowForm(true);
+  };
 
   useEffect(() => {
     if (user) {
@@ -240,9 +301,13 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
     if(!formData.title || !formData.reflexion) return;
     setSaving(true);
     try {
-      await base44.entities.Devocional.create(formData);
+      if (formData.id) {
+        await base44.entities.Devocional.update(formData.id, formData);
+      } else {
+        await base44.entities.Devocional.create(formData);
+      }
       setShowForm(false);
-      setFormData({ title: "", subtitulo: "", dia: "", fecha: "", versiculo: "", reflexion: "", aplicacion: "", categoria: "General", published: true, image_url: "" });
+      setFormData({ id: undefined, title: "", subtitulo: "", dia: "", fecha: "", versiculo: "", reflexion: "", aplicacion: "", categoria: "General", published: true, image_url: "" });
       loadData();
     } catch(e) {}
     setSaving(false);
@@ -363,9 +428,14 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                         </div>
                       </div>
                       {isAdmin && (
-                        <button onClick={(e) => { e.stopPropagation(); handleDelete(d.id); }} className="absolute top-3 right-3 bg-red-500/80 hover:bg-red-500 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-all z-10">
-                          <Trash2 size={12} />
-                        </button>
+                        <div className="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-all z-10">
+                          <button onClick={(e) => { e.stopPropagation(); handleEdit(d); }} className="bg-white/80 hover:bg-white text-ndfm-dark p-2 rounded-full shadow-lg">
+                            <Edit size={12} />
+                          </button>
+                          <button onClick={(e) => { e.stopPropagation(); handleDelete(d.id); }} className="bg-red-500/80 hover:bg-red-500 text-white p-2 rounded-full shadow-lg">
+                            <Trash2 size={12} />
+                          </button>
+                        </div>
                       )}
                     </motion.div>
                   ))}
@@ -383,7 +453,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                 {selected.image_url && (
                    <div className="w-full h-[250px] md:h-[350px] relative">
                      <img src={selected.image_url} alt="" className="w-full h-full object-cover" />
-                     <div className="absolute inset-0 bg-gradient-to-t from-[#FAF5EB] to-transparent" />
+                     <div className="absolute inset-0 bg-gradient-to-t from-[#FAF5EB] via-transparent to-transparent opacity-80" />
                    </div>
                 )}
                 <div className={`px-8 md:px-16 pb-16 relative ${selected.image_url ? '-mt-16' : 'pt-16'}`}>
@@ -407,7 +477,22 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                   <h1 className="font-serif font-black text-[32px] md:text-[44px] leading-tight mb-2 text-[#2E2A25]">{selected.title}</h1>
                   {selected.subtitulo && <h2 className="font-serif italic text-[18px] text-[#706B61] mb-6">{selected.subtitulo}</h2>}
                   
-                  <div className="w-12 h-1 bg-ndfm-gold mb-8" />
+                  <div className="w-12 h-1 bg-ndfm-gold mb-6" />
+
+                  {/* TTS Audio Controls */}
+                  <div className="flex items-center gap-3 mb-8 bg-ndfm-gold/10 border border-ndfm-gold/20 p-3 rounded-full w-fit">
+                    <button onClick={toggleTTS} className="w-10 h-10 rounded-full bg-ndfm-gold text-white flex items-center justify-center hover:scale-105 transition-transform shadow-md">
+                      {isPlaying ? <Pause size={16} className="fill-current" /> : <Play size={16} className="fill-current ml-1" />}
+                    </button>
+                    <div className="flex flex-col">
+                      <span className="font-sans font-bold text-[11px] text-ndfm-gold-deep uppercase tracking-wider leading-none">Audio Devocional</span>
+                      <span className="font-sans text-[10px] text-[#706B61] leading-none mt-1">Escucha la reflexión</span>
+                    </div>
+                    <div className="w-px h-6 bg-ndfm-gold/30 mx-2" />
+                    <button onClick={changePlaybackRate} className="text-ndfm-gold-deep font-sans font-bold text-[11px] hover:text-ndfm-gold transition-colors flex items-center gap-1">
+                      <FastForward size={14} /> {playbackRate}x
+                    </button>
+                  </div>
 
                   {selected.versiculo && (
                     <div className="bg-white border-l-4 border-ndfm-gold p-6 mb-8 shadow-sm rounded-r-xl">
@@ -429,6 +514,48 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                       <p className="font-serif text-[#4A4641] text-[16px] leading-relaxed" dangerouslySetInnerHTML={{ __html: selected.aplicacion }} />
                     </div>
                   )}
+
+                  {/* Action Items */}
+                  <div className="mt-10 flex flex-col sm:flex-row gap-4 items-center justify-center border-t border-[#E0D6C2]/40 pt-8">
+                    <button 
+                      onClick={() => window.location.href = `/peticiones?oracion=${encodeURIComponent(selected.title)}`}
+                      className="w-full sm:w-auto flex items-center justify-center gap-2 bg-ndfm-dark text-ndfm-gold font-sans font-bold text-[13px] px-6 py-3.5 rounded-full hover:bg-black transition-colors shadow-lg border border-ndfm-gold/20"
+                    >
+                      🙏 Orar esta Intercesión Ahora
+                    </button>
+                    
+                    <button 
+                      onClick={() => {
+                        if (navigator.share) {
+                          navigator.share({
+                            title: selected.title,
+                            text: selected.subtitulo,
+                            url: window.location.href,
+                          }).catch(console.error);
+                        } else {
+                          navigator.clipboard.writeText(window.location.href);
+                          alert("Enlace copiado al portapapeles");
+                        }
+                      }}
+                      className="w-full sm:w-auto flex items-center justify-center gap-2 bg-white text-[#2E2A25] font-sans font-bold text-[13px] px-6 py-3.5 rounded-full hover:bg-gray-50 transition-colors shadow border border-[#E0D6C2]"
+                    >
+                      <Share size={16} /> Compartir este Devocional
+                    </button>
+                    
+                    <button 
+                      onClick={async () => {
+                        setCompleted(true);
+                        if (user) {
+                          const me = await base44.auth.me();
+                          if (me) await base44.auth.updateMe({ points: (me.points || 0) + 10, streak: (me.streak || 0) + 1 });
+                        }
+                        alert("¡Devocional completado! Has ganado puntos y aumentado tu racha de lectura.");
+                      }}
+                      className={`w-full sm:w-auto flex items-center justify-center gap-2 font-sans font-bold text-[13px] px-6 py-3.5 rounded-full transition-colors shadow ${completed ? 'bg-green-500 text-white' : 'bg-[#E0D6C2]/30 text-[#4A4641] hover:bg-[#E0D6C2]/50'}`}
+                    >
+                      <CheckCircle size={16} /> {completed ? 'Completado' : 'Marcar como Completado'}
+                    </button>
+                  </div>
 
                   {/* Comentarios */}
                   <div className="mt-12 pt-10 border-t border-[#E0D6C2]/40">
