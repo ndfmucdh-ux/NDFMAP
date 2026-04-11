@@ -1,0 +1,24 @@
+{
+  "name": "SuscripcionDevocional",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "frecuencia": {
+      "type": "string",
+      "enum": [
+        "diaria",
+        "semanal"
+      ],
+      "default": "diaria"
+    },
+    "activa": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "user_email"
+  ]
+}

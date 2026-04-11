@@ -3,7 +3,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { BookOpen, Plus, X, Trash2, QrCode, ArrowLeft, Wand2 } from "lucide-react";
+import { BookOpen, Plus, X, Trash2, QrCode, ArrowLeft, Wand2, Bell } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
@@ -21,8 +21,48 @@ export default function Devocionales() {
   const [qrData, setQrData] = useState(null);
   const [extracting, setExtracting] = useState(false);
   const [activeCategory, setActiveCategory] = useState("Todos");
+  const [suscrito, setSuscrito] = useState(false);
+  const [suscribing, setSuscribing] = useState(false);
   
   const CATEGORIES = ["Todos", "General", "Fe", "Esperanza", "Liderazgo", "Matrimonios", "Jóvenes", "Propósito", "Sanidad"];
+
+  useEffect(() => {
+    if (user) {
+      base44.entities.SuscripcionDevocional.filter({ user_email: user.email }).then(res => {
+        if (res && res.length > 0 && res[0].activa) {
+          setSuscrito(true);
+        }
+      }).catch(() => {});
+    }
+  }, [user]);
+
+  const handleSubscribe = async () => {
+    if (!user) {
+      alert("Debes iniciar sesión para suscribirte.");
+      base44.auth.redirectToLogin(window.location.href);
+      return;
+    }
+    setSuscribing(true);
+    try {
+      const existing = await base44.entities.SuscripcionDevocional.filter({ user_email: user.email });
+      if (existing && existing.length > 0) {
+        await base44.entities.SuscripcionDevocional.update(existing[0].id, { activa: !suscrito });
+        setSuscrito(!suscrito);
+      } else {
+        await base44.entities.SuscripcionDevocional.create({
+          user_email: user.email,
+          frecuencia: "diaria",
+          activa: true
+        });
+        setSuscrito(true);
+      }
+      alert(!suscrito ? "¡Te has suscrito exitosamente! Recibirás los nuevos devocionales en tu correo." : "Suscripción cancelada.");
+    } catch (e) {
+      console.error(e);
+      alert("Error al procesar la suscripción.");
+    }
+    setSuscribing(false);
+  };
 
   const handleExtractFromDocument = async (e) => {
     const files = Array.from(e.target.files || []);
@@ -65,7 +105,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
         const res = await base44.integrations.Core.InvokeLLM({
           prompt: promptText,
           ...(file_url && { file_urls: [file_url] }),
-          model: "claude_sonnet_4_6",
+          model: "gpt_5",
           response_json_schema: {
             type: "object",
             properties: {
@@ -77,7 +117,8 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
               aplicacion: { type: "string", description: "HTML rico con 'Action Points'." },
               categoria: { type: "string", description: "Elige entre: General, Fe, Esperanza, Liderazgo, Matrimonios, Jóvenes, Propósito, Sanidad" },
               prompt_imagen: { type: "string" }
-            }
+            },
+            required: ["title", "reflexion", "categoria"]
           }
         });
 
@@ -178,13 +219,17 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
               <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Reflexiones Diarias</h1>
               <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
               <p className="font-serif text-white/65 text-[17px] leading-relaxed">Conéctate con la palabra y el corazón del Padre en todo momento.</p>
-              {isAdmin && (
-                <div className="mt-6 flex justify-center gap-3">
-                  <button onClick={() => setShowForm(true)} className="flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-                    <Plus size={14} /> Añadir Devocional
+              
+              <div className="mt-8 flex justify-center gap-4 flex-wrap">
+                <button onClick={handleSubscribe} disabled={suscribing} className={`flex items-center justify-center gap-2 font-sans font-bold text-[13px] px-6 py-3 rounded-full transition-all ${suscrito ? 'bg-white/10 text-white/70 hover:bg-white/20 border border-white/20' : 'bg-white text-ndfm-dark hover:bg-white/90 shadow-lg'}`}>
+                  <Bell size={16} /> {suscrito ? "Suscrito a Devocionales" : "Suscribirme a Novedades (Email)"}
+                </button>
+                {isAdmin && (
+                  <button onClick={() => setShowForm(true)} className="flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+                    <Plus size={16} /> Añadir Devocional
                   </button>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -310,7 +355,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
               <div className="flex items-center gap-3">
                 <label className={`flex items-center gap-2 ${extracting ? 'bg-purple-500/50' : 'bg-purple-500'} hover:bg-purple-400 text-white font-sans font-bold text-[12px] px-4 py-2 rounded-full cursor-pointer transition-colors shadow-lg`}>
                   {extracting ? <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <Wand2 size={14} />}
-                  {extracting ? "Analizando..." : "Extraer desde Archivo (IA)"}
+                  {extracting ? "Analizando archivos..." : "Subida Múltiple IA (Bulk)"}
                   <input type="file" multiple accept=".txt,.pdf,.docx,.doc,.md,.markdown,.json,.html,.csv,.rtf" onChange={handleExtractFromDocument} disabled={extracting} className="hidden" />
                 </label>
                 <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button>
