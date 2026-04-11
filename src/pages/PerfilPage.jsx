@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
+import EventCheckinQR from "../components/profile/EventCheckinQR";
 
 export default function PerfilPage() {
   const navigate = useNavigate();
@@ -197,14 +198,8 @@ export default function PerfilPage() {
                   {user.role === 'admin' ? 'Administrador' : user.role === 'leader' ? 'Líder / Encargado' : 'Miembro'}
                 </p>
                 
-                {/* QR Code */}
-                <div className="mt-8 border-t border-white/10 pt-6">
-                  <h3 className="font-serif font-bold text-white text-[16px] mb-2">Código Personal (Check-In)</h3>
-                  <p className="font-sans text-[12px] text-white/50 mb-4">Usa este código al llegar a NDFM.</p>
-                  <div className="inline-block p-3 bg-white rounded-xl shadow-[0_0_20px_rgba(209,171,92,0.15)] hover:scale-105 transition-transform cursor-pointer border border-[#E0D6C2]">
-                    <img src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(`${window.location.origin}/checkin?adult_email=${user.email}`)}`} className="w-[120px] h-[120px] mix-blend-multiply" />
-                  </div>
-                </div>
+                {/* Event Check-In QR */}
+                <EventCheckinQR user={user} />
               </div>
 
               {/* Family */}
