@@ -100,12 +100,20 @@ export const AuthProvider = ({ children }) => {
       setIsLoadingAuth(false);
       setIsAuthenticated(false);
       
-      // If user auth fails, it might be an expired token
+      // If user auth fails, it might be an expired token or user not registered
       if (error.status === 401 || error.status === 403) {
-        setAuthError({
-          type: 'auth_required',
-          message: 'Authentication required'
-        });
+        const reason = error.data?.extra_data?.reason;
+        if (reason === 'user_not_registered') {
+          setAuthError({
+            type: 'user_not_registered',
+            message: 'User not registered for this app'
+          });
+        } else {
+          setAuthError({
+            type: 'auth_required',
+            message: 'Authentication required'
+          });
+        }
       }
     }
   };
