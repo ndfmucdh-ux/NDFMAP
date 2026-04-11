@@ -4,6 +4,7 @@ import { Menu, X, Search, Bell, User, Globe, Sun } from "lucide-react";
 import SearchModal from "./SearchModal";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
+import MobileTabBar from "./MobileTabBar";
 
 const navLinks = [
 {
@@ -292,12 +293,13 @@ export default function Nav() {
         )}
           <button
           onClick={() => scrollTo("/#visita")}
-          className="mt-8 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[15px] py-4 rounded-full">
+          className="mt-8 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[15px] py-4 rounded-full mb-24">
           
             Planear Mi Visita →
           </button>
         </div>
       }
+      <MobileTabBar />
     </>);
 
 }
