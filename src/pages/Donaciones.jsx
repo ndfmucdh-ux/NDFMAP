@@ -40,7 +40,7 @@ export default function Donaciones() {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `comprobante_donacion_${donacionId}.pdf`;
+      a.download = `comprobante_siembra_${donacionId}.pdf`;
       document.body.appendChild(a);
       a.click();
       window.URL.revokeObjectURL(url);
@@ -52,8 +52,8 @@ export default function Donaciones() {
   };
 
   const handleSimulateDonation = async (proyecto) => {
-    if (!user) return alert("Inicia sesión para donar");
-    const amt = prompt("Ingresa el monto a donar (Simulación de pasarela de pago):");
+    if (!user) return alert("Inicia sesión para sembrar");
+    const amt = prompt("Ingresa el monto a sembrar (Simulación de pasarela de pago):");
     if (!amt || isNaN(amt)) return;
 
     try {
@@ -73,7 +73,7 @@ export default function Donaciones() {
       }
 
       setDonaciones([newDonation, ...donaciones]);
-      alert("Donación procesada con éxito. ¡Gracias por tu generosidad!");
+      alert("Siembra procesada con éxito. ¡Gracias por tu generosidad!");
       window.location.reload();
     } catch(e) {}
   };
@@ -106,7 +106,7 @@ export default function Donaciones() {
           <div className="lg:col-span-7 space-y-12">
             <div>
               <h2 className="font-serif font-bold text-white text-[22px] mb-6 flex items-center gap-3">
-                <Heart className="text-ndfm-gold" size={24} /> Dar en Línea
+                <Heart className="text-ndfm-gold" size={24} /> Sembrar en Línea
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <a href="https://app.autobooks.co/pay/nacion-de-fe-una-casa-de-hijos" target="_blank" rel="noopener noreferrer" className="col-span-1 relative h-28 bg-white rounded-3xl overflow-hidden hover:scale-[1.03] hover:shadow-[0_12px_40px_rgba(209,171,92,0.2)] transition-all duration-300 flex items-center justify-center group border border-[rgba(209,171,92,0.2)]">
@@ -160,7 +160,7 @@ export default function Donaciones() {
                           </div>
                           
                           <button onClick={() => handleSimulateDonation(p)} className="text-[11px] font-sans font-bold bg-ndfm-gold/10 text-ndfm-gold hover:bg-ndfm-gold hover:text-ndfm-dark px-4 py-2 rounded-full transition-colors border border-ndfm-gold/20">
-                            Aportar a este proyecto
+                            Sembrar en este proyecto
                           </button>
                         </div>
                       </div>
@@ -178,7 +178,7 @@ export default function Donaciones() {
                 <FileText size={100} />
               </div>
               <h2 className="font-serif font-bold text-white text-[22px] mb-2 relative z-10 flex items-center gap-3">
-                <FileText className="text-ndfm-gold" size={24} /> Historial de Donaciones
+                <FileText className="text-ndfm-gold" size={24} /> Historial de Siembras
               </h2>
               <p className="font-sans text-[12px] text-white/50 mb-8 relative z-10">Obtén tus comprobantes deducibles de impuestos automáticos.</p>
 
@@ -190,7 +190,7 @@ export default function Donaciones() {
               ) : donaciones.length === 0 ? (
                  <div className="flex-1 flex flex-col items-center justify-center text-center">
                    <DollarSign size={40} className="text-white/20 mb-3" />
-                   <p className="text-white/40 text-[14px]">Aún no tienes donaciones registradas en el sistema.</p>
+                   <p className="text-white/40 text-[14px]">Aún no tienes siembras registradas en el sistema.</p>
                    <button onClick={() => handleSimulateDonation(null)} className="mt-4 bg-ndfm-gold text-ndfm-dark px-6 py-2.5 rounded-full font-sans font-bold text-[13px]">
                      Sembrar Ofrenda
                    </button>

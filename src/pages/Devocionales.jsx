@@ -177,7 +177,14 @@ export default function Devocionales() {
         });
         setSuscrito(true);
       }
-      alert(!suscrito ? "¡Te has suscrito exitosamente! Recibirás los nuevos devocionales en tu correo." : "Suscripción cancelada.");
+      
+      if (!suscrito && 'Notification' in window) {
+        Notification.requestPermission().then(p => {
+          if (p === 'granted') base44.auth.updateMe({ push_enabled: true });
+        });
+      }
+      
+      alert(!suscrito ? "¡Te has suscrito exitosamente! Recibirás los nuevos devocionales." : "Suscripción cancelada.");
     } catch (e) {
       console.error(e);
       alert("Error al procesar la suscripción.");
@@ -347,7 +354,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
               
               <div className="mt-8 flex justify-center gap-4 flex-wrap">
                 <button onClick={handleSubscribe} disabled={suscribing} className={`flex items-center justify-center gap-2 font-sans font-bold text-[13px] px-6 py-3 rounded-full transition-all ${suscrito ? 'bg-white/10 text-white/70 hover:bg-white/20 border border-white/20' : 'bg-white text-ndfm-dark hover:bg-white/90 shadow-lg'}`}>
-                  <Bell size={16} /> {suscrito ? "Suscrito a Devocionales" : "Suscribirme a Novedades (Email)"}
+                  <Bell size={16} /> {suscrito ? "Suscrito a Devocionales" : "Suscribirme a Novedades (Email/Push)"}
                 </button>
                 {isAdmin && (
                   <button onClick={() => setShowForm(true)} className="flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">

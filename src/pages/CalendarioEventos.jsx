@@ -234,7 +234,7 @@ export default function CalendarioEventos() {
               <>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                   {limitedEvents.map((ev, i) => (
-                    <div key={ev.id} onClick={() => setSelectedEvent(ev)} className={`cursor-pointer bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: `${(i % 8) * 40}ms` }}>
+                    <div key={ev.id} onClick={() => setSelectedEvent(ev)} className={`cursor-pointer bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300`}>
                       <div className="relative h-[160px] overflow-hidden">
                         <img src={ev.image_url || ev.image || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt={ev.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                         <div className="absolute inset-0 bg-gradient-to-t from-[rgba(23,20,17,0.6)] to-transparent" />
@@ -296,7 +296,7 @@ export default function CalendarioEventos() {
                     <h3 className="font-serif font-bold text-white text-[24px] mb-6 border-b border-white/10 pb-3">{monthName}</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                       {monthEvents.map((ev, i) => (
-                        <div key={ev.id} onClick={() => setSelectedEvent(ev)} className={`cursor-pointer bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: `${(i % 10) * 40}ms` }}>
+                        <div key={ev.id} onClick={() => setSelectedEvent(ev)} className={`cursor-pointer bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300`}>
                           <div className="relative h-[160px] overflow-hidden">
                             <img src={ev.image_url || ev.image || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt={ev.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                             <div className="absolute inset-0 bg-gradient-to-t from-[rgba(23,20,17,0.6)] to-transparent" />
@@ -365,9 +365,9 @@ export default function CalendarioEventos() {
               ))}
             </div>
 
-            <div className="grid grid-cols-7 gap-1 md:gap-2">
+            <div className="grid grid-cols-7 gap-0.5 sm:gap-1 md:gap-2">
               {Array.from({ length: startPad }).map((_, i) => (
-                <div key={`pad-${i}`} className="w-full min-h-[60px] sm:min-h-[80px] sm:aspect-square bg-transparent rounded-xl" />
+                <div key={`pad-${i}`} className="w-full min-h-[50px] sm:min-h-[80px] sm:aspect-square bg-transparent rounded-xl" />
               ))}
               {days.map(day => {
                 const dayEvts = getEventsForDay(day);
@@ -377,7 +377,7 @@ export default function CalendarioEventos() {
                   <button
                     key={day.toISOString()}
                     onClick={() => setSelectedDay(isSelected ? null : day)}
-                    className={`w-full min-h-[60px] sm:min-h-[80px] sm:aspect-square lg:min-h-[120px] rounded-xl flex flex-col items-start justify-start p-1.5 md:p-2 transition-all duration-300 border text-left relative overflow-hidden group ${
+                    className={`w-full min-h-[60px] sm:min-h-[80px] sm:aspect-square lg:min-h-[120px] rounded-md sm:rounded-xl flex flex-col items-start justify-start p-1 md:p-2 transition-all duration-300 border text-left relative overflow-hidden group ${
                       isSelected ? "bg-[rgba(209,171,92,0.15)] border-ndfm-gold shadow-[0_0_20px_rgba(209,171,92,0.1)] scale-[1.02] z-10" :
                       todayClass ? "bg-[rgba(209,171,92,0.08)] border-[rgba(209,171,92,0.4)]" :
                       "bg-ndfm-surface/50 border-white/5 hover:border-[rgba(209,171,92,0.3)] hover:bg-white/5"
@@ -394,14 +394,14 @@ export default function CalendarioEventos() {
                     
                     <div className="w-full flex-1 flex flex-col gap-0.5 md:gap-1 overflow-hidden pr-1">
                       {dayEvts.slice(0, 2).map((ev, idx) => (
-                        <div key={idx} className="w-full bg-[rgba(209,171,92,0.1)] border border-[rgba(209,171,92,0.2)] rounded px-1 py-0.5 truncate text-[8px] md:text-[10px] text-white font-sans flex items-center gap-1 group-hover:bg-[rgba(209,171,92,0.2)] transition-colors">
-                          <div className="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-ndfm-gold flex-shrink-0 hidden sm:block" />
-                          <span className="truncate">{ev.title}</span>
+                        <div key={idx} className="w-full bg-[rgba(209,171,92,0.1)] border border-[rgba(209,171,92,0.2)] rounded sm:px-1 sm:py-0.5 truncate text-[8px] md:text-[10px] text-white font-sans flex items-center gap-1 group-hover:bg-[rgba(209,171,92,0.2)] transition-colors">
+                          <div className="w-1.5 h-1.5 sm:w-1 sm:h-1 md:w-1.5 md:h-1.5 rounded-full bg-ndfm-gold flex-shrink-0 mx-auto sm:mx-0" />
+                          <span className="truncate hidden sm:block">{ev.title}</span>
                         </div>
                       ))}
                       {dayEvts.length > 2 && (
-                        <div className="text-[8px] md:text-[9px] text-ndfm-gold font-sans font-bold pl-1 mt-0.5">
-                          +{dayEvts.length - 2} más
+                        <div className="text-[7px] sm:text-[8px] md:text-[9px] text-ndfm-gold font-sans font-bold text-center sm:text-left mt-0.5">
+                          +{dayEvts.length - 2} <span className="hidden sm:inline">más</span>
                         </div>
                       )}
                     </div>

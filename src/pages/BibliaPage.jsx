@@ -11,8 +11,16 @@ import confetti from "canvas-confetti";
 const VERSIONS = [
   { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
   { id: "NVI", name: "Nueva Versión Int. (NVI)", lang: "es" },
+  { id: "DHH", name: "Dios Habla Hoy (DHH)", lang: "es" },
+  { id: "LBLA", name: "Biblia de las Américas", lang: "es" },
+  { id: "JBS", name: "Biblia del Jubileo (JBS)", lang: "es" },
+  { id: "PDT", name: "Palabra de Dios para Todos", lang: "es" },
   { id: "KJV", name: "King James Version (KJV)", lang: "en" },
   { id: "NIV", name: "New International Version (NIV)", lang: "en" },
+  { id: "ESV", name: "English Standard Version", lang: "en" },
+  { id: "NKJV", name: "New King James Version", lang: "en" },
+  { id: "NASB", name: "New American Standard", lang: "en" },
+  { id: "NLT", name: "New Living Translation", lang: "en" },
 ];
 
 const BOOKS = [
@@ -39,7 +47,11 @@ export default function BibliaPage() {
   const [chapter, setChapter] = useState(1);
   const [verses, setVerses] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [themeMode, setThemeMode] = useState("light"); // light or dark only for bible
+  const [themeMode, setThemeMode] = useState(() => localStorage.getItem("ndfm_bible_theme") || "light");
+  
+  useEffect(() => {
+    localStorage.setItem("ndfm_bible_theme", themeMode);
+  }, [themeMode]);
   
   const [activeSidebarTab, setActiveSidebarTab] = useState("read"); // read, saved, notes
   
@@ -189,7 +201,7 @@ export default function BibliaPage() {
           const data = await response.json();
           const cleanedData = data.map(v => ({
             ...v,
-            text: v.text.replace(/<[^>]+>/g, '').trim()
+            text: v.text.replace(/<[^>]+>/g, '').replace(/^\d+\s*/, '').trim()
           }));
           setVerses(cleanedData);
         } else {
@@ -233,7 +245,7 @@ export default function BibliaPage() {
           <div className="mb-6"><BackButton /></div>
           <div className="flex items-center justify-center gap-4 mb-6">
             <span className="inline-flex items-center gap-2 bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/30 font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2.5 rounded-full backdrop-blur-sm">
-              <BookOpen size={14} /> La Palabra de Dios
+              <BookOpen size={14} /> Las Escrituras del Padre
             </span>
             <button onClick={() => setThemeMode(isDark ? "light" : "dark")} className="p-2.5 bg-white/5 border border-white/10 rounded-full text-white/70 hover:text-ndfm-gold hover:bg-white/10 transition-colors" title="Cambiar Tema de Lectura">
               💡 {isDark ? "Modo Claro" : "Modo Oscuro"}
@@ -389,6 +401,7 @@ export default function BibliaPage() {
             )}
 
             {activeSidebarTab === "notes" && (
+              <>
               <div className={`${bgCard} rounded-3xl p-6 shadow-sm border transition-colors max-h-[60vh] overflow-y-auto custom-scrollbar`}>
                 <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2"><MessageSquare size={18} className="text-ndfm-gold"/> Notas Personales</h3>
                 {personalNotes.length === 0 ? (
@@ -411,6 +424,14 @@ export default function BibliaPage() {
                   </div>
                 )}
               </div>
+              <div className={`${bgCard} rounded-3xl p-6 shadow-sm border transition-colors mt-6`}>
+                <h3 className="font-serif font-bold text-[15px] mb-3 flex items-center gap-2"><BookOpen size={16} className="text-ndfm-gold"/> Diccionarios Bíblicos</h3>
+                <div className="flex flex-col gap-2">
+                  <a href="https://www.wikicristiano.org/diccionario-biblico/" target="_blank" rel="noopener noreferrer" className={`text-[12px] font-sans font-bold hover:text-ndfm-gold transition-colors ${isDark ? 'text-white/70' : 'text-gray-600'}`}>📖 Diccionario Español →</a>
+                  <a href="https://www.biblestudytools.com/dictionaries/bakers-evangelical-dictionary/" target="_blank" rel="noopener noreferrer" className={`text-[12px] font-sans font-bold hover:text-ndfm-gold transition-colors ${isDark ? 'text-white/70' : 'text-gray-600'}`}>📖 English Dictionary →</a>
+                </div>
+              </div>
+              </>
             )}
 
             {/* Action Card */}
@@ -500,7 +521,7 @@ export default function BibliaPage() {
                         </div>
 
                         {/* Interactive Floating Menu */}
-                        <div className={`absolute right-4 top-2 flex items-center gap-1 transition-opacity ${isDark ? 'bg-[#211F1A] border-[#D1AB5C]/30' : 'bg-white border-[#E0D6C2]'} shadow-lg rounded-full px-2 py-1 border ${showCopyMenu === v.verse || noteForm?.verse === v.verse ? 'opacity-100 z-50' : 'opacity-0 group-hover:opacity-100 focus-within:opacity-100 hover:opacity-100 z-10'}`}>
+                        <div className={`absolute right-4 top-2 flex items-center gap-1 transition-opacity ${isDark ? 'bg-[#211F1A] border-[#D1AB5C]/30' : 'bg-white border-[#E0D6C2]'} shadow-lg rounded-full px-2 py-1 border ${showCopyMenu === v.verse ? 'opacity-100 z-50' : 'opacity-0 group-hover:opacity-100 focus-within:opacity-100 hover:opacity-100 z-10'}`}>
                           <div className="group/colors relative flex items-center">
                             <button onClick={() => saveHighlight(id, "yellow")} className="p-2 rounded-full transition-colors text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold" title="Resaltar">
                               <Highlighter size={16} />

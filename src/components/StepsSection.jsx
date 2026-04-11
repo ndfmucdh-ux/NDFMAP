@@ -4,10 +4,10 @@ import { motion } from "framer-motion";
 import { Map, Compass, HeartHandshake, Star, ArrowRight } from "lucide-react";
 
 const STEPS = [
-  { num: "01", title: "Visita NDFM", desc: "Ven un domingo y conoce la familia. Sin compromisos.", href: "/onboarding", icon: Map },
-  { num: "02", title: "Clase de Nuevos", desc: "Conoce la visión y los valores de la iglesia.", href: "/onboarding", icon: Compass },
+  { num: "01", title: "Nuevos Creyentes", desc: "Da tus primeros pasos en la fe con nuestra guía interactiva.", href: "/nuevos-creyentes", icon: Compass },
+  { num: "02", title: "Visita NDFM", desc: "Ven un domingo y conoce la familia. Te esperamos con los brazos abiertos.", href: "/visita", icon: Map },
   { num: "03", title: "Casa de Vida", desc: "Únete a un grupo pequeño para crecer en comunidad.", href: "/casas-de-vida", icon: HeartHandshake },
-  { num: "04", title: "Sirve", desc: "Descubre tus dones y úsalos para el reino de Dios.", href: "/voluntarios", icon: Star },
+  { num: "04", title: "Sirve", desc: "Descubre tus dones y úsalos para el reino del Padre.", href: "/voluntarios", icon: Star },
 ];
 
 export default function StepsSection() {

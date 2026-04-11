@@ -40,6 +40,8 @@ import Asistencia from './pages/Asistencia';
 import NotasPage from './pages/NotasPage';
 import PerfilPage from './pages/PerfilPage';
 import ChatComunitario from './pages/ChatComunitario';
+import NuevosCreyentes from './pages/NuevosCreyentes';
+import VisitaNDFM from './pages/VisitaNDFM';
 import ChatPastoral from './pages/ChatPastoral';
 import ComunidadHub from './pages/ComunidadHub';
 import Noticias from './pages/Noticias';
@@ -114,6 +116,8 @@ const AuthenticatedApp = () => {
       <Route path="/directorio" element={<DirectorioMiembros />} />
       <Route path="/notificaciones" element={<Notificaciones />} />
       <Route path="/asistencia" element={<Asistencia />} />
+      <Route path="/nuevos-creyentes" element={<NuevosCreyentes />} />
+      <Route path="/visita" element={<VisitaNDFM />} />
       <Route path="/chat" element={<ChatComunitario />} />
       <Route path="/chat-pastoral" element={<ChatPastoral />} />
       <Route path="/noticias" element={<Noticias />} />

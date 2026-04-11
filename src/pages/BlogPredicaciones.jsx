@@ -2,7 +2,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect, useRef } from "react";
-import { Play, Clock, Search, X, Plus, Trash2, QrCode, Edit } from "lucide-react";
+import { Play, Clock, Search, X, Plus, Trash2, QrCode, Edit, BellRing } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -113,12 +113,25 @@ export default function BlogPredicaciones() {
             <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">PREDICACIONES</span>
             <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)", lineHeight: 1.05 }}>Blog de Mensajes</h1>
             <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Mensajes que edifican, transforman y revelan el corazón del Padre.</p>
-            {isAdmin && (
-              <button onClick={() => setShowForm(true)} className="mt-6 flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light mx-auto transition-all">
-                <Plus size={14} /> Añadir Mensaje
+            <p className="font-serif text-white/65 text-[17px] leading-relaxed mb-6">Mensajes que edifican, transforman y revelan el corazón del Padre.</p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <button onClick={() => {
+                if (!user) { alert("Inicia sesión para recibir notificaciones."); return; }
+                if ('Notification' in window) {
+                  Notification.requestPermission().then(p => {
+                    if (p === 'granted') { base44.auth.updateMe({ push_enabled: true }); alert("Notificaciones Push activadas para nuevos mensajes."); }
+                  });
+                }
+              }} className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-sans font-bold text-[13px] px-6 py-2.5 rounded-full transition-all w-full sm:w-auto">
+                <BellRing size={14} /> Notificarme Nuevos Mensajes
               </button>
-            )}
+              {isAdmin && (
+                <button onClick={() => setShowForm(true)} className="flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all w-full sm:w-auto">
+                  <Plus size={14} /> Añadir Mensaje
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </section>
