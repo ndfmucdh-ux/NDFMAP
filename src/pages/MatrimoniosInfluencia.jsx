@@ -21,7 +21,7 @@ export default function MatrimoniosInfluencia() {
       base44.integrations.Core.SendEmail({
         to: form.email,
         subject: "¡Bienvenidos a Matrimonios de Influencia!",
-        body: `Hola ${form.coupleNames},\n\nNos alegra muchísimo que hayan decidido unirse a nuestra comunidad de Matrimonios de Influencia.\nNuestro equipo de liderazgo se comunicará con ustedes para invitarlos a nuestra próxima cena de parejas y darles más información.\n\nCreemos firmemente en lo que Dios puede hacer a través de un matrimonio fundamentado en Él.\n\n¡Nos vemos pronto!`
+        body: `Hola ${form.coupleNames},\n\nNos alegra muchísimo que hayan decidido unirse a nuestra comunidad de Matrimonios de Influencia.\nNuestro equipo de liderazgo se comunicará con ustedes para invitarlos a nuestra próxima cena de parejas y darles más información.\n\nCreemos firmemente en lo que el Padre puede hacer a través de un matrimonio fundamentado en Él.\n\n¡Nos vemos pronto!`
       }).catch(console.error);
     } catch(err) {
       console.error(err);
@@ -41,7 +41,7 @@ export default function MatrimoniosInfluencia() {
           icon={Heart}
           defaultTag="MINISTERIO FAMILIAR"
           defaultTitle="Matrimonios de Influencia"
-          defaultSubtitle="Parejas que construyen su hogar sobre la roca, amándose con el diseño de Dios y discipulando desde la familia."
+          defaultSubtitle="Parejas que construyen su hogar sobre la roca, amándose con el diseño del Padre y discipulando desde la familia."
           defaultImage="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=1600&q=80"
         />
       </div>
@@ -51,7 +51,7 @@ export default function MatrimoniosInfluencia() {
           
           <motion.div initial={{ x: -20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.4 }} className="space-y-8">
             {[
-              { icon: BookOpen, title: "Fundamentos Bíblicos", desc: "No hay atajos para un gran matrimonio. Aprendemos principios prácticos y espirituales de la Palabra de Dios para aplicarlos día a día." },
+              { icon: BookOpen, title: "Fundamentos Bíblicos", desc: "No hay atajos para un gran matrimonio. Aprendemos principios prácticos y espirituales de la Palabra del Padre para aplicarlos día a día." },
               { icon: Users, title: "Consejería y Cuidado", desc: "Caminamos juntos en los momentos difíciles. Ofrecemos acompañamiento prematrimonial y matrimonial con pastores experimentados." },
               { icon: Heart, title: "Retiros y Cenas", desc: "Eventos especiales, retiros y veladas románticas para reavivar la llama, desconectar de la rutina y reconectar con tu cónyuge." }
             ].map((item, i) => {

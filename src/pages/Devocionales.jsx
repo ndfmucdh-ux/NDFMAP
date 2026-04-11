@@ -585,7 +585,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                           {user.avatar_url ? <img src={user.avatar_url} className="w-full h-full object-cover" /> : <User size={20} className="m-auto mt-2 text-ndfm-gold-deep" />}
                         </div>
                         <div className="flex-1 relative">
-                          <textarea value={newComment} onChange={e => setNewComment(e.target.value)} placeholder="Comparte lo que Dios te habló a través de este devocional..." className="w-full bg-white border border-[#E0D6C2] rounded-2xl px-4 py-3 font-sans text-[14px] text-[#2E2A25] focus:outline-none focus:border-ndfm-gold resize-none" rows="2" />
+                          <textarea value={newComment} onChange={e => setNewComment(e.target.value)} placeholder="Comparte lo que el Padre te habló a través de este devocional..." className="w-full bg-white border border-[#E0D6C2] rounded-2xl px-4 py-3 font-sans text-[14px] text-[#2E2A25] focus:outline-none focus:border-ndfm-gold resize-none" rows="2" />
                           <button onClick={handlePostComment} disabled={!newComment.trim() || sendingComment} className="absolute bottom-3 right-3 bg-ndfm-gold hover:bg-ndfm-gold-deep text-white p-2 rounded-full disabled:opacity-50 transition-colors">
                             <Send size={14} />
                           </button>
@@ -669,7 +669,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                 <input type="date" value={formData.fecha} onChange={e => setFormData({...formData, fecha: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
               </div>
               
-              <textarea value={formData.versiculo} onChange={e => setFormData({...formData, versiculo: e.target.value})} placeholder="Versículo Clave (Ej: Porque de tal manera amó Dios... Juan 3:16)" rows={2} className="w-full px-4 py-3 font-serif italic text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white resize-none" />
+              <textarea value={formData.versiculo} onChange={e => setFormData({...formData, versiculo: e.target.value})} placeholder="Versículo Clave (Ej: Porque de tal manera amó el Padre al mundo... Juan 3:16)" rows={2} className="w-full px-4 py-3 font-serif italic text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white resize-none" />
               
               <div className="bg-white rounded-xl overflow-hidden text-black mb-4">
                  <div className="bg-slate-100 px-4 py-2 font-sans text-[12px] font-bold text-slate-500 border-b">Reflexión *</div>

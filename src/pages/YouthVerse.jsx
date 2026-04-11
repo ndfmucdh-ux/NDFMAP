@@ -21,7 +21,7 @@ export default function YouthVerse() {
       base44.integrations.Core.SendEmail({
         to: form.email,
         subject: "¡Bienvenido a YouthVerse!",
-        body: `Hola ${form.name},\n\nNos emociona mucho que quieras ser parte de YouthVerse.\nNuestros líderes juveniles se pondrán en contacto contigo pronto para darte la bienvenida e invitarte a nuestra próxima reunión.\n\n¡Prepárate para lo que Dios va a hacer!`
+        body: `Hola ${form.name},\n\nNos emociona mucho que quieras ser parte de YouthVerse.\nNuestros líderes juveniles se pondrán en contacto contigo pronto para darte la bienvenida e invitarte a nuestra próxima reunión.\n\n¡Prepárate para lo que el Padre va a hacer!`
       }).catch(console.error);
     } catch(err) {
       console.error(err);
@@ -41,7 +41,7 @@ export default function YouthVerse() {
           icon={Flame}
           defaultTag="MINISTERIO JUVENIL"
           defaultTitle="YouthVerse"
-          defaultSubtitle="Una generación de jóvenes apasionados por Dios, listos para impactar su mundo y vivir en identidad."
+          defaultSubtitle="Una generación de jóvenes apasionados por el Padre, listos para impactar su mundo y vivir en identidad."
           defaultImage="https://images.unsplash.com/photo-1523580494112-071d16940a1c?w=1600&q=80"
         />
       </div>

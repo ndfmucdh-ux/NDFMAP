@@ -258,7 +258,7 @@ export default function Donaciones() {
           <Heart size={32} className="text-ndfm-gold/40 mx-auto mb-5" />
           <h3 className="font-serif font-bold text-white text-[22px] mb-3">Gracias por tu generosidad</h3>
           <p className="font-serif text-white/60 text-[15px] leading-relaxed italic">
-            "Cada uno dé como propuso en su corazón: no con tristeza, ni por necesidad, porque Dios ama al dador alegre." <br/><span className="text-ndfm-gold font-sans font-semibold text-[13px] not-italic mt-2 inline-block">— 2 Corintios 9:7</span>
+            "Cada uno dé como propuso en su corazón: no con tristeza, ni por necesidad, porque el Padre ama al dador alegre." <br/><span className="text-ndfm-gold font-sans font-semibold text-[13px] not-italic mt-2 inline-block">— 2 Corintios 9:7</span>
           </p>
         </div>
       </div>

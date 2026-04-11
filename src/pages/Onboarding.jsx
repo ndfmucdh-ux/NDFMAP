@@ -9,10 +9,10 @@ import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 
 const STEPS = [
-  { num: "01", title: "Visita NDFM", desc: "Ven un domingo y conoce la familia. Sin compromisos, solo ven y experimenta la presencia de Dios.", icon: Map, action: "Ver Horarios", link: "/calendario" },
+  { num: "01", title: "Visita NDFM", desc: "Ven un domingo y conoce la familia. Sin compromisos, solo ven y experimenta la presencia del Padre.", icon: Map, action: "Ver Horarios", link: "/calendario" },
   { num: "02", title: "Clase Primeros Pasos", desc: "Una sesión íntima para conocer la visión, los valores y el corazón detrás de nuestra casa.", icon: Compass, action: "Agendar Clase", link: "/primeros-pasos-hub" },
   { num: "03", title: "Únete a una Casa de Vida", desc: "Conéctate a un grupo pequeño para crecer en fe y construir relaciones verdaderas.", icon: HeartHandshake, action: "Buscar Grupos", link: "/casas-de-vida" },
-  { num: "04", title: "Descubre tu Llamado", desc: "Identifica tus dones y comienza a servir en el área que Dios ha preparado para ti.", icon: Star, action: "Áreas de Servicio", link: "/voluntarios" },
+  { num: "04", title: "Descubre tu Llamado", desc: "Identifica tus dones y comienza a servir en el área que el Padre ha preparado para ti.", icon: Star, action: "Áreas de Servicio", link: "/voluntarios" },
 ];
 
 const DEPARTMENTS = [

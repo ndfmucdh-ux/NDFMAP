@@ -22,7 +22,7 @@ export default function TestimonialsSection() {
           { nombre: "María G.", texto: "NDFM cambió mi vida. Encontré familia, propósito y al Padre aquí. Nunca más seré el mismo.", categoria: "Restauración" },
           { nombre: "Carlos R.", texto: "Las Casas de Vida me enseñaron lo que es la comunidad real. Son familia de verdad.", categoria: "Comunidad" },
           { nombre: "Ana L.", texto: "Vine buscando respuestas y encontré al Padre que siempre estuvo ahí. NDFM fue el lugar.", categoria: "Identidad" },
-          { nombre: "Javier M.", texto: "Servir en el equipo de alabanza ha sido la mayor bendición. Dios es fiel.", categoria: "Servicio" }
+          { nombre: "Javier M.", texto: "Servir en el equipo de alabanza ha sido la mayor bendición. El Padre es fiel.", categoria: "Servicio" }
         ]);
       }
     }).catch(() => {});

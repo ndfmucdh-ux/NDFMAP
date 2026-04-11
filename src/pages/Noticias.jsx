@@ -69,7 +69,7 @@ export default function Noticias() {
           icon={Globe}
           defaultTag="ACTUALIDAD"
           defaultTitle="Noticias y Anuncios"
-          defaultSubtitle="Mantente informado sobre lo último que está sucediendo en nuestra comunidad y en la obra de Dios."
+          defaultSubtitle="Mantente informado sobre lo último que está sucediendo en nuestra comunidad y en la obra del Padre."
           defaultImage="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80"
         />
         <div className="relative z-10 max-w-[680px] mx-auto mt-6">

@@ -43,7 +43,7 @@ export default function SuperKids() {
           icon={Star}
           defaultTag="MINISTERIO INFANTIL"
           defaultTitle="SuperKids"
-          defaultSubtitle="Formando la fe de los más pequeños con amor, creatividad y la Palabra de Dios."
+          defaultSubtitle="Formando la fe de los más pequeños con amor, creatividad y la Palabra del Padre."
           defaultImage="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80"
         />
       </div>
@@ -53,7 +53,7 @@ export default function SuperKids() {
           <motion.div initial={{ x: -20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.4 }} className="grid sm:grid-cols-2 gap-6">
             {[
               { icon: BookOpen, title: "Enseñanza Bíblica", desc: "Lecciones interactivas adaptadas a cada etapa de desarrollo." },
-              { icon: Star, title: "Adoración Creativa", desc: "Música, arte y movimiento como formas de acercarse a Dios." },
+              { icon: Star, title: "Adoración Creativa", desc: "Música, arte y movimiento como formas de acercarse al Padre." },
               { icon: Heart, title: "Comunidad Segura", desc: "Un ambiente seguro, lleno de amor y cuidado pastoral verificado." },
               { icon: Users, title: "Padres Equipados", desc: "Recursos digitales para que el discipulado continúe en el hogar." },
             ].map((item, i) => {

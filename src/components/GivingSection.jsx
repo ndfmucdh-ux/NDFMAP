@@ -21,7 +21,7 @@ export default function GivingSection() {
         <h2 className="font-serif font-bold text-white mb-4" style={{ fontSize: "clamp(28px,4vw,44px)" }}>Da con Propósito</h2>
         <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-6" />
         <p className="font-serif text-white/60 text-[16px] leading-[1.9] mb-10">
-          Tu ofrenda es una semilla que transforma vidas, comunidades y naciones. Cada dólar que siembras en NDFM es un paso de fe hacia el propósito de Dios.
+          Tu ofrenda es una semilla que transforma vidas, comunidades y naciones. Cada dólar que siembras en NDFM es un paso de fe hacia el propósito del Padre.
         </p>
         <button
           onClick={() => { window.location.href = "/donaciones"; }}
