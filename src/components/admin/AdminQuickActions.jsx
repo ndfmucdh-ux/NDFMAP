@@ -1,0 +1,53 @@
+import { useNavigate } from "react-router-dom";
+import { BarChart3, FileText, MessageSquare, Calendar, Users, Download, Shield, Zap } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import { useState } from "react";
+
+export default function AdminQuickActions() {
+  const navigate = useNavigate();
+  const [exporting, setExporting] = useState(false);
+
+  const handleExport = async () => {
+    setExporting(true);
+    try {
+      const res = await base44.functions.invoke("exportAdminReport", {});
+      const blob = new Blob([res.data], { type: "application/pdf" });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `reporte_${new Date().toISOString().slice(0, 10)}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch(e) {
+      alert("Error exportando reporte");
+    }
+    setExporting(false);
+  };
+
+  const actions = [
+    { icon: BarChart3, label: "Métricas Avanzadas", desc: "Análisis ministerial completo", onClick: () => navigate("/admin/analisis") },
+    { icon: MessageSquare, label: "Pastoral", desc: "Seguimiento espiritual", onClick: () => navigate("/admin/pastoral") },
+    { icon: Calendar, label: "Planificador", desc: "Gestión de eventos", onClick: () => navigate("/admin/planificador") },
+    { icon: Download, label: "Exportar PDF", desc: exporting ? "Generando..." : "Reporte completo", onClick: handleExport },
+  ];
+
+  return (
+    <div>
+      <h3 className="font-serif font-bold text-white text-[18px] mb-4">Acciones Rápidas</h3>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {actions.map(a => {
+          const Icon = a.icon;
+          return (
+            <button key={a.label} onClick={a.onClick} className="bg-ndfm-surface border border-white/8 rounded-xl p-4 text-left hover:border-ndfm-gold/30 hover:bg-white/5 transition-all group">
+              <Icon size={20} className="text-ndfm-gold mb-2 group-hover:scale-110 transition-transform" />
+              <p className="font-sans text-[12px] font-bold text-white">{a.label}</p>
+              <p className="font-sans text-[10px] text-white/40">{a.desc}</p>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

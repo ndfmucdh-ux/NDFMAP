@@ -1,0 +1,22 @@
+{
+  "name": "UserBadge",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "badge_id": {
+      "type": "string"
+    },
+    "badge_name": {
+      "type": "string"
+    },
+    "earned_date": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_email",
+    "badge_id"
+  ]
+}

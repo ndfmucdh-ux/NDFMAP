@@ -1,0 +1,42 @@
+{
+  "name": "Badge",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "asistencia",
+        "servicio",
+        "lectura",
+        "oracion",
+        "comunidad",
+        "discipulado",
+        "especial"
+      ]
+    },
+    "threshold": {
+      "type": "number",
+      "default": 1
+    },
+    "points_reward": {
+      "type": "number",
+      "default": 50
+    },
+    "image_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "category"
+  ]
+}

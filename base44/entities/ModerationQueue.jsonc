@@ -1,0 +1,48 @@
+{
+  "name": "ModerationQueue",
+  "type": "object",
+  "properties": {
+    "content_type": {
+      "type": "string",
+      "enum": [
+        "testimonio",
+        "comentario",
+        "testimonio_video",
+        "mensaje_chat",
+        "peticion"
+      ]
+    },
+    "content_id": {
+      "type": "string"
+    },
+    "content_preview": {
+      "type": "string"
+    },
+    "author_email": {
+      "type": "string"
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pendiente",
+        "aprobado",
+        "rechazado"
+      ],
+      "default": "pendiente"
+    },
+    "reviewed_by": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "content_type",
+    "content_id",
+    "status"
+  ]
+}

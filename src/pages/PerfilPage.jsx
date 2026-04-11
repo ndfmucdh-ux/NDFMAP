@@ -244,7 +244,8 @@ export default function PerfilPage() {
                     <h3 className="font-serif font-bold text-white text-[20px] mb-1">Panel de Liderazgo</h3>
                     <p className="font-sans text-[13px] text-white/70 mb-4">Administra tu ministerio, revisa reportes y aprueba voluntarios.</p>
                     <div className="flex flex-wrap gap-3 justify-center md:justify-start">
-                      {isAdmin && <button onClick={() => navigate("/admin/reportes")} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-ndfm-gold-light">Métricas Globales</button>}
+                      {isAdmin && <button onClick={() => navigate("/admin/centro")} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-ndfm-gold-light">Centro de Comando</button>}
+                      {isAdmin && <button onClick={() => navigate("/admin/reportes")} className="bg-white/10 border border-white/20 text-white font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-white/20">Métricas Globales</button>}
                       <button onClick={() => navigate("/panel-voluntarios")} className="bg-white/10 border border-white/20 text-white font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-white/20">Gestionar Voluntarios</button>
                     </div>
                   </div>

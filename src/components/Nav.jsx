@@ -55,7 +55,8 @@ const navLinks = [
 { label: "NOTICIAS", href: "/noticias", items: null },
 { label: "CALENDARIO", href: "/calendario", items: [
   { label: "Próximos Eventos", href: "/calendario" },
-  { label: "Planificador (Admin)", href: "/admin/planificador" }
+  { label: "Planificador (Admin)", href: "/admin/planificador" },
+  { label: "Centro de Comando (Admin)", href: "/admin/centro" }
 ]},
 { label: "EN VIVO", href: "/transmision", items: null },
 { label: "DAR", href: "/donaciones", items: null }];
