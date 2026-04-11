@@ -4,6 +4,8 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
 import { Shield, TrendingUp, Users, Heart, Calendar, BookOpen, Home as HomeIcon, UserCheck, Activity } from "lucide-react";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, AreaChart, Area, PieChart, Pie, Cell } from "recharts";
 import { base44 } from "@/api/base44Client";
 
@@ -75,14 +77,21 @@ export default function AdminAnalisis() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
-      <div className="pt-32 px-6 max-w-[1200px] mx-auto">
-        <BackButton />
-        <div className="mt-8 mb-10">
-          <h1 className="font-serif font-black text-white text-[36px] mb-2 flex items-center gap-3">
-             <TrendingUp className="text-ndfm-gold" /> Análisis Ministerial
-          </h1>
-          <p className="font-sans text-white/50 text-[14px]">Métricas avanzadas de crecimiento, asistencia y donaciones.</p>
+      <MobileHeader title="Análisis Ministerial" />
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
+          <BackButton />
         </div>
+        <EditableHeader 
+          pageId="admin-analisis"
+          icon={TrendingUp}
+          defaultTag="ESTADÍSTICAS"
+          defaultTitle="Análisis Ministerial"
+          defaultSubtitle="Métricas avanzadas de crecimiento, asistencia y donaciones."
+          defaultImage="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80"
+        />
+      </div>
+      <div className="px-6 max-w-[1200px] mx-auto mt-10">
 
         {loading || !metrics ? (
           <div className="flex justify-center items-center h-40">

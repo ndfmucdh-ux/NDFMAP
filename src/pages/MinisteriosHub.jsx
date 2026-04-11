@@ -4,6 +4,8 @@ import BackButton from "../components/BackButton";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Plus, X, Heart, Shield, Users, Edit, Trash2, ArrowRight } from "lucide-react";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -67,26 +69,25 @@ export default function MinisteriosHub() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
+      <MobileHeader title="Ministerios" />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-20 mix-blend-luminosity" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/80 to-ndfm-dark" />
-        </div>
-        <div className="relative z-10 max-w-[680px] mx-auto">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }} className="mt-8">
-            <span className="inline-flex items-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full mb-5 shadow-lg backdrop-blur">
-              <Heart size={14} /> DEPARTAMENTOS
-            </span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1 }}>Hub de Ministerios</h1>
-            <div className="w-12 h-1 bg-ndfm-gold mx-auto mb-6 rounded-full" />
-            <p className="font-serif text-white/70 text-[18px] md:text-[20px] leading-relaxed">Cada ministerio es un espacio donde encontrarás familia, propósito y crecimiento espiritual integral.</p>
+        </div>
+        <EditableHeader 
+          pageId="ministerios-hub"
+          icon={Heart}
+          defaultTag="DEPARTAMENTOS"
+          defaultTitle="Hub de Ministerios"
+          defaultSubtitle="Cada ministerio es un espacio donde encontrarás familia, propósito y crecimiento espiritual integral."
+          defaultImage="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1600&q=80"
+        />
+        <div className="relative z-10 max-w-[680px] mx-auto mt-6">
             {isAdmin && (
-              <button onClick={() => setShowForm(true)} className="mt-6 inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+              <button onClick={() => setShowForm(true)} className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
                 <Plus size={14} /> Añadir Ministerio
               </button>
             )}
-          </motion.div>
         </div>
       </div>
 

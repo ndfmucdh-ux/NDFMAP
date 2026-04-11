@@ -5,7 +5,9 @@ import { useAuth } from "@/lib/AuthContext";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
-import { Compass, Users, Calendar, MapPin, MessageSquare, ArrowRight, CheckCircle2, X } from "lucide-react";
+import { Compass, Users, Calendar, MapPin, MessageSquare, ArrowRight, CheckCircle2, X, Star } from "lucide-react";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 
 export default function PrimerosPasosHub() {
   const { user } = useAuth();
@@ -42,25 +44,19 @@ export default function PrimerosPasosHub() {
   return (
     <div className="bg-ndfm-dark min-h-screen overflow-hidden font-serif text-white">
       <Nav />
-      <div className="relative pt-32 pb-24 px-6 lg:px-20 text-center bg-ndfm-deeper overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-20 mix-blend-luminosity" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/80 to-ndfm-dark" />
+      <MobileHeader title="Primeros Pasos" />
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
+          <BackButton />
         </div>
-        <div className="relative z-10 max-w-[800px] mx-auto">
-          <div className="mb-6"><BackButton /></div>
-          <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }}>
-            <span className="inline-block bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/20 font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2.5 rounded-full mb-6">
-              NEW BELIEVERS HUB
-            </span>
-            <h1 className="font-serif font-black text-white mb-6" style={{ fontSize: "clamp(36px,6vw,60px)", lineHeight: 1.05 }}>
-              Clase Primeros Pasos
-            </h1>
-            <p className="font-serif text-white/70 text-[18px] md:text-[22px] leading-relaxed max-w-[600px] mx-auto">
-              Todo lo que necesitas para comenzar tu viaje espiritual. Clases, mentores y recursos para nuevos creyentes y visitantes.
-            </p>
-          </motion.div>
-        </div>
+        <EditableHeader 
+          pageId="primeros-pasos-hub"
+          icon={Star}
+          defaultTag="NEW BELIEVERS HUB"
+          defaultTitle="Clase Primeros Pasos"
+          defaultSubtitle="Todo lo que necesitas para comenzar tu viaje espiritual. Clases, mentores y recursos para nuevos creyentes y visitantes."
+          defaultImage="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80"
+        />
       </div>
 
       <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto">

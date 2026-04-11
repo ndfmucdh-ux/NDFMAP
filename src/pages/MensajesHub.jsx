@@ -3,6 +3,8 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { Link } from "react-router-dom";
 import { Play, BookOpen, Users, Image, Download, Video, ArrowRight } from "lucide-react";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 import { motion } from "framer-motion";
 
 const SECTIONS = [
@@ -18,22 +20,19 @@ export default function MensajesHub() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
+      <MobileHeader title="Mensajes" />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1438283173091-5dbf5c5a3206?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-20 mix-blend-luminosity" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/80 to-ndfm-dark" />
-        </div>
-        <div className="relative z-10 max-w-[680px] mx-auto">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }} className="mt-8">
-            <span className="inline-flex items-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full mb-5 shadow-lg backdrop-blur">
-              <Play size={14} /> EDIFICACIÓN Y ENSEÑANZA
-            </span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1 }}>Hub de Mensajes</h1>
-            <div className="w-12 h-1 bg-ndfm-gold mx-auto mb-6 rounded-full" />
-            <p className="font-serif text-white/70 text-[18px] md:text-[20px] leading-relaxed">Accede a toda la enseñanza, cursos y contenido multimedia de Nación de Fe Michigan.</p>
-          </motion.div>
         </div>
+        <EditableHeader 
+          pageId="mensajes-hub"
+          icon={Play}
+          defaultTag="EDIFICACIÓN Y ENSEÑANZA"
+          defaultTitle="Hub de Mensajes"
+          defaultSubtitle="Accede a toda la enseñanza, cursos y contenido multimedia de Nación de Fe Michigan."
+          defaultImage="https://images.unsplash.com/photo-1438283173091-5dbf5c5a3206?w=1600&q=80"
+        />
       </div>
 
       <div className="py-20 px-6 lg:px-20 relative z-20 -mt-10">

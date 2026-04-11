@@ -5,6 +5,8 @@ import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { Calendar, Clock, ShieldAlert, CheckCircle, Plus, Users, Search } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 
 const AREAS = ["Ujieres", "Media", "Alabanza", "SuperKids", "Seguridad", "Cafetería"];
 
@@ -133,20 +135,19 @@ export default function PanelVoluntarios() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
+      <MobileHeader title="Panel de Voluntarios" />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-30 mix-blend-luminosity" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(15,13,11,0.85)] to-ndfm-dark" />
-        </div>
-        <div className="relative z-10 max-w-[680px] mx-auto">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <div className="mt-8">
-            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">EQUIPO NDFM</span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Panel de Voluntarios</h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Únete a nuevos turnos de servicio y administra tus asignaciones actuales.</p>
-          </div>
         </div>
+        <EditableHeader 
+          pageId="panel-voluntarios"
+          icon={Users}
+          defaultTag="EQUIPO NDFM"
+          defaultTitle="Panel de Voluntarios"
+          defaultSubtitle="Únete a nuevos turnos de servicio y administra tus asignaciones actuales."
+          defaultImage="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600&q=80"
+        />
       </div>
 
       <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">

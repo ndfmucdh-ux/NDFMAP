@@ -5,6 +5,7 @@ import { useState, useEffect, useRef } from "react";
 import { Play, Clock, Search, X, Plus, Trash2, QrCode, Edit, BellRing } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import EditableHeader from "../components/EditableHeader";
 
 export default function BlogPredicaciones() {
   const { user } = useAuth();
@@ -102,19 +103,18 @@ export default function BlogPredicaciones() {
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
 
-      <section className="relative py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80" alt="Predicaciones" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-[rgba(15,13,11,0.9)]" />
-        </div>
-        <div className="relative z-[2] max-w-[1200px] mx-auto">
+      <section className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <div className="text-center mt-8 max-w-[680px] mx-auto">
-            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">PREDICACIONES</span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)", lineHeight: 1.05 }}>Blog de Mensajes</h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed mb-6">Mensajes que edifican, transforman y revelan el corazón del Padre.</p>
-
+        </div>
+        <EditableHeader 
+          pageId="blog-predicaciones"
+          defaultTag="PREDICACIONES"
+          defaultTitle="Blog de Mensajes"
+          defaultSubtitle="Mensajes que edifican, transforman y revelan el corazón del Padre."
+          defaultImage="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80"
+        />
+        <div className="relative z-10 max-w-[680px] mx-auto mt-6">
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <button onClick={() => {
                 if (!user) { alert("Inicia sesión para recibir notificaciones."); return; }
@@ -132,7 +132,6 @@ export default function BlogPredicaciones() {
                 </button>
               )}
             </div>
-          </div>
         </div>
       </section>
 

@@ -131,8 +131,7 @@ export default function ChatComunitario() {
     <div className="bg-ndfm-dark min-h-screen flex flex-col">
       <Nav />
       <MobileHeader title="Chat Comunitario" />
-      <PullToRefresh onRefresh={async () => { await loadMessages(); }} className="flex-1 flex flex-col w-full">
-        
+      
         <div className="relative bg-ndfm-deeper py-16 lg:py-28 pt-8 lg:pt-36 px-6 text-center overflow-hidden shrink-0">
           <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
             <BackButton />
@@ -147,6 +146,7 @@ export default function ChatComunitario() {
           />
         </div>
       
+      <PullToRefresh onRefresh={async () => { await loadMessages(); }} className="flex-1 flex flex-col w-full">
       <div className="flex-1 max-w-[1200px] w-full mx-auto p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6 overflow-hidden">
         
         {/* Sidebar Channels */}

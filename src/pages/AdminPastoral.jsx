@@ -5,6 +5,8 @@ import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import { Shield, Search, User, Mail, MessageCircle, AlertCircle, Heart, Calendar, Clock, Activity, Video } from "lucide-react";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 
 export default function AdminPastoral() {
   const { user } = useAuth();
@@ -52,16 +54,19 @@ export default function AdminPastoral() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center">
-        <div className="max-w-[680px] mx-auto">
+      <MobileHeader title="Pastoral" />
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <div className="mt-8">
-            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">EQUIPO PASTORAL</span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Seguimiento Pastoral</h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Directorio completo de miembros y peticiones recientes para acompañamiento espiritual.</p>
-          </div>
         </div>
+        <EditableHeader 
+          pageId="admin-pastoral"
+          icon={Shield}
+          defaultTag="EQUIPO PASTORAL"
+          defaultTitle="Seguimiento Pastoral"
+          defaultSubtitle="Directorio completo de miembros y peticiones recientes para acompañamiento espiritual."
+          defaultImage="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1600&q=80"
+        />
       </div>
 
       <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto min-h-[400px]">

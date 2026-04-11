@@ -84,7 +84,6 @@ export default function SistemaOracion() {
   return (
     <div className="bg-ndfm-dark min-h-screen overflow-hidden">
       <Nav />
-      <PullToRefresh onRefresh={async () => { const d = await base44.entities.PeticionOracion.list("-created_date", 50); setPeticiones(d); }} className="w-full">
         <div className="relative bg-ndfm-deeper py-32 pt-40 px-6 text-center overflow-hidden">
         <div className="absolute inset-0">
           <motion.img 
@@ -113,6 +112,7 @@ export default function SistemaOracion() {
         </div>
       </div>
 
+      <PullToRefresh onRefresh={async () => { const d = await base44.entities.PeticionOracion.list("-created_date", 50); setPeticiones(d); }} className="w-full">
       <div className="pb-24 px-6 lg:px-20 max-w-[1300px] mx-auto -mt-10 relative z-20">
         <div className="grid lg:grid-cols-12 gap-10">
           

@@ -4,6 +4,8 @@ import BackButton from "../components/BackButton";
 import { motion } from "framer-motion";
 import { Compass, BookOpen, Heart, Navigation, ArrowRight, UserPlus, Star } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 
 const STEPS = [
   { num: "01", title: "Conoce la Palabra", desc: "La Biblia es el manual de vida que el Padre nos dejó. Te recomendamos comenzar leyendo el libro de San Juan.", icon: BookOpen, action: "Comenzar Lectura", link: "/biblia?book=43&chapter=1", hint: "San Juan 1" },
@@ -18,32 +20,21 @@ export default function NuevosCreyentes() {
   return (
     <div className="bg-ndfm-dark min-h-screen overflow-hidden">
       <Nav />
+      <MobileHeader title="Primeros Pasos" />
       
       {/* Hero Section */}
-      <div className="relative pt-32 pb-24 px-6 lg:px-20 text-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <motion.img 
-            initial={{ scale: 1.1, opacity: 0 }}
-            animate={{ scale: 1, opacity: 0.2 }}
-            transition={{ duration: 1.5 }}
-            src="https://images.unsplash.com/photo-1511895426328-dc8714191011?w=1800&q=80" 
-            alt="Creyentes" 
-            className="w-full h-full object-cover" 
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-ndfm-dark via-[rgba(15,13,11,0.85)] to-ndfm-dark" />
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
+          <BackButton />
         </div>
-        <div className="relative z-10 max-w-[800px] mx-auto">
-          <div className="mb-6"><BackButton /></div>
-          <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }}>
-            <span className="inline-block bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/20 font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2.5 rounded-full mb-6">TUS PRIMEROS PASOS</span>
-            <h1 className="font-serif font-black text-white mb-6" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1.05 }}>
-              Bienvenido a<br /><em className="text-ndfm-gold not-italic relative inline-block">La Familia<svg className="absolute -bottom-2 left-0 w-full h-3 text-ndfm-gold/40" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 50 10 100 5" stroke="currentColor" strokeWidth="4" fill="transparent" strokeLinecap="round"/></svg></em>
-            </h1>
-            <p className="font-serif text-white/70 text-[18px] md:text-[22px] leading-relaxed max-w-[600px] mx-auto">
-              Has tomado la mejor decisión de tu vida. Ahora queremos acompañarte a descubrir tu nueva identidad en el Padre.
-            </p>
-          </motion.div>
-        </div>
+        <EditableHeader 
+          pageId="nuevos-creyentes"
+          icon={Star}
+          defaultTag="TUS PRIMEROS PASOS"
+          defaultTitle="Bienvenido a La Familia"
+          defaultSubtitle="Has tomado la mejor decisión de tu vida. Ahora queremos acompañarte a descubrir tu nueva identidad en el Padre."
+          defaultImage="https://images.unsplash.com/photo-1511895426328-dc8714191011?w=1800&q=80"
+        />
       </div>
 
       <div className="pb-24 px-6 lg:px-20 max-w-[1300px] mx-auto relative z-10">

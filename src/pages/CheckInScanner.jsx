@@ -6,6 +6,8 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { QrCode, Shield, CheckCircle2, UserCheck, UserX, AlertTriangle, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 
 export default function CheckInScanner() {
   const { user } = useAuth();
@@ -120,21 +122,19 @@ export default function CheckInScanner() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
+      <MobileHeader title="Check-In" />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden border-b border-[rgba(209,171,92,0.15)]">
-        <div className="absolute inset-0">
-           <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1600&q=80" alt="Kids" className="w-full h-full object-cover opacity-10" />
-           <div className="absolute inset-0 bg-gradient-to-b from-ndfm-dark/80 to-ndfm-dark" />
-        </div>
-        <div className="relative z-10 max-w-[680px] mx-auto">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <div className="mt-8">
-            <span className="inline-flex items-center gap-2 bg-ndfm-gold/10 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full mb-5">
-              <Shield size={14}/> Kids Check-In
-            </span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(28px,4vw,42px)" }}>Control de Seguridad</h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto" />
-          </div>
         </div>
+        <EditableHeader 
+          pageId="checkin-scanner"
+          icon={Shield}
+          defaultTag="KIDS CHECK-IN"
+          defaultTitle="Control de Seguridad"
+          defaultSubtitle=""
+          defaultImage="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1600&q=80"
+        />
       </div>
 
       <div className="py-12 px-6 lg:px-20 max-w-[800px] mx-auto">

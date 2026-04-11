@@ -5,6 +5,8 @@ import { useState } from "react";
 import { CheckCircle, Send, ArrowRight, HeartHandshake, Map, Star, Compass } from "lucide-react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 
 const STEPS = [
   { num: "01", title: "Visita NDFM", desc: "Ven un domingo y conoce la familia. Sin compromisos, solo ven y experimenta la presencia de Dios.", icon: Map, action: "Ver Horarios", link: "/calendario" },
@@ -37,31 +39,19 @@ export default function Onboarding() {
     <div className="bg-ndfm-dark min-h-screen overflow-hidden">
       <Nav />
       
+      <MobileHeader title="Nuevos en NDFM" />
       {/* Hero Section */}
-      <div className="relative pt-32 pb-24 px-6 lg:px-20 text-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <motion.img 
-            initial={{ scale: 1.1, opacity: 0 }}
-            animate={{ scale: 1, opacity: 0.2 }}
-            transition={{ duration: 1.5 }}
-            src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1800&q=80" 
-            alt="Comunidad" 
-            className="w-full h-full object-cover" 
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-ndfm-dark via-[rgba(15,13,11,0.85)] to-ndfm-dark" />
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
+          <BackButton />
         </div>
-        <div className="relative z-10 max-w-[800px] mx-auto">
-          <div className="mb-6"><BackButton /></div>
-          <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }}>
-            <span className="inline-block bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/20 font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2.5 rounded-full mb-6">NUEVOS EN NDFM</span>
-            <h1 className="font-serif font-black text-white mb-6" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1.05 }}>
-              Bienvenido a<br /><em className="text-ndfm-gold not-italic relative inline-block">Casa<svg className="absolute -bottom-2 left-0 w-full h-3 text-ndfm-gold/40" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 50 10 100 5" stroke="currentColor" strokeWidth="4" fill="transparent" strokeLinecap="round"/></svg></em>
-            </h1>
-            <p className="font-serif text-white/70 text-[18px] md:text-[22px] leading-relaxed max-w-[600px] mx-auto">
-              Estamos felices de que estés aquí. No fuiste diseñado para caminar solo; hay un propósito y un lugar para ti en esta familia.
-            </p>
-          </motion.div>
-        </div>
+        <EditableHeader 
+          pageId="onboarding"
+          defaultTag="NUEVOS EN NDFM"
+          defaultTitle="Bienvenido a Casa"
+          defaultSubtitle="Estamos felices de que estés aquí. No fuiste diseñado para caminar solo; hay un propósito y un lugar para ti en esta familia."
+          defaultImage="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1800&q=80"
+        />
       </div>
 
       <div className="pb-24 px-6 lg:px-20 max-w-[1300px] mx-auto relative z-10">

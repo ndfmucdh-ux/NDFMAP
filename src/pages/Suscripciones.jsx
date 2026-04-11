@@ -4,6 +4,8 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
 import { DollarSign, CheckCircle, Shield, Star, Zap, Info } from "lucide-react";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 import { base44 } from "@/api/base44Client";
 
 export default function Suscripciones() {
@@ -67,16 +69,19 @@ export default function Suscripciones() {
   return (
     <div className="bg-ndfm-dark min-h-screen flex flex-col">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center shrink-0">
-        <div className="max-w-[680px] mx-auto">
+      <MobileHeader title="Suscripciones" />
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden shrink-0">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <div className="mt-8">
-            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">SUSCRIPCIONES</span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Planes de Acceso</h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Accede a funciones avanzadas como devocionales profundos y herramientas con Inteligencia Artificial.</p>
-          </div>
         </div>
+        <EditableHeader 
+          pageId="suscripciones"
+          icon={Star}
+          defaultTag="SUSCRIPCIONES"
+          defaultTitle="Planes de Acceso"
+          defaultSubtitle="Accede a funciones avanzadas como devocionales profundos y herramientas con Inteligencia Artificial."
+          defaultImage="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80"
+        />
       </div>
 
       <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto flex-1 w-full">

@@ -3,6 +3,8 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 import { Plus, GripVertical, Calendar as CalendarIcon, MapPin, X } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { useNavigate } from "react-router-dom";
@@ -119,13 +121,20 @@ export default function PlanificadorEventos() {
   return (
     <div className="bg-ndfm-dark min-h-screen flex flex-col">
       <Nav />
-      <div className="pt-32 px-6 lg:px-12 flex-1 max-w-[1600px] mx-auto w-full">
-        <BackButton />
-        <div className="mt-8 mb-10">
-          <span className="inline-block bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/20 font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-1.5 rounded-full mb-4">ADMINISTRACIÓN</span>
-          <h1 className="font-serif font-black text-white text-[32px] md:text-[44px] leading-tight mb-2">Planificador de Eventos</h1>
-          <p className="font-sans text-white/50 text-[15px] max-w-[600px]">Organiza, propone y da seguimiento a los próximos eventos de la iglesia mediante este tablero interactivo.</p>
+      <MobileHeader title="Planificador" />
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden w-full">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
+          <BackButton />
         </div>
+        <EditableHeader 
+          pageId="planificador-eventos"
+          defaultTag="ADMINISTRACIÓN"
+          defaultTitle="Planificador de Eventos"
+          defaultSubtitle="Organiza, propone y da seguimiento a los próximos eventos de la iglesia mediante este tablero interactivo."
+          defaultImage="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600&q=80"
+        />
+      </div>
+      <div className="px-6 lg:px-12 flex-1 max-w-[1600px] mx-auto w-full mt-10">
 
         <DragDropContext onDragEnd={onDragEnd}>
           <div className="flex flex-col lg:flex-row gap-6 pb-20 overflow-x-auto snap-x">

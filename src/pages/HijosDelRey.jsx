@@ -4,6 +4,8 @@ import BackButton from "../components/BackButton";
 import { motion } from "framer-motion";
 import { Shield, Target, Users, ArrowRight, CheckCircle2, Flame } from "lucide-react";
 import { useState } from "react";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 import { base44 } from "@/api/base44Client";
 
 export default function HijosDelRey() {
@@ -28,22 +30,19 @@ export default function HijosDelRey() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
+      <MobileHeader title="Hijos del Rey" />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-40 mix-blend-luminosity" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/80 to-ndfm-dark" />
-        </div>
-        <div className="relative z-10 max-w-[680px] mx-auto">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }} className="mt-8">
-            <span className="inline-flex items-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full mb-5 shadow-lg backdrop-blur">
-              <Shield size={14} /> MINISTERIO DE HOMBRES
-            </span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1 }}>Hijos del Rey</h1>
-            <div className="w-12 h-1 bg-ndfm-gold mx-auto mb-6 rounded-full" />
-            <p className="font-serif text-white/70 text-[18px] md:text-[20px] leading-relaxed">Hombres de integridad, formados para ser sacerdotes, líderes y constructores del Reino.</p>
-          </motion.div>
         </div>
+        <EditableHeader 
+          pageId="hijos-del-rey"
+          icon={Shield}
+          defaultTag="MINISTERIO DE HOMBRES"
+          defaultTitle="Hijos del Rey"
+          defaultSubtitle="Hombres de integridad, formados para ser sacerdotes, líderes y constructores del Reino."
+          defaultImage="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1600&q=80"
+        />
       </div>
 
       <div className="py-20 px-6 lg:px-20 max-w-[1200px] mx-auto relative z-20 -mt-10">

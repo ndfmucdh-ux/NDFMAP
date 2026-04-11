@@ -2,28 +2,26 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { Play, Radio, Youtube } from "lucide-react";
+import EditableHeader from "../components/EditableHeader";
+import MobileHeader from "../components/MobileHeader";
 
 export default function SistemaTransmision() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
+      <MobileHeader title="En Vivo" />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1600&q=80" alt="Iglesia" className="w-full h-full object-cover opacity-30 mix-blend-luminosity" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(15,13,11,0.85)] to-ndfm-dark" />
-        </div>
-        <div className="relative z-10 max-w-[680px] mx-auto">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
-          <div className="mt-8 transition-all duration-700 opacity-100 translate-y-0">
-            <div className="flex items-center justify-center gap-2 mb-5">
-              <div className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse shadow-[0_0_15px_rgba(239,68,68,0.5)]" />
-              <span className="font-sans text-[10px] font-bold tracking-[3px] text-red-400 uppercase">EN VIVO / TRANSMISIÓN</span>
-            </div>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1 }}>En Vivo</h1>
-            <div className="w-12 h-1 bg-red-500 mx-auto mb-6 rounded-full shadow-[0_0_15px_rgba(239,68,68,0.5)]" />
-            <p className="font-serif text-white/70 text-[18px] md:text-[20px] leading-relaxed">Conéctate a nuestros servicios en vivo desde cualquier lugar del mundo.</p>
-          </div>
         </div>
+        <EditableHeader 
+          pageId="sistema-transmision"
+          icon={Radio}
+          defaultTag="EN VIVO / TRANSMISIÓN"
+          defaultTitle="En Vivo"
+          defaultSubtitle="Conéctate a nuestros servicios en vivo desde cualquier lugar del mundo."
+          defaultImage="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1600&q=80"
+        />
       </div>
 
       <div className="py-16 px-6 lg:px-20 max-w-[1000px] mx-auto">

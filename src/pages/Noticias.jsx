@@ -57,8 +57,7 @@ export default function Noticias() {
   return (
     <div className="bg-ndfm-dark min-h-screen font-serif text-white">
       <Nav />
-      <PullToRefresh onRefresh={async () => { loadData(); }}>
-        <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
         <div className="absolute inset-0">
           <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-20 mix-blend-luminosity" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/80 to-ndfm-dark" />
@@ -84,6 +83,7 @@ export default function Noticias() {
         </div>
       </div>
 
+      <PullToRefresh onRefresh={async () => { loadData(); }}>
       <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto min-h-[400px]">
         {noticias.length === 0 ? (
           <div className="text-center py-20 bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl">
