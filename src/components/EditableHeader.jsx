@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/AuthContext';
 import { base44 } from '@/api/base44Client';
 import { Edit2, Save, X, Upload } from 'lucide-react';
+import AiImageGenerator from './AiImageGenerator';
 import { motion } from 'framer-motion';
 
 export default function EditableHeader({ 
@@ -114,6 +115,7 @@ export default function EditableHeader({
                     setSaving(false);
                   }}/>
                 </label>
+                <AiImageGenerator onImageGenerated={(url) => setForm({...form, image_url: url})} contextHint="page header background image" />
               </div>
 
               <div>

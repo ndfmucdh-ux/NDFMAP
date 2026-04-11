@@ -4,6 +4,7 @@ import BackButton from "../components/BackButton";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Plus, X, Heart, Shield, Users, Edit, Trash2, ArrowRight } from "lucide-react";
+import AiImageGenerator from "../components/AiImageGenerator";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import { useState, useEffect } from "react";
@@ -173,6 +174,7 @@ export default function MinisteriosHub() {
                 }} className="w-full text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold cursor-pointer" />
               </div>
               <input value={formData.image_url} onChange={e => setFormData({ ...formData, image_url: e.target.value })} placeholder="O ingresa la URL de la imagen directamente" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
+              <AiImageGenerator onImageGenerated={(url) => setFormData({...formData, image_url: url})} contextHint="ministry banner image" />
 
               <button onClick={handleSave} disabled={saving || !formData.name || !formData.href} className="w-full py-3.5 mt-4 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 outline-none transition-all">
                 {saving ? "Procesando..." : "Guardar Cambios"}

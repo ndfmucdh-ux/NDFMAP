@@ -10,6 +10,7 @@ import "react-quill/dist/quill.snow.css";
 import { motion, AnimatePresence } from "framer-motion";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
+import AiImageGenerator from "../components/AiImageGenerator";
 
 export default function Devocionales() {
   const { user } = useAuth();
@@ -657,7 +658,8 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                   setSaving(false);
                  }} className="mx-auto block text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold hover:file:bg-ndfm-gold/30 cursor-pointer" />
                  {formData.image_url && <img src={formData.image_url} alt="Portada" className="mt-4 h-32 rounded-xl object-cover mx-auto shadow-lg" />}
-              </div>
+                 <AiImageGenerator onImageGenerated={(url) => setFormData({...formData, image_url: url})} contextHint="devotional article cover, spiritual and warm" />
+                 </div>
 
               <input value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} placeholder="Título del Devocional *" className="w-full px-4 py-3.5 font-serif text-[18px] font-bold bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
               <input value={formData.subtitulo} onChange={e => setFormData({...formData, subtitulo: e.target.value})} placeholder="Subtítulo o pensamiento corto" className="w-full px-4 py-3 font-serif text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />

@@ -4,6 +4,7 @@ import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import { useState, useEffect } from "react";
 import { Newspaper, ChevronRight, Edit, Trash2, Plus, X, Globe, Zap, Image as ImageIcon, ArrowRight } from "lucide-react";
+import AiImageGenerator from "../components/AiImageGenerator";
 import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
 import PullToRefresh from "../components/PullToRefresh";
@@ -211,6 +212,7 @@ export default function Noticias() {
                   }} className="w-full text-[12px] text-white/70 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-[11px] file:font-sans file:font-bold file:bg-white/10 file:text-white hover:file:bg-white/20 cursor-pointer bg-black/40 border border-white/10 rounded-xl" />
                 </div>
                 {formData.image_url && <img src={formData.image_url} alt="Previa" className="mt-3 h-24 rounded-lg object-cover border border-white/10" />}
+                <AiImageGenerator onImageGenerated={(url) => setFormData({...formData, image_url: url})} contextHint="news article cover image" />
               </div>
               
               <button onClick={handleSave} disabled={saving || !formData.title} className="w-full py-4 mt-6 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] hover:bg-ndfm-gold-light disabled:opacity-40 transition-all shadow-gold flex justify-center items-center gap-2">

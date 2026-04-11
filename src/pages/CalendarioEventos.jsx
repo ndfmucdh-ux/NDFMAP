@@ -9,6 +9,7 @@ import { base44 } from "@/api/base44Client";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay, addMonths, subMonths, isSameDay, parseISO, isToday, compareAsc } from "date-fns";
 import { QrCode } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
+import AiImageGenerator from "../components/AiImageGenerator";
 
 const ES_MONTHS = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 const ES_MONTHS_SHORT = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
@@ -490,6 +491,7 @@ export default function CalendarioEventos() {
                 <label className="block font-sans text-[12px] text-white/50">Subir Imagen (reemplaza URL si se selecciona)</label>
                 <input type="file" accept="image/*" onChange={e => setSelectedImage(e.target.files[0])} className="w-full text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold hover:file:bg-ndfm-gold/30 cursor-pointer" />
               </div>
+              <AiImageGenerator onImageGenerated={(url) => setFormData({...formData, image_url: url})} contextHint="church event promotional image" />
 
               <div className="flex gap-3 pt-2">
                 <button onClick={() => setShowForm(false)} className="flex-1 py-3 rounded-full border border-white/15 font-sans font-bold text-[13px] text-white/55 hover:border-white/30 transition-all">Cancelar</button>

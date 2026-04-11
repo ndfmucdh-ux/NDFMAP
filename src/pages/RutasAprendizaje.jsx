@@ -5,6 +5,7 @@ import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
 import { BookOpen, Video, Target, CheckCircle, ChevronRight, Lock, Map, PlayCircle, Plus, Edit, Upload, Trash2, GripVertical, X, Save } from "lucide-react";
+import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { generateCertificate } from "@/utils/pdf";
@@ -325,6 +326,7 @@ export default function RutasAprendizaje() {
                     } catch(err) { alert("Error subiendo imagen"); }
                   }} />
                 </label>
+                <AiImageGenerator onImageGenerated={(url) => setFormRuta({...formRuta, image_url: url})} contextHint="learning path cover image, educational and spiritual" />
               </div>
             </div>
 

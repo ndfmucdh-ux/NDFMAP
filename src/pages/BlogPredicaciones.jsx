@@ -3,6 +3,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect, useRef } from "react";
 import { Play, Clock, Search, X, Plus, Trash2, QrCode, Edit, BellRing } from "lucide-react";
+import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import EditableHeader from "../components/EditableHeader";
@@ -325,6 +326,7 @@ export default function BlogPredicaciones() {
                 }} className="w-full text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold hover:file:bg-ndfm-gold/30 cursor-pointer" />
               </div>
               {formData.thumbnail && <img src={formData.thumbnail} alt="Miniatura" className="h-20 rounded-lg object-cover" />}
+              <AiImageGenerator onImageGenerated={(url) => setFormData({...formData, thumbnail: url})} contextHint="sermon/preaching thumbnail image" />
               
               <label className="flex items-center gap-2 cursor-pointer mt-4 group">
                 <div className={`w-5 h-5 rounded border ${formData.featured ? 'bg-ndfm-gold border-ndfm-gold' : 'border-white/30 group-hover:border-ndfm-gold'} flex items-center justify-center transition-colors`}>

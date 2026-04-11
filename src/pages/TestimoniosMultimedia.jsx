@@ -3,6 +3,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { Play, Plus, X, Trash2, Heart, MessageCircle, Send, CheckCircle, Video, Image as ImageIcon } from "lucide-react";
+import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -195,6 +196,8 @@ export default function TestimoniosMultimedia() {
                     setSaving(false);
                  }} className="w-full text-[12px] text-white/70 file:mr-3 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:bg-ndfm-gold/20 file:text-ndfm-gold hover:file:bg-ndfm-gold/30 cursor-pointer" />
               </div>
+
+              <AiImageGenerator onImageGenerated={(url) => setFormData({...formData, thumbnail: url})} contextHint="testimony video thumbnail" />
 
               <select value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-ndfm-surface border border-white/10 rounded-xl focus:border-ndfm-gold text-white">
                 <option value="General">General</option>
