@@ -2,10 +2,12 @@ import React, { useState, useEffect, useRef } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
+import MobileHeader from "../components/MobileHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import { Send, Hash, MessageCircle, Smile, User, Check, Trash2 } from "lucide-react";
 import { format } from "date-fns";
+import PullToRefresh from "../components/PullToRefresh";
 
 const CANALES = [
   { id: "General", name: "General", desc: "Chat abierto para toda la comunidad" },
@@ -127,11 +129,13 @@ export default function ChatComunitario() {
   return (
     <div className="bg-ndfm-dark min-h-screen flex flex-col">
       <Nav />
-      <div className="pt-24 pb-4 px-6 bg-ndfm-deeper border-b border-white/5 shrink-0">
-        <div className="max-w-[1200px] mx-auto">
-          <BackButton />
+      <MobileHeader title="Chat Comunitario" />
+      <PullToRefresh onRefresh={async () => { await loadMessages(); }} className="flex-1 flex flex-col w-full">
+        <div className="pt-24 pb-4 px-6 bg-ndfm-deeper border-b border-white/5 shrink-0 hidden lg:block">
+          <div className="max-w-[1200px] mx-auto">
+            <BackButton />
+          </div>
         </div>
-      </div>
       
       <div className="flex-1 max-w-[1200px] w-full mx-auto p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6 overflow-hidden">
         
@@ -259,6 +263,7 @@ export default function ChatComunitario() {
           </div>
         </div>
       </div>
+      </PullToRefresh>
     </div>
   );
 }

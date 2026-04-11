@@ -2,7 +2,9 @@ import React, { useState, useEffect, useRef } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
+import MobileHeader from "../components/MobileHeader";
 import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { motion, AnimatePresence } from "framer-motion";
@@ -241,8 +243,9 @@ export default function BibliaPage() {
           <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80" alt="Biblia" className="w-full h-full object-cover opacity-20 mix-blend-luminosity" />
           <div className="absolute inset-0 bg-gradient-to-b from-ndfm-dark/80 to-ndfm-dark" />
         </div>
+        <MobileHeader title="Biblia Interactiva" />
         <div className="relative z-10 max-w-[800px] mx-auto">
-          <div className="mb-6"><BackButton /></div>
+          <div className="mb-6 hidden lg:block"><BackButton /></div>
           <div className="flex items-center justify-center gap-4 mb-6">
             <span className="inline-flex items-center gap-2 bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/30 font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2.5 rounded-full backdrop-blur-sm">
               <BookOpen size={14} /> Las Escrituras del Padre
@@ -288,16 +291,16 @@ export default function BibliaPage() {
                 {/* Version Selector */}
                 <div className={`${bgCard} rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border transition-colors`}>
                   <label className="font-sans text-[11px] font-bold text-[#A6801C] uppercase tracking-wider mb-3 block">Traducción</label>
-                  <div className="relative">
-                    <select 
-                      value={version} 
-                      onChange={(e) => { setVersion(e.target.value); setVerses([]); }}
-                      className={`w-full appearance-none ${bgInput} font-serif font-bold text-[14px] px-4 py-3 rounded-xl focus:outline-none focus:border-[#A6801C] focus:ring-1 focus:ring-[#A6801C] transition-all cursor-pointer`}
-                    >
-                      {VERSIONS.map(v => <option key={v.id} value={v.id}>{v.name}</option>)}
-                    </select>
-                    <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#A6801C] pointer-events-none" />
-                  </div>
+                  <Select value={version} onValueChange={(val) => { setVersion(val); setVerses([]); }}>
+                    <SelectTrigger className={`w-full ${bgInput} font-serif font-bold text-[14px] px-4 py-6 rounded-xl border-none shadow-none`}>
+                      <SelectValue placeholder="Traducción" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {VERSIONS.map(v => (
+                        <SelectItem key={v.id} value={v.id}>{v.name}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
 
                 {/* Navigation (Book/Chapter/Verse) */}

@@ -1,8 +1,10 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
+import MobileHeader from "../components/MobileHeader";
 import { useAuth } from "@/lib/AuthContext";
-import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield, Camera, Edit2, Users, Plus, X, AlertTriangle, Bookmark, BookOpen, MapPin, Calendar as CalendarIcon, MessageSquare } from "lucide-react";
+import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield, Camera, Edit2, Users, Plus, X, AlertTriangle, Bookmark, BookOpen, MapPin, Calendar as CalendarIcon, MessageSquare, Trash2 } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
@@ -125,9 +127,12 @@ export default function PerfilPage() {
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center">
-        <div className="max-w-[680px] mx-auto">
+        <div className="max-w-[680px] mx-auto hidden lg:block">
           <BackButton />
-          <div className="mt-8">
+        </div>
+        <MobileHeader title="Mi Perfil" />
+        <div className="max-w-[680px] mx-auto">
+          <div className="mt-8 lg:mt-8 mt-4">
             <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">PERFIL</span>
             <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Mi Perfil</h1>
             <div className="w-8 h-0.5 bg-ndfm-gold mx-auto" />
@@ -346,9 +351,19 @@ export default function PerfilPage() {
                 </div>
               </div>
 
-              <div className="flex justify-center pt-8">
-                <button onClick={() => logout()} className="flex items-center gap-2 text-white/50 hover:text-red-400 font-sans text-[13px] font-bold bg-white/5 px-8 py-3 rounded-full hover:bg-white/10 transition-colors">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
+                <button onClick={() => logout()} className="flex items-center gap-2 text-white/50 hover:text-white font-sans text-[13px] font-bold bg-white/5 px-8 py-3 rounded-full hover:bg-white/10 transition-colors w-full sm:w-auto">
                   <LogOut size={15} /> Cerrar sesión segura
+                </button>
+                <button onClick={() => {
+                  if(confirm("¿Estás seguro de que deseas eliminar tu cuenta permanentemente? Esta acción es irreversible y perderás todos tus datos.")) {
+                    base44.functions.invoke("deleteMyAccount", {}).then(() => {
+                      alert("Cuenta eliminada correctamente.");
+                      logout();
+                    }).catch(() => alert("Error al eliminar la cuenta."));
+                  }
+                }} className="flex items-center justify-center gap-2 text-red-400 hover:text-red-300 font-sans text-[13px] font-bold bg-red-500/10 px-8 py-3 rounded-full hover:bg-red-500/20 transition-colors w-full sm:w-auto mt-2 sm:mt-0">
+                  <Trash2 size={15} /> Eliminar Cuenta
                 </button>
               </div>
 
@@ -373,12 +388,16 @@ export default function PerfilPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block font-sans text-[11px] text-white/50 mb-2">Disponibilidad</label>
-                  <select value={talentoForm.availability} onChange={e => setTalentoForm({...talentoForm, availability: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
-                    <option value="">Selecciona...</option>
-                    <option value="Domingos">Solo Domingos</option>
-                    <option value="Entre Semana">Entre Semana</option>
-                    <option value="Flexible">Flexible</option>
-                  </select>
+                  <Select value={talentoForm.availability} onValueChange={val => setTalentoForm({...talentoForm, availability: val})}>
+                    <SelectTrigger className="w-full px-4 py-6 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] shadow-none">
+                      <SelectValue placeholder="Selecciona..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Domingos">Solo Domingos</SelectItem>
+                      <SelectItem value="Entre Semana">Entre Semana</SelectItem>
+                      <SelectItem value="Flexible">Flexible</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
                 <div>
                   <label className="block font-sans text-[11px] text-white/50 mb-2">Teléfono de contacto</label>

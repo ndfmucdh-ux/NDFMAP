@@ -1,9 +1,11 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
+import MobileHeader from "../components/MobileHeader";
 import { useState, useEffect } from "react";
 import { Newspaper, ChevronRight, Edit, Trash2, Plus, X, Globe, Zap, Image as ImageIcon, ArrowRight } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
+import PullToRefresh from "../components/PullToRefresh";
 import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
 
@@ -55,14 +57,18 @@ export default function Noticias() {
   return (
     <div className="bg-ndfm-dark min-h-screen font-serif text-white">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+      <PullToRefresh onRefresh={async () => { loadData(); }}>
+        <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
         <div className="absolute inset-0">
           <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-20 mix-blend-luminosity" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/80 to-ndfm-dark" />
         </div>
-        <div className="relative z-10 max-w-[680px] mx-auto">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block">
           <BackButton />
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-8">
+        </div>
+        <MobileHeader title="Noticias" />
+        <div className="relative z-10 max-w-[680px] mx-auto">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-8 lg:mt-8 mt-4">
             <span className="inline-flex items-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full mb-5 shadow-lg backdrop-blur">
               <Globe size={14} /> ACTUALIDAD
             </span>
@@ -165,6 +171,7 @@ export default function Noticias() {
         )}
       </div>
 
+      </PullToRefresh>
       {showForm && (
         <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setShowForm(false)}>
           <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[600px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>

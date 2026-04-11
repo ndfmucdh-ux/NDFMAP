@@ -43,6 +43,12 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    overscroll-behavior: none;
+  }
+
+  button, a, nav, svg {
+    user-select: none;
+    -webkit-user-select: none;
   }
 }
 

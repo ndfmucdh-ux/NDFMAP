@@ -1,13 +1,16 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
+import MobileHeader from "../components/MobileHeader";
 import { useState, useEffect } from "react";
 import { Send, Heart, Users, Flame, BookOpen, HandHeart, Sparkles, Bell, CheckCircle2 } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/lib/AuthContext";
+import PullToRefresh from "../components/PullToRefresh";
 
 const CATEGORIAS = ["Sanidad", "Familia", "Trabajo", "Fe", "Finanzas", "Otros"];
 
@@ -81,7 +84,8 @@ export default function SistemaOracion() {
   return (
     <div className="bg-ndfm-dark min-h-screen overflow-hidden">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-32 pt-40 px-6 text-center overflow-hidden">
+      <PullToRefresh onRefresh={async () => { const d = await base44.entities.PeticionOracion.list("-created_date", 50); setPeticiones(d); }} className="w-full">
+        <div className="relative bg-ndfm-deeper py-32 pt-40 px-6 text-center overflow-hidden">
         <div className="absolute inset-0">
           <motion.img 
             initial={{ scale: 1.1 }} animate={{ scale: 1 }} transition={{ duration: 1.5 }}
@@ -91,8 +95,9 @@ export default function SistemaOracion() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-ndfm-dark/80 via-ndfm-dark/60 to-ndfm-dark" />
         </div>
+        <MobileHeader title="Muro de Oración" />
         <div className="relative z-10 max-w-[800px] mx-auto">
-          <div className="mb-6"><BackButton /></div>
+          <div className="mb-6 hidden lg:block"><BackButton /></div>
           <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }}>
             <span className="inline-flex items-center gap-2 bg-ndfm-gold/10 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2.5 rounded-full mb-6 backdrop-blur-md">
               <Flame size={14} /> MINISTERIO DE INTERCESIÓN
@@ -125,11 +130,14 @@ export default function SistemaOracion() {
               
               <div className="space-y-5 relative z-10">
                 <input value={form.nombre} onChange={e => setForm({...form, nombre: e.target.value})} placeholder="Tu nombre (Opcional)" className="w-full px-5 py-4 font-serif text-[15px] text-white bg-black/30 border border-white/10 rounded-2xl focus:outline-none focus:border-ndfm-gold transition-all placeholder:text-white/30" />
-                <div className="relative">
-                  <select value={form.categoria} onChange={e => setForm({...form, categoria: e.target.value})} className="w-full px-5 py-4 font-sans text-[14px] text-white bg-black/30 border border-white/10 rounded-2xl focus:outline-none focus:border-ndfm-gold transition-all appearance-none cursor-pointer">
-                    {CATEGORIAS.map(c => <option key={c} value={c} className="bg-ndfm-dark text-white">{c}</option>)}
-                  </select>
-                </div>
+                <Select value={form.categoria} onValueChange={val => setForm({...form, categoria: val})}>
+                  <SelectTrigger className="w-full px-5 py-7 font-sans text-[14px] text-white bg-black/30 border border-white/10 rounded-2xl shadow-none">
+                    <SelectValue placeholder="Categoría" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {CATEGORIAS.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                  </SelectContent>
+                </Select>
                 <textarea value={form.texto} onChange={e => setForm({...form, texto: e.target.value})} placeholder="Detalla tu petición de oración. Nuestro equipo estará orando por ti..." rows={4} className="w-full px-5 py-4 font-serif text-[15px] text-white bg-black/30 border border-white/10 rounded-2xl focus:outline-none focus:border-ndfm-gold transition-all resize-none placeholder:text-white/30" />
                 
                 <label className="flex items-center gap-3 cursor-pointer bg-white/5 p-4 rounded-xl hover:bg-white/10 transition-colors border border-white/5">
@@ -247,6 +255,7 @@ export default function SistemaOracion() {
           
         </div>
       </div>
+      </PullToRefresh>
       <Footer />
     </div>
   );
