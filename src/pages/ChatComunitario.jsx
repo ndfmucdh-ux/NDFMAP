@@ -130,7 +130,7 @@ export default function ChatComunitario() {
   return (
     <div className="bg-ndfm-dark min-h-screen flex flex-col">
       <Nav />
-      <div className="lg:hidden" style={{ height: 'calc(56px + env(safe-area-inset-top))' }} />
+      <div className="hidden lg:block" style={{ height: 'calc(72px + env(safe-area-inset-top))' }} />
       
         <div className="relative bg-ndfm-deeper py-10 lg:py-28 pt-[calc(72px+env(safe-area-inset-top)+1rem)] lg:pt-36 px-6 text-center overflow-hidden shrink-0 hidden lg:block">
           <EditableHeader 

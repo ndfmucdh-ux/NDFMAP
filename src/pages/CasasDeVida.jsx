@@ -217,8 +217,9 @@ export default function CasasDeVida() {
             <div className="sticky top-0 bg-ndfm-dark z-10 pb-2 flex items-center justify-between">
               <h3 className="font-serif font-bold text-white text-[20px]">Directorio de Casas</h3>
               <div className="flex items-center gap-2">
-                <Link to="/clases-discipulado" className="bg-gradient-to-r from-ndfm-gold to-ndfm-gold-light text-ndfm-dark px-6 py-3 rounded-full font-sans font-bold text-[13px] transition-all shadow-gold hover:shadow-gold-lg hover:scale-[1.03] active:scale-[0.97] flex items-center gap-2 border-0">
-                  <BookOpen size={14}/> Clases Semanales
+                <Link to="/clases-discipulado" className="bg-gradient-to-r from-ndfm-gold via-ndfm-gold-light to-ndfm-gold text-ndfm-dark px-8 py-4 rounded-2xl font-sans font-black text-[15px] tracking-wide transition-all shadow-[0_8px_32px_rgba(209,171,92,0.5)] hover:shadow-[0_12px_40px_rgba(209,171,92,0.65)] hover:scale-[1.05] active:scale-[0.97] flex items-center gap-3 border-2 border-ndfm-gold-light/50 relative overflow-hidden group">
+                  <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+                  <BookOpen size={18} className="relative z-10"/> <span className="relative z-10">📚 Clases Semanales</span>
                 </Link>
                 {isLeader && (
                   <button onClick={() => setShowAdminForm(true)} className="bg-white/10 hover:bg-ndfm-gold hover:text-ndfm-dark text-white px-4 py-2 rounded-full font-sans font-bold text-[11px] transition-colors shadow-lg">

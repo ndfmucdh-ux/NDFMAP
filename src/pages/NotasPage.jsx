@@ -131,7 +131,7 @@ export default function NotasPage() {
                 .ql-editor blockquote { border-left: 3px solid #D1AB5C; padding-left: 20px; font-style: italic; color: rgba(255,255,255,0.6); background: rgba(209,171,92,0.05); border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 16px 0; }
                 .ql-editor img { border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); max-width: 100%; margin: 16px 0; }
               `}} />
-              <ReactQuill theme="snow" value={texto} onChange={setTexto} placeholder="Plasma aquí la Palabra de Dios y tus reflexiones..." modules={modules} formats={formats} className="h-full flex flex-col" />
+              <ReactQuill theme="snow" value={texto} onChange={setTexto} placeholder="Plasma aquí la Palabra del Padre y tus reflexiones..." modules={modules} formats={formats} className="h-full flex flex-col" />
             </div>
             <div className="flex justify-end pt-6 mt-auto border-t border-white/5">
               <button onClick={guardar} disabled={!titulo && (!texto || texto === '<p><br></p>')} className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-10 py-3.5 rounded-full shadow-[0_4px_20px_rgba(209,171,92,0.3)] hover:bg-ndfm-gold-light transition-all disabled:opacity-30 disabled:shadow-none">

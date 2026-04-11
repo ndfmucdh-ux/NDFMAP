@@ -48,20 +48,22 @@ export default function Home() {
           .identity-card { margin-top: 10px; }
         }
       `}</style>
-      <BibleTile />
-      <DailyDevotionalWidget />
-      <QuickAccessSection />
-      <SermonGrid />
-      <IdentitySection />
-      <PlanVisitSection />
-      <EventsSection />
-      <StepsSection />
-      <MinistryGrid />
-      <LivestreamSection />
-      <ScriptureSection />
-      <GivingSection />
-      <TestimonialsSection />
-      <PrayerConnect />
+      <div className="home-sections">
+        <BibleTile />
+        <DailyDevotionalWidget />
+        <QuickAccessSection />
+        <SermonGrid />
+        <IdentitySection />
+        <PlanVisitSection />
+        <EventsSection />
+        <StepsSection />
+        <MinistryGrid />
+        <LivestreamSection />
+        <ScriptureSection />
+        <GivingSection />
+        <TestimonialsSection />
+        <PrayerConnect />
+      </div>
       <Footer />
     </div>
   );

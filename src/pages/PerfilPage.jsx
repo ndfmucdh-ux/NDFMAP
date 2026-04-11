@@ -3,7 +3,9 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import { useAuth } from "@/lib/AuthContext";
-import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield, Camera, Edit2, Users, Plus, X, AlertTriangle, Bookmark, BookOpen, MapPin, Calendar as CalendarIcon, MessageSquare, Trash2, Download } from "lucide-react";
+import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield, Camera, Edit2, Users, Plus, X, AlertTriangle, Bookmark, BookOpen, MapPin, Calendar as CalendarIcon, MessageSquare, Trash2, Download, Trophy } from "lucide-react";
+import UserBadgesDisplay from "../components/UserBadgesDisplay";
+import GrowthRanking from "../components/GrowthRanking";
 import { generateCertificate } from "@/utils/pdf";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { base44 } from "@/api/base44Client";
@@ -336,6 +338,17 @@ export default function PerfilPage() {
                     ))}
                   </div>
                 )}
+              </div>
+
+              {/* Badges Display */}
+              {user && <UserBadgesDisplay userEmail={user.email} />}
+
+              {/* Growth Ranking */}
+              <div className="bg-black/20 border border-white/5 rounded-3xl p-6">
+                <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2 text-white">
+                  <Trophy size={18} className="text-ndfm-gold" /> Ranking de Crecimiento
+                </h3>
+                <GrowthRanking compact />
               </div>
 
               {/* Conexión por Intereses */}
