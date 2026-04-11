@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import { Shield, LayoutDashboard, Users, ShieldCheck, Award, Heart, ArrowLeft, Home } from "lucide-react";
+import { Shield, LayoutDashboard, Users, ShieldCheck, Award, Heart, ArrowLeft, Home, Send } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import AdminSidebar from "../components/admin/AdminSidebar";
 import AdminStatsGrid from "../components/admin/AdminStatsGrid";
@@ -11,6 +11,7 @@ import UserManagement from "../components/admin/UserManagement";
 import ModerationPanel from "../components/admin/ModerationPanel";
 import BadgeManager from "../components/admin/BadgeManager";
 import LeaderHealthDashboard from "../components/admin/LeaderHealthDashboard";
+import TelegramPanel from "../components/admin/TelegramPanel";
 
 export default function AdminCentro() {
   const { user } = useAuth();
@@ -85,6 +86,8 @@ export default function AdminCentro() {
         return <BadgeManager />;
       case "mentoria":
         return <LeaderHealthDashboard />;
+      case "telegram":
+        return <TelegramPanel />;
       default:
         return (
           <div className="space-y-8">
@@ -106,6 +109,7 @@ export default function AdminCentro() {
     { key: "moderacion", label: "Moderación", icon: ShieldCheck, color: "from-purple-500 to-violet-600" },
     { key: "badges", label: "Badges", icon: Award, color: "from-emerald-500 to-teal-600" },
     { key: "mentoria", label: "Mentoría", icon: Heart, color: "from-pink-500 to-rose-600" },
+    { key: "telegram", label: "Telegram", icon: Send, color: "from-sky-500 to-blue-600" },
   ];
 
   return (

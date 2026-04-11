@@ -18,8 +18,12 @@ import MobileSideIcons from "../components/MobileSideIcons";
 import HomeNavigationTiles from "../components/HomeNavigationTiles";
 import LeaderboardSection from "../components/LeaderboardSection";
 import PlanesHighlightTile from "../components/PlanesHighlightTile";
-import { BookOpen } from "lucide-react";
+import HomeEditMode from "../components/HomeEditMode";
+import { BookOpen, Edit3 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
 
 function BibleTile() {
   const navigate = useNavigate();
@@ -42,7 +46,51 @@ function BibleTile() {
   );
 }
 
+const SECTION_MAP = {
+  bible: BibleTile,
+  devotional: DailyDevotionalWidget,
+  plans: PlanesHighlightTile,
+  navtiles: HomeNavigationTiles,
+  quickaccess: QuickAccessSection,
+  sermons: SermonGrid,
+  identity: IdentitySection,
+  leaderboard: LeaderboardSection,
+  visit: PlanVisitSection,
+  events: EventsSection,
+  steps: StepsSection,
+  ministry: MinistryGrid,
+  livestream: LivestreamSection,
+  scripture: ScriptureSection,
+  giving: GivingSection,
+  testimonials: TestimonialsSection,
+  prayer: PrayerConnect,
+};
+
+const DEFAULT_ORDER = ["bible","devotional","plans","navtiles","quickaccess","sermons","identity","leaderboard","visit","events","steps","ministry","livestream","scripture","giving","testimonials","prayer"];
+
 export default function Home() {
+  const { user } = useAuth();
+  const [editMode, setEditMode] = useState(false);
+  const [sectionOrder, setSectionOrder] = useState(DEFAULT_ORDER);
+
+  useEffect(() => {
+    if (user) {
+      base44.auth.me().then(me => {
+        if (me.home_sections && Array.isArray(me.home_sections)) {
+          setSectionOrder(me.home_sections);
+        }
+      }).catch(() => {});
+    }
+  }, [user]);
+
+  const handleSaveSections = async (newOrder) => {
+    setSectionOrder(newOrder);
+    if (user) {
+      await base44.auth.updateMe({ home_sections: newOrder });
+    }
+    setEditMode(false);
+  };
+
   return (
     <div className="bg-ndfm-dark overflow-x-hidden">
       <Nav />
@@ -53,25 +101,27 @@ export default function Home() {
         }
       `}</style>
       <MobileSideIcons />
+
+      {/* Edit Button */}
+      {user && (
+        <div className="flex justify-center -mb-2 mt-4">
+          <button onClick={() => setEditMode(true)}
+            className="flex items-center gap-2 px-5 py-2 rounded-full bg-white/5 border border-white/10 hover:border-ndfm-gold/40 text-white/50 hover:text-ndfm-gold font-sans text-[11px] font-bold transition-all">
+            <Edit3 size={13} /> Personalizar Inicio
+          </button>
+        </div>
+      )}
+
       <div className="home-sections">
-        <BibleTile />
-        <DailyDevotionalWidget />
-        <PlanesHighlightTile />
-        <HomeNavigationTiles />
-        <QuickAccessSection />
-        <SermonGrid />
-        <IdentitySection />
-        <LeaderboardSection />
-        <PlanVisitSection />
-        <EventsSection />
-        <StepsSection />
-        <MinistryGrid />
-        <LivestreamSection />
-        <ScriptureSection />
-        <GivingSection />
-        <TestimonialsSection />
-        <PrayerConnect />
+        {sectionOrder.map(id => {
+          const Component = SECTION_MAP[id];
+          if (!Component) return null;
+          return <Component key={id} />;
+        })}
       </div>
+
+      {editMode && <HomeEditMode sections={sectionOrder} onSave={handleSaveSections} onClose={() => setEditMode(false)} />}
+
       <Footer />
     </div>
   );

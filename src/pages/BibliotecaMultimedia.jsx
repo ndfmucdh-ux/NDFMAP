@@ -4,7 +4,8 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
-import { Play, Heart, Bookmark, Filter, BookOpen, Music, Video, Star, Search, X, Edit, Trash2 } from "lucide-react";
+import { Play, Heart, Bookmark, Download, Filter, BookOpen, Music, Video, Star, Search, X, Edit, Trash2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -21,6 +22,7 @@ export default function BibliotecaMultimedia() {
   
   const [activeVideo, setActiveVideo] = useState(null);
   const [videoProgress, setVideoProgress] = useState(0);
+  const navigate = useNavigate();
 
   // Admin
   const [showAdmin, setShowAdmin] = useState(false);
@@ -161,6 +163,9 @@ export default function BibliotecaMultimedia() {
               <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
               <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar..." className="w-full pl-9 pr-4 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
             </div>
+            <button onClick={() => navigate('/mis-descargas')} className="bg-ndfm-gold/10 hover:bg-ndfm-gold/20 text-ndfm-gold px-4 py-2.5 rounded-xl font-bold text-[12px] transition-colors flex items-center gap-2 border border-ndfm-gold/20">
+              <Download size={14} /> Mis Descargas
+            </button>
             {isAdmin && (
               <button onClick={() => setShowAdmin(true)} className="bg-white/10 hover:bg-white/20 text-white px-4 py-2.5 rounded-xl font-bold text-[13px] transition-colors">
                 Admin
@@ -216,9 +221,14 @@ export default function BibliotecaMultimedia() {
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <div className="w-14 h-14 bg-ndfm-gold rounded-full flex items-center justify-center shadow-gold"><Play size={24} className="text-ndfm-dark ml-1" /></div>
                   </div>
-                  <button onClick={(e) => handleToggleFavorite(e, m)} className="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/50 backdrop-blur border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors z-10">
-                    <Heart size={14} className={isFav ? "fill-ndfm-gold text-ndfm-gold" : "text-white"} />
-                  </button>
+                  <div className="absolute top-4 right-4 flex gap-2 z-10">
+                    <button onClick={(e) => handleToggleFavorite(e, m)} className="w-8 h-8 rounded-full bg-black/50 backdrop-blur border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors">
+                      <Heart size={14} className={isFav ? "fill-ndfm-gold text-ndfm-gold" : "text-white"} />
+                    </button>
+                    <button onClick={(e) => { e.stopPropagation(); const saved = JSON.parse(localStorage.getItem('ndfm_downloads') || '[]'); if (saved.find(s => s.id === m.id)) { alert('Ya está guardado'); return; } saved.push({ id: m.id, title: m.title, type: m.type, category: m.category, thumbnail: m.thumbnail, video_url: m.video_url, saved_date: new Date().toLocaleDateString() }); localStorage.setItem('ndfm_downloads', JSON.stringify(saved)); alert('Guardado para offline ✓'); }} className="w-8 h-8 rounded-full bg-black/50 backdrop-blur border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors">
+                      <Download size={14} className="text-white" />
+                    </button>
+                  </div>
                   <div className="absolute top-4 left-4 bg-ndfm-dark/80 backdrop-blur px-3 py-1 rounded-md text-white font-sans text-[10px] font-bold uppercase tracking-wider border border-white/10">
                     {m.type}
                   </div>
