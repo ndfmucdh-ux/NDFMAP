@@ -14,8 +14,8 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Message is required' }, { status: 400 });
     }
 
-    const botToken = Deno.env.get("TELEGRAM_BOT_TOKEN");
-    const chatId = Deno.env.get("TELEGRAM_CHAT_ID");
+    const botToken = (Deno.env.get("TELEGRAM_BOT_TOKEN") || "").trim();
+    const chatId = (Deno.env.get("TELEGRAM_CHAT_ID") || "").trim();
 
     if (!botToken || !chatId) {
       return Response.json({ error: 'Telegram credentials not configured' }, { status: 500 });
