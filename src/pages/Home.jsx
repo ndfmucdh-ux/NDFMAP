@@ -42,6 +42,11 @@ export default function Home() {
     <div className="bg-ndfm-dark overflow-x-hidden">
       <Nav />
       <Hero />
+      <style>{`
+        @media (max-width: 1024px) {
+          .identity-card { margin-top: 10px; }
+        }
+      `}</style>
       <BibleTile />
       <QuickAccessSection />
       <SermonGrid />

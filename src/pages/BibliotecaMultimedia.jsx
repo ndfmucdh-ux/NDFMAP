@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { Play, Heart, Bookmark, Filter, BookOpen, Music, Video, Star, Search, X } from "lucide-react";
+import { Play, Heart, Bookmark, Filter, BookOpen, Music, Video, Star, Search, X, Edit, Trash2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -44,11 +44,35 @@ export default function BibliotecaMultimedia() {
   const handleSaveMedia = async () => {
     if (!form.title || !form.video_url) return;
     try {
-      await base44.entities.BibliotecaMedia.create(form);
+      if (form.id) {
+        await base44.entities.BibliotecaMedia.update(form.id, form);
+      } else {
+        await base44.entities.BibliotecaMedia.create(form);
+      }
       setShowAdmin(false);
-      setForm({ title: "", type: "predicacion", category: "General", ministry: "General", video_url: "", thumbnail: "", description: "" });
+      setForm({ id: undefined, title: "", type: "predicacion", category: "General", ministry: "General", video_url: "", thumbnail: "", description: "" });
       loadData();
     } catch(e) {}
+  };
+
+  const handleEdit = (m) => {
+    setForm({
+      id: m.id,
+      title: m.title || "",
+      type: m.type || "predicacion",
+      category: m.category || "General",
+      ministry: m.ministry || "General",
+      video_url: m.video_url || "",
+      thumbnail: m.thumbnail || "",
+      description: m.description || ""
+    });
+    setShowAdmin(true);
+  };
+
+  const handleDelete = async (id) => {
+    if(!confirm("¿Eliminar este contenido?")) return;
+    await base44.entities.BibliotecaMedia.delete(id);
+    loadData();
   };
 
   const handleToggleFavorite = async (e, m) => {
@@ -193,6 +217,17 @@ export default function BibliotecaMultimedia() {
                   <div className="absolute top-4 left-4 bg-ndfm-dark/80 backdrop-blur px-3 py-1 rounded-md text-white font-sans text-[10px] font-bold uppercase tracking-wider border border-white/10">
                     {m.type}
                   </div>
+                  
+                  {isAdmin && (
+                    <div className="absolute top-14 right-4 flex flex-col gap-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <button onClick={(e) => { e.stopPropagation(); handleEdit(m); }} className="w-8 h-8 rounded-full bg-white/80 backdrop-blur border border-white/10 flex items-center justify-center hover:bg-white text-ndfm-dark transition-colors">
+                        <Edit size={14} />
+                      </button>
+                      <button onClick={(e) => { e.stopPropagation(); handleDelete(m.id); }} className="w-8 h-8 rounded-full bg-red-500/80 backdrop-blur border border-white/10 flex items-center justify-center hover:bg-red-500 text-white transition-colors">
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  )}
                 </div>
                 <div className="p-5">
                   <div className="flex items-center gap-2 mb-2">
@@ -235,6 +270,7 @@ export default function BibliotecaMultimedia() {
               <button onClick={() => setShowAdmin(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button>
             </div>
             <div className="space-y-4">
+              <p className="font-sans text-[11px] text-white/50 mb-2 -mt-2">Sube archivos directamente o pega enlaces externos de Google Drive, YouTube, Vimeo, etc.</p>
               <input value={form.title} onChange={e => setForm({...form, title: e.target.value})} placeholder="Título *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-serif focus:border-ndfm-gold outline-none" />
               
               <div className="grid grid-cols-2 gap-3">
@@ -266,7 +302,7 @@ export default function BibliotecaMultimedia() {
               <textarea value={form.description} onChange={e => setForm({...form, description: e.target.value})} placeholder="Descripción breve" rows={3} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold resize-none outline-none" />
 
               <button onClick={handleSaveMedia} disabled={!form.title || !form.video_url} className="w-full py-3.5 mt-2 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 outline-none">
-                Publicar Contenido
+                {form.id ? "Guardar Cambios" : "Publicar Contenido"}
               </button>
             </div>
           </div>

@@ -1,40 +1,104 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
+import { motion } from "framer-motion";
+import { Shield, Target, Users, ArrowRight, CheckCircle2, Flame } from "lucide-react";
+import { useState } from "react";
+import { base44 } from "@/api/base44Client";
 
 export default function HijosDelRey() {
+  const [form, setForm] = useState({ name: "", email: "", phone: "" });
+  const [sent, setSent] = useState(false);
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    if (!form.name || !form.email) return;
+    try {
+      setSent(true);
+      base44.integrations.Core.SendEmail({
+        to: form.email,
+        subject: "¡Bienvenido a Hijos del Rey!",
+        body: `Hola ${form.name},\n\nNos alegra que quieras conectarte con nuestra comunidad de hombres, Hijos del Rey.\nPronto te enviaremos la información de nuestras reuniones, desayunos y grupos de crecimiento.\n\nEs tiempo de levantarse, tomar tu lugar y liderar con el carácter de Cristo.\n\n¡Un fuerte abrazo!`
+      }).catch(console.error);
+    } catch(err) {
+      console.error(err);
+    }
+  };
+
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
         <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-20" />
-          <div className="absolute inset-0 bg-[rgba(15,13,11,0.7)]" />
+          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-40 mix-blend-luminosity" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/80 to-ndfm-dark" />
         </div>
         <div className="relative z-10 max-w-[680px] mx-auto">
           <BackButton />
-          <div className="mt-8">
-            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">HOMBRES</span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,60px)" }}>Hijos del Rey</h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Hombres formados en la paternidad de Dios, llamados a liderar con integridad y fe.</p>
-          </div>
+          <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }} className="mt-8">
+            <span className="inline-flex items-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full mb-5 shadow-lg backdrop-blur">
+              <Shield size={14} /> MINISTERIO DE HOMBRES
+            </span>
+            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(40px,7vw,72px)", lineHeight: 1 }}>Hijos del Rey</h1>
+            <div className="w-12 h-1 bg-ndfm-gold mx-auto mb-6 rounded-full" />
+            <p className="font-serif text-white/70 text-[18px] md:text-[20px] leading-relaxed">Hombres de integridad, formados para ser sacerdotes, líderes y constructores del Reino.</p>
+          </motion.div>
         </div>
       </div>
-      <div className="py-16 px-6 lg:px-20 max-w-[900px] mx-auto">
-        <div className="grid md:grid-cols-2 gap-6 mb-12">
-          {["Identidad de Hijo", "Paternidad", "Liderazgo", "Fraternidad"].map(t => (
-            <div key={t} className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl p-6">
-              <h3 className="font-serif font-bold text-ndfm-gold text-[16px]">{t}</h3>
-            </div>
-          ))}
-        </div>
-        <div className="text-center bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl p-8">
-          <h3 className="font-serif font-bold text-white text-[22px] mb-3">¿Quieres ser parte?</h3>
-          <p className="font-serif text-white/60 text-[15px] mb-6">Contáctanos para saber cuándo es el próximo encuentro de Hijos del Rey.</p>
-          <a href="/onboarding" className="inline-flex bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-8 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-            Conectarme →
-          </a>
+
+      <div className="py-20 px-6 lg:px-20 max-w-[1200px] mx-auto relative z-20 -mt-10">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          
+          <motion.div initial={{ x: -20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.4 }} className="space-y-6">
+            {[
+              { icon: Target, title: "Liderazgo y Sacerdocio", desc: "Asumimos nuestro rol como líderes espirituales, proveyendo, protegiendo y guiando a nuestras familias." },
+              { icon: Flame, title: "Fuerza y Carácter", desc: "Forjamos un carácter inquebrantable basado en la Palabra, rindiendo cuentas unos a otros (accountability)." },
+              { icon: Users, title: "Hermandad Sólida", desc: "Creamos vínculos fuertes entre hombres a través de retiros, desayunos de oración y grupos de estudio." }
+            ].map((item, i) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl p-6 flex gap-6 items-center group hover:border-[rgba(209,171,92,0.4)] hover:shadow-xl transition-all">
+                  <div className="w-16 h-16 rounded-2xl bg-ndfm-gold/10 border border-ndfm-gold/20 flex items-center justify-center shrink-0 group-hover:bg-ndfm-gold group-hover:text-ndfm-dark transition-colors shadow-inner">
+                    <Icon size={28} className="text-ndfm-gold group-hover:text-ndfm-dark" />
+                  </div>
+                  <div>
+                    <h3 className="font-serif font-bold text-white text-[20px] mb-1 group-hover:text-ndfm-gold transition-colors">{item.title}</h3>
+                    <p className="font-sans text-white/50 text-[14px] leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </motion.div>
+
+          <motion.div initial={{ x: 20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.5 }} className="bg-gradient-to-br from-[#1A1714] to-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-[2.5rem] p-10 shadow-[0_20px_50px_rgba(0,0,0,0.4)] relative overflow-hidden flex flex-col justify-center">
+            <div className="absolute -top-10 -right-10 w-40 h-40 bg-ndfm-gold/20 rounded-full blur-3xl" />
+            
+            {sent ? (
+              <div className="text-center py-10 relative z-10">
+                <CheckCircle2 size={72} className="text-green-400 mx-auto mb-6" />
+                <h3 className="font-serif font-bold text-white text-[28px] mb-2">¡Nos Vemos Pronto!</h3>
+                <p className="font-sans text-white/60 text-[16px]">Revisa tu correo. Te avisaremos sobre nuestra próxima reunión de hombres.</p>
+              </div>
+            ) : (
+              <div className="relative z-10">
+                <h3 className="font-serif font-black text-white text-[32px] mb-2">Conéctate al Grupo</h3>
+                <p className="font-sans text-white/50 text-[15px] mb-8">El hierro se afila con el hierro. Ingresa tus datos para recibir invitaciones a desayunos, retiros y grupos de hombres.</p>
+                
+                <form onSubmit={handleRegister} className="space-y-4">
+                  <input required value={form.name} onChange={e=>setForm({...form, name: e.target.value})} placeholder="Tu Nombre y Apellido" className="w-full px-5 py-4 bg-black/40 border border-white/10 rounded-2xl text-white text-[15px] focus:outline-none focus:border-ndfm-gold transition-colors" />
+                  
+                  <div className="grid grid-cols-2 gap-4">
+                    <input type="email" required value={form.email} onChange={e=>setForm({...form, email: e.target.value})} placeholder="Correo Electrónico" className="w-full px-5 py-4 bg-black/40 border border-white/10 rounded-2xl text-white text-[15px] focus:outline-none focus:border-ndfm-gold transition-colors" />
+                    <input required value={form.phone} onChange={e=>setForm({...form, phone: e.target.value})} placeholder="Teléfono / WhatsApp" className="w-full px-5 py-4 bg-black/40 border border-white/10 rounded-2xl text-white text-[15px] focus:outline-none focus:border-ndfm-gold transition-colors" />
+                  </div>
+                  
+                  <button type="submit" className="w-full flex items-center justify-center gap-3 bg-ndfm-gold hover:bg-ndfm-gold-light text-ndfm-dark font-sans font-black text-[16px] uppercase tracking-wider py-4 rounded-2xl shadow-[0_10px_30px_rgba(209,171,92,0.3)] hover:-translate-y-1 transition-all mt-4">
+                    Unirme a Hijos del Rey <ArrowRight size={18} />
+                  </button>
+                </form>
+              </div>
+            )}
+          </motion.div>
         </div>
       </div>
       <Footer />

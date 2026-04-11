@@ -237,9 +237,9 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
               reflexion: { type: "string", description: "Formato HTML rico." },
               aplicacion: { type: "string", description: "HTML rico con 'Action Points'." },
               categoria: { type: "string", description: "Elige entre: General, Fe, Esperanza, Liderazgo, Matrimonios, Jóvenes, Propósito, Sanidad" },
-              prompt_imagen: { type: "string" }
+              prompt_imagen: { type: "string", description: "Prompt for a highly detailed, photorealistic real-life photo or high-quality 3D render representing the devotional. NO abstract blurs. Must be visually striking and professional." }
             },
-            required: ["title", "reflexion", "categoria"]
+            required: ["title", "reflexion", "categoria", "prompt_imagen"]
           }
         });
 
