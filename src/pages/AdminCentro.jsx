@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import { Shield, LayoutDashboard, Users, ShieldCheck, Award, Heart } from "lucide-react";
+import { Shield, LayoutDashboard, Users, ShieldCheck, Award, Heart, ArrowLeft, Home } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import AdminSidebar from "../components/admin/AdminSidebar";
 import AdminStatsGrid from "../components/admin/AdminStatsGrid";
@@ -123,6 +123,14 @@ export default function AdminCentro() {
             <div className="absolute inset-0 bg-gradient-to-b from-ndfm-dark/60 to-ndfm-dark" />
           </div>
           <div className="relative z-10 px-6 pt-6 pb-4" style={{ paddingTop: "calc(env(safe-area-inset-top) + 16px)" }}>
+            <div className="flex items-center gap-3 mb-3 lg:hidden">
+              <button onClick={() => navigate(-1)} className="w-9 h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white/70 hover:text-ndfm-gold transition-colors">
+                <ArrowLeft size={16} />
+              </button>
+              <button onClick={() => navigate("/")} className="w-9 h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white/70 hover:text-ndfm-gold transition-colors">
+                <Home size={16} />
+              </button>
+            </div>
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[3px] mb-1">ADMINISTRACIÓN</p>

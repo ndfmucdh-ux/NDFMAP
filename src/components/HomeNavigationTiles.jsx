@@ -64,7 +64,7 @@ export default function HomeNavigationTiles() {
   const navigate = useNavigate();
 
   return (
-    <section className="lg:hidden py-6 px-4">
+    <section className="py-6 px-4 lg:px-20 max-w-[1200px] mx-auto">
       <div className="space-y-4">
         {CATEGORIES.map(cat => (
           <div key={cat.title}>

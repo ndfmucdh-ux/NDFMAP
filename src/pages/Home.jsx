@@ -17,6 +17,7 @@ import DailyDevotionalWidget from "../components/DailyDevotionalWidget";
 import MobileSideIcons from "../components/MobileSideIcons";
 import HomeNavigationTiles from "../components/HomeNavigationTiles";
 import LeaderboardSection from "../components/LeaderboardSection";
+import PlanesHighlightTile from "../components/PlanesHighlightTile";
 import { BookOpen } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -55,6 +56,7 @@ export default function Home() {
       <div className="home-sections">
         <BibleTile />
         <DailyDevotionalWidget />
+        <PlanesHighlightTile />
         <HomeNavigationTiles />
         <QuickAccessSection />
         <SermonGrid />

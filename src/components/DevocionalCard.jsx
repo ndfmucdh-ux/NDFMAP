@@ -13,14 +13,14 @@ const CAT_STYLES = {
 };
 
 const CAT_IMAGES = {
-  General: "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=700&q=80",
-  Fe: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=700&q=80",
-  Esperanza: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700&q=80",
+  General: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=700&q=80",
+  Fe: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=700&q=80",
+  Esperanza: "https://images.unsplash.com/photo-1445445290350-18a3b86e0b5a?w=700&q=80",
   Liderazgo: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=700&q=80",
   Matrimonios: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=700&q=80",
   "Jóvenes": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80",
-  "Propósito": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=80",
-  Sanidad: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=700&q=80",
+  "Propósito": "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80",
+  Sanidad: "https://images.unsplash.com/photo-1508963493744-76fce69379c0?w=700&q=80",
 };
 
 export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, onDelete, children }) {

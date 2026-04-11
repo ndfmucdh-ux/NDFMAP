@@ -4,41 +4,57 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
-import { BookOpen, Users, Lock, Globe, Share, Trophy, Search, Star, Clock, ChevronUp, QrCode } from "lucide-react";
+import PlanDayView from "../components/PlanDayView";
+import { BookOpen, Users, Lock, Globe, Share, Trophy, Search, Star, Clock, ChevronUp, QrCode, Plus, Edit, Trash2, X, Save, Upload } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import ReactMarkdown from "react-markdown";
 import { motion } from "framer-motion";
 import READING_PLANS from "../data/readingPlans";
+import AiImageGenerator from "../components/AiImageGenerator";
 
 const CAT_COLORS = {
-  "Oración": { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/40" },
-  "Biblia Completa": { bg: "bg-amber-500/10", text: "text-amber-400", border: "border-amber-500/40" },
-  "Libros Bíblicos": { bg: "bg-sky-500/10", text: "text-sky-400", border: "border-sky-500/40" },
-  "Fe": { bg: "bg-emerald-500/10", text: "text-emerald-400", border: "border-emerald-500/40" },
-  "Familia": { bg: "bg-pink-500/10", text: "text-pink-400", border: "border-pink-500/40" },
-  "Liderazgo": { bg: "bg-blue-500/10", text: "text-blue-400", border: "border-blue-500/40" },
-  "Jóvenes": { bg: "bg-cyan-500/10", text: "text-cyan-400", border: "border-cyan-500/40" },
-  "Sanidad": { bg: "bg-red-500/10", text: "text-red-400", border: "border-red-500/40" },
-  "Propósito": { bg: "bg-violet-500/10", text: "text-violet-400", border: "border-violet-500/40" },
-  "Comunidad": { bg: "bg-orange-500/10", text: "text-orange-400", border: "border-orange-500/40" },
+  "Oración": { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/40", img: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=700&q=80" },
+  "Biblia Completa": { bg: "bg-amber-500/10", text: "text-amber-400", border: "border-amber-500/40", img: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=700&q=80" },
+  "Libros Bíblicos": { bg: "bg-sky-500/10", text: "text-sky-400", border: "border-sky-500/40", img: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=700&q=80" },
+  "Fe": { bg: "bg-emerald-500/10", text: "text-emerald-400", border: "border-emerald-500/40", img: "https://images.unsplash.com/photo-1445445290350-18a3b86e0b5a?w=700&q=80" },
+  "Familia": { bg: "bg-pink-500/10", text: "text-pink-400", border: "border-pink-500/40", img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=700&q=80" },
+  "Liderazgo": { bg: "bg-blue-500/10", text: "text-blue-400", border: "border-blue-500/40", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=700&q=80" },
+  "Jóvenes": { bg: "bg-cyan-500/10", text: "text-cyan-400", border: "border-cyan-500/40", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80" },
+  "Sanidad": { bg: "bg-red-500/10", text: "text-red-400", border: "border-red-500/40", img: "https://images.unsplash.com/photo-1508963493744-76fce69379c0?w=700&q=80" },
+  "Propósito": { bg: "bg-violet-500/10", text: "text-violet-400", border: "border-violet-500/40", img: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80" },
+  "Comunidad": { bg: "bg-orange-500/10", text: "text-orange-400", border: "border-orange-500/40", img: "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=700&q=80" },
 };
 
 const CATEGORIES = ["Todos", ...Object.keys(CAT_COLORS)];
 
 export default function PlanesLectura() {
   const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
   const [expandedId, setExpandedId] = useState(null);
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [searchQuery, setSearchQuery] = useState("");
   const [myProgress, setMyProgress] = useState([]);
   const [qrData, setQrData] = useState(null);
+  const [dbPlans, setDbPlans] = useState([]);
+  const [showAdmin, setShowAdmin] = useState(false);
+  const [adminForm, setAdminForm] = useState({});
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (user) {
       base44.entities.PlanLecturaProgreso.filter({ user_email: user.email }).then(setMyProgress).catch(() => {});
     }
+    base44.entities.PlanLectura.list("-created_date", 100).then(setDbPlans).catch(() => {});
   }, [user]);
+
+  // Merge static + DB plans
+  const allPlans = [...READING_PLANS, ...dbPlans.map(p => ({
+    id: p.id, title: p.title, category: p.category, duration_days: p.duration_days,
+    difficulty: p.difficulty, points_reward: p.points_reward || 100, badge_name: p.badge_name || "",
+    featured: p.featured, participants_count: p.participants_count || 0,
+    image_url: p.image_url || CAT_COLORS[p.category]?.img || "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=700&q=80",
+    description: p.description || "", content: p.content || ""
+  }))];
 
   const handleJoinPlan = async (plan, isPrivate = false) => {
     if (!user) { base44.auth.redirectToLogin(window.location.href); return; }
@@ -50,7 +66,7 @@ export default function PlanesLectura() {
       is_private: isPrivate, friends: []
     });
     setMyProgress([...myProgress, prog]);
-    alert(`¡Te uniste al plan "${plan.title}"! +${plan.points_reward} puntos al completar.`);
+    alert(`¡Te uniste al plan "${plan.title}"!`);
   };
 
   const handleCompleteDay = async (plan, dayNum) => {
@@ -59,23 +75,63 @@ export default function PlanesLectura() {
     const newCompleted = [...prog.completed_days, dayNum];
     const isComplete = newCompleted.length >= plan.duration_days;
     const updated = await base44.entities.PlanLecturaProgreso.update(prog.id, {
-      completed_days: newCompleted, current_day: dayNum + 1, completed: isComplete
+      completed_days: newCompleted, current_day: isComplete ? dayNum : dayNum + 1, completed: isComplete
     });
     setMyProgress(myProgress.map(p => p.id === prog.id ? updated : p));
     if (isComplete) {
       if (user) { const me = await base44.auth.me(); await base44.auth.updateMe({ points: (me.points||0) + plan.points_reward }); }
-      alert(`🎉 ¡Completaste "${plan.title}"! +${plan.points_reward} Puntos de Fe. Badge: ${plan.badge_name}`);
+      alert(`🎉 ¡Completaste "${plan.title}"! +${plan.points_reward} Puntos de Fe`);
     }
   };
 
-  const filtered = READING_PLANS.filter(p => {
+  const handleSaveDbPlan = async () => {
+    setSaving(true);
+    try {
+      if (adminForm.id) {
+        await base44.entities.PlanLectura.update(adminForm.id, adminForm);
+      } else {
+        await base44.entities.PlanLectura.create(adminForm);
+      }
+      setShowAdmin(false);
+      setAdminForm({});
+      base44.entities.PlanLectura.list("-created_date", 100).then(setDbPlans);
+    } catch(e) { alert("Error guardando plan"); }
+    setSaving(false);
+  };
+
+  const handleDeleteDbPlan = async (id) => {
+    if (!confirm("¿Eliminar este plan?")) return;
+    await base44.entities.PlanLectura.delete(id);
+    base44.entities.PlanLectura.list("-created_date", 100).then(setDbPlans);
+  };
+
+  const handleEditPlan = (plan) => {
+    if (typeof plan.id === "string" && plan.id.startsWith("p")) return; // Static plans can't be edited
+    const dbPlan = dbPlans.find(p => p.id === plan.id);
+    if (dbPlan) {
+      setAdminForm(dbPlan);
+      setShowAdmin(true);
+    }
+  };
+
+  const filtered = allPlans.filter(p => {
     const catMatch = activeCategory === "Todos" || p.category === activeCategory;
     const q = searchQuery.toLowerCase();
     const searchMatch = !searchQuery || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
     return catMatch && searchMatch;
   });
 
-  const featured = READING_PLANS.filter(p => p.featured);
+  const featured = allPlans.filter(p => p.featured);
+
+  // URL param deep link
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    if (id && allPlans.length > 0) {
+      const p = allPlans.find(x => x.id === id);
+      if (p) setExpandedId(p.id);
+    }
+  }, [allPlans.length]);
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
@@ -88,58 +144,61 @@ export default function PlanesLectura() {
           defaultTag="PLANES DE LECTURA" defaultTitle="Planes de Lectura Bíblica"
           defaultSubtitle="Sumérgete en la Palabra con planes estructurados, gamificados y en comunidad."
           defaultImage="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80" />
+        {isAdmin && (
+          <div className="relative z-10 mt-6">
+            <button onClick={() => { setAdminForm({ category: "Fe", duration_days: 7, difficulty: "Principiante", points_reward: 70, featured: false }); setShowAdmin(true); }}
+              className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+              <Plus size={16} /> Crear Plan
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Featured Plans */}
-      <div className="bg-gradient-to-b from-ndfm-deeper to-ndfm-dark py-10 px-6 lg:px-20 -mt-6 relative z-10">
-        <div className="max-w-[1200px] mx-auto">
-          <h2 className="font-sans text-[11px] font-bold text-ndfm-gold uppercase tracking-[3px] mb-6">✦ PLANES DESTACADOS</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {featured.slice(0, 3).map((plan, i) => {
-              const prog = myProgress.find(p => p.plan_id === plan.id);
-              const pct = prog ? Math.round((prog.completed_days.length / plan.duration_days) * 100) : 0;
-              return (
-                <motion.div key={plan.id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.15 }}
-                  onClick={() => setExpandedId(expandedId === plan.id ? null : plan.id)}
-                  className="relative h-[280px] rounded-[2rem] overflow-hidden cursor-pointer group shadow-[0_20px_60px_rgba(0,0,0,0.4)]">
-                  <img src={plan.image_url} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-                  <div className="absolute inset-0 p-8 flex flex-col justify-end">
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className={`${CAT_COLORS[plan.category]?.bg} ${CAT_COLORS[plan.category]?.text} border ${CAT_COLORS[plan.category]?.border} font-sans text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-md`}>
-                        {plan.category}
-                      </span>
-                      <span className="bg-ndfm-gold/20 text-ndfm-gold font-sans text-[9px] font-bold px-2 py-1 rounded-full">
-                        <Trophy size={10} className="inline mr-1" />{plan.points_reward} pts
-                      </span>
-                    </div>
-                    <h3 className="font-serif font-black text-white text-[22px] leading-tight mb-1">{plan.title}</h3>
-                    <div className="flex items-center gap-3 font-sans text-[11px] text-white/60">
-                      <span className="flex items-center gap-1"><Clock size={11} /> {plan.duration_days} días</span>
-                      <span className="flex items-center gap-1"><Users size={11} /> {plan.participants_count}</span>
-                    </div>
-                    {prog && (
-                      <div className="mt-3">
-                        <div className="h-1.5 bg-white/20 rounded-full overflow-hidden">
-                          <div className="h-full bg-ndfm-gold rounded-full transition-all" style={{ width: `${pct}%` }} />
-                        </div>
-                        <span className="font-sans text-[9px] text-ndfm-gold font-bold mt-1 block">{pct}% completado</span>
+      {featured.length > 0 && !expandedId && activeCategory === "Todos" && !searchQuery && (
+        <div className="bg-gradient-to-b from-ndfm-deeper to-ndfm-dark py-10 px-6 lg:px-20 -mt-6 relative z-10">
+          <div className="max-w-[1200px] mx-auto">
+            <h2 className="font-sans text-[11px] font-bold text-ndfm-gold uppercase tracking-[3px] mb-6">✦ PLANES DESTACADOS</h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {featured.slice(0, 3).map((plan, i) => {
+                const prog = myProgress.find(p => p.plan_id === plan.id);
+                const pct = prog ? Math.round((prog.completed_days.length / plan.duration_days) * 100) : 0;
+                return (
+                  <motion.div key={plan.id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.15 }}
+                    onClick={() => setExpandedId(expandedId === plan.id ? null : plan.id)}
+                    className="relative h-[260px] rounded-[2rem] overflow-hidden cursor-pointer group shadow-[0_20px_60px_rgba(0,0,0,0.4)]">
+                    <img src={plan.image_url} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
+                    <div className="absolute inset-0 p-6 flex flex-col justify-end">
+                      <div className="flex items-center gap-2 mb-2">
+                        <span className={`${CAT_COLORS[plan.category]?.bg} ${CAT_COLORS[plan.category]?.text} border ${CAT_COLORS[plan.category]?.border} font-sans text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-md`}>
+                          {plan.category}
+                        </span>
+                        <span className="bg-ndfm-gold/20 text-ndfm-gold font-sans text-[9px] font-bold px-2 py-1 rounded-full">
+                          <Trophy size={10} className="inline mr-1" />{plan.points_reward} pts
+                        </span>
                       </div>
-                    )}
-                  </div>
-                </motion.div>
-              );
-            })}
+                      <h3 className="font-serif font-black text-white text-[20px] leading-tight mb-1">{plan.title}</h3>
+                      <div className="flex items-center gap-3 font-sans text-[11px] text-white/60">
+                        <span className="flex items-center gap-1"><Clock size={11} /> {plan.duration_days} días</span>
+                        <span className="flex items-center gap-1"><Users size={11} /> {plan.participants_count}</span>
+                      </div>
+                      {prog && <div className="mt-2"><div className="h-1.5 bg-white/20 rounded-full overflow-hidden"><div className="h-full bg-ndfm-gold rounded-full" style={{ width: `${pct}%` }} /></div></div>}
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Filters */}
-      <div className="py-6 px-6 lg:px-20 max-w-[1200px] mx-auto">
+      <div className="py-6 px-4 lg:px-20 max-w-[1200px] mx-auto">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
           <div className="flex flex-wrap gap-2 justify-center">
             {CATEGORIES.map(cat => (
-              <button key={cat} onClick={() => setActiveCategory(cat)}
+              <button key={cat} onClick={() => { setActiveCategory(cat); setExpandedId(null); }}
                 className={`px-4 py-2 rounded-full font-sans text-[11px] font-bold transition-all border ${activeCategory === cat ? 'bg-ndfm-gold text-ndfm-dark border-ndfm-gold' : 'bg-white/5 text-white/60 border-white/10 hover:border-ndfm-gold/50'}`}>
                 {cat}
               </button>
@@ -152,6 +211,27 @@ export default function PlanesLectura() {
           </div>
         </div>
 
+        {/* Category Tiles when "Todos" and no expanded */}
+        {activeCategory === "Todos" && !expandedId && !searchQuery && (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mb-10">
+            {Object.entries(CAT_COLORS).map(([cat, style]) => {
+              const count = allPlans.filter(p => p.category === cat).length;
+              if (count === 0) return null;
+              return (
+                <button key={cat} onClick={() => setActiveCategory(cat)}
+                  className="relative h-[120px] md:h-[140px] rounded-2xl overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all">
+                  <img src={style.img} alt={cat} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/50 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
+                    <h3 className="font-serif font-bold text-white text-[15px] leading-tight">{cat}</h3>
+                    <p className="font-sans text-[10px] text-white/50">{count} planes</p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         {/* Plan Cards */}
         <div className="space-y-5 max-w-[880px] mx-auto">
           {filtered.map(plan => {
@@ -159,11 +239,11 @@ export default function PlanesLectura() {
             const pct = prog ? Math.round((prog.completed_days.length / plan.duration_days) * 100) : 0;
             const isOpen = expandedId === plan.id;
             const style = CAT_COLORS[plan.category] || CAT_COLORS.Fe;
+            const isDbPlan = !String(plan.id).startsWith("p");
 
             return (
               <div key={plan.id} className={`rounded-[1.5rem] overflow-hidden transition-all duration-500 ${isOpen ? `${style.border} border-2 shadow-[0_16px_48px_rgba(0,0,0,0.3)]` : "border border-white/8 hover:border-white/15"}`}>
-                {/* Tile Face */}
-                <div className="relative h-[200px] md:h-[220px] overflow-hidden cursor-pointer group" onClick={() => setExpandedId(isOpen ? null : plan.id)}>
+                <div className="relative h-[180px] md:h-[200px] overflow-hidden cursor-pointer group" onClick={() => setExpandedId(isOpen ? null : plan.id)}>
                   <img src={plan.image_url} alt={plan.title} className={`w-full h-full object-cover transition-transform duration-700 ${isOpen ? "scale-105" : "group-hover:scale-105"}`} />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/60 to-transparent" />
                   <div className="absolute top-4 left-4 z-10">
@@ -172,95 +252,64 @@ export default function PlanesLectura() {
                     </span>
                   </div>
                   <div className="absolute top-4 right-4 z-10 flex gap-2">
-                    <span className="bg-black/50 backdrop-blur-md text-white/70 font-sans text-[10px] font-bold px-3 py-1.5 rounded-full border border-white/10 flex items-center gap-1">
-                      <Clock size={10} /> {plan.duration_days} días
+                    <span className="bg-black/50 backdrop-blur-md text-white/70 font-sans text-[10px] font-bold px-3 py-1.5 rounded-full border border-white/10">
+                      <Clock size={10} className="inline mr-1" /> {plan.duration_days} días
                     </span>
-                    <span className="bg-ndfm-gold/20 backdrop-blur-md text-ndfm-gold font-sans text-[10px] font-bold px-3 py-1.5 rounded-full border border-ndfm-gold/30 flex items-center gap-1">
-                      <Star size={10} /> {plan.difficulty}
+                    <span className="bg-ndfm-gold/20 backdrop-blur-md text-ndfm-gold font-sans text-[10px] font-bold px-3 py-1.5 rounded-full border border-ndfm-gold/30">
+                      <Star size={10} className="inline mr-1" /> {plan.difficulty}
                     </span>
                   </div>
-                  <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 z-10">
-                    <h3 className="font-serif font-black text-white text-[22px] md:text-[26px] leading-tight mb-2">{plan.title}</h3>
-                    <p className="font-sans text-[12px] text-white/50 line-clamp-1">{plan.description}</p>
-                    {prog && (
-                      <div className="mt-3 max-w-[300px]">
-                        <div className="h-2 bg-white/20 rounded-full overflow-hidden">
-                          <div className="h-full bg-ndfm-gold rounded-full transition-all" style={{ width: `${pct}%` }} />
-                        </div>
-                        <span className="font-sans text-[10px] text-ndfm-gold font-bold mt-1 block">{pct}% — Día {prog.current_day} de {plan.duration_days}</span>
-                      </div>
-                    )}
-                    {isOpen && (
-                      <div className="absolute bottom-6 right-8">
-                        <div className="w-10 h-10 rounded-full bg-ndfm-gold/20 flex items-center justify-center"><ChevronUp size={20} className="text-ndfm-gold" /></div>
-                      </div>
-                    )}
+                  {isAdmin && isDbPlan && (
+                    <div className="absolute top-14 right-4 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <button onClick={(e) => { e.stopPropagation(); handleEditPlan(plan); }} className="w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg"><Edit size={13} /></button>
+                      <button onClick={(e) => { e.stopPropagation(); handleDeleteDbPlan(plan.id); }} className="w-8 h-8 bg-red-500/80 rounded-full flex items-center justify-center text-white hover:bg-red-500 shadow-lg"><Trash2 size={13} /></button>
+                    </div>
+                  )}
+                  <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6 z-10">
+                    <h3 className="font-serif font-black text-white text-[20px] md:text-[24px] leading-tight mb-1">{plan.title}</h3>
+                    <p className="font-sans text-[11px] text-white/50 line-clamp-1">{plan.description}</p>
+                    {prog && <div className="mt-2 max-w-[300px]"><div className="h-2 bg-white/20 rounded-full overflow-hidden"><div className="h-full bg-ndfm-gold rounded-full" style={{ width: `${pct}%` }} /></div><span className="font-sans text-[10px] text-ndfm-gold font-bold mt-1 block">{pct}% — Día {prog.current_day}</span></div>}
+                    {isOpen && <div className="absolute bottom-5 right-6"><div className="w-10 h-10 rounded-full bg-ndfm-gold/20 flex items-center justify-center"><ChevronUp size={20} className="text-ndfm-gold" /></div></div>}
                   </div>
                 </div>
 
-                {/* Expanded Content */}
                 {isOpen && (
-                  <div className="bg-[#1C1916] px-6 md:px-10 py-8 md:py-10">
+                  <div className="bg-[#1C1916] px-5 md:px-8 py-6 md:py-8">
                     {/* Action Bar */}
-                    <div className="flex items-center justify-between flex-wrap gap-3 mb-8">
+                    <div className="flex items-center justify-between flex-wrap gap-3 mb-6">
                       <div className="flex items-center gap-3">
                         <span className="bg-ndfm-gold/10 text-ndfm-gold font-sans font-bold text-[11px] px-4 py-2 rounded-full flex items-center gap-1.5">
-                          <Trophy size={14} /> {plan.points_reward} Puntos de Fe
+                          <Trophy size={14} /> {plan.points_reward} pts
                         </span>
                         <span className="bg-white/5 text-white/60 font-sans text-[11px] px-3 py-2 rounded-full flex items-center gap-1.5">
-                          <Users size={12} /> {plan.participants_count} participantes
+                          <Users size={12} /> {plan.participants_count}
                         </span>
                       </div>
                       <div className="flex gap-2">
-                        <button onClick={() => setQrData({ url: `${window.location.origin}/planes-lectura?id=${plan.id}`, title: plan.title })} className="p-2 bg-white/5 text-white/50 hover:text-ndfm-gold border border-white/10 rounded-full">
-                          <QrCode size={16} />
-                        </button>
+                        <button onClick={() => setQrData({ url: `${window.location.origin}/planes-lectura?id=${plan.id}`, title: plan.title })} className="p-2 bg-white/5 text-white/50 hover:text-ndfm-gold border border-white/10 rounded-full"><QrCode size={16} /></button>
                         <button onClick={() => {
                           if (navigator.share) navigator.share({ title: plan.title, url: `${window.location.origin}/planes-lectura?id=${plan.id}` }).catch(() => {});
                           else { navigator.clipboard.writeText(`${window.location.origin}/planes-lectura?id=${plan.id}`); alert("Enlace copiado"); }
-                        }} className="p-2 bg-white/5 text-white/50 hover:text-ndfm-gold border border-white/10 rounded-full">
-                          <Share size={16} />
-                        </button>
+                        }} className="p-2 bg-white/5 text-white/50 hover:text-ndfm-gold border border-white/10 rounded-full"><Share size={16} /></button>
                       </div>
                     </div>
 
-                    {/* Join Buttons */}
+                    {/* Join or Interactive Day View */}
                     {!prog ? (
-                      <div className="flex flex-col sm:flex-row gap-3 mb-8">
+                      <div className="flex flex-col sm:flex-row gap-3 mb-6">
                         <button onClick={() => handleJoinPlan(plan, false)} className="flex-1 flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] py-3.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-                          <Globe size={16} /> Comenzar Plan (Público)
+                          <Globe size={16} /> Comenzar Plan
                         </button>
                         <button onClick={() => handleJoinPlan(plan, true)} className="flex-1 flex items-center justify-center gap-2 bg-white/5 text-white/70 font-sans font-bold text-[13px] py-3.5 rounded-full border border-white/15 hover:border-ndfm-gold/40 transition-all">
                           <Lock size={16} /> Leer en Privado
                         </button>
                       </div>
                     ) : (
-                      <div className="bg-ndfm-gold/8 border border-ndfm-gold/20 rounded-2xl p-5 mb-8">
-                        <div className="flex items-center justify-between mb-3">
-                          <span className="font-sans font-bold text-[13px] text-ndfm-gold">Tu Progreso</span>
-                          <span className="font-sans font-bold text-[13px] text-white">{pct}%</span>
-                        </div>
-                        <div className="h-3 bg-white/10 rounded-full overflow-hidden mb-3">
-                          <div className="h-full bg-gradient-to-r from-ndfm-gold to-amber-400 rounded-full transition-all" style={{ width: `${pct}%` }} />
-                        </div>
-                        <div className="flex flex-wrap gap-1.5">
-                          {Array.from({ length: plan.duration_days }, (_, i) => i + 1).map(day => {
-                            const done = prog.completed_days.includes(day);
-                            const isCurrent = day === prog.current_day;
-                            return (
-                              <button key={day} onClick={() => !done && handleCompleteDay(plan, day)}
-                                className={`w-8 h-8 rounded-lg font-sans text-[10px] font-bold transition-all ${done ? 'bg-ndfm-gold text-ndfm-dark' : isCurrent ? 'bg-ndfm-gold/20 text-ndfm-gold border border-ndfm-gold/50 animate-pulse' : 'bg-white/5 text-white/30 hover:bg-white/10'}`}>
-                                {done ? "✓" : day}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
+                      <PlanDayView plan={plan} progress={prog} onCompleteDay={handleCompleteDay} />
                     )}
 
-                    {/* Badge Preview */}
                     {plan.badge_name && (
-                      <div className="bg-white/5 rounded-xl p-4 mb-8 flex items-center gap-4 border border-white/5">
+                      <div className="bg-white/5 rounded-xl p-4 mt-6 flex items-center gap-4 border border-white/5">
                         <div className="w-12 h-12 rounded-full bg-ndfm-gold/20 flex items-center justify-center text-[24px]">🏆</div>
                         <div>
                           <p className="font-sans text-[10px] text-white/40 uppercase tracking-wider">Badge al Completar</p>
@@ -268,26 +317,6 @@ export default function PlanesLectura() {
                         </div>
                       </div>
                     )}
-
-                    {/* Plan Content — Markdown like ClaseCard */}
-                    <ReactMarkdown components={{
-                      blockquote: ({ children }) => <div className="bg-ndfm-gold/8 border-l-4 border-ndfm-gold rounded-r-2xl p-6 mb-8">{children}</div>,
-                      h3: ({ children }) => <h3 className="font-serif font-black text-ndfm-gold text-[18px] md:text-[20px] mt-10 mb-4 flex items-center gap-3 pb-3 border-b border-ndfm-gold/15">{String(children)}</h3>,
-                      p: ({ children }) => <p className="font-serif text-white/80 text-[15px] leading-[1.9] mb-6">{children}</p>,
-                      strong: ({ children }) => <strong className="text-ndfm-gold font-bold">{children}</strong>,
-                      em: ({ children }) => <em className="text-white/60 italic">{children}</em>,
-                      ul: ({ children }) => <ul className="space-y-3 mb-8 list-none">{children}</ul>,
-                      ol: ({ children }) => <ol className="space-y-3 mb-8 list-none">{children}</ol>,
-                      li: ({ children }) => (
-                        <li className="flex items-start gap-3 bg-white/3 hover:bg-white/5 border border-white/5 rounded-xl px-5 py-3.5 transition-colors">
-                          <span className="w-6 h-6 rounded-full bg-ndfm-gold/15 text-ndfm-gold flex items-center justify-center shrink-0 mt-0.5 font-sans font-bold text-[11px]">✓</span>
-                          <span className="font-sans text-white/75 text-[14px] leading-relaxed">{children}</span>
-                        </li>
-                      ),
-                      hr: () => <div className="my-8 border-t border-white/8" />,
-                    }}>
-                      {plan.content}
-                    </ReactMarkdown>
                   </div>
                 )}
               </div>
@@ -305,6 +334,61 @@ export default function PlanesLectura() {
               <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData.url)}`} alt="QR" className="w-[180px] h-[180px]" />
             </div>
             <button onClick={() => setQrData(null)} className="w-full bg-ndfm-gold/10 text-ndfm-gold hover:bg-ndfm-gold hover:text-ndfm-dark font-sans font-bold text-[13px] py-2.5 rounded-full transition-all">Cerrar</button>
+          </div>
+        </div>
+      )}
+
+      {/* Admin Form */}
+      {showAdmin && (
+        <div className="fixed inset-0 z-[100] bg-black/85 flex items-center justify-center p-4 backdrop-blur-sm" onClick={() => setShowAdmin(false)}>
+          <div className="bg-ndfm-surface border border-ndfm-gold/30 rounded-3xl p-6 max-w-[600px] w-full shadow-2xl max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+            <div className="flex justify-between items-center mb-6">
+              <h3 className="font-serif font-bold text-white text-[20px]">{adminForm.id ? "Editar" : "Crear"} Plan</h3>
+              <button onClick={() => setShowAdmin(false)} className="text-white/40 hover:text-white"><X size={20} /></button>
+            </div>
+            <div className="space-y-4">
+              <input value={adminForm.title || ""} onChange={e => setAdminForm({...adminForm, title: e.target.value})} placeholder="Título *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-serif font-bold focus:border-ndfm-gold outline-none" />
+              <textarea value={adminForm.description || ""} onChange={e => setAdminForm({...adminForm, description: e.target.value})} placeholder="Descripción" rows={2} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none resize-none" />
+              <div className="grid grid-cols-2 gap-3">
+                <select value={adminForm.category || "Fe"} onChange={e => setAdminForm({...adminForm, category: e.target.value})} className="px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+                  {CATEGORIES.filter(c => c !== "Todos").map(c => <option key={c} value={c} className="bg-ndfm-dark">{c}</option>)}
+                </select>
+                <select value={adminForm.difficulty || "Principiante"} onChange={e => setAdminForm({...adminForm, difficulty: e.target.value})} className="px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+                  <option value="Principiante" className="bg-ndfm-dark">Principiante</option>
+                  <option value="Intermedio" className="bg-ndfm-dark">Intermedio</option>
+                  <option value="Avanzado" className="bg-ndfm-dark">Avanzado</option>
+                </select>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <input type="number" value={adminForm.duration_days || ""} onChange={e => setAdminForm({...adminForm, duration_days: parseInt(e.target.value) || 0})} placeholder="Duración (días)" className="px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
+                <input type="number" value={adminForm.points_reward || ""} onChange={e => setAdminForm({...adminForm, points_reward: parseInt(e.target.value) || 0})} placeholder="Puntos" className="px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
+              </div>
+              <input value={adminForm.badge_name || ""} onChange={e => setAdminForm({...adminForm, badge_name: e.target.value})} placeholder="Nombre del Badge" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
+              <div>
+                <label className="block font-sans text-[11px] text-white/50 mb-2">Imagen</label>
+                {adminForm.image_url && <img src={adminForm.image_url} className="h-24 w-full object-cover rounded-xl mb-3 border border-white/10" />}
+                <label className="flex items-center justify-center gap-2 w-full bg-black/30 border border-white/15 rounded-xl py-3 cursor-pointer hover:bg-white/5">
+                  <Upload size={14} className="text-ndfm-gold" /> <span className="font-sans text-[12px] font-bold text-white">Subir Imagen</span>
+                  <input type="file" className="hidden" accept="image/*" onChange={async (e) => {
+                    const file = e.target.files[0]; if (!file) return;
+                    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+                    setAdminForm({...adminForm, image_url: file_url});
+                  }} />
+                </label>
+                <AiImageGenerator onImageGenerated={(url) => setAdminForm({...adminForm, image_url: url})} contextHint="reading plan cover for church" />
+              </div>
+              <div>
+                <label className="block font-sans text-[11px] text-white/50 mb-2">Contenido (Markdown)</label>
+                <textarea value={adminForm.content || ""} onChange={e => setAdminForm({...adminForm, content: e.target.value})} rows={8} placeholder="### Día 1 — Título&#10;Contenido del día..." className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-mono text-[12px] focus:border-ndfm-gold outline-none resize-y" />
+              </div>
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" checked={adminForm.featured || false} onChange={e => setAdminForm({...adminForm, featured: e.target.checked})} className="rounded" />
+                <span className="font-sans text-[13px] text-white/70">Destacado</span>
+              </label>
+              <button onClick={handleSaveDbPlan} disabled={saving || !adminForm.title} className="w-full py-3.5 mt-2 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 flex items-center justify-center gap-2">
+                {saving ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin" /> : <><Save size={16} /> {adminForm.id ? "Guardar" : "Crear Plan"}</>}
+              </button>
+            </div>
           </div>
         </div>
       )}

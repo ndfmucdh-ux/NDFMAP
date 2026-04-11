@@ -64,24 +64,24 @@ export default function MobileSideIcons() {
 
   return (
     <>
-      <div className="lg:hidden fixed left-2 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-3">
+      <div className="lg:hidden fixed left-2 top-[30%] z-50 flex flex-col gap-2">
         {icons.map((item, i) => {
           const Icon = item.icon;
           return (
             <button
               key={i}
               onClick={item.action}
-              className="relative w-11 h-11 rounded-full bg-[rgba(23,20,17,0.85)] backdrop-blur-xl border border-white/15 flex items-center justify-center shadow-lg hover:border-ndfm-gold/50 transition-all animate-pulse-slow"
+              className="relative w-12 h-12 rounded-2xl bg-[rgba(23,20,17,0.9)] backdrop-blur-xl border border-white/15 flex items-center justify-center shadow-lg hover:border-ndfm-gold/50 transition-all animate-pulse-slow"
               style={{ animationDelay: `${i * 200}ms` }}
             >
               {item.hasAvatar && user?.avatar_url ? (
-                <img src={user.avatar_url} className="w-full h-full object-cover rounded-full" />
+                <img src={user.avatar_url} className="w-full h-full object-cover rounded-2xl" />
               ) : (
-                <Icon size={18} className="text-white/80" />
+                <Icon size={20} className="text-white/80" />
               )}
               {item.badge > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
-                  <span className="text-[8px] font-bold text-white">{item.badge > 9 ? "9+" : item.badge}</span>
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
+                  <span className="text-[9px] font-bold text-white">{item.badge > 9 ? "9+" : item.badge}</span>
                 </span>
               )}
             </button>
