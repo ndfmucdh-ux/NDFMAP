@@ -20,88 +20,105 @@ export default function Devocionales() {
   const [saving, setSaving] = useState(false);
   const [qrData, setQrData] = useState(null);
   const [extracting, setExtracting] = useState(false);
+  const [activeCategory, setActiveCategory] = useState("Todos");
+  
+  const CATEGORIES = ["Todos", "General", "Fe", "Esperanza", "Liderazgo", "Matrimonios", "Jóvenes", "Propósito", "Sanidad"];
 
   const handleExtractFromDocument = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
     setExtracting(true);
-    try {
-      let fileText = "";
-      const isTextFile = file.name.match(/\.(md|markdown|txt|json|csv|html|rtf)$/i);
-      
-      let file_url = null;
-      if (isTextFile) {
-        fileText = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = (e) => resolve(e.target.result);
-          reader.onerror = (e) => reject(e);
-          reader.readAsText(file);
-        });
-      } else {
-        const uploadRes = await base44.integrations.Core.UploadFile({ file });
-        file_url = uploadRes.file_url;
-      }
+    let successCount = 0;
 
-      let promptText = `Eres un extractor y redactor de devocionales de inteligencia artificial de nivel experto. El usuario ha subido un documento o archivo de datos. 
+    for (const file of files) {
+      try {
+        let fileText = "";
+        const isTextFile = file.name.match(/\.(md|markdown|txt|json|csv|html|rtf)$/i);
+        
+        let file_url = null;
+        if (isTextFile) {
+          fileText = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => resolve(ev.target.result);
+            reader.onerror = (ev) => reject(ev);
+            reader.readAsText(file);
+          });
+        } else {
+          const uploadRes = await base44.integrations.Core.UploadFile({ file });
+          file_url = uploadRes.file_url;
+        }
+
+        let promptText = `Eres un extractor y redactor de devocionales de inteligencia artificial de nivel experto. El usuario ha subido un documento o archivo de datos. 
 TU TAREA ES LEER, ANALIZAR Y RENDERIZAR TODO EL CONTENIDO SIN EXCEPCIÓN. 
 REGLAS CRÍTICAS:
 1. NO RESUMAS la información. Procesa y renderiza el texto COMPLETO en tu respuesta.
-2. Si el documento contiene múltiples idiomas, múltiples opciones, o secciones extensas, DEBES incluirlas y estructurarlas absolutamente TODAS. No recortes ni abrevies.
-3. Preserva y respeta el formato original (especialmente si es Markdown, RTF o HTML), adaptándolo a un HTML semántico y limpio dentro del campo 'reflexion'.
-4. Extrae la esencia de forma profesional y formula el devocional siguiendo EXACTAMENTE esta estructura JSON.
-5. Añade una sección de "Action Points" o "Puntos de Acción" a la aplicación práctica basándote en la sabiduría de la totalidad del texto.`;
-      
-      if (fileText) {
-        promptText += `\n\nAquí tienes el contenido COMPLETO del archivo. Por favor asimílalo en su totalidad y plásmalo detalladamente sin resumir:\n\n${fileText}`;
-      }
-
-      const res = await base44.integrations.Core.InvokeLLM({
-        prompt: promptText,
-        ...(file_url && { file_urls: [file_url] }),
-        model: "automatic",
-        response_json_schema: {
-          type: "object",
-          properties: {
-            title: { type: "string", description: "Ej: El corazón de un hijo conoce la voz del Padre - Parte 1" },
-            subtitulo: { type: "string" },
-            dia: { type: "string", description: "Ej: Día 1, Semana 3" },
-            versiculo: { type: "string", description: "El versículo clave, si no existe créalo. Ej: 1 Samuel 3:4-5 (RVR1960)" },
-            reflexion: { type: "string", description: "Contenido en formato HTML rico (h2, p, strong, blockquote). Incluye las secciones: Idea Central, Introducción, Escritura y Explicación." },
-            aplicacion: { type: "string", description: "Contenido HTML rico con la sección 'Action Points' usando ul y li." },
-            prompt_imagen: { type: "string", description: "Crea un prompt en inglés muy detallado y poético para generar una imagen AI sobre este devocional. Ej: cinematic shot, dramatic lighting..." }
-          }
-        }
-      });
-      if (res) {
-        let generatedImageUrl = "";
-        try {
-          if (res.prompt_imagen) {
-            const imgRes = await base44.integrations.Core.GenerateImage({ prompt: res.prompt_imagen });
-            if (imgRes && imgRes.url) generatedImageUrl = imgRes.url;
-          }
-        } catch (e) {
-          console.error("Error generando imagen", e);
-        }
+2. Si el documento contiene múltiples idiomas, opciones o secciones extensas, DEBES incluirlas TODAS.
+3. Preserva y respeta el formato original (Markdown, RTF, HTML), adaptándolo a HTML semántico y limpio dentro del campo 'reflexion'.
+4. Extrae la esencia de forma profesional y formula el devocional siguiendo EXACTAMENTE la estructura JSON.
+5. Añade "Action Points" a la aplicación práctica.
+IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para evitar auto-traducciones indeseadas del navegador.`;
         
-        setFormData(prev => ({
-          ...prev,
-          title: res.title || prev.title,
-          subtitulo: res.subtitulo || prev.subtitulo,
-          dia: res.dia || prev.dia,
-          versiculo: res.versiculo || prev.versiculo,
-          reflexion: res.reflexion || prev.reflexion,
-          aplicacion: res.aplicacion || prev.aplicacion,
-          image_url: generatedImageUrl || prev.image_url
-        }));
-        alert("Contenido interactivo y arte generado con éxito.");
-      } else {
-        alert("No se pudo extraer el contenido del documento.");
+        if (fileText) {
+          promptText += `\n\nContenido COMPLETO:\n\n${fileText}`;
+        }
+
+        const res = await base44.integrations.Core.InvokeLLM({
+          prompt: promptText,
+          ...(file_url && { file_urls: [file_url] }),
+          model: "claude_sonnet_4_6",
+          response_json_schema: {
+            type: "object",
+            properties: {
+              title: { type: "string" },
+              subtitulo: { type: "string" },
+              dia: { type: "string" },
+              versiculo: { type: "string" },
+              reflexion: { type: "string", description: "Formato HTML rico." },
+              aplicacion: { type: "string", description: "HTML rico con 'Action Points'." },
+              categoria: { type: "string", description: "Elige entre: General, Fe, Esperanza, Liderazgo, Matrimonios, Jóvenes, Propósito, Sanidad" },
+              prompt_imagen: { type: "string" }
+            }
+          }
+        });
+
+        if (res && res.title && res.reflexion) {
+          let generatedImageUrl = "";
+          try {
+            if (res.prompt_imagen) {
+              const imgRes = await base44.integrations.Core.GenerateImage({ prompt: res.prompt_imagen });
+              if (imgRes && imgRes.url) generatedImageUrl = imgRes.url;
+            }
+          } catch (e) {
+            console.error("Error imagen", e);
+          }
+          
+          await base44.entities.Devocional.create({
+            title: res.title,
+            subtitulo: res.subtitulo || "",
+            dia: res.dia || "",
+            versiculo: res.versiculo || "",
+            reflexion: res.reflexion,
+            aplicacion: res.aplicacion || "",
+            categoria: res.categoria || "General",
+            image_url: generatedImageUrl,
+            published: true
+          });
+          successCount++;
+        }
+      } catch (err) {
+        console.error("Error analizando:", err);
       }
-    } catch (err) {
-      console.error(err);
-      alert("Error al analizar el documento.");
+    }
+    
+    if (successCount > 0) {
+      alert(`Se procesaron y publicaron ${successCount} devocionales con éxito.`);
+      loadData();
+      setShowForm(false);
+    } else {
+      alert("Hubo un error procesando los archivos.");
     }
     setExtracting(false);
+    if (e.target) e.target.value = '';
   };
 
   const loadData = () => {
@@ -178,14 +195,28 @@ REGLAS CRÍTICAS:
         <AnimatePresence mode="wait">
           {!selected ? (
             <motion.div key="grid" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              {devocionales.length === 0 ? (
+              
+              {/* Category Segregation */}
+              <div className="flex flex-wrap gap-2 justify-center mb-10">
+                {CATEGORIES.map(cat => (
+                  <button 
+                    key={cat}
+                    onClick={() => setActiveCategory(cat)}
+                    className={`px-5 py-2 rounded-full font-sans text-[12px] font-bold transition-all border ${activeCategory === cat ? 'bg-ndfm-gold text-ndfm-dark border-ndfm-gold shadow-gold' : 'bg-white/5 text-white/60 border-white/10 hover:border-ndfm-gold/50 hover:text-white'}`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              {devocionales.filter(d => activeCategory === "Todos" || (d.categoria || "General") === activeCategory).length === 0 ? (
                 <div className="text-center py-20">
                   <BookOpen size={48} className="text-white/20 mx-auto mb-4" />
                   <p className="font-serif text-white/40 text-[18px]">Aún no hay devocionales disponibles.</p>
                 </div>
               ) : (
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {devocionales.map(d => (
+                  {devocionales.filter(d => activeCategory === "Todos" || (d.categoria || "General") === activeCategory).map(d => (
                     <motion.div key={d.id} whileHover={{ y: -5 }} className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl overflow-hidden cursor-pointer group shadow-lg" onClick={() => { setSelected(d); window.scrollTo({top:0, behavior:'smooth'}); }}>
                       {d.image_url && (
                         <div className="h-40 w-full overflow-hidden">
@@ -196,7 +227,11 @@ REGLAS CRÍTICAS:
                         <span className="block font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-wider mb-2">{d.fecha || d.dia || "Diario"}</span>
                         <h3 className="font-serif font-bold text-white text-[18px] mb-2 leading-tight group-hover:text-ndfm-gold transition-colors">{d.title}</h3>
                         <div className="text-white/50 text-[13px] font-serif line-clamp-3 mb-4" dangerouslySetInnerHTML={{ __html: d.reflexion }} />
-                        <span className="text-ndfm-gold font-sans text-[11px] font-bold uppercase tracking-widest flex items-center gap-2">Leer más <span className="text-[14px]">→</span></span>
+                        <div className="pt-4 border-t border-white/5">
+                          <button className="w-full bg-white/5 hover:bg-ndfm-gold hover:text-ndfm-dark text-white font-sans text-[12px] font-bold py-2.5 rounded-xl transition-all border border-white/10 hover:border-ndfm-gold">
+                            Profundizar en la Palabra →
+                          </button>
+                        </div>
                       </div>
                       {isAdmin && (
                         <button onClick={(e) => { e.stopPropagation(); handleDelete(d.id); }} className="absolute top-3 right-3 bg-red-500/80 hover:bg-red-500 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-all z-10">
@@ -276,7 +311,7 @@ REGLAS CRÍTICAS:
                 <label className={`flex items-center gap-2 ${extracting ? 'bg-purple-500/50' : 'bg-purple-500'} hover:bg-purple-400 text-white font-sans font-bold text-[12px] px-4 py-2 rounded-full cursor-pointer transition-colors shadow-lg`}>
                   {extracting ? <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <Wand2 size={14} />}
                   {extracting ? "Analizando..." : "Extraer desde Archivo (IA)"}
-                  <input type="file" accept=".txt,.pdf,.docx,.doc,.md,.markdown,.json,.html,.csv,.rtf" onChange={handleExtractFromDocument} disabled={extracting} className="hidden" />
+                  <input type="file" multiple accept=".txt,.pdf,.docx,.doc,.md,.markdown,.json,.html,.csv,.rtf" onChange={handleExtractFromDocument} disabled={extracting} className="hidden" />
                 </label>
                 <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button>
               </div>

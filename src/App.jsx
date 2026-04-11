@@ -52,6 +52,7 @@ import CirculosOracion from './pages/CirculosOracion';
 import RutasAprendizaje from './pages/RutasAprendizaje';
 import BibliotecaMultimedia from './pages/BibliotecaMultimedia';
 import ChatWidget from './components/ChatWidget';
+import Suscripciones from './pages/Suscripciones';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -124,6 +125,7 @@ const AuthenticatedApp = () => {
       <Route path="/admin/planificador" element={<PlanificadorEventos />} />
       <Route path="/rutas" element={<RutasAprendizaje />} />
       <Route path="/biblioteca" element={<BibliotecaMultimedia />} />
+      <Route path="/suscripciones" element={<Suscripciones />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

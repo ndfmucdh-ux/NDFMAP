@@ -1,0 +1,38 @@
+{
+  "name": "SuscripcionCashApp",
+  "type": "object",
+  "properties": {
+    "user_name": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "cashtag": {
+      "type": "string"
+    },
+    "receipt_number": {
+      "type": "string"
+    },
+    "plan_name": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pendiente",
+        "aprobada",
+        "rechazada"
+      ],
+      "default": "pendiente"
+    }
+  },
+  "required": [
+    "user_email",
+    "plan_name",
+    "receipt_number"
+  ]
+}
