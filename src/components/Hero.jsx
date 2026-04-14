@@ -1,92 +1,127 @@
-import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { Play, Calendar } from "lucide-react";
 
-const SLIDES = [
-  {
-    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/89452f5b8_NaciondeFeMUCDHMain.jpg",
-    tag: "NACIÓN DE FE MICHIGAN",
-    title: "Somos hijos del Padre",
-    subtitle: "Una iglesia que discipula naciones desde Michigan.",
-  },
-  {
-    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/124c1223d_generated_image.png",
-    tag: "DOMINGOS 11:00 AM",
-    title: "Ven y experimenta",
-    subtitle: "Adoración, Palabra y comunidad genuina te esperan.",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1800&q=85",
-    tag: "UCDH — FORMACIÓN",
-    title: "Crece en tu fe",
-    subtitle: "Discipulado bíblico para toda la familia.",
-  },
-];
+const HERO_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/3ae4a295e_Avivamiento1.jpg";
 
 export default function Hero() {
-  const [current, setCurrent] = useState(0);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const t = setInterval(() => setCurrent(c => (c + 1) % SLIDES.length), 6000);
-    return () => clearInterval(t);
-  }, []);
-
-  const slide = SLIDES[current];
-
   return (
-    <section id="inicio" className="relative h-[100dvh] min-h-[600px] flex items-center justify-center overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0">
-        {SLIDES.map((s, i) => (
-          <div key={i} className={`absolute inset-0 transition-all duration-[1800ms] ease-in-out ${i === current ? "opacity-100 scale-100" : "opacity-0 scale-105"}`}>
-            <img src={s.image} alt="" className="w-full h-full object-cover animate-ken-burns" />
-            <div className="absolute inset-0 bg-gradient-to-b from-[rgba(15,13,11,0.55)] via-[rgba(15,13,11,0.3)] to-[rgba(15,13,11,0.9)]" />
-          </div>
-        ))}
-      </div>
+    <section id="inicio" className="relative overflow-hidden">
+      {/* === MOBILE HERO — Static, elegant, compact === */}
+      <div className="lg:hidden relative min-h-[75dvh] flex flex-col items-center justify-end pb-12 px-6">
+        {/* Background */}
+        <div className="absolute inset-0">
+          <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0908]/40 via-[#0F0D0B]/30 to-[#171411]" />
+        </div>
 
-      {/* Content */}
-      <div className="relative z-10 text-center px-6 max-w-[800px] mx-auto">
-        <span className="inline-block font-sans text-[10px] font-bold tracking-[4px] text-ndfm-gold uppercase mb-6 animate-fade-up" style={{ animationDelay: "0.1s" }}>
-          {slide.tag}
-        </span>
-        <h1
-          className="font-serif font-black text-white mb-6 animate-fade-up"
-          style={{ fontSize: "clamp(42px,8vw,88px)", lineHeight: 1.0, animationDelay: "0.25s" }}
-        >
-          {slide.title}
-        </h1>
-        <div className="w-10 h-0.5 bg-ndfm-gold mx-auto mb-6 animate-fade-up" style={{ animationDelay: "0.4s" }} />
-        <p className="font-serif text-white/70 text-[18px] leading-[1.8] mb-10 max-w-[560px] mx-auto animate-fade-up" style={{ animationDelay: "0.5s" }}>
-          {slide.subtitle}
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-up" style={{ animationDelay: "0.65s" }}>
-          <button
-            onClick={() => { navigate("/calendario"); window.scrollTo({ top: 0 }); }}
-            className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all duration-200"
-          >
-            Próximos Eventos →
-          </button>
-          <button
-            onClick={() => { navigate("/transmision"); window.scrollTo({ top: 0 }); }}
-            className="border border-[rgba(209,171,92,0.5)] text-ndfm-gold font-sans font-semibold text-[14px] px-8 py-4 rounded-full hover:bg-[rgba(209,171,92,0.1)] transition-all duration-200"
-          >
-            Ver En Vivo
-          </button>
+        {/* Content */}
+        <div className="relative z-10 text-center w-full max-w-[400px]">
+          {/* Logo mark */}
+          <div className="mb-5">
+            <img
+              src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
+              alt="NDFM"
+              className="w-16 h-16 rounded-full mx-auto shadow-[0_0_40px_rgba(209,171,92,0.3)] border-2 border-ndfm-gold/40"
+            />
+          </div>
+
+          {/* Title */}
+          <h1 className="font-serif font-black text-white tracking-tight leading-[0.95]" style={{ fontSize: "clamp(38px,10vw,52px)" }}>
+            Nación de Fe
+          </h1>
+          <h2 className="font-serif font-black text-ndfm-gold tracking-tight leading-[0.95] -mt-1" style={{ fontSize: "clamp(20px,5vw,28px)" }}>
+            Michigan
+          </h2>
+
+          {/* Gold divider */}
+          <div className="flex items-center justify-center gap-3 my-4">
+            <div className="w-8 h-px bg-ndfm-gold/40" />
+            <div className="w-1.5 h-1.5 rounded-full bg-ndfm-gold" />
+            <div className="w-8 h-px bg-ndfm-gold/40" />
+          </div>
+
+          {/* Subtitle */}
+          <p className="font-sans text-[11px] font-bold tracking-[4px] text-white/50 uppercase">
+            Red Apostólica UCDH
+          </p>
+          <p className="font-serif text-white/60 text-[14px] mt-3 leading-relaxed">
+            Casa Apostólica de Avivamiento
+          </p>
+
+          {/* CTA Buttons */}
+          <div className="flex gap-3 justify-center mt-8">
+            <button
+              onClick={() => { navigate("/calendario"); window.scrollTo({ top: 0 }); }}
+              className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light active:scale-[0.97] transition-all flex items-center gap-2"
+            >
+              <Calendar size={14} /> Eventos
+            </button>
+            <button
+              onClick={() => { navigate("/transmision"); window.scrollTo({ top: 0 }); }}
+              className="border border-ndfm-gold/40 text-ndfm-gold font-sans font-semibold text-[12px] px-6 py-3 rounded-full hover:bg-ndfm-gold/10 active:scale-[0.97] transition-all flex items-center gap-2"
+            >
+              <Play size={14} /> En Vivo
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Slide dots */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-        {SLIDES.map((_, i) => (
-          <button key={i} onClick={() => setCurrent(i)} className={`transition-all duration-300 rounded-full ${i === current ? "w-6 h-1.5 bg-ndfm-gold" : "w-1.5 h-1.5 bg-white/30"}`} />
-        ))}
-      </div>
+      {/* === DESKTOP HERO — Full immersive === */}
+      <div className="hidden lg:flex relative h-[85vh] min-h-[600px] items-center justify-center">
+        <div className="absolute inset-0">
+          <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(15,13,11,0.5)] via-[rgba(15,13,11,0.25)] to-[rgba(15,13,11,0.9)]" />
+        </div>
 
-      {/* Scroll cue */}
-      <div className="absolute bottom-8 right-8 flex flex-col items-center gap-2 z-10 animate-scroll-pulse hidden lg:flex">
-        <span className="font-sans text-[9px] tracking-[3px] text-white/30 uppercase rotate-90 origin-center mb-4">scroll</span>
-        <div className="w-px h-12 bg-gradient-to-b from-white/30 to-transparent" />
+        <div className="relative z-10 text-center px-6 max-w-[800px] mx-auto">
+          <img
+            src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
+            alt="NDFM"
+            className="w-20 h-20 rounded-full mx-auto mb-6 shadow-[0_0_60px_rgba(209,171,92,0.35)] border-2 border-ndfm-gold/40"
+          />
+          <h1 className="font-serif font-black text-white mb-2" style={{ fontSize: "clamp(48px,7vw,88px)", lineHeight: 0.95 }}>
+            Nación de Fe
+          </h1>
+          <h2 className="font-serif font-black text-ndfm-gold" style={{ fontSize: "clamp(28px,4vw,48px)", lineHeight: 0.95 }}>
+            Michigan
+          </h2>
+
+          <div className="flex items-center justify-center gap-4 my-6">
+            <div className="w-12 h-px bg-ndfm-gold/40" />
+            <div className="w-2 h-2 rounded-full bg-ndfm-gold" />
+            <div className="w-12 h-px bg-ndfm-gold/40" />
+          </div>
+
+          <p className="font-sans text-[12px] font-bold tracking-[5px] text-white/50 uppercase mb-3">
+            Red Apostólica UCDH
+          </p>
+          <p className="font-serif text-white/60 text-[18px] leading-relaxed max-w-[500px] mx-auto mb-10">
+            Casa Apostólica de Avivamiento — Discipulando naciones desde Michigan.
+          </p>
+
+          <div className="flex gap-4 justify-center">
+            <button
+              onClick={() => { navigate("/calendario"); window.scrollTo({ top: 0 }); }}
+              className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all"
+            >
+              Próximos Eventos →
+            </button>
+            <button
+              onClick={() => { navigate("/transmision"); window.scrollTo({ top: 0 }); }}
+              className="border border-ndfm-gold/50 text-ndfm-gold font-sans font-semibold text-[14px] px-8 py-4 rounded-full hover:bg-ndfm-gold/10 transition-all"
+            >
+              Ver En Vivo
+            </button>
+          </div>
+        </div>
+
+        {/* Scroll cue */}
+        <div className="absolute bottom-8 right-8 flex flex-col items-center gap-2 z-10 animate-scroll-pulse">
+          <span className="font-sans text-[9px] tracking-[3px] text-white/30 uppercase rotate-90 origin-center mb-4">scroll</span>
+          <div className="w-px h-12 bg-gradient-to-b from-white/30 to-transparent" />
+        </div>
       </div>
     </section>
   );

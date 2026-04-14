@@ -4,6 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 
 const ALL_SECTIONS = [
+  { id: "slider", label: "Carrusel Destacado", default: true },
   { id: "quienes", label: "Quiénes Somos", default: true },
   { id: "bible", label: "Biblia Interactiva", default: true },
   { id: "devotional", label: "Devocional del Día", default: true },

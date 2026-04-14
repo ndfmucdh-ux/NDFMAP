@@ -17,6 +17,8 @@ import HomeEditMode from "../components/HomeEditMode";
 import EventsTile from "../components/EventsTile";
 import SermonsTile from "../components/SermonsTile";
 import DevotionalTile from "../components/DevotionalTile";
+import HeroSlider from "../components/HeroSlider";
+import HomeSectionWrapper from "../components/HomeSectionWrapper";
 import { BookOpen, Edit3 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -46,6 +48,7 @@ function BibleTile() {
 }
 
 const SECTION_MAP = {
+  slider: HeroSlider,
   bible: BibleTile,
   devotional: DevotionalTile,
   plans: PlanesHighlightTile,
@@ -63,7 +66,7 @@ const SECTION_MAP = {
   quienes: QuienesSomosSection,
 };
 
-const DEFAULT_ORDER = ["quienes","bible","devotional","plans","navtiles","sermons","events","ministry","visit","steps","livestream","scripture","giving","testimonials","prayer"];
+const DEFAULT_ORDER = ["slider","quienes","events","bible","devotional","plans","navtiles","sermons","ministry","visit","steps","livestream","scripture","giving","testimonials","prayer"];
 
 export default function Home() {
   const { user } = useAuth();
@@ -116,7 +119,11 @@ export default function Home() {
         {sectionOrder.map(id => {
           const Component = SECTION_MAP[id];
           if (!Component) return null;
-          return <Component key={id} />;
+          return (
+            <HomeSectionWrapper key={id} id={id} onEditClick={() => setEditMode(true)}>
+              <Component />
+            </HomeSectionWrapper>
+          );
         })}
       </div>
 
