@@ -10,6 +10,7 @@ import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay, addMonths,
 import { useAuth } from "@/lib/AuthContext";
 import AiImageGenerator from "../components/AiImageGenerator";
 import { motion, AnimatePresence } from "framer-motion";
+import { toast } from "sonner";
 
 const ES_MONTHS = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 const ES_DAYS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
@@ -45,6 +46,45 @@ export default function CalendarioEventos() {
   const [qrData, setQrData] = useState(null);
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [registeredEvents, setRegisteredEvents] = useState([]);
+  const [registering, setRegistering] = useState(null);
+
+  const handleRegister = async (ev) => {
+    if (!user) { base44.auth.redirectToLogin(window.location.href); return; }
+    if (registeredEvents.includes(ev.id)) return;
+    setRegistering(ev.id);
+    await base44.entities.RegistroEvento.create({
+      nombre: user.full_name || user.email,
+      email: user.email,
+      evento: ev.title,
+      personas: 1,
+      notas: `Fecha: ${ev.date} | Hora: ${ev.time || ''} | Lugar: ${ev.location || ''}`
+    });
+    setRegisteredEvents(prev => [...prev, ev.id]);
+    setRegistering(null);
+    toast.success(`¡Te registraste en "${ev.title}"!`);
+  };
+
+  useEffect(() => {
+    if (user) {
+      base44.entities.RegistroEvento.filter({ email: user.email }, "-created_date", 100).then(regs => {
+        const names = regs.map(r => r.evento);
+        // match registered event names to current events
+        setRegisteredEvents(prev => prev); // will be matched below after allEvents load
+        // store names for matching
+        window.__registeredEventNames = names;
+      }).catch(() => {});
+    }
+  }, [user]);
+
+  // Match registration names to event IDs
+  useEffect(() => {
+    if (window.__registeredEventNames && allEvents.length > 0) {
+      const names = window.__registeredEventNames;
+      const ids = allEvents.filter(e => names.includes(e.title)).map(e => e.id);
+      if (ids.length > 0) setRegisteredEvents(ids);
+    }
+  }, [entityEvents, breezeEvents]);
 
   const googleCalUrl = (ev) => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&details=${encodeURIComponent(ev.description||'')}&location=${encodeURIComponent(ev.location||'')}&dates=${(ev.date||'').replace(/-/g,'')}/${(ev.date||'').replace(/-/g,'')}`;
 
@@ -240,7 +280,10 @@ export default function CalendarioEventos() {
                         </div>
                         {ev.description && <p className="font-sans text-[13px] text-white/40 line-clamp-2 leading-relaxed">{ev.description}</p>}
                         <div className="mt-5 pt-4 border-t border-white/5 flex items-center justify-between">
-                          <a href={`/registro-eventos?evento=${encodeURIComponent(ev.title)}`} onClick={e => e.stopPropagation()} className="font-sans text-[12px] font-bold text-ndfm-gold hover:underline">RSVP →</a>
+                          <button onClick={(e) => { e.stopPropagation(); handleRegister(ev); }} disabled={registering === ev.id || registeredEvents.includes(ev.id)}
+                            className={`font-sans text-[12px] font-bold px-4 py-1.5 rounded-full transition-all ${registeredEvents.includes(ev.id) ? 'bg-green-500/20 text-green-400 border border-green-500/30' : 'bg-ndfm-gold/15 text-ndfm-gold border border-ndfm-gold/30 hover:bg-ndfm-gold hover:text-ndfm-dark'}`}>
+                            {registering === ev.id ? '...' : registeredEvents.includes(ev.id) ? '✓ Registrado' : 'Registrarme'}
+                          </button>
                           <button onClick={(e) => { e.stopPropagation(); setQrData({ url: `${window.location.origin}/calendario?evento=${ev.id}`, title: ev.title }); }} className="p-2 text-white/30 hover:text-ndfm-gold transition-colors"><QrCode size={16}/></button>
                         </div>
                       </div>
@@ -418,7 +461,10 @@ export default function CalendarioEventos() {
               </div>
               {selectedEvent.description && <p className="font-serif text-[15px] text-white/80 leading-relaxed">{selectedEvent.description}</p>}
               <div className="flex flex-col gap-3 pt-4 border-t border-white/10">
-                <a href={`/registro-eventos?evento=${encodeURIComponent(selectedEvent.title)}`} className="flex justify-center items-center gap-2 py-3.5 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light">Confirmar Asistencia (RSVP)</a>
+                <button onClick={() => { handleRegister(selectedEvent); }} disabled={registering === selectedEvent.id || registeredEvents.includes(selectedEvent.id)}
+                  className={`flex justify-center items-center gap-2 py-3.5 rounded-full font-sans font-bold text-[13px] transition-all ${registeredEvents.includes(selectedEvent.id) ? 'bg-green-500/20 text-green-400 border border-green-500/30' : 'bg-ndfm-gold text-ndfm-dark shadow-gold hover:bg-ndfm-gold-light'}`}>
+                  {registering === selectedEvent.id ? 'Registrando...' : registeredEvents.includes(selectedEvent.id) ? '✓ Ya estás registrado' : 'Registrarme'}
+                </button>
                 <div className="flex gap-3">
                   <a href={googleCalUrl(selectedEvent)} target="_blank" rel="noopener noreferrer" className="flex-1 flex justify-center items-center gap-2 py-3 rounded-full border border-ndfm-gold/40 text-ndfm-gold font-sans font-bold text-[12px] hover:bg-ndfm-gold hover:text-ndfm-dark transition-all"><Calendar size={14} /> Google Cal</a>
                   <button onClick={() => { setQrData({ url: `${window.location.origin}/calendario?evento=${selectedEvent.id}`, title: selectedEvent.title }); setSelectedEvent(null); }} className="flex-1 flex justify-center items-center gap-2 py-3 rounded-full border border-white/20 text-white/60 font-sans font-bold text-[12px] hover:border-ndfm-gold/40 hover:text-ndfm-gold transition-all"><QrCode size={14} /> Compartir QR</button>

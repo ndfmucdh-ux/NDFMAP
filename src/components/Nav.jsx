@@ -4,6 +4,7 @@ import { Menu, X, Search, Bell, User, Globe } from "lucide-react";
 import SearchModal from "./SearchModal";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
+import MobileTabBar from "./MobileTabBar";
 
 
 const navLinks = [
@@ -138,7 +139,7 @@ export default function Nav() {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 lg:px-16 transition-all duration-400 ${
+        className={`fixed top-0 left-0 right-0 z-50 hidden lg:flex items-center justify-between px-6 lg:px-16 transition-all duration-400 ${
           scrolled
             ? "bg-[rgba(23,20,17,0.92)] backdrop-blur-xl border-b border-[rgba(209,171,92,0.15)]"
             : "bg-transparent"
@@ -267,53 +268,15 @@ export default function Nav() {
               Planear Mi Visita →
             </button>
           )}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 text-white">
-            
-            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+
         </div>
       </nav>
 
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
 
-      {/* Mobile overlay */}
-      {mobileOpen &&
-      <div className="fixed inset-0 z-40 bg-ndfm-dark flex flex-col pt-[72px] px-6 pb-10 overflow-y-auto">
-          {navLinks.map((link) =>
-        <div key={link.label}>
-              <button
-            onClick={() => link.items ? null : scrollTo(link.href)}
-            className="w-full text-left py-4 font-sans text-[18px] font-semibold text-white border-b border-white/10 flex items-center justify-between">
-            
-                {link.label}
-                {link.items && <span className="text-ndfm-gold text-sm">›</span>}
-              </button>
-              {link.items &&
-          <div className="pl-4 bg-white/5 mb-1 rounded-b-xl">
-                  {link.items.map((item) =>
-            <button
-              key={item.label}
-              onClick={() => scrollTo(item.href)}
-              className="w-full text-left py-3 font-sans text-[14px] text-white/60 border-b border-white/5 last:border-0">
-              
-                      {item.label}
-                    </button>
-            )}
-                </div>
-          }
-            </div>
-        )}
-          <button
-          onClick={() => scrollTo("/#visita")}
-          className="mt-8 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[15px] py-4 rounded-full mb-24">
-          
-            Planear Mi Visita →
-          </button>
-        </div>
-      }
 
+
+      <MobileTabBar />
     </>);
 
 }
