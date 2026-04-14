@@ -17,7 +17,7 @@ const TABS = [
   { id: "slides", label: "Presentación", icon: Presentation, desc: "Crea diapositivas basadas en el contenido" },
 ];
 
-export default function SermonAssistant() {
+export default function SermonAssistant({ embedded }) {
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin';
   const [activeTab, setActiveTab] = useState("topics");
@@ -67,6 +67,39 @@ export default function SermonAssistant() {
   }
 
   const tab = TABS.find(t => t.id === activeTab);
+
+  if (embedded) {
+    const tabObj = TABS.find(t => t.id === activeTab);
+    return (
+      <div className="space-y-6">
+        <div className="flex gap-2 overflow-x-auto pb-2">
+          {TABS.map(t => {
+            const Icon = t.icon;
+            return (
+              <button key={t.id} onClick={() => { setActiveTab(t.id); setResult(""); }}
+                className={`shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl font-sans font-bold text-[11px] border transition-all ${activeTab === t.id ? "bg-ndfm-gold/15 border-ndfm-gold/30 text-ndfm-gold" : "bg-ndfm-surface border-white/6 text-white/50"}`}>
+                <Icon size={14} /> {t.label}
+              </button>
+            );
+          })}
+        </div>
+        <div className="bg-ndfm-surface border border-white/8 rounded-2xl p-5">
+          <textarea value={prompt} onChange={e => setPrompt(e.target.value)} placeholder="Escribe el tema..." rows={2}
+            className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold/40 resize-none mb-3 placeholder:text-white/20" />
+          <button onClick={handleGenerate} disabled={loading}
+            className="w-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] py-3 rounded-xl shadow-gold hover:bg-ndfm-gold-light disabled:opacity-50 flex items-center justify-center gap-2">
+            {loading ? <><Loader2 size={16} className="animate-spin" /> Generando...</> : <><Sparkles size={16} /> Generar</>}
+          </button>
+        </div>
+        {result && (
+          <div className="bg-ndfm-surface border border-ndfm-gold/20 rounded-2xl p-6 relative">
+            <button onClick={copyToClipboard} className="absolute top-3 right-3 p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/40 hover:text-ndfm-gold"><Copy size={14} /></button>
+            <div className="devocional-clase-content"><ReactMarkdown>{result}</ReactMarkdown></div>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="bg-ndfm-dark min-h-screen">

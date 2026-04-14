@@ -11,7 +11,7 @@ import EventTaskPanel from "../components/planificador/EventTaskPanel";
 import EventMaterialPanel from "../components/planificador/EventMaterialPanel";
 import EventChecklistPanel from "../components/planificador/EventChecklistPanel";
 
-export default function PlanificadorEventos() {
+export default function PlanificadorEventos({ embedded }) {
   const { user } = useAuth();
   const isAdmin = user?.role === "admin";
   const [eventos, setEventos] = useState([]);
@@ -34,6 +34,63 @@ export default function PlanificadorEventos() {
     { id: "materiales", label: "Materiales", icon: Package },
     { id: "asistencia", label: "Checklist", icon: Users },
   ];
+
+  const planContent = (
+    <div className="flex-1 w-full max-w-[1200px] mx-auto px-4 md:px-6 py-8">
+      {/* Content rendered below */}
+    </div>
+  );
+
+  if (embedded) {
+    return (
+      <div className="w-full">
+        <div className="grid lg:grid-cols-3 gap-6">
+          <div className="space-y-3">
+            <h3 className="font-sans text-[11px] font-bold text-white/40 uppercase tracking-wider mb-2">Próximos Eventos</h3>
+            {loading ? (
+              <div className="flex justify-center py-10"><div className="w-6 h-6 border-2 border-ndfm-gold/30 border-t-ndfm-gold rounded-full animate-spin" /></div>
+            ) : eventos.map(evt => (
+              <button key={evt.id} onClick={() => setSelectedEvento(evt)}
+                className={`w-full text-left rounded-2xl border p-4 transition-all ${selectedEvento?.id === evt.id ? 'bg-ndfm-gold/10 border-ndfm-gold/40' : 'bg-ndfm-surface border-white/8 hover:border-white/15'}`}>
+                <h4 className="font-serif font-bold text-white text-[14px] mb-1">{evt.title}</h4>
+                <span className="font-sans text-[10px] text-white/30">{evt.date}</span>
+              </button>
+            ))}
+          </div>
+          <div className="lg:col-span-2">
+            {!selectedEvento ? (
+              <div className="bg-ndfm-surface border border-white/8 rounded-3xl p-10 text-center flex flex-col items-center justify-center min-h-[200px]">
+                <Calendar size={40} className="text-white/10 mb-3" />
+                <p className="font-sans text-[13px] text-white/30">Selecciona un evento</p>
+              </div>
+            ) : (
+              <div className="bg-ndfm-surface border border-white/8 rounded-3xl overflow-hidden">
+                <div className="p-5 border-b border-white/8 bg-black/20">
+                  <h2 className="font-serif font-bold text-white text-[20px]">{selectedEvento.title}</h2>
+                </div>
+                <div className="flex border-b border-white/5">
+                  {TABS.map(t => {
+                    const Icon = t.icon;
+                    return (
+                      <button key={t.id} onClick={() => setActiveTab(t.id)}
+                        className={`flex-1 flex items-center justify-center gap-2 py-3 font-sans text-[12px] font-bold transition-colors ${activeTab === t.id ? 'text-ndfm-gold border-b-2 border-ndfm-gold' : 'text-white/35'}`}>
+                        <Icon size={14} /> {t.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="p-5">
+                  {activeTab === "tareas" && <EventTaskPanel eventoId={selectedEvento.id} isAdmin={isAdmin} />}
+                  {activeTab === "materiales" && <EventMaterialPanel eventoId={selectedEvento.id} isAdmin={isAdmin} />}
+                  {activeTab === "asistencia" && <EventChecklistPanel eventoId={selectedEvento.id} isAdmin={isAdmin} user={user} />}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-ndfm-dark min-h-screen flex flex-col">

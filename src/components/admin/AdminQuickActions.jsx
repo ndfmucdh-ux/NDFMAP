@@ -27,9 +27,9 @@ export default function AdminQuickActions() {
   };
 
   const actions = [
-    { icon: BarChart3, label: "Métricas Avanzadas", desc: "Análisis ministerial completo", onClick: () => navigate("/admin/analisis") },
-    { icon: MessageSquare, label: "Pastoral", desc: "Seguimiento espiritual", onClick: () => navigate("/admin/pastoral") },
-    { icon: Calendar, label: "Planificador", desc: "Gestión de eventos", onClick: () => navigate("/admin/planificador") },
+    { icon: BarChart3, label: "Métricas Avanzadas", desc: "Análisis ministerial completo", onClick: () => navigate("/admin/centro?tab=analisis") },
+    { icon: MessageSquare, label: "Pastoral", desc: "Seguimiento espiritual", onClick: () => navigate("/admin/centro?tab=pastoral") },
+    { icon: Calendar, label: "Planificador", desc: "Gestión de eventos", onClick: () => navigate("/admin/centro?tab=planificador") },
     { icon: Download, label: "Exportar PDF", desc: exporting ? "Generando..." : "Reporte completo", onClick: handleExport },
   ];
 

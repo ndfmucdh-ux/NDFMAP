@@ -8,7 +8,7 @@ export default function LivestreamSection() {
       <div className="max-w-[1200px] mx-auto">
         <div className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl overflow-hidden">
           <div className="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1400&q=80" alt="" className="w-full h-full object-cover opacity-20" />
+            <img src="https://images.unsplash.com/photo-1478147427282-58a87a120781?w=1400&q=80" alt="" className="w-full h-full object-cover opacity-20" />
             <div className="absolute inset-0 bg-gradient-to-r from-ndfm-surface via-ndfm-surface/80 to-transparent" />
           </div>
           <div className="relative z-10 grid lg:grid-cols-2 gap-0">

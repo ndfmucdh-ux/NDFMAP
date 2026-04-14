@@ -12,13 +12,45 @@ function sanitize(text) {
     .replace(/ú/g, 'u').replace(/Ú/g, 'U')
     .replace(/ñ/g, 'n').replace(/Ñ/g, 'N')
     .replace(/ü/g, 'u').replace(/Ü/g, 'U')
-    .replace(/¿/g, '').replace(/¡/g, '')
+    .replace(/¿/g, '?').replace(/¡/g, '!')
     .replace(/«/g, '"').replace(/»/g, '"')
-    .replace(/"/g, '"').replace(/"/g, '"')
-    .replace(/'/g, "'").replace(/'/g, "'")
-    .replace(/—/g, ' - ').replace(/–/g, '-')
-    .replace(/…/g, '...')
+    .replace(/\u201C/g, '"').replace(/\u201D/g, '"')
+    .replace(/\u2018/g, "'").replace(/\u2019/g, "'")
+    .replace(/\u2014/g, ' - ').replace(/\u2013/g, '-')
+    .replace(/\u2026/g, '...')
     .replace(/[^\x20-\x7E\n\r\t]/g, '');
+}
+
+// Strip HTML tags and convert to clean text with proper spacing
+function stripHTML(html) {
+  if (!html) return '';
+  return html
+    // Replace block elements with double newlines
+    .replace(/<\/?(p|div|h[1-6]|br|li|ul|ol|blockquote|hr)[^>]*>/gi, (match) => {
+      if (match.startsWith('</')) return '\n\n';
+      if (match.toLowerCase().startsWith('<br')) return '\n';
+      if (match.toLowerCase().startsWith('<li')) return '\n- ';
+      return '\n';
+    })
+    // Remove remaining tags
+    .replace(/<[^>]*>/g, '')
+    // Decode entities
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    // Fix multiple spaces
+    .replace(/[ \t]+/g, ' ')
+    // Fix multiple newlines (max 2)
+    .replace(/\n{3,}/g, '\n\n')
+    // Fix space after period/colon where next sentence starts
+    .replace(/\.([A-Z])/g, '. $1')
+    .replace(/:([A-Z])/g, ': $1')
+    .replace(/,([A-Z])/g, ', $1')
+    .replace(/;([A-Z])/g, '; $1')
+    .trim();
 }
 
 Deno.serve(async (req) => {
@@ -45,7 +77,8 @@ Deno.serve(async (req) => {
       if (isBold) doc.setFont('helvetica', 'bold');
       else doc.setFont('helvetica', 'normal');
       
-      const lines = doc.splitTextToSize(sanitize(text), maxWidth);
+      const sanitized = sanitize(text);
+      const lines = doc.splitTextToSize(sanitized, maxWidth);
       for (const line of lines) {
         if (y > 275) { doc.addPage(); y = 20; }
         doc.text(line, margin, y);
@@ -53,9 +86,25 @@ Deno.serve(async (req) => {
       }
     };
 
-    const stripHTML = (html) => {
-      if (!html) return '';
-      return html.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim();
+    // Adds multi-paragraph text with proper spacing
+    const addParagraphs = (text, fontSize, color, isBold = false, lineHeight = 6.5) => {
+      const paragraphs = text.split(/\n\n+/);
+      for (let i = 0; i < paragraphs.length; i++) {
+        const para = paragraphs[i].trim();
+        if (!para) continue;
+        
+        // Check if it's a list item
+        if (para.startsWith('- ')) {
+          const items = para.split('\n').filter(l => l.trim());
+          for (const item of items) {
+            addText(item, fontSize, color, isBold, lineHeight);
+          }
+        } else {
+          addText(para, fontSize, color, isBold, lineHeight);
+        }
+        
+        if (i < paragraphs.length - 1) y += 3; // gap between paragraphs
+      }
     };
 
     // Header line
@@ -89,7 +138,7 @@ Deno.serve(async (req) => {
 
     if (devocional.versiculo) {
       addText('VERSICULO CLAVE', 9, [209, 171, 92], true, 6);
-      y += 2;
+      y += 3;
       addText(devocional.versiculo, 11, [80, 80, 80], false, 6);
       y += 3;
       if (devocional.texto) {
@@ -101,16 +150,16 @@ Deno.serve(async (req) => {
     const reflexionText = stripHTML(devocional.reflexion);
     if (reflexionText) {
       addText('REFLEXION', 9, [209, 171, 92], true, 6);
-      y += 2;
-      addText(reflexionText, 11, [60, 60, 60], false, 6);
+      y += 3;
+      addParagraphs(reflexionText, 10.5, [60, 60, 60], false, 6);
       y += 8;
     }
 
     const aplicacionText = stripHTML(devocional.aplicacion);
     if (aplicacionText) {
       addText('APLICACION PRACTICA', 9, [209, 171, 92], true, 6);
-      y += 2;
-      addText(aplicacionText, 11, [60, 60, 60], false, 6);
+      y += 3;
+      addParagraphs(aplicacionText, 10.5, [60, 60, 60], false, 6);
       y += 8;
     }
 

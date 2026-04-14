@@ -8,7 +8,7 @@ import { Shield, Search, User, Mail, MessageCircle, AlertCircle, Heart, Calendar
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 
-export default function AdminPastoral() {
+export default function AdminPastoral({ embedded }) {
   const { user } = useAuth();
   const [miembros, setMiembros] = useState([]);
   const [peticiones, setPeticiones] = useState([]);
@@ -50,6 +50,27 @@ export default function AdminPastoral() {
   }
 
   const filteredMiembros = miembros.filter(m => m.full_name?.toLowerCase().includes(search.toLowerCase()) || m.email?.toLowerCase().includes(search.toLowerCase()));
+
+  const mainContent = (
+    <>
+        {loading ? (
+          <div className="flex justify-center items-center h-40"><div className="w-8 h-8 border-4 border-white/20 border-t-ndfm-gold rounded-full animate-spin"></div></div>
+        ) : (
+          <>
+            <div className="flex flex-wrap items-center gap-3 mb-8 border-b border-white/10 pb-4">
+              <button onClick={() => setTab("dashboard")} className={`font-sans text-[13px] font-bold px-5 py-2 rounded-full transition-all ${tab === "dashboard" ? "bg-ndfm-gold text-ndfm-dark" : "text-white/50 hover:bg-white/5"}`}>Dashboard</button>
+              <button onClick={() => setTab("miembros")} className={`font-sans text-[13px] font-bold px-5 py-2 rounded-full transition-all ${tab === "miembros" ? "bg-ndfm-gold text-ndfm-dark" : "text-white/50 hover:bg-white/5"}`}>Miembros</button>
+              <button onClick={() => setTab("peticiones")} className={`font-sans text-[13px] font-bold px-5 py-2 rounded-full transition-all ${tab === "peticiones" ? "bg-ndfm-gold text-ndfm-dark" : "text-white/50 hover:bg-white/5"}`}>Peticiones</button>
+              <button onClick={() => setTab("reuniones")} className={`font-sans text-[13px] font-bold px-5 py-2 rounded-full transition-all ${tab === "reuniones" ? "bg-ndfm-gold text-ndfm-dark" : "text-white/50 hover:bg-white/5"}`}>Discipulado</button>
+            </div>
+          </>
+        )}
+    </>
+  );
+
+  if (embedded) {
+    return <div>{mainContent}</div>;
+  }
 
   return (
     <div className="bg-ndfm-dark min-h-screen">

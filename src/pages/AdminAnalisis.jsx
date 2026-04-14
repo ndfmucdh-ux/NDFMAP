@@ -11,7 +11,7 @@ import { base44 } from "@/api/base44Client";
 
 const COLORS = ['#D1AB5C', '#A6801C', '#F5E0AD', '#4A4641'];
 
-export default function AdminAnalisis() {
+export default function AdminAnalisis({ embedded }) {
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [metrics, setMetrics] = useState(null);
@@ -70,6 +70,25 @@ export default function AdminAnalisis() {
             <BackButton />
         </div>
         <Footer />
+      </div>
+    );
+  }
+
+  if (embedded) {
+    return (
+      <div className="space-y-8">
+        {loading || !metrics ? (
+          <div className="flex justify-center items-center h-40"><div className="w-8 h-8 border-4 border-white/20 border-t-ndfm-gold rounded-full animate-spin"></div></div>
+        ) : (
+          <div className="space-y-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl p-6 relative overflow-hidden shadow-lg"><UserCheck size={40} className="absolute -right-2 -bottom-2 text-white/5" /><p className="font-sans text-[11px] font-bold text-ndfm-gold uppercase tracking-wider mb-2">Retención Nuevos</p><p className="font-serif font-black text-white text-[32px]">{metrics.kpis.tasaRetencion}</p></div>
+              <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl p-6 relative overflow-hidden shadow-lg"><HomeIcon size={40} className="absolute -right-2 -bottom-2 text-white/5" /><p className="font-sans text-[11px] font-bold text-ndfm-gold uppercase tracking-wider mb-2">Crecimiento Grupos</p><p className="font-serif font-black text-white text-[32px]">{metrics.kpis.crecimientoGrupos}</p></div>
+              <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl p-6 relative overflow-hidden shadow-lg"><Heart size={40} className="absolute -right-2 -bottom-2 text-white/5" /><p className="font-sans text-[11px] font-bold text-ndfm-gold uppercase tracking-wider mb-2">Participación Dadores</p><p className="font-serif font-black text-white text-[32px]">{metrics.kpis.participacionDonaciones}</p></div>
+              <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl p-6 relative overflow-hidden shadow-lg"><BookOpen size={40} className="absolute -right-2 -bottom-2 text-white/5" /><p className="font-sans text-[11px] font-bold text-ndfm-gold uppercase tracking-wider mb-2">Lectura Promedio</p><p className="font-serif font-black text-white text-[32px]">{metrics.kpis.lecturaPromedio}</p></div>
+            </div>
+          </div>
+        )}
       </div>
     );
   }

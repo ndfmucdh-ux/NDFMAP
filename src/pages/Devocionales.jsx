@@ -3,7 +3,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { BookOpen, Plus, X, Wand2, Bell, Search } from "lucide-react";
+import { BookOpen, Plus, X, Wand2, Bell, Search, Edit2 } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
@@ -353,15 +353,25 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
             return (
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 {Object.entries(groups).map(([cat, items]) => (
-                  <button key={cat} onClick={() => setActiveCategory(cat)}
-                    className="relative h-[160px] md:h-[200px] rounded-[1.5rem] overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all">
+                  <div key={cat} className="relative h-[160px] md:h-[200px] rounded-[1.5rem] overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all cursor-pointer" onClick={() => setActiveCategory(cat)}>
                     <img src={CAT_IMAGES[cat] || CAT_IMAGES.General} alt={cat} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/50 to-transparent" />
                     <div className="absolute bottom-0 left-0 right-0 p-5">
                       <h3 className="font-serif font-black text-white text-[18px] md:text-[22px] leading-tight">{cat}</h3>
                       <p className="font-sans text-[11px] text-white/50 mt-1">{items.length} devocionales</p>
                     </div>
-                  </button>
+                    {isAdmin && (
+                      <label className="absolute top-3 right-3 z-20 w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => e.stopPropagation()}>
+                        <Edit2 size={13} />
+                        <input type="file" className="hidden" accept="image/*" onChange={async (e) => {
+                          const file = e.target.files[0]; if (!file) return;
+                          const { file_url } = await base44.integrations.Core.UploadFile({ file });
+                          CAT_IMAGES[cat] = file_url;
+                          loadData();
+                        }} />
+                      </label>
+                    )}
+                  </div>
                 ))}
               </div>
             );

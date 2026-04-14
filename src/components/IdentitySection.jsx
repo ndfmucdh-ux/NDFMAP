@@ -36,13 +36,13 @@ export default function IdentitySection() {
           </div>
         </div>
 
-        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-12 items-center lg:items-stretch px-6 lg:px-0 pt-8 lg:pt-12">
+        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-12 items-center lg:items-stretch px-6 pt-8 lg:pt-12">
           <div className={`flex flex-col justify-center items-center text-center lg:items-start lg:text-left transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
             <div className="w-8 h-0.5 bg-ndfm-gold mb-6" />
-            <p className="font-serif text-white/65 text-[16px] leading-[1.9] mb-8 max-w-[600px]">
+            <p className="font-serif text-white/65 text-[16px] leading-[1.9] mb-8 max-w-[600px] mx-auto lg:mx-0">
               Nación de Fe Michigan es una iglesia hispana en el corazón de Michigan, comprometida con revelar el corazón del Padre a cada generación. Somos parte de la Red Apostólica Nacion de Fe y también fundadores de la red Apostólica UCDH.
             </p>
-            <blockquote className="border-l-2 border-ndfm-gold pl-6 font-serif italic text-white/55 text-[15px] leading-relaxed text-left max-w-[600px]">
+            <blockquote className="border-l-2 border-ndfm-gold pl-6 font-serif italic text-white/55 text-[15px] leading-relaxed text-left max-w-[600px] mx-auto lg:mx-0">
               "Porque somos hechura suya, creados en Cristo Jesús para buenas obras."<br />
               <span className="font-sans not-italic text-ndfm-gold/70 text-[11px] font-bold tracking-wider">— EFESIOS 2:10</span>
             </blockquote>

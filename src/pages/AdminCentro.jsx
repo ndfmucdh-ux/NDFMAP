@@ -1,7 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import { Shield, LayoutDashboard, Users, ShieldCheck, Award, Heart, ArrowLeft, Home, Send, ClipboardList, FileText, BarChart3 } from "lucide-react";
+import { Shield, LayoutDashboard, Users, ShieldCheck, Award, Heart, ArrowLeft, Home, Send, ClipboardList, FileText, BarChart3, Mic, Flame, Calendar, MessageSquare, Zap } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import AdminSidebar from "../components/admin/AdminSidebar";
 import AdminStatsGrid from "../components/admin/AdminStatsGrid";
@@ -15,6 +15,11 @@ import TelegramPanel from "../components/admin/TelegramPanel";
 import EncuestasAdmin from "../components/admin/EncuestasAdmin";
 import FormulariosAdmin from "../components/admin/FormulariosAdmin";
 import AdminReportsVisual from "../components/admin/AdminReportsVisual";
+import AdminReportes from "./AdminReportes";
+import AdminPastoral from "./AdminPastoral";
+import AdminAnalisis from "./AdminAnalisis";
+import PlanificadorEventos from "./PlanificadorEventos";
+import SermonAssistant from "./SermonAssistant";
 
 export default function AdminCentro() {
   const { user } = useAuth();
@@ -97,6 +102,14 @@ export default function AdminCentro() {
         return <FormulariosAdmin />;
       case "reportes":
         return <AdminReportsVisual />;
+      case "analisis":
+        return <AdminAnalisis embedded />;
+      case "pastoral":
+        return <AdminPastoral embedded />;
+      case "planificador":
+        return <PlanificadorEventos embedded />;
+      case "sermones_ai":
+        return <SermonAssistant embedded />;
       default:
         return (
           <div className="space-y-8">
@@ -122,6 +135,10 @@ export default function AdminCentro() {
     { key: "encuestas", label: "Encuestas", icon: ClipboardList, color: "from-amber-500 to-orange-600" },
     { key: "formularios", label: "Formularios", icon: FileText, color: "from-cyan-500 to-teal-600" },
     { key: "reportes", label: "Reportes", icon: BarChart3, color: "from-indigo-500 to-purple-600" },
+    { key: "analisis", label: "Análisis", icon: Zap, color: "from-lime-500 to-green-600" },
+    { key: "pastoral", label: "Pastoral", icon: MessageSquare, color: "from-rose-500 to-pink-600" },
+    { key: "planificador", label: "Planificador", icon: Calendar, color: "from-teal-500 to-cyan-600" },
+    { key: "sermones_ai", label: "Sermones AI", icon: Mic, color: "from-fuchsia-500 to-purple-600" },
   ];
 
   return (
