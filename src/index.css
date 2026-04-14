@@ -44,6 +44,8 @@
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
     overscroll-behavior: none;
+    width: 100%;
+    max-width: 100vw;
   }
 
   button, a, nav, svg {
@@ -196,6 +198,8 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
   #root {
     background-color: #171411;
     min-height: 100dvh;
+    overflow-x: hidden;
+    width: 100%;
   }
   
   /* Accessibility: Ensure minimum contrast (4.5:1) for Apple guidelines on mobile */

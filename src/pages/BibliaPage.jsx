@@ -3,7 +3,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
-import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X, Share2 } from "lucide-react";
+import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X, Share2, Sun, Moon } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useNavigate } from "react-router-dom";
 import EditableHeader from "../components/EditableHeader";
@@ -273,7 +273,12 @@ export default function BibliaPage() {
           defaultSubtitle="Sumérgete en las escrituras, resalta lo que te hable, guarda tus favoritos y toma notas directamente sobre la Palabra."
           defaultImage="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80"
         />
-        <div className="relative z-10 max-w-[680px] mx-auto mt-6" />
+        <div className="relative z-10 max-w-[680px] mx-auto mt-6 flex justify-center">
+          <button onClick={() => setThemeMode(isDark ? "light" : "dark")} className="flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-5 py-2.5 rounded-full text-white font-sans text-[12px] font-bold hover:bg-white/20 transition-colors">
+            {isDark ? <Sun size={14} className="text-ndfm-gold" /> : <Moon size={14} className="text-ndfm-gold" />}
+            {isDark ? "Modo Claro" : "Modo Oscuro"}
+          </button>
+        </div>
       </div>
 
       <div className="max-w-[1400px] mx-auto px-4 lg:px-8 py-10">

@@ -206,7 +206,7 @@ export default function VirtualTour() {
   const stepImage = customImages[step.id] || step.image;
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
+    <div className="bg-ndfm-dark min-h-screen overflow-x-hidden">
       {!isFirstTime && <Nav />}
       <div className={isFirstTime ? "" : "pt-[72px]"} style={isFirstTime ? {} : { paddingTop: 'calc(72px + env(safe-area-inset-top))' }}>
         {/* Progress Bar */}
@@ -238,7 +238,7 @@ export default function VirtualTour() {
         <AnimatePresence mode="wait">
           <motion.div key={step.id} initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -50 }} transition={{ duration: 0.4, ease: "easeInOut" }}>
             {/* Hero Image */}
-            <div className="relative h-[300px] md:h-[400px] overflow-hidden">
+            <div className="relative h-[220px] md:h-[400px] overflow-hidden">
               <img src={stepImage} alt="" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-ndfm-dark via-ndfm-dark/60 to-transparent" />
               
@@ -293,7 +293,7 @@ export default function VirtualTour() {
         </AnimatePresence>
 
         {/* Navigation */}
-        <div className="sticky bottom-0 bg-ndfm-deeper/90 backdrop-blur-xl border-t border-white/6 p-4 z-30" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 16px)' }}>
+        <div className="sticky bottom-0 bg-ndfm-deeper/90 backdrop-blur-xl border-t border-white/6 p-4 z-30" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 70px)' }}>
           <div className="max-w-[800px] mx-auto flex items-center justify-between gap-4">
             <button onClick={() => setCurrentStep(Math.max(0, currentStep - 1))} disabled={isFirst}
               className="flex items-center gap-2 font-sans font-bold text-[13px] text-white/50 hover:text-white disabled:opacity-20 transition-colors px-4 py-3">

@@ -48,11 +48,19 @@ export default function CalendarioEventos() {
 
   const googleCalUrl = (ev) => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&details=${encodeURIComponent(ev.description||'')}&location=${encodeURIComponent(ev.location||'')}&dates=${(ev.date||'').replace(/-/g,'')}/${(ev.date||'').replace(/-/g,'')}`;
 
+  const [breezeEvents, setBreezeEvents] = useState([]);
+
   useEffect(() => {
     base44.entities.Evento.list("-date", 2500).then(setEntityEvents).catch(() => {});
+    // Fetch Breeze/Tithe.ly calendar events
+    base44.functions.invoke("fetchBreezeCalendar", {}).then(res => {
+      if (res.data?.events) {
+        setBreezeEvents(res.data.events.map((e, i) => ({ ...e, id: `breeze_${i}`, image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80" })));
+      }
+    }).catch(() => {});
   }, []);
 
-  const allEvents = [...entityEvents, ...STATIC_EVENTS];
+  const allEvents = [...entityEvents, ...breezeEvents, ...STATIC_EVENTS];
 
   const filtered = allEvents.filter(e => {
     const catMatch = activeCategory === "Todos" || e.category === activeCategory;

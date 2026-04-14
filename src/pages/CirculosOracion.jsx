@@ -4,7 +4,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
-import { Users, Lock, Plus, MessageCircle, Heart, X, Send } from "lucide-react";
+import { Users, Lock, Plus, MessageCircle, Heart, X, Send, UserPlus, Trash2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -19,6 +19,7 @@ export default function CirculosOracion() {
   const [chat, setChat] = useState([]);
   const [msg, setMsg] = useState("");
   const [circleTab, setCircleTab] = useState("chat");
+  const [addMemberEmail, setAddMemberEmail] = useState("");
 
   const loadData = async () => {
     if (!user) { setLoading(false); return; }
@@ -172,10 +173,61 @@ export default function CirculosOracion() {
               <div className="flex-1 p-6 overflow-y-auto space-y-4 custom-scrollbar bg-gradient-to-b from-transparent to-black/10">
                 {circleTab === "miembros" && (
                   <div className="space-y-3">
+                    {/* Add Member (leader only) */}
+                    {activeCircle.leader_email === user.email && (
+                      <div className="bg-ndfm-gold/5 border border-ndfm-gold/20 rounded-xl p-4 mb-4">
+                        <p className="font-sans text-[11px] font-bold text-ndfm-gold uppercase tracking-wider mb-3">Agregar Miembro</p>
+                        <div className="flex gap-2">
+                          <input
+                            value={addMemberEmail}
+                            onChange={e => setAddMemberEmail(e.target.value)}
+                            placeholder="Email del miembro..."
+                            className="flex-1 px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold"
+                          />
+                          <button
+                            onClick={async () => {
+                              const email = addMemberEmail.trim().toLowerCase();
+                              if (!email || activeCircle.members.includes(email)) {
+                                alert(email ? "Este miembro ya está en el círculo." : "Ingresa un email.");
+                                return;
+                              }
+                              await base44.entities.CirculoOracion.update(activeCircle.id, {
+                                members: [...activeCircle.members, email]
+                              });
+                              setActiveCircle({ ...activeCircle, members: [...activeCircle.members, email] });
+                              setAddMemberEmail("");
+                              loadData();
+                            }}
+                            className="px-4 py-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] rounded-lg hover:bg-ndfm-gold-light transition-colors flex items-center gap-1.5"
+                          >
+                            <UserPlus size={14} /> Agregar
+                          </button>
+                        </div>
+                      </div>
+                    )}
                     {activeCircle.members.map(m => (
-                       <div key={m} className="bg-white/5 border border-white/10 p-3 rounded-xl flex items-center gap-3">
-                         <div className="w-8 h-8 rounded-full bg-ndfm-gold/20 flex items-center justify-center"><Users size={14} className="text-ndfm-gold"/></div>
-                         <span className="font-sans text-[13px] text-white">{m}</span>
+                       <div key={m} className="bg-white/5 border border-white/10 p-3 rounded-xl flex items-center justify-between gap-3">
+                         <div className="flex items-center gap-3">
+                           <div className="w-8 h-8 rounded-full bg-ndfm-gold/20 flex items-center justify-center"><Users size={14} className="text-ndfm-gold"/></div>
+                           <div>
+                             <span className="font-sans text-[13px] text-white">{m}</span>
+                             {m === activeCircle.leader_email && <span className="ml-2 font-sans text-[9px] text-ndfm-gold bg-ndfm-gold/10 px-2 py-0.5 rounded-full">Líder</span>}
+                           </div>
+                         </div>
+                         {activeCircle.leader_email === user.email && m !== user.email && (
+                           <button
+                             onClick={async () => {
+                               if (!confirm(`¿Remover a ${m} del círculo?`)) return;
+                               const updated = activeCircle.members.filter(x => x !== m);
+                               await base44.entities.CirculoOracion.update(activeCircle.id, { members: updated });
+                               setActiveCircle({ ...activeCircle, members: updated });
+                               loadData();
+                             }}
+                             className="p-1.5 text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-lg transition-colors"
+                           >
+                             <Trash2 size={14} />
+                           </button>
+                         )}
                        </div>
                     ))}
                   </div>

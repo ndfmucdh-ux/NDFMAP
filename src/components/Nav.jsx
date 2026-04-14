@@ -21,7 +21,18 @@ const navLinks = [
   { label: "Blog de Predicaciones", href: "/blog-predicaciones" },
   { label: "Series de Predicaciones", href: "/series-predicaciones" },
   { label: "Predicadores", href: "/predicadores" },
-  { label: "Galería y Media", href: "/galeria" }]
+  { label: "Galería y Media", href: "/galeria" },
+  { label: "En Vivo", href: "/transmision" }]
+},
+{
+  label: "DISCIPULADO",
+  href: "/devocionales",
+  items: [
+  { label: "Devocionales", href: "/devocionales" },
+  { label: "Planes de Lectura", href: "/planes-lectura" },
+  { label: "Rutas de Aprendizaje", href: "/rutas" },
+  { label: "La Biblia Interactiva", href: "/biblia" },
+  { label: "Clases de Discipulado", href: "/clases-discipulado" }]
 },
 {
   label: "MINISTERIOS",
@@ -32,6 +43,8 @@ const navLinks = [
   { label: "Hijas del Rey", href: "/hijas-del-rey" },
   { label: "Hijos del Rey", href: "/hijos-del-rey" },
   { label: "Matrimonios de Influencia", href: "/matrimonios" },
+  { label: "Casas de Vida", href: "/casas-de-vida" },
+  { label: "Mentoría", href: "/mentoria" },
   { label: "Voluntarios", href: "/voluntarios" },
   { label: "Panel Voluntarios", href: "/panel-voluntarios" },
   { label: "Mentoría Personal", href: "/ministerio-mentores" }]
@@ -40,30 +53,24 @@ const navLinks = [
   label: "COMUNIDAD",
   href: "/comunidad",
   items: [
-  { label: "La Biblia Interactiva", href: "/biblia" },
-  { label: "Notas Espirituales", href: "/notas" },
-  { label: "Control de Asistencia", href: "/asistencia" },
+  { label: "Noticias", href: "/noticias" },
   { label: "Chat Comunitario", href: "/chat" },
-  { label: "Rutas de Aprendizaje", href: "/rutas" },
-  { label: "Planes de Lectura", href: "/planes-lectura" },
   { label: "Sistema de Oración", href: "/oracion" },
   { label: "Círculos de Oración", href: "/circulos-oracion" },
-  { label: "Mentoría", href: "/mentoria" },
-  { label: "Casas de Vida", href: "/casas-de-vida" },
+  { label: "Testimonios", href: "/testimonios" },
+  { label: "Muro de Fe", href: "/muro-de-fe" },
+  { label: "Directorio", href: "/directorio" },
+  { label: "Notas Espirituales", href: "/notas" },
   { label: "Biblioteca Multimedia", href: "/biblioteca" },
   { label: "Encuestas", href: "/encuestas" },
   { label: "Formularios", href: "/formularios" },
-  { label: "Muro de Fe", href: "/muro-de-fe" },
-  { label: "Testimonios", href: "/testimonios" },
-  { label: "Directorio", href: "/directorio" }]
+  { label: "Control de Asistencia", href: "/asistencia" }]
 },
-{ label: "NOTICIAS", href: "/noticias", items: null },
 { label: "CALENDARIO", href: "/calendario", items: [
   { label: "Próximos Eventos", href: "/calendario" },
   { label: "Planificador (Admin)", href: "/admin/planificador" },
   { label: "Centro de Comando (Admin)", href: "/admin/centro" }
 ]},
-{ label: "EN VIVO", href: "/transmision", items: null },
 { label: "DAR", href: "/donaciones", items: null }];
 
 

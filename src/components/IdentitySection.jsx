@@ -18,12 +18,12 @@ export default function IdentitySection() {
   }, []);
 
   return (
-    <section ref={ref} className="no-pad-bottom pt-0 pb-0 lg:pt-16 lg:pb-0 px-0 lg:px-20 bg-ndfm-dark">
+    <section ref={ref} className="no-pad-bottom pt-0 pb-0 lg:pt-16 lg:pb-0 px-0 lg:px-20 bg-ndfm-dark overflow-hidden">
       <div className="max-w-[1200px] mx-auto w-full">
         {/* Hero Image Header for Quiénes Somos */}
         <div className="relative h-[200px] md:h-[280px] lg:h-[320px] overflow-hidden lg:rounded-t-[2rem]">
-          <img src="https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=1600&q=80" alt="Iglesia Nación de Fe" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-b from-ndfm-dark/40 via-transparent to-ndfm-dark" />
+          <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1600&q=80" alt="Iglesia Nación de Fe" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-ndfm-dark/60 via-ndfm-dark/30 to-ndfm-dark" />
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="text-center">
               <span className="inline-flex items-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full backdrop-blur-md mb-4">
@@ -37,12 +37,12 @@ export default function IdentitySection() {
         </div>
 
         <div className="flex flex-col lg:grid lg:grid-cols-2 gap-12 items-center lg:items-stretch px-6 lg:px-0 pt-8 lg:pt-12">
-          <div className={`flex flex-col justify-center transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+          <div className={`flex flex-col justify-center items-center text-center lg:items-start lg:text-left transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
             <div className="w-8 h-0.5 bg-ndfm-gold mb-6" />
-            <p className="font-serif text-white/65 text-[16px] leading-[1.9] mb-8">
+            <p className="font-serif text-white/65 text-[16px] leading-[1.9] mb-8 max-w-[600px]">
               Nación de Fe Michigan es una iglesia hispana en el corazón de Michigan, comprometida con revelar el corazón del Padre a cada generación. Somos parte de la Red Apostólica Nacion de Fe y también fundadores de la red Apostólica UCDH.
             </p>
-            <blockquote className="border-l-2 border-ndfm-gold pl-6 font-serif italic text-white/55 text-[15px] leading-relaxed">
+            <blockquote className="border-l-2 border-ndfm-gold pl-6 font-serif italic text-white/55 text-[15px] leading-relaxed text-left max-w-[600px]">
               "Porque somos hechura suya, creados en Cristo Jesús para buenas obras."<br />
               <span className="font-sans not-italic text-ndfm-gold/70 text-[11px] font-bold tracking-wider">— EFESIOS 2:10</span>
             </blockquote>
