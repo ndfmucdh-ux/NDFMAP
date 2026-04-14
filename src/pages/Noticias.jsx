@@ -248,16 +248,20 @@ export default function Noticias() {
                 <label className="block font-sans text-[11px] text-white/50 mb-1">O sube un documento</label>
                 <label className="flex items-center justify-center gap-2 w-full bg-black/30 border border-white/15 rounded-xl py-3 cursor-pointer hover:bg-white/5">
                   <Upload size={14} className="text-ndfm-gold" /> <span className="font-sans text-[12px] font-bold text-white">Subir Documento</span>
-                  <input type="file" className="hidden" accept=".pdf,.docx,.doc,.txt" onChange={async (e) => {
+                  <input type="file" className="hidden" accept=".pdf,.docx,.doc,.txt,.csv,.xlsx" onChange={async (e) => {
                     const file = e.target.files[0]; if (!file) return;
                     setSaving(true);
-                    const { file_url } = await base44.integrations.Core.UploadFile({ file });
-                    const extracted = await base44.integrations.Core.ExtractDataFromUploadedFile({
-                      file_url,
-                      json_schema: { type: "object", properties: { title: { type: "string" }, content: { type: "string" } } }
-                    });
-                    if (extracted?.output) {
-                      setFormData(f => ({ ...f, content: extracted.output.content || '', title: f.title || extracted.output.title || '' }));
+                    try {
+                      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+                      const extracted = await base44.integrations.Core.ExtractDataFromUploadedFile({
+                        file_url,
+                        json_schema: { type: "object", properties: { title: { type: "string" }, content: { type: "string" } } }
+                      });
+                      if (extracted?.output) {
+                        setFormData(f => ({ ...f, content: extracted.output.content || '', title: f.title || extracted.output.title || '' }));
+                      }
+                    } catch(err) {
+                      alert("Error procesando documento. Intenta un archivo más pequeño o diferente formato.");
                     }
                     setSaving(false);
                   }} />

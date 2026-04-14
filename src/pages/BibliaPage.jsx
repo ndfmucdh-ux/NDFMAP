@@ -272,11 +272,7 @@ export default function BibliaPage() {
           defaultSubtitle="Sumérgete en las escrituras, resalta lo que te hable, guarda tus favoritos y toma notas directamente sobre la Palabra."
           defaultImage="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80"
         />
-        <div className="relative z-10 max-w-[680px] mx-auto mt-6">
-          <button onClick={() => setThemeMode(isDark ? "light" : "dark")} className="p-2.5 bg-white/5 border border-white/10 rounded-full text-white/70 hover:text-ndfm-gold hover:bg-white/10 transition-colors" title="Cambiar Tema de Lectura">
-            💡 {isDark ? "Modo Claro" : "Modo Oscuro"}
-          </button>
-        </div>
+        <div className="relative z-10 max-w-[680px] mx-auto mt-6" />
       </div>
 
       <div className="max-w-[1400px] mx-auto px-4 lg:px-8 py-10">
@@ -311,9 +307,9 @@ export default function BibliaPage() {
                     <SelectTrigger className={`w-full ${bgInput} font-serif font-bold text-[14px] px-4 py-6 rounded-xl border-none shadow-none`}>
                       <SelectValue placeholder="Traducción" />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="bg-[#211F1A] border border-[#D1AB5C]/30 text-white z-[300]">
                       {VERSIONS.map(v => (
-                        <SelectItem key={v.id} value={v.id}>{v.name}</SelectItem>
+                        <SelectItem key={v.id} value={v.id} className="text-white hover:bg-white/10 focus:bg-white/10 focus:text-ndfm-gold">{v.name}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>

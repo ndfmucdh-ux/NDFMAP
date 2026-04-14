@@ -38,7 +38,7 @@ export default function Hero() {
       {/* Background */}
       <div className="absolute inset-0">
         {SLIDES.map((s, i) => (
-          <div key={i} className={`absolute inset-0 transition-opacity duration-1000 ${i === current ? "opacity-100" : "opacity-0"}`}>
+          <div key={i} className={`absolute inset-0 transition-all duration-[1800ms] ease-in-out ${i === current ? "opacity-100 scale-100" : "opacity-0 scale-105"}`}>
             <img src={s.image} alt="" className="w-full h-full object-cover animate-ken-burns" />
             <div className="absolute inset-0 bg-gradient-to-b from-[rgba(15,13,11,0.55)] via-[rgba(15,13,11,0.3)] to-[rgba(15,13,11,0.9)]" />
           </div>

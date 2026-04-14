@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Menu, X, Search, Bell, User, Globe, Sun } from "lucide-react";
+import { Menu, X, Search, Bell, User, Globe } from "lucide-react";
 import SearchModal from "./SearchModal";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
@@ -54,7 +54,7 @@ const navLinks = [
   { label: "Muro de Fe", href: "/muro-de-fe" },
   { label: "Testimonios", href: "/testimonios" },
   { label: "Directorio", href: "/directorio" },
-  { label: "Onboarding", href: "/onboarding" }]
+  { label: "Guía Virtual", href: "/virtual-tour" }]
 },
 { label: "NOTICIAS", href: "/noticias", items: null },
 { label: "CALENDARIO", href: "/calendario", items: [
@@ -246,16 +246,7 @@ export default function Nav() {
           >
             <Search size={18} />
           </button>
-          <button 
-            onClick={() => {
-              document.documentElement.classList.toggle('light');
-              localStorage.setItem('ndfm-theme', document.documentElement.classList.contains('light') ? 'light' : 'dark');
-            }}
-            className="p-2 text-white/70 hover:text-ndfm-gold transition-colors hidden sm:block"
-            title="Cambiar Tema (Claro/Oscuro)"
-          >
-            <Sun size={18} />
-          </button>
+          {/* Theme toggle removed - uses device system theme */}
           {user ? (
             <button onClick={() => { navigate('/perfil'); window.scrollTo(0,0); }} className="flex items-center justify-center w-8 h-8 lg:w-9 lg:h-9 rounded-full bg-ndfm-gold/20 border border-ndfm-gold/50 overflow-hidden hover:scale-105 transition-transform ml-1 lg:ml-2 shrink-0">
               {user.avatar_url ? <img src={user.avatar_url} className="w-full h-full object-cover" alt="Perfil" /> : <User size={16} className="text-ndfm-gold" />}

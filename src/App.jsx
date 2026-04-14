@@ -66,6 +66,8 @@ import MisDescargas from './pages/MisDescargas';
 import Encuestas from './pages/Encuestas';
 import Formularios from './pages/Formularios';
 import MuroDeFe from './pages/MuroDeFe';
+import VirtualTour from './pages/VirtualTour';
+import SermonAssistant from './pages/SermonAssistant';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -161,6 +163,8 @@ const AuthenticatedApp = () => {
       <Route path="/encuestas" element={<Encuestas />} />
       <Route path="/formularios" element={<Formularios />} />
       <Route path="/muro-de-fe" element={<MuroDeFe />} />
+      <Route path="/virtual-tour" element={<VirtualTour />} />
+      <Route path="/sermon-assistant" element={<SermonAssistant />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
       </motion.div>
