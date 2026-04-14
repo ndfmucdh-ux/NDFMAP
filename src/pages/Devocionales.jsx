@@ -262,7 +262,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
     <div className="bg-ndfm-dark min-h-screen flex flex-col">
       <Nav />
       <MobileHeader title="Devocionales" />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden shrink-0">
+      <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden shrink-0">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
         </div>

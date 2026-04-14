@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Home, BookOpen, Users, User, LayoutGrid, X, Heart, Calendar, Play, MessageSquare, Download, Map, Bell, Search, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { Home, BookOpen, Users, User, LayoutGrid, X, Heart, Calendar, Play, MessageSquare, Download, Map, Bell, Search, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useAuth } from "@/lib/AuthContext";
@@ -33,7 +33,7 @@ const MORE_CATEGORIES = [
       { label: "Ministerios", icon: Church, href: "/ministerios-hub" },
       { label: "Equipo", icon: UsersRound, href: "/equipo-ministerial" },
       { label: "Voluntarios", icon: HandHeart, href: "/voluntarios" },
-      { label: "Mentoría", icon: Users, href: "/mentoria" },
+      { label: "Talentos", icon: Zap, href: "/directorio-talentos" },
     ]
   },
   {
@@ -70,62 +70,99 @@ const MORE_CATEGORIES = [
   },
 ];
 
+const TABS = [
+  { label: "Inicio", path: "/", icon: Home },
+  { label: "Biblia", path: "/biblia", icon: BookOpen },
+  { label: "Comunidad", path: "/comunidad", icon: Users },
+  { label: "Perfil", path: "/perfil", icon: User },
+  { label: "Más", path: null, icon: LayoutGrid },
+];
+
 export default function MobileTabBar() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
   const [moreOpen, setMoreOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const tabRefs = useRef([]);
+  const [bubbleStyle, setBubbleStyle] = useState({ left: 0, width: 0 });
 
-  const tabs = [
-    { label: "Inicio", path: "/", icon: Home },
-    { label: "Biblia", path: "/biblia", icon: BookOpen },
-    { label: "Comunidad", path: "/comunidad", icon: Users },
-    { label: "Perfil", path: "/perfil", icon: User },
-    { label: "Más", path: null, icon: LayoutGrid, action: () => setMoreOpen(true) },
-  ];
+  const activeIdx = TABS.findIndex(t => t.path && location.pathname === t.path);
+
+  // Measure and animate the bubble indicator
+  useEffect(() => {
+    const idx = activeIdx >= 0 ? activeIdx : -1;
+    if (idx >= 0 && tabRefs.current[idx]) {
+      const el = tabRefs.current[idx];
+      const rect = el.getBoundingClientRect();
+      const parent = el.parentElement.getBoundingClientRect();
+      setBubbleStyle({
+        left: rect.left - parent.left + rect.width / 2 - 24,
+        width: 48,
+      });
+    }
+  }, [activeIdx, location.pathname]);
 
   return (
     <>
-      {/* ═══ iOS Dark Glass Tab Bar ═══ */}
+      {/* ═══ iOS Native Tab Bar ═══ */}
       <nav
         className="lg:hidden fixed bottom-0 left-0 right-0 z-[60]"
         style={{
-          background: 'rgba(20, 20, 25, 0.85)',
-          backdropFilter: 'blur(20px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-          borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-          boxShadow: '0 -1px 0 rgba(0, 0, 0, 0.3)',
-          paddingBottom: 'calc(env(safe-area-inset-bottom) + 4px)',
+          paddingBottom: 'calc(env(safe-area-inset-bottom) + 2px)',
         }}
       >
-        <div className="flex items-center justify-around h-[50px] px-1">
-          {tabs.map((tab) => {
+        {/* Glass background layer */}
+        <div className="absolute inset-0" style={{
+          background: 'linear-gradient(to top, rgba(10,10,12,0.92), rgba(18,18,22,0.88))',
+          backdropFilter: 'blur(40px) saturate(200%)',
+          WebkitBackdropFilter: 'blur(40px) saturate(200%)',
+          borderTop: '0.5px solid rgba(255,255,255,0.06)',
+        }} />
+
+        {/* Animated active bubble indicator */}
+        {activeIdx >= 0 && (
+          <motion.div
+            className="absolute top-[-1px] rounded-full"
+            animate={{
+              left: bubbleStyle.left,
+              width: bubbleStyle.width,
+            }}
+            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+            style={{ height: 3 }}
+          >
+            <div className="w-full h-full rounded-full bg-[#0A84FF]" />
+          </motion.div>
+        )}
+
+        <div className="relative flex items-end justify-around h-[52px] px-2">
+          {TABS.map((tab, i) => {
             const active = tab.path && location.pathname === tab.path;
             const TabIcon = tab.icon;
             return (
               <button
                 key={tab.label}
+                ref={el => tabRefs.current[i] = el}
                 onClick={() => {
-                  if (tab.action) { tab.action(); return; }
+                  if (!tab.path) { setMoreOpen(true); return; }
                   navigate(tab.path);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="flex flex-col items-center justify-center flex-1 h-full"
-                style={{
-                  WebkitTapHighlightColor: 'transparent',
-                  transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
-                }}
+                className="flex flex-col items-center justify-center flex-1 pb-1 relative"
+                style={{ WebkitTapHighlightColor: 'transparent' }}
               >
-                <TabIcon
-                  size={22}
-                  strokeWidth={active ? 2.4 : 1.8}
-                  className={active ? "text-[#0A84FF]" : "text-[#8E8E93]"}
-                  style={{ transition: 'transform 0.2s ease', transform: active ? 'scale(1.1)' : 'scale(1)' }}
-                />
+                <motion.div
+                  animate={active ? { scale: 1.15, y: -2 } : { scale: 1, y: 0 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 22 }}
+                >
+                  <TabIcon
+                    size={22}
+                    strokeWidth={active ? 2.2 : 1.6}
+                    className={active ? "text-[#0A84FF]" : "text-[#636366]"}
+                  />
+                </motion.div>
                 <span
-                  className={`text-[10px] font-sans font-medium mt-0.5 ${active ? 'text-[#0A84FF]' : 'text-[#8E8E93]'}`}
-                  style={{ transition: 'color 0.2s ease' }}
+                  className={`text-[10px] font-sans mt-0.5 ${active ? 'text-[#0A84FF] font-semibold' : 'text-[#636366] font-medium'}`}
                 >
                   {tab.label}
                 </span>
@@ -139,10 +176,11 @@ export default function MobileTabBar() {
       <AnimatePresence>
         {moreOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="lg:hidden fixed inset-0 z-[65]"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 40 }}
+            transition={{ type: "spring", stiffness: 300, damping: 28 }}
+            className="lg:hidden fixed inset-0 z-[55]"
             style={{
               background: 'rgba(10, 10, 10, 0.97)',
               backdropFilter: 'blur(24px)',
@@ -160,7 +198,7 @@ export default function MobileTabBar() {
                 </button>
               </div>
             </div>
-            <div className="overflow-y-auto px-4 pt-5" style={{ height: 'calc(100dvh - 80px)', paddingBottom: 'calc(70px + env(safe-area-inset-bottom) + 16px)' }}>
+            <div className="overflow-y-auto px-4 pt-5" style={{ height: 'calc(100dvh - 130px)', paddingBottom: 'calc(16px)' }}>
               <div className="space-y-6">
                 {MORE_CATEGORIES.map((cat, ci) => (
                   <motion.div
@@ -195,6 +233,15 @@ export default function MobileTabBar() {
                   </motion.div>
                 ))}
               </div>
+            </div>
+
+            {/* Bottom close bar inside More panel */}
+            <div className="absolute bottom-0 left-0 right-0 flex justify-center" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 12px)' }}>
+              <button onClick={() => setMoreOpen(false)}
+                className="px-8 py-3 rounded-full bg-white/10 border border-white/15 text-white font-sans text-[13px] font-bold active:bg-white/20 transition-all"
+                style={{ WebkitTapHighlightColor: 'transparent' }}>
+                Cerrar
+              </button>
             </div>
           </motion.div>
         )}

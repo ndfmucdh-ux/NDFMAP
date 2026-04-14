@@ -157,7 +157,7 @@ export default function CalendarioEventos() {
       <MobileHeader title="Calendario" />
 
       {/* Immersive Hero */}
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+      <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4"><BackButton /></div>
         <EditableHeader pageId="calendario-eventos" icon={Calendar} defaultTag="PRÓXIMOS EVENTOS" defaultTitle="Calendario de Eventos" defaultSubtitle="Únete a lo que el Padre está haciendo en nuestra comunidad." defaultImage="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&q=80" />
       </div>

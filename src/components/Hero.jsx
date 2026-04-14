@@ -31,7 +31,7 @@ export default function Hero() {
           <h1 className="font-serif font-black text-white tracking-tight leading-[0.95]" style={{ fontSize: "clamp(34px,9vw,46px)" }}>
             Nación de Fe
           </h1>
-          <h2 className="font-serif font-black text-ndfm-gold tracking-tight leading-[0.95]" style={{ fontSize: "clamp(18px,4.5vw,24px)" }}>
+          <h2 className="font-serif font-black text-ndfm-gold tracking-tight leading-[0.95] mt-1.5" style={{ fontSize: "clamp(18px,4.5vw,24px)" }}>
             Michigan
           </h2>
 

@@ -49,7 +49,8 @@ const navLinks = [
   { label: "Mentoría", href: "/mentoria" },
   { label: "Voluntarios", href: "/voluntarios" },
   { label: "Panel Voluntarios", href: "/panel-voluntarios" },
-  { label: "Mentoría Personal", href: "/ministerio-mentores" }]
+  { label: "Mentoría Personal", href: "/ministerio-mentores" },
+  { label: "Directorio de Talentos", href: "/directorio-talentos" }]
 },
 {
   label: "COMUNIDAD",

@@ -69,6 +69,7 @@ import MuroDeFe from './pages/MuroDeFe';
 import VirtualTour from './pages/VirtualTour';
 import SermonAssistant from './pages/SermonAssistant';
 import EquipoMinisterial from './pages/EquipoMinisterial';
+import DirectorioTalentos from './pages/DirectorioTalentos';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -167,6 +168,7 @@ const AuthenticatedApp = () => {
       <Route path="/virtual-tour" element={<VirtualTour />} />
       <Route path="/sermon-assistant" element={<SermonAssistant />} />
       <Route path="/equipo-ministerial" element={<EquipoMinisterial />} />
+      <Route path="/directorio-talentos" element={<DirectorioTalentos />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
       </motion.div>
