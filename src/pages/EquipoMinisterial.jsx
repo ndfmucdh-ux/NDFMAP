@@ -22,10 +22,14 @@ export default function EquipoMinisterial() {
   const [showForm, setShowForm] = useState(false);
   const [activeTeam, setActiveTeam] = useState("Todos");
 
-  const loadMembers = async () => {
-    const data = await base44.entities.EquipoMiembro.list("order", 200);
-    setMembers(data);
-    setLoading(false);
+  const loadMembers = () => {
+    base44.entities.EquipoMiembro.list("-created_date", 200).then(data => {
+      setMembers(data.sort((a, b) => (a.order || 0) - (b.order || 0)));
+      setLoading(false);
+    }).catch(e => {
+      console.error("Error loading members:", e);
+      setLoading(false);
+    });
   };
 
   useEffect(() => { loadMembers(); }, []);
