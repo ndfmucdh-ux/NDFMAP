@@ -12,7 +12,8 @@ const navLinks = [
   href: "/",
   items: [
   { label: "Página Principal", href: "/" },
-  { label: "Guía Virtual", href: "/virtual-tour" }]
+  { label: "Guía Virtual", href: "/virtual-tour" },
+  { label: "Equipo Ministerial", href: "/equipo-ministerial" }]
 },
 {
   label: "MENSAJES",

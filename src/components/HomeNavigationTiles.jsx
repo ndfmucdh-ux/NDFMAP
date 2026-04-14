@@ -12,6 +12,7 @@ const CATEGORIES = [
     items: [
       { label: "Página Principal", href: "/", image: "https://images.unsplash.com/photo-1510627489930-0c1b0bfb6785?w=400&q=80" },
       { label: "Guía Virtual", href: "/virtual-tour", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=80" },
+      { label: "Equipo Ministerial", href: "/equipo-ministerial", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=80" },
     ]
   },
   {
