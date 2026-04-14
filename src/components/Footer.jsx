@@ -15,7 +15,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-ndfm-deeper border-t border-[rgba(209,171,92,0.12)] pt-16 pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-16 px-6 lg:px-20">
+    <footer className="bg-ndfm-deeper border-t border-[rgba(209,171,92,0.12)] pt-16 pb-16 px-6 lg:px-20">
       <div className="max-w-[1200px] mx-auto">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 mb-10">
           <div className="flex items-center gap-4">

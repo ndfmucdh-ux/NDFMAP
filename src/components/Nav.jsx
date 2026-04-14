@@ -4,7 +4,7 @@ import { Menu, X, Search, Bell, User, Globe } from "lucide-react";
 import SearchModal from "./SearchModal";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import MobileTabBar from "./MobileTabBar";
+
 
 const navLinks = [
 {
@@ -313,7 +313,7 @@ export default function Nav() {
           </button>
         </div>
       }
-      <MobileTabBar />
+
     </>);
 
 }

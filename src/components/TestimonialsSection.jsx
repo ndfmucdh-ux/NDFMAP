@@ -2,10 +2,19 @@ import { useRef, useEffect, useState } from "react";
 import { Star } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
+const MOCK_TESTIMONIALS = [
+  { nombre: "María G.", texto: "NDFM cambió mi vida. Encontré familia, propósito y al Padre aquí. Nunca más seré el mismo.", categoria: "Restauración" },
+  { nombre: "Carlos R.", texto: "Las Casas de Vida me enseñaron lo que es la comunidad real. Son familia de verdad.", categoria: "Comunidad" },
+  { nombre: "Ana L.", texto: "Vine buscando respuestas y encontré al Padre que siempre estuvo ahí. NDFM fue el lugar.", categoria: "Identidad" },
+  { nombre: "Javier M.", texto: "Servir en el equipo de alabanza ha sido la mayor bendición. El Padre es fiel.", categoria: "Servicio" },
+  { nombre: "Patricia S.", texto: "Mis hijos aman SuperKids. Ver cómo crecen en fe no tiene precio. Gracias NDFM.", categoria: "Familia" },
+  { nombre: "Miguel T.", texto: "Después de años alejado de Dios, llegué a NDFM y encontré gracia. Hoy soy un hombre nuevo.", categoria: "Restauración" },
+];
+
 export default function TestimonialsSection() {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
-  const [testimonios, setTestimonios] = useState([]);
+  const [testimonios, setTestimonios] = useState(MOCK_TESTIMONIALS);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
@@ -17,16 +26,13 @@ export default function TestimonialsSection() {
   useEffect(() => {
     base44.entities.Testimonio.filter({ aprobado: true }, "-created_date", 20).then(data => {
       if (data.length > 0) setTestimonios(data);
-      else {
-        setTestimonios([
-          { nombre: "María G.", texto: "NDFM cambió mi vida. Encontré familia, propósito y al Padre aquí. Nunca más seré el mismo.", categoria: "Restauración" },
-          { nombre: "Carlos R.", texto: "Las Casas de Vida me enseñaron lo que es la comunidad real. Son familia de verdad.", categoria: "Comunidad" },
-          { nombre: "Ana L.", texto: "Vine buscando respuestas y encontré al Padre que siempre estuvo ahí. NDFM fue el lugar.", categoria: "Identidad" },
-          { nombre: "Javier M.", texto: "Servir en el equipo de alabanza ha sido la mayor bendición. El Padre es fiel.", categoria: "Servicio" }
-        ]);
-      }
     }).catch(() => {});
   }, []);
+
+  const count = testimonios.length;
+  // Card width + gap: mobile 300+24, desktop 400+24
+  const mobileShift = count * (300 + 24);
+  const desktopShift = count * (400 + 24);
 
   return (
     <section ref={ref} className="py-20 bg-ndfm-dark overflow-hidden">
@@ -37,14 +43,20 @@ export default function TestimonialsSection() {
         </div>
       </div>
 
-      <div className={`relative w-full flex overflow-hidden group ${visible ? "opacity-100" : "opacity-0"} transition-opacity duration-1000`}
-           onMouseEnter={() => setPaused(true)}
-           onMouseLeave={() => setPaused(false)}>
-        
-        {/* Infinite Slider */}
-        <div className="flex gap-6 whitespace-nowrap py-4 px-6 animate-[scrollX_30s_linear_infinite]" style={{ animationPlayState: paused ? 'paused' : 'running' }}>
+      <div
+        className={`relative w-full overflow-hidden ${visible ? "opacity-100" : "opacity-0"} transition-opacity duration-1000`}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
+        <div
+          className="flex gap-6 py-4 px-6 testimonials-track"
+          style={{ animationPlayState: paused ? "paused" : "running" }}
+        >
           {[...testimonios, ...testimonios, ...testimonios].map((t, i) => (
-            <div key={i} className="inline-block whitespace-normal w-[300px] md:w-[400px] shrink-0 bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl p-7 hover:border-[rgba(209,171,92,0.4)] transition-colors">
+            <div
+              key={i}
+              className="w-[300px] md:w-[400px] shrink-0 bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl p-7 hover:border-[rgba(209,171,92,0.4)] transition-colors"
+            >
               <div className="flex gap-1 mb-4">
                 {[...Array(5)].map((_, j) => <Star key={j} size={12} className="text-ndfm-gold fill-ndfm-gold" />)}
               </div>
@@ -57,19 +69,25 @@ export default function TestimonialsSection() {
           ))}
         </div>
       </div>
-      
-      <style dangerouslySetInnerHTML={{__html: `
-        @keyframes scrollX {
+
+      <style dangerouslySetInnerHTML={{ __html: `
+        @keyframes scrollTestimonials {
           0% { transform: translateX(0); }
-          100% { transform: translateX(calc(-300px * ${testimonios.length} - 24px * ${testimonios.length})); }
+          100% { transform: translateX(-${mobileShift}px); }
+        }
+        @keyframes scrollTestimonialsDesktop {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-${desktopShift}px); }
+        }
+        .testimonials-track {
+          animation: scrollTestimonials 30s linear infinite;
         }
         @media (min-width: 768px) {
-          @keyframes scrollX {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(calc(-400px * ${testimonios.length} - 24px * ${testimonios.length})); }
+          .testimonials-track {
+            animation: scrollTestimonialsDesktop 40s linear infinite;
           }
         }
-      `}} />
+      ` }} />
     </section>
   );
 }
