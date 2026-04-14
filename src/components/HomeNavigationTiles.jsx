@@ -9,6 +9,21 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const CATEGORIES = [
   {
+    title: "Comunidad",
+    subtitle: "Oración, chat, testimonios y más",
+    gradient: "from-sky-500 to-blue-600",
+    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80",
+    items: [
+      { icon: MessageSquare, label: "Chat", href: "/chat", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=80" },
+      { icon: Heart, label: "Oración", href: "/oracion", image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80" },
+      { icon: Heart, label: "Círculos", href: "/circulos-oracion", image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=400&q=80" },
+      { icon: Flame, label: "Muro de Fe", href: "/muro-de-fe", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" },
+      { icon: Users, label: "Directorio", href: "/directorio", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&q=80" },
+      { icon: ClipboardList, label: "Encuestas", href: "/encuestas", image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=80" },
+      { icon: FileText, label: "Formularios", href: "/formularios", image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80" },
+    ]
+  },
+  {
     title: "Mensajes",
     subtitle: "Predicaciones, series y galería",
     gradient: "from-amber-500 to-orange-600",
@@ -18,27 +33,6 @@ const CATEGORIES = [
       { icon: BookOpen, label: "Series", href: "/series-predicaciones", image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=80" },
       { icon: Users, label: "Predicadores", href: "/predicadores", image: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=80" },
       { icon: Play, label: "Galería", href: "/galeria", image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80" },
-    ]
-  },
-  {
-    title: "Comunidad",
-    subtitle: "Biblia, oración, chat y más",
-    gradient: "from-sky-500 to-blue-600",
-    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80",
-    items: [
-      { icon: BookOpen, label: "Biblia", href: "/biblia", image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=80" },
-      { icon: BookOpen, label: "Devocionales", href: "/devocionales", image: "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=400&q=80" },
-      { icon: BookOpen, label: "Planes Lectura", href: "/planes-lectura", image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=400&q=80" },
-      { icon: MessageSquare, label: "Chat", href: "/chat", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=80" },
-      { icon: Heart, label: "Oración", href: "/oracion", image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80" },
-      { icon: Heart, label: "Círculos", href: "/circulos-oracion", image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=400&q=80" },
-      { icon: Map, label: "Casas de Vida", href: "/casas-de-vida", image: "https://images.unsplash.com/photo-1510627489930-0c1b0bfb6785?w=400&q=80" },
-      { icon: GraduationCap, label: "Rutas", href: "/rutas", image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&q=80" },
-      { icon: BookOpen, label: "Notas", href: "/notas", image: "https://images.unsplash.com/photo-1517842645767-c639042777db?w=400&q=80" },
-      { icon: Users, label: "Directorio", href: "/directorio", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&q=80" },
-      { icon: Flame, label: "Muro de Fe", href: "/muro-de-fe", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" },
-      { icon: ClipboardList, label: "Encuestas", href: "/encuestas", image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=80" },
-      { icon: FileText, label: "Formularios", href: "/formularios", image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80" },
     ]
   },
   {
@@ -67,7 +61,7 @@ const CATEGORIES = [
       { icon: Play, label: "En Vivo", href: "/transmision", image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=80" },
       { icon: HandHeart, label: "Dar", href: "/donaciones", image: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=400&q=80" },
       { icon: BookOpen, label: "Noticias", href: "/noticias", image: "https://images.unsplash.com/photo-1504711434969-e33886168d5c?w=400&q=80" },
-      { icon: BookOpen, label: "Biblioteca", href: "/biblioteca", image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=400&q=80" },
+      { icon: Map, label: "Casas de Vida", href: "/casas-de-vida", image: "https://images.unsplash.com/photo-1510627489930-0c1b0bfb6785?w=400&q=80" },
       { icon: Users, label: "Nuevos", href: "/nuevos-creyentes", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&q=80" },
     ]
   }

@@ -5,7 +5,7 @@ import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
 import PlanDayView from "../components/PlanDayView";
-import { BookOpen, Users, Lock, Globe, Share, Trophy, Search, Star, Clock, ChevronUp, QrCode, Plus, Edit, Trash2, X, Save, Upload } from "lucide-react";
+import { BookOpen, Users, Lock, Globe, Share, Trophy, Search, Star, Clock, ChevronUp, QrCode, Plus, Edit, Trash2, X, Save, Upload, Wand2 } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
@@ -385,6 +385,33 @@ export default function PlanesLectura() {
                 <input type="checkbox" checked={adminForm.featured || false} onChange={e => setAdminForm({...adminForm, featured: e.target.checked})} className="rounded" />
                 <span className="font-sans text-[13px] text-white/70">Destacado</span>
               </label>
+              <button onClick={async () => {
+                if (!adminForm.title) return;
+                setSaving(true);
+                try {
+                  const res = await base44.integrations.Core.InvokeLLM({
+                    prompt: `Genera contenido completo en Markdown para un plan de lectura bíblica titulado "${adminForm.title}" de ${adminForm.duration_days || 7} días, categoría "${adminForm.category || 'Fe'}". 
+Usa el formato:
+### Día N — Título
+**Lectura:** Referencia bíblica
+Reflexión breve (2-3 oraciones).
+**Acción:** paso práctico.
+Al final incluye ### ✅ Puntos de Acción con 4-5 items.
+Escribe todo en español.`,
+                    response_json_schema: {
+                      type: "object",
+                      properties: {
+                        content: { type: "string" },
+                        description: { type: "string" }
+                      }
+                    }
+                  });
+                  if (res.content) setAdminForm({...adminForm, content: res.content, description: res.description || adminForm.description});
+                } catch(e) { alert("Error generando con IA"); }
+                setSaving(false);
+              }} disabled={saving || !adminForm.title} className="w-full py-3 rounded-xl bg-purple-500/20 border border-purple-500/30 text-purple-300 font-sans font-bold text-[13px] hover:bg-purple-500/30 disabled:opacity-40 flex items-center justify-center gap-2 transition-all">
+                {saving ? <div className="w-4 h-4 border-2 border-purple-300 border-t-transparent rounded-full animate-spin" /> : <><Wand2 size={15} /> Generar Contenido con IA</>}
+              </button>
               <button onClick={handleSaveDbPlan} disabled={saving || !adminForm.title} className="w-full py-3.5 mt-2 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 flex items-center justify-center gap-2">
                 {saving ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin" /> : <><Save size={16} /> {adminForm.id ? "Guardar" : "Crear Plan"}</>}
               </button>

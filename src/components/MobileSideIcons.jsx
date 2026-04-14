@@ -23,12 +23,6 @@ export default function MobileSideIcons() {
 
   const icons = [
     {
-      icon: User,
-      label: "Perfil",
-      action: () => { navigate("/perfil"); window.scrollTo(0, 0); },
-      hasAvatar: true
-    },
-    {
       icon: Search,
       label: "Buscar",
       action: () => setSearchOpen(true)
@@ -38,11 +32,6 @@ export default function MobileSideIcons() {
       label: "Alertas",
       action: () => { navigate("/notificaciones"); window.scrollTo(0, 0); },
       badge: unreadCount
-    },
-    {
-      icon: Globe,
-      label: "Idioma",
-      action: () => setLangOpen(!langOpen)
     }
   ];
 

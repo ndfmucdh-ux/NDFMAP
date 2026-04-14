@@ -1,6 +1,5 @@
 import Nav from "../components/Nav";
 import Hero from "../components/Hero";
-import IdentitySection from "../components/IdentitySection";
 import PlanVisitSection from "../components/PlanVisitSection";
 import StepsSection from "../components/StepsSection";
 import MinistryGrid from "../components/MinistryGrid";
@@ -9,7 +8,6 @@ import ScriptureSection from "../components/ScriptureSection";
 import GivingSection from "../components/GivingSection";
 import TestimonialsSection from "../components/TestimonialsSection";
 import PrayerConnect from "../components/PrayerConnect";
-import QuickAccessSection from "../components/QuickAccessSection";
 import Footer from "../components/Footer";
 import MobileSideIcons from "../components/MobileSideIcons";
 import HomeNavigationTiles from "../components/HomeNavigationTiles";
@@ -51,9 +49,7 @@ const SECTION_MAP = {
   devotional: DevotionalTile,
   plans: PlanesHighlightTile,
   navtiles: HomeNavigationTiles,
-  quickaccess: QuickAccessSection,
   sermons: SermonsTile,
-  identity: IdentitySection,
   visit: PlanVisitSection,
   events: EventsTile,
   steps: StepsSection,
@@ -65,7 +61,7 @@ const SECTION_MAP = {
   prayer: PrayerConnect,
 };
 
-const DEFAULT_ORDER = ["bible","devotional","plans","navtiles","quickaccess","sermons","identity","visit","events","steps","ministry","livestream","scripture","giving","testimonials","prayer"];
+const DEFAULT_ORDER = ["bible","devotional","plans","navtiles","sermons","events","ministry","visit","steps","livestream","scripture","giving","testimonials","prayer"];
 
 export default function Home() {
   const { user } = useAuth();
@@ -102,11 +98,6 @@ export default function Home() {
     <div className="bg-ndfm-dark overflow-x-hidden">
       <Nav />
       <Hero />
-      <style>{`
-        @media (max-width: 1024px) {
-          .identity-card { margin-top: 10px; }
-        }
-      `}</style>
       <MobileSideIcons />
 
       {/* Edit Button */}

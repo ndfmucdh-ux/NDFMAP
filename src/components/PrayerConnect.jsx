@@ -1,23 +1,36 @@
 import { useNavigate } from "react-router-dom";
-import { Heart } from "lucide-react";
+import { Heart, ArrowRight, MessageCircle } from "lucide-react";
 
 export default function PrayerConnect() {
   const navigate = useNavigate();
+  const go = () => { navigate("/peticiones"); window.scrollTo({ top: 0 }); };
+
   return (
-    <section className="py-20 px-6 lg:px-20 bg-ndfm-deeper">
-      <div className="max-w-[700px] mx-auto text-center">
-        <div className="w-12 h-12 rounded-full bg-ndfm-gold/15 flex items-center justify-center mx-auto mb-6">
-          <Heart size={22} className="text-ndfm-gold" />
+    <section className="py-4 lg:py-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
+      <div className="relative rounded-[2rem] overflow-hidden border border-[rgba(209,171,92,0.2)] shadow-xl">
+        <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1400&q=80" alt="Prayer" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#171411]/95 via-[#171411]/85 to-[#171411]/50" />
+        
+        <div className="relative z-10 p-6 md:p-8">
+          <span className="inline-flex items-center gap-1.5 bg-ndfm-gold/20 text-ndfm-gold font-sans text-[9px] font-bold tracking-[2px] uppercase px-3 py-1.5 rounded-full border border-ndfm-gold/30 mb-3">
+            <Heart size={10} /> ORACIÓN
+          </span>
+          <h3 className="font-serif font-black text-white text-[22px] md:text-[28px] leading-tight mb-2">
+            ¿Necesitas Oración?
+          </h3>
+          <p className="font-serif text-white/60 text-[13px] leading-relaxed max-w-[420px] mb-5">
+            Creemos en el poder de la oración intercesora. Comparte tu petición y nuestro equipo orará contigo.
+          </p>
+          
+          <div className="flex flex-wrap gap-3">
+            <button onClick={go} className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+              <Heart size={14} /> Enviar Petición
+            </button>
+            <button onClick={() => { navigate("/circulos-oracion"); window.scrollTo({ top: 0 }); }} className="inline-flex items-center gap-2 bg-white/8 text-white/70 font-sans font-bold text-[13px] px-5 py-3 rounded-full border border-white/15 hover:border-ndfm-gold/30 transition-all">
+              <MessageCircle size={14} /> Círculos de Oración <ArrowRight size={12} />
+            </button>
+          </div>
         </div>
-        <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-4">ORACIÓN</span>
-        <h2 className="font-serif font-bold text-white mb-4" style={{ fontSize: "clamp(26px,4vw,40px)" }}>¿Necesitas Oración?</h2>
-        <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-6" />
-        <p className="font-serif text-white/60 text-[16px] leading-[1.9] mb-8">
-          Creemos en el poder de la oración intercesora. Comparte tu petición y nuestro equipo orará contigo.
-        </p>
-        <button onClick={() => { navigate("/peticiones"); window.scrollTo({ top: 0 }); }} className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-10 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-          <Heart size={16} /> Enviar Petición de Oración
-        </button>
       </div>
     </section>
   );
