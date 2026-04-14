@@ -34,7 +34,7 @@ export default function LeaderboardSection() {
   ];
 
   return (
-    <section className="py-10 lg:py-16 px-6 lg:px-20 bg-ndfm-dark">
+    <section className="py-6 lg:py-12 px-6 lg:px-20 bg-ndfm-dark">
       <div className="max-w-[800px] mx-auto">
         {/* Header */}
         <div className="text-center mb-8">

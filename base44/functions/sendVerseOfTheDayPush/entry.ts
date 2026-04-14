@@ -5,8 +5,11 @@ Deno.serve(async (req) => {
         const base44 = createClientFromRequest(req);
         
         // 1. Ask the AI for an inspiring verse and an image prompt
+        const today = new Date().toLocaleDateString("es-ES", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+        const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+        
         const verseResult = await base44.asServiceRole.integrations.Core.InvokeLLM({
-            prompt: "Dame un versículo bíblico inspirador para el día de hoy. Responde estrictamente en formato JSON con 'verse' (el texto), 'reference' (libro y capítulo) y 'image_prompt' (un prompt muy detallado en inglés para generar una imagen fotorrealista hermosa y cinemática que represente la paz, la naturaleza o la fe acorde a este versículo).",
+            prompt: `Hoy es ${today} (día ${dayOfYear} del año). Dame un versículo bíblico inspirador ÚNICO para HOY — NO repitas versículos populares como Juan 3:16, Jeremías 29:11 o Salmos 23. Busca algo fresco, poco conocido pero poderoso. Puede ser del Antiguo o Nuevo Testamento. Responde en formato JSON con 'verse' (el texto completo del versículo), 'reference' (libro capítulo:versículo) y 'image_prompt' (un prompt muy detallado en inglés para generar una imagen fotorrealista hermosa y cinemática que represente la paz, la naturaleza o la fe acorde a este versículo).`,
             response_json_schema: {
                 type: "object",
                 properties: {

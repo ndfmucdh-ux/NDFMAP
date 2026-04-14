@@ -217,8 +217,13 @@ export default function BibliaPage() {
         if (response.ok) {
           const data = await response.json();
           const cleanedData = data.map(v => {
-            let txt = v.text.replace(/<[^>]+>/g, '').replace(/^\d+\s*/, '').trim();
-            if (version === 'KJV') txt = txt.replace(/\d+/g, '');
+            // Strip HTML tags only, preserve all text content
+            let txt = v.text.replace(/<[^>]+>/g, '').trim();
+            // Remove leading verse number if it matches the verse field (avoid stripping real content)
+            const verseStr = String(v.verse);
+            if (txt.startsWith(verseStr + ' ') || txt.startsWith(verseStr + '\u00a0')) {
+              txt = txt.slice(verseStr.length).trim();
+            }
             return { ...v, text: txt, verse: String(v.verse) };
           });
           setVerses(cleanedData);

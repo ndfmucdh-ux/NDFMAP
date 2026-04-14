@@ -4,14 +4,17 @@ import Footer from "../components/Footer";
 import MobileHeader from "../components/MobileHeader";
 import BackButton from "../components/BackButton";
 import EditableHeader from "../components/EditableHeader";
-import { ClipboardList, CheckCircle, Clock, Lock } from "lucide-react";
+import { ClipboardList, CheckCircle, Clock, Lock, Plus } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import EncuestaCard from "../components/encuestas/EncuestaCard";
 import EncuestaFormModal from "../components/encuestas/EncuestaFormModal";
+import { useNavigate } from "react-router-dom";
 
 export default function Encuestas() {
   const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
+  const navigate = useNavigate();
   const [encuestas, setEncuestas] = useState([]);
   const [respondidas, setRespondidas] = useState([]);
   const [activeEncuesta, setActiveEncuesta] = useState(null);
@@ -66,6 +69,14 @@ export default function Encuestas() {
           defaultSubtitle="Comparte tu experiencia y ayúdanos a crecer como comunidad de fe."
           defaultImage="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600&q=80"
         />
+        {isAdmin && (
+          <div className="relative z-10 mt-6 flex items-center justify-center">
+            <button onClick={() => navigate('/admin/centro?tab=encuestas')}
+              className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+              <Plus size={16} /> Crear Encuesta
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="flex-1 w-full max-w-[800px] mx-auto px-4 md:px-6 py-10">

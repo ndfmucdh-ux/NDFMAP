@@ -120,6 +120,7 @@ export default function ClasesDiscipulado() {
       <MobileHeader title="Clases de Discipulado" />
 
       <div className="relative py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4"><BackButton /></div>
         <EditableHeader
           pageId="clases-discipulado"
           icon={BookOpen}

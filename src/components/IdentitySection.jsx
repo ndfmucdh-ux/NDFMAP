@@ -18,7 +18,7 @@ export default function IdentitySection() {
   }, []);
 
   return (
-    <section ref={ref} className="no-pad-bottom pt-0 pb-0 lg:pt-24 lg:pb-0 px-0 lg:px-20 bg-ndfm-dark">
+    <section ref={ref} className="no-pad-bottom pt-0 pb-0 lg:pt-16 lg:pb-0 px-0 lg:px-20 bg-ndfm-dark">
       <div className="max-w-[1200px] mx-auto w-full">
         {/* Hero Image Header for Quiénes Somos */}
         <div className="relative h-[200px] md:h-[280px] lg:h-[320px] overflow-hidden lg:rounded-t-[2rem]">

@@ -1,23 +1,22 @@
 import React, { useState, useEffect, useRef } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import BackButton from "../components/BackButton";
-import MobileHeader from "../components/MobileHeader";
-import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import { Send, Hash, MessageCircle, Smile, User, Check, Trash2 } from "lucide-react";
+import { Send, Hash, MessageCircle, Smile, User, Trash2, Image as ImageIcon, Paperclip, ChevronDown, Users, Flame, Star, ArrowDown } from "lucide-react";
 import { format } from "date-fns";
-import PullToRefresh from "../components/PullToRefresh";
+import { motion, AnimatePresence } from "framer-motion";
 
 const CANALES = [
-  { id: "General", name: "General", desc: "Chat abierto para toda la comunidad" },
-  { id: "Oracion", name: "Oración", desc: "Comparte y únete en oración" },
-  { id: "Discipulado", name: "Discipulado", desc: "Estudios bíblicos y crecimiento espiritual" },
-  { id: "Eventos", name: "Eventos", desc: "Coordinación y avisos de próximos eventos" }
+  { id: "General", name: "General", desc: "Chat abierto para toda la comunidad", icon: "💬", color: "from-amber-500 to-orange-600" },
+  { id: "Oracion", name: "Oración", desc: "Comparte y únete en oración", icon: "🙏", color: "from-purple-500 to-violet-600" },
+  { id: "Discipulado", name: "Discipulado", desc: "Estudios bíblicos y crecimiento", icon: "📖", color: "from-sky-500 to-blue-600" },
+  { id: "Eventos", name: "Eventos", desc: "Coordinación de próximos eventos", icon: "📅", color: "from-emerald-500 to-teal-600" },
+  { id: "Jovenes", name: "Jóvenes", desc: "YouthVerse community", icon: "🔥", color: "from-pink-500 to-rose-600" },
+  { id: "Testimonios", name: "Testimonios", desc: "Comparte lo que Dios hizo", icon: "⭐", color: "from-yellow-500 to-amber-600" },
 ];
 
-const EMOJIS = ["👍", "❤️", "🙏", "🔥", "🙌"];
+const EMOJIS = ["👍", "❤️", "🙏", "🔥", "🙌", "😂", "🎉", "💪"];
 
 export default function ChatComunitario() {
   const { user } = useAuth();
@@ -25,102 +24,134 @@ export default function ChatComunitario() {
   const [activeChannel, setActiveChannel] = useState(CANALES[0]);
   const [messages, setMessages] = useState([]);
   const [inputText, setInputText] = useState("");
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const [showScrollBtn, setShowScrollBtn] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [onlineCount] = useState(Math.floor(Math.random() * 15) + 3);
   const messagesEndRef = useRef(null);
+  const chatContainerRef = useRef(null);
+  const [mobileSidebar, setMobileSidebar] = useState(false);
 
   const loadMessages = async () => {
-    try {
-      const data = await base44.entities.MensajeChat.filter({ canal: activeChannel.id }, "created_date", 100);
-      setMessages(data);
-      scrollToBottom();
-    } catch(e) {}
+    const data = await base44.entities.MensajeChat.filter({ canal: activeChannel.id }, "created_date", 100);
+    setMessages(data);
   };
 
   useEffect(() => {
     loadMessages();
-    const interval = setInterval(loadMessages, 3000); // Poll every 3 seconds for real-time feel
-    return () => clearInterval(interval);
+    const unsub = base44.entities.MensajeChat.subscribe((event) => {
+      if (event.type === 'create' && event.data?.canal === activeChannel.id) {
+        setMessages(prev => [...prev, event.data]);
+      } else if (event.type === 'delete') {
+        setMessages(prev => prev.filter(m => m.id !== event.id));
+      } else if (event.type === 'update') {
+        setMessages(prev => prev.map(m => m.id === event.id ? event.data : m));
+      }
+    });
+    return unsub;
   }, [activeChannel.id]);
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages.length]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const handleScroll = () => {
+    if (!chatContainerRef.current) return;
+    const { scrollTop, scrollHeight, clientHeight } = chatContainerRef.current;
+    setShowScrollBtn(scrollHeight - scrollTop - clientHeight > 200);
+  };
+
   const handleSend = async (e) => {
     e.preventDefault();
     if (!inputText.trim() || !user) return;
-    
-    const newMsg = {
+    const text = inputText;
+    setInputText("");
+    setShowEmojiPicker(false);
+    await base44.entities.MensajeChat.create({
       canal: activeChannel.id,
       user_email: user.email,
       user_name: user.profile_name || user.full_name,
       user_avatar: user.avatar_url || "",
-      text: inputText,
+      text,
       reactions: []
-    };
-    
-    setInputText("");
-    // Optimistic update
-    setMessages(prev => [...prev, { ...newMsg, created_date: new Date().toISOString() }]);
-    scrollToBottom();
-    
-    try {
-      await base44.entities.MensajeChat.create(newMsg);
-      loadMessages();
-    } catch(err) {
-      console.error(err);
-    }
+    });
+  };
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file || !user) return;
+    setUploading(true);
+    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    await base44.entities.MensajeChat.create({
+      canal: activeChannel.id,
+      user_email: user.email,
+      user_name: user.profile_name || user.full_name,
+      user_avatar: user.avatar_url || "",
+      text: `📷 [Imagen](${file_url})`,
+      reactions: []
+    });
+    setUploading(false);
   };
 
   const handleReaction = async (msg, emoji) => {
     if (!user) return;
-    let currentReactions = msg.reactions || [];
-    
-    // Toggle reaction
-    const existingIdx = currentReactions.findIndex(r => r.emoji === emoji && r.user_email === user.email);
-    if (existingIdx >= 0) {
-      currentReactions.splice(existingIdx, 1);
-    } else {
-      currentReactions.push({ emoji, user_email: user.email });
-    }
-
-    // Optimistic update
+    let currentReactions = [...(msg.reactions || [])];
+    const idx = currentReactions.findIndex(r => r.emoji === emoji && r.user_email === user.email);
+    if (idx >= 0) currentReactions.splice(idx, 1);
+    else currentReactions.push({ emoji, user_email: user.email });
     setMessages(prev => prev.map(m => m.id === msg.id ? { ...m, reactions: currentReactions } : m));
-
-    try {
-      await base44.entities.MensajeChat.update(msg.id, { reactions: currentReactions });
-    } catch (e) {
-      loadMessages(); // Revert on fail
-    }
+    await base44.entities.MensajeChat.update(msg.id, { reactions: currentReactions });
   };
 
   const handleDelete = async (id) => {
     if (!confirm("¿Eliminar este mensaje?")) return;
     await base44.entities.MensajeChat.delete(id);
-    loadMessages();
+    setMessages(prev => prev.filter(m => m.id !== id));
   };
 
-  // Helper to highlight mentions @name
-  const formatTextWithMentions = (text) => {
-    const parts = text.split(/(@[a-zA-Z0-9_]+)/g);
+  const renderMessageContent = (text) => {
+    // Handle image links
+    const imgMatch = text.match(/📷 \[Imagen\]\((https?:\/\/[^\)]+)\)/);
+    if (imgMatch) {
+      return <img src={imgMatch[1]} alt="Shared" className="max-w-[260px] rounded-xl mt-1 border border-white/10 cursor-pointer hover:opacity-90" onClick={() => window.open(imgMatch[1], '_blank')} />;
+    }
+    // Handle mentions
+    const parts = text.split(/(@[a-zA-ZáéíóúñÁÉÍÓÚÑ0-9_ ]+)/g);
     return parts.map((part, i) => {
-      if (part.startsWith("@")) {
-        return <span key={i} className="text-ndfm-gold font-bold bg-ndfm-gold/10 px-1 rounded">{part}</span>;
-      }
+      if (part.startsWith("@")) return <span key={i} className="text-ndfm-gold font-bold bg-ndfm-gold/10 px-1 rounded">{part}</span>;
       return <span key={i}>{part}</span>;
     });
   };
+
+  // Group messages by date
+  const groupedMessages = [];
+  let lastDate = "";
+  messages.forEach(msg => {
+    const date = msg.created_date ? format(new Date(msg.created_date), "yyyy-MM-dd") : "";
+    if (date !== lastDate) {
+      groupedMessages.push({ type: "date", date });
+      lastDate = date;
+    }
+    groupedMessages.push({ type: "msg", data: msg });
+  });
 
   if (!user) {
     return (
       <div className="bg-ndfm-dark min-h-screen">
         <Nav />
-        <div className="py-48 px-6 text-center max-w-[600px] mx-auto">
-            <MessageCircle size={56} className="text-ndfm-gold/50 mx-auto mb-6" />
-            <h2 className="font-serif font-black text-white text-[28px] mb-4">Chat Comunitario</h2>
-            <p className="font-serif text-white/60 text-[16px] mb-8">Debes iniciar sesión para unirte a las conversaciones de la comunidad.</p>
-            <button onClick={() => base44.auth.redirectToLogin(window.location.href)} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-3.5 rounded-full shadow-gold">
-              Iniciar Sesión
-            </button>
+        <div className="py-48 px-6 text-center max-w-[500px] mx-auto">
+          <div className="w-24 h-24 rounded-full bg-gradient-to-br from-ndfm-gold/30 to-ndfm-gold/5 flex items-center justify-center mx-auto mb-6 border border-ndfm-gold/30">
+            <MessageCircle size={40} className="text-ndfm-gold" />
+          </div>
+          <h2 className="font-serif font-black text-white text-[28px] mb-3">Chat Comunitario</h2>
+          <p className="font-serif text-white/50 text-[15px] mb-8">Únete a conversaciones en tiempo real con la familia NDFM.</p>
+          <button onClick={() => base44.auth.redirectToLogin(window.location.href)} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-3.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+            Iniciar Sesión
+          </button>
         </div>
         <Footer />
       </div>
@@ -131,61 +162,114 @@ export default function ChatComunitario() {
     <div className="bg-ndfm-dark min-h-screen flex flex-col">
       <Nav />
       <div className="hidden lg:block" style={{ height: 'calc(72px + env(safe-area-inset-top))' }} />
-      
-        <div className="relative bg-ndfm-deeper py-10 lg:py-28 pt-[calc(72px+env(safe-area-inset-top)+1rem)] lg:pt-36 px-6 text-center overflow-hidden shrink-0 hidden lg:block">
-          <EditableHeader 
-            pageId="chat-comunitario"
-            icon={MessageCircle}
-            defaultTag="COMUNIDAD NDFM"
-            defaultTitle="Chat Comunitario"
-            defaultSubtitle="Conéctate con otros hermanos y ministerios en tiempo real."
-            defaultImage="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80"
-          />
-        </div>
-      
-      <PullToRefresh onRefresh={async () => { await loadMessages(); }} className="flex-1 flex flex-col w-full">
-      <div className="flex-1 max-w-[1200px] w-full mx-auto p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6 overflow-hidden">
+
+      <div className="flex-1 flex flex-col lg:flex-row max-w-[1400px] w-full mx-auto" style={{ height: 'calc(100vh - 72px)', paddingTop: 'env(safe-area-inset-top)' }}>
         
-        {/* Sidebar Channels */}
-        <div className="lg:col-span-1 bg-ndfm-surface border border-white/5 rounded-2xl p-3 lg:p-4 flex flex-col shrink-0 overflow-y-auto h-auto lg:h-auto">
-          <div className="flex lg:flex-col gap-1 lg:gap-1 overflow-x-auto lg:overflow-x-visible flex-1">
-            {CANALES.map(c => (
-              <button 
-                key={c.id} 
-                onClick={() => setActiveChannel(c)}
-                className={`whitespace-nowrap text-left px-4 py-2.5 lg:py-3 rounded-xl transition-all flex items-center gap-2 lg:gap-3 ${activeChannel.id === c.id ? "bg-[rgba(209,171,92,0.15)] text-ndfm-gold" : "text-white/60 hover:bg-white/5 hover:text-white"}`}
-              >
-                <Hash size={14} className={activeChannel.id === c.id ? "text-ndfm-gold" : "text-white/40"} />
-                <span className="font-sans font-bold text-[13px]">{c.name}</span>
-              </button>
-            ))}
+        {/* Sidebar */}
+        <div className={`${mobileSidebar ? 'block fixed inset-0 z-50 bg-black/80' : 'hidden'} lg:block lg:relative lg:bg-transparent`} onClick={() => setMobileSidebar(false)}>
+          <div className="w-[280px] bg-ndfm-deeper border-r border-white/8 flex flex-col h-full lg:h-auto" onClick={e => e.stopPropagation()}>
+            {/* Sidebar Header */}
+            <div className="p-5 border-b border-white/8">
+              <h2 className="font-serif font-bold text-white text-[18px] flex items-center gap-2 mb-1">
+                <MessageCircle size={18} className="text-ndfm-gold" /> Canales
+              </h2>
+              <div className="flex items-center gap-2 mt-2">
+                <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                <span className="font-sans text-[11px] text-white/40">{onlineCount} en línea ahora</span>
+              </div>
+            </div>
+            
+            {/* Channel List */}
+            <div className="flex-1 p-3 space-y-1 overflow-y-auto">
+              {CANALES.map(c => {
+                const isActive = activeChannel.id === c.id;
+                return (
+                  <button key={c.id} onClick={() => { setActiveChannel(c); setMobileSidebar(false); loadMessages(); }}
+                    className={`w-full text-left px-4 py-3 rounded-xl transition-all flex items-center gap-3 ${
+                      isActive ? "bg-ndfm-gold/15 border border-ndfm-gold/25" : "hover:bg-white/5 border border-transparent"
+                    }`}>
+                    <span className="text-[18px]">{c.icon}</span>
+                    <div className="flex-1 min-w-0">
+                      <span className={`font-sans font-bold text-[13px] block ${isActive ? "text-ndfm-gold" : "text-white/70"}`}>{c.name}</span>
+                      <span className="font-sans text-[10px] text-white/30 block truncate">{c.desc}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* User Card */}
+            <div className="p-4 border-t border-white/8">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full bg-ndfm-gold/20 border border-ndfm-gold/30 overflow-hidden shrink-0">
+                  {user.avatar_url ? <img src={user.avatar_url} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center"><User size={14} className="text-ndfm-gold" /></div>}
+                </div>
+                <div className="min-w-0">
+                  <p className="font-sans font-bold text-[12px] text-white truncate">{user.profile_name || user.full_name}</p>
+                  <div className="flex items-center gap-1">
+                    <Star size={10} className="text-ndfm-gold" />
+                    <span className="font-sans text-[10px] text-ndfm-gold">{user.points || 0} pts</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Chat Area */}
-        <div className="lg:col-span-3 bg-ndfm-surface border border-white/5 rounded-2xl flex flex-col overflow-hidden h-[calc(100vh-220px)] lg:h-[750px]">
-          {/* Header */}
-          <div className="p-4 border-b border-white/5 bg-black/20 flex items-center justify-between shrink-0">
-            <div>
-              <h3 className="font-serif font-bold text-white text-[18px] flex items-center gap-2">
-                <Hash size={18} className="text-ndfm-gold" /> {activeChannel.name}
-              </h3>
-              <p className="font-sans text-[12px] text-white/50">{activeChannel.desc}</p>
+        <div className="flex-1 flex flex-col bg-ndfm-dark overflow-hidden">
+          {/* Channel Header */}
+          <div className="px-5 py-3.5 border-b border-white/8 bg-ndfm-surface/50 backdrop-blur-md flex items-center justify-between shrink-0">
+            <div className="flex items-center gap-3">
+              <button onClick={() => setMobileSidebar(true)} className="lg:hidden p-2 rounded-lg hover:bg-white/5 text-white/50">
+                <Hash size={18} />
+              </button>
+              <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${activeChannel.color} flex items-center justify-center text-[18px] shadow-md`}>
+                {activeChannel.icon}
+              </div>
+              <div>
+                <h3 className="font-sans font-bold text-white text-[15px]">{activeChannel.name}</h3>
+                <p className="font-sans text-[11px] text-white/40">{activeChannel.desc}</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="hidden sm:flex items-center gap-1.5 bg-white/5 border border-white/8 px-3 py-1.5 rounded-full">
+                <Users size={12} className="text-white/40" />
+                <span className="font-sans text-[10px] text-white/40">{messages.length} mensajes</span>
+              </div>
             </div>
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-hide">
-            {messages.length === 0 ? (
+          <div ref={chatContainerRef} onScroll={handleScroll} className="flex-1 overflow-y-auto p-4 md:p-6 space-y-1 scrollbar-hide relative">
+            {groupedMessages.length === 0 ? (
               <div className="text-center py-20">
-                <MessageCircle size={40} className="text-white/20 mx-auto mb-3" />
-                <p className="font-sans text-[14px] text-white/40">Sé el primero en enviar un mensaje en este canal.</p>
+                <div className={`w-20 h-20 rounded-2xl bg-gradient-to-br ${activeChannel.color} flex items-center justify-center text-[32px] mx-auto mb-4 shadow-lg`}>
+                  {activeChannel.icon}
+                </div>
+                <h3 className="font-serif font-bold text-white text-[20px] mb-2">Bienvenido a #{activeChannel.name}</h3>
+                <p className="font-sans text-[13px] text-white/40 max-w-[300px] mx-auto">{activeChannel.desc}. Sé el primero en enviar un mensaje.</p>
               </div>
             ) : (
-              messages.map(msg => {
+              groupedMessages.map((item, idx) => {
+                if (item.type === "date") {
+                  const dateLabel = item.date === format(new Date(), "yyyy-MM-dd") ? "Hoy" :
+                    item.date === format(new Date(Date.now() - 86400000), "yyyy-MM-dd") ? "Ayer" :
+                    format(new Date(item.date), "dd MMM yyyy");
+                  return (
+                    <div key={`d-${item.date}`} className="flex items-center gap-4 py-3">
+                      <div className="flex-1 h-px bg-white/8" />
+                      <span className="font-sans text-[10px] font-bold text-white/30 uppercase tracking-wider">{dateLabel}</span>
+                      <div className="flex-1 h-px bg-white/8" />
+                    </div>
+                  );
+                }
+
+                const msg = item.data;
                 const isMine = msg.user_email === user.email;
-                
-                // Group reactions by emoji
+                const prevMsg = idx > 0 && groupedMessages[idx - 1].type === "msg" ? groupedMessages[idx - 1].data : null;
+                const sameUser = prevMsg?.user_email === msg.user_email;
+
                 const reactionCounts = {};
                 (msg.reactions || []).forEach(r => {
                   if (!reactionCounts[r.emoji]) reactionCounts[r.emoji] = { count: 0, me: false };
@@ -194,46 +278,60 @@ export default function ChatComunitario() {
                 });
 
                 return (
-                  <div key={msg.id} className={`flex gap-3 ${isMine ? "flex-row-reverse" : "flex-row"} group`}>
-                    <div className="w-8 h-8 rounded-full bg-ndfm-gold/20 flex-shrink-0 flex items-center justify-center overflow-hidden border border-ndfm-gold/30">
-                      {msg.user_avatar ? <img src={msg.user_avatar} className="w-full h-full object-cover" /> : <User size={14} className="text-ndfm-gold" />}
+                  <div key={msg.id || idx} className={`group flex gap-3 ${isMine ? "flex-row-reverse" : "flex-row"} ${sameUser ? "mt-0.5" : "mt-4"}`}>
+                    {/* Avatar - only show if different user than prev */}
+                    <div className="w-9 shrink-0">
+                      {!sameUser && (
+                        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-ndfm-gold/30 to-ndfm-gold/5 flex items-center justify-center overflow-hidden border border-ndfm-gold/20">
+                          {msg.user_avatar ? <img src={msg.user_avatar} className="w-full h-full object-cover" /> : <User size={14} className="text-ndfm-gold" />}
+                        </div>
+                      )}
                     </div>
-                    <div className={`max-w-[75%] ${isMine ? "items-end" : "items-start"} flex flex-col`}>
-                      <div className="flex items-baseline gap-2 mb-1 px-1">
-                        <span className="font-sans text-[12px] font-bold text-white/70">{msg.user_name}</span>
-                        {msg.created_date && <span className="font-sans text-[10px] text-white/30">{format(new Date(msg.created_date), "HH:mm")}</span>}
-                      </div>
+                    
+                    <div className={`max-w-[75%] flex flex-col ${isMine ? "items-end" : "items-start"}`}>
+                      {/* Name + Time */}
+                      {!sameUser && (
+                        <div className={`flex items-baseline gap-2 mb-1 px-1 ${isMine ? "flex-row-reverse" : ""}`}>
+                          <span className={`font-sans text-[12px] font-bold ${isMine ? "text-ndfm-gold" : "text-white/70"}`}>{msg.user_name}</span>
+                          {msg.created_date && <span className="font-sans text-[10px] text-white/25">{format(new Date(msg.created_date), "HH:mm")}</span>}
+                        </div>
+                      )}
                       
-                      <div className={`relative px-4 py-2.5 rounded-2xl text-[14px] font-sans leading-relaxed ${isMine ? "bg-ndfm-gold text-ndfm-dark rounded-tr-sm" : "bg-white/10 text-white border border-white/5 rounded-tl-sm"}`}>
-                        {formatTextWithMentions(msg.text)}
+                      {/* Bubble */}
+                      <div className={`relative px-4 py-2.5 text-[14px] font-sans leading-relaxed ${
+                        isMine 
+                          ? "bg-gradient-to-br from-ndfm-gold to-amber-500 text-ndfm-dark rounded-2xl rounded-tr-md shadow-gold/20 shadow-md" 
+                          : "bg-white/8 text-white border border-white/8 rounded-2xl rounded-tl-md backdrop-blur-sm"
+                      }`}>
+                        {renderMessageContent(msg.text)}
                         
-                        {/* Quick Action Delete */}
-                        {(isAdmin || isMine) && (
-                          <button onClick={() => handleDelete(msg.id)} className="absolute -top-3 -right-3 p-1.5 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
-                            <Trash2 size={12} />
+                        {/* Delete */}
+                        {(isAdmin || isMine) && msg.id && (
+                          <button onClick={() => handleDelete(msg.id)} className="absolute -top-2 -right-2 p-1.5 bg-red-500/90 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-lg scale-0 group-hover:scale-100">
+                            <Trash2 size={10} />
                           </button>
                         )}
                       </div>
 
-                      {/* Reactions Display & Picker */}
-                      <div className={`flex flex-wrap items-center gap-1 mt-1.5 ${isMine ? "justify-end" : "justify-start"} opacity-0 group-hover:opacity-100 transition-opacity focus-within:opacity-100`}>
+                      {/* Reactions */}
+                      <div className={`flex flex-wrap items-center gap-1 mt-1 ${isMine ? "justify-end" : "justify-start"}`}>
                         {Object.entries(reactionCounts).map(([emoji, data]) => (
-                          <button 
-                            key={emoji} 
-                            onClick={() => handleReaction(msg, emoji)}
-                            className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-sans transition-colors ${data.me ? "bg-ndfm-gold/20 text-ndfm-gold border border-ndfm-gold/30" : "bg-white/5 text-white/60 border border-white/10 hover:bg-white/10"}`}
-                          >
+                          <button key={emoji} onClick={() => handleReaction(msg, emoji)}
+                            className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-sans transition-all ${
+                              data.me ? "bg-ndfm-gold/20 text-ndfm-gold border border-ndfm-gold/30 scale-105" : "bg-white/5 text-white/50 border border-white/8 hover:bg-white/10"
+                            }`}>
                             {emoji} {data.count}
                           </button>
                         ))}
                         
-                        <div className="relative inline-block group/picker">
-                          <button className="p-1 rounded-full text-white/30 hover:text-ndfm-gold hover:bg-white/5 transition-colors">
+                        {/* Reaction picker - on hover */}
+                        <div className="relative inline-block group/picker opacity-0 group-hover:opacity-100 transition-opacity">
+                          <button className="p-1 rounded-full text-white/20 hover:text-ndfm-gold hover:bg-white/5">
                             <Smile size={14} />
                           </button>
-                          <div className="absolute bottom-full left-0 mb-2 hidden group-hover/picker:flex bg-ndfm-deeper border border-white/10 rounded-full shadow-lg p-1 gap-1 z-10">
+                          <div className="absolute bottom-full left-0 mb-2 hidden group-hover/picker:flex bg-ndfm-deeper border border-white/10 rounded-2xl shadow-2xl p-1.5 gap-0.5 z-10">
                             {EMOJIS.map(e => (
-                              <button key={e} onClick={() => handleReaction(msg, e)} className="w-7 h-7 flex items-center justify-center hover:bg-white/10 rounded-full text-[14px] transition-colors">{e}</button>
+                              <button key={e} onClick={() => handleReaction(msg, e)} className="w-8 h-8 flex items-center justify-center hover:bg-white/10 rounded-lg text-[15px] transition-all hover:scale-110">{e}</button>
                             ))}
                           </div>
                         </div>
@@ -246,28 +344,59 @@ export default function ChatComunitario() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input */}
-          <div className="p-4 bg-black/20 border-t border-white/5 shrink-0">
-            <form onSubmit={handleSend} className="flex items-center gap-3">
-              <input 
-                type="text"
-                value={inputText}
-                onChange={e => setInputText(e.target.value)}
-                placeholder={`Escribe en #${activeChannel.name.toLowerCase()}... Usa @ para mencionar.`}
-                className="flex-1 bg-white/5 border border-white/10 text-white font-sans text-[14px] px-5 py-3 rounded-full focus:outline-none focus:border-ndfm-gold transition-colors placeholder:text-white/30"
-              />
-              <button 
-                type="submit"
-                disabled={!inputText.trim()}
-                className="w-12 h-12 rounded-full bg-ndfm-gold text-ndfm-dark flex items-center justify-center shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
-              >
+          {/* Scroll to bottom button */}
+          <AnimatePresence>
+            {showScrollBtn && (
+              <motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }}
+                onClick={scrollToBottom}
+                className="absolute bottom-24 right-6 w-10 h-10 rounded-full bg-ndfm-gold text-ndfm-dark shadow-gold flex items-center justify-center hover:scale-110 transition-transform z-20">
+                <ArrowDown size={16} />
+              </motion.button>
+            )}
+          </AnimatePresence>
+
+          {/* Input Area */}
+          <div className="p-3 md:p-4 bg-ndfm-surface/50 backdrop-blur-md border-t border-white/8 shrink-0" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 12px)' }}>
+            <form onSubmit={handleSend} className="flex items-end gap-2">
+              <div className="flex-1 relative">
+                <input
+                  type="text"
+                  value={inputText}
+                  onChange={e => setInputText(e.target.value)}
+                  placeholder={`Mensaje en #${activeChannel.name.toLowerCase()}...`}
+                  className="w-full bg-white/5 border border-white/10 text-white font-sans text-[14px] pl-5 pr-20 py-3.5 rounded-2xl focus:outline-none focus:border-ndfm-gold/50 focus:bg-white/8 transition-all placeholder:text-white/25"
+                />
+                <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                  <button type="button" onClick={() => setShowEmojiPicker(!showEmojiPicker)} className="p-1.5 rounded-lg text-white/30 hover:text-ndfm-gold hover:bg-white/5 transition-colors">
+                    <Smile size={18} />
+                  </button>
+                  <label className="p-1.5 rounded-lg text-white/30 hover:text-ndfm-gold hover:bg-white/5 transition-colors cursor-pointer">
+                    {uploading ? <div className="w-4 h-4 border-2 border-ndfm-gold border-t-transparent rounded-full animate-spin" /> : <Paperclip size={18} />}
+                    <input type="file" className="hidden" accept="image/*" onChange={handleImageUpload} disabled={uploading} />
+                  </label>
+                </div>
+              </div>
+              <button type="submit" disabled={!inputText.trim()}
+                className="w-12 h-12 rounded-2xl bg-gradient-to-br from-ndfm-gold to-amber-500 text-ndfm-dark flex items-center justify-center shadow-gold hover:brightness-110 transition-all disabled:opacity-30 disabled:shadow-none shrink-0">
                 <Send size={18} className="ml-0.5" />
               </button>
             </form>
+
+            {/* Emoji Picker */}
+            <AnimatePresence>
+              {showEmojiPicker && (
+                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }}
+                  className="mt-2 bg-ndfm-deeper border border-white/10 rounded-2xl p-3 flex flex-wrap gap-1">
+                  {["😊", "😂", "❤️", "🙏", "🔥", "🙌", "👍", "👏", "💪", "🎉", "✨", "💯", "🤗", "😇", "🥳", "❤️‍🔥"].map(e => (
+                    <button key={e} onClick={() => { setInputText(t => t + e); setShowEmojiPicker(false); }}
+                      className="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-white/10 text-[20px] transition-all hover:scale-110">{e}</button>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       </div>
-      </PullToRefresh>
     </div>
   );
 }

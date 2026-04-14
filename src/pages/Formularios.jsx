@@ -4,12 +4,13 @@ import Footer from "../components/Footer";
 import MobileHeader from "../components/MobileHeader";
 import BackButton from "../components/BackButton";
 import EditableHeader from "../components/EditableHeader";
-import { FileText, Clock, CheckCircle, Users, Filter, Search } from "lucide-react";
+import { FileText, Clock, CheckCircle, Users, Filter, Search, Plus, Sparkles } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import FormCard from "../components/forms/FormCard";
 import FormFillModal from "../components/forms/FormFillModal";
 import FormSuccessScreen from "../components/forms/FormSuccessScreen";
+import { useNavigate } from "react-router-dom";
 
 const CATEGORIES = ["Todos", "Eventos", "Voluntariado", "Membresía", "Grupos", "Oración", "Mentoría", "Ministerios", "General"];
 const CAT_IMAGES = {
@@ -25,6 +26,8 @@ const CAT_IMAGES = {
 
 export default function Formularios() {
   const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
+  const navigate = useNavigate();
   const [forms, setForms] = useState([]);
   const [myResponses, setMyResponses] = useState([]);
   const [activeCat, setActiveCat] = useState("Todos");
@@ -86,6 +89,14 @@ export default function Formularios() {
           defaultSubtitle="Inscríbete, aplica y conecta con las oportunidades de la iglesia."
           defaultImage="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1600&q=80"
         />
+        {isAdmin && (
+          <div className="relative z-10 mt-6 flex items-center justify-center gap-3">
+            <button onClick={() => navigate('/admin/centro?tab=formularios')}
+              className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+              <Plus size={16} /> Crear Formulario
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="flex-1 w-full max-w-[900px] mx-auto px-4 md:px-6 py-8">

@@ -3,13 +3,14 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import { useState, useEffect } from "react";
-import { Newspaper, ChevronRight, Edit, Trash2, Plus, X, Globe, Zap, Image as ImageIcon, ArrowRight } from "lucide-react";
+import { Newspaper, ChevronRight, Edit, Trash2, Plus, X, Globe, Zap, Image as ImageIcon, ArrowRight, Upload, Sparkles } from "lucide-react";
 import AiImageGenerator from "../components/AiImageGenerator";
 import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
 import PullToRefresh from "../components/PullToRefresh";
 import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
+import ReactMarkdown from "react-markdown";
 
 export default function Noticias() {
   const { user } = useAuth();
@@ -18,6 +19,8 @@ export default function Noticias() {
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({ title: "", category: "General", excerpt: "", content: "", date: "", image_url: "" });
   const [saving, setSaving] = useState(false);
+  const [readingArticle, setReadingArticle] = useState(null);
+  const [aiLoading, setAiLoading] = useState(false);
 
   const loadData = () => {
     base44.entities.Noticia.list("-created_date", 50).then(data => {
@@ -118,7 +121,7 @@ export default function Noticias() {
                   <p className="font-serif text-white/60 text-[16px] leading-relaxed mb-6 line-clamp-3">
                     {featured.excerpt || featured.content}
                   </p>
-                  <button className="flex items-center gap-2 font-sans text-[13px] font-bold text-ndfm-gold bg-ndfm-gold/10 hover:bg-ndfm-gold hover:text-ndfm-dark px-6 py-3 rounded-full transition-all w-fit">
+                  <button onClick={(e) => { e.stopPropagation(); setReadingArticle(featured); }} className="flex items-center gap-2 font-sans text-[13px] font-bold text-ndfm-gold bg-ndfm-gold/10 hover:bg-ndfm-gold hover:text-ndfm-dark px-6 py-3 rounded-full transition-all w-fit">
                     Leer Historia Completa <ChevronRight size={14} />
                   </button>
                 </div>
@@ -156,7 +159,7 @@ export default function Noticias() {
                           {n.excerpt || n.content}
                         </p>
                       </div>
-                      <button className="flex items-center gap-1 font-sans text-[12px] font-bold text-ndfm-gold hover:text-ndfm-gold-light transition-colors mt-auto">
+                      <button onClick={(e) => { e.stopPropagation(); setReadingArticle(n); }} className="flex items-center gap-1 font-sans text-[12px] font-bold text-ndfm-gold hover:text-ndfm-gold-light transition-colors mt-auto">
                         Leer artículo <ArrowRight size={14} className="ml-1" />
                       </button>
                     </div>
@@ -170,6 +173,34 @@ export default function Noticias() {
       </div>
 
       </PullToRefresh>
+      {/* Reading Modal */}
+      {readingArticle && (
+        <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.9)] flex items-start justify-center overflow-y-auto backdrop-blur-sm" onClick={() => setReadingArticle(null)}>
+          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl max-w-[700px] w-full my-8 mx-4 shadow-2xl overflow-hidden" onClick={e => e.stopPropagation()}>
+            {readingArticle.image_url && (
+              <div className="relative h-[250px] overflow-hidden">
+                <img src={readingArticle.image_url} alt="" className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface to-transparent" />
+                <button onClick={() => setReadingArticle(null)} className="absolute top-4 right-4 p-2.5 bg-black/60 backdrop-blur rounded-full text-white hover:bg-black/80"><X size={18}/></button>
+              </div>
+            )}
+            <div className="p-8 md:p-10">
+              {!readingArticle.image_url && (
+                <div className="flex justify-end mb-4"><button onClick={() => setReadingArticle(null)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button></div>
+              )}
+              <div className="flex items-center gap-3 mb-4">
+                <span className="bg-ndfm-gold/20 text-ndfm-gold font-sans font-bold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">{readingArticle.category || 'General'}</span>
+                <span className="font-sans text-[12px] text-white/50">{readingArticle.date || new Date(readingArticle.created_date).toLocaleDateString()}</span>
+              </div>
+              <h2 className="font-serif font-black text-white text-[28px] md:text-[34px] mb-6 leading-tight">{readingArticle.title}</h2>
+              <div className="devocional-clase-content">
+                <ReactMarkdown>{readingArticle.content || readingArticle.excerpt || ''}</ReactMarkdown>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {showForm && (
         <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setShowForm(false)}>
           <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[600px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>
@@ -193,8 +224,44 @@ export default function Noticias() {
                 </div>
               </div>
               <div>
-                <label className="block font-sans text-[11px] text-white/50 mb-1">Resumen / Contenido</label>
-                <textarea value={formData.excerpt} onChange={e => setFormData({ ...formData, excerpt: e.target.value })} placeholder="Escribe el cuerpo de la noticia o un resumen atractivo..." rows={4} className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white font-serif text-[14px] outline-none focus:border-ndfm-gold transition-colors resize-none leading-relaxed" />
+                <label className="block font-sans text-[11px] text-white/50 mb-1">Resumen (preview en tarjeta)</label>
+                <textarea value={formData.excerpt} onChange={e => setFormData({ ...formData, excerpt: e.target.value })} placeholder="Breve resumen para la tarjeta..." rows={2} className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white font-serif text-[14px] outline-none focus:border-ndfm-gold transition-colors resize-none leading-relaxed" />
+              </div>
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="block font-sans text-[11px] text-white/50">Contenido Completo (Markdown)</label>
+                  <button type="button" onClick={async () => {
+                    if (!formData.title) return alert("Escribe un título primero.");
+                    setAiLoading(true);
+                    const res = await base44.integrations.Core.InvokeLLM({
+                      prompt: `Escribe un artículo/noticia completo en español para la iglesia Nación de Fe Michigan sobre "${formData.title}" en formato Markdown. Usa ### para secciones, **negrita** para cosas importantes, > para citas, listas con -, emojis relevantes. El tono es pastoral, inspirador y profesional. 4-6 párrafos.`,
+                    });
+                    setFormData(f => ({ ...f, content: typeof res === 'string' ? res : (res.content || '') }));
+                    setAiLoading(false);
+                  }} disabled={aiLoading} className="flex items-center gap-1 font-sans text-[10px] font-bold text-ndfm-gold hover:text-ndfm-gold-light disabled:opacity-50">
+                    {aiLoading ? <div className="w-3 h-3 border border-ndfm-gold border-t-transparent rounded-full animate-spin" /> : <Sparkles size={12} />} Generar con IA
+                  </button>
+                </div>
+                <textarea value={formData.content} onChange={e => setFormData({ ...formData, content: e.target.value })} placeholder="### Sección&#10;Contenido del artículo en Markdown..." rows={6} className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white font-mono text-[12px] outline-none focus:border-ndfm-gold transition-colors resize-y leading-relaxed" />
+              </div>
+              <div>
+                <label className="block font-sans text-[11px] text-white/50 mb-1">O sube un documento</label>
+                <label className="flex items-center justify-center gap-2 w-full bg-black/30 border border-white/15 rounded-xl py-3 cursor-pointer hover:bg-white/5">
+                  <Upload size={14} className="text-ndfm-gold" /> <span className="font-sans text-[12px] font-bold text-white">Subir Documento</span>
+                  <input type="file" className="hidden" accept=".pdf,.docx,.doc,.txt" onChange={async (e) => {
+                    const file = e.target.files[0]; if (!file) return;
+                    setSaving(true);
+                    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+                    const extracted = await base44.integrations.Core.ExtractDataFromUploadedFile({
+                      file_url,
+                      json_schema: { type: "object", properties: { title: { type: "string" }, content: { type: "string" } } }
+                    });
+                    if (extracted?.output) {
+                      setFormData(f => ({ ...f, content: extracted.output.content || '', title: f.title || extracted.output.title || '' }));
+                    }
+                    setSaving(false);
+                  }} />
+                </label>
               </div>
               
               <div>

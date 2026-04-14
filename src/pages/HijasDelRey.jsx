@@ -51,7 +51,7 @@ export default function HijasDelRey() {
           
           <motion.div initial={{ x: -20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.4 }} className="space-y-6">
             {[
-              { icon: Sparkles, title: "Identidad y Propósito", desc: "Descubrimos quiénes somos en el Padre, sanando heridas y levantándonos con poder y gracia." },
+              { icon: Sparkles, title: "Identidad y Propósito", desc: "Descubrimos quiénes somos en el Padre, afirmando nuestra identidad y levantándonos con Poder y Gracia." },
               { icon: Users, title: "Comunidad Auténtica", desc: "No estás sola. Aquí encontrarás amigas, mentoras y hermanas que te acompañarán en cada etapa." },
               { icon: Crown, title: "Liderazgo Femenino", desc: "Equipamos a las mujeres para liderar con sabiduría en sus hogares, trabajos y ministerios." }
             ].map((item, i) => {

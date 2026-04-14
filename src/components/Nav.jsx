@@ -193,27 +193,34 @@ export default function Nav() {
             <button className="p-2 text-white/70 hover:text-ndfm-gold transition-colors flex items-center gap-1">
               <Globe size={18} />
             </button>
-            <div className="absolute top-full right-0 mt-0 pt-2 w-32 bg-transparent hidden group-hover:block hover:block">
+            <div className="absolute top-full right-0 mt-0 pt-2 w-36 bg-transparent hidden group-hover:block hover:block z-50">
               <div className="bg-ndfm-surface border border-white/10 rounded-xl shadow-2xl py-2">
-               {['es|Español', 'en|English', 'pt|Português', 'fr|Français'].map(lang => {
+               {['es|🇪🇸 Español', 'en|🇺🇸 English', 'pt|🇧🇷 Português', 'fr|🇫🇷 Français', 'ht|🇭🇹 Kreyòl'].map(lang => {
                  const [code, name] = lang.split('|');
                  return (
                    <button key={code} onClick={() => {
-                     // Clear any stale Google Translate cookies first
+                     // Clear stale cookies
                      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-                     document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + window.location.hostname + ';';
+                     document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + window.location.hostname + ';';
                      if (code === 'es') {
-                       // Reset to original language
-                       window.location.hash = '';
+                       document.cookie = 'googtrans=; path=/;';
+                       document.cookie = 'googtrans=; path=/; domain=.' + window.location.hostname + ';';
                        window.location.reload();
                        return;
                      }
+                     // Set cookie for target language
+                     document.cookie = 'googtrans=/es/' + code + '; path=/;';
+                     document.cookie = 'googtrans=/es/' + code + '; path=/; domain=.' + window.location.hostname + ';';
+                     // Try using existing dropdown first
                      const select = document.querySelector('.goog-te-combo');
                      if (select) {
                        select.value = code;
                        select.dispatchEvent(new Event('change'));
+                     } else {
+                       // Reload to trigger translate with cookie
+                       window.location.reload();
                      }
-                   }} className="w-full text-left px-4 py-2 text-[12px] text-white/70 hover:bg-white/5 hover:text-ndfm-gold">
+                   }} className="w-full text-left px-4 py-2.5 text-[12px] text-white/70 hover:bg-white/5 hover:text-ndfm-gold transition-colors">
                      {name}
                    </button>
                  );
