@@ -8,6 +8,7 @@ import ScriptureSection from "../components/ScriptureSection";
 import GivingSection from "../components/GivingSection";
 import TestimonialsSection from "../components/TestimonialsSection";
 import PrayerConnect from "../components/PrayerConnect";
+import QuienesSomosSection from "../components/QuienesSomosSection";
 import Footer from "../components/Footer";
 import MobileSideIcons from "../components/MobileSideIcons";
 import HomeNavigationTiles from "../components/HomeNavigationTiles";
@@ -59,9 +60,10 @@ const SECTION_MAP = {
   giving: GivingSection,
   testimonials: TestimonialsSection,
   prayer: PrayerConnect,
+  quienes: QuienesSomosSection,
 };
 
-const DEFAULT_ORDER = ["bible","devotional","plans","navtiles","sermons","events","ministry","visit","steps","livestream","scripture","giving","testimonials","prayer"];
+const DEFAULT_ORDER = ["bible","devotional","plans","navtiles","sermons","events","quienes","ministry","visit","steps","livestream","scripture","giving","testimonials","prayer"];
 
 export default function Home() {
   const { user } = useAuth();
