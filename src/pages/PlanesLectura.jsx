@@ -18,7 +18,7 @@ const CAT_COLORS = {
   "Libros Bíblicos": { bg: "bg-sky-500/10", text: "text-sky-400", border: "border-sky-500/40", img: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=700&q=80" },
   "Fe": { bg: "bg-emerald-500/10", text: "text-emerald-400", border: "border-emerald-500/40", img: "https://images.unsplash.com/photo-1445445290350-18a3b86e0b5a?w=700&q=80" },
   "Familia": { bg: "bg-pink-500/10", text: "text-pink-400", border: "border-pink-500/40", img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=700&q=80" },
-  "Liderazgo": { bg: "bg-blue-500/10", text: "text-blue-400", border: "border-blue-500/40", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=700&q=80" },
+  "Liderazgo": { bg: "bg-blue-500/10", text: "text-blue-400", border: "border-blue-500/40", img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=700&q=80" },
   "Jóvenes": { bg: "bg-cyan-500/10", text: "text-cyan-400", border: "border-cyan-500/40", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80" },
   "Sanidad": { bg: "bg-red-500/10", text: "text-red-400", border: "border-red-500/40", img: "https://images.unsplash.com/photo-1508963493744-76fce69379c0?w=700&q=80" },
   "Propósito": { bg: "bg-violet-500/10", text: "text-violet-400", border: "border-violet-500/40", img: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80" },
@@ -219,13 +219,13 @@ export default function PlanesLectura() {
               if (count === 0) return null;
               return (
                 <button key={cat} onClick={() => setActiveCategory(cat)}
-                  className="relative h-[120px] md:h-[140px] rounded-2xl overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all">
-                  <img src={style.img} alt={cat} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/50 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-4">
-                    <h3 className="font-serif font-bold text-white text-[15px] leading-tight">{cat}</h3>
-                    <p className="font-sans text-[10px] text-white/50">{count} planes</p>
-                  </div>
+                 className="relative h-[120px] md:h-[140px] rounded-2xl overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all">
+                 <img src={style.img} alt={cat} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                 <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/50 to-transparent" />
+                 <div className="absolute bottom-0 left-0 right-0 p-4">
+                   <h3 className="font-serif font-bold text-white text-[15px] leading-tight">{cat}</h3>
+                   <p className="font-sans text-[10px] text-white/50">{count} {count === 1 ? "plan" : "planes"}</p>
+                 </div>
                 </button>
               );
             })}

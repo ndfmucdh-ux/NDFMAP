@@ -210,8 +210,8 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
   /* Reduce vertical gaps between Home page sections on mobile */
   .home-sections > section,
   .home-sections > div {
-    padding-top: 1.5rem !important;
-    padding-bottom: 1.5rem !important;
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
   }
   .home-sections > section.no-pad-bottom {
     padding-bottom: 0 !important;

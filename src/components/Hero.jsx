@@ -9,7 +9,7 @@ export default function Hero() {
   return (
     <section id="inicio" className="relative overflow-hidden">
       {/* === MOBILE HERO — Static, elegant, compact === */}
-      <div className="lg:hidden relative min-h-[75dvh] flex flex-col items-center justify-end pb-12 px-6">
+      <div className="lg:hidden relative min-h-[60dvh] flex flex-col items-center justify-end pb-10 px-6">
         {/* Background */}
         <div className="absolute inset-0">
           <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" />
@@ -19,39 +19,36 @@ export default function Hero() {
         {/* Content */}
         <div className="relative z-10 text-center w-full max-w-[400px]">
           {/* Logo mark */}
-          <div className="mb-5">
+          <div className="mb-4">
             <img
               src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
               alt="NDFM"
-              className="w-16 h-16 rounded-full mx-auto shadow-[0_0_40px_rgba(209,171,92,0.3)] border-2 border-ndfm-gold/40"
+              className="w-14 h-14 rounded-full mx-auto shadow-[0_0_40px_rgba(209,171,92,0.3)] border-2 border-ndfm-gold/40"
             />
           </div>
 
           {/* Title */}
-          <h1 className="font-serif font-black text-white tracking-tight leading-[0.95]" style={{ fontSize: "clamp(38px,10vw,52px)" }}>
+          <h1 className="font-serif font-black text-white tracking-tight leading-[0.95]" style={{ fontSize: "clamp(34px,9vw,46px)" }}>
             Nación de Fe
           </h1>
-          <h2 className="font-serif font-black text-ndfm-gold tracking-tight leading-[0.95] -mt-1" style={{ fontSize: "clamp(20px,5vw,28px)" }}>
+          <h2 className="font-serif font-black text-ndfm-gold tracking-tight leading-[0.95]" style={{ fontSize: "clamp(18px,4.5vw,24px)" }}>
             Michigan
           </h2>
 
           {/* Gold divider */}
-          <div className="flex items-center justify-center gap-3 my-4">
-            <div className="w-8 h-px bg-ndfm-gold/40" />
+          <div className="flex items-center justify-center gap-3 my-3">
+            <div className="w-6 h-px bg-ndfm-gold/40" />
             <div className="w-1.5 h-1.5 rounded-full bg-ndfm-gold" />
-            <div className="w-8 h-px bg-ndfm-gold/40" />
+            <div className="w-6 h-px bg-ndfm-gold/40" />
           </div>
 
           {/* Subtitle */}
-          <p className="font-sans text-[11px] font-bold tracking-[4px] text-white/50 uppercase">
+          <p className="font-sans text-[10px] font-bold tracking-[4px] text-white/50 uppercase">
             Red Apostólica UCDH
-          </p>
-          <p className="font-serif text-white/60 text-[14px] mt-3 leading-relaxed">
-            Casa Apostólica de Avivamiento
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex gap-3 justify-center mt-8">
+          <div className="flex gap-3 justify-center mt-6">
             <button
               onClick={() => { navigate("/calendario"); window.scrollTo({ top: 0 }); }}
               className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light active:scale-[0.97] transition-all flex items-center gap-2"
