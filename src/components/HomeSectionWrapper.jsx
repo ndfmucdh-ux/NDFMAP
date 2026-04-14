@@ -26,42 +26,36 @@ export default function HomeSectionWrapper({ id, children, onEditClick }) {
   const isAdmin = user?.role === "admin";
   const [showMenu, setShowMenu] = useState(false);
 
-  if (!isAdmin) return <div>{children}</div>;
+  if (!isAdmin) return <>{children}</>;
 
   return (
-    <div className="relative group/section">
-      {/* Admin floating toolbar */}
-      <div className="absolute top-2 right-3 z-20 flex items-center gap-1 opacity-0 group-hover/section:opacity-100 transition-all duration-300">
-        <button
-          onClick={() => setShowMenu(!showMenu)}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-white/50 hover:text-ndfm-gold hover:border-ndfm-gold/40 font-sans text-[10px] font-bold transition-all"
-        >
-          <Settings size={11} /> {SECTION_LABELS[id] || "Editar"}
-        </button>
-      </div>
+    <div className="relative">
+      {/* Admin edit pill — always visible on mobile, hover on desktop */}
+      <button
+        onClick={() => setShowMenu(!showMenu)}
+        className="absolute top-2 right-3 z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white/40 active:text-ndfm-gold font-sans text-[10px] font-bold transition-all lg:opacity-0 lg:hover:opacity-100 lg:group-hover:opacity-100"
+        style={{ WebkitTapHighlightColor: 'transparent' }}
+      >
+        <Settings size={11} />
+      </button>
 
-      {/* Quick actions dropdown */}
+      {/* Dropdown menu */}
       {showMenu && (
         <>
           <div className="fixed inset-0 z-30" onClick={() => setShowMenu(false)} />
-          <div className="absolute top-10 right-3 z-40 bg-ndfm-surface border border-ndfm-gold/30 rounded-2xl shadow-2xl p-2 min-w-[180px]">
+          <div className="absolute top-10 right-3 z-40 bg-[rgba(30,28,25,0.97)] backdrop-blur-xl border border-ndfm-gold/30 rounded-2xl shadow-2xl p-1.5 min-w-[190px]">
             <p className="px-3 py-1.5 font-sans text-[9px] text-white/30 uppercase tracking-wider">{SECTION_LABELS[id]}</p>
-            <button onClick={() => { setShowMenu(false); onEditClick?.(); }}
-              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-white/70 hover:text-ndfm-gold hover:bg-white/5 font-sans text-[12px] transition-colors">
-              <GripVertical size={14} /> Reordenar secciones
-            </button>
-            <button onClick={() => { setShowMenu(false); /* Navigate to the section's page for full edit */ }}
-              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-white/70 hover:text-ndfm-gold hover:bg-white/5 font-sans text-[12px] transition-colors">
-              <Edit2 size={14} /> Editar contenido
-            </button>
-            <button onClick={() => { setShowMenu(false); }}
-              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-white/70 hover:text-ndfm-gold hover:bg-white/5 font-sans text-[12px] transition-colors">
-              <Image size={14} /> Cambiar imagen
-            </button>
-            <button onClick={() => { setShowMenu(false); }}
-              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-white/70 hover:text-ndfm-gold hover:bg-white/5 font-sans text-[12px] transition-colors">
-              <Wand2 size={14} /> Generar con IA
-            </button>
+            {[
+              { icon: GripVertical, label: "Reordenar secciones", action: () => onEditClick?.() },
+              { icon: Edit2, label: "Editar contenido", action: () => {} },
+              { icon: Image, label: "Cambiar imagen", action: () => {} },
+              { icon: Wand2, label: "Generar con IA", action: () => {} },
+            ].map(item => (
+              <button key={item.label} onClick={() => { setShowMenu(false); item.action(); }}
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-white/70 active:text-ndfm-gold active:bg-white/5 hover:text-ndfm-gold hover:bg-white/5 font-sans text-[12px] transition-colors">
+                <item.icon size={14} /> {item.label}
+              </button>
+            ))}
           </div>
         </>
       )}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Home, BookOpen, Users, User, LayoutGrid, X, Heart, Calendar, Play, MessageSquare, Download, Map, Bell, Search, Globe, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound } from "lucide-react";
+import { Home, BookOpen, Users, User, LayoutGrid, X, Heart, Calendar, Play, MessageSquare, Download, Map, Bell, Search, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useAuth } from "@/lib/AuthContext";
@@ -87,10 +87,22 @@ export default function MobileTabBar() {
 
   return (
     <>
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-[rgba(28,28,30,0.85)] backdrop-blur-[24px] saturate-[1.8] border-t border-white/10 z-[60]" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-        <div className="flex justify-around items-center h-[55px] px-2">
+      {/* ═══ iOS Dark Glass Tab Bar ═══ */}
+      <nav
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-[60]"
+        style={{
+          background: 'rgba(20, 20, 25, 0.85)',
+          backdropFilter: 'blur(20px) saturate(180%)',
+          WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+          borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+          boxShadow: '0 -1px 0 rgba(0, 0, 0, 0.3)',
+          paddingBottom: 'calc(env(safe-area-inset-bottom) + 4px)',
+        }}
+      >
+        <div className="flex items-center justify-around h-[50px] px-1">
           {tabs.map((tab) => {
             const active = tab.path && location.pathname === tab.path;
+            const TabIcon = tab.icon;
             return (
               <button
                 key={tab.label}
@@ -99,30 +111,53 @@ export default function MobileTabBar() {
                   navigate(tab.path);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className={`flex flex-col items-center justify-center w-full h-full pt-1 ${active ? 'text-ndfm-gold' : 'text-[#8E8E93] hover:text-white'} transition-colors`}
+                className="flex flex-col items-center justify-center flex-1 h-full"
+                style={{
+                  WebkitTapHighlightColor: 'transparent',
+                  transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+                }}
               >
-                <tab.icon size={24} strokeWidth={active ? 2.5 : 2} className={active ? "fill-ndfm-gold/20" : ""} />
-                <span className="text-[10px] font-sans font-medium mt-1 tracking-tight">{tab.label}</span>
+                <TabIcon
+                  size={22}
+                  strokeWidth={active ? 2.4 : 1.8}
+                  className={active ? "text-[#0A84FF]" : "text-[#8E8E93]"}
+                  style={{ transition: 'transform 0.2s ease', transform: active ? 'scale(1.1)' : 'scale(1)' }}
+                />
+                <span
+                  className={`text-[10px] font-sans font-medium mt-0.5 ${active ? 'text-[#0A84FF]' : 'text-[#8E8E93]'}`}
+                  style={{ transition: 'color 0.2s ease' }}
+                >
+                  {tab.label}
+                </span>
               </button>
             );
           })}
         </div>
-      </div>
+      </nav>
 
-      {/* More Panel */}
+      {/* ═══ More Panel (Explore) ═══ */}
       <AnimatePresence>
         {moreOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="lg:hidden fixed inset-0 z-[70] bg-[rgba(15,13,11,0.97)] backdrop-blur-xl"
+            className="lg:hidden fixed inset-0 z-[70]"
+            style={{
+              background: 'rgba(10, 10, 10, 0.97)',
+              backdropFilter: 'blur(24px)',
+              WebkitBackdropFilter: 'blur(24px)',
+            }}
           >
-            <div className="flex items-center justify-between px-5 pt-[calc(env(safe-area-inset-top)+16px)] pb-3 border-b border-white/10">
+            <div className="flex items-center justify-between px-5 pt-[calc(env(safe-area-inset-top)+16px)] pb-3 border-b border-white/8">
               <h2 className="font-serif font-bold text-white text-[22px]">Explorar</h2>
               <div className="flex items-center gap-3">
-                <button onClick={() => { setMoreOpen(false); setSearchOpen(true); }} className="p-2.5 bg-white/5 rounded-full text-white/60 hover:text-ndfm-gold border border-white/10"><Search size={18} /></button>
-                <button onClick={() => setMoreOpen(false)} className="p-2.5 bg-white/5 rounded-full text-white/60 hover:text-white border border-white/10"><X size={18} /></button>
+                <button onClick={() => { setMoreOpen(false); setSearchOpen(true); }} className="p-2.5 bg-white/5 rounded-full text-[#8E8E93] active:text-[#0A84FF] border border-white/8">
+                  <Search size={18} />
+                </button>
+                <button onClick={() => setMoreOpen(false)} className="p-2.5 bg-white/5 rounded-full text-[#8E8E93] active:text-white border border-white/8">
+                  <X size={18} />
+                </button>
               </div>
             </div>
             <div className="overflow-y-auto pb-[120px] px-4 pt-5" style={{ height: 'calc(100dvh - 80px)' }}>
@@ -132,11 +167,11 @@ export default function MobileTabBar() {
                     key={cat.title}
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: ci * 0.06 }}
+                    transition={{ delay: ci * 0.05 }}
                   >
                     <div className="flex items-center gap-3 mb-3">
                       <div className={`w-1.5 h-6 rounded-full bg-gradient-to-b ${cat.color}`} />
-                      <h3 className="font-sans text-[13px] font-bold text-white/70 tracking-wide">{cat.title}</h3>
+                      <h3 className="font-sans text-[13px] font-bold text-white/60 tracking-wide">{cat.title}</h3>
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       {cat.items.map(item => {
@@ -146,12 +181,13 @@ export default function MobileTabBar() {
                           <button
                             key={item.href}
                             onClick={() => { setMoreOpen(false); navigate(item.href); window.scrollTo(0, 0); }}
-                            className={`flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all ${active ? 'bg-ndfm-gold/15 border border-ndfm-gold/30' : 'bg-white/[0.03] border border-white/[0.06] hover:bg-white/[0.06] hover:border-white/10'}`}
+                            className={`flex items-center gap-3 px-4 py-3 rounded-2xl transition-all ${active ? 'bg-[#0A84FF]/12 border border-[#0A84FF]/25' : 'bg-white/[0.03] border border-white/[0.06] active:bg-white/[0.08]'}`}
+                            style={{ WebkitTapHighlightColor: 'transparent' }}
                           >
-                            <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${active ? 'bg-ndfm-gold/20' : 'bg-white/[0.06]'}`}>
-                              <Icon size={18} className={active ? "text-ndfm-gold" : "text-white/50"} />
+                            <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${active ? 'bg-[#0A84FF]/20' : 'bg-white/[0.06]'}`}>
+                              <Icon size={17} className={active ? "text-[#0A84FF]" : "text-[#8E8E93]"} />
                             </div>
-                            <span className={`font-sans text-[13px] font-semibold text-left leading-tight ${active ? 'text-ndfm-gold' : 'text-white/70'}`}>{item.label}</span>
+                            <span className={`font-sans text-[13px] font-semibold text-left leading-tight ${active ? 'text-[#0A84FF]' : 'text-white/70'}`}>{item.label}</span>
                           </button>
                         );
                       })}
