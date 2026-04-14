@@ -28,14 +28,22 @@ export default function Asistencia() {
     }
   }, [user]);
 
+  // Get today's date string in user's local timezone
+  const getTodayLocal = () => {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  };
+
   const registrar = async (evento) => {
-    if (asistencia.find(a => a.event_name === evento.title)) return;
+    const today = getTodayLocal();
+    // Real-time daily check: only allow one check-in per event per day
+    if (asistencia.find(a => a.event_name === evento.title && a.date === today)) return;
     setSaving(true);
     const nueva = await base44.entities.Asistencia.create({
       user_name: user.full_name,
       user_email: user.email,
       event_name: evento.title,
-      date: new Date().toISOString().split('T')[0],
+      date: today,
       status: "presente"
     });
     setAsistencia([nueva, ...asistencia]);
@@ -155,7 +163,8 @@ export default function Asistencia() {
                   <p className="font-serif text-white/40">No hay eventos próximos disponibles.</p>
                 </div>
               ) : filteredEventos.map((e, i) => {
-                const asistio = asistencia.find(a => a.event_name === e.title);
+                const today = getTodayLocal();
+                const asistio = asistencia.find(a => a.event_name === e.title && a.date === today);
                 return (
                   <motion.div key={e.id} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}
                     className={`bg-ndfm-surface border rounded-2xl overflow-hidden transition-all ${asistio ? "border-green-500/30" : "border-white/8 hover:border-ndfm-gold/30"}`}>

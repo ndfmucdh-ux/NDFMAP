@@ -142,7 +142,7 @@ export default function MobileTabBar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="lg:hidden fixed inset-0 z-[70]"
+            className="lg:hidden fixed inset-0 z-[65]"
             style={{
               background: 'rgba(10, 10, 10, 0.97)',
               backdropFilter: 'blur(24px)',
@@ -152,15 +152,15 @@ export default function MobileTabBar() {
             <div className="flex items-center justify-between px-5 pt-[calc(env(safe-area-inset-top)+16px)] pb-3 border-b border-white/8">
               <h2 className="font-serif font-bold text-white text-[22px]">Explorar</h2>
               <div className="flex items-center gap-3">
-                <button onClick={() => { setMoreOpen(false); setSearchOpen(true); }} className="p-2.5 bg-white/5 rounded-full text-[#8E8E93] active:text-[#0A84FF] border border-white/8">
+                <button onClick={() => { setMoreOpen(false); setSearchOpen(true); }} className="p-2.5 bg-white/5 rounded-full text-[#8E8E93] active:text-[#0A84FF] border border-white/8" aria-label="Buscar">
                   <Search size={18} />
                 </button>
-                <button onClick={() => setMoreOpen(false)} className="p-2.5 bg-white/5 rounded-full text-[#8E8E93] active:text-white border border-white/8">
+                <button onClick={() => setMoreOpen(false)} className="p-2.5 bg-white/5 rounded-full text-[#8E8E93] active:text-white border border-white/8" aria-label="Cerrar">
                   <X size={18} />
                 </button>
               </div>
             </div>
-            <div className="overflow-y-auto pb-[120px] px-4 pt-5" style={{ height: 'calc(100dvh - 80px)' }}>
+            <div className="overflow-y-auto px-4 pt-5" style={{ height: 'calc(100dvh - 80px)', paddingBottom: 'calc(70px + env(safe-area-inset-bottom) + 16px)' }}>
               <div className="space-y-6">
                 {MORE_CATEGORIES.map((cat, ci) => (
                   <motion.div
@@ -200,7 +200,7 @@ export default function MobileTabBar() {
         )}
       </AnimatePresence>
 
-      <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      {searchOpen && <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />}
     </>
   );
 }

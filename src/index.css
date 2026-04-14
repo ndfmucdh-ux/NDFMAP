@@ -223,6 +223,25 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
   }
 
+  /* GPU acceleration for animated elements */
+  .animate-fade-up, .animate-ken-burns, [class*="animate-"] {
+    will-change: transform, opacity;
+  }
+
+  /* Reduce motion for users who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Optimize images for performance */
+  img {
+    content-visibility: auto;
+  }
+
   /* Smooth scrolling fix: prevent overscroll bounce causing lag with tab bar */
   main, .min-h-screen {
     -webkit-overflow-scrolling: touch;

@@ -2,6 +2,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
+import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield, Camera, Edit2, Users, Plus, X, AlertTriangle, Bookmark, BookOpen, MapPin, Calendar as CalendarIcon, MessageSquare, Trash2, Download, Trophy } from "lucide-react";
 import UserBadgesDisplay from "../components/UserBadgesDisplay";
@@ -142,53 +143,50 @@ export default function PerfilPage() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center">
-        <div className="max-w-[680px] mx-auto hidden lg:block">
+      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
         </div>
         <MobileHeader title="Mi Perfil" />
-        <div className="max-w-[680px] mx-auto">
-          <div className="mt-8 lg:mt-8 mt-4">
-            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">PERFIL</span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Mi Perfil</h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto" />
-          </div>
-        </div>
+        <EditableHeader
+          pageId="perfil"
+          icon={User}
+          defaultTag="MI ESPACIO"
+          defaultTitle="Mi Perfil"
+          defaultSubtitle="Tu centro de crecimiento espiritual, logros y conexiones en NDFM."
+          defaultImage="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80"
+        />
       </div>
 
-      <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto">
+      <div className="py-8 lg:py-16 px-4 lg:px-20 max-w-[1200px] mx-auto pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-16">
         {user ? (
           <div className="grid lg:grid-cols-12 gap-8">
             
             {/* Left Sidebar (User Info) */}
             <div className="lg:col-span-4 space-y-8">
               <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl p-8 shadow-2xl text-center">
-                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-ndfm-gold/40 to-ndfm-gold/5 flex items-center justify-center mx-auto mb-6 border-2 border-ndfm-gold/30 relative group">
+                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-ndfm-gold/40 to-ndfm-gold/5 flex items-center justify-center mx-auto mb-6 border-2 border-ndfm-gold/30 relative">
                   {user.avatar_url ? (
                     <img src={user.avatar_url} alt="Perfil" className="w-full h-full object-cover rounded-full" />
                   ) : (
                     <User size={40} className="text-ndfm-gold" />
                   )}
-                  <label className="absolute inset-0 bg-black/60 rounded-full flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
-                    {uploading ? <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin" /> : <Camera size={20} className="text-white mb-1" />}
-                    <span className="text-[9px] text-white font-sans uppercase">Cambiar</span>
+                  <label className="absolute -bottom-1 -right-1 w-9 h-9 bg-ndfm-gold rounded-full flex items-center justify-center cursor-pointer shadow-gold active:scale-95 transition-transform" aria-label="Cambiar foto de perfil">
+                    {uploading ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin" /> : <Camera size={15} className="text-ndfm-dark" />}
                     <input type="file" accept="image/*" className="hidden" onChange={handleAvatarUpload} disabled={uploading} />
                   </label>
-                  <div className="absolute -bottom-2 -right-2 bg-ndfm-dark border border-ndfm-gold/50 rounded-full p-2 shadow-lg">
-                    <Award size={16} className="text-ndfm-gold" />
-                  </div>
                 </div>
                 
                 <div className="flex items-center justify-center gap-3 mb-1">
                   {editingName ? (
                     <div className="flex items-center gap-2">
-                      <input value={newName} onChange={e => setNewName(e.target.value)} className="bg-white/10 border border-ndfm-gold/50 rounded px-3 py-1 text-white font-serif text-[18px] focus:outline-none text-center max-w-[200px]" autoFocus />
-                      <button onClick={handleNameSave} className="bg-ndfm-gold text-ndfm-dark px-3 py-1 rounded text-[12px] font-sans font-bold">Guardar</button>
+                      <input value={newName} onChange={e => setNewName(e.target.value)} className="bg-white/10 border border-ndfm-gold/50 rounded-lg px-3 py-2 text-white font-serif text-[18px] focus:outline-none text-center max-w-[200px]" autoFocus />
+                      <button onClick={handleNameSave} className="bg-ndfm-gold text-ndfm-dark px-4 py-2 rounded-lg text-[12px] font-sans font-bold active:scale-95 transition-transform">Guardar</button>
                     </div>
                   ) : (
                     <>
                       <h2 className="font-serif font-black text-white text-[28px] text-center">{user.profile_name || user.full_name}</h2>
-                      <button onClick={() => { setNewName(user.profile_name || user.full_name); setEditingName(true); }} className="text-white/40 hover:text-ndfm-gold transition-colors"><Edit2 size={16} /></button>
+                      <button onClick={() => { setNewName(user.profile_name || user.full_name); setEditingName(true); }} className="text-white/40 active:text-ndfm-gold transition-colors p-2" aria-label="Editar nombre"><Edit2 size={16} /></button>
                     </>
                   )}
                 </div>
@@ -223,7 +221,7 @@ export default function PerfilPage() {
                   {family.length === 0 ? <p className="text-[12px] text-white/40 text-center py-2">Sin menores registrados.</p> : family.map(kid => (
                     <div key={kid.id} className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-3 relative group">
                       <div className="flex-1"><h4 className="font-serif font-bold text-white text-[14px]">{kid.name}</h4></div>
-                      <button onClick={() => handleRemoveKid(kid.id)} className="p-1.5 text-red-400 hover:bg-red-500/20 rounded-full opacity-0 group-hover:opacity-100"><X size={14} /></button>
+                      <button onClick={() => handleRemoveKid(kid.id)} className="p-2 text-red-400 active:bg-red-500/20 rounded-full" aria-label="Eliminar miembro"><X size={14} /></button>
                     </div>
                   ))}
                 </div>

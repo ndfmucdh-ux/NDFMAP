@@ -9,11 +9,11 @@ export default function Hero() {
   return (
     <section id="inicio" className="relative overflow-hidden">
       {/* === MOBILE HERO — Static, elegant, compact === */}
-      <div className="lg:hidden relative min-h-[60dvh] flex flex-col items-center justify-end pb-10 px-6">
+      <div className="lg:hidden relative min-h-[60dvh] flex flex-col items-center justify-center px-6">
         {/* Background */}
         <div className="absolute inset-0">
           <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0908]/40 via-[#0F0D0B]/30 to-[#171411]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0908]/50 via-[#0F0D0B]/35 to-[#171411]" />
         </div>
 
         {/* Content */}
