@@ -11,7 +11,7 @@ const TOP10_BADGES = [
   "🥇", "🥈", "🥉", "🏅", "🏅", "⭐", "⭐", "⭐", "✨", "✨"
 ];
 
-export default function LeaderboardSection() {
+export default function LeaderboardSection({ embedded, title }) {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("historico");
@@ -34,15 +34,15 @@ export default function LeaderboardSection() {
   ];
 
   return (
-    <section className="py-6 lg:py-12 px-6 lg:px-20 bg-ndfm-dark">
-      <div className="max-w-[800px] mx-auto">
+    <section className={embedded ? "" : "py-6 lg:py-12 px-6 lg:px-20 bg-ndfm-dark"}>
+      <div className={embedded ? "" : "max-w-[800px] mx-auto"}>
         {/* Header */}
         <div className="text-center mb-8">
           <span className="inline-flex items-center gap-2 bg-ndfm-gold/15 border border-ndfm-gold/25 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full mb-4">
-            <Trophy size={14} /> TABLA DE POSICIONES
+            <Trophy size={14} /> {embedded ? "AVANCES DEL REINO" : "TABLA DE POSICIONES"}
           </span>
           <h2 className="font-serif font-black text-white text-[28px] md:text-[36px] leading-tight">
-            Guerreros de la <em className="text-ndfm-gold not-italic">Fe</em>
+            {title || "Guerreros de la"} {!title && <em className="text-ndfm-gold not-italic">Fe</em>}
           </h2>
           <p className="font-serif text-white/50 text-[14px] mt-2">Compite sanamente por la corona incorruptible</p>
         </div>

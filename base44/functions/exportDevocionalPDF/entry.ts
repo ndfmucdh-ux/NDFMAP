@@ -18,6 +18,13 @@ function sanitize(text) {
     .replace(/\u2018/g, "'").replace(/\u2019/g, "'")
     .replace(/\u2014/g, ' - ').replace(/\u2013/g, '-')
     .replace(/\u2026/g, '...')
+    // Fix word-spacing: ensure space after sentence-ending punctuation
+    .replace(/\.([A-Za-z])/g, '. $1')
+    .replace(/:([A-Za-z])/g, ': $1')
+    .replace(/,([A-Za-z])/g, ', $1')
+    .replace(/;([A-Za-z])/g, '; $1')
+    // Normalize multiple spaces to single
+    .replace(/  +/g, ' ')
     .replace(/[^\x20-\x7E\n\r\t]/g, '');
 }
 
@@ -45,11 +52,12 @@ function stripHTML(html) {
     .replace(/[ \t]+/g, ' ')
     // Fix multiple newlines (max 2)
     .replace(/\n{3,}/g, '\n\n')
-    // Fix space after period/colon where next sentence starts
-    .replace(/\.([A-Z])/g, '. $1')
-    .replace(/:([A-Z])/g, ': $1')
-    .replace(/,([A-Z])/g, ', $1')
-    .replace(/;([A-Z])/g, '; $1')
+    // Fix space after punctuation where next word starts (lowercase and uppercase)
+    .replace(/\.([A-Za-z])/g, '. $1')
+    .replace(/:([A-Za-z])/g, ': $1')
+    .replace(/,([A-Za-z])/g, ', $1')
+    .replace(/;([A-Za-z])/g, '; $1')
+    .replace(/-([A-Za-z])/g, '- $1')
     .trim();
 }
 

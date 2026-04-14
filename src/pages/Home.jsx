@@ -1,9 +1,7 @@
 import Nav from "../components/Nav";
 import Hero from "../components/Hero";
-import SermonGrid from "../components/SermonGrid";
 import IdentitySection from "../components/IdentitySection";
 import PlanVisitSection from "../components/PlanVisitSection";
-import EventsSection from "../components/EventsSection";
 import StepsSection from "../components/StepsSection";
 import MinistryGrid from "../components/MinistryGrid";
 import LivestreamSection from "../components/LivestreamSection";
@@ -13,12 +11,13 @@ import TestimonialsSection from "../components/TestimonialsSection";
 import PrayerConnect from "../components/PrayerConnect";
 import QuickAccessSection from "../components/QuickAccessSection";
 import Footer from "../components/Footer";
-import DailyDevotionalWidget from "../components/DailyDevotionalWidget";
 import MobileSideIcons from "../components/MobileSideIcons";
 import HomeNavigationTiles from "../components/HomeNavigationTiles";
-import LeaderboardSection from "../components/LeaderboardSection";
 import PlanesHighlightTile from "../components/PlanesHighlightTile";
 import HomeEditMode from "../components/HomeEditMode";
+import EventsTile from "../components/EventsTile";
+import SermonsTile from "../components/SermonsTile";
+import DevotionalTile from "../components/DevotionalTile";
 import { BookOpen, Edit3 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -49,15 +48,14 @@ function BibleTile() {
 
 const SECTION_MAP = {
   bible: BibleTile,
-  devotional: DailyDevotionalWidget,
+  devotional: DevotionalTile,
   plans: PlanesHighlightTile,
   navtiles: HomeNavigationTiles,
   quickaccess: QuickAccessSection,
-  sermons: SermonGrid,
+  sermons: SermonsTile,
   identity: IdentitySection,
-  leaderboard: LeaderboardSection,
   visit: PlanVisitSection,
-  events: EventsSection,
+  events: EventsTile,
   steps: StepsSection,
   ministry: MinistryGrid,
   livestream: LivestreamSection,
@@ -67,7 +65,7 @@ const SECTION_MAP = {
   prayer: PrayerConnect,
 };
 
-const DEFAULT_ORDER = ["bible","devotional","plans","navtiles","quickaccess","sermons","identity","leaderboard","visit","events","steps","ministry","livestream","scripture","giving","testimonials","prayer"];
+const DEFAULT_ORDER = ["bible","devotional","plans","navtiles","quickaccess","sermons","identity","visit","events","steps","ministry","livestream","scripture","giving","testimonials","prayer"];
 
 export default function Home() {
   const { user } = useAuth();

@@ -28,6 +28,7 @@ export default function Devocionales() {
   const [suscrito, setSuscrito] = useState(false);
   const [suscribing, setSuscribing] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [catCustomImages, setCatCustomImages] = useState({});
   
   const CATEGORIES = ["Todos", "General", "Fe", "Esperanza", "Liderazgo", "Matrimonios", "Jóvenes", "Propósito", "Sanidad"];
 
@@ -204,6 +205,15 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
 
   useEffect(() => { loadData(); }, []);
 
+  // Load custom category images from PageSetting
+  useEffect(() => {
+    base44.entities.PageSetting.filter({ page_id: "devocional_cat_images" }).then(res => {
+      if (res.length > 0 && res[0].data) {
+        try { setCatCustomImages(JSON.parse(res[0].data)); } catch {}
+      }
+    }).catch(() => {});
+  }, []);
+
   const handleSave = async () => {
     if(!formData.title || !formData.reflexion) return;
     setSaving(true);
@@ -337,7 +347,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
             groups[cat].push(d);
           });
 
-          const CAT_IMAGES = {
+          const DEFAULT_CAT_IMAGES = {
             General: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=700&q=80",
             Fe: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=700&q=80",
             Esperanza: "https://images.unsplash.com/photo-1445445290350-18a3b86e0b5a?w=700&q=80",
@@ -347,6 +357,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
             "Propósito": "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80",
             Sanidad: "https://images.unsplash.com/photo-1508963493744-76fce69379c0?w=700&q=80",
           };
+          const CAT_IMAGES = { ...DEFAULT_CAT_IMAGES, ...catCustomImages };
 
           // If no category is expanded, show category tiles
           if (!expandedId) {
@@ -366,8 +377,13 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                         <input type="file" className="hidden" accept="image/*" onChange={async (e) => {
                           const file = e.target.files[0]; if (!file) return;
                           const { file_url } = await base44.integrations.Core.UploadFile({ file });
-                          CAT_IMAGES[cat] = file_url;
-                          loadData();
+                          const newCustom = { ...catCustomImages, [cat]: file_url };
+                          setCatCustomImages(newCustom);
+                          // Persist
+                          const existing = await base44.entities.PageSetting.filter({ page_id: "devocional_cat_images" });
+                          const payload = { page_id: "devocional_cat_images", data: JSON.stringify(newCustom) };
+                          if (existing.length > 0) await base44.entities.PageSetting.update(existing[0].id, payload);
+                          else await base44.entities.PageSetting.create(payload);
                         }} />
                       </label>
                     )}

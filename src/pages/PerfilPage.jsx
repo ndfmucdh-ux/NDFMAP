@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield, Camera, Edit2, Users, Plus, X, AlertTriangle, Bookmark, BookOpen, MapPin, Calendar as CalendarIcon, MessageSquare, Trash2, Download, Trophy } from "lucide-react";
 import UserBadgesDisplay from "../components/UserBadgesDisplay";
 import GrowthRanking from "../components/GrowthRanking";
+import LeaderboardSection from "../components/LeaderboardSection";
 import { generateCertificate } from "@/utils/pdf";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { base44 } from "@/api/base44Client";
@@ -345,6 +346,9 @@ export default function PerfilPage() {
                 </h3>
                 <GrowthRanking compact />
               </div>
+
+              {/* Avances del Reino (Leaderboard) */}
+              <LeaderboardSection embedded title="Avances del Reino" />
 
               {/* Conexión por Intereses */}
               <div className="bg-ndfm-gold/10 border border-ndfm-gold/30 rounded-3xl p-8">
