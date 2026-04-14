@@ -1,0 +1,57 @@
+import { motion } from "framer-motion";
+
+export default function StaffCard({ member, index, onEdit, isAdmin }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.08, duration: 0.5 }}
+      className="group relative rounded-[1.5rem] overflow-hidden border border-white/8 hover:border-ndfm-gold/40 transition-all duration-500 bg-ndfm-surface shadow-lg hover:shadow-[0_12px_40px_rgba(209,171,92,0.15)]"
+    >
+      {/* Photo */}
+      <div className="relative h-[280px] md:h-[320px] overflow-hidden">
+        {member.avatar_url ? (
+          <img
+            src={member.avatar_url}
+            alt={member.full_name}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-ndfm-charcoal to-ndfm-dark flex items-center justify-center">
+            <span className="font-serif font-black text-[64px] text-ndfm-gold/30">
+              {member.full_name?.charAt(0) || "?"}
+            </span>
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0806] via-transparent to-transparent opacity-90" />
+        
+        {/* Admin edit button */}
+        {isAdmin && onEdit && (
+          <button
+            onClick={(e) => { e.stopPropagation(); onEdit(member); }}
+            className="absolute top-3 right-3 z-20 w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          </button>
+        )}
+      </div>
+
+      {/* Info */}
+      <div className="relative z-10 -mt-16 px-5 pb-6">
+        <div className="bg-ndfm-surface/90 backdrop-blur-xl border border-white/10 rounded-2xl p-5 group-hover:border-ndfm-gold/20 transition-colors">
+          <h3 className="font-serif font-bold text-white text-[18px] leading-tight mb-1 group-hover:text-ndfm-gold transition-colors">
+            {member.full_name}
+          </h3>
+          <p className="font-sans text-ndfm-gold text-[12px] font-bold tracking-wide uppercase mb-3">
+            {member.role || member.team}
+          </p>
+          {member.bio && (
+            <p className="font-sans text-white/50 text-[13px] leading-relaxed line-clamp-3">
+              {member.bio}
+            </p>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  );
+}

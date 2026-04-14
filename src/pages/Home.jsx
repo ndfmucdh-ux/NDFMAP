@@ -63,7 +63,7 @@ const SECTION_MAP = {
   quienes: QuienesSomosSection,
 };
 
-const DEFAULT_ORDER = ["bible","devotional","plans","navtiles","sermons","events","quienes","ministry","visit","steps","livestream","scripture","giving","testimonials","prayer"];
+const DEFAULT_ORDER = ["quienes","bible","devotional","plans","navtiles","sermons","events","ministry","visit","steps","livestream","scripture","giving","testimonials","prayer"];
 
 export default function Home() {
   const { user } = useAuth();

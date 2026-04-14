@@ -2,27 +2,51 @@
   "name": "EquipoMiembro",
   "type": "object",
   "properties": {
-    "team": {
-      "type": "string"
-    },
     "full_name": {
-      "type": "string"
+      "type": "string",
+      "title": "Nombre Completo"
     },
     "role": {
-      "type": "string"
+      "type": "string",
+      "title": "Cargo / T\u00edtulo"
     },
-    "email": {
-      "type": "string"
+    "team": {
+      "type": "string",
+      "title": "Equipo",
+      "enum": [
+        "Equipo Apost\u00f3lico",
+        "Pastores",
+        "L\u00edderes de Ministerio",
+        "Equipo de Adoraci\u00f3n",
+        "Equipo Administrativo",
+        "Voluntarios Clave"
+      ],
+      "default": "Equipo Apost\u00f3lico"
     },
-    "phone": {
-      "type": "string"
+    "bio": {
+      "type": "string",
+      "title": "Biograf\u00eda"
     },
     "avatar_url": {
-      "type": "string"
+      "type": "string",
+      "title": "Foto"
+    },
+    "email": {
+      "type": "string",
+      "title": "Email"
+    },
+    "phone": {
+      "type": "string",
+      "title": "Tel\u00e9fono"
+    },
+    "order": {
+      "type": "number",
+      "title": "Orden de aparici\u00f3n",
+      "default": 0
     }
   },
   "required": [
-    "team",
-    "full_name"
+    "full_name",
+    "team"
   ]
 }

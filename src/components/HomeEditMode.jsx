@@ -4,14 +4,12 @@ import { base44 } from "@/api/base44Client";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 
 const ALL_SECTIONS = [
+  { id: "quienes", label: "Quiénes Somos", default: true },
   { id: "bible", label: "Biblia Interactiva", default: true },
   { id: "devotional", label: "Devocional del Día", default: true },
   { id: "plans", label: "Planes de Lectura", default: true },
   { id: "navtiles", label: "Navegación Rápida", default: true },
-  { id: "quickaccess", label: "Accesos Rápidos", default: true },
   { id: "sermons", label: "Predicaciones Recientes", default: true },
-  { id: "identity", label: "Quiénes Somos", default: true },
-  { id: "leaderboard", label: "Ranking de Fe", default: true },
   { id: "visit", label: "Planear Visita", default: true },
   { id: "events", label: "Próximos Eventos", default: true },
   { id: "steps", label: "Pasos de Fe", default: true },
