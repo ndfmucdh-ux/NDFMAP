@@ -79,8 +79,10 @@ export default function Home() {
   useEffect(() => {
     if (user) {
       base44.auth.me().then(me => {
-        if (!me.tour_completed) {
-          navigate("/virtual-tour");
+        // Only redirect if user hasn't completed tour AND hasn't dismissed it via localStorage
+        const tourDismissed = localStorage.getItem(`tour_done_${user.email}`);
+        if (!me.tour_completed && !tourDismissed) {
+          navigate("/virtual-tour", { replace: true });
           return;
         }
         if (me.home_sections && Array.isArray(me.home_sections)) {

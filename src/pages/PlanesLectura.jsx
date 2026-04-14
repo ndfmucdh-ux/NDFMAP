@@ -243,7 +243,7 @@ export default function PlanesLectura() {
 
             return (
               <div key={plan.id} className={`rounded-[1.5rem] overflow-hidden transition-all duration-500 ${isOpen ? `${style.border} border-2 shadow-[0_16px_48px_rgba(0,0,0,0.3)]` : "border border-white/8 hover:border-white/15"}`}>
-                <div className="relative h-[180px] md:h-[200px] overflow-hidden cursor-pointer group" onClick={() => setExpandedId(isOpen ? null : plan.id)}>
+                <div className="relative h-[140px] md:h-[200px] overflow-hidden cursor-pointer group" onClick={() => setExpandedId(isOpen ? null : plan.id)}>
                   <img src={plan.image_url} alt={plan.title} className={`w-full h-full object-cover transition-transform duration-700 ${isOpen ? "scale-105" : "group-hover:scale-105"}`} />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/60 to-transparent" />
                   <div className="absolute top-4 left-4 z-10">

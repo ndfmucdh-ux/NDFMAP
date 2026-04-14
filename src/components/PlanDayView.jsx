@@ -116,7 +116,7 @@ export default function PlanDayView({ plan, progress, onCompleteDay }) {
             {activeDayContent.content}
           </ReactMarkdown>
 
-          {/* Complete Day Button */}
+          {/* Complete Day Button — show for current or any unlocked day not yet completed */}
           {progress && !progress.completed && !completedDays.includes(activeDayContent.day) && activeDayContent.day <= currentDay && !activeDayContent.isIntro && (
             <button
               onClick={() => onCompleteDay(plan, activeDayContent.day)}
@@ -126,22 +126,22 @@ export default function PlanDayView({ plan, progress, onCompleteDay }) {
             </button>
           )}
 
-          {/* Next Day Arrow — show when current day is done and there are more days */}
-          {completedDays.includes(activeDayContent.day) && activeDayContent.day < plan.duration_days && (
-            <button
-              onClick={() => setViewDay(activeDayContent.day + 1)}
-              className="w-full mt-4 flex items-center justify-center gap-2 bg-white/5 text-white/70 font-sans font-bold text-[12px] py-3 rounded-xl border border-white/10 hover:border-ndfm-gold/40 transition-all"
-            >
-              Siguiente día <ChevronRight size={14} />
-            </button>
-          )}
-
-          {/* Completed message */}
+          {/* Completed message + Next Day Button combined */}
           {completedDays.includes(activeDayContent.day) && (
-            <div className="mt-4 text-center">
-              <span className="inline-flex items-center gap-2 bg-green-500/10 text-green-400 font-sans text-[11px] font-bold px-4 py-2 rounded-full border border-green-500/20">
-                <CheckCircle size={12} /> Día completado
-              </span>
+            <div className="mt-4 space-y-3">
+              <div className="text-center">
+                <span className="inline-flex items-center gap-2 bg-green-500/10 text-green-400 font-sans text-[11px] font-bold px-4 py-2 rounded-full border border-green-500/20">
+                  <CheckCircle size={12} /> Día completado
+                </span>
+              </div>
+              {activeDayContent.day < plan.duration_days && (
+                <button
+                  onClick={() => setViewDay(activeDayContent.day + 1)}
+                  className="w-full flex items-center justify-center gap-2 bg-ndfm-gold/15 text-ndfm-gold font-sans font-bold text-[13px] py-3.5 rounded-xl border border-ndfm-gold/30 hover:bg-ndfm-gold/25 transition-all"
+                >
+                  Siguiente Día <ChevronRight size={16} />
+                </button>
+              )}
             </div>
           )}
         </div>

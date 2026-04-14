@@ -432,10 +432,12 @@ export default function BibliaPage() {
                 )}
               </div>
               <div className={`${bgCard} rounded-3xl p-6 shadow-sm border transition-colors mt-6`}>
-                <h3 className="font-serif font-bold text-[15px] mb-3 flex items-center gap-2"><BookOpen size={16} className="text-ndfm-gold"/> Diccionarios Bíblicos</h3>
-                <div className="flex flex-col gap-2">
-                  <a href="https://www.wikicristiano.org/diccionario-biblico/" target="_blank" rel="noopener noreferrer" className={`text-[12px] font-sans font-bold hover:text-ndfm-gold transition-colors ${isDark ? 'text-white/70' : 'text-gray-600'}`}>📖 Diccionario Español →</a>
-                  <a href="https://www.biblestudytools.com/dictionaries/bakers-evangelical-dictionary/" target="_blank" rel="noopener noreferrer" className={`text-[12px] font-sans font-bold hover:text-ndfm-gold transition-colors ${isDark ? 'text-white/70' : 'text-gray-600'}`}>📖 English Dictionary →</a>
+                <h3 className="font-serif font-bold text-[15px] mb-3 flex items-center gap-2"><BookOpen size={16} className="text-ndfm-gold"/> Diccionarios y Concordancia</h3>
+                <div className="flex flex-col gap-2.5">
+                  <a href="https://www.biblia.es/diccionario-biblico/" target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 text-[12px] font-sans font-bold hover:text-ndfm-gold transition-colors ${isDark ? 'text-white/70' : 'text-gray-600'}`}>📖 Diccionario Bíblico (Español) →</a>
+                  <a href="https://www.gotquestions.org/Espanol/" target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 text-[12px] font-sans font-bold hover:text-ndfm-gold transition-colors ${isDark ? 'text-white/70' : 'text-gray-600'}`}>❓ Preguntas Bíblicas (Español) →</a>
+                  <a href="https://www.biblestudytools.com/dictionary/" target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 text-[12px] font-sans font-bold hover:text-ndfm-gold transition-colors ${isDark ? 'text-white/70' : 'text-gray-600'}`}>📘 Bible Dictionary (English) →</a>
+                  <a href="https://biblesdk.com/docs" target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 text-[12px] font-sans font-bold hover:text-ndfm-gold transition-colors ${isDark ? 'text-white/70' : 'text-gray-600'}`}>🔍 Strong's Concordance (English) →</a>
                 </div>
               </div>
               </>

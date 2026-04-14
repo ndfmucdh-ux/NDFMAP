@@ -185,9 +185,10 @@ export default function VirtualTour() {
   const handleFinishTour = async () => {
     if (user) {
       await base44.auth.updateMe({ tour_completed: true });
+      localStorage.setItem(`tour_done_${user.email}`, "true");
     }
     localStorage.removeItem("ndfm_tour_step");
-    navigate("/");
+    navigate("/", { replace: true });
     window.scrollTo(0, 0);
   };
 
