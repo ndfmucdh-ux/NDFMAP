@@ -10,7 +10,9 @@ const navLinks = [
 {
   label: "INICIO",
   href: "/",
-  items: null
+  items: [
+  { label: "Página Principal", href: "/" },
+  { label: "Guía Virtual", href: "/virtual-tour" }]
 },
 {
   label: "MENSAJES",
@@ -53,8 +55,7 @@ const navLinks = [
   { label: "Formularios", href: "/formularios" },
   { label: "Muro de Fe", href: "/muro-de-fe" },
   { label: "Testimonios", href: "/testimonios" },
-  { label: "Directorio", href: "/directorio" },
-  { label: "Guía Virtual", href: "/virtual-tour" }]
+  { label: "Directorio", href: "/directorio" }]
 },
 { label: "NOTICIAS", href: "/noticias", items: null },
 { label: "CALENDARIO", href: "/calendario", items: [

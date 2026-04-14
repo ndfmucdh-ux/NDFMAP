@@ -1,0 +1,31 @@
+{
+  "name": "DevocionalNota",
+  "type": "object",
+  "properties": {
+    "devocional_id": {
+      "type": "string",
+      "title": "ID Devocional"
+    },
+    "devocional_title": {
+      "type": "string",
+      "title": "T\u00edtulo Devocional"
+    },
+    "user_email": {
+      "type": "string",
+      "title": "Email"
+    },
+    "text": {
+      "type": "string",
+      "title": "Nota privada"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha"
+    }
+  },
+  "required": [
+    "devocional_id",
+    "user_email",
+    "text"
+  ]
+}

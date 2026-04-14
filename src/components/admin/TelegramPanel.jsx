@@ -51,7 +51,10 @@ export default function TelegramPanel() {
           <MessageSquare size={18} className="text-ndfm-gold" />
           <h3 className="font-serif font-bold text-white text-[16px]">Redactar Mensaje</h3>
         </div>
-        <p className="font-sans text-[11px] text-white/40 mb-3">Soporta HTML: &lt;b&gt;negrita&lt;/b&gt;, &lt;i&gt;cursiva&lt;/i&gt;, &lt;a href=""&gt;enlace&lt;/a&gt;</p>
+        <p className="font-sans text-[11px] text-white/40 mb-2">Soporta HTML: &lt;b&gt;negrita&lt;/b&gt;, &lt;i&gt;cursiva&lt;/i&gt;, &lt;a href=""&gt;enlace&lt;/a&gt;</p>
+        <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl px-4 py-2.5 mb-3">
+          <p className="font-sans text-[11px] text-amber-400">💡 <strong>Tip:</strong> Para que todos los miembros reciban mensajes, el <code className="bg-black/20 px-1 rounded">TELEGRAM_CHAT_ID</code> debe ser el ID de un <strong>grupo o canal</strong> de Telegram (no un chat individual). Invita a todos los miembros al grupo/canal.</p>
+        </div>
         <textarea
           value={message}
           onChange={e => setMessage(e.target.value)}

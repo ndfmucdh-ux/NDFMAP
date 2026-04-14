@@ -1,8 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronRight, ChevronLeft, BookOpen, MessageCircle, Users, Heart, Calendar, User, Map, Award, Play, Flame, CheckCircle, X, Sparkles, Home } from "lucide-react";
+import { ChevronRight, ChevronLeft, BookOpen, MessageCircle, Users, Heart, Calendar, User, Map, Award, Play, Flame, CheckCircle, X, Sparkles, Home, Edit2, Save, Upload } from "lucide-react";
 import Nav from "../components/Nav";
+import { useAuth } from "@/lib/AuthContext";
+import { base44 } from "@/api/base44Client";
+import AiImageGenerator from "../components/AiImageGenerator";
 
 const TOUR_STEPS = [
   {
@@ -129,21 +132,89 @@ const TOUR_STEPS = [
 
 export default function VirtualTour() {
   const navigate = useNavigate();
-  const [currentStep, setCurrentStep] = useState(0);
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
+  
+  // Resume from last position
+  const [currentStep, setCurrentStep] = useState(() => {
+    const saved = localStorage.getItem("ndfm_tour_step");
+    return saved ? Math.min(parseInt(saved) || 0, TOUR_STEPS.length - 1) : 0;
+  });
+  
+  // Admin editable header images per step
+  const [customImages, setCustomImages] = useState({});
+  const [editingStep, setEditingStep] = useState(null);
+  const [uploadingImg, setUploadingImg] = useState(false);
+
+  // Mandatory for first-time users
+  const isFirstTime = user && !user.tour_completed;
+
+  // Save position on change
+  useEffect(() => {
+    localStorage.setItem("ndfm_tour_step", String(currentStep));
+  }, [currentStep]);
+
+  // Load custom images from PageSetting
+  useEffect(() => {
+    base44.entities.PageSetting.filter({ page_id: "virtual_tour_images" }).then(res => {
+      if (res.length > 0 && res[0].data) {
+        try { setCustomImages(JSON.parse(res[0].data) || {}); } catch {}
+      }
+    }).catch(() => {});
+  }, []);
+
+  const saveCustomImages = async (newImages) => {
+    setCustomImages(newImages);
+    const existing = await base44.entities.PageSetting.filter({ page_id: "virtual_tour_images" });
+    const payload = { page_id: "virtual_tour_images", data: JSON.stringify(newImages) };
+    if (existing.length > 0) await base44.entities.PageSetting.update(existing[0].id, payload);
+    else await base44.entities.PageSetting.create(payload);
+  };
+
+  const handleUploadStepImage = async (file, stepId) => {
+    setUploadingImg(true);
+    try {
+      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      const newImages = { ...customImages, [stepId]: file_url };
+      await saveCustomImages(newImages);
+    } catch { alert("Error subiendo imagen"); }
+    setUploadingImg(false);
+    setEditingStep(null);
+  };
+
+  const handleFinishTour = async () => {
+    if (user) {
+      await base44.auth.updateMe({ tour_completed: true });
+    }
+    localStorage.removeItem("ndfm_tour_step");
+    navigate("/");
+    window.scrollTo(0, 0);
+  };
+
+  const handleNavigateAway = (href) => {
+    // Save current position before leaving
+    localStorage.setItem("ndfm_tour_step", String(currentStep));
+    navigate(href);
+    window.scrollTo(0, 0);
+  };
+
   const step = TOUR_STEPS[currentStep];
   const Icon = step.icon;
   const isLast = currentStep === TOUR_STEPS.length - 1;
   const isFirst = currentStep === 0;
+  const stepImage = customImages[step.id] || step.image;
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
-      <Nav />
-      <div className="pt-[72px]" style={{ paddingTop: 'calc(72px + env(safe-area-inset-top))' }}>
+      {!isFirstTime && <Nav />}
+      <div className={isFirstTime ? "" : "pt-[72px]"} style={isFirstTime ? {} : { paddingTop: 'calc(72px + env(safe-area-inset-top))' }}>
         {/* Progress Bar */}
-        <div className="sticky top-[72px] z-30 bg-ndfm-deeper/90 backdrop-blur-xl border-b border-white/6 px-6 py-3">
+        <div className={`sticky ${isFirstTime ? 'top-0' : 'top-[72px]'} z-30 bg-ndfm-deeper/90 backdrop-blur-xl border-b border-white/6 px-6 py-3`} style={isFirstTime ? { paddingTop: 'calc(env(safe-area-inset-top) + 12px)' } : {}}>
           <div className="max-w-[800px] mx-auto">
             <div className="flex items-center justify-between mb-2">
-              <span className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[2px]">GUÍA VIRTUAL</span>
+              <span className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[2px]">
+                {isFirstTime ? "✨ CONFIGURACIÓN INICIAL" : "GUÍA VIRTUAL"}
+              </span>
               <span className="font-sans text-[11px] text-white/40">{currentStep + 1} de {TOUR_STEPS.length}</span>
             </div>
             <div className="h-1 bg-white/8 rounded-full overflow-hidden">
@@ -151,10 +222,10 @@ export default function VirtualTour() {
             </div>
             <div className="flex gap-1 mt-2 overflow-x-auto pb-1">
               {TOUR_STEPS.map((s, i) => (
-                <button key={s.id} onClick={() => setCurrentStep(i)}
+                <button key={s.id} onClick={() => !isFirstTime && setCurrentStep(i)} disabled={isFirstTime && i > currentStep}
                   className={`shrink-0 px-2.5 py-1 rounded-full font-sans text-[9px] font-bold transition-all ${
                     i === currentStep ? "bg-ndfm-gold text-ndfm-dark" : i < currentStep ? "bg-green-500/15 text-green-400" : "bg-white/5 text-white/30"
-                  }`}>
+                  } ${isFirstTime && i > currentStep ? "opacity-30" : ""}`}>
                   {i < currentStep ? <CheckCircle size={10} className="inline mr-0.5" /> : null}{s.id}
                 </button>
               ))}
@@ -167,8 +238,16 @@ export default function VirtualTour() {
           <motion.div key={step.id} initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -50 }} transition={{ duration: 0.4, ease: "easeInOut" }}>
             {/* Hero Image */}
             <div className="relative h-[300px] md:h-[400px] overflow-hidden">
-              <img src={step.image} alt="" className="w-full h-full object-cover" />
+              <img src={stepImage} alt="" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-ndfm-dark via-ndfm-dark/60 to-transparent" />
+              
+              {/* Admin edit button */}
+              {isAdmin && (
+                <button onClick={() => setEditingStep(step.id)} className="absolute top-4 right-4 z-20 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 px-3 py-1.5 rounded-full text-white font-sans text-[11px] font-bold flex items-center gap-1.5 transition-colors">
+                  <Edit2 size={12} /> Editar Imagen
+                </button>
+              )}
+              
               <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
                 <div className="max-w-[800px] mx-auto">
                   <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${step.gradient} flex items-center justify-center shadow-lg mb-4`}>
@@ -203,7 +282,7 @@ export default function VirtualTour() {
               )}
 
               {step.action && (
-                <button onClick={() => { navigate(step.action.href); window.scrollTo(0, 0); }}
+                <button onClick={() => handleNavigateAway(step.action.href)}
                   className={`inline-flex items-center gap-2 bg-gradient-to-r ${step.gradient} text-white font-sans font-bold text-[14px] px-8 py-4 rounded-full shadow-lg hover:brightness-110 transition-all`}>
                   {step.action.label} <ChevronRight size={16} />
                 </button>
@@ -220,9 +299,9 @@ export default function VirtualTour() {
               <ChevronLeft size={16} /> Anterior
             </button>
             {isLast ? (
-              <button onClick={() => { navigate("/"); window.scrollTo(0, 0); }}
+              <button onClick={handleFinishTour}
                 className="flex-1 max-w-[300px] bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] py-3.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all text-center">
-                ¡Comenzar a Explorar! 🚀
+                {isFirstTime ? "¡Completar y Comenzar!" : "¡Comenzar a Explorar!"} 🚀
               </button>
             ) : (
               <button onClick={() => setCurrentStep(currentStep + 1)}
@@ -230,13 +309,43 @@ export default function VirtualTour() {
                 Siguiente <ChevronRight size={16} />
               </button>
             )}
-            <button onClick={() => { navigate("/"); window.scrollTo(0, 0); }}
-              className="font-sans text-[12px] text-white/30 hover:text-white/60 transition-colors px-4 py-3">
-              Saltar
-            </button>
+            {!isFirstTime && (
+              <button onClick={() => { navigate("/"); window.scrollTo(0, 0); }}
+                className="font-sans text-[12px] text-white/30 hover:text-white/60 transition-colors px-4 py-3">
+                Saltar
+              </button>
+            )}
+            {isFirstTime && <div className="w-[60px]" />}
           </div>
         </div>
       </div>
+
+      {/* Admin Image Edit Modal */}
+      {editingStep && isAdmin && (
+        <div className="fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setEditingStep(null)}>
+          <div className="bg-ndfm-surface border border-ndfm-gold/30 rounded-3xl p-6 w-full max-w-[420px]" onClick={e => e.stopPropagation()}>
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="font-serif font-bold text-white text-[18px]">Editar Imagen: {editingStep}</h3>
+              <button onClick={() => setEditingStep(null)} className="text-white/50 hover:text-white"><X size={18} /></button>
+            </div>
+            {(customImages[editingStep] || TOUR_STEPS.find(s => s.id === editingStep)?.image) && (
+              <img src={customImages[editingStep] || TOUR_STEPS.find(s => s.id === editingStep)?.image} className="w-full h-32 object-cover rounded-xl mb-4 border border-white/10" />
+            )}
+            <label className="flex items-center justify-center gap-2 w-full bg-black/40 border border-white/20 rounded-xl py-3 cursor-pointer hover:bg-white/5 transition-colors mb-3">
+              {uploadingImg ? <div className="w-4 h-4 border-2 border-ndfm-gold border-t-transparent rounded-full animate-spin" /> : <><Upload size={16} className="text-ndfm-gold" /> <span className="font-sans text-[13px] font-bold text-white">Subir Imagen</span></>}
+              <input type="file" className="hidden" accept="image/*" onChange={(e) => {
+                const file = e.target.files[0];
+                if (file) handleUploadStepImage(file, editingStep);
+              }} />
+            </label>
+            <AiImageGenerator onImageGenerated={async (url) => {
+              const newImages = { ...customImages, [editingStep]: url };
+              await saveCustomImages(newImages);
+              setEditingStep(null);
+            }} contextHint={`virtual tour step image for: ${editingStep}`} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

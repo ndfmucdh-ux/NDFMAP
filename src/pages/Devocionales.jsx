@@ -266,8 +266,8 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
         />
         <div className="relative z-10 max-w-[680px] mx-auto mt-6">
           <div className="flex justify-center gap-4 flex-wrap">
-            <button onClick={handleSubscribe} disabled={suscribing} className={`flex items-center justify-center gap-2 font-sans font-bold text-[13px] px-6 py-3 rounded-full transition-all ${suscrito ? 'bg-white/10 text-white/70 hover:bg-white/20 border border-white/20' : 'bg-white text-ndfm-dark hover:bg-white/90 shadow-lg'}`}>
-              <Bell size={16} /> {suscrito ? "Suscrito a Devocionales" : "Suscribirme a Novedades"}
+            <button onClick={handleSubscribe} disabled={suscribing} className={`flex items-center justify-center gap-2 font-sans font-bold text-[13px] px-6 py-3 rounded-full transition-all ${suscrito ? 'bg-green-500/15 text-green-400 border border-green-500/30' : 'bg-white text-ndfm-dark hover:bg-white/90 shadow-lg'}`}>
+              {suscribing ? <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" /> : <Bell size={16} />} {suscrito ? "✓ Notificaciones Activas" : "Suscribirme a Novedades"}
             </button>
             {isAdmin && (
               <button onClick={() => setShowForm(true)} className="flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">

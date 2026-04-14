@@ -39,7 +39,6 @@ const CATEGORIES = [
       { icon: Flame, label: "Muro de Fe", href: "/muro-de-fe", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" },
       { icon: ClipboardList, label: "Encuestas", href: "/encuestas", image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=80" },
       { icon: FileText, label: "Formularios", href: "/formularios", image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80" },
-      { icon: Map, label: "Guía Virtual", href: "/virtual-tour", image: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=400&q=80" },
     ]
   },
   {

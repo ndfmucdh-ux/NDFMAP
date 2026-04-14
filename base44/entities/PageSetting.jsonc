@@ -16,6 +16,10 @@
     },
     "image_url": {
       "type": "string"
+    },
+    "data": {
+      "type": "string",
+      "title": "Extra JSON data"
     }
   },
   "required": [

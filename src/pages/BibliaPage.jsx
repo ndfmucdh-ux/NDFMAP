@@ -10,11 +10,12 @@ import EditableHeader from "../components/EditableHeader";
 import { base44 } from "@/api/base44Client";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
+import FavoriteVersesPanel from "../components/FavoriteVersesPanel";
 
 const VERSIONS = [
   { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
   { id: "NVI", name: "Nueva Versión Int. (NVI)", lang: "es" },
-  { id: "DHH", name: "Dios Habla Hoy (DHH)", lang: "es" },
+
   { id: "LBLA", name: "Biblia de las Américas", lang: "es" },
   { id: "PDT", name: "Palabra de Dios para Todos", lang: "es" },
   { id: "KJV", name: "King James Version (KJV)", lang: "en" },
@@ -217,9 +218,9 @@ export default function BibliaPage() {
         if (response.ok) {
           const data = await response.json();
           const cleanedData = data.map(v => {
-            // Strip HTML tags only, preserve all text content
-            let txt = v.text.replace(/<[^>]+>/g, '').trim();
-            // Remove leading verse number if it matches the verse field (avoid stripping real content)
+            // Remove heading tags (h1-h6) and their content first, then strip remaining HTML tags
+            let txt = v.text.replace(/<h[1-6][^>]*>.*?<\/h[1-6]>/gi, '').replace(/<[^>]+>/g, '').trim();
+            // Remove leading verse number if it matches the verse field
             const verseStr = String(v.verse);
             if (txt.startsWith(verseStr + ' ') || txt.startsWith(verseStr + '\u00a0')) {
               txt = txt.slice(verseStr.length).trim();
@@ -403,28 +404,7 @@ export default function BibliaPage() {
             )}
 
             {activeSidebarTab === "saved" && (
-              <div className={`${bgCard} rounded-3xl p-6 shadow-sm border transition-colors max-h-[60vh] overflow-y-auto custom-scrollbar`}>
-                <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2"><Bookmark size={18} className="text-ndfm-gold"/> Guardados</h3>
-                {savedVerses.length === 0 ? (
-                  <p className="text-[13px] text-gray-500 font-sans">No tienes versículos guardados.</p>
-                ) : (
-                  <div className="space-y-4">
-                    {savedVerses.map(sv => (
-                      <div key={sv.id} className={`p-3 rounded-xl border ${isDark ? 'bg-white/5 border-white/10' : 'bg-gray-50 border-gray-200'}`}>
-                        <div className="flex justify-between items-start mb-2">
-                          <span className="font-sans text-[11px] font-bold text-ndfm-gold uppercase tracking-wider">{sv.bookName} {sv.chapter}:{sv.verseNum}</span>
-                          <button onClick={() => toggleSaveVerse({verse: sv.verseNum})} className="text-red-400 hover:text-red-500"><X size={14}/></button>
-                        </div>
-                        <p className={`font-serif text-[14px] ${isDark ? 'text-white/80' : 'text-gray-700'}`}>"{sv.text}"</p>
-                        <button onClick={() => {
-                          const b = BOOKS.find(x => x.id === sv.bookId);
-                          if (b) { setBook(b); setChapter(sv.chapter); setVersion(sv.version); setActiveSidebarTab("read"); }
-                        }} className="mt-3 font-sans text-[11px] text-ndfm-gold font-bold hover:underline">Leer capítulo →</button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <FavoriteVersesPanel savedVerses={savedVerses} toggleSaveVerse={toggleSaveVerse} isDark={isDark} bgCard={bgCard} setBook={setBook} setChapter={setChapter} setVersion={setVersion} setActiveSidebarTab={setActiveSidebarTab} BOOKS={BOOKS} />
             )}
 
             {activeSidebarTab === "notes" && (

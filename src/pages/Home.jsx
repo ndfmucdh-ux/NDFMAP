@@ -21,6 +21,7 @@ import PlanesHighlightTile from "../components/PlanesHighlightTile";
 import HomeEditMode from "../components/HomeEditMode";
 import { BookOpen, Edit3 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -70,12 +71,18 @@ const DEFAULT_ORDER = ["bible","devotional","plans","navtiles","quickaccess","se
 
 export default function Home() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [editMode, setEditMode] = useState(false);
   const [sectionOrder, setSectionOrder] = useState(DEFAULT_ORDER);
 
+  // First-time user redirect to Virtual Tour
   useEffect(() => {
     if (user) {
       base44.auth.me().then(me => {
+        if (!me.tour_completed) {
+          navigate("/virtual-tour");
+          return;
+        }
         if (me.home_sections && Array.isArray(me.home_sections)) {
           setSectionOrder(me.home_sections);
         }

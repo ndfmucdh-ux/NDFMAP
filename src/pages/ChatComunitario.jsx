@@ -11,12 +11,12 @@ import { format } from "date-fns";
 import { motion, AnimatePresence } from "framer-motion";
 
 const CANALES = [
-  { id: "General", name: "General", desc: "Chat abierto para toda la comunidad", icon: "💬", color: "from-amber-500 to-orange-600" },
-  { id: "Oracion", name: "Oración", desc: "Comparte y únete en oración", icon: "🙏", color: "from-purple-500 to-violet-600" },
-  { id: "Discipulado", name: "Discipulado", desc: "Estudios bíblicos y crecimiento", icon: "📖", color: "from-sky-500 to-blue-600" },
-  { id: "Eventos", name: "Eventos", desc: "Coordinación de próximos eventos", icon: "📅", color: "from-emerald-500 to-teal-600" },
-  { id: "Jovenes", name: "Jóvenes", desc: "YouthVerse community", icon: "🔥", color: "from-pink-500 to-rose-600" },
-  { id: "Testimonios", name: "Testimonios", desc: "Comparte lo que Dios hizo", icon: "⭐", color: "from-yellow-500 to-amber-600" },
+  { id: "General", name: "General", desc: "Chat abierto para toda la comunidad", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&q=80", color: "from-amber-500 to-orange-600" },
+  { id: "Oracion", name: "Oración", desc: "Comparte y únete en oración", image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=200&q=80", color: "from-purple-500 to-violet-600" },
+  { id: "Discipulado", name: "Discipulado", desc: "Estudios bíblicos y crecimiento", image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=200&q=80", color: "from-sky-500 to-blue-600" },
+  { id: "Eventos", name: "Eventos", desc: "Coordinación de próximos eventos", image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=200&q=80", color: "from-emerald-500 to-teal-600" },
+  { id: "Jovenes", name: "Jóvenes", desc: "YouthVerse community", image: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=200&q=80", color: "from-pink-500 to-rose-600" },
+  { id: "Testimonios", name: "Testimonios", desc: "Comparte lo que Dios hizo", image: "https://images.unsplash.com/photo-1533227268428-f9ed0900fb3b?w=200&q=80", color: "from-yellow-500 to-amber-600" },
 ];
 
 const EMOJIS = ["😊", "😂", "❤️", "🙏", "🔥", "🙌", "👍", "👏", "💪", "🎉", "✨", "💯", "🤗", "😇", "🥳", "❤️‍🔥"];
@@ -178,10 +178,12 @@ export default function ChatComunitario() {
                 const isActive = activeChannel.id === c.id;
                 return (
                   <button key={c.id} onClick={() => { setActiveChannel(c); setMobileSidebar(false); }}
-                    className={`w-full text-left px-4 py-3 rounded-2xl transition-all duration-200 flex items-center gap-3 ${
+                    className={`w-full text-left px-3 py-2.5 rounded-2xl transition-all duration-200 flex items-center gap-3 ${
                       isActive ? "bg-ndfm-gold/12 border border-ndfm-gold/20 shadow-sm" : "hover:bg-white/4 border border-transparent"
                     }`}>
-                    <span className="text-[17px]">{c.icon}</span>
+                    <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-white/10">
+                      <img src={c.image} alt={c.name} className="w-full h-full object-cover" />
+                    </div>
                     <div className="flex-1 min-w-0">
                       <span className={`font-sans font-semibold text-[13px] block ${isActive ? "text-ndfm-gold" : "text-white/65"}`}>{c.name}</span>
                       <span className="font-sans text-[10px] text-white/25 block truncate">{c.desc}</span>
@@ -212,8 +214,8 @@ export default function ChatComunitario() {
               <button onClick={() => setMobileSidebar(true)} className="lg:hidden p-2 rounded-xl hover:bg-white/5 text-white/40 transition-colors">
                 <Hash size={18} />
               </button>
-              <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${activeChannel.color} flex items-center justify-center text-[16px] shadow-md`}>
-                {activeChannel.icon}
+              <div className="w-9 h-9 rounded-xl overflow-hidden border border-white/10 shadow-md shrink-0">
+                <img src={activeChannel.image} alt={activeChannel.name} className="w-full h-full object-cover" />
               </div>
               <div>
                 <h3 className="font-sans font-semibold text-white/90 text-[14px]">{activeChannel.name}</h3>
@@ -230,7 +232,9 @@ export default function ChatComunitario() {
           <div ref={chatContainerRef} onScroll={handleScroll} className="flex-1 overflow-y-auto p-4 md:p-6 space-y-1 relative">
             {groupedMessages.length === 0 ? (
               <div className="text-center py-20">
-                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${activeChannel.color} flex items-center justify-center text-[28px] mx-auto mb-4 shadow-lg`}>{activeChannel.icon}</div>
+                <div className="w-16 h-16 rounded-2xl overflow-hidden mx-auto mb-4 shadow-lg border border-white/10">
+                  <img src={activeChannel.image} alt={activeChannel.name} className="w-full h-full object-cover" />
+                </div>
                 <h3 className="font-serif font-bold text-white/80 text-[18px] mb-2">Bienvenido a #{activeChannel.name}</h3>
                 <p className="font-sans text-[13px] text-white/30 max-w-[300px] mx-auto">{activeChannel.desc}. Sé el primero en enviar un mensaje.</p>
               </div>
@@ -269,8 +273,8 @@ export default function ChatComunitario() {
                       )}
                       <div className={`relative px-4 py-2.5 text-[14px] font-sans leading-relaxed ${
                         isMine 
-                          ? "bg-ndfm-gold/90 text-ndfm-dark rounded-2xl rounded-tr-lg shadow-sm" 
-                          : "bg-white/6 text-white/85 border border-white/6 rounded-2xl rounded-tl-lg"
+                          ? "bg-ndfm-gold/90 text-ndfm-dark rounded-[1.25rem] rounded-tr-md shadow-sm" 
+                          : "bg-white/[0.06] text-white/85 border border-white/[0.06] rounded-[1.25rem] rounded-tl-md backdrop-blur-sm"
                       }`}>
                         {renderMessageContent(msg.text)}
                         {(isAdmin || isMine) && msg.id && (

@@ -139,7 +139,7 @@ export default function AdminCentro() {
             <div className="absolute inset-0 bg-gradient-to-b from-ndfm-dark/60 to-ndfm-dark" />
           </div>
           <div className="relative z-10 px-6 pt-6 pb-4" style={{ paddingTop: "calc(env(safe-area-inset-top) + 16px)" }}>
-            <div className="flex items-center gap-3 mb-3 lg:hidden">
+            <div className="flex items-center gap-3 mb-3">
               <button onClick={() => navigate(-1)} className="w-9 h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white/70 hover:text-ndfm-gold transition-colors">
                 <ArrowLeft size={16} />
               </button>

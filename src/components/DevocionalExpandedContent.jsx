@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { BookOpen, Play, Pause, FastForward, Bookmark, QrCode, Share, CheckCircle, MessageSquare, Heart, Send, User, FileDown } from "lucide-react";
+import DevocionalPrivateNotes from "./DevocionalPrivateNotes";
 
 /* 
   Devotional content is stored as HTML (from ReactQuill). 
@@ -172,6 +173,9 @@ export default function DevocionalExpandedContent({ d, setQrData }) {
           <FileDown size={14} /> Descargar PDF
         </button>
       </div>
+
+      {/* Private Notes */}
+      <DevocionalPrivateNotes devocionalId={d.id} devocionalTitle={d.title} />
 
       {/* Comments */}
       <div className="mt-10 pt-8 border-t border-white/8">
