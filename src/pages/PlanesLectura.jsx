@@ -13,16 +13,18 @@ import READING_PLANS from "../data/readingPlans";
 import AiImageGenerator from "../components/AiImageGenerator";
 
 const CAT_COLORS = {
-  "Oración": { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/40", img: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=700&q=80" },
-  "Biblia Completa": { bg: "bg-amber-500/10", text: "text-amber-400", border: "border-amber-500/40", img: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=700&q=80" },
+  "Oración": { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/40", img: "https://images.unsplash.com/photo-1473492201326-7c01dd7e5730?w=700&q=80" },
+  "Biblia Completa": { bg: "bg-amber-500/10", text: "text-amber-400", border: "border-amber-500/40", img: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=700&q=80" },
   "Libros Bíblicos": { bg: "bg-sky-500/10", text: "text-sky-400", border: "border-sky-500/40", img: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=700&q=80" },
-  "Fe": { bg: "bg-emerald-500/10", text: "text-emerald-400", border: "border-emerald-500/40", img: "https://images.unsplash.com/photo-1445445290350-18a3b86e0b5a?w=700&q=80" },
+  "Fe": { bg: "bg-emerald-500/10", text: "text-emerald-400", border: "border-emerald-500/40", img: "https://images.unsplash.com/photo-1533000759938-aa0ba70beceb?w=700&q=80" },
   "Familia": { bg: "bg-pink-500/10", text: "text-pink-400", border: "border-pink-500/40", img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=700&q=80" },
-  "Liderazgo": { bg: "bg-blue-500/10", text: "text-blue-400", border: "border-blue-500/40", img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=700&q=80" },
+  "Liderazgo": { bg: "bg-blue-500/10", text: "text-blue-400", border: "border-blue-500/40", img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80" },
   "Jóvenes": { bg: "bg-cyan-500/10", text: "text-cyan-400", border: "border-cyan-500/40", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80" },
-  "Sanidad": { bg: "bg-red-500/10", text: "text-red-400", border: "border-red-500/40", img: "https://images.unsplash.com/photo-1508963493744-76fce69379c0?w=700&q=80" },
-  "Propósito": { bg: "bg-violet-500/10", text: "text-violet-400", border: "border-violet-500/40", img: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80" },
+  "Sanidad": { bg: "bg-red-500/10", text: "text-red-400", border: "border-red-500/40", img: "https://images.unsplash.com/photo-1527137342181-19aab11a8ee8?w=700&q=80" },
+  "Propósito": { bg: "bg-violet-500/10", text: "text-violet-400", border: "border-violet-500/40", img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=700&q=80" },
   "Comunidad": { bg: "bg-orange-500/10", text: "text-orange-400", border: "border-orange-500/40", img: "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=700&q=80" },
+  "Avivamiento": { bg: "bg-rose-500/10", text: "text-rose-400", border: "border-rose-500/40", img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=700&q=80" },
+  "Reino": { bg: "bg-yellow-500/10", text: "text-yellow-400", border: "border-yellow-500/40", img: "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=700&q=80" },
 };
 
 const CATEGORIES = ["Todos", ...Object.keys(CAT_COLORS)];
