@@ -119,23 +119,23 @@ export default function MobileTabBar() {
   return (
     <>
       {/* Top-right floating Search & Notifications icons on mobile — vertical stack */}
-      <div className="lg:hidden fixed top-0 right-0 z-[51] flex flex-col items-center gap-1.5 pr-3" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 10px)' }}>
+      <div className="lg:hidden fixed top-0 right-0 z-[51] flex flex-col items-center gap-2 pr-2" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 10px)' }}>
         <button
           onClick={() => setSearchOpen(true)}
-          className="w-9 h-9 rounded-full bg-black/40 backdrop-blur-xl border border-white/10 flex items-center justify-center text-white/60 active:text-ndfm-gold transition-colors"
+          className="w-12 h-12 rounded-2xl bg-[rgba(23,20,17,0.9)] backdrop-blur-xl border border-white/15 flex items-center justify-center text-white/80 active:text-ndfm-gold transition-colors shadow-lg"
           aria-label="Buscar"
         >
-          <Search size={16} />
+          <Search size={20} />
         </button>
         <button
           onClick={() => { navigate('/notificaciones'); window.scrollTo(0,0); }}
-          className="w-9 h-9 rounded-full bg-black/40 backdrop-blur-xl border border-white/10 flex items-center justify-center text-white/60 active:text-ndfm-gold transition-colors relative"
+          className="w-12 h-12 rounded-2xl bg-[rgba(23,20,17,0.9)] backdrop-blur-xl border border-white/15 flex items-center justify-center text-white/80 active:text-ndfm-gold transition-colors shadow-lg relative"
           aria-label="Notificaciones"
         >
-          <Bell size={16} />
+          <Bell size={20} />
           {unreadCount > 0 && (
-            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-red-500 rounded-full border border-black/50">
-              <span className="animate-ping absolute inset-0 rounded-full bg-red-400 opacity-75" />
+            <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
+              <span className="text-[9px] font-bold text-white">{unreadCount > 9 ? "9+" : unreadCount}</span>
             </span>
           )}
         </button>

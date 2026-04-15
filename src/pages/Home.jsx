@@ -10,7 +10,7 @@ import TestimonialsSection from "../components/TestimonialsSection";
 import PrayerConnect from "../components/PrayerConnect";
 import QuienesSomosSection from "../components/QuienesSomosSection";
 import Footer from "../components/Footer";
-import MobileSideIcons from "../components/MobileSideIcons";
+
 import HomeNavigationTiles from "../components/HomeNavigationTiles";
 import PlanesHighlightTile from "../components/PlanesHighlightTile";
 import HomeEditMode from "../components/HomeEditMode";
@@ -139,7 +139,7 @@ export default function Home() {
     <div className="bg-ndfm-dark overflow-x-hidden">
       <Nav />
       <Hero />
-      <MobileSideIcons />
+
 
       {/* Edit Button */}
       {user && (

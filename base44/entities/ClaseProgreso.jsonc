@@ -1,0 +1,26 @@
+{
+  "name": "ClaseProgreso",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "title": "Email del usuario"
+    },
+    "clase_id": {
+      "type": "string",
+      "title": "ID de la clase"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": true
+    },
+    "completed_date": {
+      "type": "string",
+      "title": "Fecha de completado"
+    }
+  },
+  "required": [
+    "user_email",
+    "clase_id"
+  ]
+}

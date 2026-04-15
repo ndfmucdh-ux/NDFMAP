@@ -9,6 +9,8 @@ import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import ClaseCard from "../components/ClaseCard";
 import AdminClaseForm from "../components/AdminClaseForm";
+import ClaseProgressBar from "../components/discipulado/ClaseProgressBar";
+import ClaseSearchBar from "../components/discipulado/ClaseSearchBar";
 
 const HARDCODED_CLASSES = [
   {
@@ -88,13 +90,43 @@ export default function ClasesDiscipulado() {
   const [dbClasses, setDbClasses] = useState([]);
   const [showForm, setShowForm] = useState(false);
   const [editingClass, setEditingClass] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [completedIds, setCompletedIds] = useState(new Set());
 
   useEffect(() => {
     base44.entities.ClaseDiscipulado.list("order", 200).then(setDbClasses).catch(() => {});
   }, []);
 
+  useEffect(() => {
+    if (user) {
+      base44.entities.ClaseProgreso.filter({ user_email: user.email })
+        .then(recs => setCompletedIds(new Set(recs.map(r => r.clase_id))))
+        .catch(() => {});
+    }
+  }, [user]);
+
   const allClasses = [...HARDCODED_CLASSES, ...dbClasses.map(c => ({ ...c, id: `db-${c.id}`, dbId: c.id, realDbId: c.id }))];
-  const filtered = filterLevel === "Todos" ? allClasses : allClasses.filter(c => c.level === filterLevel);
+
+  const searched = searchQuery.trim()
+    ? allClasses.filter(c => {
+        const q = searchQuery.toLowerCase();
+        return (c.title?.toLowerCase().includes(q) || c.level?.toLowerCase().includes(q) || c.content?.toLowerCase().includes(q));
+      })
+    : allClasses;
+  const filtered = filterLevel === "Todos" ? searched : searched.filter(c => c.level === filterLevel);
+
+  const handleToggleComplete = async (claseId) => {
+    if (!user) return;
+    const key = String(claseId);
+    if (completedIds.has(key)) {
+      const recs = await base44.entities.ClaseProgreso.filter({ user_email: user.email, clase_id: key });
+      if (recs.length > 0) await base44.entities.ClaseProgreso.delete(recs[0].id);
+      setCompletedIds(prev => { const n = new Set(prev); n.delete(key); return n; });
+    } else {
+      await base44.entities.ClaseProgreso.create({ user_email: user.email, clase_id: key, completed_date: new Date().toISOString() });
+      setCompletedIds(prev => new Set([...prev, key]));
+    }
+  };
 
   const handleSave = async (formData) => {
     // dbId is set for DB classes; for hardcoded classes there's no dbId
@@ -143,6 +175,12 @@ export default function ClasesDiscipulado() {
           </div>
         )}
 
+        {/* Search */}
+        <ClaseSearchBar value={searchQuery} onChange={setSearchQuery} />
+
+        {/* Progress */}
+        {user && <ClaseProgressBar total={allClasses.length} completed={completedIds.size} />}
+
         {/* Filters */}
         <div className="flex flex-wrap gap-2 mb-10 justify-center">
           <button onClick={() => setFilterLevel("Todos")} className={`px-5 py-2.5 rounded-full font-sans text-[12px] font-bold border transition-all ${filterLevel === "Todos" ? "bg-white text-ndfm-dark border-white shadow-lg" : "bg-white/5 text-white/50 border-white/10 hover:border-white/25"}`}>
@@ -173,6 +211,9 @@ export default function ClasesDiscipulado() {
                 cls={cls}
                 isOpen={expandedId === cls.id}
                 onToggle={() => setExpandedId(expandedId === cls.id ? null : cls.id)}
+                isCompleted={completedIds.has(String(cls.dbId || cls.id))}
+                onToggleComplete={() => handleToggleComplete(cls.dbId || cls.id)}
+                user={user}
               />
             </div>
           ))}

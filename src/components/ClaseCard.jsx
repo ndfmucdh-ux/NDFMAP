@@ -1,6 +1,7 @@
-import React, { useState } from "react";
-import { ChevronDown, ChevronRight, BookOpen } from "lucide-react";
+import React from "react";
+import { ChevronDown, ChevronRight, CheckCircle2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
+import ClaseComments from "./discipulado/ClaseComments";
 
 const ICON_MAP = {
   Sparkles: "✨", Star: "⭐", Shield: "🛡️", Heart: "❤️",
@@ -14,7 +15,7 @@ const LEVEL_STYLES = {
   Avanzado: { border: "border-purple-500/40", bg: "bg-purple-500/10", dot: "bg-purple-500", text: "text-purple-400" },
 };
 
-export default function ClaseCard({ cls, isOpen, onToggle }) {
+export default function ClaseCard({ cls, isOpen, onToggle, isCompleted, onToggleComplete, user }) {
   const style = LEVEL_STYLES[cls.level] || LEVEL_STYLES.Fundamentos;
   const emoji = ICON_MAP[cls.icon] || "📖";
 
@@ -63,6 +64,18 @@ export default function ClaseCard({ cls, isOpen, onToggle }) {
       {isOpen && (
         <div className="bg-[#1C1916]">
           <div className="px-6 md:px-10 py-8 md:py-10">
+            {/* Complete button */}
+            {user && (
+              <div className="flex justify-end mb-4">
+                <button
+                  onClick={(e) => { e.stopPropagation(); onToggleComplete && onToggleComplete(); }}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-full font-sans text-[12px] font-bold transition-all ${isCompleted ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30" : "bg-white/5 text-white/50 border border-white/10 hover:border-ndfm-gold/40 hover:text-ndfm-gold"}`}
+                >
+                  <CheckCircle2 size={14} />
+                  {isCompleted ? "Completada ✓" : "Marcar como completada"}
+                </button>
+              </div>
+            )}
             <div className="clase-content max-w-none">
               <ReactMarkdown
                 components={{
@@ -93,7 +106,7 @@ export default function ClaseCard({ cls, isOpen, onToggle }) {
                   ul: ({ children }) => (
                     <ul className="space-y-3 mb-8 list-none">{children}</ul>
                   ),
-                  li: ({ children, ordered }) => (
+                  li: ({ children }) => (
                     <li className="flex items-start gap-3 bg-white/3 hover:bg-white/5 border border-white/5 rounded-xl px-5 py-3.5 transition-colors">
                       <span className="w-6 h-6 rounded-full bg-ndfm-gold/15 text-ndfm-gold flex items-center justify-center shrink-0 mt-0.5 font-sans font-bold text-[11px]">✓</span>
                       <span className="font-sans text-white/75 text-[14px] leading-relaxed">{children}</span>
@@ -106,6 +119,7 @@ export default function ClaseCard({ cls, isOpen, onToggle }) {
               </ReactMarkdown>
             </div>
           </div>
+          <ClaseComments claseId={String(cls.dbId || cls.id)} />
         </div>
       )}
     </div>

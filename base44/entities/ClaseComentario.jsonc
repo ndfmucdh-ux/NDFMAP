@@ -1,0 +1,38 @@
+{
+  "name": "ClaseComentario",
+  "type": "object",
+  "properties": {
+    "clase_id": {
+      "type": "string",
+      "title": "ID de la clase"
+    },
+    "user_email": {
+      "type": "string",
+      "title": "Email del usuario"
+    },
+    "user_name": {
+      "type": "string",
+      "title": "Nombre del usuario"
+    },
+    "text": {
+      "type": "string",
+      "title": "Comentario"
+    },
+    "likes": {
+      "type": "number",
+      "default": 0
+    },
+    "liked_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "clase_id",
+    "user_email",
+    "text"
+  ]
+}
