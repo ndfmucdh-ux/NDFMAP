@@ -47,6 +47,7 @@ export default function SermonsTile() {
               className="bg-black/30 border border-white/8 hover:border-ndfm-gold/30 rounded-xl overflow-hidden cursor-pointer transition-all group">
               <div className="relative h-[70px] md:h-[100px]">
                 <img src={s.thumbnail} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                   <div className="w-8 h-8 rounded-full bg-ndfm-gold/90 flex items-center justify-center">
                     <Play size={12} className="text-ndfm-dark ml-0.5" />
@@ -57,11 +58,10 @@ export default function SermonsTile() {
                     <Clock size={7} />{s.duration}
                   </span>
                 )}
-              </div>
-              <div className="p-3">
-                <span className="block font-sans text-[8px] font-bold text-ndfm-gold uppercase tracking-wider mb-0.5">{s.series}</span>
-                <h4 className="font-serif font-bold text-white text-[12px] leading-tight line-clamp-2 group-hover:text-ndfm-gold transition-colors">{s.title}</h4>
-                <p className="font-sans text-[9px] text-white/35 mt-1">{s.speaker}</p>
+                <div className="absolute bottom-0 left-0 right-0 p-2.5">
+                  <span className="block font-sans text-[8px] font-bold text-ndfm-gold uppercase tracking-wider mb-0.5">{s.series}</span>
+                  <h4 className="font-serif font-bold text-white text-[12px] leading-tight line-clamp-2 group-hover:text-ndfm-gold transition-colors">{s.title}</h4>
+                </div>
               </div>
             </div>
           ))}

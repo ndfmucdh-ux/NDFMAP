@@ -29,18 +29,27 @@ import { useAuth } from "@/lib/AuthContext";
 function BibleTile() {
   const navigate = useNavigate();
   return (
-    <section className="py-6 lg:py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">
-      <div onClick={() => navigate('/biblia')} className="relative bg-gradient-to-br from-[#1A1714] to-ndfm-dark border border-[rgba(209,171,92,0.3)] rounded-[2.5rem] p-10 lg:p-16 overflow-hidden cursor-pointer group shadow-2xl hover:shadow-[0_20px_60px_rgba(209,171,92,0.2)] transition-all duration-500">
-        <div className="absolute right-0 top-0 w-1/2 h-full opacity-20 group-hover:scale-105 transition-transform duration-700 pointer-events-none">
-           <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1200&q=80" alt="Bible" className="w-full h-full object-cover mask-image-l" style={{ maskImage: 'linear-gradient(to right, transparent, black)', WebkitMaskImage: 'linear-gradient(to right, transparent, black)' }}/>
-        </div>
-        <div className="relative z-10 max-w-[500px]">
-          <span className="inline-block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-4">REVELACIÓN DIARIA</span>
-          <h2 className="font-serif font-black text-white text-[36px] lg:text-[48px] leading-tight mb-4 group-hover:text-ndfm-gold transition-colors">La Biblia Interactiva</h2>
-          <p className="font-serif text-white/60 text-[16px] md:text-[18px] leading-relaxed mb-8">Sumérgete en la Palabra, resalta lo que el Padre te habla y gana Puntos de Fe mientras creces espiritualmente.</p>
-          <button className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-3.5 rounded-full flex items-center gap-3 hover:bg-ndfm-gold-light transition-colors shadow-gold">
-            <BookOpen size={18} /> Explorar la Palabra
-          </button>
+    <section className="py-3 lg:py-8 px-4 lg:px-20 max-w-[1200px] mx-auto">
+      <div className="bg-gradient-to-br from-ndfm-surface to-[#1A1714] border border-[rgba(209,171,92,0.3)] rounded-[2rem] p-5 md:p-7 shadow-xl relative overflow-hidden cursor-pointer" onClick={() => { navigate('/biblia'); window.scrollTo(0,0); }}>
+        <div className="absolute -top-10 -right-10 w-32 h-32 bg-ndfm-gold/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="flex items-start gap-4 relative z-10">
+          <div className="hidden sm:block w-[80px] h-[80px] rounded-xl overflow-hidden shrink-0 border border-white/10">
+            <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=80" alt="" className="w-full h-full object-cover" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-2">
+              <span className="bg-ndfm-gold/20 text-ndfm-gold font-sans font-bold text-[9px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-ndfm-gold/30">
+                REVELACIÓN DIARIA
+              </span>
+            </div>
+            <h3 className="font-serif font-bold text-white text-[17px] md:text-[20px] leading-tight mb-1.5">La Biblia Interactiva</h3>
+            <p className="font-serif text-white/50 text-[12px] leading-relaxed line-clamp-2 mb-3">
+              Sumérgete en la Palabra, resalta lo que el Padre te habla y gana Puntos de Fe.
+            </p>
+            <button className="flex items-center gap-1.5 bg-white/5 text-white/70 font-sans font-bold text-[11px] px-4 py-2 rounded-full border border-white/10 hover:border-ndfm-gold/30 transition-all">
+              <BookOpen size={13} /> Explorar <span className="hidden sm:inline">la Palabra</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -66,7 +75,7 @@ const SECTION_MAP = {
   quienes: QuienesSomosSection,
 };
 
-const DEFAULT_ORDER = ["quienes","navtiles","steps","testimonials","plans","sermons","bible","devotional","ministry","visit","slider","livestream","scripture","giving","prayer","events"];
+const DEFAULT_ORDER = ["quienes","navtiles","plans","sermons","ministry","steps","visit","bible","devotional","slider","livestream","prayer","giving","testimonials","events","scripture"];
 
 export default function Home() {
   const { user } = useAuth();

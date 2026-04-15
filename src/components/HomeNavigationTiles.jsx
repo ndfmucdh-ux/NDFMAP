@@ -31,7 +31,7 @@ const TILES = [
       { label: "Voluntarios", href: "/voluntarios" },
     ],
   },
-  { label: "Devocional", href: "/devocionales", icon: BookOpen,
+  { label: "Discipulados", href: "/devocionales", icon: BookOpen,
     image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
     items: [
       { label: "Devocionales", href: "/devocionales" },
