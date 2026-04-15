@@ -35,57 +35,52 @@ export default function DevotionalTile() {
   if (!devocional) return null;
 
   const streak = user?.streak || 0;
+  const bgImage = devocional.image_url || "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1200&q=80";
 
   return (
-    <section className="py-4 lg:py-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
-      <div className="bg-gradient-to-br from-ndfm-surface to-[#1A1714] border border-[rgba(209,171,92,0.3)] rounded-[2rem] p-5 md:p-7 shadow-xl relative overflow-hidden">
-        <div className="absolute -top-10 -right-10 w-32 h-32 bg-ndfm-gold/15 rounded-full blur-3xl pointer-events-none" />
+    <section className="py-3 lg:py-8 px-4 lg:px-20 max-w-[1200px] mx-auto">
+      <div className="relative border border-[rgba(209,171,92,0.3)] rounded-2xl lg:rounded-[2rem] overflow-hidden shadow-xl">
+        {/* Full background image */}
+        <div className="absolute inset-0">
+          <img src={bgImage} alt="" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/90 via-[#0A0806]/75 to-[#0A0806]/50" />
+        </div>
         
-        <div className="flex items-start gap-4 relative z-10">
-          {/* Image thumbnail */}
-          {devocional.image_url && (
-            <div className="hidden sm:block w-[80px] h-[80px] rounded-xl overflow-hidden shrink-0 border border-white/10">
-              <img src={devocional.image_url} alt="" className="w-full h-full object-cover" />
-            </div>
-          )}
-          
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-2 flex-wrap">
-              <span className="bg-ndfm-gold/20 text-ndfm-gold font-sans font-bold text-[9px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-ndfm-gold/30">
-                DEVOCIONAL DE HOY
+        <div className="relative z-10 p-5 md:p-7">
+          <div className="flex items-center gap-2 mb-2 flex-wrap">
+            <span className="bg-ndfm-gold/90 text-ndfm-dark font-sans font-bold text-[9px] uppercase tracking-wider px-2.5 py-1 rounded-full">
+              DEVOCIONAL DE HOY
+            </span>
+            {streak > 0 && (
+              <span className="bg-orange-500/80 text-white font-sans font-bold text-[9px] px-2.5 py-1 rounded-full flex items-center gap-1">
+                <Flame size={10} /> {streak} días racha
               </span>
-              {streak > 0 && (
-                <span className="bg-orange-500/15 text-orange-400 font-sans font-bold text-[9px] px-2.5 py-1 rounded-full flex items-center gap-1 border border-orange-500/25">
-                  <Flame size={10} /> {streak} días racha
-                </span>
-              )}
-            </div>
-            
-            <h3 className="font-serif font-bold text-white text-[17px] md:text-[20px] leading-tight mb-1.5 line-clamp-2">{devocional.title}</h3>
-            
-            {devocional.versiculo && (
-              <p className="font-serif italic text-white/50 text-[12px] leading-relaxed line-clamp-1 mb-3">
-                "{devocional.versiculo}"
-              </p>
             )}
+          </div>
+          
+          <h3 className="font-serif font-bold text-white text-[17px] md:text-[20px] leading-tight mb-1.5 line-clamp-2">{devocional.title}</h3>
+          
+          {devocional.versiculo && (
+            <p className="font-serif italic text-white/60 text-[12px] leading-relaxed line-clamp-1 mb-3">
+              "{devocional.versiculo}"
+            </p>
+          )}
 
-            {/* Action Points */}
-            <div className="flex flex-wrap gap-2">
-              {completed ? (
-                <span className="flex items-center gap-1.5 bg-green-500/15 text-green-400 font-sans font-bold text-[11px] px-4 py-2 rounded-full border border-green-500/25">
-                  <CheckCircle2 size={14} /> Completado +10 pts
-                </span>
-              ) : (
-                <button onClick={handleComplete}
-                  className="flex items-center gap-1.5 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[11px] px-4 py-2 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-                  <Sparkles size={13} /> Completar (+10 pts)
-                </button>
-              )}
-              <button onClick={() => navigate(`/devocionales?id=${devocional.id}`)}
-                className="flex items-center gap-1.5 bg-white/5 text-white/70 font-sans font-bold text-[11px] px-4 py-2 rounded-full border border-white/10 hover:border-ndfm-gold/30 transition-all">
-                <BookOpen size={13} /> Leer <ChevronRight size={12} />
+          <div className="flex flex-wrap gap-2">
+            {completed ? (
+              <span className="flex items-center gap-1.5 bg-green-500/80 text-white font-sans font-bold text-[11px] px-4 py-2 rounded-full">
+                <CheckCircle2 size={14} /> Completado +10 pts
+              </span>
+            ) : (
+              <button onClick={handleComplete}
+                className="flex items-center gap-1.5 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[11px] px-4 py-2 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+                <Sparkles size={13} /> Completar (+10 pts)
               </button>
-            </div>
+            )}
+            <button onClick={() => navigate(`/devocionales?id=${devocional.id}`)}
+              className="flex items-center gap-1.5 bg-white/15 backdrop-blur-sm text-white font-sans font-bold text-[11px] px-4 py-2 rounded-full border border-white/20 hover:border-ndfm-gold/40 transition-all">
+              <BookOpen size={13} /> Leer <ChevronRight size={12} />
+            </button>
           </div>
         </div>
       </div>

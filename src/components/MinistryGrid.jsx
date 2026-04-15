@@ -24,14 +24,14 @@ export default function MinistryGrid() {
   const visible = showAll ? ministries : ministries.slice(0, 4);
 
   return (
-    <section className="py-4 lg:py-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
-      <div className="bg-gradient-to-br from-ndfm-surface to-[#1A1714] border border-[rgba(209,171,92,0.2)] rounded-[2rem] p-5 md:p-7 shadow-xl overflow-hidden relative">
-        <div className="absolute -bottom-16 -right-16 w-48 h-48 bg-purple-500/8 rounded-full blur-3xl pointer-events-none" />
+    <section className="py-3 lg:py-8 px-4 lg:px-20 max-w-[1200px] mx-auto">
+      <div className="bg-gradient-to-br from-ndfm-deeper to-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl lg:rounded-[2rem] p-4 md:p-8 shadow-xl overflow-hidden relative">
+        <div className="absolute -bottom-16 -right-16 w-48 h-48 bg-ndfm-gold/8 rounded-full blur-3xl pointer-events-none" />
         
-        <div className="flex items-center justify-between mb-4 relative z-10">
+        <div className="flex items-center justify-between mb-5 relative z-10">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-purple-500/15 flex items-center justify-center">
-              <Church size={18} className="text-purple-400" />
+            <div className="w-9 h-9 rounded-xl bg-ndfm-gold/15 flex items-center justify-center">
+              <Church size={16} className="text-ndfm-gold" />
             </div>
             <div>
               <span className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[2px]">FAMILIA NDFM</span>
@@ -46,12 +46,14 @@ export default function MinistryGrid() {
         <div className="grid grid-cols-2 gap-3 relative z-10">
           {visible.map(m => (
             <div key={m.name} onClick={() => { navigate(m.href); window.scrollTo({ top: 0 }); }}
-              className="relative rounded-xl overflow-hidden h-[90px] md:h-[110px] cursor-pointer group border border-white/8 hover:border-ndfm-gold/30 transition-all">
-              <img src={m.image_url} alt={m.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0806] via-[#0A0806]/50 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-3">
-                <p className="font-serif font-bold text-white text-[13px] leading-tight">{m.name}</p>
-                <p className="font-sans text-[9px] text-white/45">{m.description}</p>
+              className="bg-black/30 border border-white/8 hover:border-ndfm-gold/30 rounded-xl overflow-hidden cursor-pointer transition-all group">
+              <div className="relative h-[70px] md:h-[100px]">
+                <img src={m.image_url} alt={m.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-2.5">
+                  <p className="font-serif font-bold text-white text-[12px] leading-tight line-clamp-2 group-hover:text-ndfm-gold transition-colors">{m.name}</p>
+                  <p className="font-sans text-[9px] text-white/40 mt-0.5">{m.description}</p>
+                </div>
               </div>
             </div>
           ))}

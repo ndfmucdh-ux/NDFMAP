@@ -30,26 +30,28 @@ function BibleTile() {
   const navigate = useNavigate();
   return (
     <section className="py-3 lg:py-8 px-4 lg:px-20 max-w-[1200px] mx-auto">
-      <div className="bg-gradient-to-br from-ndfm-surface to-[#1A1714] border border-[rgba(209,171,92,0.3)] rounded-[2rem] p-5 md:p-7 shadow-xl relative overflow-hidden cursor-pointer" onClick={() => { navigate('/biblia'); window.scrollTo(0,0); }}>
-        <div className="absolute -top-10 -right-10 w-32 h-32 bg-ndfm-gold/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="flex items-start gap-4 relative z-10">
-          <div className="hidden sm:block w-[80px] h-[80px] rounded-xl overflow-hidden shrink-0 border border-white/10">
-            <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=80" alt="" className="w-full h-full object-cover" />
+      <div
+        onClick={() => { navigate('/biblia'); window.scrollTo(0,0); }}
+        className="relative border border-[rgba(209,171,92,0.3)] rounded-2xl lg:rounded-[2rem] overflow-hidden shadow-xl cursor-pointer group"
+      >
+        {/* Full background image */}
+        <div className="absolute inset-0">
+          <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1200&q=80" alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/90 via-[#0A0806]/75 to-[#0A0806]/50" />
+        </div>
+        <div className="relative z-10 p-5 md:p-7">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="bg-ndfm-gold/90 text-ndfm-dark font-sans font-bold text-[9px] uppercase tracking-wider px-2.5 py-1 rounded-full">
+              REVELACIÓN DIARIA
+            </span>
           </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="bg-ndfm-gold/20 text-ndfm-gold font-sans font-bold text-[9px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-ndfm-gold/30">
-                REVELACIÓN DIARIA
-              </span>
-            </div>
-            <h3 className="font-serif font-bold text-white text-[17px] md:text-[20px] leading-tight mb-1.5">La Biblia Interactiva</h3>
-            <p className="font-serif text-white/50 text-[12px] leading-relaxed line-clamp-2 mb-3">
-              Sumérgete en la Palabra, resalta lo que el Padre te habla y gana Puntos de Fe.
-            </p>
-            <button className="flex items-center gap-1.5 bg-white/5 text-white/70 font-sans font-bold text-[11px] px-4 py-2 rounded-full border border-white/10 hover:border-ndfm-gold/30 transition-all">
-              <BookOpen size={13} /> Explorar <span className="hidden sm:inline">la Palabra</span>
-            </button>
-          </div>
+          <h3 className="font-serif font-bold text-white text-[17px] md:text-[20px] leading-tight mb-1.5 group-hover:text-ndfm-gold transition-colors">La Biblia Interactiva</h3>
+          <p className="font-serif text-white/65 text-[12px] leading-relaxed line-clamp-2 mb-3 max-w-[400px]">
+            Sumérgete en la Palabra, resalta lo que el Padre te habla y gana Puntos de Fe.
+          </p>
+          <button className="flex items-center gap-1.5 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[11px] px-4 py-2 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+            <BookOpen size={13} /> Explorar la Palabra
+          </button>
         </div>
       </div>
     </section>

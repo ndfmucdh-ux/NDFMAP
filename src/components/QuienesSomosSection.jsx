@@ -8,26 +8,17 @@ export default function QuienesSomosSection() {
 
   return (
     <section className="py-3 lg:py-12 px-4 lg:px-20 max-w-[1200px] mx-auto">
-      {/* === MOBILE: Image-header expand card like Devocional === */}
+      {/* === MOBILE: Image-header expand card === */}
       <div className="lg:hidden">
         <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl overflow-hidden shadow-xl">
-          {/* Image header — always visible, tap to expand */}
+          {/* Image header — tap to expand */}
           <button
             onClick={() => setExpanded(!expanded)}
             className="w-full relative h-[140px] overflow-hidden text-left"
             style={{ WebkitTapHighlightColor: 'transparent' }}
           >
-            <img
-              src="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=800&q=80"
-              alt=""
-              className="w-full h-full object-cover"
-            />
+            <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=800&q=80" alt="" className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/40 to-transparent" />
-            {/* Category pill */}
-            <span className="absolute top-3 left-3 bg-ndfm-gold/90 text-ndfm-dark font-sans font-bold text-[9px] uppercase tracking-wider px-2.5 py-1 rounded-full">
-              FAMILIA
-            </span>
-            {/* Title overlay */}
             <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end justify-between">
               <h3 className="font-serif font-bold text-white text-[18px] leading-tight pr-8">
                 Una iglesia que discipula Naciones
@@ -40,7 +31,6 @@ export default function QuienesSomosSection() {
             </div>
           </button>
 
-          {/* Expanded content — seamless below header */}
           {expanded && (
             <div className="px-5 py-5 border-t border-white/6">
               <p className="font-serif text-white/70 text-[13px] leading-relaxed mb-4">
@@ -63,11 +53,11 @@ export default function QuienesSomosSection() {
         </div>
       </div>
 
-      {/* === DESKTOP: Full card === */}
+      {/* === DESKTOP === */}
       <div className="hidden lg:block">
         <div className="relative rounded-[2rem] overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all duration-500 shadow-2xl">
           <div className="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1600&q=80" alt="Quiénes Somos" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1600&q=80" alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A0806] via-[#0A0806]/70 to-[#0A0806]/30" />
           </div>
           <div className="relative z-10 px-12 py-16">
