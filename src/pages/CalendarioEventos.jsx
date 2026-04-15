@@ -48,6 +48,7 @@ export default function CalendarioEventos() {
   const [searchQuery, setSearchQuery] = useState("");
   const [registeredEvents, setRegisteredEvents] = useState([]);
   const [registering, setRegistering] = useState(null);
+  const [breezeEvents, setBreezeEvents] = useState([]);
 
   const handleRegister = async (ev) => {
     if (!user) { base44.auth.redirectToLogin(window.location.href); return; }
@@ -77,6 +78,8 @@ export default function CalendarioEventos() {
     }
   }, [user]);
 
+  const allEvents = [...entityEvents, ...breezeEvents, ...STATIC_EVENTS];
+
   // Match registration names to event IDs
   useEffect(() => {
     if (window.__registeredEventNames && allEvents.length > 0) {
@@ -88,8 +91,6 @@ export default function CalendarioEventos() {
 
   const googleCalUrl = (ev) => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&details=${encodeURIComponent(ev.description||'')}&location=${encodeURIComponent(ev.location||'')}&dates=${(ev.date||'').replace(/-/g,'')}/${(ev.date||'').replace(/-/g,'')}`;
 
-  const [breezeEvents, setBreezeEvents] = useState([]);
-
   useEffect(() => {
     base44.entities.Evento.list("-date", 2500).then(setEntityEvents).catch(() => {});
     // Fetch Breeze/Tithe.ly calendar events
@@ -99,8 +100,6 @@ export default function CalendarioEventos() {
       }
     }).catch(() => {});
   }, []);
-
-  const allEvents = [...entityEvents, ...breezeEvents, ...STATIC_EVENTS];
 
   const filtered = allEvents.filter(e => {
     const catMatch = activeCategory === "Todos" || e.category === activeCategory;

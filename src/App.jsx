@@ -73,7 +73,6 @@ import DirectorioTalentos from './pages/DirectorioTalentos';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
-  const location = useLocation();
 
   // Show loading spinner while checking app public settings or auth
   if (isLoadingPublicSettings || isLoadingAuth) {
@@ -98,7 +97,7 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
       <div className="w-full min-h-screen bg-ndfm-dark">
-        <Routes location={location}>
+        <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/calendario" element={<CalendarioEventos />} />
       <Route path="/peticiones" element={<PeticionesOracion />} />
