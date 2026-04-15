@@ -99,6 +99,31 @@ export default function Home() {
     setEditMode(false);
   };
 
+  const persistOrder = async (newOrder) => {
+    setSectionOrder(newOrder);
+    if (user) {
+      await base44.auth.updateMe({ home_sections: newOrder });
+    }
+  };
+
+  const handleHide = (id) => {
+    persistOrder(sectionOrder.filter(s => s !== id));
+  };
+
+  const handleMoveUp = (idx) => {
+    if (idx <= 0) return;
+    const newOrder = [...sectionOrder];
+    [newOrder[idx - 1], newOrder[idx]] = [newOrder[idx], newOrder[idx - 1]];
+    persistOrder(newOrder);
+  };
+
+  const handleMoveDown = (idx) => {
+    if (idx >= sectionOrder.length - 1) return;
+    const newOrder = [...sectionOrder];
+    [newOrder[idx], newOrder[idx + 1]] = [newOrder[idx + 1], newOrder[idx]];
+    persistOrder(newOrder);
+  };
+
   return (
     <div className="bg-ndfm-dark overflow-x-hidden">
       <Nav />
@@ -116,11 +141,20 @@ export default function Home() {
       )}
 
       <div className="home-sections">
-        {sectionOrder.map(id => {
+        {sectionOrder.map((id, idx) => {
           const Component = SECTION_MAP[id];
           if (!Component) return null;
           return (
-            <HomeSectionWrapper key={id} id={id} onEditClick={() => setEditMode(true)}>
+            <HomeSectionWrapper
+              key={id}
+              id={id}
+              isFirst={idx === 0}
+              isLast={idx === sectionOrder.length - 1}
+              onEditClick={() => setEditMode(true)}
+              onHide={() => handleHide(id)}
+              onMoveUp={() => handleMoveUp(idx)}
+              onMoveDown={() => handleMoveDown(idx)}
+            >
               <Component />
             </HomeSectionWrapper>
           );
