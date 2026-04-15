@@ -1,0 +1,51 @@
+{
+  "name": "ClasePregunta",
+  "type": "object",
+  "properties": {
+    "clase_id": {
+      "type": "string",
+      "title": "ID de la clase"
+    },
+    "clase_title": {
+      "type": "string",
+      "title": "T\u00edtulo de la clase"
+    },
+    "user_email": {
+      "type": "string",
+      "title": "Email del usuario"
+    },
+    "user_name": {
+      "type": "string",
+      "title": "Nombre del usuario"
+    },
+    "question": {
+      "type": "string",
+      "title": "Pregunta"
+    },
+    "answer": {
+      "type": "string",
+      "title": "Respuesta del l\u00edder"
+    },
+    "answered_by": {
+      "type": "string",
+      "title": "Respondido por"
+    },
+    "answered_date": {
+      "type": "string",
+      "title": "Fecha de respuesta"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "answered"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "clase_id",
+    "user_email",
+    "question"
+  ]
+}

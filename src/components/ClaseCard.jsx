@@ -2,6 +2,7 @@ import React from "react";
 import { ChevronDown, ChevronRight, CheckCircle2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import ClaseComments from "./discipulado/ClaseComments";
+import ClaseQA from "./discipulado/ClaseQA";
 
 const ICON_MAP = {
   Sparkles: "✨", Star: "⭐", Shield: "🛡️", Heart: "❤️",
@@ -119,6 +120,7 @@ export default function ClaseCard({ cls, isOpen, onToggle, isCompleted, onToggle
               </ReactMarkdown>
             </div>
           </div>
+          <ClaseQA claseId={String(cls.dbId || cls.id)} claseTitle={cls.title} />
           <ClaseComments claseId={String(cls.dbId || cls.id)} />
         </div>
       )}
