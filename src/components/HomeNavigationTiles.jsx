@@ -72,7 +72,7 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
     <div>
       <button
         onClick={() => hasItems ? onToggle() : onNavigate(tile.href)}
-        className="w-full relative overflow-hidden rounded-2xl h-[64px] lg:h-[56px] active:scale-[0.98]"
+        className="w-full relative overflow-hidden rounded-full h-[64px] lg:h-[56px] active:scale-[0.98]"
         style={{
           WebkitTapHighlightColor: 'transparent',
           transition: 'transform 0.1s ease',
