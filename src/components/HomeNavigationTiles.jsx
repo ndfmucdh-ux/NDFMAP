@@ -1,9 +1,9 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronRight, ChevronDown } from "lucide-react";
+import { ChevronRight, ChevronDown, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle } from "lucide-react";
 
 const TILES = [
-  { label: "Media", href: "/mensajes-hub",
+  { label: "Media", href: "/mensajes-hub", icon: Play,
     image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
     items: [
       { label: "Predicaciones", href: "/blog-predicaciones" },
@@ -13,14 +13,14 @@ const TILES = [
       { label: "En Vivo", href: "/transmision" },
     ],
   },
-  { label: "Eventos", href: "/calendario",
+  { label: "Eventos", href: "/calendario", icon: Calendar,
     image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=60",
     items: [
       { label: "Calendario", href: "/calendario" },
       { label: "Registro de Eventos", href: "/registro-eventos" },
     ],
   },
-  { label: "Ministerios", href: "/ministerios-hub",
+  { label: "Ministerios", href: "/ministerios-hub", icon: Heart,
     image: "https://images.unsplash.com/photo-1511895426328-dc8714191011?w=800&q=60",
     items: [
       { label: "SuperKids", href: "/superkids" },
@@ -31,7 +31,7 @@ const TILES = [
       { label: "Voluntarios", href: "/voluntarios" },
     ],
   },
-  { label: "Devocional", href: "/devocionales",
+  { label: "Devocional", href: "/devocionales", icon: BookOpen,
     image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
     items: [
       { label: "Devocionales", href: "/devocionales" },
@@ -40,10 +40,10 @@ const TILES = [
       { label: "Discipulado", href: "/clases-discipulado" },
     ],
   },
-  { label: "Notas", href: "/notas",
+  { label: "Notas", href: "/notas", icon: StickyNote,
     image: "https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&q=60",
   },
-  { label: "Próximos Pasos", href: "/primeros-pasos-hub",
+  { label: "Próximos Pasos", href: "/primeros-pasos-hub", icon: Sparkles,
     image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=60",
     items: [
       { label: "Onboarding", href: "/onboarding" },
@@ -51,10 +51,10 @@ const TILES = [
       { label: "Mentoría", href: "/mentoria" },
     ],
   },
-  { label: "Sembrar", href: "/donaciones",
+  { label: "Sembrar", href: "/donaciones", icon: DollarSign,
     image: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800&q=60",
   },
-  { label: "Chat", href: "/chat",
+  { label: "Chat", href: "/chat", icon: MessageCircle,
     image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=60",
     items: [
       { label: "Chat Comunitario", href: "/chat" },
@@ -68,6 +68,7 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
   const hasItems = tile.items && tile.items.length > 0;
   const contentRef = useRef(null);
   const [height, setHeight] = useState(0);
+  const TileIcon = tile.icon;
 
   useEffect(() => {
     if (contentRef.current) {
@@ -77,13 +78,14 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
 
   return (
     <div>
-      {/* Main pill tile with background image */}
+      {/* Main pill tile with background image + gold border */}
       <button
         onClick={() => hasItems ? onToggle() : onNavigate(tile.href)}
         className="w-full relative overflow-hidden rounded-full h-[54px] group active:scale-[0.98]"
         style={{
           WebkitTapHighlightColor: 'transparent',
           transition: 'transform 0.12s ease',
+          border: '1px solid rgba(209,171,92,0.25)',
         }}
       >
         {/* Background image */}
@@ -92,40 +94,35 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
           style={{
-            filter: 'brightness(0.35)',
+            filter: 'brightness(0.3)',
             transition: 'filter 0.3s ease, transform 0.5s ease',
           }}
           loading="lazy"
         />
-        {/* Gradient overlay for text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
-        {/* Gold shimmer on hover/open */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: isOpen
-              ? 'linear-gradient(90deg, rgba(209,171,92,0.12) 0%, transparent 60%)'
-              : 'none',
-            transition: 'background 0.3s ease',
-          }}
-        />
-        {/* Top/bottom subtle border lines */}
-        <div className="absolute inset-0 rounded-full" style={{
-          boxShadow: isOpen
-            ? 'inset 0 0 0 1px rgba(209,171,92,0.25)'
-            : 'inset 0 0 0 1px rgba(255,255,255,0.06)',
-          transition: 'box-shadow 0.3s ease',
-        }} />
+        {/* Gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-black/10" />
 
         {/* Content */}
-        <div className="relative z-10 flex items-center h-full px-6 gap-3">
+        <div className="relative z-10 flex items-center h-full px-5 gap-3">
           <span className="font-sans font-semibold text-white text-[14px] tracking-wide flex-1 text-left drop-shadow-sm">
             {tile.label}
           </span>
+
+          {/* Icon with pulsing gold glow */}
+          {TileIcon && (
+            <div className="relative shrink-0 mr-1">
+              <div className="absolute inset-0 rounded-full animate-pulse" style={{
+                background: 'radial-gradient(circle, rgba(209,171,92,0.3) 0%, transparent 70%)',
+                transform: 'scale(1.8)',
+              }} />
+              <TileIcon size={16} className="relative text-ndfm-gold drop-shadow-sm" strokeWidth={1.8} />
+            </div>
+          )}
+
           {hasItems ? (
             <ChevronDown
-              size={15}
-              className="text-white/50 shrink-0"
+              size={14}
+              className="text-white/40 shrink-0"
               style={{
                 transition: 'transform 0.3s cubic-bezier(0.4,0,0.2,1), color 0.2s',
                 transform: isOpen ? 'rotate(180deg)' : 'rotate(0)',
@@ -133,7 +130,7 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
               }}
             />
           ) : (
-            <ChevronRight size={15} className="text-white/30 shrink-0" />
+            <ChevronRight size={14} className="text-white/25 shrink-0" />
           )}
         </div>
       </button>

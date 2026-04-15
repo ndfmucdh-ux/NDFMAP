@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Users, Shield, BarChart3, Award, MessageSquare, Calendar, FileText, Heart, ChevronLeft, Send, ClipboardList, FileCheck, Flame, Sparkles } from "lucide-react";
+import { LayoutDashboard, Users, Shield, BarChart3, Award, MessageSquare, Calendar, FileText, Heart, ChevronLeft, Send, ClipboardList, FileCheck, Flame, Sparkles, ShieldCheck } from "lucide-react";
 
 const LINKS = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/admin/centro" },
@@ -16,6 +16,7 @@ const LINKS = [
   { icon: FileText, label: "Análisis", href: "/admin/analisis" },
   { icon: MessageSquare, label: "Pastoral", href: "/admin/pastoral" },
   { icon: Calendar, label: "Planificador", href: "/admin/planificador" },
+  { icon: ShieldCheck, label: "Solicitudes de Rol", href: "/admin/centro?tab=solicitudes_rol" },
 ];
 
 export default function AdminSidebar({ collapsed, onToggle }) {

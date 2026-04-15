@@ -20,6 +20,7 @@ import AdminPastoral from "./AdminPastoral";
 import AdminAnalisis from "./AdminAnalisis";
 import PlanificadorEventos from "./PlanificadorEventos";
 import SermonAssistant from "./SermonAssistant";
+import RoleRequestsAdmin from "../components/admin/RoleRequestsAdmin";
 
 export default function AdminCentro() {
   const { user } = useAuth();
@@ -65,22 +66,35 @@ export default function AdminCentro() {
   };
 
   useEffect(() => {
-    if (user?.role === "admin") loadData();
+    if (ALLOWED_ROLES.includes(user?.role)) loadData();
     else setLoading(false);
   }, [user]);
 
-  if (!user || user.role !== "admin") {
+  const ALLOWED_ROLES = ['admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care'];
+  
+  if (!user || !ALLOWED_ROLES.includes(user.role)) {
     return (
       <div className="bg-ndfm-dark min-h-screen flex items-center justify-center p-6">
         <div className="text-center">
           <Shield size={56} className="text-red-500/50 mx-auto mb-6" />
           <h2 className="font-serif font-black text-white text-[28px] mb-4">Acceso Denegado</h2>
-          <p className="font-serif text-white/60 text-[16px] mb-8">Exclusivo para administradores.</p>
+          <p className="font-serif text-white/60 text-[16px] mb-8">Necesitas un rol de liderazgo para acceder.</p>
           <button onClick={() => navigate("/")} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full">Volver al Inicio</button>
         </div>
       </div>
     );
   }
+
+  // Role-based tab filtering
+  const ROLE_TAB_ACCESS = {
+    admin: null, // null = all tabs
+    group_leader: ['dashboard', 'mentoria', 'encuestas', 'reportes'],
+    casa_vida_leader: ['dashboard', 'mentoria', 'reportes'],
+    mentor: ['dashboard', 'mentoria'],
+    pastoral_care: ['dashboard', 'pastoral', 'mentoria'],
+  };
+  
+  const allowedTabs = ROLE_TAB_ACCESS[user.role];
 
   const renderContent = () => {
     const activeTab = tab || mobileTab;
@@ -110,6 +124,8 @@ export default function AdminCentro() {
         return <PlanificadorEventos embedded />;
       case "sermones_ai":
         return <SermonAssistant embedded />;
+      case "solicitudes_rol":
+        return <RoleRequestsAdmin />;
       default:
         return (
           <div className="space-y-8">
@@ -139,7 +155,10 @@ export default function AdminCentro() {
     { key: "pastoral", label: "Pastoral", icon: MessageSquare, color: "from-rose-500 to-pink-600" },
     { key: "planificador", label: "Planificador", icon: Calendar, color: "from-teal-500 to-cyan-600" },
     { key: "sermones_ai", label: "Sermones AI", icon: Mic, color: "from-fuchsia-500 to-purple-600" },
+    { key: "solicitudes_rol", label: "Solicitudes", icon: ShieldCheck, color: "from-yellow-500 to-amber-600" },
   ];
+
+  const visibleTabs = allowedTabs ? TABS.filter(t => allowedTabs.includes(t.key)) : TABS;
 
   return (
     <div className="bg-ndfm-dark min-h-screen flex">
@@ -180,7 +199,7 @@ export default function AdminCentro() {
         {/* Mobile Tile Navigation */}
         <div className="lg:hidden px-4 py-4">
           <div className="grid grid-cols-3 gap-3">
-            {TABS.map(t => {
+            {visibleTabs.map(t => {
               const Icon = t.icon;
               const active = (tab || "dashboard") === t.key;
               return (

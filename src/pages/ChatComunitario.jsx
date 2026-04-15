@@ -142,24 +142,24 @@ export default function ChatComunitario() {
   }
 
   return (
-    <div className="bg-ndfm-dark min-h-screen flex flex-col">
-      <Nav />
-      
-      {/* World-class Header */}
-      <MobileHeader title="Chat Comunitario" />
-      <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-24 lg:pt-32 px-6 text-center overflow-hidden hidden lg:block">
-        <div className="relative z-10 max-w-[680px] mx-auto mb-4 hidden lg:block"><BackButton fallback="/comunidad" /></div>
-        <EditableHeader 
-          pageId="chat-comunitario"
-          icon={MessageCircle}
-          defaultTag="CONVERSACIONES EN VIVO"
-          defaultTitle="Chat Comunitario"
-          defaultSubtitle="Conecta en tiempo real con la familia NDFM. Comparte, ora y crece junto a tu comunidad."
-          defaultImage="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80"
-        />
+    <div className="bg-ndfm-dark min-h-screen flex flex-col" style={{ height: '100dvh', maxHeight: '100dvh' }}>
+      {/* Desktop only nav + header */}
+      <div className="hidden lg:block">
+        <Nav />
+        <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-24 lg:pt-32 px-6 text-center overflow-hidden">
+          <div className="relative z-10 max-w-[680px] mx-auto mb-4"><BackButton fallback="/comunidad" /></div>
+          <EditableHeader 
+            pageId="chat-comunitario"
+            icon={MessageCircle}
+            defaultTag="CONVERSACIONES EN VIVO"
+            defaultTitle="Chat Comunitario"
+            defaultSubtitle="Conecta en tiempo real con la familia NDFM."
+            defaultImage="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80"
+          />
+        </div>
       </div>
 
-      <div className="flex-1 flex flex-col lg:flex-row max-w-[1400px] w-full mx-auto border-t border-white/5" style={{ minHeight: 'calc(100vh - 320px)' }}>
+      <div className="flex-1 flex flex-col lg:flex-row max-w-[1400px] w-full mx-auto border-t border-white/5 overflow-hidden" style={{ minHeight: 0 }}>
         
         {/* Sidebar */}
         <div className={`${mobileSidebar ? 'block fixed inset-0 z-50 bg-black/80' : 'hidden'} lg:block lg:relative lg:bg-transparent`} onClick={() => setMobileSidebar(false)}>
@@ -207,9 +207,9 @@ export default function ChatComunitario() {
         </div>
 
         {/* Chat Area */}
-        <div className="flex-1 flex flex-col bg-ndfm-dark overflow-hidden relative">
+        <div className="flex-1 flex flex-col bg-ndfm-dark overflow-hidden relative" style={{ minHeight: 0 }}>
           {/* Refined Channel Header */}
-          <div className="px-5 py-3 border-b border-white/6 bg-ndfm-deeper/60 backdrop-blur-xl flex items-center justify-between shrink-0">
+          <div className="px-4 lg:px-5 py-2.5 lg:py-3 border-b border-white/6 bg-ndfm-deeper/60 backdrop-blur-xl flex items-center justify-between shrink-0" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 10px)' }}>
             <div className="flex items-center gap-3">
               <button onClick={() => setMobileSidebar(true)} className="lg:hidden p-2 rounded-xl hover:bg-white/5 text-white/40 transition-colors">
                 <Hash size={18} />
@@ -229,7 +229,7 @@ export default function ChatComunitario() {
           </div>
 
           {/* Messages */}
-          <div ref={chatContainerRef} onScroll={handleScroll} className="flex-1 overflow-y-auto p-4 md:p-6 space-y-1 relative">
+          <div ref={chatContainerRef} onScroll={handleScroll} className="flex-1 overflow-y-auto p-3 lg:p-6 space-y-1 relative" style={{ minHeight: 0, WebkitOverflowScrolling: 'touch' }}>
             {groupedMessages.length === 0 ? (
               <div className="text-center py-20">
                 <div className="w-16 h-16 rounded-2xl overflow-hidden mx-auto mb-4 shadow-lg border border-white/10">
@@ -320,12 +320,12 @@ export default function ChatComunitario() {
           </AnimatePresence>
 
           {/* Refined Input Area */}
-          <div className="p-3 md:p-4 bg-ndfm-deeper/60 backdrop-blur-xl border-t border-white/6 shrink-0" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 12px)' }}>
-            <form onSubmit={handleSend} className="flex items-end gap-2.5">
+          <div className="p-2.5 lg:p-4 bg-ndfm-deeper/80 backdrop-blur-xl border-t border-white/6 shrink-0" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 56px)' }}>
+            <form onSubmit={handleSend} className="flex items-center gap-2">
               <div className="flex-1 relative">
                 <input type="text" value={inputText} onChange={e => setInputText(e.target.value)}
                   placeholder={`Mensaje en #${activeChannel.name.toLowerCase()}...`}
-                  className="w-full bg-white/5 border border-white/8 text-white font-sans text-[14px] pl-5 pr-20 py-3 rounded-2xl focus:outline-none focus:border-ndfm-gold/40 focus:bg-white/6 transition-all placeholder:text-white/20" />
+                  className="w-full bg-white/5 border border-white/8 text-white font-sans text-[14px] pl-4 pr-16 py-2.5 lg:py-3 rounded-2xl focus:outline-none focus:border-ndfm-gold/40 focus:bg-white/6 transition-all placeholder:text-white/20" />
                 <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
                   <button type="button" onClick={() => setShowEmojiPicker(!showEmojiPicker)} className="p-1.5 rounded-lg text-white/25 hover:text-ndfm-gold hover:bg-white/5 transition-colors"><Smile size={17} /></button>
                   <label className="p-1.5 rounded-lg text-white/25 hover:text-ndfm-gold hover:bg-white/5 transition-colors cursor-pointer">
@@ -335,8 +335,8 @@ export default function ChatComunitario() {
                 </div>
               </div>
               <button type="submit" disabled={!inputText.trim()}
-                className="w-11 h-11 rounded-2xl bg-ndfm-gold/90 text-ndfm-dark flex items-center justify-center shadow-sm hover:bg-ndfm-gold transition-all disabled:opacity-25 disabled:shadow-none shrink-0">
-                <Send size={16} className="ml-0.5" />
+                className="w-10 h-10 rounded-2xl bg-ndfm-gold/90 text-ndfm-dark flex items-center justify-center shadow-sm hover:bg-ndfm-gold transition-all disabled:opacity-25 disabled:shadow-none shrink-0">
+                <Send size={15} className="ml-0.5" />
               </button>
             </form>
             <AnimatePresence>
@@ -356,3 +356,5 @@ export default function ChatComunitario() {
     </div>
   );
 }
+
+// Note: No Footer on chat page — it's a full-screen messaging layout

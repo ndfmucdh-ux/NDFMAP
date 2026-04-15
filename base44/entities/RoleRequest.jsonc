@@ -1,0 +1,53 @@
+{
+  "name": "RoleRequest",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "title": "Email del solicitante"
+    },
+    "user_name": {
+      "type": "string",
+      "title": "Nombre del solicitante"
+    },
+    "requested_role": {
+      "type": "string",
+      "title": "Rol solicitado",
+      "enum": [
+        "admin",
+        "group_leader",
+        "casa_vida_leader",
+        "mentor",
+        "pastoral_care"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "title": "Raz\u00f3n de la solicitud"
+    },
+    "status": {
+      "type": "string",
+      "title": "Estado",
+      "enum": [
+        "pending",
+        "approved",
+        "denied"
+      ],
+      "default": "pending"
+    },
+    "reviewed_by": {
+      "type": "string",
+      "title": "Revisado por"
+    },
+    "review_date": {
+      "type": "string",
+      "title": "Fecha de revisi\u00f3n"
+    }
+  },
+  "required": [
+    "user_email",
+    "user_name",
+    "requested_role",
+    "reason"
+  ]
+}

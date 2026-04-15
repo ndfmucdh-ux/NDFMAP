@@ -1,0 +1,77 @@
+import { useState } from "react";
+import { base44 } from "@/api/base44Client";
+import { Settings, Bell, BellRing, Globe, Shield, Eye, Lock, Smartphone } from "lucide-react";
+
+export default function ProfileSettings({ user, onTogglePref }) {
+  const NOTIFICATION_PREFS = [
+    { id: "notif_eventos", label: "Nuevos Eventos y Retiros", icon: Bell },
+    { id: "notif_mensajes", label: "Mensajes y Predicaciones", icon: Bell },
+    { id: "notif_devocionales", label: "Devocionales Diarios", icon: Bell },
+    { id: "notif_noticias", label: "Noticias y Anuncios", icon: Bell },
+  ];
+
+  const PRIVACY_PREFS = [
+    { id: "privacy_directory", label: "Visible en directorio", desc: "Otros miembros pueden encontrarte" },
+    { id: "privacy_chat", label: "Permitir mensajes directos", desc: "Recibir mensajes de otros miembros" },
+  ];
+
+  const ToggleSwitch = ({ checked, onChange }) => (
+    <button onClick={onChange}
+      className={`w-11 h-6 rounded-full relative transition-colors ${checked ? 'bg-ndfm-gold' : 'bg-white/10'}`}>
+      <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${checked ? 'translate-x-5' : 'translate-x-0'}`} />
+    </button>
+  );
+
+  return (
+    <div className="space-y-6">
+      {/* Notification Settings */}
+      <div className="bg-black/20 border border-white/5 rounded-3xl p-6 lg:p-8">
+        <h3 className="font-serif font-bold text-white text-[18px] mb-6 flex items-center gap-2">
+          <BellRing size={18} className="text-ndfm-gold" /> Notificaciones
+        </h3>
+        <div className="space-y-3">
+          {NOTIFICATION_PREFS.map(pref => (
+            <div key={pref.id} className="flex items-center justify-between bg-white/[0.03] border border-white/[0.06] p-4 rounded-2xl">
+              <span className="font-sans text-[13px] text-white/70">{pref.label}</span>
+              <ToggleSwitch checked={user?.[pref.id] ?? true} onChange={() => onTogglePref(pref.id)} />
+            </div>
+          ))}
+        </div>
+        <div className="mt-5">
+          <button onClick={() => {
+            if ('Notification' in window) Notification.requestPermission().then(p => { if (p === 'granted') base44.auth.updateMe({ push_enabled: true }); });
+          }} className="flex items-center gap-2 w-full justify-center bg-white/[0.03] border border-white/[0.06] text-white font-sans text-[12px] font-bold px-6 py-3 rounded-2xl hover:bg-white/[0.06] transition-colors">
+            <Smartphone size={14} className={user?.push_enabled ? "text-green-400" : "text-white/40"} />
+            {user?.push_enabled ? "Push Activadas ✓" : "Activar Notificaciones Push"}
+          </button>
+        </div>
+      </div>
+
+      {/* Privacy Settings */}
+      <div className="bg-black/20 border border-white/5 rounded-3xl p-6 lg:p-8">
+        <h3 className="font-serif font-bold text-white text-[18px] mb-6 flex items-center gap-2">
+          <Lock size={18} className="text-ndfm-gold" /> Privacidad
+        </h3>
+        <div className="space-y-3">
+          {PRIVACY_PREFS.map(pref => (
+            <div key={pref.id} className="flex items-center justify-between bg-white/[0.03] border border-white/[0.06] p-4 rounded-2xl">
+              <div>
+                <p className="font-sans text-[13px] text-white/70">{pref.label}</p>
+                <p className="font-sans text-[10px] text-white/30">{pref.desc}</p>
+              </div>
+              <ToggleSwitch checked={user?.[pref.id] ?? true} onChange={() => onTogglePref(pref.id)} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Language */}
+      <div className="bg-black/20 border border-white/5 rounded-3xl p-6 lg:p-8">
+        <h3 className="font-serif font-bold text-white text-[18px] mb-4 flex items-center gap-2">
+          <Globe size={18} className="text-ndfm-gold" /> Idioma de la App
+        </h3>
+        <p className="font-sans text-[12px] text-white/40 mb-3">Cambia el idioma usando el selector de idioma en la barra de navegación superior.</p>
+      </div>
+    </div>
+  );
+}

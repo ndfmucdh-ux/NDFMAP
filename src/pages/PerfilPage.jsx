@@ -14,12 +14,14 @@ import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import EventCheckinQR from "../components/profile/EventCheckinQR";
+import RoleRequestPanel from "../components/profile/RoleRequestPanel";
+import ProfileSettings from "../components/profile/ProfileSettings";
 
 export default function PerfilPage() {
   const navigate = useNavigate();
   const { user, logout, checkAppState } = useAuth();
   const isAdmin = user?.role === 'admin';
-  const isLeader = user?.role === 'leader' || isAdmin;
+  const isLeader = ['admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care'].includes(user?.role);
   
   const [uploading, setUploading] = useState(false);
   const [editingName, setEditingName] = useState(false);
@@ -194,7 +196,7 @@ export default function PerfilPage() {
                   <Mail size={13} />{user.email}
                 </div>
                 <p className="text-center font-sans text-[11px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-4 py-1.5 rounded-full w-fit mx-auto capitalize border border-ndfm-gold/20">
-                  {user.role === 'admin' ? 'Administrador' : user.role === 'leader' ? 'Líder / Encargado' : 'Miembro'}
+                  {{ admin: 'Administrador', group_leader: 'Líder de Grupo', casa_vida_leader: 'Líder Casa de Vida', mentor: 'Mentor', pastoral_care: 'Cuidado Pastoral' }[user.role] || 'Miembro'}
                 </p>
                 
                 {/* Event Check-In QR */}
@@ -242,11 +244,17 @@ export default function PerfilPage() {
                     <div className="flex flex-wrap gap-3 justify-center md:justify-start">
                       {isAdmin && <button onClick={() => navigate("/admin/centro")} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-ndfm-gold-light">Centro de Comando</button>}
                       {isAdmin && <button onClick={() => navigate("/admin/reportes")} className="bg-white/10 border border-white/20 text-white font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-white/20">Métricas Globales</button>}
+                      {['group_leader', 'casa_vida_leader'].includes(user?.role) && <button onClick={() => navigate("/admin/centro")} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-ndfm-gold-light">Mi Panel</button>}
+                      {user?.role === 'mentor' && <button onClick={() => navigate("/ministerio-mentores")} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-ndfm-gold-light">Mentoría</button>}
+                      {user?.role === 'pastoral_care' && <button onClick={() => navigate("/admin/centro?tab=pastoral")} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-ndfm-gold-light">Pastoral</button>}
                       <button onClick={() => navigate("/panel-voluntarios")} className="bg-white/10 border border-white/20 text-white font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-white/20">Gestionar Voluntarios</button>
                     </div>
                   </div>
                 </div>
               )}
+
+              {/* Role Request Panel */}
+              <RoleRequestPanel user={user} />
 
               {/* Growth Stats */}
               <div className="bg-black/20 border border-white/5 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
@@ -363,33 +371,8 @@ export default function PerfilPage() {
                 ) : <p className="text-[12px] text-ndfm-gold font-bold italic">No has registrado tus talentos aún.</p>}
               </div>
 
-              {/* Notificaciones */}
-              <div className="bg-black/20 border border-white/5 rounded-3xl p-8">
-                <h3 className="font-serif font-bold text-white text-[18px] mb-6 flex items-center gap-2"><Settings size={18} className="text-ndfm-gold" /> Preferencias de Notificación</h3>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  {[
-                    { id: "notif_eventos", label: "Nuevos Eventos y Retiros" },
-                    { id: "notif_mensajes", label: "Mensajes y Predicaciones" },
-                    { id: "notif_devocionales", label: "Devocionales Diarios" },
-                    { id: "notif_noticias", label: "Noticias y Anuncios" }
-                  ].map(pref => {
-                    const isChecked = user?.[pref.id] ?? true;
-                    return (
-                      <div key={pref.id} className="flex items-center justify-between bg-white/5 p-4 rounded-xl border border-white/10">
-                        <span className="font-sans text-[12px] text-white/70">{pref.label}</span>
-                        <button onClick={() => togglePref(pref.id)} className={`w-10 h-5 rounded-full relative transition-colors ${isChecked ? 'bg-ndfm-gold' : 'bg-white/10'}`}>
-                          <span className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform ${isChecked ? 'translate-x-5' : 'translate-x-0'}`} />
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
-                <div className="mt-6 flex justify-center">
-                  <button onClick={() => { if ('Notification' in window) { Notification.requestPermission().then(p => { if (p === 'granted') base44.auth.updateMe({ push_enabled: true }); }); } }} className="flex items-center gap-2 bg-ndfm-dark border border-white/20 text-white font-sans text-[12px] px-6 py-2.5 rounded-full hover:bg-white/5">
-                    <BellRing size={14} className={user?.push_enabled ? "text-green-400" : "text-white/50"} /> {user?.push_enabled ? "Push Activas" : "Activar Notificaciones Push"}
-                  </button>
-                </div>
-              </div>
+              {/* Settings Section */}
+              <ProfileSettings user={user} onTogglePref={togglePref} />
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
                 <button onClick={() => logout()} className="flex items-center gap-2 text-white/50 hover:text-white font-sans text-[13px] font-bold bg-white/5 px-8 py-3 rounded-full hover:bg-white/10 transition-colors w-full sm:w-auto">
