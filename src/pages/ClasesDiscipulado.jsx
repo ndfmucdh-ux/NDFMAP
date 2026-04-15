@@ -93,12 +93,14 @@ export default function ClasesDiscipulado() {
     base44.entities.ClaseDiscipulado.list("order", 200).then(setDbClasses).catch(() => {});
   }, []);
 
-  const allClasses = [...HARDCODED_CLASSES, ...dbClasses.map(c => ({ ...c, id: `db-${c.id}`, dbId: c.id }))];
+  const allClasses = [...HARDCODED_CLASSES, ...dbClasses.map(c => ({ ...c, id: `db-${c.id}`, dbId: c.id, realDbId: c.id }))];
   const filtered = filterLevel === "Todos" ? allClasses : allClasses.filter(c => c.level === filterLevel);
 
   const handleSave = async (formData) => {
-    if (editingClass?.dbId) {
-      await base44.entities.ClaseDiscipulado.update(editingClass.dbId, formData);
+    // dbId is set for DB classes; for hardcoded classes there's no dbId
+    const realDbId = editingClass?.dbId || editingClass?.realDbId;
+    if (realDbId) {
+      await base44.entities.ClaseDiscipulado.update(realDbId, formData);
     } else {
       await base44.entities.ClaseDiscipulado.create({ ...formData, order: allClasses.length });
     }

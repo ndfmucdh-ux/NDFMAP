@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Home, BookOpen, Users, User, LayoutGrid, X, Heart, Calendar, Play, MessageSquare, Download, Map, Bell, Search, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
+import { base44 } from "@/api/base44Client";
 import SearchModal from "./SearchModal";
 
 const MORE_CATEGORIES = [
@@ -83,9 +84,19 @@ export default function MobileTabBar() {
   const { user } = useAuth();
   const [moreOpen, setMoreOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
   const tabRefs = useRef([]);
   const [bubbleLeft, setBubbleLeft] = useState(0);
   const [bubbleReady, setBubbleReady] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+      base44.entities.Notificacion.list("-date", 50).then(res => {
+        const my = res.filter(n => !n.user_email || n.user_email === user.email);
+        setUnreadCount(my.filter(n => !n.read).length);
+      }).catch(() => {});
+    }
+  }, [user]);
 
   // Active index: "More" tab when panel is open, otherwise match route
   const activeIdx = moreOpen
@@ -107,6 +118,29 @@ export default function MobileTabBar() {
 
   return (
     <>
+      {/* Top-right floating Search & Notifications icons on mobile */}
+      <div className="lg:hidden fixed top-0 right-0 z-[51] flex items-center gap-1.5 pr-3" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 10px)' }}>
+        <button
+          onClick={() => setSearchOpen(true)}
+          className="w-9 h-9 rounded-full bg-black/40 backdrop-blur-xl border border-white/10 flex items-center justify-center text-white/60 active:text-ndfm-gold transition-colors"
+          aria-label="Buscar"
+        >
+          <Search size={16} />
+        </button>
+        <button
+          onClick={() => { navigate('/notificaciones'); window.scrollTo(0,0); }}
+          className="w-9 h-9 rounded-full bg-black/40 backdrop-blur-xl border border-white/10 flex items-center justify-center text-white/60 active:text-ndfm-gold transition-colors relative"
+          aria-label="Notificaciones"
+        >
+          <Bell size={16} />
+          {unreadCount > 0 && (
+            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-red-500 rounded-full border border-black/50">
+              <span className="animate-ping absolute inset-0 rounded-full bg-red-400 opacity-75" />
+            </span>
+          )}
+        </button>
+      </div>
+
       {/* iOS Native Tab Bar */}
       <nav
         className="lg:hidden fixed bottom-0 left-0 right-0 z-[60]"
