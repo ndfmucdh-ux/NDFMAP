@@ -35,6 +35,7 @@
   html {
     scroll-behavior: auto;
     overflow-x: hidden;
+    background-color: #171411;
     /* Disable scroll-behavior: smooth to prevent fighting with iOS back-swipe */
   }
 
@@ -47,6 +48,7 @@
     overscroll-behavior: none;
     width: 100%;
     max-width: 100vw;
+    background-color: #171411;
   }
 
   button, a, nav, svg {
