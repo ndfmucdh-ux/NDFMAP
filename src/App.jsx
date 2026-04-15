@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+// Page transitions handled by CSS for performance
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -97,15 +97,7 @@ const AuthenticatedApp = () => {
 
   // Render the main app
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={location.pathname}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.2, ease: "easeInOut" }}
-        className="w-full min-h-screen bg-ndfm-dark"
-      >
+      <div className="w-full min-h-screen bg-ndfm-dark">
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/calendario" element={<CalendarioEventos />} />
@@ -171,8 +163,7 @@ const AuthenticatedApp = () => {
       <Route path="/directorio-talentos" element={<DirectorioTalentos />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
-      </motion.div>
-    </AnimatePresence>
+      </div>
   );
 };
 
