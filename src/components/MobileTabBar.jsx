@@ -118,8 +118,8 @@ export default function MobileTabBar() {
 
   return (
     <>
-      {/* Top-right floating Search & Notifications icons on mobile */}
-      <div className="lg:hidden fixed top-0 right-0 z-[51] flex items-center gap-1.5 pr-3" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 10px)' }}>
+      {/* Top-right floating Search & Notifications icons on mobile — vertical stack */}
+      <div className="lg:hidden fixed top-0 right-0 z-[51] flex flex-col items-center gap-1.5 pr-3" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 10px)' }}>
         <button
           onClick={() => setSearchOpen(true)}
           className="w-9 h-9 rounded-full bg-black/40 backdrop-blur-xl border border-white/10 flex items-center justify-center text-white/60 active:text-ndfm-gold transition-colors"
