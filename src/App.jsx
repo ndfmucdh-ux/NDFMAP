@@ -2,7 +2,8 @@ import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
-// Page transitions handled by CSS for performance
+import { useRef, useEffect, useState } from 'react';
+// Page transitions handled by CSS
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -71,6 +72,38 @@ import SermonAssistant from './pages/SermonAssistant';
 import EquipoMinisterial from './pages/EquipoMinisterial';
 import DirectorioTalentos from './pages/DirectorioTalentos';
 
+function PageTransition({ children }) {
+  const location = useLocation();
+  const [displayChildren, setDisplayChildren] = useState(children);
+  const [transitioning, setTransitioning] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    // Fade out, swap content, fade in
+    setTransitioning(true);
+    const t = setTimeout(() => {
+      setDisplayChildren(children);
+      setTransitioning(false);
+    }, 150);
+    return () => clearTimeout(t);
+  }, [location.pathname]);
+
+  return (
+    <div
+      ref={ref}
+      className="page-transition-wrapper"
+      style={{
+        opacity: transitioning ? 0 : 1,
+        transform: transitioning ? 'translateY(6px)' : 'translateY(0)',
+        transition: 'opacity 0.22s ease, transform 0.22s ease',
+        willChange: 'opacity, transform',
+      }}
+    >
+      {displayChildren}
+    </div>
+  );
+}
+
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
 
@@ -97,6 +130,7 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
       <div className="w-full min-h-screen bg-ndfm-dark">
+        <PageTransition>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/calendario" element={<CalendarioEventos />} />
@@ -162,6 +196,7 @@ const AuthenticatedApp = () => {
       <Route path="/directorio-talentos" element={<DirectorioTalentos />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
+        </PageTransition>
       </div>
   );
 };

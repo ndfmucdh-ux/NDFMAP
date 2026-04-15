@@ -58,11 +58,16 @@
 .fade-up {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  transition: opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 .fade-up.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Smooth page transition wrapper */
+.page-transition-wrapper {
+  will-change: opacity, transform;
 }
 
 /* Light Theme Overrides - Safely targeting non-image text */
