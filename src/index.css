@@ -33,8 +33,9 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     overflow-x: hidden;
+    /* Disable scroll-behavior: smooth to prevent fighting with iOS back-swipe */
   }
 
   body {
@@ -65,9 +66,20 @@
   transform: translateY(0);
 }
 
-/* Smooth page transition wrapper */
+/* iOS-native page transition wrapper — GPU composited */
 .page-transition-wrapper {
   will-change: opacity, transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+/* Prevent iOS overscroll causing transition glitches */
+@supports (-webkit-touch-callout: none) {
+  .page-transition-wrapper {
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 /* Light Theme Overrides - Safely targeting non-image text */
@@ -225,12 +237,12 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
   /* Performance: Optimize expensive transitions to avoid frame drops (jank) on mobile */
   .transition-all {
     transition-property: opacity, transform, background-color, border-color, color !important;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1) !important;
   }
 
-  /* GPU acceleration for animated elements */
-  .animate-fade-up, .animate-ken-burns, [class*="animate-"] {
-    will-change: transform, opacity;
+  /* GPU acceleration for animated elements — avoid will-change on too many elements */
+  .animate-ken-burns {
+    will-change: transform;
   }
 
   /* Reduce motion for users who prefer it */

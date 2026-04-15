@@ -81,7 +81,7 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
       {/* Main pill tile with background image + gold border */}
       <button
         onClick={() => hasItems ? onToggle() : onNavigate(tile.href)}
-        className="w-full relative overflow-hidden rounded-full h-[54px] group active:scale-[0.98]"
+        className="w-full relative overflow-hidden rounded-full h-[60px] lg:h-[56px] group active:scale-[0.98]"
         style={{
           WebkitTapHighlightColor: 'transparent',
           transition: 'transform 0.12s ease',
@@ -102,22 +102,23 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
         {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-black/10" />
 
-        {/* Content */}
+        {/* Content — icon LEFT of label */}
         <div className="relative z-10 flex items-center h-full px-5 gap-3">
-          <span className="font-sans font-semibold text-white text-[14px] tracking-wide flex-1 text-left drop-shadow-sm">
-            {tile.label}
-          </span>
-
-          {/* Icon with pulsing gold glow */}
+          {/* Icon on the left with subtle gold glow */}
           {TileIcon && (
-            <div className="relative shrink-0 mr-1">
-              <div className="absolute inset-0 rounded-full animate-pulse" style={{
-                background: 'radial-gradient(circle, rgba(209,171,92,0.3) 0%, transparent 70%)',
-                transform: 'scale(1.8)',
+            <div className="relative shrink-0">
+              <div className="absolute inset-0 rounded-full" style={{
+                background: 'radial-gradient(circle, rgba(209,171,92,0.25) 0%, transparent 70%)',
+                transform: 'scale(2)',
+                animation: 'pulse 3s ease-in-out infinite',
               }} />
-              <TileIcon size={16} className="relative text-ndfm-gold drop-shadow-sm" strokeWidth={1.8} />
+              <TileIcon size={18} className="relative text-ndfm-gold drop-shadow-sm" strokeWidth={1.8} />
             </div>
           )}
+
+          <span className="font-sans font-semibold text-white text-[15px] tracking-wide flex-1 text-left drop-shadow-sm">
+            {tile.label}
+          </span>
 
           {hasItems ? (
             <ChevronDown
@@ -184,7 +185,7 @@ export default function HomeNavigationTiles() {
   return (
     <section className="py-5 px-4 lg:px-20 max-w-[1200px] mx-auto">
       <p className="font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-3 px-1">ACCESO RÁPIDO</p>
-      <div className="space-y-2">
+      <div className="space-y-2.5">
         {TILES.map(tile => (
           <TileItem
             key={tile.href}

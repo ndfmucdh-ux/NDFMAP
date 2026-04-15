@@ -2,8 +2,8 @@ import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
-import { useRef, useEffect, useState } from 'react';
-// Page transitions handled by CSS
+import { useRef, useEffect, useState, useCallback } from 'react';
+// iOS-native page transitions
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -74,32 +74,42 @@ import DirectorioTalentos from './pages/DirectorioTalentos';
 
 function PageTransition({ children }) {
   const location = useLocation();
-  const [displayChildren, setDisplayChildren] = useState(children);
-  const [transitioning, setTransitioning] = useState(false);
+  const prevPathRef = useRef(location.pathname);
   const ref = useRef(null);
 
   useEffect(() => {
-    // Fade out, swap content, fade in
-    setTransitioning(true);
-    const t = setTimeout(() => {
-      setDisplayChildren(children);
-      setTransitioning(false);
-    }, 150);
-    return () => clearTimeout(t);
+    const el = ref.current;
+    if (!el) return;
+
+    // Skip animation on first mount
+    if (prevPathRef.current === location.pathname) return;
+    prevPathRef.current = location.pathname;
+
+    // Instant content swap with a subtle, non-blocking fade-in
+    // This avoids the "flash to blank" that makes back-swipe feel like a reload
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(4px)';
+
+    // Use requestAnimationFrame for GPU-composited, jank-free transition
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        el.style.transition = 'opacity 0.18s ease-out, transform 0.18s ease-out';
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      });
+    });
+
+    // Cleanup transition property after animation completes
+    const cleanup = setTimeout(() => {
+      if (el) el.style.transition = '';
+    }, 200);
+
+    return () => clearTimeout(cleanup);
   }, [location.pathname]);
 
   return (
-    <div
-      ref={ref}
-      className="page-transition-wrapper"
-      style={{
-        opacity: transitioning ? 0 : 1,
-        transform: transitioning ? 'translateY(6px)' : 'translateY(0)',
-        transition: 'opacity 0.22s ease, transform 0.22s ease',
-        willChange: 'opacity, transform',
-      }}
-    >
-      {displayChildren}
+    <div ref={ref} className="page-transition-wrapper">
+      {children}
     </div>
   );
 }
