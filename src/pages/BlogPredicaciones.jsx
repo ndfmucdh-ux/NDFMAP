@@ -2,7 +2,8 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect, useRef } from "react";
-import { Play, Clock, Search, X, Plus, Trash2, QrCode, Edit, BellRing } from "lucide-react";
+import { Play, Clock, Search, X, Plus, Trash2, QrCode, Edit, BellRing, Link as LinkIcon } from "lucide-react";
+import MiniCalendarPicker from "../components/MiniCalendarPicker";
 import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -287,28 +288,50 @@ export default function BlogPredicaciones() {
               <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button>
             </div>
             <div className="space-y-4">
-              <p className="font-sans text-[11px] text-white/50 mb-2 -mt-2">Puedes pegar enlaces de YouTube o Google Drive. Si modificas un ítem existente, los cambios se reflejarán instantáneamente.</p>
+              <p className="font-sans text-[11px] text-white/50 mb-2 -mt-2">Puedes pegar enlaces de YouTube o Google Drive para videos.</p>
               <input value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} placeholder="Título *" className="w-full px-4 py-3 font-serif text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+              
+              {/* Predicador dropdown */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="relative w-full">
-                  <input list="preachers-list" value={formData.speaker} onChange={e => setFormData({...formData, speaker: e.target.value})} placeholder="Predicador *" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
-                  <datalist id="preachers-list">
-                    {preachers.map(p => <option key={p.id} value={p.name} />)}
-                  </datalist>
+                  {preachers.length > 0 ? (
+                    <select value={formData.speaker} onChange={e => setFormData({...formData, speaker: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white appearance-none">
+                      <option value="" className="bg-ndfm-dark text-white/50">Predicador *</option>
+                      {preachers.map(p => <option key={p.id} value={p.name} className="bg-ndfm-dark">{p.name}</option>)}
+                      <option value="__custom" className="bg-ndfm-dark">+ Escribir otro...</option>
+                    </select>
+                  ) : (
+                    <input value={formData.speaker} onChange={e => setFormData({...formData, speaker: e.target.value})} placeholder="Predicador *" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                  )}
+                  {formData.speaker === "__custom" && (
+                    <input autoFocus value="" onChange={e => setFormData({...formData, speaker: e.target.value})} placeholder="Nombre del predicador" className="w-full mt-2 px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                  )}
                 </div>
                 <input value={formData.series} onChange={e => setFormData({...formData, series: e.target.value})} placeholder="Serie" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
               </div>
+              
+              {/* Date with mini calendar + Duration */}
               <div className="grid grid-cols-2 gap-4">
-                <input value={formData.date} onChange={e => setFormData({...formData, date: e.target.value})} placeholder="Fecha (ej: 30 Mar 2026)" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                <MiniCalendarPicker value={formData.date} onChange={(d) => setFormData({...formData, date: d})} label="Fecha" />
                 <input value={formData.duration} onChange={e => setFormData({...formData, duration: e.target.value})} placeholder="Duración (ej: 52 min)" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
               </div>
+              
+              {/* Category */}
               <div className="relative w-full">
                 <input list="categories-list" value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} placeholder="Categoría (escribe o selecciona) *" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
                 <datalist id="categories-list">
                   {categories.filter(c => c !== "Todos").map(c => <option key={c} value={c} />)}
                 </datalist>
               </div>
-              <input value={formData.video_url} onChange={e => setFormData({...formData, video_url: e.target.value})} placeholder="URL del Video (YouTube) *" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+              
+              {/* Video URL — YouTube or Google Drive */}
+              <div className="space-y-2">
+                <div className="relative w-full">
+                  <input value={formData.video_url} onChange={e => setFormData({...formData, video_url: e.target.value})} placeholder="URL del Video (YouTube o Google Drive) *" className="w-full pl-4 pr-10 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                  <LinkIcon size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-ndfm-gold/50" />
+                </div>
+                <p className="font-sans text-[10px] text-white/30 pl-1">Soporta: youtube.com, youtu.be, drive.google.com/file/...</p>
+              </div>
               
               <div className="space-y-2">
                 <label className="block font-sans text-[12px] text-white/50">Subir Miniatura (opcional)</label>

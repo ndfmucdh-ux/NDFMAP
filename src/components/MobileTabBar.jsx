@@ -85,21 +85,27 @@ export default function MobileTabBar() {
   const [moreOpen, setMoreOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const tabRefs = useRef([]);
-  const [bubbleStyle, setBubbleStyle] = useState({ left: 0, width: 0 });
+  const [bubbleStyle, setBubbleStyle] = useState({ left: 0, width: 0, ready: false });
+  const prevIdxRef = useRef(-1);
 
   const activeIdx = TABS.findIndex(t => t.path && location.pathname === t.path);
 
-  // Measure and animate the bubble indicator
+  // Measure and animate the bubble indicator from previous position
   useEffect(() => {
     const idx = activeIdx >= 0 ? activeIdx : -1;
     if (idx >= 0 && tabRefs.current[idx]) {
       const el = tabRefs.current[idx];
       const rect = el.getBoundingClientRect();
       const parent = el.parentElement.getBoundingClientRect();
-      setBubbleStyle({
-        left: rect.left - parent.left + rect.width / 2 - 24,
-        width: 48,
-      });
+      const newLeft = rect.left - parent.left + rect.width / 2 - 24;
+
+      // On first render, skip animation by setting immediately
+      if (!bubbleStyle.ready) {
+        setBubbleStyle({ left: newLeft, width: 48, ready: true });
+      } else {
+        setBubbleStyle(prev => ({ ...prev, left: newLeft, width: 48 }));
+      }
+      prevIdxRef.current = idx;
     }
   }, [activeIdx, location.pathname]);
 
@@ -121,17 +127,19 @@ export default function MobileTabBar() {
         }} />
 
         {/* Animated active bubble indicator */}
-        {activeIdx >= 0 && (
+        {activeIdx >= 0 && bubbleStyle.ready && (
           <motion.div
             className="absolute top-[-1px] rounded-full"
+            initial={false}
             animate={{
               left: bubbleStyle.left,
               width: bubbleStyle.width,
+              scaleX: [1, 1.6, 1],
             }}
-            transition={{ type: "spring", stiffness: 380, damping: 30 }}
-            style={{ height: 3 }}
+            transition={{ type: "spring", stiffness: 320, damping: 26, mass: 0.8 }}
+            style={{ height: 3, originX: 0.5 }}
           >
-            <div className="w-full h-full rounded-full bg-[#0A84FF]" />
+            <div className="w-full h-full rounded-full bg-[#0A84FF] shadow-[0_0_8px_rgba(10,132,255,0.5)]" />
           </motion.div>
         )}
 

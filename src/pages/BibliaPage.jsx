@@ -578,10 +578,23 @@ export default function BibliaPage() {
                                     Solo el versículo {v.verse}
                                   </button>
                                   <div className={`mt-2 pt-2 border-t ${isDark ? 'border-white/10' : 'border-gray-100'}`}>
-                                    <p className="text-[11px] text-gray-400 mb-2">Seleccionar rango:</p>
+                                    <p className="text-[11px] text-gray-400 mb-2">Hasta el versículo:</p>
                                     <div className="flex gap-2">
-                                      <input type="number" min={v.verse} max={verses.length} value={copyEndVerse || ''} onChange={e => setCopyEndVerse(e.target.value)} placeholder="Nº" className={`flex-1 px-2 py-1 text-[13px] border rounded ${isDark ? 'bg-black/50 border-white/20 text-white' : 'bg-white'}`} />
-                                      <button onClick={() => handleShareModal(v, copyEndVerse)} disabled={!copyEndVerse} className="bg-ndfm-gold text-white px-3 py-1 rounded font-bold text-[12px] disabled:opacity-50">OK</button>
+                                      <select
+                                        value={copyEndVerse || ''}
+                                        onChange={e => setCopyEndVerse(e.target.value)}
+                                        className={`flex-1 px-2 py-1.5 text-[13px] border rounded-lg ${isDark ? 'bg-black/50 border-white/20 text-white' : 'bg-white border-gray-200'}`}
+                                      >
+                                        <option value="">Versículo...</option>
+                                        {verses
+                                          .filter(vv => parseInt(vv.verse) >= parseInt(v.verse))
+                                          .map(vv => (
+                                            <option key={vv.verse} value={vv.verse} className={isDark ? 'bg-[#1C1916]' : ''}>
+                                              v.{vv.verse}
+                                            </option>
+                                          ))}
+                                      </select>
+                                      <button onClick={() => handleShareModal(v, copyEndVerse)} disabled={!copyEndVerse} className="bg-ndfm-gold text-ndfm-dark px-3 py-1.5 rounded-lg font-bold text-[12px] disabled:opacity-50 hover:bg-ndfm-gold-light transition-colors">OK</button>
                                     </div>
                                   </div>
                                 </div>
