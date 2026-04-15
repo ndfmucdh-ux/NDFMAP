@@ -143,7 +143,7 @@ export default function ChatComunitario() {
 
   return (
     <div className="bg-ndfm-dark min-h-screen flex flex-col" style={{ height: '100dvh', maxHeight: '100dvh' }}>
-      {/* Desktop only nav + header */}
+      {/* Nav for all */}
       <div className="hidden lg:block">
         <Nav />
         <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-24 lg:pt-32 px-6 text-center overflow-hidden">
@@ -156,6 +156,22 @@ export default function ChatComunitario() {
             defaultSubtitle="Conecta en tiempo real con la familia NDFM."
             defaultImage="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80"
           />
+        </div>
+      </div>
+
+      {/* Mobile header */}
+      <div className="lg:hidden bg-ndfm-deeper/95 backdrop-blur-xl border-b border-white/6 px-4 pt-3 pb-2.5" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 12px)' }}>
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-ndfm-gold/30 to-ndfm-gold/5 flex items-center justify-center border border-ndfm-gold/30 shrink-0">
+            <MessageCircle size={18} className="text-ndfm-gold" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <h1 className="font-serif font-bold text-white text-[18px] leading-tight">Chat Comunitario</h1>
+            <div className="flex items-center gap-2 mt-0.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+              <span className="font-sans text-[10px] text-white/35">{onlineCount} en línea</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -208,14 +224,14 @@ export default function ChatComunitario() {
 
         {/* Chat Area */}
         <div className="flex-1 flex flex-col bg-ndfm-dark overflow-hidden relative" style={{ minHeight: 0 }}>
-          {/* Refined Channel Header */}
-          <div className="px-4 lg:px-5 py-2.5 lg:py-3 border-b border-white/6 bg-ndfm-deeper/60 backdrop-blur-xl flex items-center justify-between shrink-0" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 10px)' }}>
+          {/* Channel Header */}
+          <div className="px-4 lg:px-5 py-2.5 lg:py-3 border-b border-white/6 bg-ndfm-deeper/60 backdrop-blur-xl flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3">
               <button onClick={() => setMobileSidebar(true)} className="lg:hidden p-2 rounded-xl hover:bg-white/5 text-white/40 transition-colors">
                 <Hash size={18} />
               </button>
-              <div className="w-9 h-9 rounded-xl overflow-hidden border border-white/10 shadow-md shrink-0">
-                <img src={activeChannel.image} alt={activeChannel.name} className="w-full h-full object-cover" />
+              <div className="w-9 h-9 rounded-xl overflow-hidden border border-white/10 shadow-md shrink-0" key={activeChannel.id}>
+                <img src={activeChannel.image} alt={activeChannel.name} className="w-full h-full object-cover" loading="eager" />
               </div>
               <div>
                 <h3 className="font-sans font-semibold text-white/90 text-[14px]">{activeChannel.name}</h3>

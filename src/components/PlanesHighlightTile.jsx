@@ -10,38 +10,45 @@ const FEATURED_PLANS = [
 
 export default function PlanesHighlightTile() {
   const navigate = useNavigate();
+  const go = () => { navigate("/planes-lectura"); window.scrollTo(0, 0); };
 
   return (
-    <section className="py-4 lg:py-14 px-4 lg:px-20">
-      <div className="max-w-[1200px] mx-auto">
-        <div className="flex items-center justify-between mb-4 lg:mb-6">
-          <div>
-            <span className="font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase block mb-0.5">CRECIMIENTO ESPIRITUAL</span>
-            <h2 className="font-serif font-black text-white text-[22px] lg:text-[36px] leading-tight">Planes de Lectura</h2>
+    <section className="py-3 lg:py-8 px-4 lg:px-20 max-w-[1200px] mx-auto">
+      <div className="bg-gradient-to-br from-ndfm-deeper to-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl lg:rounded-[2rem] p-4 md:p-8 shadow-xl overflow-hidden relative">
+        <div className="absolute -bottom-16 -right-16 w-48 h-48 bg-ndfm-gold/8 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="flex items-center justify-between mb-5 relative z-10">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-ndfm-gold/15 flex items-center justify-center">
+              <BookOpen size={16} className="text-ndfm-gold" />
+            </div>
+            <div>
+              <span className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[2px]">CRECIMIENTO</span>
+              <h3 className="font-serif font-bold text-white text-[18px] leading-tight">Planes de Lectura</h3>
+            </div>
           </div>
-          <button onClick={() => { navigate("/planes-lectura"); window.scrollTo(0, 0); }}
-            className="flex items-center gap-1 bg-ndfm-gold/10 hover:bg-ndfm-gold/20 text-ndfm-gold font-sans font-bold text-[11px] lg:text-[12px] px-4 lg:px-5 py-2 lg:py-2.5 rounded-full border border-ndfm-gold/30 transition-all">
-            Ver Todos <ChevronRight size={14} />
+          <button onClick={go} className="font-sans text-[11px] font-bold text-ndfm-gold hover:text-ndfm-gold-light flex items-center gap-1">
+            Ver todos <ChevronRight size={14} />
           </button>
         </div>
-        
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 lg:gap-5">
+
+        <div className="grid grid-cols-2 gap-3 relative z-10">
           {FEATURED_PLANS.map((plan, i) => (
             <button
               key={i}
-              onClick={() => { navigate("/planes-lectura"); window.scrollTo(0, 0); }}
-              className="relative h-[160px] lg:h-[240px] rounded-2xl overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all text-left"
+              onClick={go}
+              className="relative h-[70px] md:h-[100px] lg:h-[120px] rounded-xl overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all text-left"
             >
-              <img src={plan.img} alt={plan.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <img src={plan.img} alt={plan.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/50 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-4">
-                <div className="flex items-center gap-2 mb-2">
+              <div className="absolute bottom-0 left-0 right-0 p-3">
+                <div className="flex items-center gap-2 mb-1">
                   <span className="bg-ndfm-gold/20 text-ndfm-gold font-sans text-[8px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">{plan.cat}</span>
                 </div>
-                <h3 className="font-serif font-bold text-white text-[14px] lg:text-[16px] leading-tight mb-2">{plan.title}</h3>
-                <div className="flex items-center gap-3 font-sans text-[10px] text-white/50">
-                  <span className="flex items-center gap-1"><Clock size={10} /> {plan.days} días</span>
-                  <span className="flex items-center gap-1"><Trophy size={10} className="text-ndfm-gold" /> {plan.pts} pts</span>
+                <h4 className="font-serif font-bold text-white text-[12px] leading-tight line-clamp-2 group-hover:text-ndfm-gold transition-colors">{plan.title}</h4>
+                <div className="hidden md:flex items-center gap-3 font-sans text-[9px] text-white/50 mt-1">
+                  <span className="flex items-center gap-1"><Clock size={9} /> {plan.days} días</span>
+                  <span className="flex items-center gap-1"><Trophy size={9} className="text-ndfm-gold" /> {plan.pts} pts</span>
                 </div>
               </div>
             </button>
