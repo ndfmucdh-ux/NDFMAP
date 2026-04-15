@@ -22,8 +22,8 @@ export default function SermonsTile() {
   const go = () => { navigate("/blog-predicaciones"); window.scrollTo({ top: 0 }); };
 
   return (
-    <section className="py-4 lg:py-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
-      <div className="bg-gradient-to-br from-ndfm-deeper to-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-[2rem] p-6 md:p-8 shadow-xl overflow-hidden relative">
+    <section className="py-3 lg:py-8 px-4 lg:px-20 max-w-[1200px] mx-auto">
+      <div className="bg-gradient-to-br from-ndfm-deeper to-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl lg:rounded-[2rem] p-4 md:p-8 shadow-xl overflow-hidden relative">
         <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-ndfm-gold/8 rounded-full blur-3xl pointer-events-none" />
         
         <div className="flex items-center justify-between mb-5 relative z-10">
@@ -45,7 +45,7 @@ export default function SermonsTile() {
           {sermons.map(s => (
             <div key={s.id} onClick={go}
               className="bg-black/30 border border-white/8 hover:border-ndfm-gold/30 rounded-xl overflow-hidden cursor-pointer transition-all group">
-              <div className="relative h-[80px] md:h-[100px]">
+              <div className="relative h-[70px] md:h-[100px]">
                 <img src={s.thumbnail} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                   <div className="w-8 h-8 rounded-full bg-ndfm-gold/90 flex items-center justify-center">

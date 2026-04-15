@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronRight, ChevronDown, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle } from "lucide-react";
 
@@ -66,102 +66,76 @@ const TILES = [
 
 function TileItem({ tile, isOpen, onToggle, onNavigate }) {
   const hasItems = tile.items && tile.items.length > 0;
-  const contentRef = useRef(null);
-  const [height, setHeight] = useState(0);
   const TileIcon = tile.icon;
-
-  useEffect(() => {
-    if (contentRef.current) {
-      setHeight(isOpen ? contentRef.current.scrollHeight : 0);
-    }
-  }, [isOpen]);
 
   return (
     <div>
-      {/* Main pill tile with background image + gold border */}
       <button
         onClick={() => hasItems ? onToggle() : onNavigate(tile.href)}
-        className="w-full relative overflow-hidden rounded-full h-[60px] lg:h-[56px] group active:scale-[0.98]"
+        className="w-full relative overflow-hidden rounded-2xl h-[64px] lg:h-[56px] active:scale-[0.98]"
         style={{
           WebkitTapHighlightColor: 'transparent',
-          transition: 'transform 0.12s ease',
+          transition: 'transform 0.1s ease',
           border: '1px solid rgba(209,171,92,0.25)',
         }}
       >
-        {/* Background image */}
         <img
           src={tile.image}
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
-          style={{
-            filter: 'brightness(0.3)',
-            transition: 'filter 0.3s ease, transform 0.5s ease',
-          }}
+          style={{ filter: 'brightness(0.28)' }}
           loading="lazy"
         />
-        {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-black/10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
 
-        {/* Content — icon LEFT of label */}
-        <div className="relative z-10 flex items-center h-full px-5 gap-3">
-          {/* Icon on the left with subtle gold glow */}
+        <div className="relative z-10 flex items-center h-full px-5 gap-3.5">
           {TileIcon && (
-            <div className="relative shrink-0">
-              <div className="absolute inset-0 rounded-full" style={{
-                background: 'radial-gradient(circle, rgba(209,171,92,0.25) 0%, transparent 70%)',
-                transform: 'scale(2)',
-                animation: 'pulse 3s ease-in-out infinite',
-              }} />
-              <TileIcon size={18} className="relative text-ndfm-gold drop-shadow-sm" strokeWidth={1.8} />
+            <div className="w-8 h-8 rounded-xl bg-ndfm-gold/15 flex items-center justify-center shrink-0">
+              <TileIcon size={17} className="text-ndfm-gold" strokeWidth={1.8} />
             </div>
           )}
 
-          <span className="font-sans font-semibold text-white text-[15px] tracking-wide flex-1 text-left drop-shadow-sm">
+          <span className="font-sans font-semibold text-white text-[15px] tracking-wide flex-1 text-left">
             {tile.label}
           </span>
 
           {hasItems ? (
             <ChevronDown
-              size={14}
+              size={16}
               className="text-white/40 shrink-0"
               style={{
-                transition: 'transform 0.3s cubic-bezier(0.4,0,0.2,1), color 0.2s',
+                transition: 'transform 0.25s ease',
                 transform: isOpen ? 'rotate(180deg)' : 'rotate(0)',
-                color: isOpen ? 'rgba(209,171,92,0.7)' : undefined,
               }}
             />
           ) : (
-            <ChevronRight size={14} className="text-white/25 shrink-0" />
+            <ChevronRight size={16} className="text-white/25 shrink-0" />
           )}
         </div>
       </button>
 
-      {/* Animated dropdown — clean, premium list */}
+      {/* Dropdown — simple max-height animation, no JS height calc */}
       {hasItems && (
         <div
-          ref={contentRef}
           className="overflow-hidden"
           style={{
-            height,
+            maxHeight: isOpen ? `${tile.items.length * 48 + 24}px` : '0px',
             opacity: isOpen ? 1 : 0,
-            transition: 'height 0.32s cubic-bezier(0.4,0,0.2,1), opacity 0.25s ease',
+            transition: 'max-height 0.3s ease, opacity 0.2s ease',
           }}
         >
-          <div className="mx-5 mt-1 mb-2 rounded-2xl bg-[rgba(25,23,20,0.85)] backdrop-blur-xl border border-white/[0.06] overflow-hidden shadow-xl">
+          <div className="mx-4 mt-1.5 mb-1 rounded-2xl bg-[rgba(22,20,18,0.92)] backdrop-blur-md border border-white/[0.06] overflow-hidden">
             {tile.items.map((sub, i) => (
               <button
                 key={sub.href}
                 onClick={() => onNavigate(sub.href)}
-                className="w-full flex items-center justify-between px-5 py-3 hover:bg-white/[0.04] active:bg-white/[0.07]"
+                className="w-full flex items-center justify-between px-5 py-3 active:bg-white/[0.06]"
                 style={{
                   WebkitTapHighlightColor: 'transparent',
                   borderBottom: i < tile.items.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none',
-                  opacity: isOpen ? 1 : 0,
-                  transform: isOpen ? 'translateY(0)' : 'translateY(-6px)',
-                  transition: `opacity 0.25s ease ${i * 35}ms, transform 0.25s ease ${i * 35}ms, background 0.15s`,
                 }}
               >
-                <span className="font-sans text-[13px] text-white/70 font-medium tracking-wide">{sub.label}</span>
+                <span className="font-sans text-[13px] text-white/65 font-medium">{sub.label}</span>
                 <ChevronRight size={13} className="text-ndfm-gold/40 shrink-0" />
               </button>
             ))}

@@ -66,13 +66,7 @@
   transform: translateY(0);
 }
 
-/* iOS-native page transition wrapper */
-.page-transition-wrapper {
-  /* Do NOT use transform or will-change here permanently — 
-     it creates a new stacking context that breaks position:fixed 
-     for children (tab bar, modals, nav). Only applied transiently 
-     during animation via JS. */
-}
+/* No page transition wrapper needed — removed to fix iOS back-swipe flash */
 
 /* Light Theme Overrides - Safely targeting non-image text */
 html.light body { background-color: #FAF5EB; color: #2E2A25; }

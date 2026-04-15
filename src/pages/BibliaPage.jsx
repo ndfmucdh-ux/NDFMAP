@@ -14,6 +14,7 @@ import { base44 } from "@/api/base44Client";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import FavoriteVersesPanel from "../components/FavoriteVersesPanel";
+import OfflineDownload, { getOfflineChapter } from "../components/bible/OfflineDownload";
 
 const VERSIONS = [
   { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
@@ -220,13 +221,19 @@ export default function BibliaPage() {
     const fetchChapter = async () => {
       setLoading(true);
       try {
+        // Try offline first
+        const offlineData = getOfflineChapter(version, book.id, chapter);
+        if (offlineData) {
+          setVerses(offlineData);
+          setLoading(false);
+          return;
+        }
+
         const response = await fetch(`https://bolls.life/get-text/${version}/${book.id}/${chapter}/`);
         if (response.ok) {
           const data = await response.json();
           const cleanedData = data.map(v => {
-            // Remove heading tags (h1-h6) and their content first, then strip remaining HTML tags
             let txt = v.text.replace(/<h[1-6][^>]*>.*?<\/h[1-6]>/gi, '').replace(/<[^>]+>/g, '').trim();
-            // Remove leading verse number if it matches the verse field
             const verseStr = String(v.verse);
             if (txt.startsWith(verseStr + ' ') || txt.startsWith(verseStr + '\u00a0')) {
               txt = txt.slice(verseStr.length).trim();
@@ -453,6 +460,9 @@ export default function BibliaPage() {
               </div>
               </>
             )}
+
+            {/* Offline Download */}
+            <OfflineDownload version={version} isDark={isDark} bgCard={bgCard} />
 
             {/* Verse of the Day */}
             <VerseOfTheDay isDark={isDark} bgCard={bgCard} />

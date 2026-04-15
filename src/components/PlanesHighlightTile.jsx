@@ -12,25 +12,25 @@ export default function PlanesHighlightTile() {
   const navigate = useNavigate();
 
   return (
-    <section className="py-8 lg:py-14 px-4 lg:px-20">
+    <section className="py-4 lg:py-14 px-4 lg:px-20">
       <div className="max-w-[1200px] mx-auto">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-between mb-4 lg:mb-6">
           <div>
-            <span className="font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase block mb-1">CRECIMIENTO ESPIRITUAL</span>
-            <h2 className="font-serif font-black text-white text-[28px] lg:text-[36px] leading-tight">Planes de Lectura</h2>
+            <span className="font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase block mb-0.5">CRECIMIENTO ESPIRITUAL</span>
+            <h2 className="font-serif font-black text-white text-[22px] lg:text-[36px] leading-tight">Planes de Lectura</h2>
           </div>
           <button onClick={() => { navigate("/planes-lectura"); window.scrollTo(0, 0); }}
-            className="flex items-center gap-1 bg-ndfm-gold/10 hover:bg-ndfm-gold/20 text-ndfm-gold font-sans font-bold text-[12px] px-5 py-2.5 rounded-full border border-ndfm-gold/30 transition-all">
+            className="flex items-center gap-1 bg-ndfm-gold/10 hover:bg-ndfm-gold/20 text-ndfm-gold font-sans font-bold text-[11px] lg:text-[12px] px-4 lg:px-5 py-2 lg:py-2.5 rounded-full border border-ndfm-gold/30 transition-all">
             Ver Todos <ChevronRight size={14} />
           </button>
         </div>
         
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 lg:gap-5">
           {FEATURED_PLANS.map((plan, i) => (
             <button
               key={i}
               onClick={() => { navigate("/planes-lectura"); window.scrollTo(0, 0); }}
-              className="relative h-[200px] lg:h-[240px] rounded-2xl overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all text-left"
+              className="relative h-[160px] lg:h-[240px] rounded-2xl overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all text-left"
             >
               <img src={plan.img} alt={plan.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/50 to-transparent" />

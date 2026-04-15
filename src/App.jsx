@@ -2,8 +2,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
-import { useRef, useEffect, useState, useCallback } from 'react';
-// iOS-native page transitions
+import { useState } from 'react';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -72,47 +71,11 @@ import SermonAssistant from './pages/SermonAssistant';
 import EquipoMinisterial from './pages/EquipoMinisterial';
 import DirectorioTalentos from './pages/DirectorioTalentos';
 
-function PageTransition({ children }) {
-  const location = useLocation();
-  const prevPathRef = useRef(location.pathname);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    // Skip animation on first mount
-    if (prevPathRef.current === location.pathname) return;
-    prevPathRef.current = location.pathname;
-
-    // Instant content swap with a subtle, non-blocking fade-in
-    // This avoids the "flash to blank" that makes back-swipe feel like a reload
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(4px)';
-
-    // Use requestAnimationFrame for GPU-composited, jank-free transition
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        el.style.transition = 'opacity 0.18s ease-out, transform 0.18s ease-out';
-        el.style.opacity = '1';
-        el.style.transform = 'translateY(0)';
-      });
-    });
-
-    // Cleanup transition property after animation completes
-    const cleanup = setTimeout(() => {
-      if (el) el.style.transition = '';
-    }, 200);
-
-    return () => clearTimeout(cleanup);
-  }, [location.pathname]);
-
-  return (
-    <div ref={ref} className="page-transition-wrapper">
-      {children}
-    </div>
-  );
-}
+/* No PageTransition wrapper — React Router handles instant content swap.
+   Adding fade/transform causes the "flash" on iOS back-swipe because the 
+   browser's native gesture already animates the snapshot, then React re-renders 
+   with opacity:0 creating a double-flash. The cleanest iOS-native feel is 
+   zero artificial transition on route change. */
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -140,7 +103,6 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
       <div className="w-full min-h-screen bg-ndfm-dark">
-        <PageTransition>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/calendario" element={<CalendarioEventos />} />
@@ -206,7 +168,6 @@ const AuthenticatedApp = () => {
       <Route path="/directorio-talentos" element={<DirectorioTalentos />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
-        </PageTransition>
       </div>
   );
 };
