@@ -3,7 +3,10 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
-import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X, Share2, Sun, Moon } from "lucide-react";
+import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X, Share2, Sun, Moon, ArrowLeftRight } from "lucide-react";
+import VerseOfTheDay from "../components/bible/VerseOfTheDay";
+import PersonalReadingPlan from "../components/bible/PersonalReadingPlan";
+import VersionCompare from "../components/bible/VersionCompare";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useNavigate } from "react-router-dom";
 import EditableHeader from "../components/EditableHeader";
@@ -71,6 +74,9 @@ export default function BibliaPage() {
   
   // Note modal state
   const [noteForm, setNoteForm] = useState(null); // { verse: '1', text: '' }
+  
+  // Compare versions state
+  const [compareVerse, setCompareVerse] = useState(null); // { verseNum }
 
   // Multi-verse copy state
   const [showCopyMenu, setShowCopyMenu] = useState(null);
@@ -448,18 +454,17 @@ export default function BibliaPage() {
               </>
             )}
 
-            {/* Action Card */}
-            <div className="bg-gradient-to-br from-ndfm-dark to-[#1A1714] rounded-3xl p-6 shadow-xl text-center relative overflow-hidden">
-              <div className="absolute -right-4 -top-4 w-24 h-24 bg-ndfm-gold/20 rounded-full blur-2xl" />
-              <Star className="text-ndfm-gold mx-auto mb-3" size={28} />
-              <h3 className="font-serif font-bold text-white text-[18px] mb-2">Versículo del Día</h3>
-              <p className="font-serif italic text-white/70 text-[14px] leading-relaxed mb-4">"Lámpara es a mis pies tu palabra, Y lumbrera a mi camino."</p>
-              <p className="font-sans font-bold text-ndfm-gold text-[11px] uppercase tracking-wider mb-5">Salmos 119:105</p>
-              
-              <button onClick={() => navigate("/notas")} className="w-full flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark px-4 py-3 rounded-xl font-sans font-bold text-[13px] hover:bg-ndfm-gold-light transition-colors">
-                Ir a Cuaderno de Notas <ArrowRight size={14} />
-              </button>
-            </div>
+            {/* Verse of the Day */}
+            <VerseOfTheDay isDark={isDark} bgCard={bgCard} />
+
+            {/* Personal Reading Plan */}
+            <PersonalReadingPlan
+              isDark={isDark}
+              bgCard={bgCard}
+              bgInput={bgInput}
+              BOOKS={BOOKS}
+              onNavigate={(bk, ch) => { setBook(bk); setChapter(ch); setActiveSidebarTab("read"); }}
+            />
           </div>
 
           {/* Main Reading Area */}
@@ -563,7 +568,11 @@ export default function BibliaPage() {
                           </button>
                           
                           <button onClick={() => setNoteForm(noteForm?.verse === v.verse ? null : {verse: v.verse, text: ''})} className={`p-2 rounded-full transition-colors text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold ${noteForm?.verse === v.verse ? 'bg-ndfm-gold/20 text-ndfm-gold' : ''}`} title="Añadir nota">
-                            <MessageSquare size={16} />
+                             <MessageSquare size={16} />
+                          </button>
+
+                          <button onClick={() => setCompareVerse({ verseNum: v.verse })} className="p-2 rounded-full transition-colors text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold" title="Comparar versiones">
+                            <ArrowLeftRight size={16} />
                           </button>
 
                           <div className="relative">
@@ -665,6 +674,16 @@ export default function BibliaPage() {
 
         </div>
       </div>
+
+      {compareVerse && (
+        <VersionCompare
+          bookId={book.id}
+          chapter={chapter}
+          verseNum={compareVerse.verseNum}
+          bookName={book.name}
+          onClose={() => setCompareVerse(null)}
+        />
+      )}
 
       {qrData && (
         <div className="fixed inset-0 z-[200] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setQrData(null)}>

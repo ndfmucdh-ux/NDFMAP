@@ -3,7 +3,8 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { Link } from "react-router-dom";
-import { Home, Heart, Star, Users, Video, MessageCircle, ArrowRight, X, Save, Upload, Plus, Trash2 } from "lucide-react";
+import { Home, Heart, Star, Users, Video, MessageCircle, ArrowRight, X, Save, Upload, Plus, Trash2, Calendar } from "lucide-react";
+import EventosMiniSection from "../components/comunidad/EventosMiniSection";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import LongPressWrapper from "../components/LongPressWrapper";
@@ -92,7 +93,18 @@ export default function ComunidadHub() {
         )}
       </div>
 
-      <div className="py-12 lg:py-20 px-4 lg:px-20 relative z-20 -mt-6 lg:-mt-10">
+      {/* Eventos Section */}
+      <div className="py-8 lg:py-12 px-4 lg:px-20 relative z-20 -mt-6 lg:-mt-10">
+        <div className="max-w-[1200px] mx-auto">
+          <div className="flex items-center gap-2 mb-6">
+            <Calendar size={16} className="text-ndfm-gold" />
+            <span className="font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase">EVENTOS DE LA COMUNIDAD</span>
+          </div>
+          <EventosMiniSection />
+        </div>
+      </div>
+
+      <div className="py-8 lg:py-12 px-4 lg:px-20">
         <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {sections.map((s, i) => {
             const Icon = ICON_MAP[s.icon] || Star;

@@ -2,8 +2,9 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect, useRef } from "react";
-import { Play, Clock, Search, X, Plus, Trash2, QrCode, Edit, BellRing, Link as LinkIcon } from "lucide-react";
+import { Play, Clock, Search, X, Plus, Trash2, QrCode, Edit, BellRing, Link as LinkIcon, Wand2 } from "lucide-react";
 import MiniCalendarPicker from "../components/MiniCalendarPicker";
+import SermonAiAssistant from "../components/sermon/SermonAiAssistant";
 import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -24,6 +25,7 @@ export default function BlogPredicaciones() {
   const [formData, setFormData] = useState({ title: "", speaker: "", series: "", date: "", duration: "", category: "Identidad", thumbnail: "", video_url: "", featured: false });
   const [saving, setSaving] = useState(false);
   const [qrData, setQrData] = useState(null);
+  const [showAiAssistant, setShowAiAssistant] = useState(false);
 
   const loadData = async () => {
     try {
@@ -129,9 +131,14 @@ export default function BlogPredicaciones() {
                 <BellRing size={14} /> Notificarme Nuevos Mensajes
               </button>
               {isAdmin && (
-                <button onClick={() => setShowForm(true)} className="flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all w-full sm:w-auto">
-                  <Plus size={14} /> Añadir Mensaje
-                </button>
+                <>
+                  <button onClick={() => setShowAiAssistant(true)} className="flex items-center justify-center gap-2 bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/30 text-purple-300 font-sans font-bold text-[13px] px-6 py-2.5 rounded-full transition-all w-full sm:w-auto">
+                    <Wand2 size={14} /> Asistente IA
+                  </button>
+                  <button onClick={() => setShowForm(true)} className="flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all w-full sm:w-auto">
+                    <Plus size={14} /> Añadir Mensaje
+                  </button>
+                </>
               )}
             </div>
         </div>
@@ -386,6 +393,8 @@ export default function BlogPredicaciones() {
           </div>
         </div>
       )}
+
+      {showAiAssistant && <SermonAiAssistant onClose={() => setShowAiAssistant(false)} />}
 
       <Footer />
     </div>
