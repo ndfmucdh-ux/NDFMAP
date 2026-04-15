@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Calendar, ChevronRight, Clock, MapPin } from "lucide-react";
@@ -9,103 +9,140 @@ const ES_MONTHS = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","
 export default function EventsTile() {
   const navigate = useNavigate();
   const [events, setEvents] = useState([]);
+  const [paused, setPaused] = useState(false);
+  const sectionRef = useRef(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     base44.entities.Evento.list("-date", 20).then(data => {
       const sorted = data.filter(e => e.date).sort((a, b) => {
         try { return compareAsc(parseISO(a.date), parseISO(b.date)); } catch { return 0; }
       });
-      setEvents(sorted.slice(0, 6));
+      setEvents(sorted.slice(0, 8));
     }).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([e]) => { if (e.isIntersecting) setVisible(true); }, { threshold: 0.1 });
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
   }, []);
 
   const go = () => { navigate("/calendario"); window.scrollTo({ top: 0 }); };
 
-  return (
-    <section className="py-4 lg:py-6 px-4 lg:px-20 max-w-[1200px] mx-auto">
-      <div className="flex items-center justify-between mb-3 px-0.5">
-        <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-full bg-ndfm-gold/15 flex items-center justify-center">
-            <Calendar size={12} className="text-ndfm-gold" />
-          </div>
-          <h3 className="font-sans font-bold text-white text-[13px]">Próximos Eventos</h3>
-        </div>
-        <button onClick={go} className="font-sans text-[10px] font-bold text-ndfm-gold hover:text-ndfm-gold-light flex items-center gap-0.5">
-          Ver todos <ChevronRight size={12} />
-        </button>
-      </div>
+  const count = events.length;
+  const mobileShift = count * (220 + 12);
+  const desktopShift = count * (280 + 16);
 
-      {events.length === 0 ? (
+  if (events.length === 0) {
+    return (
+      <section className="py-4 lg:py-6 px-4 lg:px-20 max-w-[1200px] mx-auto">
+        <div className="flex items-center justify-between mb-3 px-0.5">
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 rounded-full bg-ndfm-gold/15 flex items-center justify-center">
+              <Calendar size={12} className="text-ndfm-gold" />
+            </div>
+            <h3 className="font-sans font-bold text-white text-[13px]">Próximos Eventos</h3>
+          </div>
+          <button onClick={go} className="font-sans text-[10px] font-bold text-ndfm-gold hover:text-ndfm-gold-light flex items-center gap-0.5">
+            Ver todos <ChevronRight size={12} />
+          </button>
+        </div>
         <div className="text-center py-6 bg-white/[0.03] rounded-2xl border border-white/[0.06]">
           <Calendar size={20} className="text-white/15 mx-auto mb-1.5" />
           <p className="font-sans text-[11px] text-white/30">Sin eventos próximos</p>
         </div>
-      ) : (
-        <div className="flex gap-2.5 overflow-x-auto pb-2 -mx-4 px-4 snap-x snap-mandatory scrollbar-hide" style={{ WebkitOverflowScrolling: 'touch' }}>
-          {events.map(ev => {
+      </section>
+    );
+  }
+
+  return (
+    <section ref={sectionRef} className="py-6 lg:py-12 bg-ndfm-dark overflow-hidden">
+      <div className="max-w-[1200px] mx-auto px-4 lg:px-20">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 rounded-full bg-ndfm-gold/15 flex items-center justify-center">
+              <Calendar size={12} className="text-ndfm-gold" />
+            </div>
+            <h3 className="font-sans font-bold text-white text-[13px]">Próximos Eventos</h3>
+          </div>
+          <button onClick={go} className="font-sans text-[10px] font-bold text-ndfm-gold hover:text-ndfm-gold-light flex items-center gap-0.5">
+            Ver todos <ChevronRight size={12} />
+          </button>
+        </div>
+      </div>
+
+      <div
+        className={`relative w-full overflow-hidden ${visible ? "opacity-100" : "opacity-0"} transition-opacity duration-1000`}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onTouchStart={() => setPaused(true)}
+        onTouchEnd={() => setPaused(false)}
+      >
+        <div
+          className="flex gap-3 md:gap-4 py-2 px-4 events-track"
+          style={{ animationPlayState: paused ? "paused" : "running" }}
+        >
+          {[...events, ...events, ...events].map((ev, i) => {
             let day = "—", month = "";
             try { const d = parseISO(ev.date); day = d.getDate(); month = ES_MONTHS[d.getMonth()]; } catch {}
             return (
               <div
-                key={ev.id}
+                key={i}
                 onClick={go}
-                className="shrink-0 w-[140px] snap-start cursor-pointer group"
+                className="w-[220px] md:w-[280px] shrink-0 bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl overflow-hidden cursor-pointer hover:border-[rgba(209,171,92,0.4)] transition-colors"
               >
-                <div className="relative h-[100px] rounded-2xl overflow-hidden border border-white/[0.08] group-hover:border-ndfm-gold/30"
-                  style={{ transition: 'border-color 0.25s' }}>
+                <div className="relative h-[90px] md:h-[110px]">
                   <img
                     src={ev.image_url || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80"}
-                    alt="" className="absolute inset-0 w-full h-full object-cover"
-                    style={{ transition: 'transform 0.4s ease' }}
+                    alt="" className="w-full h-full object-cover"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-
-                  {/* Date badge */}
-                  <div className="absolute top-1.5 left-1.5 bg-white/90 backdrop-blur-sm rounded-lg px-1.5 py-0.5 text-center min-w-[28px] shadow-sm">
-                    <span className="block font-sans font-black text-ndfm-dark text-[13px] leading-none">{day}</span>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  <div className="absolute top-2 left-2 bg-white/90 backdrop-blur-sm rounded-lg px-1.5 py-0.5 text-center min-w-[30px] shadow-sm">
+                    <span className="block font-sans font-black text-ndfm-dark text-[14px] leading-none">{day}</span>
                     <span className="font-sans text-[7px] font-bold text-ndfm-gold-deep uppercase leading-tight">{month}</span>
                   </div>
-
-                  {/* Title overlay */}
-                  <div className="absolute bottom-0 left-0 right-0 p-2">
-                    <h4 className="font-sans font-bold text-white text-[10.5px] leading-tight line-clamp-2">{ev.title}</h4>
+                  <div className="absolute bottom-0 left-0 right-0 p-2.5">
+                    <h4 className="font-sans font-bold text-white text-[12px] leading-tight line-clamp-2">{ev.title}</h4>
                   </div>
                 </div>
-
-                {/* Meta below card */}
-                <div className="mt-1.5 px-0.5 space-y-0.5">
+                <div className="px-3 py-2 space-y-0.5">
                   {ev.time && (
-                    <span className="flex items-center gap-1 font-sans text-[9px] text-white/40">
-                      <Clock size={8} className="shrink-0" />{ev.time}
+                    <span className="flex items-center gap-1 font-sans text-[10px] text-white/50">
+                      <Clock size={9} className="shrink-0" />{ev.time}
                     </span>
                   )}
                   {ev.location && (
-                    <span className="flex items-center gap-1 font-sans text-[9px] text-white/30 truncate">
-                      <MapPin size={8} className="shrink-0" />{ev.location}
+                    <span className="flex items-center gap-1 font-sans text-[10px] text-white/35 truncate">
+                      <MapPin size={9} className="shrink-0" />{ev.location}
                     </span>
                   )}
                 </div>
               </div>
             );
           })}
-
-          {/* See all card */}
-          <div
-            onClick={go}
-            className="shrink-0 w-[100px] snap-start flex flex-col items-center justify-center h-[100px] rounded-2xl border border-dashed border-ndfm-gold/20 hover:border-ndfm-gold/40 cursor-pointer bg-white/[0.02] hover:bg-white/[0.04]"
-            style={{ transition: 'border-color 0.2s, background 0.2s' }}
-          >
-            <ChevronRight size={20} className="text-ndfm-gold/50 mb-1" />
-            <span className="font-sans text-[10px] font-bold text-ndfm-gold/60">Ver todos</span>
-          </div>
         </div>
-      )}
+      </div>
 
-      <style>{`
-        .scrollbar-hide::-webkit-scrollbar { display: none; }
-        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-      `}</style>
+      <style dangerouslySetInnerHTML={{ __html: `
+        @keyframes scrollEvents {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-${mobileShift}px); }
+        }
+        @keyframes scrollEventsDesktop {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-${desktopShift}px); }
+        }
+        .events-track {
+          animation: scrollEvents 25s linear infinite;
+        }
+        @media (min-width: 768px) {
+          .events-track {
+            animation: scrollEventsDesktop 35s linear infinite;
+          }
+        }
+      ` }} />
     </section>
   );
 }

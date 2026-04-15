@@ -30,16 +30,15 @@ export default function TestimonialsSection() {
   }, []);
 
   const count = testimonios.length;
-  // Card width + gap: mobile 300+24, desktop 400+24
-  const mobileShift = count * (300 + 24);
-  const desktopShift = count * (400 + 24);
+  const mobileShift = count * (220 + 12);
+  const desktopShift = count * (280 + 16);
 
   return (
-    <section ref={ref} className="py-20 bg-ndfm-dark overflow-hidden">
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-20">
-        <div className="text-center mb-12">
-          <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-3">TESTIMONIOS</span>
-          <h2 className="font-serif font-bold text-white" style={{ fontSize: "clamp(28px,4vw,44px)" }}>Lo que El Padre Está Manifestando</h2>
+    <section ref={ref} className="py-8 lg:py-16 bg-ndfm-dark overflow-hidden">
+      <div className="max-w-[1200px] mx-auto px-4 lg:px-20">
+        <div className="text-center mb-6 lg:mb-10">
+          <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-2">TESTIMONIOS</span>
+          <h2 className="font-serif font-bold text-white text-[24px] lg:text-[36px]">Lo que El Padre Está Manifestando</h2>
         </div>
       </div>
 
@@ -47,23 +46,25 @@ export default function TestimonialsSection() {
         className={`relative w-full overflow-hidden ${visible ? "opacity-100" : "opacity-0"} transition-opacity duration-1000`}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
+        onTouchStart={() => setPaused(true)}
+        onTouchEnd={() => setPaused(false)}
       >
         <div
-          className="flex gap-6 py-4 px-6 testimonials-track"
+          className="flex gap-3 md:gap-4 py-2 px-4 testimonials-track"
           style={{ animationPlayState: paused ? "paused" : "running" }}
         >
           {[...testimonios, ...testimonios, ...testimonios].map((t, i) => (
             <div
               key={i}
-              className="w-[300px] md:w-[400px] shrink-0 bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl p-7 hover:border-[rgba(209,171,92,0.4)] transition-colors"
+              className="w-[220px] md:w-[280px] shrink-0 bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl p-4 md:p-5 hover:border-[rgba(209,171,92,0.4)] transition-colors"
             >
-              <div className="flex gap-1 mb-4">
-                {[...Array(5)].map((_, j) => <Star key={j} size={12} className="text-ndfm-gold fill-ndfm-gold" />)}
+              <div className="flex gap-0.5 mb-2">
+                {[...Array(5)].map((_, j) => <Star key={j} size={10} className="text-ndfm-gold fill-ndfm-gold" />)}
               </div>
-              <p className="font-serif text-white/75 text-[15px] leading-relaxed mb-5 italic line-clamp-4">"{t.texto}"</p>
+              <p className="font-serif text-white/75 text-[13px] leading-relaxed mb-3 italic line-clamp-3">"{t.texto}"</p>
               <div>
-                <p className="font-sans font-bold text-ndfm-gold text-[13px]">{t.nombre}</p>
-                <p className="font-sans text-white/35 text-[11px] uppercase tracking-wider mt-0.5">{t.categoria}</p>
+                <p className="font-sans font-bold text-ndfm-gold text-[12px]">{t.nombre}</p>
+                <p className="font-sans text-white/35 text-[9px] uppercase tracking-wider mt-0.5">{t.categoria}</p>
               </div>
             </div>
           ))}
@@ -80,11 +81,11 @@ export default function TestimonialsSection() {
           100% { transform: translateX(-${desktopShift}px); }
         }
         .testimonials-track {
-          animation: scrollTestimonials 30s linear infinite;
+          animation: scrollTestimonials 25s linear infinite;
         }
         @media (min-width: 768px) {
           .testimonials-track {
-            animation: scrollTestimonialsDesktop 40s linear infinite;
+            animation: scrollTestimonialsDesktop 35s linear infinite;
           }
         }
       ` }} />

@@ -72,7 +72,7 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
     <div>
       <button
         onClick={() => hasItems ? onToggle() : onNavigate(tile.href)}
-        className="w-full relative overflow-hidden rounded-full h-[64px] lg:h-[56px] active:scale-[0.98]"
+        className="w-full relative overflow-hidden rounded-full h-[100px] lg:h-[80px] active:scale-[0.98]"
         style={{
           WebkitTapHighlightColor: 'transparent',
           transition: 'transform 0.1s ease',
@@ -90,12 +90,12 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
 
         <div className="relative z-10 flex items-center h-full px-5 gap-3.5">
           {TileIcon && (
-            <div className="w-8 h-8 rounded-xl bg-ndfm-gold/15 flex items-center justify-center shrink-0">
-              <TileIcon size={17} className="text-ndfm-gold" strokeWidth={1.8} />
+            <div className="w-10 h-10 rounded-xl bg-ndfm-gold/15 flex items-center justify-center shrink-0">
+              <TileIcon size={20} className="text-ndfm-gold" strokeWidth={1.8} />
             </div>
           )}
 
-          <span className="font-sans font-semibold text-white text-[15px] tracking-wide flex-1 text-left">
+          <span className="font-sans font-semibold text-white text-[17px] tracking-wide flex-1 text-left">
             {tile.label}
           </span>
 
@@ -159,7 +159,7 @@ export default function HomeNavigationTiles() {
   return (
     <section className="py-5 px-4 lg:px-20 max-w-[1200px] mx-auto">
       <p className="font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-3 px-1">ACCESO RÁPIDO</p>
-      <div className="space-y-2.5">
+      <div className="space-y-3">
         {TILES.map(tile => (
           <TileItem
             key={tile.href}
