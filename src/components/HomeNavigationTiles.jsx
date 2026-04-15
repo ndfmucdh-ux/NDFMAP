@@ -114,32 +114,23 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
         </div>
       </button>
 
-      {/* Dropdown — simple max-height animation, no JS height calc */}
-      {hasItems && (
-        <div
-          className="overflow-hidden"
-          style={{
-            maxHeight: isOpen ? `${tile.items.length * 48 + 24}px` : '0px',
-            opacity: isOpen ? 1 : 0,
-            transition: 'max-height 0.3s ease, opacity 0.2s ease',
-          }}
-        >
-          <div className="mx-4 mt-1.5 mb-1 rounded-2xl bg-[rgba(22,20,18,0.92)] backdrop-blur-md border border-white/[0.06] overflow-hidden">
-            {tile.items.map((sub, i) => (
-              <button
-                key={sub.href}
-                onClick={() => onNavigate(sub.href)}
-                className="w-full flex items-center justify-between px-5 py-3 active:bg-white/[0.06]"
-                style={{
-                  WebkitTapHighlightColor: 'transparent',
-                  borderBottom: i < tile.items.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none',
-                }}
-              >
-                <span className="font-sans text-[13px] text-white/65 font-medium">{sub.label}</span>
-                <ChevronRight size={13} className="text-ndfm-gold/40 shrink-0" />
-              </button>
-            ))}
-          </div>
+      {/* Dropdown — instant open/close, no transition lag */}
+      {hasItems && isOpen && (
+        <div className="mx-4 mt-1.5 mb-1 rounded-2xl bg-[rgba(22,20,18,0.92)] backdrop-blur-md border border-white/[0.06] overflow-hidden">
+          {tile.items.map((sub, i) => (
+            <button
+              key={sub.href}
+              onClick={() => onNavigate(sub.href)}
+              className="w-full flex items-center justify-between px-5 py-3 active:bg-white/[0.06]"
+              style={{
+                WebkitTapHighlightColor: 'transparent',
+                borderBottom: i < tile.items.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none',
+              }}
+            >
+              <span className="font-sans text-[13px] text-white/65 font-medium">{sub.label}</span>
+              <ChevronRight size={13} className="text-ndfm-gold/40 shrink-0" />
+            </button>
+          ))}
         </div>
       )}
     </div>

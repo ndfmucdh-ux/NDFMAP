@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
 import { Compass, Map, HeartHandshake, Star, ArrowRight } from "lucide-react";
 
 const STEPS = [
@@ -15,10 +14,7 @@ export default function StepsSection() {
   return (
     <section className="py-12 lg:py-20 px-6 lg:px-20 bg-ndfm-dark">
       <div className="max-w-[1200px] mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+        <div
           onClick={() => { navigate("/primeros-pasos-hub"); window.scrollTo({ top: 0 }); }}
           className="relative rounded-[2.5rem] overflow-hidden cursor-pointer group shadow-[0_20px_60px_rgba(0,0,0,0.4)] hover:shadow-[0_20px_60px_rgba(209,171,92,0.15)] transition-all duration-500"
         >
@@ -63,7 +59,7 @@ export default function StepsSection() {
               Explorar Todos los Pasos <ArrowRight size={16} />
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

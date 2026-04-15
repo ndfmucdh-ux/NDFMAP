@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -71,11 +71,14 @@ import SermonAssistant from './pages/SermonAssistant';
 import EquipoMinisterial from './pages/EquipoMinisterial';
 import DirectorioTalentos from './pages/DirectorioTalentos';
 
-/* No PageTransition wrapper — React Router handles instant content swap.
-   Adding fade/transform causes the "flash" on iOS back-swipe because the 
-   browser's native gesture already animates the snapshot, then React re-renders 
-   with opacity:0 creating a double-flash. The cleanest iOS-native feel is 
-   zero artificial transition on route change. */
+/* Scroll to top on every route change — fixes pages showing at bottom */
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -103,6 +106,7 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
       <div className="w-full min-h-screen bg-ndfm-dark">
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/calendario" element={<CalendarioEventos />} />

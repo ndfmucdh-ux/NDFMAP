@@ -50,13 +50,13 @@ export default function HomeSectionWrapper({ id, children, onEditClick, onHide, 
           <div className="absolute top-10 right-3 z-40 bg-[rgba(30,28,25,0.97)] backdrop-blur-xl border border-ndfm-gold/30 rounded-2xl shadow-2xl p-1.5 min-w-[210px]">
             <p className="px-3 py-1.5 font-sans text-[9px] text-white/30 uppercase tracking-wider">{meta.label}</p>
 
-            {/* Edit content — navigate to dedicated page */}
+            {/* Edit content — opens reorder panel instead of navigating away */}
             {meta.editHref && (
               <button
-                onClick={() => { setShowMenu(false); navigate(meta.editHref); window.scrollTo({ top: 0 }); }}
+                onClick={() => { setShowMenu(false); onEditClick?.(); }}
                 className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-white/70 active:text-ndfm-gold active:bg-white/5 hover:text-ndfm-gold hover:bg-white/5 font-sans text-[12px] transition-colors"
               >
-                <ExternalLink size={14} /> Editar contenido
+                <ExternalLink size={14} /> Editar sección
               </button>
             )}
 
