@@ -2,7 +2,7 @@ export default function ScriptureSection() {
   return (
     <section className="py-6 lg:py-12 px-4 lg:px-20">
       <div className="max-w-[700px] mx-auto">
-        <div className="relative bg-gradient-to-br from-ndfm-surface to-[#1A1714] border border-[rgba(209,171,92,0.25)] rounded-[2rem] p-8 md:p-12 text-center shadow-xl overflow-hidden">
+        <div className="relative bg-gradient-to-br from-ndfm-surface to-[#1A1714] border border-[rgba(209,171,92,0.25)] rounded-2xl lg:rounded-[2rem] p-8 md:p-12 text-center shadow-xl overflow-hidden">
           {/* Decorative glow */}
           <div className="absolute -top-12 -right-12 w-40 h-40 bg-ndfm-gold/8 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-12 -left-12 w-40 h-40 bg-ndfm-gold/5 rounded-full blur-3xl pointer-events-none" />

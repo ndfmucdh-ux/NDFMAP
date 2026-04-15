@@ -7,7 +7,7 @@ export default function PrayerConnect() {
 
   return (
     <section className="py-4 lg:py-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
-      <div className="relative rounded-[2rem] overflow-hidden border border-[rgba(209,171,92,0.2)] shadow-xl group">
+      <div className="relative rounded-2xl lg:rounded-[2rem] overflow-hidden border border-[rgba(209,171,92,0.2)] shadow-xl group">
         <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1400&q=80" alt="Prayer" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#171411]/95 via-[#171411]/85 to-[#171411]/50" />
         

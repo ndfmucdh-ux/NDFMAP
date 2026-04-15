@@ -19,7 +19,12 @@ export default function EventsTile() {
       const sorted = data.filter(e => e.date && e.date >= today).sort((a, b) => {
         try { return compareAsc(parseISO(a.date), parseISO(b.date)); } catch { return 0; }
       });
-      setEvents(sorted.slice(0, 8));
+      if (sorted.length > 0) {
+        setEvents(sorted.slice(0, 8));
+      } else if (data.length > 0) {
+        // No future events — show most recent ones as fallback
+        setEvents(data.slice(0, 8));
+      }
     }).catch(() => {});
   }, []);
 
