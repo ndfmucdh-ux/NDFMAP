@@ -11,7 +11,7 @@ import BackButton from "../components/BackButton";
 import StaffCard from "../components/staff/StaffCard";
 import StaffFormModal from "../components/staff/StaffFormModal";
 
-const TEAMS_ORDER = ["Apóstoles", "Pastores", "Líderes de Ministerio", "Equipo de Adoración", "Equipo Administrativo", "Voluntarios Clave"];
+const TEAMS_ORDER = ["Equipo Apostólico", "Pastores", "Líderes de Ministerio", "Equipo de Adoración", "Equipo Administrativo", "Voluntarios Clave"];
 
 export default function EquipoMinisterial() {
   const { user } = useAuth();
@@ -41,7 +41,7 @@ export default function EquipoMinisterial() {
   const grouped = {};
   TEAMS_ORDER.forEach(t => { grouped[t] = []; });
   members.forEach(m => {
-    const t = m.team === "Equipo Apostólico" ? "Apóstoles" : (m.team || "Apóstoles");
+    const t = m.team || "Equipo Apostólico";
     if (!grouped[t]) grouped[t] = [];
     grouped[t].push(m);
   });
