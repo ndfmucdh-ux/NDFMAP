@@ -14,14 +14,14 @@
       "type": "string",
       "title": "Equipo",
       "enum": [
-        "Equipo Apost\u00f3lico",
+        "Ap\u00f3stoles",
         "Pastores",
         "L\u00edderes de Ministerio",
         "Equipo de Adoraci\u00f3n",
         "Equipo Administrativo",
         "Voluntarios Clave"
       ],
-      "default": "Equipo Apost\u00f3lico"
+      "default": "Ap\u00f3stoles"
     },
     "bio": {
       "type": "string",

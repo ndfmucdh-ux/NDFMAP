@@ -36,7 +36,18 @@
     },
     "categoria": {
       "type": "string",
-      "title": "Categor\u00eda"
+      "title": "Categor\u00eda",
+      "enum": [
+        "General",
+        "Fe",
+        "Esperanza",
+        "Liderazgo",
+        "Matrimonios",
+        "J\u00f3venes",
+        "Prop\u00f3sito",
+        "Sanidad",
+        "In House Ministers"
+      ]
     },
     "image_url": {
       "type": "string",

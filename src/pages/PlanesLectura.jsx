@@ -25,6 +25,7 @@ const CAT_COLORS = {
   "Comunidad": { bg: "bg-orange-500/10", text: "text-orange-400", border: "border-orange-500/40", img: "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=700&q=80" },
   "Avivamiento": { bg: "bg-rose-500/10", text: "text-rose-400", border: "border-rose-500/40", img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=700&q=80" },
   "Reino": { bg: "bg-yellow-500/10", text: "text-yellow-400", border: "border-yellow-500/40", img: "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=700&q=80" },
+  "In House Ministers": { bg: "bg-teal-500/10", text: "text-teal-400", border: "border-teal-500/40", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=700&q=80" },
 };
 
 const CATEGORIES = ["Todos", ...Object.keys(CAT_COLORS)];
@@ -108,7 +109,25 @@ export default function PlanesLectura() {
   };
 
   const handleEditPlan = (plan) => {
-    if (typeof plan.id === "string" && plan.id.startsWith("p")) return; // Static plans can't be edited
+    const isStatic = typeof plan.id === "string" && plan.id.startsWith("p");
+    if (isStatic) {
+      // Pre-fill form with static plan data so admin can save it as a new DB plan
+      setAdminForm({
+        title: plan.title,
+        description: plan.description || "",
+        category: plan.category,
+        duration_days: plan.duration_days,
+        difficulty: plan.difficulty,
+        points_reward: plan.points_reward || 100,
+        badge_name: plan.badge_name || "",
+        image_url: plan.image_url || "",
+        content: plan.content || "",
+        featured: plan.featured || false,
+        _replacing_static_id: plan.id
+      });
+      setShowAdmin(true);
+      return;
+    }
     const dbPlan = dbPlans.find(p => p.id === plan.id);
     if (dbPlan) {
       setAdminForm(dbPlan);
@@ -261,10 +280,10 @@ export default function PlanesLectura() {
                       <Star size={10} className="inline mr-1" /> {plan.difficulty}
                     </span>
                   </div>
-                  {isAdmin && isDbPlan && (
+                  {isAdmin && (
                     <div className="absolute top-14 right-4 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                       <button onClick={(e) => { e.stopPropagation(); handleEditPlan(plan); }} className="w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg"><Edit size={13} /></button>
-                      <button onClick={(e) => { e.stopPropagation(); handleDeleteDbPlan(plan.id); }} className="w-8 h-8 bg-red-500/80 rounded-full flex items-center justify-center text-white hover:bg-red-500 shadow-lg"><Trash2 size={13} /></button>
+                      {isDbPlan && <button onClick={(e) => { e.stopPropagation(); handleDeleteDbPlan(plan.id); }} className="w-8 h-8 bg-red-500/80 rounded-full flex items-center justify-center text-white hover:bg-red-500 shadow-lg"><Trash2 size={13} /></button>}
                     </div>
                   )}
                   <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6 z-10">

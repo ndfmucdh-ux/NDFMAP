@@ -11,7 +11,7 @@ import BackButton from "../components/BackButton";
 import StaffCard from "../components/staff/StaffCard";
 import StaffFormModal from "../components/staff/StaffFormModal";
 
-const TEAMS_ORDER = ["Equipo Apostólico", "Pastores", "Líderes de Ministerio", "Equipo de Adoración", "Equipo Administrativo", "Voluntarios Clave"];
+const TEAMS_ORDER = ["Apóstoles", "Pastores", "Líderes de Ministerio", "Equipo de Adoración", "Equipo Administrativo", "Voluntarios Clave"];
 
 export default function EquipoMinisterial() {
   const { user } = useAuth();
@@ -41,7 +41,7 @@ export default function EquipoMinisterial() {
   const grouped = {};
   TEAMS_ORDER.forEach(t => { grouped[t] = []; });
   members.forEach(m => {
-    const t = m.team || "Equipo Apostólico";
+    const t = m.team === "Equipo Apostólico" ? "Apóstoles" : (m.team || "Apóstoles");
     if (!grouped[t]) grouped[t] = [];
     grouped[t].push(m);
   });
@@ -64,8 +64,8 @@ export default function EquipoMinisterial() {
           pageId="equipo_ministerial"
           icon={Users}
           defaultTag="NUESTRO EQUIPO"
-          defaultTitle="Equipo Ministerial"
-          defaultSubtitle="Conoce a las personas que Dios ha levantado para servir en esta casa. Un equipo unido por amor y propósito."
+          defaultTitle="Equipo Apostólico"
+          defaultSubtitle="Conoce a las personas que el Padre ha levantado para servir en esta casa. Un equipo unido por amor y propósito."
           defaultImage="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80"
         />
         {isAdmin && (

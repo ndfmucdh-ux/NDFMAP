@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -83,12 +83,25 @@ function ScrollToTop() {
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
 
-  // Show loading spinner while checking app public settings or auth
-  // Use ndfm-dark bg to prevent white flash on iOS back-swipe
+  // Avoid flashing loader on iOS back-swipe (bfcache restore).
+  // Only show spinner after a short delay so instant restores never flash.
+  const [showSpinner, setShowSpinner] = useState(false);
+  useEffect(() => {
+    if (isLoadingPublicSettings || isLoadingAuth) {
+      const t = setTimeout(() => setShowSpinner(true), 400);
+      return () => clearTimeout(t);
+    }
+    setShowSpinner(false);
+  }, [isLoadingPublicSettings, isLoadingAuth]);
+
   if (isLoadingPublicSettings || isLoadingAuth) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center bg-ndfm-dark">
-        <div className="w-8 h-8 border-4 border-white/10 border-t-ndfm-gold rounded-full animate-spin"></div>
+      <div className="fixed inset-0 bg-ndfm-dark">
+        {showSpinner && (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="w-8 h-8 border-4 border-white/10 border-t-ndfm-gold rounded-full animate-spin" />
+          </div>
+        )}
       </div>
     );
   }

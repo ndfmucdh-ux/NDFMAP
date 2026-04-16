@@ -30,7 +30,7 @@ export default function Devocionales() {
   const [searchQuery, setSearchQuery] = useState("");
   const [catCustomImages, setCatCustomImages] = useState({});
   
-  const CATEGORIES = ["Todos", "General", "Fe", "Esperanza", "Liderazgo", "Matrimonios", "Jóvenes", "Propósito", "Sanidad"];
+  const CATEGORIES = ["Todos", "General", "Fe", "Esperanza", "Liderazgo", "Matrimonios", "Jóvenes", "Propósito", "Sanidad", "In House Ministers"];
 
   const handleEdit = (d) => {
     setExpandedId(null);
@@ -356,6 +356,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
             "Jóvenes": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80",
             "Propósito": "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80",
             Sanidad: "https://images.unsplash.com/photo-1508963493744-76fce69379c0?w=700&q=80",
+            "In House Ministers": "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=700&q=80",
           };
           const CAT_IMAGES = { ...DEFAULT_CAT_IMAGES, ...catCustomImages };
 
