@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { GripVertical, Settings, ExternalLink, EyeOff, ChevronUp, ChevronDown, LayoutGrid } from "lucide-react";
+import { Settings, ExternalLink, EyeOff, ChevronUp, ChevronDown, LayoutGrid, Pencil } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -35,14 +35,30 @@ export default function HomeSectionWrapper({ id, children, onEditClick, onHide, 
 
   return (
     <div className="relative group">
-      {/* Admin gear button */}
-      <button
-        onClick={() => setShowMenu(!showMenu)}
-        className="absolute top-2 right-3 z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white/40 hover:text-ndfm-gold active:text-ndfm-gold font-sans text-[10px] font-bold opacity-60 hover:opacity-100 lg:opacity-40 lg:hover:opacity-100"
-        style={{ WebkitTapHighlightColor: 'transparent', transition: 'opacity 0.2s, color 0.15s' }}
+      {/* Admin floating toolbar — always visible on desktop */}
+      <div
+        className="absolute top-2 right-3 z-20 flex items-center gap-1 opacity-70 hover:opacity-100 lg:opacity-50 lg:hover:opacity-100"
+        style={{ transition: 'opacity 0.2s' }}
       >
-        <Settings size={11} />
-      </button>
+        {/* Direct edit link */}
+        {meta.editHref && (
+          <button
+            onClick={() => { navigate(meta.editHref); window.scrollTo({ top: 0 }); }}
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-ndfm-gold/80 text-ndfm-dark font-sans text-[9px] font-bold backdrop-blur-md shadow-lg hover:bg-ndfm-gold transition-colors"
+            style={{ WebkitTapHighlightColor: 'transparent' }}
+          >
+            <Pencil size={9} /> Editar
+          </button>
+        )}
+        {/* Gear menu */}
+        <button
+          onClick={() => setShowMenu(!showMenu)}
+          className="flex items-center gap-1 px-2 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white/50 hover:text-ndfm-gold font-sans text-[9px] font-bold"
+          style={{ WebkitTapHighlightColor: 'transparent' }}
+        >
+          <Settings size={10} />
+        </button>
+      </div>
 
       {/* Context menu */}
       {showMenu && (
@@ -51,51 +67,45 @@ export default function HomeSectionWrapper({ id, children, onEditClick, onHide, 
           <div className="absolute top-10 right-3 z-40 bg-[rgba(30,28,25,0.97)] backdrop-blur-xl border border-ndfm-gold/30 rounded-2xl shadow-2xl p-1.5 min-w-[210px]">
             <p className="px-3 py-1.5 font-sans text-[9px] text-white/30 uppercase tracking-wider">{meta.label}</p>
 
-            {/* Edit content — navigate to dedicated page for full editing */}
             {meta.editHref && (
               <button
                 onClick={() => { setShowMenu(false); navigate(meta.editHref); window.scrollTo({ top: 0 }); }}
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-white/70 active:text-ndfm-gold active:bg-white/5 hover:text-ndfm-gold hover:bg-white/5 font-sans text-[12px] transition-colors"
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-white/70 hover:text-ndfm-gold hover:bg-white/5 font-sans text-[12px] transition-colors"
               >
                 <ExternalLink size={14} /> Editar contenido
               </button>
             )}
 
-            {/* Move up */}
             {!isFirst && (
               <button
                 onClick={() => { setShowMenu(false); onMoveUp?.(); }}
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-white/70 active:text-ndfm-gold active:bg-white/5 hover:text-ndfm-gold hover:bg-white/5 font-sans text-[12px] transition-colors"
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-white/70 hover:text-ndfm-gold hover:bg-white/5 font-sans text-[12px] transition-colors"
               >
                 <ChevronUp size={14} /> Mover arriba
               </button>
             )}
 
-            {/* Move down */}
             {!isLast && (
               <button
                 onClick={() => { setShowMenu(false); onMoveDown?.(); }}
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-white/70 active:text-ndfm-gold active:bg-white/5 hover:text-ndfm-gold hover:bg-white/5 font-sans text-[12px] transition-colors"
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-white/70 hover:text-ndfm-gold hover:bg-white/5 font-sans text-[12px] transition-colors"
               >
                 <ChevronDown size={14} /> Mover abajo
               </button>
             )}
 
-            {/* Reorder all */}
             <button
               onClick={() => { setShowMenu(false); onEditClick?.(); }}
-              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-white/70 active:text-ndfm-gold active:bg-white/5 hover:text-ndfm-gold hover:bg-white/5 font-sans text-[12px] transition-colors"
+              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-white/70 hover:text-ndfm-gold hover:bg-white/5 font-sans text-[12px] transition-colors"
             >
               <LayoutGrid size={14} /> Reordenar todas
             </button>
 
-            {/* Separator */}
             <div className="mx-3 my-1 h-px bg-white/8" />
 
-            {/* Hide section */}
             <button
               onClick={() => { setShowMenu(false); onHide?.(); }}
-              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-red-400/70 active:text-red-400 active:bg-red-500/10 hover:text-red-400 hover:bg-red-500/10 font-sans text-[12px] transition-colors"
+              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-red-400/70 hover:text-red-400 hover:bg-red-500/10 font-sans text-[12px] transition-colors"
             >
               <EyeOff size={14} /> Ocultar sección
             </button>
