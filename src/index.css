@@ -52,15 +52,19 @@
     background-color: #171411 !important;
   }
 
-  /* iOS Swipe-Back Performance + Black-Space Fix */
+  /* iOS Swipe-Back Performance + Black-Space Fix
+     NOTE: transform/backface-visibility on #root breaks position:fixed children (e.g. tab bar).
+     Apply GPU hints only to html & body. #root just gets the background color. */
   html,
-  body,
-  #root {
+  body {
     background-color: #171411 !important;
     -webkit-backface-visibility: hidden;
     -webkit-transform: translateZ(0);
     backface-visibility: hidden;
     transform: translateZ(0);
+  }
+  #root {
+    background-color: #171411 !important;
   }
 
   button, a, nav, svg {
