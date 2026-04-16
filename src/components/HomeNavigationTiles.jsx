@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronRight, ChevronDown, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Home } from "lucide-react";
+import UcdhWatermark from "./UcdhWatermark";
 
 const TILES = [
   { label: "Inicio", href: "/virtual-tour", icon: Home,
@@ -29,7 +30,7 @@ const TILES = [
     ],
   },
   { label: "Ministerios", href: "/ministerios-hub", icon: Heart,
-    image: "https://images.unsplash.com/photo-1511895426328-dc8714191011?w=800&q=60",
+    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
     items: [
       { label: "SuperKids", href: "/superkids" },
       { label: "YouthVerse", href: "/youthverse" },
@@ -106,6 +107,7 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
           <span className="font-sans font-semibold text-white text-[17px] tracking-wide flex-1 text-left">
             {tile.label}
           </span>
+          <UcdhWatermark className="absolute bottom-1 right-14 w-8 h-8" />
 
           {hasItems ? (
             <ChevronDown

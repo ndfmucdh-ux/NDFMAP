@@ -160,13 +160,13 @@ export default function PerfilPage() {
         />
       </div>
 
-      <div className="py-8 lg:py-16 px-4 lg:px-20 max-w-[1200px] mx-auto pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-16">
+      <div className="py-8 lg:py-16 px-4 lg:px-20 max-w-[1200px] mx-auto pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-16 overflow-x-hidden">
         {user ? (
-          <div className="grid lg:grid-cols-12 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 w-full min-w-0">
             
             {/* Left Sidebar (User Info) */}
-            <div className="lg:col-span-4 space-y-8">
-              <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl p-8 shadow-2xl text-center">
+            <div className="lg:col-span-4 space-y-6 lg:space-y-8 min-w-0">
+              <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl p-5 lg:p-8 shadow-2xl text-center">
                 <div className="w-24 h-24 rounded-full bg-gradient-to-br from-ndfm-gold/40 to-ndfm-gold/5 flex items-center justify-center mx-auto mb-6 border-2 border-ndfm-gold/30 relative">
                   {user.avatar_url ? (
                     <img src={user.avatar_url} alt="Perfil" className="w-full h-full object-cover rounded-full" />
@@ -181,19 +181,19 @@ export default function PerfilPage() {
                 
                 <div className="flex items-center justify-center gap-3 mb-1">
                   {editingName ? (
-                    <div className="flex items-center gap-2">
-                      <input value={newName} onChange={e => setNewName(e.target.value)} className="bg-white/10 border border-ndfm-gold/50 rounded-lg px-3 py-2 text-white font-serif text-[18px] focus:outline-none text-center max-w-[200px]" autoFocus />
+                    <div className="flex items-center gap-2 flex-wrap justify-center">
+                      <input value={newName} onChange={e => setNewName(e.target.value)} className="bg-white/10 border border-ndfm-gold/50 rounded-lg px-3 py-2 text-white font-serif text-[16px] lg:text-[18px] focus:outline-none text-center w-full max-w-[200px]" autoFocus />
                       <button onClick={handleNameSave} className="bg-ndfm-gold text-ndfm-dark px-4 py-2 rounded-lg text-[12px] font-sans font-bold active:scale-95 transition-transform">Guardar</button>
                     </div>
                   ) : (
                     <>
-                      <h2 className="font-serif font-black text-white text-[28px] text-center">{user.profile_name || user.full_name}</h2>
+                      <h2 className="font-serif font-black text-white text-[22px] lg:text-[28px] text-center break-words">{user.profile_name || user.full_name}</h2>
                       <button onClick={() => { setNewName(user.profile_name || user.full_name); setEditingName(true); }} className="text-white/40 active:text-ndfm-gold transition-colors p-2" aria-label="Editar nombre"><Edit2 size={16} /></button>
                     </>
                   )}
                 </div>
-                <div className="flex items-center justify-center gap-2 text-white/50 font-sans text-[13px] mb-4">
-                  <Mail size={13} />{user.email}
+                <div className="flex items-center justify-center gap-2 text-white/50 font-sans text-[11px] lg:text-[13px] mb-4 break-all px-2">
+                  <Mail size={13} className="shrink-0" /><span className="truncate">{user.email}</span>
                 </div>
                 <p className="text-center font-sans text-[11px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-4 py-1.5 rounded-full w-fit mx-auto capitalize border border-ndfm-gold/20">
                   {{ admin: 'Administrador', group_leader: 'Líder de Grupo', casa_vida_leader: 'Líder Casa de Vida', mentor: 'Mentor', pastoral_care: 'Cuidado Pastoral' }[user.role] || 'Miembro'}
@@ -232,11 +232,11 @@ export default function PerfilPage() {
             </div>
 
             {/* Right Side (Dashboard) */}
-            <div className="lg:col-span-8 space-y-8">
+            <div className="lg:col-span-8 space-y-6 lg:space-y-8 min-w-0 overflow-hidden">
               
               {/* Leader / Admin Panel */}
               {isLeader && (
-                <div className="bg-gradient-to-r from-ndfm-gold/20 to-ndfm-dark border border-ndfm-gold/30 rounded-3xl p-8 flex flex-col md:flex-row items-center gap-6 shadow-xl">
+                <div className="bg-gradient-to-r from-ndfm-gold/20 to-ndfm-dark border border-ndfm-gold/30 rounded-3xl p-5 lg:p-8 flex flex-col md:flex-row items-center gap-4 lg:gap-6 shadow-xl">
                   <Shield size={40} className="text-ndfm-gold shrink-0" />
                   <div className="flex-1 text-center md:text-left">
                     <h3 className="font-serif font-bold text-white text-[20px] mb-1">Panel de Liderazgo</h3>

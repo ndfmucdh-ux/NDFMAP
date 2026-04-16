@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Play, ChevronRight, Clock } from "lucide-react";
+import UcdhWatermark from "./UcdhWatermark";
 
 export default function SermonsTile() {
   const navigate = useNavigate();
@@ -25,6 +26,7 @@ export default function SermonsTile() {
     <section className="py-3 lg:py-8 px-4 lg:px-20 max-w-[1200px] mx-auto">
       <div className="bg-gradient-to-br from-ndfm-deeper to-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl lg:rounded-[2rem] p-4 md:p-8 shadow-xl overflow-hidden relative">
         <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-ndfm-gold/8 rounded-full blur-3xl pointer-events-none" />
+        <UcdhWatermark className="absolute bottom-3 right-3 w-12 h-12 z-0" />
         
         <div className="flex items-center justify-between mb-5 relative z-10">
           <div className="flex items-center gap-3">

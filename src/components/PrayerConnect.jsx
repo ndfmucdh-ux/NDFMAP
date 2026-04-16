@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { Heart, ArrowRight, MessageCircle } from "lucide-react";
+import UcdhWatermark from "./UcdhWatermark";
 
 export default function PrayerConnect() {
   const navigate = useNavigate();
@@ -30,6 +31,7 @@ export default function PrayerConnect() {
               <MessageCircle size={14} /> Círculos de Oración <ArrowRight size={12} />
             </button>
           </div>
+          <UcdhWatermark className="absolute bottom-3 right-3 w-10 h-10 z-0" />
         </div>
       </div>
     </section>

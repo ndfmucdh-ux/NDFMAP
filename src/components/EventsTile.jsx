@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Calendar, ChevronRight, Clock, MapPin } from "lucide-react";
+import UcdhWatermark from "./UcdhWatermark";
 import { parseISO, compareAsc } from "date-fns";
 
 const ES_MONTHS = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
@@ -52,9 +53,10 @@ export default function EventsTile() {
               Ver todos <ChevronRight size={12} />
             </button>
           </div>
-          <div className="text-center py-8 bg-ndfm-surface rounded-2xl border border-white/6">
+          <div className="relative text-center py-8 bg-ndfm-surface rounded-2xl border border-white/6">
             <Calendar size={24} className="text-white/15 mx-auto mb-2" />
             <p className="font-sans text-[12px] text-white/30">Sin eventos próximos</p>
+            <UcdhWatermark className="absolute bottom-2 right-2 w-10 h-10" />
           </div>
         </div>
       </section>

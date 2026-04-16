@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { MapPin, Clock, Calendar, ArrowRight } from "lucide-react";
+import UcdhWatermark from "./UcdhWatermark";
 
 export default function PlanVisitSection() {
   const navigate = useNavigate();
@@ -33,6 +34,7 @@ export default function PlanVisitSection() {
               Quiero Visitar <ArrowRight size={14} />
             </button>
           </div>
+          <UcdhWatermark className="absolute bottom-3 right-3 w-10 h-10 z-0" />
         </div>
       </div>
     </section>

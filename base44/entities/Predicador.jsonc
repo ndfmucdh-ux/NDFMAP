@@ -14,6 +14,10 @@
     "image": {
       "type": "string"
     },
+    "avatar_position_y": {
+      "type": "number",
+      "default": 30
+    },
     "messages": {
       "type": "number",
       "default": 0
