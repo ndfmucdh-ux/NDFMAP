@@ -12,6 +12,7 @@ import MobileHeader from "../components/MobileHeader";
 import AiImageGenerator from "../components/AiImageGenerator";
 import DevocionalCard from "../components/DevocionalCard";
 import DevocionalExpandedContent from "../components/DevocionalExpandedContent";
+import CategoryTileEditor from "../components/admin/CategoryTileEditor";
 
 export default function Devocionales() {
   const { user } = useAuth();
@@ -29,6 +30,7 @@ export default function Devocionales() {
   const [suscribing, setSuscribing] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [catCustomImages, setCatCustomImages] = useState({});
+  const [editingCatTile, setEditingCatTile] = useState(null);
   
   const CATEGORIES = ["Todos", "General", "Fe", "Esperanza", "Liderazgo", "Matrimonios", "Jóvenes", "Propósito", "Sanidad", "In House Ministers"];
 
@@ -373,20 +375,10 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                       <p className="font-sans text-[11px] text-white/50 mt-1">{items.length} devocionales</p>
                     </div>
                     {isAdmin && (
-                      <label className="absolute top-3 right-3 z-20 w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => e.stopPropagation()}>
+                      <button className="absolute top-3 right-3 z-20 w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity"
+                        onClick={e => { e.stopPropagation(); setEditingCatTile(cat); }}>
                         <Edit2 size={13} />
-                        <input type="file" className="hidden" accept="image/*" onChange={async (e) => {
-                          const file = e.target.files[0]; if (!file) return;
-                          const { file_url } = await base44.integrations.Core.UploadFile({ file });
-                          const newCustom = { ...catCustomImages, [cat]: file_url };
-                          setCatCustomImages(newCustom);
-                          // Persist
-                          const existing = await base44.entities.PageSetting.filter({ page_id: "devocional_cat_images" });
-                          const payload = { page_id: "devocional_cat_images", data: JSON.stringify(newCustom) };
-                          if (existing.length > 0) await base44.entities.PageSetting.update(existing[0].id, payload);
-                          else await base44.entities.PageSetting.create(payload);
-                        }} />
-                      </label>
+                      </button>
                     )}
                   </div>
                 ))}
@@ -477,6 +469,22 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
             <button onClick={() => setQrData(null)} className="w-full bg-ndfm-gold/10 text-ndfm-gold hover:bg-ndfm-gold hover:text-ndfm-dark font-sans font-bold text-[13px] py-2.5 rounded-full transition-all">Cerrar</button>
           </div>
         </div>
+      )}
+
+      {editingCatTile && (
+        <CategoryTileEditor
+          category={editingCatTile}
+          currentData={{ image_url: catCustomImages[editingCatTile], label: editingCatTile }}
+          onSave={async (cat, form) => {
+            const newCustom = { ...catCustomImages, [cat]: form.image_url };
+            setCatCustomImages(newCustom);
+            const existing = await base44.entities.PageSetting.filter({ page_id: "devocional_cat_images" });
+            const payload = { page_id: "devocional_cat_images", data: JSON.stringify(newCustom) };
+            if (existing.length > 0) await base44.entities.PageSetting.update(existing[0].id, payload);
+            else await base44.entities.PageSetting.create(payload);
+          }}
+          onClose={() => setEditingCatTile(null)}
+        />
       )}
 
       <Footer />

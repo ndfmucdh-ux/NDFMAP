@@ -120,7 +120,7 @@ const AuthenticatedApp = () => {
 
   // Render the main app
   return (
-      <div className="w-full min-h-screen bg-ndfm-dark">
+      <div className="w-full min-h-screen bg-ndfm-dark animate-[fadeIn_0.15s_ease-out]">
         <ScrollToTop />
         <Routes>
           <Route path="/" element={<Home />} />

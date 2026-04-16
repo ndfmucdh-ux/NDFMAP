@@ -14,7 +14,7 @@ export default function EventsTile() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    base44.entities.Evento.list("-date", 20).then(data => {
+    base44.entities.Evento.list("-date", 50).then(data => {
       const today = new Date().toISOString().split('T')[0];
       const sorted = data.filter(e => e.date && e.date >= today).sort((a, b) => {
         try { return compareAsc(parseISO(a.date), parseISO(b.date)); } catch { return 0; }

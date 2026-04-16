@@ -57,6 +57,9 @@
   }
 }
 
+/* Quick page fade-in to mask reload flash */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
 /* Scroll reveal */
 .fade-up {
   opacity: 0;

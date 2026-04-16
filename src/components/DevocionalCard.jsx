@@ -10,6 +10,7 @@ const CAT_STYLES = {
   "Jóvenes": { border: "border-cyan-500/40", bg: "bg-cyan-500/10", text: "text-cyan-400" },
   "Propósito": { border: "border-purple-500/40", bg: "bg-purple-500/10", text: "text-purple-400" },
   Sanidad: { border: "border-red-500/40", bg: "bg-red-500/10", text: "text-red-400" },
+  "In House Ministers": { border: "border-teal-500/40", bg: "bg-teal-500/10", text: "text-teal-400" },
 };
 
 const CAT_IMAGES = {
@@ -21,6 +22,7 @@ const CAT_IMAGES = {
   "Jóvenes": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80",
   "Propósito": "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80",
   Sanidad: "https://images.unsplash.com/photo-1508963493744-76fce69379c0?w=700&q=80",
+  "In House Ministers": "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=700&q=80",
 };
 
 export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, onDelete, children }) {

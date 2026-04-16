@@ -11,6 +11,7 @@ import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
 import READING_PLANS from "../data/readingPlans";
 import AiImageGenerator from "../components/AiImageGenerator";
+import CategoryTileEditor from "../components/admin/CategoryTileEditor";
 
 const CAT_COLORS = {
   "Oración": { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/40", img: "https://images.unsplash.com/photo-1473492201326-7c01dd7e5730?w=700&q=80" },
@@ -42,12 +43,17 @@ export default function PlanesLectura() {
   const [showAdmin, setShowAdmin] = useState(false);
   const [adminForm, setAdminForm] = useState({});
   const [saving, setSaving] = useState(false);
+  const [editingCatTile, setEditingCatTile] = useState(null);
+  const [catCustomData, setCatCustomData] = useState({});
 
   useEffect(() => {
     if (user) {
       base44.entities.PlanLecturaProgreso.filter({ user_email: user.email }).then(setMyProgress).catch(() => {});
     }
     base44.entities.PlanLectura.list("-created_date", 100).then(setDbPlans).catch(() => {});
+    base44.entities.PageSetting.filter({ page_id: "planes_cat_images" }).then(res => {
+      if (res.length > 0 && res[0].data) { try { setCatCustomData(JSON.parse(res[0].data)); } catch {} }
+    }).catch(() => {});
   }, [user]);
 
   // Merge static + DB plans
@@ -239,15 +245,20 @@ export default function PlanesLectura() {
               const count = allPlans.filter(p => p.category === cat).length;
               if (count === 0) return null;
               return (
-                <button key={cat} onClick={() => setActiveCategory(cat)}
-                 className="relative h-[120px] md:h-[140px] rounded-2xl overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all">
-                 <img src={style.img} alt={cat} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div key={cat} className="relative h-[120px] md:h-[140px] rounded-2xl overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all cursor-pointer" onClick={() => setActiveCategory(cat)}>
+                 <img src={catCustomData[cat] || style.img} alt={cat} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                  <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/50 to-transparent" />
                  <div className="absolute bottom-0 left-0 right-0 p-4">
                    <h3 className="font-serif font-bold text-white text-[15px] leading-tight">{cat}</h3>
                    <p className="font-sans text-[10px] text-white/50">{count} {count === 1 ? "plan" : "planes"}</p>
                  </div>
-                </button>
+                 {isAdmin && (
+                   <button className="absolute top-2 right-2 z-20 w-7 h-7 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
+                     onClick={e => { e.stopPropagation(); setEditingCatTile(cat); }}>
+                     <Edit size={11} />
+                   </button>
+                 )}
+                </div>
               );
             })}
           </div>
@@ -439,6 +450,22 @@ Escribe todo en español.`,
             </div>
           </div>
         </div>
+      )}
+
+      {editingCatTile && (
+        <CategoryTileEditor
+          category={editingCatTile}
+          currentData={{ image_url: catCustomData[editingCatTile] }}
+          onSave={async (cat, form) => {
+            const newData = { ...catCustomData, [cat]: form.image_url };
+            setCatCustomData(newData);
+            const existing = await base44.entities.PageSetting.filter({ page_id: "planes_cat_images" });
+            const payload = { page_id: "planes_cat_images", data: JSON.stringify(newData) };
+            if (existing.length > 0) await base44.entities.PageSetting.update(existing[0].id, payload);
+            else await base44.entities.PageSetting.create(payload);
+          }}
+          onClose={() => setEditingCatTile(null)}
+        />
       )}
 
       <Footer />
