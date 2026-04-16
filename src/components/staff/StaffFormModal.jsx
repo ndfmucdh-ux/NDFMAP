@@ -13,6 +13,7 @@ export default function StaffFormModal({ member, onClose, onSaved }) {
     team: member?.team || "Equipo Apostólico",
     bio: member?.bio || "",
     avatar_url: member?.avatar_url || "",
+    avatar_position: member?.avatar_position || "top",
     email: member?.email || "",
     phone: member?.phone || "",
     order: member?.order || 0,
@@ -75,6 +76,19 @@ export default function StaffFormModal({ member, onClose, onSaved }) {
               <input type="file" className="hidden" accept="image/*" onChange={handleFileUpload} />
             </label>
             <AiImageGenerator onImageGenerated={(url) => setForm({ ...form, avatar_url: url })} contextHint="professional portrait photo of church ministry staff member" />
+          </div>
+
+          {/* Photo Position */}
+          <div>
+            <label className="block font-sans text-[10px] text-white/50 uppercase tracking-wider mb-1.5">Posición de la Foto</label>
+            <div className="flex gap-2">
+              {["top", "center", "bottom"].map(pos => (
+                <button key={pos} type="button" onClick={() => setForm({ ...form, avatar_position: pos })}
+                  className={`flex-1 py-2 rounded-lg font-sans text-[11px] font-bold transition-all border ${form.avatar_position === pos ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "bg-black/20 text-white/50 border-white/10 hover:border-ndfm-gold/40"}`}>
+                  {pos === "top" ? "Arriba" : pos === "center" ? "Centro" : "Abajo"}
+                </button>
+              ))}
+            </div>
           </div>
 
           <input value={form.full_name} onChange={e => setForm({ ...form, full_name: e.target.value })} placeholder="Nombre Completo *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[14px] focus:border-ndfm-gold outline-none" />
