@@ -34,13 +34,18 @@
     },
     "avatar_position": {
       "type": "string",
-      "title": "Posici\u00f3n de la foto",
+      "title": "Posici\u00f3n de la foto (legacy)",
       "enum": [
         "top",
         "center",
         "bottom"
       ],
       "default": "top"
+    },
+    "avatar_position_y": {
+      "type": "number",
+      "title": "Posici\u00f3n vertical de la foto (%)",
+      "default": 20
     },
     "email": {
       "type": "string",

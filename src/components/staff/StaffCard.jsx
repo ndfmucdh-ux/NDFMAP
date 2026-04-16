@@ -1,5 +1,15 @@
 import { motion } from "framer-motion";
 
+function getObjectPosition(member) {
+  // Prefer numeric avatar_position_y (0-100), fallback to legacy string
+  if (member.avatar_position_y != null && member.avatar_position_y !== undefined) {
+    return `center ${member.avatar_position_y}%`;
+  }
+  if (member.avatar_position === 'center') return 'center center';
+  if (member.avatar_position === 'bottom') return 'center bottom';
+  return 'center 20%';
+}
+
 export default function StaffCard({ member, index, onEdit, isAdmin }) {
   return (
     <motion.div
@@ -14,7 +24,8 @@ export default function StaffCard({ member, index, onEdit, isAdmin }) {
           <img
             src={member.avatar_url}
             alt={member.full_name}
-            className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ${member.avatar_position === 'center' ? 'object-center' : member.avatar_position === 'bottom' ? 'object-bottom' : 'object-top'}`}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            style={{ objectPosition: getObjectPosition(member) }}
           />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-ndfm-charcoal to-ndfm-dark flex items-center justify-center">

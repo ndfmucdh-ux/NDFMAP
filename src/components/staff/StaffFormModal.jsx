@@ -14,6 +14,7 @@ export default function StaffFormModal({ member, onClose, onSaved }) {
     bio: member?.bio || "",
     avatar_url: member?.avatar_url || "",
     avatar_position: member?.avatar_position || "top",
+    avatar_position_y: member?.avatar_position_y ?? 20,
     email: member?.email || "",
     phone: member?.phone || "",
     order: member?.order || 0,
@@ -78,18 +79,27 @@ export default function StaffFormModal({ member, onClose, onSaved }) {
             <AiImageGenerator onImageGenerated={(url) => setForm({ ...form, avatar_url: url })} contextHint="professional portrait photo of church ministry staff member" />
           </div>
 
-          {/* Photo Position */}
-          <div>
-            <label className="block font-sans text-[10px] text-white/50 uppercase tracking-wider mb-1.5">Posición de la Foto</label>
-            <div className="flex gap-2">
-              {["top", "center", "bottom"].map(pos => (
-                <button key={pos} type="button" onClick={() => setForm({ ...form, avatar_position: pos })}
-                  className={`flex-1 py-2 rounded-lg font-sans text-[11px] font-bold transition-all border ${form.avatar_position === pos ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "bg-black/20 text-white/50 border-white/10 hover:border-ndfm-gold/40"}`}>
-                  {pos === "top" ? "Arriba" : pos === "center" ? "Centro" : "Abajo"}
-                </button>
-              ))}
+          {/* Photo Position — interactive slider */}
+          {form.avatar_url && (
+            <div>
+              <label className="block font-sans text-[10px] text-white/50 uppercase tracking-wider mb-2">Posición de la Foto — {form.avatar_position_y}%</label>
+              {/* Preview with current position */}
+              <div className="relative w-full h-[140px] rounded-xl overflow-hidden border border-white/10 mb-2">
+                <img src={form.avatar_url} alt="" className="w-full h-full object-cover" style={{ objectPosition: `center ${form.avatar_position_y}%` }} />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                <span className="absolute bottom-2 right-2 bg-black/70 text-ndfm-gold text-[10px] font-sans font-bold px-2 py-0.5 rounded-full">{form.avatar_position_y}%</span>
+              </div>
+              <input
+                type="range" min={0} max={100} step={5}
+                value={form.avatar_position_y}
+                onChange={e => setForm({ ...form, avatar_position_y: Number(e.target.value) })}
+                className="w-full accent-[#D1AB5C] h-2 rounded-full appearance-none bg-white/10 cursor-pointer"
+              />
+              <div className="flex justify-between font-sans text-[9px] text-white/30 mt-1">
+                <span>Arriba (0%)</span><span>Centro (50%)</span><span>Abajo (100%)</span>
+              </div>
             </div>
-          </div>
+          )}
 
           <input value={form.full_name} onChange={e => setForm({ ...form, full_name: e.target.value })} placeholder="Nombre Completo *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[14px] focus:border-ndfm-gold outline-none" />
           <input value={form.role} onChange={e => setForm({ ...form, role: e.target.value })} placeholder="Cargo / Título (ej: Pastor Principal)" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[14px] focus:border-ndfm-gold outline-none" />
