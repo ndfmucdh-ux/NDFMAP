@@ -76,6 +76,11 @@ import AdminCrecimiento from './pages/AdminCrecimiento';
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
+    // Reinforce manual scroll restoration on every navigation
+    // (some browsers/webviews reset it after popstate)
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
     window.scrollTo(0, 0);
   }, [pathname]);
   return null;

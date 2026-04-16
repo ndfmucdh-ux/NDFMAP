@@ -6,6 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
     <link rel="manifest" href="/manifest.json" />
     <script>
+      /**
+       * iOS Swipe-Back Reload/Flash Fix for Capacitor (WKWebView)
+       * Prevents blank/white flash during native edge-swipe back gesture
+       * by disabling automatic scroll restoration that conflicts with SPA routers.
+       */
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+      document.documentElement.style.setProperty('-webkit-overflow-scrolling', 'touch');
+
       if(localStorage.getItem('ndfm-theme') === 'light') {
         document.documentElement.classList.add('light');
       }
