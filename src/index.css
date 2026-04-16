@@ -52,16 +52,14 @@
     background-color: #171411 !important;
   }
 
-  /* iOS Swipe-Back Performance + Black-Space Fix
-     NOTE: transform/backface-visibility on #root breaks position:fixed children (e.g. tab bar).
-     Apply GPU hints only to html & body. #root just gets the background color. */
+  /* iOS Swipe-Back Performance Fix — Tab Bar Safe
+     DO NOT apply transform/translateZ to html, body, or #root —
+     it creates a containing block that breaks position:fixed on the MobileTabBar.
+     Background color alone prevents the WKWebView black flash. */
   html,
   body {
     background-color: #171411 !important;
-    -webkit-backface-visibility: hidden;
-    -webkit-transform: translateZ(0);
-    backface-visibility: hidden;
-    transform: translateZ(0);
+    -webkit-overflow-scrolling: touch;
   }
   #root {
     background-color: #171411 !important;
@@ -70,19 +68,6 @@
   button, a, nav, svg {
     user-select: none;
     -webkit-user-select: none;
-  }
-}
-
-/* Force fixed positioning for mobile tab bar — survives any ancestor transforms */
-@supports (-webkit-touch-callout: none) {
-  nav[class*="fixed"][class*="bottom-0"] {
-    position: fixed !important;
-    bottom: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    z-index: 9999 !important;
-    -webkit-backface-visibility: hidden;
-    transform: translateZ(0);
   }
 }
 
