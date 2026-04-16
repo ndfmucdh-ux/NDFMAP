@@ -27,6 +27,9 @@ export default function PrayerConnect() {
             <button onClick={go} className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
               <Heart size={14} /> Enviar Petición
             </button>
+            <button onClick={() => { navigate("/canal-oracion"); window.scrollTo({ top: 0 }); }} className="inline-flex items-center gap-2 bg-white/8 text-white/70 font-sans font-bold text-[13px] px-5 py-3 rounded-full border border-white/15 hover:border-ndfm-gold/30 transition-all">
+              <MessageCircle size={14} /> Canal de Oración <ArrowRight size={12} />
+            </button>
             <button onClick={() => { navigate("/circulos-oracion"); window.scrollTo({ top: 0 }); }} className="inline-flex items-center gap-2 bg-white/8 text-white/70 font-sans font-bold text-[13px] px-5 py-3 rounded-full border border-white/15 hover:border-ndfm-gold/30 transition-all">
               <MessageCircle size={14} /> Círculos de Oración <ArrowRight size={12} />
             </button>

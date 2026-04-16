@@ -71,6 +71,7 @@ import SermonAssistant from './pages/SermonAssistant';
 import EquipoMinisterial from './pages/EquipoMinisterial';
 import DirectorioTalentos from './pages/DirectorioTalentos';
 import AdminCrecimiento from './pages/AdminCrecimiento';
+import CanalOracion from './pages/CanalOracion';
 
 /* Scroll to top on every route change — fixes pages showing at bottom */
 function ScrollToTop() {
@@ -191,6 +192,7 @@ const AuthenticatedApp = () => {
       <Route path="/equipo-ministerial" element={<EquipoMinisterial />} />
       <Route path="/directorio-talentos" element={<DirectorioTalentos />} />
       <Route path="/admin/crecimiento" element={<AdminCrecimiento />} />
+      <Route path="/canal-oracion" element={<CanalOracion />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
       </div>

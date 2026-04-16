@@ -20,6 +20,7 @@ const SECTION_META = {
   giving:       { label: "Donaciones",          editHref: "/donaciones" },
   testimonials: { label: "Testimonios",         editHref: "/testimonios" },
   prayer:       { label: "Oración",             editHref: "/oracion" },
+  canalOracion: { label: "Canal de Oración",    editHref: "/canal-oracion" },
 };
 
 export default function HomeSectionWrapper({ id, children, onEditClick, onHide, onMoveUp, onMoveDown, isFirst, isLast }) {

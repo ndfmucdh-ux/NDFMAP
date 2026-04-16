@@ -59,6 +59,7 @@ const navLinks = [
   { label: "Noticias", href: "/noticias" },
   { label: "Chat Comunitario", href: "/chat" },
   { label: "Sistema de Oración", href: "/oracion" },
+  { label: "Canal de Oración", href: "/canal-oracion" },
   { label: "Círculos de Oración", href: "/circulos-oracion" },
   { label: "Testimonios", href: "/testimonios" },
   { label: "Muro de Fe", href: "/muro-de-fe" },

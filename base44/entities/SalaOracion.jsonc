@@ -1,0 +1,68 @@
+{
+  "name": "SalaOracion",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Nombre de la Sala"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
+    },
+    "category": {
+      "type": "string",
+      "title": "Categor\u00eda",
+      "enum": [
+        "Intercesi\u00f3n General",
+        "Sanidad",
+        "Familia",
+        "Naciones",
+        "J\u00f3venes",
+        "Liderazgo",
+        "Avivamiento",
+        "Emergencia"
+      ],
+      "default": "Intercesi\u00f3n General"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Imagen"
+    },
+    "active_users": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "joined_at": {
+            "type": "string"
+          }
+        }
+      },
+      "default": []
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "title": "Activa"
+    },
+    "leader_email": {
+      "type": "string",
+      "title": "Email del L\u00edder"
+    },
+    "order": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "name",
+    "category"
+  ]
+}

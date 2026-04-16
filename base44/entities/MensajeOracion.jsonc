@@ -1,0 +1,43 @@
+{
+  "name": "MensajeOracion",
+  "type": "object",
+  "properties": {
+    "sala_id": {
+      "type": "string",
+      "title": "ID de la Sala"
+    },
+    "user_email": {
+      "type": "string",
+      "title": "Email"
+    },
+    "user_name": {
+      "type": "string",
+      "title": "Nombre"
+    },
+    "text": {
+      "type": "string",
+      "title": "Mensaje"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "message",
+        "prayer_request",
+        "scripture",
+        "praise",
+        "system"
+      ],
+      "default": "message"
+    },
+    "is_private": {
+      "type": "boolean",
+      "default": false,
+      "title": "Privado (solo l\u00edderes)"
+    }
+  },
+  "required": [
+    "sala_id",
+    "user_email",
+    "text"
+  ]
+}
