@@ -52,10 +52,9 @@
     background-color: #171411 !important;
   }
 
-  /* iOS Swipe-Back Performance Fix — Tab Bar Safe
-     DO NOT apply transform/translateZ to html, body, or #root —
-     it creates a containing block that breaks position:fixed on the MobileTabBar.
-     Background color alone prevents the WKWebView black flash. */
+  /* iOS Swipe-Back Performance + Black-Space Fix
+     DO NOT put transform/translateZ on html, body, or #root — breaks position:fixed tab bar.
+     The ::before pseudo-elements + background-color handle the flash prevention. */
   html,
   body {
     background-color: #171411 !important;
@@ -69,6 +68,25 @@
     user-select: none;
     -webkit-user-select: none;
   }
+}
+
+/* iOS Swipe-Back: opaque backdrop prevents any micro-flash of WKWebView background */
+html::before,
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #171411;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Disable tap highlight globally for native feel */
+* {
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Quick page fade-in to mask reload flash */
