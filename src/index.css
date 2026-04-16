@@ -35,7 +35,8 @@
   html {
     scroll-behavior: auto;
     overflow-x: hidden;
-    background-color: #171411;
+    background-color: #171411 !important;
+    -webkit-overflow-scrolling: touch;
     /* Disable scroll-behavior: smooth to prevent fighting with iOS back-swipe */
   }
 
@@ -48,7 +49,18 @@
     overscroll-behavior: none;
     width: 100%;
     max-width: 100vw;
-    background-color: #171411;
+    background-color: #171411 !important;
+  }
+
+  /* iOS Swipe-Back Performance + Black-Space Fix */
+  html,
+  body,
+  #root {
+    background-color: #171411 !important;
+    -webkit-backface-visibility: hidden;
+    -webkit-transform: translateZ(0);
+    backface-visibility: hidden;
+    transform: translateZ(0);
   }
 
   button, a, nav, svg {
