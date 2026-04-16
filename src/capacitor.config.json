@@ -1,0 +1,14 @@
+{
+  "appId": "com.ndfm.app",
+  "appName": "NDFM",
+  "webDir": "dist",
+  "ios": {
+    "allowsBackForwardNavigationGestures": true,
+    "backgroundColor": "#171411",
+    "contentInset": "always",
+    "scrollEnabled": true
+  },
+  "android": {
+    "backgroundColor": "#171411"
+  }
+}
