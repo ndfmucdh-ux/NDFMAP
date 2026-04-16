@@ -24,7 +24,19 @@ export default function SalaCard({ sala, onJoin, onEdit, onDelete, isAdmin, isAc
         <img src={img} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-black/40 to-transparent" />
         {activeCount > 0 && (
-          <div className="absolute top-2 left-2 flex items-center gap-1.5 bg-green-500/90 text-white font-sans text-[9px] font-bold px-2 py-1 rounded-full shadow-lg">
+          <div className="absolute top-2 left-2 flex items-center gap-1 bg-green-500/90 text-white font-sans text-[9px] font-bold pl-1 pr-2.5 py-0.5 rounded-full shadow-lg">
+            {/* Show up to 3 user avatars */}
+            <div className="flex -space-x-1.5 mr-1">
+              {(sala.active_users || []).slice(0, 3).map((u, i) => (
+                u.avatar ? (
+                  <img key={u.email} src={u.avatar} alt="" className="w-4 h-4 rounded-full object-cover border border-white/80" style={{ zIndex: 3 - i }} />
+                ) : (
+                  <div key={u.email || i} className="w-4 h-4 rounded-full bg-ndfm-gold/80 flex items-center justify-center border border-white/80 text-[6px] font-bold text-ndfm-dark" style={{ zIndex: 3 - i }}>
+                    {u.name?.charAt(0)}
+                  </div>
+                )
+              ))}
+            </div>
             <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
             {activeCount} orando
           </div>

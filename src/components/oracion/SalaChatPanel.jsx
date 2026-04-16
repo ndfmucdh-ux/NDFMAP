@@ -29,13 +29,13 @@ export default function SalaChatPanel({ sala, user, isAdmin, onBack }) {
     return unsub;
   }, [sala.id]);
 
-  // Join presence
+  // Join presence (with avatar)
   useEffect(() => {
     if (!user) return;
     const currentUsers = sala.active_users || [];
     if (!currentUsers.find(u => u.email === user.email)) {
       base44.entities.SalaOracion.update(sala.id, {
-        active_users: [...currentUsers, { email: user.email, name: user.full_name || "Intercesor", joined_at: new Date().toISOString() }]
+        active_users: [...currentUsers, { email: user.email, name: user.full_name || "Intercesor", avatar: user.avatar_url || "", joined_at: new Date().toISOString() }]
       });
     }
     return () => {
@@ -99,14 +99,22 @@ export default function SalaChatPanel({ sala, user, isAdmin, onBack }) {
         </div>
       </div>
 
-      {/* Active users strip */}
+      {/* Active users strip with avatars */}
       {activeUsers.length > 0 && (
-        <div className="shrink-0 px-4 py-2 border-b border-white/5 bg-black/10 flex items-center gap-2 overflow-x-auto">
+        <div className="shrink-0 px-4 py-2.5 border-b border-white/5 bg-black/10 flex items-center gap-2 overflow-x-auto">
           <Users size={12} className="text-white/30 shrink-0" />
           {activeUsers.map(u => (
-            <span key={u.email} className="shrink-0 bg-white/5 border border-white/10 text-white/50 font-sans text-[9px] px-2 py-0.5 rounded-full">
-              {u.name}
-            </span>
+            <div key={u.email} className="shrink-0 flex items-center gap-1.5 bg-white/5 border border-white/10 pl-0.5 pr-2.5 py-0.5 rounded-full">
+              {u.avatar ? (
+                <img src={u.avatar} alt="" className="w-5 h-5 rounded-full object-cover border border-green-400/50" />
+              ) : (
+                <div className="w-5 h-5 rounded-full bg-ndfm-gold/20 flex items-center justify-center border border-ndfm-gold/30">
+                  <span className="font-sans text-[7px] font-bold text-ndfm-gold">{u.name?.charAt(0)}</span>
+                </div>
+              )}
+              <span className="font-sans text-[9px] text-white/50 font-medium">{u.name?.split(' ')[0]}</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse shrink-0" />
+            </div>
           ))}
         </div>
       )}

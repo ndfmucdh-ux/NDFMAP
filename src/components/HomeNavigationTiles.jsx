@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronRight, ChevronDown, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Home } from "lucide-react";
+import { ChevronRight, ChevronDown, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Home, Users } from "lucide-react";
 import UcdhWatermark from "./UcdhWatermark";
 
 const TILES = [
@@ -67,9 +67,20 @@ const TILES = [
     image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=60",
     items: [
       { label: "Chat Comunitario", href: "/chat" },
-      { label: "Canal de Oración", href: "/canal-oracion" },
       { label: "Muro de Fe", href: "/muro-de-fe" },
       { label: "Testimonios", href: "/testimonios" },
+    ],
+  },
+  { label: "Comunidad PADRE", href: "/comunidad", icon: Users,
+    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
+    items: [
+      { label: "Canal de Oración", href: "/canal-oracion" },
+      { label: "Muro de Oración", href: "/oracion" },
+      { label: "Círculos de Oración", href: "/circulos-oracion" },
+      { label: "Noticias", href: "/noticias" },
+      { label: "Directorio", href: "/directorio" },
+      { label: "Encuestas", href: "/encuestas" },
+      { label: "Formularios", href: "/formularios" },
     ],
   },
 ];

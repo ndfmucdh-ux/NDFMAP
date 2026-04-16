@@ -40,6 +40,9 @@
           "name": {
             "type": "string"
           },
+          "avatar": {
+            "type": "string"
+          },
           "joined_at": {
             "type": "string"
           }

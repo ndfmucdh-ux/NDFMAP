@@ -1,0 +1,73 @@
+{
+  "name": "ReporteCasaVida",
+  "type": "object",
+  "properties": {
+    "casa_id": {
+      "type": "string",
+      "title": "ID de la Casa"
+    },
+    "casa_name": {
+      "type": "string",
+      "title": "Nombre de la Casa"
+    },
+    "leader_email": {
+      "type": "string",
+      "title": "Email del L\u00edder"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha del Reporte"
+    },
+    "attendance_count": {
+      "type": "number",
+      "title": "Asistencia Total",
+      "default": 0
+    },
+    "new_visitors": {
+      "type": "number",
+      "title": "Visitantes Nuevos",
+      "default": 0
+    },
+    "new_converts": {
+      "type": "number",
+      "title": "Nuevos Convertidos",
+      "default": 0
+    },
+    "offering_amount": {
+      "type": "number",
+      "title": "Ofrenda ($)",
+      "default": 0
+    },
+    "topic_studied": {
+      "type": "string",
+      "title": "Tema Estudiado"
+    },
+    "prayer_requests": {
+      "type": "string",
+      "title": "Peticiones Especiales"
+    },
+    "testimonies": {
+      "type": "string",
+      "title": "Testimonios"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notas Adicionales"
+    },
+    "attendees": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "title": "Lista de Asistentes"
+    }
+  },
+  "required": [
+    "casa_id",
+    "casa_name",
+    "leader_email",
+    "date",
+    "attendance_count"
+  ]
+}

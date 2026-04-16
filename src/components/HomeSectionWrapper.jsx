@@ -38,7 +38,7 @@ export default function HomeSectionWrapper({ id, children, onEditClick, onHide, 
       {/* Admin gear button */}
       <button
         onClick={() => setShowMenu(!showMenu)}
-        className="absolute top-2 right-3 z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white/40 active:text-ndfm-gold font-sans text-[10px] font-bold lg:opacity-0 lg:group-hover:opacity-100"
+        className="absolute top-2 right-3 z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white/40 hover:text-ndfm-gold active:text-ndfm-gold font-sans text-[10px] font-bold opacity-60 hover:opacity-100 lg:opacity-40 lg:hover:opacity-100"
         style={{ WebkitTapHighlightColor: 'transparent', transition: 'opacity 0.2s, color 0.15s' }}
       >
         <Settings size={11} />
