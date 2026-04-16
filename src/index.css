@@ -73,6 +73,19 @@
   }
 }
 
+/* Force fixed positioning for mobile tab bar — survives any ancestor transforms */
+@supports (-webkit-touch-callout: none) {
+  nav[class*="fixed"][class*="bottom-0"] {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 9999 !important;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+}
+
 /* Quick page fade-in to mask reload flash */
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
