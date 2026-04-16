@@ -20,10 +20,20 @@ export const AuthProvider = ({ children }) => {
       authCheckedRef.current = true;
       checkAppState();
     } else {
-      // Already checked — skip to prevent flash on back navigation
       setIsLoadingPublicSettings(false);
       setIsLoadingAuth(false);
     }
+
+    // Handle bfcache restore (iOS back-swipe, Android back button)
+    const handlePageShow = (e) => {
+      if (e.persisted) {
+        // Page restored from bfcache — skip loading, keep current state
+        setIsLoadingPublicSettings(false);
+        setIsLoadingAuth(false);
+      }
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
   }, []);
 
   const checkAppState = async () => {
