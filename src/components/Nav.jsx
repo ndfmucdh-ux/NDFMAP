@@ -72,7 +72,8 @@ const navLinks = [
 { label: "CALENDARIO", href: "/calendario", items: [
   { label: "Próximos Eventos", href: "/calendario" },
   { label: "Planificador (Admin)", href: "/admin/planificador" },
-  { label: "Centro de Comando (Admin)", href: "/admin/centro" }
+  { label: "Centro de Comando (Admin)", href: "/admin/centro" },
+  { label: "Crecimiento (Admin)", href: "/admin/crecimiento" }
 ]},
 { label: "DAR", href: "/donaciones", items: null }];
 

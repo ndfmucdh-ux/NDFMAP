@@ -13,8 +13,17 @@ export const AuthProvider = ({ children }) => {
   const [authError, setAuthError] = useState(null);
   const [appPublicSettings, setAppPublicSettings] = useState(null); // Contains only { id, public_settings }
 
+  // Cache auth to prevent re-checking on iOS back-swipe (bfcache)
+  const authCheckedRef = React.useRef(false);
   useEffect(() => {
-    checkAppState();
+    if (!authCheckedRef.current) {
+      authCheckedRef.current = true;
+      checkAppState();
+    } else {
+      // Already checked — skip to prevent flash on back navigation
+      setIsLoadingPublicSettings(false);
+      setIsLoadingAuth(false);
+    }
   }, []);
 
   const checkAppState = async () => {
