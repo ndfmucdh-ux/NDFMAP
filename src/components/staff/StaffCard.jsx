@@ -14,7 +14,7 @@ export default function StaffCard({ member, index, onEdit, isAdmin }) {
           <img
             src={member.avatar_url}
             alt={member.full_name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
           />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-ndfm-charcoal to-ndfm-dark flex items-center justify-center">
