@@ -9,12 +9,12 @@ export default function StaffCard({ member, index, onEdit, isAdmin }) {
       className="group relative rounded-[1.5rem] overflow-hidden border border-white/8 hover:border-ndfm-gold/40 transition-all duration-500 bg-ndfm-surface shadow-lg hover:shadow-[0_12px_40px_rgba(209,171,92,0.15)]"
     >
       {/* Photo */}
-      <div className="relative h-[280px] md:h-[320px] overflow-hidden">
+      <div className="relative h-[340px] md:h-[360px] overflow-hidden">
         {member.avatar_url ? (
           <img
             src={member.avatar_url}
             alt={member.full_name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
           />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-ndfm-charcoal to-ndfm-dark flex items-center justify-center">
@@ -23,7 +23,7 @@ export default function StaffCard({ member, index, onEdit, isAdmin }) {
             </span>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0806] via-transparent to-transparent opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0806] via-[#0A0806]/20 to-transparent opacity-90" />
         
         {/* Admin edit button */}
         {isAdmin && onEdit && (
