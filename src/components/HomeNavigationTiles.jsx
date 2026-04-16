@@ -1,8 +1,16 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronRight, ChevronDown, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle } from "lucide-react";
+import { ChevronRight, ChevronDown, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Home } from "lucide-react";
 
 const TILES = [
+  { label: "Inicio", href: "/virtual-tour", icon: Home,
+    image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=800&q=60",
+    items: [
+      { label: "Virtual Tour", href: "/virtual-tour" },
+      { label: "Equipo Apostólico", href: "/equipo-ministerial" },
+      { label: "Directorio de Talentos", href: "/directorio-talentos" },
+    ],
+  },
   { label: "Media", href: "/mensajes-hub", icon: Play,
     image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
     items: [
