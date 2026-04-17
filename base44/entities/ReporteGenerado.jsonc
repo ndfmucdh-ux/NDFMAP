@@ -1,0 +1,69 @@
+{
+  "name": "ReporteGenerado",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo del Reporte"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "casa_vida",
+        "ministerio",
+        "usuario",
+        "global",
+        "pastoral",
+        "evento",
+        "personalizado"
+      ],
+      "default": "personalizado",
+      "title": "Tipo"
+    },
+    "scope_id": {
+      "type": "string",
+      "title": "ID del grupo/casa/ministerio"
+    },
+    "scope_name": {
+      "type": "string",
+      "title": "Nombre del alcance"
+    },
+    "content_html": {
+      "type": "string",
+      "title": "Contenido HTML completo"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Resumen ejecutivo"
+    },
+    "metrics": {
+      "type": "object",
+      "title": "M\u00e9tricas del reporte"
+    },
+    "cover_image_url": {
+      "type": "string",
+      "title": "Imagen de portada"
+    },
+    "generated_by_email": {
+      "type": "string",
+      "title": "Generado por (email)"
+    },
+    "generated_by_name": {
+      "type": "string",
+      "title": "Generado por (nombre)"
+    },
+    "period": {
+      "type": "string",
+      "title": "Per\u00edodo del reporte"
+    }
+  },
+  "required": [
+    "title",
+    "type",
+    "content_html"
+  ]
+}

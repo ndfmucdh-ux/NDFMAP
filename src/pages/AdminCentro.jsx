@@ -1,7 +1,7 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import { Shield, LayoutDashboard, Users, ShieldCheck, Award, Heart, ArrowLeft, Home, Send, ClipboardList, FileText, BarChart3, Mic, Flame, Calendar, MessageSquare, Zap } from "lucide-react";
+import { Shield, LayoutDashboard, Users, ShieldCheck, Award, Heart, ArrowLeft, Home, Send, ClipboardList, FileText, BarChart3, Mic, Flame, Calendar, MessageSquare, Zap, Sparkles } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import AdminSidebar from "../components/admin/AdminSidebar";
 import AdminStatsGrid from "../components/admin/AdminStatsGrid";
@@ -21,6 +21,9 @@ import AdminAnalisis from "./AdminAnalisis";
 import PlanificadorEventos from "./PlanificadorEventos";
 import SermonAssistant from "./SermonAssistant";
 import RoleRequestsAdmin from "../components/admin/RoleRequestsAdmin";
+import AiReportGenerator from "../components/admin/AiReportGenerator";
+import AiContentGenerator from "../components/admin/AiContentGenerator";
+import TestEmailSender from "../components/admin/TestEmailSender";
 
 export default function AdminCentro() {
   const { user } = useAuth();
@@ -126,6 +129,15 @@ export default function AdminCentro() {
         return <SermonAssistant embedded />;
       case "solicitudes_rol":
         return <RoleRequestsAdmin />;
+      case "ai_reportes":
+        return <AiReportGenerator />;
+      case "ai_contenido":
+        return (
+          <div className="space-y-8">
+            <AiContentGenerator />
+            <TestEmailSender />
+          </div>
+        );
       default:
         return (
           <div className="space-y-8">
@@ -156,6 +168,8 @@ export default function AdminCentro() {
     { key: "planificador", label: "Planificador", icon: Calendar, color: "from-teal-500 to-cyan-600" },
     { key: "sermones_ai", label: "Sermones AI", icon: Mic, color: "from-fuchsia-500 to-purple-600" },
     { key: "solicitudes_rol", label: "Solicitudes", icon: ShieldCheck, color: "from-yellow-500 to-amber-600" },
+    { key: "ai_reportes", label: "Reportes IA", icon: Sparkles, color: "from-purple-500 to-indigo-600" },
+    { key: "ai_contenido", label: "Contenido IA", icon: Flame, color: "from-emerald-500 to-teal-600" },
   ];
 
   const visibleTabs = allowedTabs ? TABS.filter(t => allowedTabs.includes(t.key)) : TABS;

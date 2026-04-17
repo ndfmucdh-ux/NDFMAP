@@ -142,12 +142,12 @@ export default function VirtualTour() {
   const stepImage = customImages[step.id] || step.image;
 
   return (
-    <div className="bg-ndfm-dark min-h-[100dvh] max-h-[100dvh] overflow-hidden flex flex-col">
+    <div className="bg-ndfm-dark fixed inset-0 flex flex-col" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
       {!isFirstTime && <Nav />}
 
       {/* Progress Bar — compact */}
-      <div className={`shrink-0 ${isFirstTime ? '' : 'pt-[72px]'} bg-ndfm-deeper/90 backdrop-blur-xl border-b border-white/6 px-4 py-2`}
-        style={isFirstTime ? { paddingTop: 'calc(env(safe-area-inset-top) + 8px)' } : { paddingTop: 'calc(72px + env(safe-area-inset-top))' }}>
+      <div className={`shrink-0 bg-ndfm-deeper/90 backdrop-blur-xl border-b border-white/6 px-4 py-2`}
+        style={{ paddingTop: isFirstTime ? 'calc(env(safe-area-inset-top) + 8px)' : 'calc(72px + env(safe-area-inset-top))' }}>
         <div className="max-w-[800px] mx-auto">
           <div className="flex items-center justify-between mb-1.5">
             <span className="font-sans text-[9px] font-bold text-ndfm-gold uppercase tracking-[2px]">
@@ -227,7 +227,7 @@ export default function VirtualTour() {
       </div>
 
       {/* Navigation — sticky bottom */}
-      <div className="shrink-0 bg-ndfm-deeper/95 backdrop-blur-xl border-t border-white/6 p-3" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 60px)' }}>
+      <div className="shrink-0 bg-ndfm-deeper/95 backdrop-blur-xl border-t border-white/6 p-3 pb-[calc(env(safe-area-inset-bottom)+60px)] lg:pb-3">
         <div className="max-w-[800px] mx-auto flex items-center justify-between gap-3">
           <button onClick={goPrev} disabled={isFirst}
             className="flex items-center gap-1 font-sans font-bold text-[12px] text-white/50 hover:text-white disabled:opacity-20 px-3 py-2.5">
