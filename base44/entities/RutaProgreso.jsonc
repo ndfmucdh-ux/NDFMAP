@@ -14,6 +14,21 @@
         "type": "number"
       },
       "default": []
+    },
+    "current_level": {
+      "type": "string",
+      "enum": [
+        "Semilla",
+        "Ra\u00edz",
+        "Brote",
+        "\u00c1rbol",
+        "Fruto"
+      ],
+      "default": "Semilla"
+    },
+    "total_points_earned": {
+      "type": "number",
+      "default": 0
     }
   },
   "required": [

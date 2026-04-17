@@ -11,6 +11,28 @@
     "image_url": {
       "type": "string"
     },
+    "level": {
+      "type": "string",
+      "enum": [
+        "Semilla",
+        "Ra\u00edz",
+        "Brote",
+        "\u00c1rbol",
+        "Fruto"
+      ],
+      "default": "Semilla",
+      "title": "Nivel que desbloquea"
+    },
+    "level_order": {
+      "type": "number",
+      "default": 0,
+      "title": "Orden del nivel (0=Semilla, 4=Fruto)"
+    },
+    "points_required": {
+      "type": "number",
+      "default": 0,
+      "title": "Puntos requeridos para acceder"
+    },
     "steps": {
       "type": "array",
       "items": {
@@ -24,7 +46,10 @@
             "enum": [
               "sermon",
               "reading",
-              "task"
+              "task",
+              "casa_clase",
+              "devocional",
+              "voluntariado"
             ]
           },
           "description": {

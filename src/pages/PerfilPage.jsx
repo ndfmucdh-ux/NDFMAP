@@ -16,6 +16,7 @@ import { useState, useEffect } from "react";
 import EventCheckinQR from "../components/profile/EventCheckinQR";
 import RoleRequestPanel from "../components/profile/RoleRequestPanel";
 import ProfileSettings from "../components/profile/ProfileSettings";
+import GrowthProgressBars from "../components/profile/GrowthProgressBars";
 
 export default function PerfilPage() {
   const navigate = useNavigate();
@@ -134,7 +135,6 @@ export default function PerfilPage() {
     } catch(e) {}
   };
 
-  const points = user?.points || 0;
   const streak = user?.streak || 0;
 
   const togglePref = async (key) => {
@@ -256,29 +256,8 @@ export default function PerfilPage() {
               {/* Role Request Panel */}
               <RoleRequestPanel user={user} />
 
-              {/* Growth Stats */}
-              <div className="bg-black/20 border border-white/5 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 p-8 opacity-5"><Star size={120} /></div>
-                <h3 className="font-serif font-black text-white text-[22px] mb-6 flex items-center gap-3 relative z-10"><Award className="text-ndfm-gold" size={24} /> Dashboard de Crecimiento</h3>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10 text-center">
-                  <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
-                    <p className="font-sans text-[10px] font-bold text-white/40 uppercase mb-1">Puntos de Fe</p>
-                    <p className="font-serif font-black text-ndfm-gold text-[24px]">{points}</p>
-                  </div>
-                  <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
-                    <p className="font-sans text-[10px] font-bold text-white/40 uppercase mb-1">Racha Devocional</p>
-                    <p className="font-serif font-black text-orange-400 text-[24px]">{streak} <span className="text-[12px]">Días</span></p>
-                  </div>
-                  <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
-                    <p className="font-sans text-[10px] font-bold text-white/40 uppercase mb-1">Cursos</p>
-                    <p className="font-serif font-black text-white text-[24px]">{rutasCompletadas.length}</p>
-                  </div>
-                  <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
-                    <p className="font-sans text-[10px] font-bold text-white/40 uppercase mb-1">Nivel</p>
-                    <p className="font-serif font-black text-ndfm-gold text-[16px] mt-1 line-clamp-1">{points > 500 ? "Discipulador" : "Creyente"}</p>
-                  </div>
-                </div>
-              </div>
+              {/* Growth Progress Bars with Levels */}
+              <GrowthProgressBars user={user} />
 
               {/* Certificates */}
               {rutasCompletadas.length > 0 && (

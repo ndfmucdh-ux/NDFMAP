@@ -26,6 +26,9 @@ export default function RutasAprendizaje() {
   const [formRuta, setFormRuta] = useState({ title: "", description: "", image_url: "", steps: [] });
   const [newStep, setNewStep] = useState({ title: "", type: "reading", description: "", url: "", points: 10, bible_verse: "", bg_image: "" });
 
+  const LEVEL_NAMES = ["Semilla", "Raíz", "Brote", "Árbol", "Fruto"];
+  const LEVEL_ICONS = { "Semilla": "🌱", "Raíz": "🌿", "Brote": "🌾", "Árbol": "🌳", "Fruto": "🍇" };
+
   const loadData = async () => {
     try {
       const dataRutas = await base44.entities.RutaAprendizaje.list("-created_date", 50);
@@ -108,6 +111,9 @@ export default function RutasAprendizaje() {
       case 'sermon': return <Video size={18} />;
       case 'reading': return <BookOpen size={18} />;
       case 'task': return <Target size={18} />;
+      case 'casa_clase': return <span className="text-[16px]">🏠</span>;
+      case 'devocional': return <span className="text-[16px]">📖</span>;
+      case 'voluntariado': return <span className="text-[16px]">🤝</span>;
       default: return <BookOpen size={18} />;
     }
   };
@@ -174,6 +180,11 @@ export default function RutasAprendizaje() {
                   )}
                   <div className="p-8 flex-1 flex flex-col">
                     <h3 className="font-serif font-black text-white text-[22px] mb-2 group-hover:text-ndfm-gold transition-colors">{ruta.title}</h3>
+                    {ruta.level && (
+                      <span className="inline-block font-sans text-[9px] font-bold bg-ndfm-gold/15 text-ndfm-gold border border-ndfm-gold/30 px-3 py-1 rounded-full mb-3">
+                        {{"Semilla":"🌱","Raíz":"🌿","Brote":"🌾","Árbol":"🌳","Fruto":"🍇"}[ruta.level]} Nivel {ruta.level}
+                      </span>
+                    )}
                     <p className="font-sans text-[13px] text-white/60 leading-relaxed mb-6 line-clamp-3">{ruta.description}</p>
                     
                     <div className="mt-auto">
@@ -316,6 +327,18 @@ export default function RutasAprendizaje() {
             <div className="space-y-4 mb-8 border-b border-white/10 pb-8">
               <input value={formRuta.title} onChange={e => setFormRuta({...formRuta, title: e.target.value})} placeholder="Título de la Ruta" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-serif focus:border-ndfm-gold outline-none" />
               <textarea value={formRuta.description} onChange={e => setFormRuta({...formRuta, description: e.target.value})} placeholder="Descripción..." rows={3} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold resize-none outline-none" />
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-sans text-[10px] text-white/40 uppercase mb-1">Nivel que desbloquea</label>
+                  <select value={formRuta.level || "Semilla"} onChange={e => setFormRuta({...formRuta, level: e.target.value, level_order: LEVEL_NAMES.indexOf(e.target.value)})} className="w-full px-3 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px]">
+                    {LEVEL_NAMES.map(l => <option key={l} value={l}>{LEVEL_ICONS[l]} {l}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-sans text-[10px] text-white/40 uppercase mb-1">Puntos requeridos</label>
+                  <input type="number" value={formRuta.points_required || 0} onChange={e => setFormRuta({...formRuta, points_required: parseInt(e.target.value) || 0})} className="w-full px-3 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none" />
+                </div>
+              </div>
               <div>
                 <label className="block font-sans text-[11px] text-white/50 uppercase tracking-wider mb-2">Imagen de Portada</label>
                 {formRuta.image_url && <img src={formRuta.image_url} className="w-full h-32 object-cover rounded-xl mb-3 border border-white/10" />}
@@ -372,6 +395,9 @@ export default function RutasAprendizaje() {
                       <option value="reading">Lectura</option>
                       <option value="sermon">Video</option>
                       <option value="task">Tarea</option>
+                      <option value="casa_clase">Casa de Vida</option>
+                      <option value="devocional">Devocional</option>
+                      <option value="voluntariado">Voluntariado</option>
                     </select>
                     <input type="number" value={s.points} onChange={e => {
                       const steps = [...formRuta.steps]; steps[i] = {...steps[i], points: parseInt(e.target.value)||10}; setFormRuta({...formRuta, steps});
@@ -392,9 +418,12 @@ export default function RutasAprendizaje() {
               <input value={newStep.title} onChange={e => setNewStep({...newStep, title: e.target.value})} placeholder="Título del paso" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] outline-none" />
               <div className="grid grid-cols-2 gap-4">
                 <select value={newStep.type} onChange={e => setNewStep({...newStep, type: e.target.value})} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px]">
-                  <option value="reading">Lectura</option>
-                  <option value="sermon">Video / Sermón</option>
-                  <option value="task">Tarea Práctica</option>
+                <option value="reading">Lectura Bíblica</option>
+                <option value="sermon">Video / Sermón</option>
+                <option value="task">Tarea Práctica</option>
+                <option value="casa_clase">Clase Casa de Vida</option>
+                <option value="devocional">Devocional</option>
+                <option value="voluntariado">Servicio Voluntario</option>
                 </select>
                 <input type="number" value={newStep.points} onChange={e => setNewStep({...newStep, points: parseInt(e.target.value)||10})} placeholder="Puntos" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] outline-none" />
               </div>
