@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronRight, ChevronLeft, BookOpen, MessageCircle, Users, Heart, Calendar, User, Map, Award, Play, Flame, CheckCircle, X, Sparkles, Home, Edit2, Save, Upload } from "lucide-react";
 import Nav from "../components/Nav";
 import { useAuth } from "@/lib/AuthContext";
@@ -234,9 +234,8 @@ export default function VirtualTour() {
           </div>
         </div>
 
-        {/* Step Content */}
-        <AnimatePresence mode="wait">
-          <motion.div key={step.id} initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -50 }} transition={{ duration: 0.4, ease: "easeInOut" }}>
+        {/* Step Content — no AnimatePresence exit to prevent blank page on translated pages */}
+        <div key={step.id} className="animate-[fadeIn_0.3s_ease-out]">
             {/* Hero Image */}
             <div className="relative h-[220px] md:h-[400px] overflow-hidden">
               <img src={stepImage} alt="" className="w-full h-full object-cover" />
@@ -289,8 +288,7 @@ export default function VirtualTour() {
                 </button>
               )}
             </div>
-          </motion.div>
-        </AnimatePresence>
+          </div>
 
         {/* Navigation */}
         <div className="sticky bottom-0 bg-ndfm-deeper/90 backdrop-blur-xl border-t border-white/6 p-4 z-30" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 70px)' }}>

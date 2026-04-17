@@ -3,7 +3,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { BookOpen, Plus, X, Wand2, Bell, Search, Edit2 } from "lucide-react";
+import { BookOpen, Plus, X, Wand2, Bell, Search, Edit2, Save } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
@@ -448,9 +448,23 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                 <div className="bg-slate-100 px-4 py-2 font-sans text-[12px] font-bold text-slate-500 border-b">Aplicación Práctica (Opcional)</div>
                 <ReactQuill theme="snow" value={formData.aplicacion} onChange={val => setFormData({...formData, aplicacion: val})} modules={quillModules} className="h-[120px] border-none" />
               </div>
-              <div className="pt-10">
-                <button onClick={handleSave} disabled={saving || !formData.title || !formData.reflexion} className="w-full py-4 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40">
-                  {saving ? "Procesando..." : "Publicar Devocional"}
+              <div className="pt-10 space-y-3">
+                {formData.id && (
+                  <button onClick={handleSave} disabled={saving || !formData.title || !formData.reflexion} className="w-full py-4 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 flex items-center justify-center gap-2">
+                    {saving ? "Guardando..." : <><Save size={16} /> Guardar Cambios</>}
+                  </button>
+                )}
+                <button onClick={async () => {
+                  if(!formData.title || !formData.reflexion) return;
+                  setSaving(true);
+                  const { id, ...rest } = formData;
+                  await base44.entities.Devocional.create(rest);
+                  setShowForm(false);
+                  setFormData({ id: undefined, title: "", subtitulo: "", dia: "", fecha: "", versiculo: "", reflexion: "", aplicacion: "", categoria: "General", published: true, image_url: "" });
+                  loadData();
+                  setSaving(false);
+                }} disabled={saving || !formData.title || !formData.reflexion} className={`w-full py-4 rounded-full font-sans font-bold text-[14px] disabled:opacity-40 flex items-center justify-center gap-2 ${formData.id ? "bg-white/10 text-white border border-white/15 hover:bg-white/15" : "bg-ndfm-gold text-ndfm-dark shadow-gold hover:bg-ndfm-gold-light"}`}>
+                  {saving ? "Creando..." : <><Plus size={16} /> Crear Nuevo Devocional</>}
                 </button>
               </div>
             </div>

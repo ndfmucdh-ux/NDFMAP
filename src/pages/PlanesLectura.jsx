@@ -275,7 +275,11 @@ export default function PlanesLectura() {
 
             return (
               <div key={plan.id} className={`rounded-[1.5rem] overflow-hidden transition-all duration-500 ${isOpen ? `${style.border} border-2 shadow-[0_16px_48px_rgba(0,0,0,0.3)]` : "border border-white/8 hover:border-white/15"}`}>
-                <div className="relative h-[140px] md:h-[200px] overflow-hidden cursor-pointer group" onClick={() => setExpandedId(isOpen ? null : plan.id)}>
+                <div id={`plan-${plan.id}`} className="relative h-[140px] md:h-[200px] overflow-hidden cursor-pointer group" onClick={() => {
+                const newId = isOpen ? null : plan.id;
+                setExpandedId(newId);
+                if (newId) setTimeout(() => document.getElementById(`plan-${plan.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+              }}>
                   <img src={plan.image_url} alt={plan.title} className={`w-full h-full object-cover transition-transform duration-700 ${isOpen ? "scale-105" : "group-hover:scale-105"}`} />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/60 to-transparent" />
                   <div className="absolute top-4 left-4 z-10">
@@ -444,8 +448,22 @@ Escribe todo en español.`,
               }} disabled={saving || !adminForm.title} className="w-full py-3 rounded-xl bg-purple-500/20 border border-purple-500/30 text-purple-300 font-sans font-bold text-[13px] hover:bg-purple-500/30 disabled:opacity-40 flex items-center justify-center gap-2 transition-all">
                 {saving ? <div className="w-4 h-4 border-2 border-purple-300 border-t-transparent rounded-full animate-spin" /> : <><Wand2 size={15} /> Generar Contenido con IA</>}
               </button>
-              <button onClick={handleSaveDbPlan} disabled={saving || !adminForm.title} className="w-full py-3.5 mt-2 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 flex items-center justify-center gap-2">
-                {saving ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin" /> : <><Save size={16} /> {adminForm.id ? "Guardar" : "Crear Plan"}</>}
+              {adminForm.id && (
+                <button onClick={handleSaveDbPlan} disabled={saving || !adminForm.title} className="w-full py-3.5 mt-2 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 flex items-center justify-center gap-2">
+                  {saving ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin" /> : <><Save size={16} /> Guardar Cambios</>}
+                </button>
+              )}
+              <button onClick={async () => {
+                setSaving(true);
+                try {
+                  const { id, _replacing_static_id, ...rest } = adminForm;
+                  await base44.entities.PlanLectura.create(rest);
+                  setShowAdmin(false); setAdminForm({});
+                  base44.entities.PlanLectura.list("-created_date", 100).then(setDbPlans);
+                } catch(e) { alert("Error creando plan"); }
+                setSaving(false);
+              }} disabled={saving || !adminForm.title} className="w-full py-3.5 mt-2 rounded-xl bg-white/10 text-white border border-white/15 font-sans font-bold text-[14px] hover:bg-white/15 disabled:opacity-40 flex items-center justify-center gap-2">
+                {saving ? <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <><Plus size={16} /> Crear como Nuevo Plan</>}
               </button>
             </div>
           </div>

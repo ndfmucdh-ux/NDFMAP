@@ -32,6 +32,11 @@ export default function MobileSideIcons() {
       label: "Alertas",
       action: () => { navigate("/notificaciones"); window.scrollTo(0, 0); },
       badge: unreadCount
+    },
+    {
+      icon: Globe,
+      label: "Idioma",
+      action: () => setLangOpen(!langOpen)
     }
   ];
 
@@ -45,10 +50,13 @@ export default function MobileSideIcons() {
   const handleLang = (code) => {
     setLangOpen(false);
     document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + window.location.hostname + ";";
+    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=." + window.location.hostname + ";";
     if (code === "es") { window.location.reload(); return; }
+    document.cookie = "googtrans=/es/" + code + "; path=/;";
+    document.cookie = "googtrans=/es/" + code + "; path=/; domain=." + window.location.hostname + ";";
     const select = document.querySelector(".goog-te-combo");
     if (select) { select.value = code; select.dispatchEvent(new Event("change")); }
+    else { window.location.reload(); }
   };
 
   return (
