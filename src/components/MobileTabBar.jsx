@@ -33,6 +33,8 @@ const MORE_CATEGORIES = [
       { label: "Discipulado", icon: GraduationCap, href: "/clases-discipulado" },
       { label: "Rutas", icon: Map, href: "/rutas" },
       { label: "Retos", icon: Flame, href: "/retos" },
+      { label: "Mentoría", icon: Users, href: "/mentoria" },
+      { label: "Suscripciones", icon: Heart, href: "/suscripciones" },
     ]
   },
   {
@@ -43,7 +45,9 @@ const MORE_CATEGORIES = [
       { label: "Ministerios", icon: Church, href: "/ministerios-hub" },
       { label: "Equipo", icon: UsersRound, href: "/equipo-ministerial" },
       { label: "Voluntarios", icon: HandHeart, href: "/voluntarios" },
+      { label: "Panel Vol.", icon: ClipboardList, href: "/panel-voluntarios" },
       { label: "Talentos", icon: Zap, href: "/directorio-talentos" },
+      { label: "Casas", icon: Home, href: "/casas-de-vida" },
     ]
   },
   {
@@ -53,8 +57,10 @@ const MORE_CATEGORIES = [
     items: [
       { label: "Noticias", icon: FileText, href: "/noticias" },
       { label: "Chat", icon: MessageSquare, href: "/chat" },
+      { label: "Chat Pastoral", icon: MessageSquare, href: "/chat-pastoral" },
       { label: "Directorio", icon: Users, href: "/directorio" },
       { label: "Muro de Fe", icon: Flame, href: "/muro-de-fe" },
+      { label: "Testimonios", icon: Award, href: "/testimonios" },
     ]
   },
   {
@@ -74,12 +80,16 @@ const MORE_CATEGORIES = [
     img: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=80",
     items: [
       { label: "Calendario", icon: Calendar, href: "/calendario" },
-      { label: "Servicio Semanal", icon: ClipboardList, href: "/service-planner" },
+      { label: "Celebración", icon: ClipboardList, href: "/service-planner" },
       { label: "Encuestas", icon: ClipboardList, href: "/encuestas" },
       { label: "Formularios", icon: FileText, href: "/formularios" },
       { label: "Descargas", icon: Download, href: "/descargas" },
+      { label: "Mis Descargas", icon: Download, href: "/mis-descargas" },
       { label: "Notas", icon: BookOpen, href: "/notas" },
       { label: "Alertas", icon: Bell, href: "/notificaciones" },
+      { label: "Check-In", icon: Users, href: "/checkin" },
+      { label: "Asistencia", icon: ClipboardList, href: "/asistencia" },
+      { label: "Biblioteca", icon: BookOpen, href: "/biblioteca" },
     ]
   },
 ];

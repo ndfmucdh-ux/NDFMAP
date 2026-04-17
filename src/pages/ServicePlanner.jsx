@@ -54,7 +54,7 @@ export default function ServicePlanner() {
         <div className="flex items-center justify-between mb-6">
           <div>
             <span className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[3px]">PLANIFICACIÓN</span>
-            <h1 className="font-serif font-black text-white text-[24px] lg:text-[36px]">Servicios Semanales</h1>
+            <h1 className="font-serif font-black text-white text-[24px] lg:text-[36px]">Celebración Semanal</h1>
           </div>
           {isAdmin && (
             <button onClick={() => { setEditService(null); setShowForm(true); }}

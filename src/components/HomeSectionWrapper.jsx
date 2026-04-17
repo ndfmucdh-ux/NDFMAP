@@ -21,6 +21,8 @@ const SECTION_META = {
   testimonials: { label: "Testimonios",         editHref: "/testimonios" },
   prayer:       { label: "Oración",             editHref: "/oracion" },
   canalOracion: { label: "Canal de Oración",    editHref: "/canal-oracion" },
+  prayerdevotional: { label: "Oración + Devocional", editHref: null },
+  biblevisit:   { label: "Biblia + Visita",     editHref: null },
 };
 
 export default function HomeSectionWrapper({ id, children, onEditClick, onHide, onMoveUp, onMoveDown, isFirst, isLast }) {

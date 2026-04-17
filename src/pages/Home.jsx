@@ -19,6 +19,8 @@ import SermonsTile from "../components/SermonsTile";
 import DevotionalTile from "../components/DevotionalTile";
 import HeroSlider from "../components/HeroSlider";
 import HomeSectionWrapper from "../components/HomeSectionWrapper";
+import PrayerDevotionalTile from "../components/PrayerDevotionalTile";
+import BibleVisitTile from "../components/BibleVisitTile";
 import { BookOpen, Edit3 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -75,9 +77,11 @@ const SECTION_MAP = {
   testimonials: TestimonialsSection,
   prayer: PrayerConnect,
   quienes: QuienesSomosSection,
+  prayerdevotional: PrayerDevotionalTile,
+  biblevisit: BibleVisitTile,
 };
 
-const DEFAULT_ORDER = ["quienes","navtiles","visit","bible","devotional","slider","livestream","prayer","giving","testimonials","events","scripture"];
+const DEFAULT_ORDER = ["quienes","biblevisit","prayerdevotional","navtiles","plans","slider","livestream","giving","testimonials","events","scripture"];
 
 export default function Home() {
   const { user } = useAuth();
