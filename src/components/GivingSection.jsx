@@ -27,7 +27,7 @@ export default function GivingSection() {
             <div className="flex flex-wrap gap-2 mb-5">
               {[
                 { icon: DollarSign, text: "Diezmos" },
-                { icon: Gift, text: "Ofrendas" },
+                { icon: Gift, text: "Semillas" },
                 { icon: Heart, text: "Misiones" },
               ].map(item => (
                 <span key={item.text} className="flex items-center gap-1.5 bg-white/8 border border-white/10 text-white/60 font-sans text-[10px] font-bold px-3 py-1.5 rounded-full">

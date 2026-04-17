@@ -1,0 +1,45 @@
+{
+  "name": "RetoProgreso",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "reto_id": {
+      "type": "string"
+    },
+    "reto_title": {
+      "type": "string"
+    },
+    "start_date": {
+      "type": "string"
+    },
+    "completed_days": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "default": []
+    },
+    "streak": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "activo",
+        "completado",
+        "abandonado"
+      ],
+      "default": "activo"
+    },
+    "completed_date": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_email",
+    "reto_id"
+  ]
+}

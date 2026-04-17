@@ -1,0 +1,100 @@
+{
+  "name": "RetoEspiritual",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo del Reto"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "Semilla",
+        "Ra\u00edz",
+        "\u00c1rbol",
+        "Fruto"
+      ],
+      "default": "Semilla",
+      "title": "Nivel"
+    },
+    "duration_days": {
+      "type": "number",
+      "default": 21,
+      "title": "Duraci\u00f3n (d\u00edas)"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "lectura",
+        "oracion",
+        "ayuno",
+        "servicio",
+        "devocional",
+        "mixto"
+      ],
+      "default": "lectura",
+      "title": "Tipo de reto"
+    },
+    "daily_tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "bible_verse": {
+            "type": "string"
+          },
+          "action_points": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "title": "Tareas Diarias"
+    },
+    "badge_name": {
+      "type": "string",
+      "title": "Insignia al completar"
+    },
+    "badge_image_url": {
+      "type": "string",
+      "title": "Imagen de la insignia"
+    },
+    "cover_image_url": {
+      "type": "string",
+      "title": "Imagen de portada"
+    },
+    "points_reward": {
+      "type": "number",
+      "default": 200,
+      "title": "Puntos al completar"
+    },
+    "participants_count": {
+      "type": "number",
+      "default": 0
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "title",
+    "level",
+    "duration_days"
+  ]
+}

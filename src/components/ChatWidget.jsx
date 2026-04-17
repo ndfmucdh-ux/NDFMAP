@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { MessageCircle, X, Send, Loader2 } from 'lucide-react';
+import { MessageCircle, X, Send, Loader2, Mic } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import ReactMarkdown from 'react-markdown';
 
@@ -34,6 +34,8 @@ export default function ChatWidget() {
   const initChat = async () => {
     try {
       setLoading(true);
+      let userName = "";
+      try { const me = await base44.auth.me(); userName = me?.full_name || ""; } catch {}
       const conv = await base44.agents.createConversation({
         agent_name: 'app_guide',
         metadata: { name: 'Asistente de App' }
@@ -42,7 +44,7 @@ export default function ChatWidget() {
       
       await base44.agents.addMessage(conv, {
         role: 'user',
-        content: 'Hola'
+        content: userName ? `Hola, mi nombre es ${userName}` : 'Hola'
       });
     } catch (e) {
       console.error(e);
@@ -119,9 +121,18 @@ export default function ChatWidget() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Escribe tu mensaje..."
+              placeholder="Escribe o habla..."
               className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-[13px] text-white font-sans focus:outline-none focus:border-ndfm-gold transition-colors"
             />
+            <button type="button" onClick={() => {
+              if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) { alert('Tu navegador no soporta reconocimiento de voz'); return; }
+              const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+              const rec = new SR(); rec.lang = 'es-ES'; rec.interimResults = false;
+              rec.onresult = (e) => { const t = e.results[0][0].transcript; setInput(prev => prev ? prev + ' ' + t : t); };
+              rec.start();
+            }} className="w-10 h-10 rounded-xl flex-shrink-0 bg-white/5 border border-white/10 text-white/60 flex items-center justify-center hover:bg-white/10 hover:text-ndfm-gold transition-colors">
+              <Mic size={16} />
+            </button>
             <button type="submit" disabled={!input.trim() || loading} className="w-10 h-10 rounded-xl flex-shrink-0 bg-ndfm-gold text-ndfm-dark flex items-center justify-center disabled:opacity-50 hover:bg-ndfm-gold-light transition-colors">
               <Send size={16} />
             </button>

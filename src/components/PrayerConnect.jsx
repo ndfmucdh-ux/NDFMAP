@@ -20,7 +20,7 @@ export default function PrayerConnect() {
             ¿Necesitas Oración?
           </h3>
           <p className="font-serif text-white/60 text-[13px] leading-relaxed max-w-[420px] mb-5">
-            Creemos en el poder de la oración intercesora. Comparte tu petición y nuestro equipo orará contigo.
+            Creemos en el poder de la oración intercesora. Comparte tu petición y nuestro equipo orará contigo. No estás solo.
           </p>
           
           <div className="flex flex-wrap gap-3">

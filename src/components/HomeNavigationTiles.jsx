@@ -46,6 +46,7 @@ const TILES = [
       { label: "Devocionales", href: "/devocionales" },
       { label: "Planes de Lectura", href: "/planes-lectura" },
       { label: "Rutas de Aprendizaje", href: "/rutas" },
+      { label: "Retos Espirituales", href: "/retos" },
       { label: "Discipulado", href: "/clases-discipulado" },
     ],
   },
@@ -71,7 +72,7 @@ const TILES = [
       { label: "Testimonios", href: "/testimonios" },
     ],
   },
-  { label: "Comunidad PADRE", href: "/comunidad", icon: Users,
+  { label: "Comunidad", href: "/comunidad", icon: Users,
     image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
     items: [
       { label: "Canal de Oración", href: "/canal-oracion" },
