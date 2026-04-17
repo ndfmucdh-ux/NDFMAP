@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Home, BookOpen, Users, User, LayoutGrid, X, Heart, Calendar, Play, MessageSquare, Download, Map, Bell, Search, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Globe } from "lucide-react";
+import { Home, BookOpen, Users, User, LayoutGrid, X, Heart, Calendar, Play, MessageSquare, Download, Map, Bell, Search, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Globe, Share2 } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
@@ -90,6 +90,7 @@ const MORE_CATEGORIES = [
       { label: "Check-In", icon: Users, href: "/checkin" },
       { label: "Asistencia", icon: ClipboardList, href: "/asistencia" },
       { label: "Biblioteca", icon: BookOpen, href: "/biblioteca" },
+      { label: "Compartidos", icon: Share2, href: "/shared-data" },
     ]
   },
 ];

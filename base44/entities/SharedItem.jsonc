@@ -1,0 +1,85 @@
+{
+  "name": "SharedItem",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
+    },
+    "content": {
+      "type": "string",
+      "title": "Contenido/Datos"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "nota",
+        "devocional",
+        "recurso",
+        "reporte",
+        "lista",
+        "otro"
+      ],
+      "default": "nota",
+      "title": "Categor\u00eda"
+    },
+    "owner_email": {
+      "type": "string",
+      "title": "Email del propietario"
+    },
+    "owner_name": {
+      "type": "string",
+      "title": "Nombre del propietario"
+    },
+    "shared_with": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "viewer",
+              "editor"
+            ]
+          },
+          "invited_at": {
+            "type": "string"
+          },
+          "accepted": {
+            "type": "boolean"
+          }
+        }
+      },
+      "default": [],
+      "title": "Compartido con"
+    },
+    "is_public": {
+      "type": "boolean",
+      "default": false,
+      "title": "P\u00fablico"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "title": "Etiquetas"
+    }
+  },
+  "required": [
+    "title",
+    "owner_email"
+  ]
+}

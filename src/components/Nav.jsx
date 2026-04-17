@@ -80,6 +80,7 @@ const navLinks = [
   { label: "Centro de Comando (Admin)", href: "/admin/centro", leaderOnly: true },
   { label: "Crecimiento (Admin)", href: "/admin/crecimiento", leaderOnly: true }
 ]},
+{ label: "COMPARTIR", href: "/shared-data", items: null },
 { label: "DAR", href: "/donaciones", items: null }];
 
 

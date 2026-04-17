@@ -6,8 +6,6 @@ import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 const ALL_SECTIONS = [
   { id: "slider", label: "Carrusel Destacado" },
   { id: "quienes", label: "Quiénes Somos" },
-  { id: "biblevisit", label: "Biblia + Planea Visita" },
-  { id: "prayerdevotional", label: "Oración + Devocional" },
   { id: "bible", label: "Biblia Interactiva" },
   { id: "devotional", label: "Devocional del Día" },
   { id: "prayer", label: "Oración" },

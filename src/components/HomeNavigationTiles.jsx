@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronRight, ChevronDown, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Home, Users, Church, ClipboardList } from "lucide-react";
+import { ChevronRight, ChevronDown, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Home, Users, Church, ClipboardList, MapPin, Share2, Flame } from "lucide-react";
 import UcdhWatermark from "./UcdhWatermark";
 import { useAuth } from "@/lib/AuthContext";
+import { base44 } from "@/api/base44Client";
 
 const LEADER_ROLES = ["admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
 
@@ -64,6 +65,7 @@ const SUB_IMAGES = {
   "/mensajes-hub": "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60",
   "/ministerios-hub": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60",
   "/comunidad": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=60",
+  "/shared-data": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=60",
 };
 
 const TILES = [
@@ -169,6 +171,9 @@ const TILES = [
       { label: "Testimonios Multimedia", href: "/testimonios-multimedia" },
     ],
   },
+  { label: "Datos Compartidos", href: "/shared-data", icon: Share2,
+    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=60",
+  },
   { label: "Celebración Semanal", href: "/service-planner", icon: ClipboardList, leaderOnly: true,
     image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
     items: [
@@ -262,11 +267,56 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
   );
 }
 
+/* Half-width pill pairs at the bottom of the pill list */
+const HALF_PILL_PAIRS = [
+  [
+    { label: "La Biblia", href: "/biblia", icon: BookOpen, image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=600&q=80" },
+    { label: "Planea Tu Visita", href: "/onboarding", icon: MapPin, image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80" },
+  ],
+  [
+    { label: "Oración", href: "/oracion", icon: Heart, image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=600&q=80" },
+    { label: "Devocional", href: "/devocionales", icon: BookOpen, image: "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=600&q=80", showDevocional: true },
+  ],
+];
+
+function HalfPill({ pill, onNavigate, devocionalTitle }) {
+  const Icon = pill.icon;
+  return (
+    <button
+      onClick={() => onNavigate(pill.href)}
+      className="flex-1 relative overflow-hidden rounded-full h-[100px] lg:h-[80px] active:scale-[0.98]"
+      style={{ WebkitTapHighlightColor: 'transparent', transition: 'transform 0.1s ease', border: '1px solid rgba(209,171,92,0.25)' }}
+    >
+      <img src={pill.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.28)' }} loading="lazy" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
+      <div className="relative z-10 flex items-center h-full px-4 gap-2.5">
+        <div className="w-9 h-9 rounded-xl bg-ndfm-gold/15 flex items-center justify-center shrink-0">
+          <Icon size={18} className="text-ndfm-gold" strokeWidth={1.8} />
+        </div>
+        <div className="flex-1 text-left min-w-0">
+          <span className="font-sans font-semibold text-white text-[14px] lg:text-[15px] tracking-wide block truncate">{pill.label}</span>
+          {pill.showDevocional && devocionalTitle && (
+            <span className="font-sans text-[9px] text-ndfm-gold/70 truncate block">{devocionalTitle}</span>
+          )}
+        </div>
+        <ChevronRight size={14} className="text-white/25 shrink-0" />
+      </div>
+    </button>
+  );
+}
+
 export default function HomeNavigationTiles() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const [openTile, setOpenTile] = useState(null);
+  const [devocionalTitle, setDevocionalTitle] = useState("");
   const userRole = user?.role || "user";
+
+  useEffect(() => {
+    base44.entities.Devocional.filter({ published: true }, "-created_date", 1)
+      .then(res => { if (res.length > 0) setDevocionalTitle(res[0].title); })
+      .catch(() => {});
+  }, []);
 
   const handleNavigate = (href) => {
     setOpenTile(null);
@@ -295,6 +345,15 @@ export default function HomeNavigationTiles() {
             onToggle={() => setOpenTile(openTile === tile.href ? null : tile.href)}
             onNavigate={handleNavigate}
           />
+        ))}
+
+        {/* Half-width pill pairs at the bottom */}
+        {HALF_PILL_PAIRS.map((pair, i) => (
+          <div key={`half-${i}`} className="flex gap-3">
+            {pair.map(pill => (
+              <HalfPill key={pill.href} pill={pill} onNavigate={handleNavigate} devocionalTitle={devocionalTitle} />
+            ))}
+          </div>
         ))}
       </div>
     </section>
