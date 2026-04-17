@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronRight, ChevronDown, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Home, Users } from "lucide-react";
+import { ChevronRight, ChevronDown, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Home, Users, Church, ClipboardList, Tv, Radio } from "lucide-react";
 import UcdhWatermark from "./UcdhWatermark";
+import { base44 } from "@/api/base44Client";
 
 const TILES = [
   { label: "Inicio", href: "/virtual-tour", icon: Home,
@@ -12,10 +13,19 @@ const TILES = [
       { label: "Directorio de Talentos", href: "/directorio-talentos" },
     ],
   },
+  { label: "Planes de Lectura", href: "/planes-lectura", icon: BookOpen,
+    image: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=800&q=60",
+    items: [
+      { label: "Todos los Planes", href: "/planes-lectura" },
+      { label: "Biblia en 90 Días", href: "/planes-lectura" },
+      { label: "Oración 7 Días", href: "/planes-lectura" },
+      { label: "Identidad en Cristo", href: "/planes-lectura" },
+    ],
+  },
   { label: "Media", href: "/mensajes-hub", icon: Play,
     image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
     items: [
-      { label: "Predicaciones", href: "/blog-predicaciones" },
+      { label: "Predicaciones Recientes", href: "/blog-predicaciones" },
       { label: "Series", href: "/series-predicaciones" },
       { label: "Predicadores", href: "/predicadores" },
       { label: "Galería", href: "/galeria" },
@@ -29,12 +39,13 @@ const TILES = [
       { label: "Registro de Eventos", href: "/registro-eventos" },
     ],
   },
-  { label: "Ministerios", href: "/ministerios-hub", icon: Heart,
+  { label: "Ministerios", href: "/ministerios-hub", icon: Church,
     image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
     items: [
       { label: "SuperKids", href: "/superkids" },
       { label: "YouthVerse", href: "/youthverse" },
       { label: "Hijas del Rey", href: "/hijas-del-rey" },
+      { label: "Hijos del Rey", href: "/hijos-del-rey" },
       { label: "Matrimonios", href: "/matrimonios" },
       { label: "Casas de Vida", href: "/casas-de-vida" },
       { label: "Voluntarios", href: "/voluntarios" },
@@ -44,22 +55,24 @@ const TILES = [
     image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
     items: [
       { label: "Devocionales", href: "/devocionales" },
-      { label: "Planes de Lectura", href: "/planes-lectura" },
       { label: "Rutas de Aprendizaje", href: "/rutas" },
       { label: "Retos Espirituales", href: "/retos" },
       { label: "Discipulado", href: "/clases-discipulado" },
     ],
   },
-  { label: "Notas", href: "/notas", icon: StickyNote,
-    image: "https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&q=60",
-  },
   { label: "Próximos Pasos", href: "/primeros-pasos-hub", icon: Sparkles,
-    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=60",
+    image: "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=800&q=60",
     items: [
+      { label: "Primeros Pasos Hub", href: "/primeros-pasos-hub" },
       { label: "Onboarding", href: "/onboarding" },
       { label: "Nuevos Creyentes", href: "/nuevos-creyentes" },
+      { label: "Visita NDFM", href: "/visita" },
       { label: "Mentoría", href: "/mentoria" },
+      { label: "Mentoría Personal", href: "/ministerio-mentores" },
     ],
+  },
+  { label: "Notas", href: "/notas", icon: StickyNote,
+    image: "https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&q=60",
   },
   { label: "Sembrar", href: "/donaciones", icon: DollarSign,
     image: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800&q=60",
@@ -82,6 +95,15 @@ const TILES = [
       { label: "Directorio", href: "/directorio" },
       { label: "Encuestas", href: "/encuestas" },
       { label: "Formularios", href: "/formularios" },
+    ],
+  },
+  { label: "Servicio Semanal", href: "/service-planner", icon: ClipboardList,
+    image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
+    items: [
+      { label: "Planificador", href: "/service-planner" },
+      { label: "A/V Team", href: "/av-team" },
+      { label: "Production Managers", href: "/production-team" },
+      { label: "Floor Managers", href: "/floor-managers" },
     ],
   },
 ];
@@ -137,23 +159,31 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
         </div>
       </button>
 
-      {/* Dropdown — instant open/close, no transition lag */}
+      {/* Dropdown — image tiles grid */}
       {hasItems && isOpen && (
-        <div className="mx-4 mt-1.5 mb-1 rounded-2xl bg-[rgba(22,20,18,0.92)] backdrop-blur-md border border-white/[0.06] overflow-hidden">
-          {tile.items.map((sub, i) => (
-            <button
-              key={sub.href}
-              onClick={() => onNavigate(sub.href)}
-              className="w-full flex items-center justify-between px-5 py-3 active:bg-white/[0.06]"
-              style={{
-                WebkitTapHighlightColor: 'transparent',
-                borderBottom: i < tile.items.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none',
-              }}
-            >
-              <span className="font-sans text-[13px] text-white/65 font-medium">{sub.label}</span>
-              <ChevronRight size={13} className="text-ndfm-gold/40 shrink-0" />
-            </button>
-          ))}
+        <div className="mx-3 mt-2 mb-1 rounded-2xl bg-[rgba(22,20,18,0.95)] backdrop-blur-md border border-white/[0.06] p-3 overflow-hidden">
+          <div className="grid grid-cols-2 gap-2">
+            {tile.items.map((sub) => (
+              <button
+                key={sub.label + sub.href}
+                onClick={() => onNavigate(sub.href)}
+                className="relative h-[56px] rounded-xl overflow-hidden text-left group active:scale-[0.97]"
+                style={{ WebkitTapHighlightColor: 'transparent', border: '1px solid rgba(255,255,255,0.06)' }}
+              >
+                <img
+                  src={tile.image}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover"
+                  style={{ filter: 'brightness(0.2) saturate(0.6)' }}
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
+                <div className="relative z-10 flex items-center h-full px-3 gap-2">
+                  <span className="font-sans text-[12px] text-white/80 font-semibold leading-tight group-hover:text-ndfm-gold transition-colors">{sub.label}</span>
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
       )}
     </div>

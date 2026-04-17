@@ -74,6 +74,7 @@ const MORE_CATEGORIES = [
     img: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=80",
     items: [
       { label: "Calendario", icon: Calendar, href: "/calendario" },
+      { label: "Servicio Semanal", icon: ClipboardList, href: "/service-planner" },
       { label: "Encuestas", icon: ClipboardList, href: "/encuestas" },
       { label: "Formularios", icon: FileText, href: "/formularios" },
       { label: "Descargas", icon: Download, href: "/descargas" },

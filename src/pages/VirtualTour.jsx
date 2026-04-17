@@ -145,9 +145,9 @@ export default function VirtualTour() {
     <div className="bg-ndfm-dark fixed inset-0 flex flex-col">
       {!isFirstTime && <Nav />}
 
-      {/* Progress Bar — compact, zero gap */}
-      <div className="shrink-0 bg-ndfm-deeper/90 backdrop-blur-xl border-b border-white/6 px-4 py-1.5"
-        style={{ paddingTop: isFirstTime ? 'calc(env(safe-area-inset-top) + 4px)' : 'max(72px, calc(env(safe-area-inset-top) + 52px))' }}>
+      {/* Progress Bar — tight to top, no gap */}
+      <div className="shrink-0 bg-ndfm-deeper/90 backdrop-blur-xl border-b border-white/6 px-4 py-1"
+        style={{ paddingTop: isFirstTime ? 'calc(env(safe-area-inset-top) + 2px)' : 'calc(env(safe-area-inset-top) + 44px)' }}>
         <div className="max-w-[800px] mx-auto">
           <div className="flex items-center justify-between mb-1.5">
             <span className="font-sans text-[9px] font-bold text-ndfm-gold uppercase tracking-[2px]">
@@ -173,8 +173,8 @@ export default function VirtualTour() {
             exit="exit"
             transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            {/* Hero Image */}
-            <div className="relative h-[28vh] md:h-[40vh] overflow-hidden">
+            {/* Hero Image — taller on mobile for more visual impact */}
+            <div className="relative h-[32vh] md:h-[40vh] overflow-hidden">
               <img src={stepImage} alt="" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-ndfm-dark via-ndfm-dark/50 to-transparent" />
               {isAdmin && (
@@ -226,8 +226,8 @@ export default function VirtualTour() {
         </AnimatePresence>
       </div>
 
-      {/* Navigation — sticky bottom */}
-      <div className="shrink-0 bg-ndfm-deeper/95 backdrop-blur-xl border-t border-white/6 px-3 py-2" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 56px)' }}>
+      {/* Navigation — sticky bottom, above tab bar */}
+      <div className="shrink-0 bg-ndfm-deeper/95 backdrop-blur-xl border-t border-white/6 px-3 py-1.5" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 54px)' }}>
         <div className="max-w-[800px] mx-auto flex items-center justify-between gap-3">
           <button onClick={goPrev} disabled={isFirst}
             className="flex items-center gap-1 font-sans font-bold text-[12px] text-white/50 hover:text-white disabled:opacity-20 px-3 py-2.5">

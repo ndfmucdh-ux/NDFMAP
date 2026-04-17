@@ -72,6 +72,10 @@ const navLinks = [
 },
 { label: "CALENDARIO", href: "/calendario", items: [
   { label: "Próximos Eventos", href: "/calendario" },
+  { label: "Servicio Semanal", href: "/service-planner" },
+  { label: "A/V Team", href: "/av-team" },
+  { label: "Production Team", href: "/production-team" },
+  { label: "Floor Managers", href: "/floor-managers" },
   { label: "Planificador (Admin)", href: "/admin/planificador" },
   { label: "Centro de Comando (Admin)", href: "/admin/centro" },
   { label: "Crecimiento (Admin)", href: "/admin/crecimiento" }

@@ -74,6 +74,10 @@ import AdminCrecimiento from './pages/AdminCrecimiento';
 import CanalOracion from './pages/CanalOracion';
 import CasaDashboard from './pages/CasaDashboard';
 import RetosEspirituales from './pages/RetosEspirituales';
+import ServicePlanner from './pages/ServicePlanner';
+import AVTeam from './pages/AVTeam';
+import ProductionTeam from './pages/ProductionTeam';
+import FloorManagers from './pages/FloorManagers';
 
 /* Scroll to top on every route change — fixes pages showing at bottom */
 function ScrollToTop() {
@@ -197,6 +201,10 @@ const AuthenticatedApp = () => {
       <Route path="/canal-oracion" element={<CanalOracion />} />
       <Route path="/casa-dashboard" element={<CasaDashboard />} />
       <Route path="/retos" element={<RetosEspirituales />} />
+      <Route path="/service-planner" element={<ServicePlanner />} />
+      <Route path="/av-team" element={<AVTeam />} />
+      <Route path="/production-team" element={<ProductionTeam />} />
+      <Route path="/floor-managers" element={<FloorManagers />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
       </div>

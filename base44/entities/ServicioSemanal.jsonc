@@ -1,0 +1,190 @@
+{
+  "name": "ServicioSemanal",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo del Servicio"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha (YYYY-MM-DD)"
+    },
+    "time": {
+      "type": "string",
+      "title": "Hora",
+      "default": "11:00 AM"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "servicio_dominical",
+        "servicio_miercoles",
+        "especial",
+        "conferencia",
+        "clase",
+        "otro"
+      ],
+      "default": "servicio_dominical",
+      "title": "Tipo"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "borrador",
+        "planificado",
+        "confirmado",
+        "completado"
+      ],
+      "default": "borrador",
+      "title": "Estado"
+    },
+    "preacher_name": {
+      "type": "string",
+      "title": "Predicador/Maestro"
+    },
+    "preacher_email": {
+      "type": "string",
+      "title": "Email del Predicador"
+    },
+    "sermon_title": {
+      "type": "string",
+      "title": "T\u00edtulo del Mensaje/Clase"
+    },
+    "sermon_series": {
+      "type": "string",
+      "title": "Serie"
+    },
+    "main_scripture": {
+      "type": "string",
+      "title": "Escritura Principal"
+    },
+    "additional_scriptures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "title": "Escrituras Adicionales"
+    },
+    "sermon_notes": {
+      "type": "string",
+      "title": "Notas del Mensaje"
+    },
+    "worship_leader": {
+      "type": "string",
+      "title": "L\u00edder de Adoraci\u00f3n"
+    },
+    "worship_songs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "bpm": {
+            "type": "string"
+          }
+        }
+      },
+      "default": [],
+      "title": "Canciones de Adoraci\u00f3n"
+    },
+    "av_notes": {
+      "type": "string",
+      "title": "Notas para A/V"
+    },
+    "graphics_slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      },
+      "default": [],
+      "title": "Slides/Gr\u00e1ficos"
+    },
+    "lighting_cues": {
+      "type": "string",
+      "title": "Notas de Iluminaci\u00f3n"
+    },
+    "media_assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "default": [],
+      "title": "Media/Videos"
+    },
+    "production_notes": {
+      "type": "string",
+      "title": "Notas de Producci\u00f3n"
+    },
+    "floor_notes": {
+      "type": "string",
+      "title": "Notas Floor Manager"
+    },
+    "run_of_show": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "string"
+          },
+          "item": {
+            "type": "string"
+          },
+          "responsible": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      },
+      "default": [],
+      "title": "Orden del Servicio"
+    },
+    "announcements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "title": "Anuncios"
+    },
+    "special_needs": {
+      "type": "string",
+      "title": "Necesidades Especiales"
+    }
+  },
+  "required": [
+    "title",
+    "date"
+  ]
+}

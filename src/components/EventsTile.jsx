@@ -15,32 +15,28 @@ export default function EventsTile() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    base44.entities.Evento.list("-date", 100).then(data => {
-      // Get today at midnight for proper comparison
+    base44.entities.Evento.list("-date", 200).then(data => {
+      console.log("[EventsTile] Total events fetched:", data.length);
+      
       const now = new Date();
       const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
       
       // Filter future events (date >= today)
-      const future = data.filter(e => {
-        if (!e.date) return false;
-        return e.date >= todayStr;
-      });
+      const future = data.filter(e => e.date && e.date >= todayStr);
+      console.log("[EventsTile] Future events:", future.length, "todayStr:", todayStr);
       
       // Sort chronologically
-      const sorted = future.sort((a, b) => {
-        if (a.date < b.date) return -1;
-        if (a.date > b.date) return 1;
-        return 0;
-      });
+      const sorted = future.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
       
       if (sorted.length > 0) {
         setEvents(sorted.slice(0, 12));
-      } else if (data.length > 0) {
-        // No future events — show most recent ones as fallback
+      } else {
+        // No future events — show ALL events sorted by most recent
+        console.log("[EventsTile] No future events, showing recent as fallback");
         const recent = [...data].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
         setEvents(recent.slice(0, 8));
       }
-    }).catch(err => console.error("EventsTile fetch error:", err));
+    }).catch(err => console.error("[EventsTile] fetch error:", err));
   }, []);
 
   useEffect(() => {
@@ -52,8 +48,12 @@ export default function EventsTile() {
   const go = () => { navigate("/calendario"); window.scrollTo({ top: 0 }); };
 
   const count = events.length;
-  const mobileShift = count * (232);
-  const desktopShift = count * (296);
+  // Each card is w-[220px]+gap(12) on mobile, w-[280px]+gap(16) on desktop
+  // We triple the cards for infinite loop, so shift by one full set
+  const mobileShift = count * 232;
+  const desktopShift = count * 296;
+  
+  console.log("[EventsTile] Rendering marquee with", count, "events, mobileShift:", mobileShift);
 
   if (events.length === 0) {
     return (
@@ -136,20 +136,21 @@ export default function EventsTile() {
       </div>
 
       <style dangerouslySetInnerHTML={{ __html: `
-        @keyframes scrollEvents {
+        @keyframes scrollEvents_${count} {
           0% { transform: translateX(0); }
           100% { transform: translateX(-${mobileShift}px); }
         }
-        @keyframes scrollEventsDesktop {
+        @keyframes scrollEventsDesktop_${count} {
           0% { transform: translateX(0); }
           100% { transform: translateX(-${desktopShift}px); }
         }
         .events-track {
-          animation: scrollEvents 25s linear infinite;
+          animation: scrollEvents_${count} ${Math.max(count * 4, 20)}s linear infinite;
+          will-change: transform;
         }
         @media (min-width: 768px) {
           .events-track {
-            animation: scrollEventsDesktop 35s linear infinite;
+            animation: scrollEventsDesktop_${count} ${Math.max(count * 5, 30)}s linear infinite;
           }
         }
       ` }} />
