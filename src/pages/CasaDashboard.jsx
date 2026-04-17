@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import Nav from "../components/Nav";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
-import { ArrowLeft, Users, Calendar, DollarSign, BarChart3, MessageCircle, StickyNote, AlertTriangle, BookOpen } from "lucide-react";
+import { ArrowLeft, Users, Calendar, DollarSign, BarChart3, MessageCircle, StickyNote, AlertTriangle, BookOpen, GraduationCap } from "lucide-react";
 import CasaMembers from "../components/casas/CasaMembers";
 import CasaClasses from "../components/casas/CasaClasses";
 import CasaAttendance from "../components/casas/CasaAttendance";
@@ -13,9 +13,11 @@ import CasaNotes from "../components/casas/CasaNotes";
 import CasaChat from "../components/casas/CasaChat";
 import CasaMetrics from "../components/casas/CasaMetrics";
 import CasaItinerary from "../components/casas/CasaItinerary";
+import CasaDiscipulado from "../components/casas/CasaDiscipulado";
 
 const TABS = [
   { id: "members", label: "Miembros", icon: Users },
+  { id: "discipulado", label: "Discipulado", icon: GraduationCap },
   { id: "classes", label: "Clases", icon: BookOpen },
   { id: "attendance", label: "Asistencia", icon: Calendar },
   { id: "finances", label: "Finanzas", icon: DollarSign },
@@ -78,6 +80,7 @@ export default function CasaDashboard() {
 
   const TabContent = {
     members: CasaMembers,
+    discipulado: CasaDiscipulado,
     classes: CasaClasses,
     attendance: CasaAttendance,
     finances: CasaFinances,

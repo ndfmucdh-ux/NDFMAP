@@ -19,7 +19,7 @@ export default function SistemaOracion() {
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin';
   const [peticiones, setPeticiones] = useState([]);
-  const [form, setForm] = useState({ nombre: "", categoria: "Sanidad", texto: "", anonimo: false });
+  const [form, setForm] = useState({ nombre: "", categoria: "Sanidad", texto: "", anonimo: false, privacy: "publica" });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [notifyingId, setNotifyingId] = useState(null);
@@ -45,16 +45,22 @@ export default function SistemaOracion() {
       }
     } catch(e) {}
     
-    setForm({ nombre: "", categoria: "Sanidad", texto: "", anonimo: false });
+    setForm({ nombre: "", categoria: "Sanidad", texto: "", anonimo: false, privacy: "publica" });
     setSending(false);
     setSent(true);
     setTimeout(() => setSent(false), 4000);
   };
 
   const handlePray = async (p) => {
-    const updated = await base44.entities.PeticionOracion.update(p.id, { praying_count: (p.praying_count || 0) + 1 });
+    const newBy = [...(p.praying_by || [])];
+    if (user?.email && !newBy.includes(user.email)) newBy.push(user.email);
+    const updated = await base44.entities.PeticionOracion.update(p.id, { praying_count: (p.praying_count || 0) + 1, praying_by: newBy });
     setPeticiones(prev => prev.map(x => x.id === p.id ? updated : x));
     confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 }, colors: ['#D1AB5C', '#ffffff'] });
+    // Notify petition author
+    if (p.created_by && p.created_by !== user?.email) {
+      base44.entities.Notificacion.create({ title: "Alguien está orando por ti", message: `${user?.full_name || "Un hermano(a)"} está intercediendo por tu petición.`, type: "sistema", date: new Date().toISOString(), user_email: p.created_by }).catch(() => {});
+    }
   };
 
   const handleAnswered = async (p) => {
@@ -63,7 +69,14 @@ export default function SistemaOracion() {
     confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 }, colors: ['#4ade80', '#ffffff', '#D1AB5C'] });
   };
 
-  const displayedPeticiones = peticiones.filter(p => tab === 'activo' ? p.status !== 'respondida' : p.status === 'respondida');
+  const displayedPeticiones = peticiones.filter(p => {
+    const statusMatch = tab === 'activo' ? p.status !== 'respondida' : p.status === 'respondida';
+    if (!statusMatch) return false;
+    // Privacy filter
+    if (p.privacy === "privada" && p.created_by !== user?.email) return false;
+    if (p.privacy === "lideres" && !isAdmin && p.created_by !== user?.email) return false;
+    return true;
+  });
 
   const handleAiPrayer = async (p) => {
     setAiGeneratingId(p.id);
@@ -182,10 +195,17 @@ Genera:
                 </Select>
                 <textarea value={form.texto} onChange={e => setForm({...form, texto: e.target.value})} placeholder="Detalla tu petición de oración. Nuestro equipo estará orando por ti..." rows={4} className="w-full px-5 py-4 font-serif text-[15px] text-white bg-black/30 border border-white/10 rounded-2xl focus:outline-none focus:border-ndfm-gold transition-all resize-none placeholder:text-white/30" />
                 
-                <label className="flex items-center gap-3 cursor-pointer bg-white/5 p-4 rounded-xl hover:bg-white/10 transition-colors border border-white/5">
-                  <input type="checkbox" checked={form.anonimo} onChange={e => setForm({...form, anonimo: e.target.checked})} className="w-5 h-5 accent-ndfm-gold rounded cursor-pointer" />
-                  <span className="font-sans font-bold text-[13px] text-white/80">Publicar de forma anónima</span>
-                </label>
+                <div className="flex gap-3">
+                  <label className="flex-1 flex items-center gap-3 cursor-pointer bg-white/5 p-4 rounded-xl hover:bg-white/10 transition-colors border border-white/5">
+                    <input type="checkbox" checked={form.anonimo} onChange={e => setForm({...form, anonimo: e.target.checked})} className="w-5 h-5 accent-ndfm-gold rounded cursor-pointer" />
+                    <span className="font-sans font-bold text-[13px] text-white/80">Anónimo</span>
+                  </label>
+                  <select value={form.privacy || "publica"} onChange={e => setForm({...form, privacy: e.target.value})} className="flex-1 px-4 py-4 font-sans text-[13px] text-white bg-white/5 border border-white/5 rounded-xl focus:outline-none focus:border-ndfm-gold">
+                    <option value="publica" className="bg-ndfm-dark">🌍 Pública</option>
+                    <option value="lideres" className="bg-ndfm-dark">🔒 Solo Líderes</option>
+                    <option value="privada" className="bg-ndfm-dark">🤫 Privada (solo yo)</option>
+                  </select>
+                </div>
                 
                 <button onClick={handleSubmit} disabled={sending || !form.texto} className="flex items-center justify-center gap-3 bg-gradient-to-r from-ndfm-gold to-ndfm-gold-light text-ndfm-dark font-sans font-black text-[15px] uppercase tracking-wider px-8 py-4 w-full rounded-2xl shadow-[0_10px_30px_rgba(209,171,92,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-40 disabled:hover:scale-100 mt-4 group">
                   {sent ? "¡Elevada al Padre!" : sending ? "Enviando..." : <><Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" /> Enviar Petición</>}
@@ -242,6 +262,8 @@ Genera:
                     <div className="flex-1">
                       <div className="flex flex-wrap items-center gap-3 mb-4">
                         <span className="font-sans font-black text-ndfm-dark text-[10px] uppercase tracking-widest bg-ndfm-gold px-3 py-1 rounded-full shadow-md">{p.categoria}</span>
+                        {p.privacy && p.privacy !== "publica" && <span className="font-sans text-[9px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-white/40 border border-white/10">{p.privacy === "lideres" ? "🔒 Líderes" : "🤫 Privada"}</span>}
+                        {p.assigned_intercessor && <span className="font-sans text-[9px] font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-400 border border-purple-500/20">🙏 Intercesor asignado</span>}
                         <span className="font-sans font-bold text-[13px] text-white/80 flex items-center gap-2">
                           <Users size={14} className="text-white/40" /> {p.anonimo ? "Hermano(a) en Cristo" : p.nombre || "Hermano(a) en Cristo"}
                         </span>
@@ -284,6 +306,19 @@ Genera:
                         >
                           <CheckCircle2 size={12}/> Milagro
                         </button>
+                        <input
+                          placeholder="Intercesor"
+                          className="w-[72px] px-1.5 py-1.5 rounded-xl bg-black/30 border border-white/10 text-white font-sans text-[8px] outline-none focus:border-ndfm-gold text-center"
+                          defaultValue={p.assigned_intercessor || ""}
+                          onBlur={async (e) => {
+                            if (e.target.value !== (p.assigned_intercessor || "")) {
+                              await base44.entities.PeticionOracion.update(p.id, { assigned_intercessor: e.target.value });
+                              if (e.target.value) {
+                                await base44.entities.Notificacion.create({ title: "Te han asignado una petición de oración", message: `El equipo pastoral te asignó interceder por: "${p.texto.substring(0,60)}..."`, type: "sistema", date: new Date().toISOString(), user_email: e.target.value });
+                              }
+                            }
+                          }}
+                        />
                         </>
                       )}
                     </div>

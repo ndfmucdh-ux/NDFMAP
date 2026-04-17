@@ -165,40 +165,45 @@ export default function MinisterioMentores() {
                   </div>
                 )}
                 
-                <div className="p-8 pb-0 text-center relative z-10">
-                  <div className="w-28 h-28 mx-auto rounded-full bg-ndfm-gold/10 border-4 border-ndfm-gold/20 overflow-hidden mb-5 group-hover:border-ndfm-gold/50 transition-colors shadow-inner">
-                    {m.avatar_url ? (
-                      <img src={m.avatar_url} alt={m.full_name} className="w-full h-full object-cover" />
-                    ) : (
-                      <Users className="w-12 h-12 text-ndfm-gold/50 m-auto mt-7" />
-                    )}
-                  </div>
-                  <h3 className="font-serif font-black text-white text-[22px] mb-1">{m.full_name}</h3>
-                  <p className="font-sans text-[11px] text-ndfm-gold font-bold uppercase tracking-wider mb-4">{m.specialties || 'Mentor Espiritual'}</p>
+                {/* Hero Image like StaffCard / Predicadores */}
+                <div className="h-[200px] relative overflow-hidden bg-gradient-to-br from-ndfm-gold/10 to-ndfm-surface">
+                  {m.avatar_url ? (
+                    <img src={m.avatar_url} alt={m.full_name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" style={{ objectPosition: `center ${m.avatar_position_y || 30}%` }} />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <Users className="w-16 h-16 text-ndfm-gold/20" />
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-transparent to-transparent" />
+                  <span className="absolute top-3 left-3 bg-ndfm-gold/90 text-ndfm-dark font-sans text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-lg">
+                    Mentor
+                  </span>
                 </div>
                 
-                <div className="px-8 flex-1">
-                  <p className="font-serif text-white/60 text-[14px] leading-relaxed mb-6 text-center line-clamp-3">
+                <div className="p-6 flex-1 flex flex-col">
+                  <h3 className="font-serif font-black text-white text-[22px] mb-1">{m.full_name}</h3>
+                  <p className="font-sans text-[11px] text-ndfm-gold font-bold uppercase tracking-wider mb-3">{m.specialties || 'Mentor Espiritual'}</p>
+                  <p className="font-serif text-white/50 text-[13px] leading-relaxed mb-4 line-clamp-3 italic">
                     "{m.bio || 'Dispuesto a escucharte y acompañarte en fe.'}"
                   </p>
                   
                   {m.availability && (
-                    <div className="flex items-center justify-center gap-2 font-sans text-[12px] text-white/50 mb-6 bg-black/30 py-2 rounded-xl border border-white/5">
-                      <Clock size={14} className="text-ndfm-gold" /> {m.availability}
+                    <div className="flex items-center gap-2 font-sans text-[11px] text-white/40 mb-4">
+                      <Clock size={12} className="text-ndfm-gold" /> {m.availability}
                     </div>
                   )}
-                </div>
-                
-                <div className="p-6 pt-0 mt-auto">
-                  {m.contact_link ? (
-                    <a href={m.contact_link} target="_blank" rel="noopener noreferrer" className="w-full flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] py-3.5 rounded-full hover:bg-ndfm-gold-light transition-all shadow-gold">
-                      Agendar Cita Externa <LinkIcon size={14} />
-                    </a>
-                  ) : (
-                    <button onClick={() => { setSelectedMentor(m); setShowCitaModal(true); }} className="w-full flex items-center justify-center gap-2 bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/30 font-sans font-bold text-[13px] py-3.5 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark transition-all">
-                      Solicitar Mentoría Uno a Uno <ArrowRight size={14} />
-                    </button>
-                  )}
+                  
+                  <div className="mt-auto">
+                    {m.contact_link ? (
+                      <a href={m.contact_link} target="_blank" rel="noopener noreferrer" className="w-full flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] py-3.5 rounded-full hover:bg-ndfm-gold-light transition-all shadow-gold">
+                        Agendar Cita Externa <LinkIcon size={14} />
+                      </a>
+                    ) : (
+                      <button onClick={() => { setSelectedMentor(m); setShowCitaModal(true); }} className="w-full flex items-center justify-center gap-2 bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/30 font-sans font-bold text-[13px] py-3.5 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark transition-all">
+                        Solicitar Mentoría <ArrowRight size={14} />
+                      </button>
+                    )}
+                  </div>
                 </div>
               </motion.div>
             ))}
