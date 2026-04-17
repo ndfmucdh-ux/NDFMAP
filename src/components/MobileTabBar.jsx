@@ -91,6 +91,7 @@ const MORE_CATEGORIES = [
       { label: "Asistencia", icon: ClipboardList, href: "/asistencia" },
       { label: "Biblioteca", icon: BookOpen, href: "/biblioteca" },
       { label: "Compartidos", icon: Share2, href: "/shared-data" },
+      { label: "Tareas", icon: ClipboardList, href: "/tareas" },
     ]
   },
 ];

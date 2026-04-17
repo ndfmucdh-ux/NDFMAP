@@ -6,9 +6,27 @@
       "type": "string",
       "title": "ID Evento"
     },
+    "ministerio_id": {
+      "type": "string",
+      "title": "ID Ministerio"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "evento",
+        "ministerio",
+        "general"
+      ],
+      "default": "general",
+      "title": "\u00c1mbito"
+    },
     "title": {
       "type": "string",
       "title": "Tarea"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
     },
     "assigned_to": {
       "type": "string",
@@ -23,7 +41,9 @@
       "enum": [
         "pendiente",
         "en_progreso",
-        "completada"
+        "completada",
+        "revisada",
+        "rechazada"
       ],
       "default": "pendiente"
     },
@@ -32,9 +52,21 @@
       "enum": [
         "baja",
         "media",
-        "alta"
+        "alta",
+        "urgente"
       ],
       "default": "media"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "tarea",
+        "examen",
+        "quiz",
+        "trabajo"
+      ],
+      "default": "tarea",
+      "title": "Tipo"
     },
     "due_date": {
       "type": "string",
@@ -42,10 +74,33 @@
     },
     "notes": {
       "type": "string"
+    },
+    "submission_text": {
+      "type": "string",
+      "title": "Respuesta/Entrega del voluntario"
+    },
+    "submission_file_url": {
+      "type": "string",
+      "title": "Archivo adjunto"
+    },
+    "ai_grade": {
+      "type": "string",
+      "title": "Calificaci\u00f3n IA"
+    },
+    "ai_feedback": {
+      "type": "string",
+      "title": "Retroalimentaci\u00f3n IA"
+    },
+    "leader_grade": {
+      "type": "string",
+      "title": "Calificaci\u00f3n del l\u00edder"
+    },
+    "completed_at": {
+      "type": "string",
+      "title": "Fecha de completado"
     }
   },
   "required": [
-    "evento_id",
     "title"
   ]
 }

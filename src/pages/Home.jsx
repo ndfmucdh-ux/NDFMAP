@@ -79,7 +79,7 @@ const SECTION_MAP = {
 
 };
 
-const DEFAULT_ORDER = ["quienes","navtiles","slider","livestream","giving","testimonials","events","scripture"];
+const DEFAULT_ORDER = ["quienes","navtiles","slider","giving","livestream","testimonials","events","scripture"];
 
 export default function Home() {
   const { user } = useAuth();

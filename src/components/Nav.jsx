@@ -81,6 +81,7 @@ const navLinks = [
   { label: "Crecimiento (Admin)", href: "/admin/crecimiento", leaderOnly: true }
 ]},
 { label: "COMPARTIR", href: "/shared-data", items: null },
+{ label: "TAREAS", href: "/tareas", items: null },
 { label: "DAR", href: "/donaciones", items: null }];
 
 

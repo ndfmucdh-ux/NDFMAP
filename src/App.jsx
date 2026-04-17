@@ -79,6 +79,7 @@ import AVTeam from './pages/AVTeam';
 import ProductionTeam from './pages/ProductionTeam';
 import FloorManagers from './pages/FloorManagers';
 import SharedData from './pages/SharedData';
+import TareasLiderazgo from './pages/TareasLiderazgo';
 
 /* Scroll to top on every route change — fixes pages showing at bottom */
 function ScrollToTop() {
@@ -207,6 +208,7 @@ const AuthenticatedApp = () => {
       <Route path="/production-team" element={<ProductionTeam />} />
       <Route path="/floor-managers" element={<FloorManagers />} />
       <Route path="/shared-data" element={<SharedData />} />
+      <Route path="/tareas" element={<TareasLiderazgo />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
       </div>
