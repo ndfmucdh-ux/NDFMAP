@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { X, Plus, Trash2 } from "lucide-react";
+import { X, Plus, Trash2, Library } from "lucide-react";
 import { format } from "date-fns";
+import DraggableRunOfShow from "./DraggableRunOfShow";
+import SongLibrary from "./SongLibrary";
 
 export default function ServiceFormModal({ service, selectedDate, onSave, onClose }) {
   const [form, setForm] = useState(service || {
@@ -15,6 +17,7 @@ export default function ServiceFormModal({ service, selectedDate, onSave, onClos
   });
   const [saving, setSaving] = useState(false);
   const [tab, setTab] = useState("general");
+  const [showSongLibrary, setShowSongLibrary] = useState(false);
 
   const handleSubmit = async () => {
     if (!form.title || !form.date) return;
@@ -123,35 +126,31 @@ export default function ServiceFormModal({ service, selectedDate, onSave, onClos
           {tab === "worship" && <>
             <div><label className={labelClass}>Líder de Adoración</label><input value={form.worship_leader} onChange={e => setForm({ ...form, worship_leader: e.target.value })} className={inputClass} /></div>
             <div className="space-y-2">
-              <label className={labelClass}>Canciones</label>
+              <div className="flex items-center justify-between">
+                <label className={labelClass}>Canciones</label>
+                <button onClick={() => setShowSongLibrary(true)} className="flex items-center gap-1 text-ndfm-gold font-sans text-[10px] font-bold hover:text-ndfm-gold-light transition-colors">
+                  <Library size={12} /> Biblioteca
+                </button>
+              </div>
               {(form.worship_songs || []).map((song, i) => (
                 <div key={i} className="flex gap-2 items-center">
                   <input placeholder="Canción" value={song.title} onChange={e => { const s = [...form.worship_songs]; s[i] = { ...s[i], title: e.target.value }; setForm({ ...form, worship_songs: s }); }} className={`${inputClass} flex-1`} />
                   <input placeholder="Tono" value={song.key} onChange={e => { const s = [...form.worship_songs]; s[i] = { ...s[i], key: e.target.value }; setForm({ ...form, worship_songs: s }); }} className={`${inputClass} w-16`} />
+                  <input placeholder="BPM" value={song.bpm || ""} onChange={e => { const s = [...form.worship_songs]; s[i] = { ...s[i], bpm: e.target.value }; setForm({ ...form, worship_songs: s }); }} className={`${inputClass} w-16`} />
                   <button onClick={() => setForm({ ...form, worship_songs: form.worship_songs.filter((_, j) => j !== i) })} className="text-red-400/50 hover:text-red-400"><Trash2 size={14} /></button>
                 </div>
               ))}
-              <button onClick={addSong} className="flex items-center gap-1 text-ndfm-gold font-sans text-[11px] font-bold"><Plus size={12} /> Agregar canción</button>
+              <button onClick={addSong} className="flex items-center gap-1 text-ndfm-gold font-sans text-[11px] font-bold"><Plus size={12} /> Agregar manualmente</button>
             </div>
+            {showSongLibrary && <SongLibrary onSelectSong={(song) => setForm({ ...form, worship_songs: [...(form.worship_songs || []), song] })} onClose={() => setShowSongLibrary(false)} />}
           </>}
 
           {tab === "runshow" && <>
-            <div className="space-y-2">
-              {(form.run_of_show || []).map((item, i) => (
-                <div key={i} className="bg-white/3 border border-white/8 rounded-xl p-3 space-y-2">
-                  <div className="flex gap-2">
-                    <input placeholder="Hora" value={item.time} onChange={e => updateRunItem(i, "time", e.target.value)} className={`${inputClass} w-20`} />
-                    <input placeholder="Elemento" value={item.item} onChange={e => updateRunItem(i, "item", e.target.value)} className={`${inputClass} flex-1`} />
-                    <button onClick={() => removeRunItem(i)} className="text-red-400/50 hover:text-red-400"><Trash2 size={14} /></button>
-                  </div>
-                  <div className="flex gap-2">
-                    <input placeholder="Responsable" value={item.responsible} onChange={e => updateRunItem(i, "responsible", e.target.value)} className={`${inputClass} flex-1`} />
-                    <input placeholder="Notas" value={item.notes} onChange={e => updateRunItem(i, "notes", e.target.value)} className={`${inputClass} flex-1`} />
-                  </div>
-                </div>
-              ))}
-              <button onClick={addRunItem} className="w-full py-2 border border-dashed border-white/15 rounded-xl text-ndfm-gold font-sans text-[11px] font-bold flex items-center justify-center gap-1"><Plus size={12} /> Agregar Elemento</button>
-            </div>
+            <p className="font-sans text-[10px] text-white/30 mb-2">Arrastra para reordenar el orden del servicio</p>
+            <DraggableRunOfShow
+              items={form.run_of_show || []}
+              onChange={(items) => setForm({ ...form, run_of_show: items })}
+            />
           </>}
 
           {tab === "production" && <>

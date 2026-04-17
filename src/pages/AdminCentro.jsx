@@ -24,6 +24,7 @@ import RoleRequestsAdmin from "../components/admin/RoleRequestsAdmin";
 import AiReportGenerator from "../components/admin/AiReportGenerator";
 import AiContentGenerator from "../components/admin/AiContentGenerator";
 import TestEmailSender from "../components/admin/TestEmailSender";
+import { UpcomingServicesWidget, GivingSummaryWidget, WorkflowCardsWidget } from "../components/admin/DashboardWidgets";
 
 export default function AdminCentro() {
   const { user } = useAuth();
@@ -145,8 +146,13 @@ export default function AdminCentro() {
             <div className="grid lg:grid-cols-3 gap-6">
               <div className="lg:col-span-2 space-y-6">
                 <AdminQuickActions />
+                <UpcomingServicesWidget />
               </div>
-              <RecentActivityFeed />
+              <div className="space-y-6">
+                <GivingSummaryWidget />
+                <WorkflowCardsWidget />
+                <RecentActivityFeed />
+              </div>
             </div>
           </div>
         );

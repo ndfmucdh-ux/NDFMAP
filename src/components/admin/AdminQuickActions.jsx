@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { BarChart3, FileText, MessageSquare, Calendar, Users, Download, Shield, Zap } from "lucide-react";
+import { BarChart3, FileText, MessageSquare, Calendar, Users, Download, Shield, Zap, UserSearch } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useState } from "react";
 
@@ -27,6 +27,7 @@ export default function AdminQuickActions() {
   };
 
   const actions = [
+    { icon: UserSearch, label: "Personas CRM", desc: "Directorio y perfiles", onClick: () => navigate("/people-crm") },
     { icon: BarChart3, label: "Métricas Avanzadas", desc: "Análisis ministerial completo", onClick: () => navigate("/admin/centro?tab=analisis") },
     { icon: MessageSquare, label: "Pastoral", desc: "Seguimiento espiritual", onClick: () => navigate("/admin/centro?tab=pastoral") },
     { icon: Calendar, label: "Planificador", desc: "Gestión de eventos", onClick: () => navigate("/admin/centro?tab=planificador") },

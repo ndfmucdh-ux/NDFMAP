@@ -4,11 +4,12 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
-import { Calendar, Plus, ChevronRight, Clock, User, BookOpen, Music, Tv, Lightbulb, ClipboardList, X, Save, ChevronLeft } from "lucide-react";
+import { Calendar, Plus, ChevronRight, Clock, User, BookOpen, Music, Tv, Lightbulb, ClipboardList, X, Save, ChevronLeft, FileText, Library } from "lucide-react";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, addMonths, subMonths, parseISO } from "date-fns";
 import { es } from "date-fns/locale";
 import ServiceFormModal from "../components/service/ServiceFormModal";
 import ServiceDetailPanel from "../components/service/ServiceDetailPanel";
+import CCLIReport from "../components/service/CCLIReport";
 
 export default function ServicePlanner() {
   const { user } = useAuth();
@@ -21,6 +22,7 @@ export default function ServicePlanner() {
   const [editService, setEditService] = useState(null);
   const [detailService, setDetailService] = useState(null);
   const [view, setView] = useState("calendar");
+  const [showCCLI, setShowCCLI] = useState(false);
 
   useEffect(() => { loadServices(); }, []);
   const loadServices = () => base44.entities.ServicioSemanal.list("-date", 200).then(setServices).catch(() => {});
@@ -65,14 +67,20 @@ export default function ServicePlanner() {
           )}
         </div>
 
-        {/* View Toggle */}
-        <div className="flex gap-2 mb-6">
+        {/* View Toggle + CCLI */}
+        <div className="flex gap-2 mb-6 flex-wrap">
           {["calendar", "list"].map(v => (
             <button key={v} onClick={() => setView(v)}
               className={`px-4 py-2 rounded-full font-sans text-[11px] font-bold transition-all border ${view === v ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "bg-white/5 text-white/50 border-white/10"}`}>
               {v === "calendar" ? "Calendario" : "Lista"}
             </button>
           ))}
+          {isAdmin && (
+            <button onClick={() => setShowCCLI(true)}
+              className="px-4 py-2 rounded-full font-sans text-[11px] font-bold transition-all border bg-white/5 text-white/50 border-white/10 hover:border-ndfm-gold/30 flex items-center gap-1.5 ml-auto">
+              <FileText size={12} /> Reporte CCLI
+            </button>
+          )}
         </div>
 
         <div className="grid lg:grid-cols-3 gap-6">
@@ -181,6 +189,7 @@ export default function ServicePlanner() {
 
       {showForm && <ServiceFormModal service={editService} selectedDate={selectedDate} onSave={handleSave} onClose={() => { setShowForm(false); setEditService(null); }} />}
       {detailService && <ServiceDetailPanel service={detailService} isAdmin={isAdmin} onEdit={(s) => { setEditService(s); setDetailService(null); setShowForm(true); }} onClose={() => setDetailService(null)} onRefresh={loadServices} />}
+      {showCCLI && <CCLIReport onClose={() => setShowCCLI(false)} />}
       <Footer />
     </div>
   );
