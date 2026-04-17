@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { Tv, Monitor, BookOpen, Music, ChevronRight, Calendar, Image } from "lucide-react";
 import { format } from "date-fns";
 import ServiceDetailPanel from "../components/service/ServiceDetailPanel";
+import ServiceToolbar from "../components/service/ServiceToolbar";
 
 export default function AVTeam() {
   const { user } = useAuth();
@@ -104,6 +105,8 @@ export default function AVTeam() {
                     </div>
                   </div>
                 )}
+
+                <ServiceToolbar service={s} teamView="av" accentColor="blue" />
               </div>
             ))}
           </div>

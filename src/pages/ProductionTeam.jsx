@@ -6,6 +6,7 @@ import { base44 } from "@/api/base44Client";
 import { Radio, Clock, Lightbulb, ChevronRight, Calendar, ClipboardList } from "lucide-react";
 import { format } from "date-fns";
 import ServiceDetailPanel from "../components/service/ServiceDetailPanel";
+import ServiceToolbar from "../components/service/ServiceToolbar";
 
 export default function ProductionTeam() {
   const [services, setServices] = useState([]);
@@ -76,6 +77,7 @@ export default function ProductionTeam() {
                     </div>
                   )}
                 </div>
+                <ServiceToolbar service={s} teamView="production" accentColor="orange" />
               </div>
             ))}
           </div>

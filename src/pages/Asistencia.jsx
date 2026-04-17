@@ -6,9 +6,10 @@ import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import { CalendarCheck, Shield, QrCode, CheckCircle, Clock, MapPin, Trophy, Zap, Search, ChevronRight, Star } from "lucide-react";
+import { CalendarCheck, Shield, QrCode, CheckCircle, Clock, MapPin, Trophy, Zap, Search, ChevronRight, Star, Brain, Loader2 } from "lucide-react";
 import QRScanner from "../components/QRScanner";
 import { motion, AnimatePresence } from "framer-motion";
+import TeamAttendancePanel from "../components/attendance/TeamAttendancePanel";
 
 export default function Asistencia() {
   const { user } = useAuth();
@@ -20,6 +21,9 @@ export default function Asistencia() {
   const [tab, setTab] = useState("registrar");
   const [searchQuery, setSearchQuery] = useState("");
   const [justRegistered, setJustRegistered] = useState(null);
+  const [generatingQR, setGeneratingQR] = useState(null);
+  const [eventQR, setEventQR] = useState(null);
+  const isLeader = ['admin', 'pastor', 'lider'].includes(user?.role);
 
   useEffect(() => {
     if (user) {
@@ -121,10 +125,11 @@ export default function Asistencia() {
 
       <div className="max-w-[900px] mx-auto px-6 py-10">
         {/* Tabs */}
-        <div className="flex gap-2 mb-8">
+        <div className="flex gap-2 mb-8 flex-wrap">
           {[
             { id: "registrar", label: "Registrar Asistencia", icon: CalendarCheck },
             { id: "historial", label: "Mi Historial", icon: Clock },
+            ...(isLeader ? [{ id: "equipos", label: "IA Equipos", icon: Brain }] : []),
           ].map(t => (
             <button key={t.id} onClick={() => setTab(t.id)} className={`flex items-center gap-2 font-sans text-[12px] font-bold px-5 py-2.5 rounded-full border transition-all ${tab === t.id ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "text-white/50 border-white/15 hover:border-white/30"}`}>
               <t.icon size={14} /> {t.label}
@@ -196,6 +201,17 @@ export default function Asistencia() {
                             <QrCode size={12} /> Escanear QR
                           </button>
                         )}
+                        {isLeader && (
+                          <button onClick={async () => {
+                            setGeneratingQR(e.id);
+                            const res = await base44.functions.invoke('generateEventQR', { eventId: e.id, eventTitle: e.title });
+                            setEventQR({ ...res.data, eventName: e.title });
+                            setGeneratingQR(null);
+                          }} disabled={generatingQR === e.id}
+                            className="flex items-center justify-center gap-2 bg-ndfm-gold/10 hover:bg-ndfm-gold/20 text-ndfm-gold border border-ndfm-gold/20 font-sans font-bold text-[10px] px-4 py-2 rounded-xl transition-all disabled:opacity-40">
+                            {generatingQR === e.id ? <Loader2 size={12} className="animate-spin" /> : <QrCode size={12} />} Generar QR
+                          </button>
+                        )}
                       </div>
                     </div>
                   </motion.div>
@@ -204,6 +220,24 @@ export default function Asistencia() {
             </div>
           </div>
         )}
+
+        {/* QR Modal */}
+        {eventQR && (
+          <div className="fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setEventQR(null)}>
+            <div className="bg-ndfm-surface border border-ndfm-gold/30 rounded-3xl p-6 w-full max-w-[380px] text-center" onClick={e => e.stopPropagation()}>
+              <p className="font-sans text-[9px] text-ndfm-gold font-bold uppercase tracking-[3px] mb-2">QR DINÁMICO</p>
+              <h3 className="font-serif font-bold text-white text-[18px] mb-4">{eventQR.eventName}</h3>
+              <img src={eventQR.qr_url} alt="QR" className="w-48 h-48 mx-auto rounded-xl border border-white/10 mb-4" />
+              <p className="font-sans text-[10px] text-white/40 mb-4">Generado: {new Date(eventQR.generated_at).toLocaleString()}</p>
+              <div className="flex gap-2">
+                <button onClick={() => window.open(eventQR.qr_url, '_blank')} className="flex-1 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] py-2.5 rounded-xl">Descargar</button>
+                <button onClick={() => setEventQR(null)} className="flex-1 bg-white/10 text-white font-sans font-bold text-[12px] py-2.5 rounded-xl">Cerrar</button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {tab === "equipos" && isLeader && <TeamAttendancePanel />}
 
         {tab === "historial" && (
           <div>

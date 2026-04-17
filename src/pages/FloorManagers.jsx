@@ -6,6 +6,7 @@ import { base44 } from "@/api/base44Client";
 import { Users, Megaphone, ChevronRight, Calendar, ClipboardList, AlertCircle } from "lucide-react";
 import { format } from "date-fns";
 import ServiceDetailPanel from "../components/service/ServiceDetailPanel";
+import ServiceToolbar from "../components/service/ServiceToolbar";
 
 export default function FloorManagers() {
   const [services, setServices] = useState([]);
@@ -82,6 +83,7 @@ export default function FloorManagers() {
                     </div>
                   )}
                 </div>
+                <ServiceToolbar service={s} teamView="floor" accentColor="emerald" />
               </div>
             ))}
           </div>

@@ -4,8 +4,9 @@ import BackButton from "../components/BackButton";
 import { useState, useEffect, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
-import { MessageCircle, Send, X, ShieldAlert, Heart, CheckCircle2 } from "lucide-react";
+import { MessageCircle, Send, X, ShieldAlert, Heart, CheckCircle2, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
+import AiPastoralChat from "../components/pastoral/AiPastoralChat";
 
 export default function ChatPastoral() {
   const { user } = useAuth();
@@ -14,6 +15,7 @@ export default function ChatPastoral() {
   const [activeChat, setActiveChat] = useState(null);
   const [mensajes, setMensajes] = useState([]);
   const [chatInput, setChatInput] = useState("");
+  const [showAi, setShowAi] = useState(false);
   const messagesEndRef = useRef(null);
 
   const loadConversations = async () => {
@@ -117,6 +119,17 @@ export default function ChatPastoral() {
       </div>
 
       <div className="flex-1 w-full max-w-[1200px] mx-auto p-4 lg:p-8">
+        {/* AI Assistant Toggle */}
+        <div className="flex justify-end mb-4">
+          <button onClick={() => setShowAi(!showAi)}
+            className={`flex items-center gap-2 font-sans text-[12px] font-bold px-5 py-2.5 rounded-full border transition-all ${showAi ? 'bg-ndfm-gold text-ndfm-dark border-ndfm-gold' : 'text-ndfm-gold border-ndfm-gold/30 hover:bg-ndfm-gold/10'}`}>
+            <Sparkles size={14} /> {showAi ? 'Chat Pastoral' : 'Asistente IA Bíblico'}
+          </button>
+        </div>
+
+        {showAi ? (
+          <AiPastoralChat onClose={() => setShowAi(false)} />
+        ) : (
         <div className="bg-ndfm-surface border border-white/10 rounded-3xl overflow-hidden flex h-[65vh] shadow-2xl">
           
           {/* Admin Sidebar List */}
@@ -204,6 +217,7 @@ export default function ChatPastoral() {
             )}
           </div>
         </div>
+        )}
       </div>
       <Footer />
     </div>
