@@ -32,6 +32,8 @@ export default function ServiceFormModal({ service, selectedDate, onSave, onClos
   const removeRunItem = (idx) => setForm({ ...form, run_of_show: (form.run_of_show || []).filter((_, i) => i !== idx) });
 
   const addSong = () => setForm({ ...form, worship_songs: [...(form.worship_songs || []), { title: "", key: "", bpm: "" }] });
+  const addSlide = () => setForm({ ...form, graphics_slides: [...(form.graphics_slides || []), { type: "slide", content: "", notes: "" }] });
+  const addMedia = () => setForm({ ...form, media_assets: [...(form.media_assets || []), { type: "video", url: "", description: "" }] });
 
   const TABS = [
     { id: "general", label: "General" },
@@ -39,6 +41,7 @@ export default function ServiceFormModal({ service, selectedDate, onSave, onClos
     { id: "worship", label: "Adoración" },
     { id: "runshow", label: "Run of Show" },
     { id: "production", label: "Producción" },
+    { id: "media", label: "Media" },
   ];
 
   const inputClass = "w-full bg-black/30 border border-white/10 rounded-xl px-4 py-2.5 text-[13px] text-white font-sans focus:border-ndfm-gold outline-none";
@@ -76,6 +79,8 @@ export default function ServiceFormModal({ service, selectedDate, onSave, onClos
                   <option value="especial">Especial</option>
                   <option value="conferencia">Conferencia</option>
                   <option value="clase">Clase</option>
+                  <option value="vigilia">Vigilia</option>
+                  <option value="ensayo">Ensayo</option>
                   <option value="otro">Otro</option>
                 </select>
               </div>
@@ -85,13 +90,20 @@ export default function ServiceFormModal({ service, selectedDate, onSave, onClos
                   <option value="planificado">Planificado</option>
                   <option value="confirmado">Confirmado</option>
                   <option value="completado">Completado</option>
+                  <option value="cancelado">Cancelado</option>
                 </select>
               </div>
+            </div>
+            <div className="grid grid-cols-3 gap-3">
+              <div><label className={labelClass}>Sound Check</label><input value={form.sound_check_time || ""} onChange={e => setForm({ ...form, sound_check_time: e.target.value })} className={inputClass} placeholder="Ej: 9:00 AM" /></div>
+              <div><label className={labelClass}>Apertura Puertas</label><input value={form.doors_open_time || ""} onChange={e => setForm({ ...form, doors_open_time: e.target.value })} className={inputClass} placeholder="Ej: 10:30 AM" /></div>
+              <div><label className={labelClass}>Llamada Voluntarios</label><input value={form.volunteer_call_time || ""} onChange={e => setForm({ ...form, volunteer_call_time: e.target.value })} className={inputClass} placeholder="Ej: 9:30 AM" /></div>
             </div>
             <div><label className={labelClass}>Anuncios (uno por línea)</label>
               <textarea rows={3} value={(form.announcements || []).join("\n")} onChange={e => setForm({ ...form, announcements: e.target.value.split("\n").filter(Boolean) })} className={inputClass} />
             </div>
             <div><label className={labelClass}>Necesidades Especiales</label><textarea rows={2} value={form.special_needs} onChange={e => setForm({ ...form, special_needs: e.target.value })} className={inputClass} /></div>
+            <div><label className={labelClass}>Notas Equipo de Oración</label><textarea rows={2} value={form.prayer_team_notes || ""} onChange={e => setForm({ ...form, prayer_team_notes: e.target.value })} className={inputClass} placeholder="Instrucciones para el equipo de oración..." /></div>
           </>}
 
           {tab === "sermon" && <>
@@ -143,10 +155,42 @@ export default function ServiceFormModal({ service, selectedDate, onSave, onClos
           </>}
 
           {tab === "production" && <>
-            <div><label className={labelClass}>Notas A/V (Gráficos, Proyección)</label><textarea rows={3} value={form.av_notes} onChange={e => setForm({ ...form, av_notes: e.target.value })} className={inputClass} /></div>
-            <div><label className={labelClass}>Iluminación</label><textarea rows={2} value={form.lighting_cues} onChange={e => setForm({ ...form, lighting_cues: e.target.value })} className={inputClass} /></div>
-            <div><label className={labelClass}>Notas de Producción</label><textarea rows={3} value={form.production_notes} onChange={e => setForm({ ...form, production_notes: e.target.value })} className={inputClass} /></div>
-            <div><label className={labelClass}>Notas Floor Manager</label><textarea rows={2} value={form.floor_notes} onChange={e => setForm({ ...form, floor_notes: e.target.value })} className={inputClass} /></div>
+            <div><label className={labelClass}>Notas A/V (Gráficos, Proyección)</label><textarea rows={3} value={form.av_notes} onChange={e => setForm({ ...form, av_notes: e.target.value })} className={inputClass} placeholder="Configuración de gráficos, pantallas, ProPresenter..." /></div>
+            <div>
+              <label className={labelClass}>Slides / Gráficos</label>
+              {(form.graphics_slides || []).map((sl, i) => (
+                <div key={i} className="flex gap-2 mb-2 items-center">
+                  <select value={sl.type || "slide"} onChange={e => { const s = [...(form.graphics_slides||[])]; s[i] = { ...s[i], type: e.target.value }; setForm({ ...form, graphics_slides: s }); }} className={`${inputClass} w-28`}>
+                    <option value="slide">Slide</option><option value="lower_third">Lower Third</option><option value="background">Background</option><option value="countdown">Countdown</option><option value="lyrics">Lyrics</option>
+                  </select>
+                  <input placeholder="Contenido" value={sl.content || ""} onChange={e => { const s = [...(form.graphics_slides||[])]; s[i] = { ...s[i], content: e.target.value }; setForm({ ...form, graphics_slides: s }); }} className={`${inputClass} flex-1`} />
+                  <button onClick={() => setForm({ ...form, graphics_slides: (form.graphics_slides||[]).filter((_, j) => j !== i) })} className="text-red-400/50 hover:text-red-400"><Trash2 size={14} /></button>
+                </div>
+              ))}
+              <button onClick={addSlide} className="flex items-center gap-1 text-ndfm-gold font-sans text-[11px] font-bold"><Plus size={12} /> Agregar Slide</button>
+            </div>
+            <div><label className={labelClass}>Iluminación (Cues)</label><textarea rows={3} value={form.lighting_cues} onChange={e => setForm({ ...form, lighting_cues: e.target.value })} className={inputClass} placeholder="Cues por momento: adoración, mensaje, altar..." /></div>
+            <div><label className={labelClass}>Notas de Producción</label><textarea rows={3} value={form.production_notes} onChange={e => setForm({ ...form, production_notes: e.target.value })} className={inputClass} placeholder="Audio, escenario, equipo necesario..." /></div>
+            <div><label className={labelClass}>Notas Floor Manager</label><textarea rows={3} value={form.floor_notes} onChange={e => setForm({ ...form, floor_notes: e.target.value })} className={inputClass} placeholder="Logística, ujieres, posiciones..." /></div>
+          </>}
+
+          {tab === "media" && <>
+            <div>
+              <label className={labelClass}>Videos / Media Assets</label>
+              {(form.media_assets || []).map((m, i) => (
+                <div key={i} className="bg-white/3 border border-white/8 rounded-xl p-3 space-y-2 mb-2">
+                  <div className="flex gap-2 items-center">
+                    <select value={m.type || "video"} onChange={e => { const a = [...(form.media_assets||[])]; a[i] = { ...a[i], type: e.target.value }; setForm({ ...form, media_assets: a }); }} className={`${inputClass} w-28`}>
+                      <option value="video">Video</option><option value="image">Imagen</option><option value="audio">Audio</option><option value="document">Documento</option>
+                    </select>
+                    <input placeholder="URL" value={m.url || ""} onChange={e => { const a = [...(form.media_assets||[])]; a[i] = { ...a[i], url: e.target.value }; setForm({ ...form, media_assets: a }); }} className={`${inputClass} flex-1`} />
+                    <button onClick={() => setForm({ ...form, media_assets: (form.media_assets||[]).filter((_, j) => j !== i) })} className="text-red-400/50 hover:text-red-400"><Trash2 size={14} /></button>
+                  </div>
+                  <input placeholder="Descripción" value={m.description || ""} onChange={e => { const a = [...(form.media_assets||[])]; a[i] = { ...a[i], description: e.target.value }; setForm({ ...form, media_assets: a }); }} className={inputClass} />
+                </div>
+              ))}
+              <button onClick={addMedia} className="w-full py-2 border border-dashed border-white/15 rounded-xl text-ndfm-gold font-sans text-[11px] font-bold flex items-center justify-center gap-1"><Plus size={12} /> Agregar Media</button>
+            </div>
           </>}
         </div>
 

@@ -79,6 +79,9 @@ const TILES = [
     image: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=800&q=60",
     items: [
       { label: "Todos los Planes", href: "/planes-lectura" },
+      { label: "7 Días de Oración", href: "/planes-lectura" },
+      { label: "Fe Inquebrantable", href: "/planes-lectura" },
+      { label: "Identidad en Cristo", href: "/planes-lectura" },
     ],
   },
   { label: "Media", href: "/mensajes-hub", icon: Play,
@@ -134,7 +137,7 @@ const TILES = [
       { label: "Visita NDFM", href: "/visita" },
       { label: "Mentoría", href: "/mentoria" },
       { label: "Mentoría Personal", href: "/ministerio-mentores" },
-      { label: "Asistente IA (Sermón)", href: "/sermon-assistant" },
+      { label: "Asistente IA (Sermón)", href: "/sermon-assistant", leaderOnly: true },
     ],
   },
   { label: "Notas", href: "/notas", icon: StickyNote,
@@ -271,10 +274,14 @@ export default function HomeNavigationTiles() {
     window.scrollTo({ top: 0 });
   };
 
-  const visibleTiles = TILES.filter(tile => {
-    if (tile.leaderOnly && !LEADER_ROLES.includes(userRole)) return false;
-    return true;
-  });
+  const visibleTiles = TILES
+    .filter(tile => !tile.leaderOnly || LEADER_ROLES.includes(userRole))
+    .map(tile => {
+      if (tile.items) {
+        return { ...tile, items: tile.items.filter(item => !item.leaderOnly || LEADER_ROLES.includes(userRole)) };
+      }
+      return tile;
+    });
 
   return (
     <section className="py-5 px-4 lg:px-20 max-w-[1200px] mx-auto">

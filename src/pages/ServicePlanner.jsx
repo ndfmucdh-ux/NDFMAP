@@ -12,7 +12,8 @@ import ServiceDetailPanel from "../components/service/ServiceDetailPanel";
 
 export default function ServicePlanner() {
   const { user } = useAuth();
-  const isAdmin = user?.role === "admin";
+  const EDITOR_ROLES = ["admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
+  const isAdmin = EDITOR_ROLES.includes(user?.role);
   const [services, setServices] = useState([]);
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState(null);
@@ -34,7 +35,7 @@ export default function ServicePlanner() {
     return services.filter(s => s.date === ds);
   };
 
-  const STATUS_COLORS = { borrador: "bg-white/20", planificado: "bg-blue-500", confirmado: "bg-green-500", completado: "bg-white/30" };
+  const STATUS_COLORS = { borrador: "bg-white/20", planificado: "bg-blue-500", confirmado: "bg-green-500", completado: "bg-white/30", cancelado: "bg-red-500" };
 
   const handleSave = async (data) => {
     if (editService) await base44.entities.ServicioSemanal.update(editService.id, data);

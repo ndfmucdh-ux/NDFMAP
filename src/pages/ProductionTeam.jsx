@@ -3,21 +3,24 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { base44 } from "@/api/base44Client";
-import { Radio, Clock, Lightbulb, ChevronRight, Calendar, ClipboardList } from "lucide-react";
+import { Radio, Clock, Lightbulb, ChevronRight, Calendar, ClipboardList, Edit2 } from "lucide-react";
 import { format } from "date-fns";
 import ServiceDetailPanel from "../components/service/ServiceDetailPanel";
 import ServiceToolbar from "../components/service/ServiceToolbar";
+import TeamEditPanel from "../components/service/TeamEditPanel";
 
 export default function ProductionTeam() {
   const [services, setServices] = useState([]);
   const [selected, setSelected] = useState(null);
+  const [editing, setEditing] = useState(null);
 
-  useEffect(() => {
+  const loadServices = () => {
     const today = format(new Date(), "yyyy-MM-dd");
     base44.entities.ServicioSemanal.list("-date", 100).then(data => {
       setServices(data.filter(s => s.date >= today && (s.status === "planificado" || s.status === "confirmado")).sort((a, b) => a.date.localeCompare(b.date)));
     }).catch(() => {});
-  }, []);
+  };
+  useEffect(() => { loadServices(); }, []);
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
@@ -77,13 +80,19 @@ export default function ProductionTeam() {
                     </div>
                   )}
                 </div>
-                <ServiceToolbar service={s} teamView="production" accentColor="orange" />
+                <div className="flex items-center gap-2 mt-3">
+                  <button onClick={() => setEditing(s)} className="flex items-center gap-2 bg-orange-500/10 border border-orange-500/20 text-orange-400 font-sans font-bold text-[11px] px-4 py-2 rounded-xl hover:bg-orange-500/20 transition-all">
+                    <Edit2 size={12} /> Editar Producción
+                  </button>
+                  <ServiceToolbar service={s} teamView="production" accentColor="orange" />
+                </div>
               </div>
             ))}
           </div>
         )}
       </div>
-      {selected && <ServiceDetailPanel service={selected} isAdmin={false} onEdit={() => {}} onClose={() => setSelected(null)} onRefresh={() => {}} />}
+      {selected && <ServiceDetailPanel service={selected} isAdmin={false} onEdit={() => {}} onClose={() => setSelected(null)} onRefresh={loadServices} />}
+      {editing && <TeamEditPanel service={editing} teamView="production" accentColor="orange" onClose={() => setEditing(null)} onSaved={() => { setEditing(null); loadServices(); }} />}
       <Footer />
     </div>
   );

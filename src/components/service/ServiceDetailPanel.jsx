@@ -2,8 +2,8 @@ import { X, Edit2, BookOpen, Music, Clock, User, Tv, Lightbulb, ClipboardList, M
 
 export default function ServiceDetailPanel({ service: s, isAdmin, onEdit, onClose, onRefresh }) {
   if (!s) return null;
-  const STATUS_LABELS = { borrador: "Borrador", planificado: "Planificado", confirmado: "Confirmado", completado: "Completado" };
-  const STATUS_COLORS = { borrador: "bg-white/20 text-white/60", planificado: "bg-blue-500/20 text-blue-400", confirmado: "bg-green-500/20 text-green-400", completado: "bg-white/10 text-white/40" };
+  const STATUS_LABELS = { borrador: "Borrador", planificado: "Planificado", confirmado: "Confirmado", completado: "Completado", cancelado: "Cancelado" };
+  const STATUS_COLORS = { borrador: "bg-white/20 text-white/60", planificado: "bg-blue-500/20 text-blue-400", confirmado: "bg-green-500/20 text-green-400", completado: "bg-white/10 text-white/40", cancelado: "bg-red-500/20 text-red-400" };
 
   const Section = ({ icon: Icon, title, children }) => (
     <div className="border-t border-white/6 pt-4 mt-4">
@@ -87,6 +87,25 @@ export default function ServiceDetailPanel({ service: s, isAdmin, onEdit, onClos
             <Section icon={Megaphone} title="Anuncios">
               {s.announcements.map((a, i) => <p key={i} className="font-sans text-[12px] text-white/60 mb-1">• {a}</p>)}
             </Section>
+          )}
+
+          {/* Additional Info */}
+          {(s.sound_check_time || s.doors_open_time || s.volunteer_call_time || s.prayer_team_notes) && (
+            <Section icon={Clock} title="Horarios & Oración">
+              <div className="grid grid-cols-3 gap-2 mb-2">
+                {s.sound_check_time && <div className="bg-white/3 rounded-lg p-2"><p className="font-sans text-[9px] text-white/30 uppercase">Sound Check</p><p className="font-sans text-[12px] text-white/70 font-bold">{s.sound_check_time}</p></div>}
+                {s.doors_open_time && <div className="bg-white/3 rounded-lg p-2"><p className="font-sans text-[9px] text-white/30 uppercase">Puertas</p><p className="font-sans text-[12px] text-white/70 font-bold">{s.doors_open_time}</p></div>}
+                {s.volunteer_call_time && <div className="bg-white/3 rounded-lg p-2"><p className="font-sans text-[9px] text-white/30 uppercase">Voluntarios</p><p className="font-sans text-[12px] text-white/70 font-bold">{s.volunteer_call_time}</p></div>}
+              </div>
+              {s.prayer_team_notes && <p className="font-sans text-[12px] text-white/50 whitespace-pre-wrap">{s.prayer_team_notes}</p>}
+            </Section>
+          )}
+
+          {s.last_edited_by && (
+            <div className="mt-4 pt-3 border-t border-white/6 flex items-center gap-2 text-white/20 font-sans text-[10px]">
+              <span>Última edición: {s.last_edited_by}</span>
+              {s.last_edited_at && <span>· {new Date(s.last_edited_at).toLocaleString()}</span>}
+            </div>
           )}
         </div>
       </div>

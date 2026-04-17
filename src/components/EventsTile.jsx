@@ -16,27 +16,19 @@ export default function EventsTile() {
 
   useEffect(() => {
     base44.entities.Evento.list("-date", 200).then(data => {
-      console.log("[EventsTile] Total events fetched:", data.length);
-      
       const now = new Date();
       const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
       
-      // Filter future events (date >= today)
       const future = data.filter(e => e.date && e.date >= todayStr);
-      console.log("[EventsTile] Future events:", future.length, "todayStr:", todayStr);
-      
-      // Sort chronologically
       const sorted = future.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
       
       if (sorted.length > 0) {
         setEvents(sorted.slice(0, 12));
-      } else {
-        // No future events — show ALL events sorted by most recent
-        console.log("[EventsTile] No future events, showing recent as fallback");
+      } else if (data.length > 0) {
         const recent = [...data].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
         setEvents(recent.slice(0, 8));
       }
-    }).catch(err => console.error("[EventsTile] fetch error:", err));
+    }).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -53,8 +45,6 @@ export default function EventsTile() {
   const mobileShift = count * 232;
   const desktopShift = count * 296;
   
-  console.log("[EventsTile] Rendering marquee with", count, "events, mobileShift:", mobileShift);
-
   if (events.length === 0) {
     return (
       <section className="py-4 lg:py-8 bg-ndfm-dark overflow-hidden">

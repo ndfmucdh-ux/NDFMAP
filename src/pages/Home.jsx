@@ -81,7 +81,7 @@ const SECTION_MAP = {
   biblevisit: BibleVisitTile,
 };
 
-const DEFAULT_ORDER = ["quienes","biblevisit","prayerdevotional","navtiles","plans","slider","livestream","giving","testimonials","events","scripture"];
+const DEFAULT_ORDER = ["quienes","navtiles","slider","livestream","giving","testimonials","events","scripture","biblevisit","prayerdevotional"];
 
 export default function Home() {
   const { user } = useAuth();

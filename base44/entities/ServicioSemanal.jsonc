@@ -23,6 +23,8 @@
         "especial",
         "conferencia",
         "clase",
+        "vigilia",
+        "ensayo",
         "otro"
       ],
       "default": "servicio_dominical",
@@ -34,7 +36,8 @@
         "borrador",
         "planificado",
         "confirmado",
-        "completado"
+        "completado",
+        "cancelado"
       ],
       "default": "borrador",
       "title": "Estado"
@@ -164,6 +167,9 @@
           },
           "notes": {
             "type": "string"
+          },
+          "duration_min": {
+            "type": "number"
           }
         }
       },
@@ -181,6 +187,30 @@
     "special_needs": {
       "type": "string",
       "title": "Necesidades Especiales"
+    },
+    "sound_check_time": {
+      "type": "string",
+      "title": "Hora de Sound Check"
+    },
+    "doors_open_time": {
+      "type": "string",
+      "title": "Hora Apertura de Puertas"
+    },
+    "volunteer_call_time": {
+      "type": "string",
+      "title": "Hora de Llamada Voluntarios"
+    },
+    "prayer_team_notes": {
+      "type": "string",
+      "title": "Notas Equipo de Oraci\u00f3n"
+    },
+    "last_edited_by": {
+      "type": "string",
+      "title": "\u00daltima edici\u00f3n por"
+    },
+    "last_edited_at": {
+      "type": "string",
+      "title": "\u00daltima edici\u00f3n"
     }
   },
   "required": [
