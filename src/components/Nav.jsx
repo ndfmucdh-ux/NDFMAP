@@ -72,13 +72,13 @@ const navLinks = [
 },
 { label: "CALENDARIO", href: "/calendario", items: [
   { label: "Próximos Eventos", href: "/calendario" },
-  { label: "Celebración Semanal", href: "/service-planner" },
-  { label: "A/V Team", href: "/av-team" },
-  { label: "Production Team", href: "/production-team" },
-  { label: "Floor Managers", href: "/floor-managers" },
-  { label: "Planificador (Admin)", href: "/admin/planificador" },
-  { label: "Centro de Comando (Admin)", href: "/admin/centro" },
-  { label: "Crecimiento (Admin)", href: "/admin/crecimiento" }
+  { label: "Celebración Semanal", href: "/service-planner", leaderOnly: true },
+  { label: "A/V Team", href: "/av-team", leaderOnly: true },
+  { label: "Production Team", href: "/production-team", leaderOnly: true },
+  { label: "Floor Managers", href: "/floor-managers", leaderOnly: true },
+  { label: "Planificador (Admin)", href: "/admin/planificador", leaderOnly: true },
+  { label: "Centro de Comando (Admin)", href: "/admin/centro", leaderOnly: true },
+  { label: "Crecimiento (Admin)", href: "/admin/crecimiento", leaderOnly: true }
 ]},
 { label: "DAR", href: "/donaciones", items: null }];
 
@@ -187,7 +187,7 @@ export default function Nav() {
               {link.items && activeDropdown === link.label &&
             <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-64 z-50">
               <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl shadow-2xl py-3">
-                  {link.items.map((item) =>
+                  {link.items.filter(item => !item.leaderOnly || ["admin","pastor","lider","worship_leader","av_team","production","floor_manager"].includes(user?.role)).map((item) =>
               <button
                 key={item.label}
                 onClick={() => scrollTo(item.href)}

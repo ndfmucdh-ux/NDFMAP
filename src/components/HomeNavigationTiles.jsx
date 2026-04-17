@@ -1,12 +1,74 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronRight, ChevronDown, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Home, Users, Church, ClipboardList, Tv, Radio } from "lucide-react";
+import { ChevronRight, ChevronDown, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Home, Users, Church, ClipboardList } from "lucide-react";
 import UcdhWatermark from "./UcdhWatermark";
-import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
+
+const LEADER_ROLES = ["admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
+
+const SUB_IMAGES = {
+  "/virtual-tour": "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=400&q=60",
+  "/equipo-ministerial": "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60",
+  "/directorio-talentos": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60",
+  "/planes-lectura": "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=400&q=60",
+  "/blog-predicaciones": "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60",
+  "/series-predicaciones": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&q=60",
+  "/predicadores": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=400&q=60",
+  "/galeria": "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=400&q=60",
+  "/transmision": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&q=60",
+  "/calendario": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=60",
+  "/registro-eventos": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=400&q=60",
+  "/checkin": "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=400&q=60",
+  "/asistencia": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=60",
+  "/superkids": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400&q=60",
+  "/youthverse": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60",
+  "/hijas-del-rey": "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=400&q=60",
+  "/hijos-del-rey": "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=400&q=60",
+  "/matrimonios": "https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=60",
+  "/casas-de-vida": "https://images.unsplash.com/photo-1510627489930-0c1b0bfb6785?w=400&q=60",
+  "/casa-dashboard": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=60",
+  "/voluntarios": "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&q=60",
+  "/panel-voluntarios": "https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=400&q=60",
+  "/devocionales": "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=400&q=60",
+  "/rutas": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&q=60",
+  "/retos": "https://images.unsplash.com/photo-1533227268428-f9ed0900fb3b?w=400&q=60",
+  "/clases-discipulado": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=400&q=60",
+  "/biblioteca": "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=60",
+  "/mis-descargas": "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=400&q=60",
+  "/primeros-pasos-hub": "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=400&q=60",
+  "/onboarding": "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=60",
+  "/nuevos-creyentes": "https://images.unsplash.com/photo-1470115636492-6d2b56f9b754?w=400&q=60",
+  "/visita": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60",
+  "/mentoria": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=400&q=60",
+  "/ministerio-mentores": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=60",
+  "/sermon-assistant": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&q=60",
+  "/notas": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=400&q=60",
+  "/donaciones": "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=400&q=60",
+  "/chat": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=60",
+  "/muro-de-fe": "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=60",
+  "/testimonios": "https://images.unsplash.com/photo-1475137979732-b349acb6b7e3?w=400&q=60",
+  "/suscripciones": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=60",
+  "/canal-oracion": "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=400&q=60",
+  "/oracion": "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=400&q=60",
+  "/circulos-oracion": "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60",
+  "/noticias": "https://images.unsplash.com/photo-1504711434969-e33886168d9c?w=400&q=60",
+  "/directorio": "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=60",
+  "/encuestas": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=60",
+  "/formularios": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=60",
+  "/chat-pastoral": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=400&q=60",
+  "/testimonios-multimedia": "https://images.unsplash.com/photo-1475137979732-b349acb6b7e3?w=400&q=60",
+  "/service-planner": "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60",
+  "/av-team": "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=400&q=60",
+  "/production-team": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&q=60",
+  "/floor-managers": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400&q=60",
+  "/mensajes-hub": "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60",
+  "/ministerios-hub": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60",
+  "/comunidad": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=60",
+};
 
 const TILES = [
   { label: "Inicio", href: "/virtual-tour", icon: Home,
-    image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=800&q=60",
+    image: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=800&q=60",
     items: [
       { label: "Virtual Tour", href: "/virtual-tour" },
       { label: "Equipo Apostólico", href: "/equipo-ministerial" },
@@ -17,9 +79,6 @@ const TILES = [
     image: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=800&q=60",
     items: [
       { label: "Todos los Planes", href: "/planes-lectura" },
-      { label: "Biblia en 90 Días", href: "/planes-lectura" },
-      { label: "Oración 7 Días", href: "/planes-lectura" },
-      { label: "Identidad en Cristo", href: "/planes-lectura" },
     ],
   },
   { label: "Media", href: "/mensajes-hub", icon: Play,
@@ -94,7 +153,7 @@ const TILES = [
     ],
   },
   { label: "Comunidad", href: "/comunidad", icon: Users,
-    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
+    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=60",
     items: [
       { label: "Canal de Oración", href: "/canal-oracion" },
       { label: "Muro de Oración", href: "/oracion" },
@@ -107,7 +166,7 @@ const TILES = [
       { label: "Testimonios Multimedia", href: "/testimonios-multimedia" },
     ],
   },
-  { label: "Celebración Semanal", href: "/service-planner", icon: ClipboardList,
+  { label: "Celebración Semanal", href: "/service-planner", icon: ClipboardList, leaderOnly: true,
     image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
     items: [
       { label: "Planificador", href: "/service-planner" },
@@ -181,7 +240,7 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
                 style={{ WebkitTapHighlightColor: 'transparent', border: '1px solid rgba(255,255,255,0.06)' }}
               >
                 <img
-                  src={tile.image}
+                  src={SUB_IMAGES[sub.href] || tile.image}
                   alt=""
                   className="absolute inset-0 w-full h-full object-cover"
                   style={{ filter: 'brightness(0.2) saturate(0.6)' }}
@@ -202,7 +261,9 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
 
 export default function HomeNavigationTiles() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [openTile, setOpenTile] = useState(null);
+  const userRole = user?.role || "user";
 
   const handleNavigate = (href) => {
     setOpenTile(null);
@@ -210,11 +271,16 @@ export default function HomeNavigationTiles() {
     window.scrollTo({ top: 0 });
   };
 
+  const visibleTiles = TILES.filter(tile => {
+    if (tile.leaderOnly && !LEADER_ROLES.includes(userRole)) return false;
+    return true;
+  });
+
   return (
     <section className="py-5 px-4 lg:px-20 max-w-[1200px] mx-auto">
       <p className="font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-3 px-1">ACCESO RÁPIDO</p>
       <div className="space-y-3">
-        {TILES.map(tile => (
+        {visibleTiles.map(tile => (
           <TileItem
             key={tile.href}
             tile={tile}

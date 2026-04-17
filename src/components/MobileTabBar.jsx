@@ -80,7 +80,7 @@ const MORE_CATEGORIES = [
     img: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=80",
     items: [
       { label: "Calendario", icon: Calendar, href: "/calendario" },
-      { label: "Celebración", icon: ClipboardList, href: "/service-planner" },
+      { label: "Celebración", icon: ClipboardList, href: "/service-planner", leaderOnly: true },
       { label: "Encuestas", icon: ClipboardList, href: "/encuestas" },
       { label: "Formularios", icon: FileText, href: "/formularios" },
       { label: "Descargas", icon: Download, href: "/descargas" },
@@ -308,14 +308,19 @@ export default function MobileTabBar() {
 
             {/* Categories */}
             <div className="space-y-5">
-              {MORE_CATEGORIES.map((cat) => (
+              {MORE_CATEGORIES.map((cat) => {
+                const LEADER_ROLES = ["admin","pastor","lider","worship_leader","av_team","production","floor_manager"];
+                const userRole = user?.role || "user";
+                const filteredItems = cat.items.filter(item => !item.leaderOnly || LEADER_ROLES.includes(userRole));
+                if (filteredItems.length === 0) return null;
+                return (
                 <div key={cat.title}>
                   <div className="flex items-center gap-3 mb-2.5">
                     <div className={`w-1 h-5 rounded-full bg-gradient-to-b ${cat.color}`} />
                     <h3 className="font-sans text-[12px] font-bold text-white/50 tracking-wide uppercase">{cat.title}</h3>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    {cat.items.map(item => {
+                    {filteredItems.map(item => {
                       const Icon = item.icon;
                       const active = location.pathname === item.href;
                       return (
@@ -334,7 +339,8 @@ export default function MobileTabBar() {
                     })}
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 

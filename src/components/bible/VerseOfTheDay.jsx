@@ -63,10 +63,28 @@ export default function VerseOfTheDay({ isDark, bgCard }) {
     setLoading(false);
   };
 
-  const handleShare = () => {
-    const text = `"${todayVerse.text}"\n— ${todayVerse.ref}`;
-    if (navigator.share) navigator.share({ title: "Versículo del Día", text }).catch(() => {});
-    else { navigator.clipboard.writeText(text); alert("Versículo copiado"); }
+  const [shareLoading, setShareLoading] = useState(false);
+
+  const handleShare = async () => {
+    setShareLoading(true);
+    try {
+      const { url } = await base44.integrations.Core.GenerateImage({
+        prompt: `Elegant Christian verse card with dark background (#171411), gold (#D1AB5C) decorative border, white text centered. The verse reads: "${todayVerse.text}" — ${todayVerse.ref}. Include a small QR code in the bottom-right corner linking to the NDFM app. Add "NDFM — Nación de Fe Michigan" branding at the bottom in small gold text. Sophisticated, minimalist, professional church aesthetic.`
+      });
+      if (navigator.share) {
+        const resp = await fetch(url);
+        const blob = await resp.blob();
+        const file = new File([blob], "versiculo-del-dia.png", { type: "image/png" });
+        await navigator.share({ title: "Versículo del Día — NDFM", text: `"${todayVerse.text}" — ${todayVerse.ref}`, files: [file] });
+      } else {
+        window.open(url, "_blank");
+      }
+    } catch {
+      const text = `"${todayVerse.text}"\n— ${todayVerse.ref}`;
+      if (navigator.share) navigator.share({ title: "Versículo del Día", text }).catch(() => {});
+      else { navigator.clipboard.writeText(text); alert("Versículo copiado"); }
+    }
+    setShareLoading(false);
   };
 
   return (
@@ -77,8 +95,8 @@ export default function VerseOfTheDay({ isDark, bgCard }) {
       <p className="font-serif italic text-white/70 text-[14px] leading-relaxed mb-2">"{todayVerse.text}"</p>
       <p className="font-sans font-bold text-ndfm-gold text-[11px] uppercase tracking-wider mb-5">{todayVerse.ref}</p>
       <div className="flex gap-2">
-        <button onClick={handleShare} className="flex-1 flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark px-4 py-2.5 rounded-xl font-sans font-bold text-[12px] hover:bg-ndfm-gold-light transition-colors">
-          <Share2 size={13} /> Compartir
+        <button onClick={handleShare} disabled={shareLoading} className="flex-1 flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark px-4 py-2.5 rounded-xl font-sans font-bold text-[12px] hover:bg-ndfm-gold-light transition-colors disabled:opacity-60">
+          {shareLoading ? <Loader2 size={13} className="animate-spin" /> : <Share2 size={13} />} {shareLoading ? "Generando..." : "Compartir"}
         </button>
         <button onClick={toggleNotif} disabled={loading} className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-sans font-bold text-[12px] transition-colors ${notifEnabled ? 'bg-green-500/20 text-green-400 border border-green-500/30' : 'bg-white/5 text-white/50 border border-white/10 hover:text-ndfm-gold'}`}>
           {loading ? <Loader2 size={13} className="animate-spin" /> : notifEnabled ? <Bell size={13} /> : <BellOff size={13} />}
