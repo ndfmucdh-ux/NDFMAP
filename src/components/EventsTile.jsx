@@ -15,18 +15,32 @@ export default function EventsTile() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    base44.entities.Evento.list("-date", 50).then(data => {
-      const today = new Date().toISOString().split('T')[0];
-      const sorted = data.filter(e => e.date && e.date >= today).sort((a, b) => {
-        try { return compareAsc(parseISO(a.date), parseISO(b.date)); } catch { return 0; }
+    base44.entities.Evento.list("-date", 100).then(data => {
+      // Get today at midnight for proper comparison
+      const now = new Date();
+      const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      
+      // Filter future events (date >= today)
+      const future = data.filter(e => {
+        if (!e.date) return false;
+        return e.date >= todayStr;
       });
+      
+      // Sort chronologically
+      const sorted = future.sort((a, b) => {
+        if (a.date < b.date) return -1;
+        if (a.date > b.date) return 1;
+        return 0;
+      });
+      
       if (sorted.length > 0) {
-        setEvents(sorted.slice(0, 8));
+        setEvents(sorted.slice(0, 12));
       } else if (data.length > 0) {
         // No future events — show most recent ones as fallback
-        setEvents(data.slice(0, 8));
+        const recent = [...data].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        setEvents(recent.slice(0, 8));
       }
-    }).catch(() => {});
+    }).catch(err => console.error("EventsTile fetch error:", err));
   }, []);
 
   useEffect(() => {

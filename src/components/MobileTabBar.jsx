@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Home, BookOpen, Users, User, LayoutGrid, X, Heart, Calendar, Play, MessageSquare, Download, Map, Bell, Search, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap } from "lucide-react";
+import { Home, BookOpen, Users, User, LayoutGrid, X, Heart, Calendar, Play, MessageSquare, Download, Map, Bell, Search, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Globe } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
@@ -118,27 +118,56 @@ export default function MobileTabBar() {
 
   return (
     <>
-      {/* Top-right floating Search & Notifications icons on mobile — vertical stack */}
+      {/* Top-right floating Search, Notifications & Language icons on mobile — vertical stack */}
       <div className="lg:hidden fixed top-0 right-0 z-[51] flex flex-col items-center gap-2 pr-2" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 10px)' }}>
         <button
           onClick={() => setSearchOpen(true)}
-          className="w-12 h-12 rounded-2xl bg-[rgba(23,20,17,0.9)] backdrop-blur-xl border border-white/15 flex items-center justify-center text-white/80 active:text-ndfm-gold transition-colors shadow-lg"
+          className="w-11 h-11 rounded-2xl bg-[rgba(23,20,17,0.9)] backdrop-blur-xl border border-white/15 flex items-center justify-center text-white/80 active:text-ndfm-gold transition-colors shadow-lg"
           aria-label="Buscar"
         >
-          <Search size={20} />
+          <Search size={18} />
         </button>
         <button
           onClick={() => { navigate('/notificaciones'); window.scrollTo(0,0); }}
-          className="w-12 h-12 rounded-2xl bg-[rgba(23,20,17,0.9)] backdrop-blur-xl border border-white/15 flex items-center justify-center text-white/80 active:text-ndfm-gold transition-colors shadow-lg relative"
+          className="w-11 h-11 rounded-2xl bg-[rgba(23,20,17,0.9)] backdrop-blur-xl border border-white/15 flex items-center justify-center text-white/80 active:text-ndfm-gold transition-colors shadow-lg relative"
           aria-label="Notificaciones"
         >
-          <Bell size={20} />
+          <Bell size={18} />
           {unreadCount > 0 && (
             <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
               <span className="text-[9px] font-bold text-white">{unreadCount > 9 ? "9+" : unreadCount}</span>
             </span>
           )}
         </button>
+        <div className="relative group">
+          <button
+            className="w-11 h-11 rounded-2xl bg-[rgba(23,20,17,0.9)] backdrop-blur-xl border border-white/15 flex items-center justify-center text-white/80 active:text-ndfm-gold transition-colors shadow-lg"
+            aria-label="Idioma"
+            onClick={() => {
+              const el = document.getElementById('mobile-lang-menu');
+              if (el) el.classList.toggle('hidden');
+            }}
+          >
+            <Globe size={18} />
+          </button>
+          <div id="mobile-lang-menu" className="hidden absolute top-full right-0 mt-1 w-36 bg-[rgba(23,20,17,0.97)] backdrop-blur-xl border border-white/15 rounded-xl shadow-2xl py-1 z-50">
+            {[['es','🇪🇸 Español'],['en','🇺🇸 English'],['pt','🇧🇷 Português'],['fr','🇫🇷 Français'],['ht','🇭🇹 Kreyòl']].map(([code, name]) => (
+              <button key={code} onClick={() => {
+                document.getElementById('mobile-lang-menu')?.classList.add('hidden');
+                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + window.location.hostname + ';';
+                if (code === 'es') { window.location.reload(); return; }
+                document.cookie = 'googtrans=/es/' + code + '; path=/;';
+                document.cookie = 'googtrans=/es/' + code + '; path=/; domain=.' + window.location.hostname + ';';
+                const select = document.querySelector('.goog-te-combo');
+                if (select) { select.value = code; select.dispatchEvent(new Event('change')); }
+                else window.location.reload();
+              }} className="w-full text-left px-4 py-2.5 text-[12px] text-white/70 hover:bg-white/5 hover:text-ndfm-gold transition-colors">
+                {name}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* iOS Native Tab Bar */}

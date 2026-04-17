@@ -4,11 +4,12 @@ import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
 import { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight, Plus, X, Calendar, MapPin, Clock, Star, QrCode, Edit, Trash2, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, X, Calendar, MapPin, Clock, Star, QrCode, Edit, Trash2, Search, Sparkles } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay, addMonths, subMonths, isSameDay, parseISO, isToday, compareAsc } from "date-fns";
 import { useAuth } from "@/lib/AuthContext";
 import AiImageGenerator from "../components/AiImageGenerator";
+import AiEventCreator from "../components/admin/AiEventCreator";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 
@@ -49,6 +50,7 @@ export default function CalendarioEventos() {
   const [registeredEvents, setRegisteredEvents] = useState([]);
   const [registering, setRegistering] = useState(null);
   const [breezeEvents, setBreezeEvents] = useState([]);
+  const [showAiCreator, setShowAiCreator] = useState(false);
 
   const handleRegister = async (ev) => {
     if (!user) { base44.auth.redirectToLogin(window.location.href); return; }
@@ -219,9 +221,14 @@ export default function CalendarioEventos() {
                 <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Buscar evento..." className="pl-9 pr-4 py-2 bg-white/5 border border-white/10 rounded-full text-white font-sans text-[12px] w-[180px] focus:outline-none focus:border-ndfm-gold" />
               </div>
               {isAdmin && (
-                <button onClick={() => setShowForm(true)} className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-                  <Plus size={14} /> Agregar
-                </button>
+                <div className="flex gap-2">
+                  <button onClick={() => setShowAiCreator(true)} className="flex items-center gap-2 bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-sans font-bold text-[12px] px-5 py-2 rounded-full shadow-lg hover:brightness-110 transition-all">
+                    <Sparkles size={14} /> IA
+                  </button>
+                  <button onClick={() => setShowForm(true)} className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+                    <Plus size={14} /> Agregar
+                  </button>
+                </div>
               )}
             </div>
           </div>
@@ -487,6 +494,13 @@ export default function CalendarioEventos() {
             <button onClick={() => setQrData(null)} className="w-full text-white/40 hover:text-white font-sans text-[12px] py-2">Cerrar</button>
           </div>
         </div>
+      )}
+
+      {showAiCreator && (
+        <AiEventCreator
+          onCreated={(ev) => { setEntityEvents(prev => [ev, ...prev]); setShowAiCreator(false); toast.success("¡Evento creado con IA!"); }}
+          onClose={() => setShowAiCreator(false)}
+        />
       )}
 
       <Footer />

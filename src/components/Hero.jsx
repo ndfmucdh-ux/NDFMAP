@@ -9,7 +9,7 @@ export default function Hero() {
   return (
     <section id="inicio" className="relative overflow-hidden">
       {/* === MOBILE HERO — Static, elegant, compact === */}
-      <div className="lg:hidden relative flex flex-col items-center justify-center px-6" style={{ height: '60vh' }}>
+      <div className="lg:hidden relative flex flex-col items-center justify-center px-6" style={{ height: '48vh' }}>
         {/* Background — fixed size, no resize on scroll */}
         <div className="absolute inset-0 overflow-hidden">
           <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" style={{ transform: 'translateZ(0)' }} />

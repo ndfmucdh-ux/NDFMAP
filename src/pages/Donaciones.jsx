@@ -133,18 +133,46 @@ export default function Donaciones() {
               <h2 className="font-serif font-bold text-white text-[22px] mb-6 flex items-center gap-3">
                 <CreditCard className="text-ndfm-gold" size={24} /> Sembrar en Línea
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <a href="https://app.autobooks.co/pay/nacion-de-fe-una-casa-de-hijos" target="_blank" rel="noopener noreferrer" className="col-span-1 relative h-28 bg-white rounded-3xl overflow-hidden hover:scale-[1.03] hover:shadow-[0_12px_40px_rgba(209,171,92,0.2)] transition-all duration-300 flex items-center justify-center group border border-[rgba(209,171,92,0.2)]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <a href="https://app.autobooks.co/pay/nacion-de-fe-una-casa-de-hijos" target="_blank" rel="noopener noreferrer" className="relative h-28 bg-white rounded-3xl overflow-hidden hover:scale-[1.03] hover:shadow-[0_12px_40px_rgba(209,171,92,0.2)] transition-all duration-300 flex items-center justify-center group border border-[rgba(209,171,92,0.2)]">
                   <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b97d02512_uuid873CAAE0-C908-4CAA-8513-11EA4C50DBF9code001library1type1mode1loctruecaptrue.jpeg" alt="Mercantile Bank" className="w-[80%] h-[80%] object-contain" />
                 </a>
                 
                 <a href="https://give.tithe.ly/?formId=cad441dc-fe65-4b80-a519-3404ff3a70ec" target="_blank" rel="noopener noreferrer" className="relative h-28 bg-[#2A303C] rounded-3xl overflow-hidden hover:scale-[1.03] hover:shadow-[0_12px_40px_rgba(209,171,92,0.2)] transition-all duration-300 flex items-center justify-center group border border-[rgba(209,171,92,0.2)]">
                   <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/95b7dfee1_Image5.jpg" alt="Tithe.ly" className="w-full h-full object-cover" />
                 </a>
+              </div>
 
-                <a href="https://cash.app/$NDFMUCDH" target="_blank" rel="noopener noreferrer" className="relative h-28 bg-white rounded-3xl overflow-hidden hover:scale-[1.03] hover:shadow-[0_12px_40px_rgba(209,171,92,0.2)] transition-all duration-300 flex items-center justify-center group border border-[rgba(209,171,92,0.2)]">
-                  <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/4ba43275c_Image6.jpg" alt="Cash App" className="w-[65%] h-[65%] object-contain mix-blend-multiply" />
-                </a>
+              {/* Bank Transfer Section */}
+              <div className="mt-6 bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl p-6">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="w-14 h-14 bg-white rounded-xl overflow-hidden flex items-center justify-center shrink-0 p-1.5">
+                    <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b97d02512_uuid873CAAE0-C908-4CAA-8513-11EA4C50DBF9code001library1type1mode1loctruecaptrue.jpeg" alt="Mercantile Bank" className="w-full h-full object-contain" />
+                  </div>
+                  <div>
+                    <h3 className="font-serif font-bold text-white text-[16px]">Transferencia Bancaria</h3>
+                    <p className="font-sans text-[11px] text-white/40">Mercantile Bank — Nación de Fe Michigan</p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[12px]">
+                  <div className="bg-black/20 border border-white/8 rounded-xl p-3">
+                    <p className="font-sans text-white/40 text-[10px] uppercase tracking-wider mb-1">Nombre de la Cuenta</p>
+                    <p className="font-sans font-bold text-white">Nacion De Fe Una Casa De Hijos</p>
+                  </div>
+                  <div className="bg-black/20 border border-white/8 rounded-xl p-3">
+                    <p className="font-sans text-white/40 text-[10px] uppercase tracking-wider mb-1">Banco</p>
+                    <p className="font-sans font-bold text-white">Mercantile Bank of Michigan</p>
+                  </div>
+                  <div className="bg-black/20 border border-white/8 rounded-xl p-3">
+                    <p className="font-sans text-white/40 text-[10px] uppercase tracking-wider mb-1">Routing Number</p>
+                    <p className="font-sans font-bold text-ndfm-gold tracking-wider">072413735</p>
+                  </div>
+                  <div className="bg-black/20 border border-white/8 rounded-xl p-3">
+                    <p className="font-sans text-white/40 text-[10px] uppercase tracking-wider mb-1">Account Number</p>
+                    <p className="font-sans font-bold text-ndfm-gold tracking-wider">Contactar oficina</p>
+                  </div>
+                </div>
+                <p className="font-sans text-[10px] text-white/30 mt-3 text-center">Para obtener el número de cuenta completo, comunícate con la oficina de la iglesia.</p>
               </div>
             </div>
 
