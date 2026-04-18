@@ -1,101 +1,10 @@
 import { useState, useRef, useEffect } from "react";
-import { Home, BookOpen, Users, User, LayoutGrid, X, Heart, Calendar, Play, MessageSquare, Download, Map, Bell, Search, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Globe, Share2 } from "lucide-react";
+import { Home, BookOpen, Users, User, LayoutGrid, X, Bell, Search, Globe } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import SearchModal from "./SearchModal";
-
-const MORE_FEATURED = [
-  { label: "🔥 Retos Espirituales", desc: "Desafíos de fe por niveles", href: "/retos", color: "from-orange-500 to-red-600", img: "https://images.unsplash.com/photo-1533227268428-f9ed0900fb3b?w=400&q=80" },
-  { label: "📖 Devocionales", desc: "Reflexiones diarias", href: "/devocionales", color: "from-amber-500 to-orange-600", img: "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=400&q=80" },
-  { label: "🎯 Rutas de Fe", desc: "Tu camino de discipulado", href: "/rutas", color: "from-indigo-500 to-purple-600", img: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&q=80" },
-];
-
-const MORE_CATEGORIES = [
-  {
-    title: "Mensajes & Media",
-    color: "from-amber-500 to-orange-600",
-    img: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=80",
-    items: [
-      { label: "Mensajes", icon: Mic, href: "/mensajes-hub" },
-      { label: "Predicaciones", icon: Play, href: "/blog-predicaciones" },
-      { label: "En Vivo", icon: Play, href: "/transmision" },
-      { label: "Galería", icon: Award, href: "/galeria" },
-    ]
-  },
-  {
-    title: "Crecimiento",
-    color: "from-indigo-500 to-blue-600",
-    img: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=80",
-    items: [
-      { label: "Devocionales", icon: BookOpen, href: "/devocionales" },
-      { label: "Planes de Lectura", icon: BookOpen, href: "/planes-lectura" },
-      { label: "Discipulado", icon: GraduationCap, href: "/clases-discipulado" },
-      { label: "Rutas", icon: Map, href: "/rutas" },
-      { label: "Retos", icon: Flame, href: "/retos" },
-      { label: "Mentoría", icon: Users, href: "/mentoria" },
-      { label: "Suscripciones", icon: Heart, href: "/suscripciones" },
-    ]
-  },
-  {
-    title: "Ministerios",
-    color: "from-purple-500 to-violet-600",
-    img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=80",
-    items: [
-      { label: "Ministerios", icon: Church, href: "/ministerios-hub" },
-      { label: "Equipo", icon: UsersRound, href: "/equipo-ministerial" },
-      { label: "Voluntarios", icon: HandHeart, href: "/voluntarios" },
-      { label: "Panel Vol.", icon: ClipboardList, href: "/panel-voluntarios" },
-      { label: "Talentos", icon: Zap, href: "/directorio-talentos" },
-      { label: "Casas", icon: Home, href: "/casas-de-vida" },
-    ]
-  },
-  {
-    title: "Comunidad",
-    color: "from-sky-500 to-cyan-600",
-    img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=80",
-    items: [
-      { label: "Noticias", icon: FileText, href: "/noticias" },
-      { label: "Chat", icon: MessageSquare, href: "/chat" },
-      { label: "Chat Pastoral", icon: MessageSquare, href: "/chat-pastoral" },
-      { label: "Directorio", icon: Users, href: "/directorio" },
-      { label: "Muro de Fe", icon: Flame, href: "/muro-de-fe" },
-      { label: "Testimonios", icon: Award, href: "/testimonios" },
-    ]
-  },
-  {
-    title: "Oración & Fe",
-    color: "from-rose-500 to-pink-600",
-    img: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=400&q=80",
-    items: [
-      { label: "Oración", icon: Heart, href: "/oracion" },
-      { label: "Círculos", icon: Heart, href: "/circulos-oracion" },
-      { label: "Testimonios", icon: Award, href: "/testimonios" },
-      { label: "Semillas", icon: HandHeart, href: "/donaciones" },
-    ]
-  },
-  {
-    title: "Herramientas",
-    color: "from-emerald-500 to-teal-600",
-    img: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=80",
-    items: [
-      { label: "Eventos", icon: Calendar, href: "/categorias-eventos" },
-      { label: "Calendario", icon: Calendar, href: "/calendario" },
-      { label: "Celebración", icon: ClipboardList, href: "/service-planner", leaderOnly: true },
-      { label: "Encuestas", icon: ClipboardList, href: "/encuestas" },
-      { label: "Formularios", icon: FileText, href: "/formularios" },
-      { label: "Descargas", icon: Download, href: "/descargas" },
-      { label: "Mis Descargas", icon: Download, href: "/mis-descargas" },
-      { label: "Notas", icon: BookOpen, href: "/notas" },
-      { label: "Alertas", icon: Bell, href: "/notificaciones" },
-      { label: "Check-In", icon: Users, href: "/checkin" },
-      { label: "Asistencia", icon: ClipboardList, href: "/asistencia" },
-      { label: "Biblioteca", icon: BookOpen, href: "/biblioteca" },
-      { label: "Compartidos", icon: Share2, href: "/shared-data" },
-      { label: "Tareas", icon: ClipboardList, href: "/tareas" },
-    ]
-  },
-];
+import MorePanel from "./MorePanel";
 
 const TABS = [
   { label: "Inicio", path: "/", icon: Home },
@@ -269,92 +178,10 @@ export default function MobileTabBar() {
 
       {/* More Panel */}
       {moreOpen && (
-        <div
-          className="lg:hidden fixed inset-0 z-[55]"
-          style={{
-            background: 'rgba(10, 10, 10, 0.97)',
-            backdropFilter: 'blur(24px)',
-            WebkitBackdropFilter: 'blur(24px)',
-          }}
-        >
-          <div className="flex items-center justify-between px-5 pt-[calc(env(safe-area-inset-top)+12px)] pb-2">
-            <div>
-              <h2 className="font-serif font-bold text-white text-[24px]">Explorar</h2>
-              <p className="font-sans text-[10px] text-white/30 mt-0.5">Descubre todo lo que NDFM tiene para ti</p>
-            </div>
-            <div className="flex items-center gap-2">
-              <button onClick={() => { setMoreOpen(false); setSearchOpen(true); }} className="p-2.5 bg-white/5 rounded-full text-[#8E8E93] active:text-[#0A84FF] border border-white/8">
-                <Search size={18} />
-              </button>
-              <button onClick={() => setMoreOpen(false)} className="p-2.5 bg-white/5 rounded-full text-[#8E8E93] active:text-white border border-white/8">
-                <X size={18} />
-              </button>
-            </div>
-          </div>
-
-          <div className="overflow-y-auto px-4 pt-3" style={{ height: 'calc(100dvh - 130px)', paddingBottom: '16px' }}>
-            {/* Featured Hero Cards */}
-            <div className="flex gap-3 overflow-x-auto pb-4 -mx-1 px-1 snap-x snap-mandatory scrollbar-hide">
-              {MORE_FEATURED.map(f => (
-                <button key={f.href} onClick={() => { setMoreOpen(false); navigate(f.href); window.scrollTo(0, 0); }}
-                  className="relative shrink-0 w-[200px] h-[110px] rounded-2xl overflow-hidden snap-start"
-                  style={{ WebkitTapHighlightColor: 'transparent' }}>
-                  <img src={f.img} alt="" className="absolute inset-0 w-full h-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-3">
-                    <p className="font-sans text-[13px] font-bold text-white leading-tight">{f.label}</p>
-                    <p className="font-sans text-[9px] text-white/50 mt-0.5">{f.desc}</p>
-                  </div>
-                </button>
-              ))}
-            </div>
-
-            {/* Categories */}
-            <div className="space-y-5">
-              {MORE_CATEGORIES.map((cat) => {
-                const LEADER_ROLES = ["admin","pastor","lider","worship_leader","av_team","production","floor_manager"];
-                const userRole = user?.role || "user";
-                const filteredItems = cat.items.filter(item => !item.leaderOnly || LEADER_ROLES.includes(userRole));
-                if (filteredItems.length === 0) return null;
-                return (
-                <div key={cat.title}>
-                  <div className="flex items-center gap-3 mb-2.5">
-                    <div className={`w-1 h-5 rounded-full bg-gradient-to-b ${cat.color}`} />
-                    <h3 className="font-sans text-[12px] font-bold text-white/50 tracking-wide uppercase">{cat.title}</h3>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {filteredItems.map(item => {
-                      const Icon = item.icon;
-                      const active = location.pathname === item.href;
-                      return (
-                        <button
-                          key={item.href}
-                          onClick={() => { setMoreOpen(false); navigate(item.href); window.scrollTo(0, 0); }}
-                          className={`flex items-center gap-3 px-3.5 py-3 rounded-2xl transition-all ${active ? 'bg-ndfm-gold/10 border border-ndfm-gold/25' : 'bg-white/[0.02] border border-white/[0.06] active:bg-white/[0.06]'}`}
-                          style={{ WebkitTapHighlightColor: 'transparent' }}
-                        >
-                          <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${active ? `bg-gradient-to-br ${cat.color}` : 'bg-white/[0.06]'}`}>
-                            <Icon size={17} className={active ? "text-white" : "text-white/40"} />
-                          </div>
-                          <span className={`font-sans text-[13px] font-semibold text-left leading-tight ${active ? 'text-ndfm-gold' : 'text-white/65'}`}>{item.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="absolute bottom-0 left-0 right-0 flex justify-center" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 12px)' }}>
-            <button onClick={() => setMoreOpen(false)}
-              className="px-10 py-3 rounded-full bg-white/8 border border-white/12 text-white font-sans text-[13px] font-bold active:bg-white/15 transition-all backdrop-blur-xl"
-              style={{ WebkitTapHighlightColor: 'transparent' }}>
-              Cerrar
-            </button>
-          </div>
-        </div>
+        <MorePanel
+          onClose={() => setMoreOpen(false)}
+          onOpenSearch={() => setSearchOpen(true)}
+        />
       )}
 
       {searchOpen && <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />}

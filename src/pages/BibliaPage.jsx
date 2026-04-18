@@ -3,7 +3,8 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
-import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X, Share2, Sun, Moon, ArrowLeftRight } from "lucide-react";
+import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X, Share2, ArrowLeftRight } from "lucide-react";
+import ReadingControls from "../components/bible/ReadingControls";
 import VerseOfTheDay from "../components/bible/VerseOfTheDay";
 import PersonalReadingPlan from "../components/bible/PersonalReadingPlan";
 import VersionCompare from "../components/bible/VersionCompare";
@@ -108,10 +109,15 @@ export default function BibliaPage() {
   const [verses, setVerses] = useState([]);
   const [loading, setLoading] = useState(false);
   const [themeMode, setThemeMode] = useState(() => localStorage.getItem("ndfm_bible_theme") || "light");
+  const [fontSize, setFontSize] = useState(() => parseInt(localStorage.getItem("ndfm_bible_fontsize") || "20"));
   
   useEffect(() => {
     localStorage.setItem("ndfm_bible_theme", themeMode);
   }, [themeMode]);
+  
+  useEffect(() => {
+    localStorage.setItem("ndfm_bible_fontsize", String(fontSize));
+  }, [fontSize]);
   
   const [activeSidebarTab, setActiveSidebarTab] = useState("read"); // read, saved, notes
   
@@ -340,10 +346,7 @@ export default function BibliaPage() {
           defaultImage="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80"
         />
         <div className="relative z-10 max-w-[680px] mx-auto mt-6 flex justify-center">
-          <button onClick={() => setThemeMode(isDark ? "light" : "dark")} className="flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-5 py-2.5 rounded-full text-white font-sans text-[12px] font-bold hover:bg-white/20 transition-colors">
-            {isDark ? <Sun size={14} className="text-ndfm-gold" /> : <Moon size={14} className="text-ndfm-gold" />}
-            {isDark ? "Modo Claro" : "Modo Oscuro"}
-          </button>
+          <ReadingControls fontSize={fontSize} setFontSize={setFontSize} themeMode={themeMode} setThemeMode={setThemeMode} isDark={isDark} />
         </div>
       </div>
 
@@ -550,7 +553,7 @@ export default function BibliaPage() {
                   <p className="font-serif text-[18px]">No se pudo cargar este capítulo. Intenta con otra versión o verifica tu conexión.</p>
                 </div>
               ) : (
-                <div className="max-w-[800px] mx-auto space-y-2">
+                <div id="bible-reading-area" className="max-w-[800px] mx-auto space-y-2">
                   {verses.map((v) => {
                     const id = `${version}-${book.id}-${chapter}-${v.verse}`;
                     const hlColor = highlighted[id];
@@ -587,7 +590,7 @@ export default function BibliaPage() {
                             {v.verse}
                           </span>
                           <div className="flex-1">
-                            <p className={`font-serif text-[17px] md:text-[20px] leading-relaxed ${isHigh ? 'font-medium' : ''}`}>
+                            <p className={`font-serif leading-relaxed ${isHigh ? 'font-medium' : ''}`} style={{ fontSize: `${fontSize}px` }}>
                               {v.text}
                             </p>
                             
