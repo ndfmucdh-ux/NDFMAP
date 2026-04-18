@@ -1,27 +1,37 @@
 import { useState } from "react";
-import { BookOpen, Wand2, Loader2, ChevronUp, Play, Pause, FastForward, Share, QrCode } from "lucide-react";
+import { BookOpen, Wand2, Loader2, ChevronUp, Play, Pause, FastForward, Share2, QrCode, FileDown } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import SummaryShareModal from "./SummaryShareModal";
 
 export default function SermonSummaryCard({ sermon, isAdmin, onSummaryGenerated }) {
   const [generating, setGenerating] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playbackRate, setPlaybackRate] = useState(1);
+  const [shareOpen, setShareOpen] = useState(false);
 
   const generateSummary = async () => {
     setGenerating(true);
-    const prompt = `Eres un pastor y escritor devocional cristiano. A partir del siguiente sermón, genera un resumen en formato de devocional espiritual en español.
+    const prompt = `Eres un pastor y escritor devocional cristiano de Nación de Fe Michigan (NDFM). A partir del siguiente sermón, genera un resumen en formato de devocional espiritual en español.
+
+REGLAS IMPORTANTES DE LENGUAJE:
+- Siempre usa "Padre" o "el Padre" en lugar de "Dios", EXCEPTO cuando cites versículos bíblicos textualmente.
+- Siempre usa "Las Sagradas Escrituras" en lugar de "la Biblia" o "La Palabra de Dios".
+- Mantén el mismo idioma y esencia del mensaje original. No cambies la teología ni el enfoque del predicador.
+- Escribe en español, con calidez pastoral y profundidad espiritual.
+- NO incluyas la palabra "html" ni ningún tag técnico al inicio del texto.
+- Genera SOLO el contenido HTML limpio sin preámbulos.
 
 Sermón: "${sermon.title}" por ${sermon.speaker}
 Serie: ${sermon.series || "N/A"}
 Categoría: ${sermon.category || "General"}
 
-Genera el devocional con este formato HTML:
+Genera el devocional con este formato HTML (sin ningún preámbulo ni la palabra "html"):
 <h3>📖 Versículo Clave</h3>
-<blockquote>[El versículo principal del sermón con referencia]</blockquote>
+<blockquote>[El versículo principal del sermón con referencia bíblica exacta]</blockquote>
 
 <h3>💭 Reflexión</h3>
-<p>[2-3 párrafos resumiendo el mensaje principal del sermón, en tono pastoral y cercano]</p>
+<p>[2-3 párrafos resumiendo el mensaje principal del sermón, en tono pastoral y cercano, usando "Padre" en vez de "Dios"]</p>
 
 <h3>🔥 Puntos Clave</h3>
 <ul>
@@ -34,13 +44,17 @@ Genera el devocional con este formato HTML:
 <p>[Una aplicación práctica concreta para la vida diaria del creyente]</p>
 
 <h3>✨ Oración</h3>
-<p>[Una breve oración basada en el tema del sermón]</p>
-
-Escribe en español, con calidez pastoral y profundidad espiritual.`;
+<p>[Una breve oración basada en el tema del sermón, dirigida al Padre]</p>`;
 
     const result = await base44.integrations.Core.InvokeLLM({ prompt });
-    await base44.entities.Sermon.update(sermon.id, { ai_summary: result });
-    if (onSummaryGenerated) onSummaryGenerated(result);
+    // Clean any leading "html" or code fence artifacts
+    const cleaned = (typeof result === "string" ? result : "")
+      .replace(/^```html\s*/i, "")
+      .replace(/```\s*$/i, "")
+      .replace(/^\s*html\s*/i, "")
+      .trim();
+    await base44.entities.Sermon.update(sermon.id, { ai_summary: cleaned });
+    if (onSummaryGenerated) onSummaryGenerated(cleaned);
     setGenerating(false);
     setExpanded(true);
   };
@@ -67,11 +81,18 @@ Escribe en español, con calidez pastoral y profundidad espiritual.`;
     if (isPlaying) { window.speechSynthesis.cancel(); setIsPlaying(false); }
   };
 
-  if (!sermon.ai_summary && !isAdmin) return null;
+  // Clean existing summaries of "html" prefix on render
+  const cleanedSummary = (sermon.ai_summary || "")
+    .replace(/^```html\s*/i, "")
+    .replace(/```\s*$/i, "")
+    .replace(/^\s*html\s*/i, "")
+    .trim();
+
+  if (!cleanedSummary && !isAdmin) return null;
 
   return (
     <div className="rounded-2xl border border-purple-500/20 bg-purple-500/5 overflow-hidden">
-      {!sermon.ai_summary ? (
+      {!cleanedSummary ? (
         <button
           onClick={generateSummary}
           disabled={generating}
@@ -98,21 +119,32 @@ Escribe en español, con calidez pastoral y profundidad espiritual.`;
 
           {expanded && (
             <div className="px-5 pb-6">
-              {/* Audio toolbar */}
-              <div className="flex items-center gap-3 bg-ndfm-gold/10 border border-ndfm-gold/20 p-2 px-3 rounded-full mb-5 w-fit">
-                <button onClick={toggleTTS} className="w-8 h-8 rounded-full bg-ndfm-gold text-white flex items-center justify-center hover:scale-105 transition-transform shadow-md">
-                  {isPlaying ? <Pause size={12} className="fill-current" /> : <Play size={12} className="fill-current ml-0.5" />}
-                </button>
-                <span className="font-sans font-bold text-[10px] text-ndfm-gold uppercase tracking-wider">Audio</span>
-                <div className="w-px h-4 bg-ndfm-gold/30" />
-                <button onClick={changeRate} className="text-ndfm-gold font-sans font-bold text-[11px] flex items-center gap-1">
-                  <FastForward size={12} /> {playbackRate}x
+              {/* Toolbar */}
+              <div className="flex items-center gap-2 flex-wrap mb-5">
+                {/* Audio controls */}
+                <div className="flex items-center gap-2 bg-ndfm-gold/10 border border-ndfm-gold/20 p-1.5 px-3 rounded-full">
+                  <button onClick={toggleTTS} className="w-7 h-7 rounded-full bg-ndfm-gold text-white flex items-center justify-center hover:scale-105 transition-transform shadow-md">
+                    {isPlaying ? <Pause size={11} className="fill-current" /> : <Play size={11} className="fill-current ml-0.5" />}
+                  </button>
+                  <span className="font-sans font-bold text-[9px] text-ndfm-gold uppercase tracking-wider">Audio</span>
+                  <div className="w-px h-3.5 bg-ndfm-gold/30" />
+                  <button onClick={changeRate} className="text-ndfm-gold font-sans font-bold text-[10px] flex items-center gap-0.5">
+                    <FastForward size={11} /> {playbackRate}x
+                  </button>
+                </div>
+
+                {/* Share / Export buttons */}
+                <button
+                  onClick={() => setShareOpen(true)}
+                  className="flex items-center gap-1.5 bg-white/5 border border-white/10 hover:border-ndfm-gold/30 text-white/60 hover:text-ndfm-gold px-3 py-1.5 rounded-full font-sans text-[10px] font-bold transition-all"
+                >
+                  <Share2 size={12} /> Compartir
                 </button>
               </div>
 
               <div
                 className="devocional-clase-content"
-                dangerouslySetInnerHTML={{ __html: sermon.ai_summary }}
+                dangerouslySetInnerHTML={{ __html: cleanedSummary }}
               />
 
               {isAdmin && (
@@ -128,6 +160,14 @@ Escribe en español, con calidez pastoral y profundidad espiritual.`;
             </div>
           )}
         </>
+      )}
+
+      {shareOpen && (
+        <SummaryShareModal
+          sermon={sermon}
+          summaryHtml={cleanedSummary}
+          onClose={() => setShareOpen(false)}
+        />
       )}
     </div>
   );
