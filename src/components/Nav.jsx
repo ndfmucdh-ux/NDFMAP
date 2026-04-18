@@ -23,6 +23,7 @@ const navLinks = [
   { label: "Blog de Predicaciones", href: "/blog-predicaciones" },
   { label: "Series de Predicaciones", href: "/series-predicaciones" },
   { label: "Predicadores", href: "/predicadores" },
+  { label: "Red Apostólica UCDH", href: "/red-ucdh" },
   { label: "Apóstoles Mojica", href: "/apostoles" },
   { label: "Ap. Danny Soria", href: "/ap-danny-soria" },
   { label: "Ap. Damaris Soria", href: "/ap-damaris-soria" },

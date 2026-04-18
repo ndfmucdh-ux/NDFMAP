@@ -1,0 +1,151 @@
+import Nav from "../components/Nav";
+import Footer from "../components/Footer";
+import BackButton from "../components/BackButton";
+import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
+import UcdhLeaderCard from "../components/ucdh/UcdhLeaderCard";
+import UcdhMissionSection from "../components/ucdh/UcdhMissionSection";
+import UcdhPillarsSection from "../components/ucdh/UcdhPillarsSection";
+import UcdhStatsBar from "../components/ucdh/UcdhStatsBar";
+import UcdhUniversitySection from "../components/ucdh/UcdhUniversitySection";
+import UcdhCampusSection from "../components/ucdh/UcdhCampusSection";
+import UcdhContactSection from "../components/ucdh/UcdhContactSection";
+
+const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/5702be302_HeaderNDFK.jpg";
+const LOGO = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f2c7a61bc_Gemini_Generated_Image_geyew8geyew8geye.jpg";
+
+const FOUNDERS = [
+  {
+    name: "Apóstol Rafael Mojica",
+    title: "Fundador · Apóstol Principal",
+    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/8e86d93ee_Papaphoto12.jpg",
+    bio: "Apóstol Rafael Mojica, junto con su esposa la Apóstol Claribel Mojica, son los fundadores y líderes apostólicos de Nación de Fe, con su campus principal en Kissimmee, Florida. Su red de ministerio abarca 138 iglesias en 15 países y 14 estados de Norteamérica. Apasionado predicador del Reino y de la paternidad espiritual.",
+    link: "/apostoles",
+  },
+  {
+    name: "Apóstol Claribel Mojica",
+    title: "Cofundadora · Apóstol",
+    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/54f6c87b6_MomPhoto13.jpg",
+    bio: "Apóstol Claribel Mojica es cofundadora y co-apóstol de Nación de Fe. Predica y ministra activamente en servicios, conferencias y eventos especiales, llevando la visión de establecer el Diseño del Padre, la Paternidad, el Reino y el Gobierno.",
+    link: "/apostoles",
+  },
+];
+
+const MICHIGAN_LEADERS = [
+  {
+    name: "Apóstol Danny Soria",
+    title: "Fundador UCDH · Pastor Principal NDFM",
+    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/e0c915473_IMG_1359.JPG",
+    bio: "Apóstol Danny Soria, junto con su esposa la Apóstol Damaris Soria, son los fundadores de la Red Apostólica UCDH y de la UCDH University – Campus Michigan. Imparte mentoría en Liderazgo, enfocado en vivir como hijos del Padre y equipar a la iglesia para caminar en identidad, autoridad y propósito.",
+    link: "/ap-danny-soria",
+  },
+  {
+    name: "Apóstol Damaris Soria",
+    title: "Cofundadora UCDH · Co-Pastora NDFM",
+    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/8c9e47d61_IMG_5126.jpg",
+    bio: "Apóstol Damaris Soria es cofundadora de la Red Apostólica UCDH y de la UCDH University – Campus Michigan. Reconocida como 'madre de la casa' por su amor, enseñanza y ejemplo vivo en la formación espiritual de familias y líderes.",
+    link: "/ap-damaris-soria",
+  },
+];
+
+export default function RedUCDH() {
+  const navigate = useNavigate();
+
+  return (
+    <div className="bg-ndfm-dark min-h-screen">
+      <Nav />
+
+      {/* ═══ HERO ═══ */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0">
+          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover animate-ken-burns" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/80 via-[#0A0806]/50 to-ndfm-dark" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(209,171,92,0.06),transparent_70%)]" />
+        </div>
+
+        <div className="relative z-10 pt-32 lg:pt-44 pb-20 lg:pb-28 px-6 text-center">
+          <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
+            <BackButton />
+          </div>
+
+          <motion.img
+            src={LOGO}
+            alt="UCDH"
+            initial={{ opacity: 0, scale: 0.7 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="h-24 md:h-32 w-auto object-contain mx-auto mb-8 drop-shadow-[0_4px_30px_rgba(209,171,92,0.5)]"
+          />
+
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
+            <span className="inline-flex items-center gap-2 bg-ndfm-gold/15 border border-ndfm-gold/25 text-ndfm-gold font-sans text-[10px] font-black tracking-[4px] uppercase px-6 py-2 rounded-full mb-5 backdrop-blur shadow-lg">
+              RED APOSTÓLICA INTERNACIONAL
+            </span>
+            <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(30px,7vw,68px)", lineHeight: 1 }}>
+              Una Casa <span className="text-ndfm-gold">de Hijos</span>
+            </h1>
+            <div className="w-20 h-1 bg-gradient-to-r from-transparent via-ndfm-gold to-transparent mx-auto rounded-full mb-6" />
+            <p className="font-serif text-white/55 text-[15px] md:text-[19px] leading-relaxed max-w-[700px] mx-auto">
+              UCDH — Formando líderes con pasión por el Espíritu Santo, el Diseño de Paternidad
+              y una vida de experiencias sobrenaturales.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ═══ STATS ═══ */}
+      <UcdhStatsBar />
+
+      {/* ═══ MISSION / VISION ═══ */}
+      <UcdhMissionSection />
+
+      {/* ═══ PILLARS ═══ */}
+      <UcdhPillarsSection />
+
+      {/* ═══ FOUNDERS ═══ */}
+      <section className="py-20 px-4 md:px-6 bg-ndfm-deeper">
+        <div className="max-w-[1100px] mx-auto">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
+            <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-3">COBERTURA APOSTÓLICA</span>
+            <h2 className="font-serif font-black text-white text-[28px] md:text-[40px] leading-tight">Apóstoles Fundadores</h2>
+            <p className="font-sans text-white/40 text-[13px] mt-3 max-w-[500px] mx-auto">Nación de Fe Internacional — Kissimmee, Florida</p>
+            <div className="w-12 h-1 bg-ndfm-gold mx-auto mt-4 rounded-full" />
+          </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {FOUNDERS.map((f, i) => (
+              <UcdhLeaderCard key={f.name} {...f} delay={i * 0.15} onNavigate={() => { navigate(f.link); window.scrollTo(0, 0); }} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ MICHIGAN CAMPUS LEADERS ═══ */}
+      <section className="py-20 px-4 md:px-6">
+        <div className="max-w-[1100px] mx-auto">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
+            <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-3">NDFM — CAMPUS MICHIGAN</span>
+            <h2 className="font-serif font-black text-white text-[28px] md:text-[40px] leading-tight">Liderazgo Apostólico</h2>
+            <p className="font-sans text-white/40 text-[13px] mt-3 max-w-[550px] mx-auto">Fundadores de la Red UCDH y UCDH University — Campus Michigan</p>
+            <div className="w-12 h-1 bg-ndfm-gold mx-auto mt-4 rounded-full" />
+          </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {MICHIGAN_LEADERS.map((f, i) => (
+              <UcdhLeaderCard key={f.name} {...f} delay={i * 0.15} onNavigate={() => { navigate(f.link); window.scrollTo(0, 0); }} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ UNIVERSITY ═══ */}
+      <UcdhUniversitySection />
+
+      {/* ═══ CAMPUSES ═══ */}
+      <UcdhCampusSection />
+
+      {/* ═══ CONTACT / CTA ═══ */}
+      <UcdhContactSection />
+
+      <Footer />
+    </div>
+  );
+}
