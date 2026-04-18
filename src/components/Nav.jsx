@@ -71,6 +71,7 @@ const navLinks = [
   { label: "Control de Asistencia", href: "/asistencia" }]
 },
 { label: "CALENDARIO", href: "/calendario", items: [
+  { label: "Categorías de Eventos", href: "/categorias-eventos" },
   { label: "Próximos Eventos", href: "/calendario" },
   { label: "Celebración Semanal", href: "/service-planner", leaderOnly: true },
   { label: "A/V Team", href: "/av-team", leaderOnly: true },

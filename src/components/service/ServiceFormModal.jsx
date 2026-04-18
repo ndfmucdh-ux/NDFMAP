@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { X, Plus, Trash2, Library } from "lucide-react";
+import { X, Plus, Trash2, Library, Sparkles } from "lucide-react";
 import { format } from "date-fns";
 import DraggableRunOfShow from "./DraggableRunOfShow";
 import SongLibrary from "./SongLibrary";
+import AiServiceAssistant from "./AiServiceAssistant";
 
 export default function ServiceFormModal({ service, selectedDate, onSave, onClose }) {
   const [form, setForm] = useState(service || {
@@ -45,6 +46,7 @@ export default function ServiceFormModal({ service, selectedDate, onSave, onClos
     { id: "runshow", label: "Run of Show" },
     { id: "production", label: "Producción" },
     { id: "media", label: "Media" },
+    { id: "ai", label: "✨ IA" },
   ];
 
   const inputClass = "w-full bg-black/30 border border-white/10 rounded-xl px-4 py-2.5 text-[13px] text-white font-sans focus:border-ndfm-gold outline-none";
@@ -172,6 +174,14 @@ export default function ServiceFormModal({ service, selectedDate, onSave, onClos
             <div><label className={labelClass}>Notas de Producción</label><textarea rows={3} value={form.production_notes} onChange={e => setForm({ ...form, production_notes: e.target.value })} className={inputClass} placeholder="Audio, escenario, equipo necesario..." /></div>
             <div><label className={labelClass}>Notas Floor Manager</label><textarea rows={3} value={form.floor_notes} onChange={e => setForm({ ...form, floor_notes: e.target.value })} className={inputClass} placeholder="Logística, ujieres, posiciones..." /></div>
           </>}
+
+          {tab === "ai" && (
+            <AiServiceAssistant
+              form={form}
+              onApplySongs={(songs) => setForm({ ...form, worship_songs: [...(form.worship_songs || []), ...songs] })}
+              onApplyRunOfShow={(items) => setForm({ ...form, run_of_show: [...(form.run_of_show || []), ...items] })}
+            />
+          )}
 
           {tab === "media" && <>
             <div>

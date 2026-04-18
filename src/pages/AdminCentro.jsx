@@ -25,6 +25,7 @@ import AiReportGenerator from "../components/admin/AiReportGenerator";
 import AiContentGenerator from "../components/admin/AiContentGenerator";
 import TestEmailSender from "../components/admin/TestEmailSender";
 import { UpcomingServicesWidget, GivingSummaryWidget, WorkflowCardsWidget } from "../components/admin/DashboardWidgets";
+import PastoralCareReport from "../components/admin/PastoralCareReport";
 
 export default function AdminCentro() {
   const { user } = useAuth();
@@ -124,6 +125,8 @@ export default function AdminCentro() {
         return <AdminAnalisis embedded />;
       case "pastoral":
         return <AdminPastoral embedded />;
+      case "cuidado_pastoral":
+        return <PastoralCareReport />;
       case "planificador":
         return <PlanificadorEventos embedded />;
       case "sermones_ai":
@@ -176,6 +179,7 @@ export default function AdminCentro() {
     { key: "solicitudes_rol", label: "Solicitudes", icon: ShieldCheck, color: "from-yellow-500 to-amber-600" },
     { key: "ai_reportes", label: "Reportes IA", icon: Sparkles, color: "from-purple-500 to-indigo-600" },
     { key: "ai_contenido", label: "Contenido IA", icon: Flame, color: "from-emerald-500 to-teal-600" },
+    { key: "cuidado_pastoral", label: "Cuidado Pastoral", icon: Heart, color: "from-rose-500 to-red-600" },
   ];
 
   const visibleTabs = allowedTabs ? TABS.filter(t => allowedTabs.includes(t.key)) : TABS;

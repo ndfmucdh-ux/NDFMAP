@@ -79,6 +79,7 @@ const MORE_CATEGORIES = [
     color: "from-emerald-500 to-teal-600",
     img: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=80",
     items: [
+      { label: "Eventos", icon: Calendar, href: "/categorias-eventos" },
       { label: "Calendario", icon: Calendar, href: "/calendario" },
       { label: "Celebración", icon: ClipboardList, href: "/service-planner", leaderOnly: true },
       { label: "Encuestas", icon: ClipboardList, href: "/encuestas" },

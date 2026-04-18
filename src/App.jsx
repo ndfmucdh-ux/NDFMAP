@@ -81,6 +81,7 @@ import FloorManagers from './pages/FloorManagers';
 import SharedData from './pages/SharedData';
 import TareasLiderazgo from './pages/TareasLiderazgo';
 import PeopleCRM from './pages/PeopleCRM';
+import CategoriasEventos from './pages/CategoriasEventos';
 
 /* Scroll to top on every route change — fixes pages showing at bottom */
 function ScrollToTop() {
@@ -211,6 +212,7 @@ const AuthenticatedApp = () => {
       <Route path="/shared-data" element={<SharedData />} />
       <Route path="/tareas" element={<TareasLiderazgo />} />
       <Route path="/people-crm" element={<PeopleCRM />} />
+      <Route path="/categorias-eventos" element={<CategoriasEventos />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
       </div>
