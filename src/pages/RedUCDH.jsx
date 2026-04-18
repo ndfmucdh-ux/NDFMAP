@@ -11,8 +11,8 @@ import UcdhUniversitySection from "../components/ucdh/UcdhUniversitySection";
 import UcdhCampusSection from "../components/ucdh/UcdhCampusSection";
 import UcdhContactSection from "../components/ucdh/UcdhContactSection";
 
-const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/5702be302_HeaderNDFK.jpg";
-const LOGO = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f2c7a61bc_Gemini_Generated_Image_geyew8geyew8geye.jpg";
+const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/6d74a485e_generated_image.png";
+const LOGO = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/37c556735_RedUCDHLogo19.jpg";
 
 const FOUNDERS = [
   {
@@ -35,14 +35,14 @@ const MICHIGAN_LEADERS = [
   {
     name: "Apóstol Danny Soria",
     title: "Fundador UCDH · Pastor Principal NDFM",
-    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/e0c915473_IMG_1359.JPG",
+    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d60fa7805_generated_image.png",
     bio: "Apóstol Danny Soria, junto con su esposa la Apóstol Damaris Soria, son los fundadores de la Red Apostólica UCDH y de la UCDH University – Campus Michigan. Imparte mentoría en Liderazgo, enfocado en vivir como hijos del Padre y equipar a la iglesia para caminar en identidad, autoridad y propósito.",
     link: "/ap-danny-soria",
   },
   {
     name: "Apóstol Damaris Soria",
     title: "Cofundadora UCDH · Co-Pastora NDFM",
-    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/8c9e47d61_IMG_5126.jpg",
+    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/4713fbd1f_generated_image.png",
     bio: "Apóstol Damaris Soria es cofundadora de la Red Apostólica UCDH y de la UCDH University – Campus Michigan. Reconocida como 'madre de la casa' por su amor, enseñanza y ejemplo vivo en la formación espiritual de familias y líderes.",
     link: "/ap-damaris-soria",
   },
@@ -106,9 +106,9 @@ export default function RedUCDH() {
       <section className="py-20 px-4 md:px-6 bg-ndfm-deeper">
         <div className="max-w-[1100px] mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
-            <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-3">COBERTURA APOSTÓLICA</span>
-            <h2 className="font-serif font-black text-white text-[28px] md:text-[40px] leading-tight">Apóstoles Fundadores</h2>
-            <p className="font-sans text-white/40 text-[13px] mt-3 max-w-[500px] mx-auto">Nación de Fe Internacional — Kissimmee, Florida</p>
+            <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-3">PATERNIDAD Y COBERTURA APOSTÓLICA</span>
+            <h2 className="font-serif font-black text-white text-[28px] md:text-[40px] leading-tight">Apóstoles y Padres Espirituales</h2>
+            <p className="font-sans text-white/40 text-[13px] mt-3 max-w-[600px] mx-auto">Fundadores de Nación de Fe Internacional y la Red Apostólica "El Diseño Padre Hijos"</p>
             <div className="w-12 h-1 bg-ndfm-gold mx-auto mt-4 rounded-full" />
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -124,8 +124,8 @@ export default function RedUCDH() {
         <div className="max-w-[1100px] mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
             <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-3">NDFM — CAMPUS MICHIGAN</span>
-            <h2 className="font-serif font-black text-white text-[28px] md:text-[40px] leading-tight">Liderazgo Apostólico</h2>
-            <p className="font-sans text-white/40 text-[13px] mt-3 max-w-[550px] mx-auto">Fundadores de la Red UCDH y UCDH University — Campus Michigan</p>
+            <h2 className="font-serif font-black text-white text-[28px] md:text-[40px] leading-tight">Apóstoles Fundadores</h2>
+            <p className="font-sans text-white/40 text-[13px] mt-3 max-w-[600px] mx-auto">Padres Espirituales de Nación de Fe Michigan Campus · Fundadores de la Red UCDH y UCDH University</p>
             <div className="w-12 h-1 bg-ndfm-gold mx-auto mt-4 rounded-full" />
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
