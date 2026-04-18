@@ -12,8 +12,18 @@ import BackButton from "../components/BackButton";
 import AiImageGenerator from "../components/AiImageGenerator";
 import UcdhWatermark from "../components/UcdhWatermark";
 
+const PREACHER_PAGE_LINKS = {
+  "danny soria": "/ap-danny-soria",
+  "damaris soria": "/ap-damaris-soria",
+  "rafael mojica": "/apostoles",
+  "claribel mojica": "/apostoles",
+};
+
 function PreacherCard({ p, index, onEdit, isAdmin }) {
+  const navigate = useNavigate();
   const posY = p.avatar_position_y ?? 30;
+  const lower = (p.name || "").toLowerCase();
+  const pageLink = Object.entries(PREACHER_PAGE_LINKS).find(([k]) => lower.includes(k))?.[1] || null;
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -47,6 +57,14 @@ function PreacherCard({ p, index, onEdit, isAdmin }) {
             <div className="flex items-center gap-1.5 mt-3 text-white/30 font-sans text-[11px]">
               <Mic size={12} className="text-ndfm-gold" /> {p.messages} mensajes
             </div>
+          )}
+          {pageLink && (
+            <button
+              onClick={(e) => { e.stopPropagation(); navigate(pageLink); window.scrollTo(0, 0); }}
+              className="mt-3 flex items-center gap-1.5 text-ndfm-gold font-sans text-[11px] font-bold hover:gap-2.5 transition-all"
+            >
+              Ver Página Completa <ArrowRight size={12} />
+            </button>
           )}
         </div>
       </div>
@@ -225,6 +243,28 @@ export default function Predicadores() {
             image="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/54f6c87b6_MomPhoto13.jpg"
             delay={0.15}
             onNavigate={() => { navigate("/apostoles"); window.scrollTo(0, 0); }}
+          />
+        </div>
+
+        {/* NDFM Pastors */}
+        <div className="text-center mb-6 mt-6">
+          <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-2">PASTORES NDFM MICHIGAN</span>
+          <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mt-1 rounded-full" />
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
+          <FounderCard
+            name="Ap. Danny Soria"
+            role="Apóstol · Pastor Principal"
+            image="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/e0c915473_IMG_1359.JPG"
+            delay={0.05}
+            onNavigate={() => { navigate("/ap-danny-soria"); window.scrollTo(0, 0); }}
+          />
+          <FounderCard
+            name="Ap. Damaris Soria"
+            role="Apóstol · Co-Pastora"
+            image="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/8c9e47d61_IMG_5126.jpg"
+            delay={0.15}
+            onNavigate={() => { navigate("/ap-damaris-soria"); window.scrollTo(0, 0); }}
           />
         </div>
       </div>

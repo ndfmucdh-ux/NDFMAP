@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 function getObjectPosition(member) {
   // Prefer numeric avatar_position_y (0-100), fallback to legacy string
@@ -10,7 +12,24 @@ function getObjectPosition(member) {
   return 'center 20%';
 }
 
+const PAGE_LINKS = {
+  "danny soria": "/ap-danny-soria",
+  "damaris soria": "/ap-damaris-soria",
+  "rafael mojica": "/apostoles",
+  "claribel mojica": "/apostoles",
+};
+
+function getPageLink(name) {
+  const lower = (name || "").toLowerCase();
+  for (const [key, path] of Object.entries(PAGE_LINKS)) {
+    if (lower.includes(key)) return path;
+  }
+  return null;
+}
+
 export default function StaffCard({ member, index, onEdit, isAdmin }) {
+  const navigate = useNavigate();
+  const pageLink = getPageLink(member.full_name);
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -60,6 +79,14 @@ export default function StaffCard({ member, index, onEdit, isAdmin }) {
             <p className="font-sans text-white/50 text-[13px] leading-relaxed line-clamp-3">
               {member.bio}
             </p>
+          )}
+          {pageLink && (
+            <button
+              onClick={(e) => { e.stopPropagation(); navigate(pageLink); window.scrollTo(0, 0); }}
+              className="mt-3 flex items-center gap-1.5 text-ndfm-gold font-sans text-[11px] font-bold hover:gap-2.5 transition-all"
+            >
+              Ver Página Completa <ArrowRight size={12} />
+            </button>
           )}
         </div>
       </div>

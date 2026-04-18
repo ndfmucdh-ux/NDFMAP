@@ -24,6 +24,8 @@ const navLinks = [
   { label: "Series de Predicaciones", href: "/series-predicaciones" },
   { label: "Predicadores", href: "/predicadores" },
   { label: "Apóstoles Mojica", href: "/apostoles" },
+  { label: "Ap. Danny Soria", href: "/ap-danny-soria" },
+  { label: "Ap. Damaris Soria", href: "/ap-damaris-soria" },
   { label: "Galería y Media", href: "/galeria" },
   { label: "En Vivo", href: "/transmision" }]
 },

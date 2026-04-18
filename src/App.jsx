@@ -84,6 +84,8 @@ import PeopleCRM from './pages/PeopleCRM';
 import CategoriasEventos from './pages/CategoriasEventos';
 import AudioSermones from './pages/AudioSermones';
 import Apostoles from './pages/Apostoles';
+import ApDannySoria from './pages/ApDannySoria';
+import ApDamarisSoria from './pages/ApDamarisSoria';
 
 /* Scroll to top on every route change — fixes pages showing at bottom */
 function ScrollToTop() {
@@ -217,6 +219,8 @@ const AuthenticatedApp = () => {
       <Route path="/categorias-eventos" element={<CategoriasEventos />} />
       <Route path="/audio-sermones" element={<AudioSermones />} />
       <Route path="/apostoles" element={<Apostoles />} />
+      <Route path="/ap-danny-soria" element={<ApDannySoria />} />
+      <Route path="/ap-damaris-soria" element={<ApDamarisSoria />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
       </div>
