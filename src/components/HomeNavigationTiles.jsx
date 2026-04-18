@@ -286,22 +286,42 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
 /* Half-width pill pairs at the bottom of the pill list */
 const HALF_PILL_PAIRS = [
   [
-    { label: "La Biblia", href: "/biblia", icon: BookOpen, image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=600&q=80" },
-    { label: "Planea Tu Visita", href: "/onboarding", icon: MapPin, image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80" },
+    { label: "La Biblia", href: "/biblia", icon: BookOpen, image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=600&q=80",
+      items: [
+        { label: "Génesis", href: "/biblia", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&q=60" },
+        { label: "Salmos", href: "/biblia", image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=400&q=60" },
+        { label: "Proverbios", href: "/biblia", image: "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=400&q=60" },
+        { label: "Juan", href: "/biblia", image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=60" },
+      ],
+    },
+    { label: "Planea Tu Visita", href: "/onboarding", icon: MapPin, image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80",
+      items: [
+        { label: "Guía de Visita", href: "/onboarding", image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=60" },
+        { label: "Virtual Tour", href: "/virtual-tour", image: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=400&q=60" },
+      ],
+    },
   ],
   [
-    { label: "Oración", href: "/oracion", icon: Heart, image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=600&q=80" },
+    { label: "Oración", href: "/oracion", icon: Heart, image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=600&q=80",
+      items: [
+        { label: "Muro de Oración", href: "/oracion", image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=400&q=60" },
+        { label: "Canal de Oración", href: "/canal-oracion", image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=60" },
+        { label: "Círculos", href: "/circulos-oracion", image: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
+        { label: "Peticiones", href: "/peticiones", image: "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=400&q=60" },
+      ],
+    },
     { label: "Devocional", href: "/devocionales", icon: BookOpen, image: "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=600&q=80", showDevocional: true },
   ],
 ];
 
-function HalfPill({ pill, onNavigate, devocionalTitle }) {
+function HalfPill({ pill, onNavigate, devocionalTitle, isOpen, onToggle }) {
   const Icon = pill.icon;
+  const hasItems = pill.items && pill.items.length > 0;
 
   return (
-    <div className="flex-1 min-w-0">
+    <div className="flex-1 min-w-0 flex flex-col">
       <button
-        onClick={() => onNavigate(pill.href)}
+        onClick={() => hasItems ? onToggle() : onNavigate(pill.href)}
         className="w-full relative overflow-hidden rounded-full h-[72px] active:scale-[0.98]"
         style={{ WebkitTapHighlightColor: 'transparent', transition: 'transform 0.1s ease', border: '1px solid rgba(209,171,92,0.25)' }}
       >
@@ -317,9 +337,30 @@ function HalfPill({ pill, onNavigate, devocionalTitle }) {
               <span className="font-sans text-[9px] text-ndfm-gold/70 truncate block">{devocionalTitle}</span>
             )}
           </div>
-          <ChevronRight size={14} className="text-white/25 shrink-0" />
+          {hasItems ? (
+            <ChevronDown size={14} className="text-white/40 shrink-0" style={{ transition: 'transform 0.25s ease', transform: isOpen ? 'rotate(180deg)' : 'rotate(0)' }} />
+          ) : (
+            <ChevronRight size={14} className="text-white/25 shrink-0" />
+          )}
         </div>
       </button>
+      {hasItems && isOpen && (
+        <div className="mt-2 rounded-2xl bg-[rgba(22,20,18,0.95)] backdrop-blur-md border border-white/[0.06] p-2 overflow-hidden">
+          <div className="grid grid-cols-2 gap-1.5">
+            {pill.items.map(sub => (
+              <button key={sub.label} onClick={() => onNavigate(sub.href)}
+                className="relative h-[48px] rounded-xl overflow-hidden text-left group active:scale-[0.97]"
+                style={{ WebkitTapHighlightColor: 'transparent', border: '1px solid rgba(255,255,255,0.06)' }}>
+                <img src={sub.image || pill.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.2) saturate(0.6)' }} loading="lazy" />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
+                <div className="relative z-10 flex items-center h-full px-2.5">
+                  <span className="font-sans text-[11px] text-white/80 font-semibold leading-tight group-hover:text-ndfm-gold transition-colors">{sub.label}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -328,6 +369,7 @@ export default function HomeNavigationTiles() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const [openTile, setOpenTile] = useState(null);
+  const [openHalfPill, setOpenHalfPill] = useState(null);
   const [devocionalTitle, setDevocionalTitle] = useState("");
   const userRole = user?.role || "user";
 
@@ -368,9 +410,11 @@ export default function HomeNavigationTiles() {
 
         {/* Half-width pill pairs at the bottom */}
         {HALF_PILL_PAIRS.map((pair, i) => (
-          <div key={`half-${i}`} className="flex gap-3">
+          <div key={`half-${i}`} className="flex gap-3 items-start">
             {pair.map(pill => (
-              <HalfPill key={pill.label} pill={pill} onNavigate={handleNavigate} devocionalTitle={devocionalTitle} />
+              <HalfPill key={pill.label} pill={pill} onNavigate={handleNavigate} devocionalTitle={devocionalTitle}
+                isOpen={openHalfPill === pill.label}
+                onToggle={() => setOpenHalfPill(openHalfPill === pill.label ? null : pill.label)} />
             ))}
           </div>
         ))}

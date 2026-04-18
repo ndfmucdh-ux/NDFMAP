@@ -9,6 +9,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import MentorDashboard from "../components/mentoria/MentorDashboard";
 import MentorMatchingPanel from "../components/mentoria/MentorMatchingPanel";
+import BookingPanel from "../components/mentoria/BookingPanel";
 
 export default function Mentoria() {
   const { user } = useAuth();
@@ -189,7 +190,12 @@ export default function Mentoria() {
           </div>
         )}
 
-        <div className="grid lg:grid-cols-2 gap-10">
+        {/* Booking Panel — full width above grid */}
+        <div className="mb-10">
+          <BookingPanel user={user} />
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-10" id="mentoria-content">
           
           <div className="space-y-10">
             {!isAdmin && (

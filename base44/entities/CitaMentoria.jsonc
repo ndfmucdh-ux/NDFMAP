@@ -2,26 +2,36 @@
   "name": "CitaMentoria",
   "type": "object",
   "properties": {
-    "mentor_id": {
-      "type": "string"
-    },
-    "mentor_name": {
-      "type": "string"
-    },
     "user_email": {
-      "type": "string"
+      "type": "string",
+      "title": "Email del Solicitante"
     },
     "user_name": {
-      "type": "string"
+      "type": "string",
+      "title": "Nombre del Solicitante"
+    },
+    "mentor_email": {
+      "type": "string",
+      "title": "Email del Mentor/Pastor"
     },
     "date": {
-      "type": "string"
+      "type": "string",
+      "title": "Fecha"
     },
     "time": {
-      "type": "string"
+      "type": "string",
+      "title": "Hora"
     },
-    "notes": {
-      "type": "string"
+    "type": {
+      "type": "string",
+      "enum": [
+        "mentoria",
+        "consejeria_pastoral",
+        "oracion",
+        "general"
+      ],
+      "default": "mentoria",
+      "title": "Tipo de Cita"
     },
     "status": {
       "type": "string",
@@ -31,13 +41,24 @@
         "completada",
         "cancelada"
       ],
-      "default": "pendiente"
+      "default": "pendiente",
+      "title": "Estado"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notas"
+    },
+    "google_event_id": {
+      "type": "string",
+      "title": "ID del Evento Google"
+    },
+    "calendly_url": {
+      "type": "string",
+      "title": "URL de Calendly"
     }
   },
   "required": [
-    "mentor_id",
     "user_email",
-    "date",
-    "time"
+    "date"
   ]
 }
