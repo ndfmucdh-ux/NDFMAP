@@ -1,10 +1,9 @@
 import { motion } from "framer-motion";
 
 const STATS = [
-  { value: "138+", label: "Iglesias" },
-  { value: "15", label: "Países" },
-  { value: "14", label: "Estados USA" },
-  { value: "1", label: "Universidad" },
+  { value: "1", label: "Universidad UCDH" },
+  { value: "2", label: "Fundadores" },
+  { value: "3", label: "Pilares" },
 ];
 
 export default function UcdhStatsBar() {

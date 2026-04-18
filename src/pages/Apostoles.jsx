@@ -19,7 +19,7 @@ const CLARIBEL = {
   bio: "Apóstol Claribel Mojica es cofundadora y co-apóstol de Nación de Fe junto a su esposo, el Apóstol Rafael Mojica. Juntos dirigen el campus principal del ministerio en Kissimmee, Florida, y su red internacional de 138 iglesias. La Apóstol Claribel predica y ministra activamente al lado de su esposo en servicios, conferencias y eventos especiales, llevando la misma visión de establecer el Diseño de Dios, la Paternidad, el Reino y el Gobierno. Es una líder dedicada que apoya el crecimiento espiritual de las familias y la expansión del ministerio a través de la enseñanza, la adoración y el alcance.",
 };
 
-const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/5702be302_HeaderNDFK.jpg";
+const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/903df3cde_Man_shadow_woman_2026041819221.jpg";
 const LOGO_PNG = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f2c7a61bc_Gemini_Generated_Image_geyew8geyew8geye.jpg";
 
 export default function Apostoles() {
@@ -31,7 +31,7 @@ export default function Apostoles() {
       <section className="relative overflow-hidden">
         {/* Background */}
         <div className="absolute inset-0">
-          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover" />
+          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_25%]" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/70 via-[#0A0806]/50 to-ndfm-dark" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/60 to-transparent" />
         </div>
@@ -51,7 +51,7 @@ export default function Apostoles() {
             <img
               src={LOGO_PNG}
               alt="Nación de Fe"
-              className="h-20 md:h-28 w-auto object-contain drop-shadow-[0_4px_20px_rgba(209,171,92,0.4)]"
+              className="h-20 md:h-28 w-auto object-contain drop-shadow-[0_4px_20px_rgba(209,171,92,0.4)] mix-blend-screen"
             />
           </motion.div>
 
@@ -68,8 +68,8 @@ export default function Apostoles() {
             </h1>
             <div className="w-16 h-1 bg-ndfm-gold mx-auto rounded-full mb-5" />
             <p className="font-serif text-white/60 text-[15px] md:text-[18px] leading-relaxed max-w-[650px] mx-auto">
-              Fundadores de Nación de Fe · Red Apostólica Internacional<br className="hidden md:block" />
-              "El Diseño Padre Hijos"
+              Fundadores de Nación de Fe Internacional<br className="hidden md:block" />
+              Red Apostólica "El Diseño Padre Hijos" (The Fathers Children Design Apostolic Network)
             </p>
           </motion.div>
 

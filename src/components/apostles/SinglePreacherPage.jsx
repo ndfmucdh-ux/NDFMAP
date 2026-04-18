@@ -64,7 +64,7 @@ export default function SinglePreacherPage({
       {/* ═══ HERO ═══ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={headerImage} alt="" className="w-full h-full object-cover" />
+          <img src={headerImage} alt="" className="w-full h-full object-cover object-[center_25%]" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/60 via-[#0A0806]/40 to-ndfm-dark" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/70 to-transparent" />
         </div>

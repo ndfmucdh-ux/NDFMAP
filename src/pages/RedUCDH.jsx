@@ -11,7 +11,7 @@ import UcdhUniversitySection from "../components/ucdh/UcdhUniversitySection";
 import UcdhCampusSection from "../components/ucdh/UcdhCampusSection";
 import UcdhContactSection from "../components/ucdh/UcdhContactSection";
 
-const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b7e3d99db_IMG_1584.jpg";
+const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d58ec4a3c_Remove_all_words_202604181901.jpg";
 const LOGO = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/37c556735_RedUCDHLogo19.jpg";
 
 const FOUNDERS = [
@@ -42,7 +42,7 @@ const MICHIGAN_LEADERS = [
   {
     name: "Apóstol Damaris Soria",
     title: "Cofundadora UCDH · Co-Pastora NDFM",
-    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/9f2a63109_ApDamarisv11.jpg",
+    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f0c03e8d5_ApDamarisProfilephoto16.jpg",
     bio: "Apóstol Damaris Soria es cofundadora de la Red Apostólica UCDH y de la UCDH University – Campus Michigan. Reconocida como 'madre de la casa' por su amor, enseñanza y ejemplo vivo en la formación espiritual de familias y líderes.",
     link: "/ap-damaris-soria",
   },
@@ -58,7 +58,7 @@ export default function RedUCDH() {
       {/* ═══ HERO ═══ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover animate-ken-burns" />
+          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_30%] animate-ken-burns" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/80 via-[#0A0806]/50 to-ndfm-dark" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(209,171,92,0.06),transparent_70%)]" />
         </div>
@@ -84,14 +84,14 @@ export default function RedUCDH() {
             </p>
           </motion.div>
 
-          {/* UCDH Logo — bottom-right */}
+          {/* UCDH Logo — bottom-right, transparent watermark */}
           <motion.img
             src={LOGO}
             alt="UCDH"
             initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: 1, scale: 1 }}
+            animate={{ opacity: 0.35, scale: 1 }}
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.4 }}
-            className="absolute bottom-6 right-6 md:bottom-10 md:right-10 h-20 md:h-28 w-auto object-contain drop-shadow-[0_4px_30px_rgba(209,171,92,0.5)]"
+            className="absolute bottom-4 right-4 md:bottom-8 md:right-8 h-16 md:h-24 w-auto object-contain drop-shadow-[0_2px_12px_rgba(209,171,92,0.3)] mix-blend-screen"
           />
         </div>
       </section>
