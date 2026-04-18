@@ -45,13 +45,15 @@ export default function ReadingControls({ fontSize, setFontSize, themeMode, setT
       </button>
 
       {open && (
-        <div
-          className={`absolute top-full right-0 mt-2 w-[260px] rounded-2xl border p-4 shadow-2xl z-50 ${
-            isDark
-              ? "bg-[#1C1916] border-white/10"
-              : "bg-white border-gray-200"
-          }`}
-        >
+        <>
+          <div className="fixed inset-0 z-[199]" onClick={() => setOpen(false)} />
+          <div
+            className={`fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] rounded-2xl border p-5 shadow-2xl z-[200] ${
+              isDark
+                ? "bg-[#1C1916] border-white/10"
+                : "bg-white border-gray-200"
+            }`}
+          >
           <p className={`font-sans text-[10px] font-bold uppercase tracking-wider mb-3 ${isDark ? "text-ndfm-gold" : "text-ndfm-gold-deep"}`}>
             Personalizar Lectura
           </p>
@@ -129,6 +131,7 @@ export default function ReadingControls({ fontSize, setFontSize, themeMode, setT
             </button>
           </div>
         </div>
+        </>
       )}
     </div>
   );
