@@ -1,0 +1,70 @@
+{
+  "name": "PastoralAlert",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "title": "Email del Miembro"
+    },
+    "user_name": {
+      "type": "string",
+      "title": "Nombre"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "inactividad",
+        "seguimiento",
+        "nuevo_creyente",
+        "crisis",
+        "celebracion",
+        "mentoria",
+        "bienvenida"
+      ],
+      "default": "seguimiento",
+      "title": "Tipo de Alerta"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "warning",
+        "urgent"
+      ],
+      "default": "info",
+      "title": "Severidad"
+    },
+    "message": {
+      "type": "string",
+      "title": "Mensaje"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pendiente",
+        "en_proceso",
+        "resuelta",
+        "descartada"
+      ],
+      "default": "pendiente",
+      "title": "Estado"
+    },
+    "assigned_to": {
+      "type": "string",
+      "title": "Asignado a (email)"
+    },
+    "resolved_at": {
+      "type": "string",
+      "title": "Fecha de resoluci\u00f3n"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notas de seguimiento"
+    }
+  },
+  "required": [
+    "user_email",
+    "type",
+    "message"
+  ]
+}
