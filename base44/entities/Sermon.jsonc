@@ -34,6 +34,22 @@
       "type": "string",
       "title": "URL del Video (YouTube o MP4)"
     },
+    "audio_url": {
+      "type": "string",
+      "title": "URL del Audio (MP3)"
+    },
+    "apple_podcast_url": {
+      "type": "string",
+      "title": "Apple Podcasts URL"
+    },
+    "spotify_url": {
+      "type": "string",
+      "title": "Spotify Podcast URL"
+    },
+    "ai_summary": {
+      "type": "string",
+      "title": "Resumen IA (formato devocional)"
+    },
     "featured": {
       "type": "boolean",
       "title": "Destacado",

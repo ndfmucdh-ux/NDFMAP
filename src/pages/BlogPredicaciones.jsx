@@ -2,17 +2,21 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect, useRef } from "react";
-import { Play, Clock, Search, X, Plus, Trash2, QrCode, Edit, BellRing, Link as LinkIcon, Wand2 } from "lucide-react";
+import { Play, Clock, Search, X, Plus, Trash2, QrCode, Edit, BellRing, Link as LinkIcon, Wand2, Headphones } from "lucide-react";
+import SermonSummaryCard from "../components/sermon/SermonSummaryCard";
+import PodcastLinks from "../components/sermon/PodcastLinks";
 import MiniCalendarPicker from "../components/MiniCalendarPicker";
 import SermonAiAssistant from "../components/sermon/SermonAiAssistant";
 import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { useNavigate } from "react-router-dom";
 import EditableHeader from "../components/EditableHeader";
 import InsightTriggerButton from "../components/insights/InsightTriggerButton";
 
 export default function BlogPredicaciones() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const isAdmin = user?.role === 'admin';
   const [sermons, setSermons] = useState([]);
   const [preachers, setPreachers] = useState([]);
@@ -23,7 +27,7 @@ export default function BlogPredicaciones() {
   const ref = useRef(null);
   
   const [showForm, setShowForm] = useState(false);
-  const [formData, setFormData] = useState({ title: "", speaker: "", series: "", date: "", duration: "", category: "Identidad", thumbnail: "", video_url: "", featured: false });
+  const [formData, setFormData] = useState({ title: "", speaker: "", series: "", date: "", duration: "", category: "Identidad", thumbnail: "", video_url: "", audio_url: "", apple_podcast_url: "", spotify_url: "", featured: false });
   const [saving, setSaving] = useState(false);
   const [qrData, setQrData] = useState(null);
   const [showAiAssistant, setShowAiAssistant] = useState(false);
@@ -69,7 +73,7 @@ export default function BlogPredicaciones() {
         await base44.entities.Sermon.create(formData);
       }
       setShowForm(false);
-      setFormData({ id: undefined, title: "", speaker: "", series: "", date: "", duration: "", category: "Identidad", thumbnail: "", video_url: "", featured: false });
+      setFormData({ id: undefined, title: "", speaker: "", series: "", date: "", duration: "", category: "Identidad", thumbnail: "", video_url: "", audio_url: "", apple_podcast_url: "", spotify_url: "", featured: false });
       loadData();
     } catch(e) {}
     setSaving(false);
@@ -86,6 +90,9 @@ export default function BlogPredicaciones() {
       category: s.category || "General",
       thumbnail: s.thumbnail || "",
       video_url: s.video_url || "",
+      audio_url: s.audio_url || "",
+      apple_podcast_url: s.apple_podcast_url || "",
+      spotify_url: s.spotify_url || "",
       featured: s.featured || false
     });
     setShowForm(true);
@@ -129,7 +136,10 @@ export default function BlogPredicaciones() {
                   });
                 }
               }} className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-sans font-bold text-[13px] px-6 py-2.5 rounded-full transition-all w-full sm:w-auto">
-                <BellRing size={14} /> Notificarme Nuevos Mensajes
+                <BellRing size={14} /> Notificarme
+              </button>
+              <button onClick={() => { navigate('/audio-sermones'); window.scrollTo(0,0); }} className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-sans font-bold text-[13px] px-6 py-2.5 rounded-full transition-all w-full sm:w-auto">
+                <Headphones size={14} /> Audio & Podcasts
               </button>
               {isAdmin && (
                 <>
@@ -234,7 +244,8 @@ export default function BlogPredicaciones() {
           )}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((s, i) => (
-              <a key={s.id} href={s.video_url || "https://www.youtube.com/@naciondefe"} target="_blank" rel="noopener noreferrer" className={`relative bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 cursor-pointer block ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: `${i * 60}ms` }}>
+              <div key={s.id} className={`space-y-3 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"} transition-all duration-300`} style={{ transitionDelay: `${i * 60}ms` }}>
+              <a href={s.video_url || "https://www.youtube.com/@naciondefe"} target="_blank" rel="noopener noreferrer" className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 cursor-pointer block">
                 {isAdmin && (
                   <div className="absolute top-2 right-2 z-10 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                     <button onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleEdit(s); }} className="bg-white/80 text-ndfm-dark p-2 rounded-full hover:bg-white transition-colors shadow">
@@ -273,9 +284,12 @@ export default function BlogPredicaciones() {
                   <span className="block font-sans text-[9px] font-bold text-ndfm-gold uppercase tracking-wider mb-1">{s.series}</span>
                   <h4 className="font-serif font-bold text-white text-[16px] mb-1 leading-tight">{s.title}</h4>
                   <p className="font-sans font-semibold text-ndfm-gold text-[12px] mb-1">{s.speaker}</p>
-                  <p className="font-sans text-[11px] text-white/35">{s.date}</p>
+                  <p className="font-sans text-[11px] text-white/35 mb-2">{s.date}</p>
+                  <PodcastLinks applePodcastUrl={s.apple_podcast_url} spotifyUrl={s.spotify_url} />
                 </div>
               </a>
+              <SermonSummaryCard sermon={s} isAdmin={isAdmin} onSummaryGenerated={(summary) => setSermons(prev => prev.map(x => x.id === s.id ? {...x, ai_summary: summary} : x))} />
+              </div>
             ))}
             {filtered.length === 0 && (
               <div className="col-span-3 text-center py-16">
@@ -339,6 +353,16 @@ export default function BlogPredicaciones() {
                   <LinkIcon size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-ndfm-gold/50" />
                 </div>
                 <p className="font-sans text-[10px] text-white/30 pl-1">Soporta: youtube.com, youtu.be, drive.google.com/file/...</p>
+              </div>
+              
+              {/* Audio & Podcast URLs */}
+              <div className="space-y-3 pt-2">
+                <p className="font-sans text-[11px] font-bold text-white/40 uppercase tracking-wider flex items-center gap-2"><Headphones size={12}/> Audio & Podcasts</p>
+                <input value={formData.audio_url} onChange={e => setFormData({...formData, audio_url: e.target.value})} placeholder="URL del Audio (MP3)" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                <div className="grid grid-cols-2 gap-3">
+                  <input value={formData.apple_podcast_url} onChange={e => setFormData({...formData, apple_podcast_url: e.target.value})} placeholder="Apple Podcasts URL" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                  <input value={formData.spotify_url} onChange={e => setFormData({...formData, spotify_url: e.target.value})} placeholder="Spotify URL" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                </div>
               </div>
               
               <div className="space-y-2">

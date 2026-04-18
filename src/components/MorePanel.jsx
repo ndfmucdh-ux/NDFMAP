@@ -1,6 +1,6 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
-import { X, Search, BookOpen, Play, Calendar, Heart, MessageSquare, Download, Bell, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Users, Home, Map, Share2 } from "lucide-react";
+import { X, Search, BookOpen, Play, Calendar, Heart, MessageSquare, Download, Bell, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Users, Home, Map, Share2, Headphones } from "lucide-react";
 
 const LEADER_ROLES = ["admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
 
@@ -17,6 +17,7 @@ const CATEGORIES = [
     items: [
       { label: "Mensajes", icon: Mic, href: "/mensajes-hub" },
       { label: "Predicaciones", icon: Play, href: "/blog-predicaciones" },
+      { label: "Audio & Podcasts", icon: Headphones, href: "/audio-sermones" },
       { label: "En Vivo", icon: Play, href: "/transmision" },
       { label: "Galería", icon: Award, href: "/galeria" },
     ]
