@@ -58,7 +58,7 @@ export default function RedUCDH() {
       {/* ═══ HERO ═══ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_30%] animate-ken-burns" />
+          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_40%] animate-ken-burns" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/80 via-[#0A0806]/50 to-ndfm-dark" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(209,171,92,0.06),transparent_70%)]" />
         </div>
@@ -91,7 +91,7 @@ export default function RedUCDH() {
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 0.35, scale: 1 }}
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.4 }}
-            className="absolute bottom-4 right-4 md:bottom-8 md:right-8 h-16 md:h-24 w-auto object-contain drop-shadow-[0_2px_12px_rgba(209,171,92,0.3)] mix-blend-screen"
+            className="absolute bottom-4 right-4 md:bottom-8 md:right-8 h-14 md:h-20 w-auto object-contain opacity-30 drop-shadow-[0_2px_12px_rgba(209,171,92,0.3)]"
           />
         </div>
       </section>

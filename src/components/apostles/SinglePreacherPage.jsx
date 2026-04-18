@@ -64,11 +64,11 @@ export default function SinglePreacherPage({
       {/* ═══ HERO ═══ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={headerImage} alt="" className="w-full h-full object-cover object-[center_25%]" />
+          <img src={headerImage} alt="" className="w-full h-full object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/60 via-[#0A0806]/40 to-ndfm-dark" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/70 to-transparent" />
         </div>
-        <div className="relative z-10 pt-32 lg:pt-40 pb-16 lg:pb-24 px-6 text-center">
+        <div className="relative z-10 pt-28 lg:pt-40 pb-14 lg:pb-24 px-4 sm:px-6 text-center">
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton fallback="/predicadores" />
           </div>
@@ -100,8 +100,8 @@ export default function SinglePreacherPage({
             <div className="relative bg-ndfm-surface border border-white/10 group-hover:border-ndfm-gold/40 rounded-[2rem] overflow-hidden transition-all duration-500 shadow-xl group-hover:shadow-[0_20px_60px_rgba(209,171,92,0.2)]">
               <div className="flex flex-col md:flex-row">
                 {/* Image */}
-                <div className="relative w-full md:w-[380px] h-[400px] md:h-[480px] shrink-0 overflow-hidden">
-                  <img src={profileImage} alt={name} className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-[1200ms]" />
+                <div className="relative w-full md:w-[380px] h-[360px] sm:h-[420px] md:h-[480px] shrink-0 overflow-hidden">
+                  <img src={profileImage} alt={name} className="w-full h-full object-cover object-[center_15%] group-hover:scale-[1.03] transition-transform duration-[1200ms]" />
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ndfm-surface/30 hidden md:block" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-transparent to-transparent md:hidden" />
                   <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-ndfm-gold/60 to-transparent" />

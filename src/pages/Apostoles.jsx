@@ -20,7 +20,7 @@ const CLARIBEL = {
 };
 
 const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/903df3cde_Man_shadow_woman_2026041819221.jpg";
-const LOGO_PNG = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f2c7a61bc_Gemini_Generated_Image_geyew8geyew8geye.jpg";
+const LOGO_PNG = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/5702be302_HeaderNDFK.jpg";
 
 export default function Apostoles() {
   return (
@@ -31,7 +31,7 @@ export default function Apostoles() {
       <section className="relative overflow-hidden">
         {/* Background */}
         <div className="absolute inset-0">
-          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_25%]" />
+          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_35%]" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/70 via-[#0A0806]/50 to-ndfm-dark" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/60 to-transparent" />
         </div>
@@ -51,7 +51,7 @@ export default function Apostoles() {
             <img
               src={LOGO_PNG}
               alt="Nación de Fe"
-              className="h-20 md:h-28 w-auto object-contain drop-shadow-[0_4px_20px_rgba(209,171,92,0.4)] mix-blend-screen"
+              className="h-16 md:h-24 w-auto object-contain opacity-40 drop-shadow-[0_4px_20px_rgba(209,171,92,0.3)]"
             />
           </motion.div>
 
