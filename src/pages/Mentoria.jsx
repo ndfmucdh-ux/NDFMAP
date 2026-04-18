@@ -10,6 +10,8 @@ import { useAuth } from "@/lib/AuthContext";
 import MentorDashboard from "../components/mentoria/MentorDashboard";
 import MentorMatchingPanel from "../components/mentoria/MentorMatchingPanel";
 import BookingPanel from "../components/mentoria/BookingPanel";
+import AiMentorMatcher from "../components/mentoria/AiMentorMatcher";
+import AiChatAssistant from "../components/mentoria/AiChatAssistant";
 
 export default function Mentoria() {
   const { user } = useAuth();
@@ -117,6 +119,35 @@ export default function Mentoria() {
     } catch(e) { alert("Error enviando mensaje"); }
   };
 
+  const handleAiMatchAccepted = async (matchData) => {
+    setRequesting(true);
+    try {
+      const milestones = (matchData.roadmap || []).map(step => ({
+        title: step.title,
+        completed: false,
+        completed_date: "",
+      }));
+      await base44.entities.MentoriaSolicitud.create({
+        user_name: user.full_name || user.profile_name || "Usuario",
+        user_email: user.email,
+        area: matchData.suggested_area || form.area,
+        goals: form.goals,
+        status: "activa",
+        mentor_email: matchData.mentor_email,
+        mentor_name: matchData.mentor_name,
+        milestones,
+        progress_percent: 0,
+      });
+      const me = await base44.auth.me();
+      if (me) await base44.auth.updateMe({ points: (me.points || 0) + 50 });
+      alert("¡Match creado exitosamente! Tu proceso de mentoría ha comenzado. +50 Puntos de Fe");
+      setForm({ area: "Crecimiento Espiritual", goals: "", mentor_email: "" });
+      setSelectedCategories([]);
+      loadData();
+    } catch(e) { alert("Error al crear el proceso."); }
+    setRequesting(false);
+  };
+
   const handleRequest = async () => {
     if (!form.goals.trim()) return;
     setRequesting(true);
@@ -219,8 +250,23 @@ export default function Mentoria() {
                     <label className="block font-sans text-[11px] text-white/50 uppercase tracking-wider mb-2">Metas o Necesidades</label>
                     <textarea value={form.goals} onChange={e => setForm({...form, goals: e.target.value})} placeholder="¿Qué esperas lograr con esta mentoría?..." rows={3} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold resize-none" />
                   </div>
-                  <button onClick={handleRequest} disabled={requesting || !form.goals} className="w-full py-4 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 transition-all mt-2">
-                    Enviar Solicitud
+                  {/* AI Matching */}
+                  <AiMentorMatcher
+                    user={user}
+                    areas={areas}
+                    goals={form.goals}
+                    selectedCategories={selectedCategories}
+                    onMatchAccepted={handleAiMatchAccepted}
+                  />
+                  
+                  <div className="flex items-center gap-3 my-2">
+                    <div className="flex-1 h-px bg-white/8" />
+                    <span className="font-sans text-[10px] text-white/25">o solicitud manual</span>
+                    <div className="flex-1 h-px bg-white/8" />
+                  </div>
+
+                  <button onClick={handleRequest} disabled={requesting || !form.goals} className="w-full py-4 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 transition-all">
+                    Enviar Solicitud Manual
                   </button>
                 </div>
               </div>
@@ -313,7 +359,13 @@ export default function Mentoria() {
                   )}
                 </div>
                 
-                <div className="p-4 border-t border-white/10 bg-black/20 shrink-0">
+                <div className="p-4 border-t border-white/10 bg-black/20 shrink-0 space-y-2">
+                  <AiChatAssistant
+                    solicitud={activeChat}
+                    messages={messages}
+                    sessions={sessions}
+                    userEmail={user.email}
+                  />
                   <div className="flex items-center gap-2 bg-ndfm-dark border border-white/10 rounded-full p-1.5 pl-4 focus-within:border-ndfm-gold transition-colors">
                     <input value={chatInput} onChange={e => setChatInput(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSendMsg()} placeholder="Escribe un mensaje..." className="flex-1 bg-transparent text-[14px] font-serif text-white focus:outline-none placeholder:text-white/30" />
                     <button onClick={handleSendMsg} disabled={!chatInput.trim()} className="w-10 h-10 rounded-full bg-ndfm-gold flex items-center justify-center text-ndfm-dark hover:bg-ndfm-gold-light disabled:opacity-50 shrink-0 transition-colors">

@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { Heart, FileText, Download, TrendingUp, DollarSign, Calendar, Lock, ArrowRight, ShieldCheck, CreditCard, RefreshCw, HandHeart, Target } from "lucide-react";
+import { Heart, FileText, Download, TrendingUp, DollarSign, Calendar, Lock, ArrowRight, ShieldCheck, CreditCard, RefreshCw, HandHeart, Target, BarChart3 } from "lucide-react";
+import DonacionesAnalytics from "../components/admin/DonacionesAnalytics";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { motion } from "framer-motion";
@@ -101,6 +102,13 @@ export default function Donaciones() {
       </div>
 
       <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto">
+        
+        {/* Admin Analytics Dashboard */}
+        {user?.role === 'admin' && (
+          <div className="mb-12">
+            <DonacionesAnalytics />
+          </div>
+        )}
         
         {user && (
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-gradient-to-br from-ndfm-surface to-[#1A1714] border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 mb-12 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center gap-8">
