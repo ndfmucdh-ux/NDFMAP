@@ -1,0 +1,77 @@
+{
+  "name": "AiInsight",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "title": "Email del Usuario"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "bible_verse",
+        "quote",
+        "past_note",
+        "sermon",
+        "devotional",
+        "challenge"
+      ],
+      "default": "bible_verse",
+      "title": "Tipo de Insight"
+    },
+    "color_code": {
+      "type": "string",
+      "enum": [
+        "gold",
+        "blue",
+        "green",
+        "purple",
+        "rose",
+        "amber"
+      ],
+      "default": "gold",
+      "title": "C\u00f3digo de Color"
+    },
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "content": {
+      "type": "string",
+      "title": "Contenido"
+    },
+    "reference": {
+      "type": "string",
+      "title": "Referencia (vers\u00edculo, serm\u00f3n, etc.)"
+    },
+    "context_trigger": {
+      "type": "string",
+      "title": "Qu\u00e9 actividad lo gener\u00f3"
+    },
+    "link_to": {
+      "type": "string",
+      "title": "Link interno (ruta)"
+    },
+    "relevance_score": {
+      "type": "number",
+      "default": 0,
+      "title": "Puntaje de relevancia"
+    },
+    "seen": {
+      "type": "boolean",
+      "default": false,
+      "title": "Visto"
+    },
+    "saved": {
+      "type": "boolean",
+      "default": false,
+      "title": "Guardado"
+    }
+  },
+  "required": [
+    "user_email",
+    "type",
+    "title",
+    "content"
+  ]
+}

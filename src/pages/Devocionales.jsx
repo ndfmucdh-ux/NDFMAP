@@ -13,6 +13,7 @@ import AiImageGenerator from "../components/AiImageGenerator";
 import DevocionalCard from "../components/DevocionalCard";
 import DevocionalExpandedContent from "../components/DevocionalExpandedContent";
 import CategoryTileEditor from "../components/admin/CategoryTileEditor";
+import InsightTriggerButton from "../components/insights/InsightTriggerButton";
 
 export default function Devocionales() {
   const { user } = useAuth();
@@ -501,6 +502,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
         />
       )}
 
+      <InsightTriggerButton contextType="devotional_reading" contextData={expandedId ? devocionales.find(d => d.id === expandedId)?.title : "browsing"} />
       <Footer />
     </div>
   );

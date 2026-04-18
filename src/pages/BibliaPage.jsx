@@ -15,6 +15,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import FavoriteVersesPanel from "../components/FavoriteVersesPanel";
 import OfflineDownload, { getOfflineChapter } from "../components/bible/OfflineDownload";
+import InsightTriggerButton from "../components/insights/InsightTriggerButton";
 
 const VERSIONS = [
   { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
@@ -786,6 +787,7 @@ export default function BibliaPage() {
         </div>
       )}
       
+      <InsightTriggerButton contextType="bible_reading" contextData={`${book.name} ${chapter}`} />
       <Footer />
     </div>
   );

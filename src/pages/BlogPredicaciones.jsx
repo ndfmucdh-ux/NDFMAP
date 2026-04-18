@@ -9,6 +9,7 @@ import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import EditableHeader from "../components/EditableHeader";
+import InsightTriggerButton from "../components/insights/InsightTriggerButton";
 
 export default function BlogPredicaciones() {
   const { user } = useAuth();
@@ -396,6 +397,7 @@ export default function BlogPredicaciones() {
 
       {showAiAssistant && <SermonAiAssistant onClose={() => setShowAiAssistant(false)} />}
 
+      <InsightTriggerButton contextType="sermon_browsing" contextData={activeCategory !== "Todos" ? activeCategory : ""} />
       <Footer />
     </div>
   );
