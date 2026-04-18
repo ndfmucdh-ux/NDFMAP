@@ -23,6 +23,7 @@ const navLinks = [
   { label: "Blog de Predicaciones", href: "/blog-predicaciones" },
   { label: "Series de Predicaciones", href: "/series-predicaciones" },
   { label: "Predicadores", href: "/predicadores" },
+  { label: "Apóstoles Mojica", href: "/apostoles" },
   { label: "Galería y Media", href: "/galeria" },
   { label: "En Vivo", href: "/transmision" }]
 },

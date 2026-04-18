@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { motion } from "framer-motion";
-import { Plus, Mic, X, Save, Upload, Trash2 } from "lucide-react";
+import { Plus, Mic, X, Save, Upload, Trash2, ArrowRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import MobileHeader from "../components/MobileHeader";
@@ -138,8 +139,37 @@ function PreacherFormModal({ preacher, onClose, onSaved }) {
   );
 }
 
+function FounderCard({ name, role, image, delay = 0, onNavigate }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay, duration: 0.5 }}
+      className="group relative rounded-[1.5rem] overflow-hidden border border-ndfm-gold/25 hover:border-ndfm-gold/50 transition-all duration-500 bg-ndfm-surface shadow-lg hover:shadow-[0_16px_50px_rgba(209,171,92,0.25)] cursor-pointer"
+      onClick={onNavigate}
+    >
+      <div className="relative h-[340px] md:h-[360px] overflow-hidden">
+        <img src={image} alt={name} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0806] via-[#0A0806]/20 to-transparent opacity-90" />
+        <UcdhWatermark className="absolute bottom-2 right-2 w-10 h-10 z-10" />
+      </div>
+      <div className="relative z-10 -mt-16 px-5 pb-6">
+        <div className="bg-ndfm-surface/90 backdrop-blur-xl border border-ndfm-gold/15 rounded-2xl p-5 group-hover:border-ndfm-gold/30 transition-colors">
+          <span className="inline-block font-sans text-[8px] font-black tracking-[3px] text-ndfm-gold uppercase bg-ndfm-gold/10 px-3 py-1 rounded-full mb-2">FUNDADOR</span>
+          <h3 className="font-serif font-bold text-white text-[18px] leading-tight mb-1 group-hover:text-ndfm-gold transition-colors">{name}</h3>
+          <p className="font-sans text-ndfm-gold text-[12px] font-bold tracking-wide uppercase mb-3">{role}</p>
+          <div className="flex items-center gap-2 text-ndfm-gold font-sans text-[11px] font-bold group-hover:gap-3 transition-all">
+            Ver Página Completa <ArrowRight size={13} />
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function Predicadores() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const isAdmin = user?.role === "admin";
   const [preachers, setPreachers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -174,7 +204,38 @@ export default function Predicadores() {
           </div>
         )}
       </div>
-      <div className="flex-1 w-full max-w-[1100px] mx-auto px-4 md:px-6 py-8">
+      {/* ═══ Founders Section ═══ */}
+      <div className="w-full max-w-[1100px] mx-auto px-4 md:px-6 pt-8 pb-4">
+        <div className="text-center mb-6">
+          <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-2">COBERTURA APOSTÓLICA</span>
+          <h2 className="font-serif font-bold text-white text-[22px]">Nuestros Fundadores</h2>
+          <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mt-2 rounded-full" />
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
+          <FounderCard
+            name="Ap. Rafael Mojica"
+            role="Apóstol · Fundador"
+            image="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/8e86d93ee_Papaphoto12.jpg"
+            delay={0.05}
+            onNavigate={() => { navigate("/apostoles"); window.scrollTo(0, 0); }}
+          />
+          <FounderCard
+            name="Ap. Claribel Mojica"
+            role="Apóstol · Cofundadora"
+            image="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/54f6c87b6_MomPhoto13.jpg"
+            delay={0.15}
+            onNavigate={() => { navigate("/apostoles"); window.scrollTo(0, 0); }}
+          />
+        </div>
+      </div>
+
+      {/* ═══ Divider ═══ */}
+      <div className="w-full max-w-[1100px] mx-auto px-4 md:px-6">
+        <div className="border-t border-white/8 my-2" />
+        <p className="text-center font-sans text-[10px] font-bold tracking-[3px] text-white/25 uppercase py-4">PREDICADORES & MAESTROS</p>
+      </div>
+
+      <div className="flex-1 w-full max-w-[1100px] mx-auto px-4 md:px-6 pb-8">
         {loading ? (
           <div className="flex justify-center py-20"><div className="w-8 h-8 border-4 border-ndfm-gold/30 border-t-ndfm-gold rounded-full animate-spin" /></div>
         ) : preachers.length === 0 ? (
