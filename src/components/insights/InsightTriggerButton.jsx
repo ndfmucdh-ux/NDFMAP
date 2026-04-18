@@ -33,7 +33,7 @@ export default function InsightTriggerButton({ contextType, contextData }) {
       {/* Floating button */}
       <button
         onClick={handleTap}
-        className="fixed bottom-[calc(env(safe-area-inset-bottom)+72px)] lg:bottom-8 right-4 z-[45] w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600 to-ndfm-gold flex items-center justify-center shadow-gold hover:scale-105 active:scale-95 transition-transform"
+        className="fixed bottom-[calc(env(safe-area-inset-bottom)+72px)] lg:bottom-8 left-4 z-[45] w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600 to-ndfm-gold flex items-center justify-center shadow-gold hover:scale-105 active:scale-95 transition-transform"
         aria-label="Sugerencias IA"
       >
         {loading ? (
@@ -45,7 +45,7 @@ export default function InsightTriggerButton({ contextType, contextData }) {
 
       {/* Panel */}
       {open && (
-        <div className="fixed bottom-[calc(env(safe-area-inset-bottom)+92px)] lg:bottom-24 right-4 z-[45] w-[calc(100vw-32px)] max-w-[360px]">
+        <div className="fixed bottom-[calc(env(safe-area-inset-bottom)+92px)] lg:bottom-24 left-4 z-[45] w-[calc(100vw-32px)] max-w-[360px]">
           <div className="bg-[rgba(15,13,11,0.97)] backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-2xl">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
