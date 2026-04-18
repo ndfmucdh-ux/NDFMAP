@@ -105,7 +105,6 @@ const TILES = [
       { label: "Audio & Podcasts", href: "/audio-sermones" },
       { label: "Galería", href: "/galeria" },
       { label: "En Vivo", href: "/transmision" },
-      { label: "Asistente IA (Sermón)", href: "/sermon-assistant", leaderOnly: true },
     ],
   },
   { label: "Próximos Eventos", href: "/categorias-eventos", icon: Calendar,
