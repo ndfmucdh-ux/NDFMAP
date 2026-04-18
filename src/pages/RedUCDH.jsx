@@ -11,7 +11,7 @@ import UcdhUniversitySection from "../components/ucdh/UcdhUniversitySection";
 import UcdhCampusSection from "../components/ucdh/UcdhCampusSection";
 import UcdhContactSection from "../components/ucdh/UcdhContactSection";
 
-const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/6d74a485e_generated_image.png";
+const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b7e3d99db_IMG_1584.jpg";
 const LOGO = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/37c556735_RedUCDHLogo19.jpg";
 
 const FOUNDERS = [
@@ -35,14 +35,14 @@ const MICHIGAN_LEADERS = [
   {
     name: "Apóstol Danny Soria",
     title: "Fundador UCDH · Pastor Principal NDFM",
-    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d60fa7805_generated_image.png",
+    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/45f140b21_IMG_4099.jpg",
     bio: "Apóstol Danny Soria, junto con su esposa la Apóstol Damaris Soria, son los fundadores de la Red Apostólica UCDH y de la UCDH University – Campus Michigan. Imparte mentoría en Liderazgo, enfocado en vivir como hijos del Padre y equipar a la iglesia para caminar en identidad, autoridad y propósito.",
     link: "/ap-danny-soria",
   },
   {
     name: "Apóstol Damaris Soria",
     title: "Cofundadora UCDH · Co-Pastora NDFM",
-    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/4713fbd1f_generated_image.png",
+    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/9f2a63109_ApDamarisv11.jpg",
     bio: "Apóstol Damaris Soria es cofundadora de la Red Apostólica UCDH y de la UCDH University – Campus Michigan. Reconocida como 'madre de la casa' por su amor, enseñanza y ejemplo vivo en la formación espiritual de familias y líderes.",
     link: "/ap-damaris-soria",
   },
@@ -68,14 +68,7 @@ export default function RedUCDH() {
             <BackButton />
           </div>
 
-          <motion.img
-            src={LOGO}
-            alt="UCDH"
-            initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="h-24 md:h-32 w-auto object-contain mx-auto mb-8 drop-shadow-[0_4px_30px_rgba(209,171,92,0.5)]"
-          />
+          {/* Logo positioned bottom-right of hero */}
 
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
             <span className="inline-flex items-center gap-2 bg-ndfm-gold/15 border border-ndfm-gold/25 text-ndfm-gold font-sans text-[10px] font-black tracking-[4px] uppercase px-6 py-2 rounded-full mb-5 backdrop-blur shadow-lg">
@@ -90,6 +83,16 @@ export default function RedUCDH() {
               y una vida de experiencias sobrenaturales.
             </p>
           </motion.div>
+
+          {/* UCDH Logo — bottom-right */}
+          <motion.img
+            src={LOGO}
+            alt="UCDH"
+            initial={{ opacity: 0, scale: 0.7 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, ease: "easeOut", delay: 0.4 }}
+            className="absolute bottom-6 right-6 md:bottom-10 md:right-10 h-20 md:h-28 w-auto object-contain drop-shadow-[0_4px_30px_rgba(209,171,92,0.5)]"
+          />
         </div>
       </section>
 
