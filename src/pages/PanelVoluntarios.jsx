@@ -3,7 +3,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/AuthContext";
-import { Calendar, Clock, ShieldAlert, CheckCircle, Plus, Users, Search } from "lucide-react";
+import { Calendar, Clock, ShieldAlert, CheckCircle, Plus, Users, Search, Zap, Send, Loader2 } from "lucide-react";
 import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import EditableHeader from "../components/EditableHeader";
@@ -25,6 +25,8 @@ export default function PanelVoluntarios() {
   
   // Admin form
   const [formAdmin, setFormAdmin] = useState({ area: "Ujieres", date: "", time: "", cantidad: 1 });
+  const [autoAssigning, setAutoAssigning] = useState(false);
+  const [autoResult, setAutoResult] = useState(null);
   
   // Directory state
   const [teamMembers, setTeamMembers] = useState([]);
@@ -114,6 +116,19 @@ export default function PanelVoluntarios() {
     } catch(e) {
       alert("Error al publicar los turnos.");
     }
+  };
+
+  const handleAutoAssign = async () => {
+    setAutoAssigning(true);
+    setAutoResult(null);
+    try {
+      const res = await base44.functions.invoke("autoAssignVolunteers", { notify: true });
+      setAutoResult(res.data);
+      if (res.data.assigned > 0) loadData();
+    } catch(e) {
+      alert("Error en auto-asignación: " + (e.message || "Error desconocido"));
+    }
+    setAutoAssigning(false);
   };
 
   if (!user) {
@@ -382,6 +397,61 @@ export default function PanelVoluntarios() {
                       <Plus size={16} /> Publicar {formAdmin.cantidad} Turnos
                     </button>
                   </div>
+                </div>
+
+                {/* Auto-Assign by Skills */}
+                <div className="bg-ndfm-surface border border-purple-500/20 rounded-3xl p-8">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 rounded-xl bg-purple-500/15 flex items-center justify-center">
+                      <Zap size={20} className="text-purple-400" />
+                    </div>
+                    <div>
+                      <h3 className="font-serif font-bold text-white text-[18px]">Auto-Asignación Inteligente</h3>
+                      <p className="font-sans text-[11px] text-white/40">Asigna automáticamente los turnos abiertos según los talentos registrados</p>
+                    </div>
+                  </div>
+                  <p className="font-sans text-[12px] text-white/50 mb-4 leading-relaxed">
+                    El sistema cruza los <strong className="text-ndfm-gold">talentos registrados</strong> de los miembros con las áreas de cada turno, 
+                    considera la <strong className="text-ndfm-gold">carga actual</strong> de cada voluntario, y envía 
+                    notificaciones por <strong className="text-ndfm-gold">email y Telegram</strong>.
+                  </p>
+                  {disponibles.length === 0 ? (
+                    <p className="font-sans text-[12px] text-white/30 bg-white/3 rounded-xl py-4 text-center">No hay turnos abiertos para asignar</p>
+                  ) : (
+                    <button onClick={handleAutoAssign} disabled={autoAssigning}
+                      className="w-full flex items-center justify-center gap-2 bg-purple-500 text-white font-sans font-bold text-[14px] px-8 py-4 rounded-xl hover:bg-purple-400 transition-all disabled:opacity-50">
+                      {autoAssigning ? <Loader2 size={16} className="animate-spin" /> : <Zap size={16} />}
+                      {autoAssigning ? "Procesando talentos..." : `Auto-Asignar ${disponibles.length} Turnos Abiertos`}
+                    </button>
+                  )}
+
+                  {autoResult && (
+                    <div className="mt-4 bg-white/3 border border-white/8 rounded-xl p-4">
+                      <div className="flex items-center gap-2 mb-3">
+                        <CheckCircle size={16} className="text-green-400" />
+                        <span className="font-sans text-[13px] font-bold text-white">
+                          {autoResult.assigned} turno{autoResult.assigned !== 1 ? "s" : ""} asignado{autoResult.assigned !== 1 ? "s" : ""}
+                        </span>
+                        {autoResult.unassigned > 0 && (
+                          <span className="font-sans text-[11px] text-orange-400 ml-2">
+                            ({autoResult.unassigned} sin match)
+                          </span>
+                        )}
+                      </div>
+                      {autoResult.assignments?.map((a, i) => (
+                        <div key={i} className="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
+                          <div>
+                            <p className="font-sans text-[12px] text-white/70 font-semibold">{a.area} — {a.date}</p>
+                            <p className="font-sans text-[10px] text-white/40">{a.volunteer_name} ({a.talent_category})</p>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Send size={10} className="text-green-400" />
+                            <span className="font-sans text-[9px] text-green-400">Notificado</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             ) : null}
