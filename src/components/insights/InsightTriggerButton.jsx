@@ -33,19 +33,19 @@ export default function InsightTriggerButton({ contextType, contextData }) {
       {/* Floating button */}
       <button
         onClick={handleTap}
-        className="fixed bottom-[calc(env(safe-area-inset-bottom)+72px)] lg:bottom-8 left-4 z-[45] w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600 to-ndfm-gold flex items-center justify-center shadow-gold hover:scale-105 active:scale-95 transition-transform"
+        className="fixed bottom-6 max-lg:bottom-24 left-6 z-[45] w-14 h-14 rounded-full overflow-hidden flex items-center justify-center shadow-[0_4px_20px_rgba(209,171,92,0.4)] hover:scale-105 active:scale-95 transition-transform bg-black border border-ndfm-gold/30"
         aria-label="Sugerencias IA"
       >
         {loading ? (
-          <Loader2 size={20} className="text-white animate-spin" />
+          <Loader2 size={20} className="text-ndfm-gold animate-spin" />
         ) : (
-          <Sparkles size={20} className="text-white" />
+          <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg" alt="AI Insights" className="w-full h-full object-cover" />
         )}
       </button>
 
       {/* Panel */}
       {open && (
-        <div className="fixed bottom-[calc(env(safe-area-inset-bottom)+92px)] lg:bottom-24 left-4 z-[45] w-[calc(100vw-32px)] max-w-[360px]">
+        <div className="fixed bottom-[calc(80px+env(safe-area-inset-bottom))] max-lg:bottom-[calc(112px)] lg:bottom-24 left-6 z-[45] w-[calc(100vw-48px)] max-w-[360px]">
           <div className="bg-[rgba(15,13,11,0.97)] backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-2xl">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
