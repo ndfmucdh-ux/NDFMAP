@@ -17,6 +17,10 @@ import EventCheckinQR from "../components/profile/EventCheckinQR";
 import RoleRequestPanel from "../components/profile/RoleRequestPanel";
 import ProfileSettings from "../components/profile/ProfileSettings";
 import GrowthProgressBars from "../components/profile/GrowthProgressBars";
+import ProfileSocialBar from "../components/profile/ProfileSocialBar";
+import StudyInvitePanel from "../components/profile/StudyInvitePanel";
+import InviteToStudyModal from "../components/profile/InviteToStudyModal";
+import { motion } from "framer-motion";
 
 export default function PerfilPage() {
   const navigate = useNavigate();
@@ -44,6 +48,7 @@ export default function PerfilPage() {
   const [talentoForm, setTalentoForm] = useState({ talents: "", availability: "", phone: "" });
   const [showTalentoForm, setShowTalentoForm] = useState(false);
   const [miTalento, setMiTalento] = useState(null);
+  const [showInviteModal, setShowInviteModal] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -156,7 +161,7 @@ export default function PerfilPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 w-full min-w-0">
             
             {/* Left Sidebar (User Info) */}
-            <div className="lg:col-span-4 space-y-5 lg:space-y-6 min-w-0">
+            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="lg:col-span-4 space-y-5 lg:space-y-6 min-w-0">
               {/* ═══ Profile Card — warm gradient hero ═══ */}
               <div className="relative overflow-hidden rounded-[2rem] shadow-2xl">
                 {/* Gradient background */}
@@ -226,6 +231,20 @@ export default function PerfilPage() {
                     ))}
                   </div>
 
+                  {/* Social bar: follow, like, share */}
+                  <div className="mt-5">
+                    <ProfileSocialBar profileUser={user} />
+                  </div>
+
+                  {/* Quick action: Invite to study */}
+                  <motion.button
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setShowInviteModal(true)}
+                    className="w-full mt-3 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500/20 to-purple-500/20 border border-indigo-500/25 font-sans text-[11px] font-bold text-indigo-300 hover:from-indigo-500/30 hover:to-purple-500/30 transition-all"
+                  >
+                    <BookOpen size={13} /> Invitar a Estudiar
+                  </motion.button>
+
                   <EventCheckinQR user={user} />
                 </div>
               </div>
@@ -256,10 +275,10 @@ export default function PerfilPage() {
                 </div>
               </div>
 
-            </div>
+            </motion.div>
 
             {/* Right Side (Dashboard) */}
-            <div className="lg:col-span-8 space-y-6 lg:space-y-8 min-w-0 overflow-hidden">
+            <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.1 }} className="lg:col-span-8 space-y-6 lg:space-y-8 min-w-0 overflow-hidden">
               
               {/* Leader / Admin Panel */}
               {isLeader && (
@@ -279,6 +298,9 @@ export default function PerfilPage() {
                   </div>
                 </div>
               )}
+
+              {/* Study Invitations */}
+              <StudyInvitePanel />
 
               {/* Role Request Panel */}
               <RoleRequestPanel user={user} />
@@ -396,7 +418,7 @@ export default function PerfilPage() {
                 </button>
               </div>
 
-            </div>
+            </motion.div>
           </div>
         ) : null}
       </div>
@@ -438,6 +460,9 @@ export default function PerfilPage() {
           </div>
         </div>
       )}
+
+      {/* Invite to Study Modal */}
+      <InviteToStudyModal isOpen={showInviteModal} onClose={() => setShowInviteModal(false)} />
 
       <Footer />
     </div>
