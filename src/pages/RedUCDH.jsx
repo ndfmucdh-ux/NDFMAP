@@ -12,7 +12,7 @@ import UcdhCampusSection from "../components/ucdh/UcdhCampusSection";
 import UcdhContactSection from "../components/ucdh/UcdhContactSection";
 
 const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d58ec4a3c_Remove_all_words_202604181901.jpg";
-const LOGO = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/37c556735_RedUCDHLogo19.jpg";
+const LOGO = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b8e00830e_RedUCDHLogo19.png";
 
 const FOUNDERS = [
   {

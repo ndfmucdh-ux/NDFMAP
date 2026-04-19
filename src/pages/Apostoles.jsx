@@ -20,7 +20,7 @@ const CLARIBEL = {
 };
 
 const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/903df3cde_Man_shadow_woman_2026041819221.jpg";
-const LOGO_PNG = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/5702be302_HeaderNDFK.jpg";
+const LOGO_PNG = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/28993beac_Gemini_Generated_Image_geyew8geyew8geye.png";
 
 export default function Apostoles() {
   return (
