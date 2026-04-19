@@ -3,20 +3,28 @@ import { MessageCircle, X, Send, Loader2, Mic } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import ReactMarkdown from 'react-markdown';
 
+const STORAGE_KEY = 'ndfm_chat_conv_id';
+
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
-  const [convId, setConvId] = useState(null);
+  const [convId, setConvId] = useState(() => localStorage.getItem(STORAGE_KEY) || null);
   const [loading, setLoading] = useState(false);
+  const [initFailed, setInitFailed] = useState(false);
   const messagesEndRef = useRef(null);
 
+  // When widget opens, restore existing conversation or create new one
   useEffect(() => {
-    if (isOpen && !convId) {
+    if (!isOpen) return;
+    if (convId) {
+      restoreConversation(convId);
+    } else {
       initChat();
     }
-  }, [isOpen, convId]);
+  }, [isOpen]);
 
+  // Subscribe to updates when convId changes
   useEffect(() => {
     if (convId) {
       const unsub = base44.agents.subscribeToConversation(convId, (data) => {
@@ -31,9 +39,24 @@ export default function ChatWidget() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
+  const restoreConversation = async (id) => {
+    try {
+      setLoading(true);
+      const conv = await base44.agents.getConversation(id);
+      setMessages(conv.messages || []);
+      setLoading(false);
+    } catch {
+      // Conversation expired or deleted — start fresh
+      localStorage.removeItem(STORAGE_KEY);
+      setConvId(null);
+      initChat();
+    }
+  };
+
   const initChat = async () => {
     try {
       setLoading(true);
+      setInitFailed(false);
       let userName = "";
       try { const me = await base44.auth.me(); userName = me?.full_name || ""; } catch {}
       const conv = await base44.agents.createConversation({
@@ -41,7 +64,8 @@ export default function ChatWidget() {
         metadata: { name: 'Asistente de App' }
       });
       setConvId(conv.id);
-      
+      localStorage.setItem(STORAGE_KEY, conv.id);
+
       await base44.agents.addMessage(conv, {
         role: 'user',
         content: userName ? `Hola, mi nombre es ${userName}` : 'Hola'
@@ -49,6 +73,7 @@ export default function ChatWidget() {
     } catch (e) {
       console.error(e);
       setLoading(false);
+      setInitFailed(true);
     }
   };
 
@@ -72,6 +97,13 @@ export default function ChatWidget() {
     }
   };
 
+  const handleNewConversation = () => {
+    localStorage.removeItem(STORAGE_KEY);
+    setConvId(null);
+    setMessages([]);
+    initChat();
+  };
+
   return (
     <div className="fixed bottom-6 max-lg:bottom-24 right-6 z-[100] flex flex-col items-end">
       {isOpen && (
@@ -86,9 +118,14 @@ export default function ChatWidget() {
                 <p className="font-sans text-[10px] text-ndfm-gold">Asistente Virtual</p>
               </div>
             </div>
-            <button onClick={() => setIsOpen(false)} className="text-white/50 hover:text-white transition-colors">
-              <X size={20} />
-            </button>
+            <div className="flex items-center gap-1">
+              <button onClick={handleNewConversation} className="text-white/30 hover:text-ndfm-gold transition-colors p-1.5 rounded-lg hover:bg-white/5" title="Nueva conversación">
+                <MessageCircle size={14} />
+              </button>
+              <button onClick={() => setIsOpen(false)} className="text-white/50 hover:text-white transition-colors">
+                <X size={20} />
+              </button>
+            </div>
           </div>
           
           <div className="flex-1 overflow-y-auto p-4 space-y-4">
@@ -111,6 +148,12 @@ export default function ChatWidget() {
                   <Loader2 size={14} className="animate-spin text-ndfm-gold" />
                   <span className="text-[12px] text-white/50 font-sans">Escribiendo...</span>
                 </div>
+              </div>
+            )}
+            {initFailed && (
+              <div className="text-center py-4">
+                <p className="font-sans text-[12px] text-white/40 mb-2">No se pudo conectar con el asistente.</p>
+                <button onClick={initChat} className="font-sans text-[12px] text-ndfm-gold hover:underline">Reintentar</button>
               </div>
             )}
             <div ref={messagesEndRef} />

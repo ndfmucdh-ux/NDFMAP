@@ -56,7 +56,7 @@ const SUB_IMAGES = {
   "/sermon-assistant": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&q=60",
   "/notas": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=400&q=60",
   "/donaciones": "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=400&q=60",
-  "/chat": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=60",
+  "/chat": "https://images.unsplash.com/photo-1516321165247-4aa89a48be28?w=400&q=60",
   "/muro-de-fe": "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=60",
   "/testimonios": "https://images.unsplash.com/photo-1475137979732-b349acb6b7e3?w=400&q=60",
   "/suscripciones": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=60",
@@ -76,8 +76,8 @@ const SUB_IMAGES = {
   "/audio-sermones": "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=400&q=60",
   "/mensajes-hub": "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60",
   "/ministerios-hub": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60",
-  "/comunidad": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=60",
-  "/shared-data": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=60",
+  "/comunidad": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60",
+  "/shared-data": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60",
   "/tareas": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=60",
   "/people-crm": "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=60",
 };
@@ -188,7 +188,7 @@ const TILES = [
     image: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800&q=60",
   },
   { label: "Chat", href: "/chat", icon: MessageCircle,
-    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=60",
+    image: "https://images.unsplash.com/photo-1516321165247-4aa89a48be28?w=800&q=60",
     items: [
       { label: "Chat Comunitario", href: "/chat" },
       { label: "Muro de Fe", href: "/muro-de-fe" },
@@ -197,7 +197,7 @@ const TILES = [
     ],
   },
   { label: "Comunidad", href: "/comunidad", icon: Users,
-    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=60",
+    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
     items: [
       { label: "Canal de Oración", href: "/canal-oracion" },
       { label: "Muro de Oración", href: "/oracion" },
@@ -211,7 +211,7 @@ const TILES = [
     ],
   },
   { label: "Datos Compartidos", href: "/shared-data", icon: Share2,
-    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=60",
+    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=60",
   },
   { label: "Tareas", href: "/tareas", icon: ListChecks,
     image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&q=60",
@@ -422,7 +422,7 @@ export default function HomeNavigationTiles() {
 
   return (
     <section className="py-5 px-4 lg:px-20 max-w-[1200px] mx-auto">
-      <p className="font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-3 px-1">ACCESO RÁPIDO</p>
+      
       <div className="space-y-3">
         {visibleTiles.map(tile => (
           <TileItem
