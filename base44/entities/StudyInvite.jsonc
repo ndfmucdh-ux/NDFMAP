@@ -1,0 +1,56 @@
+{
+  "name": "StudyInvite",
+  "type": "object",
+  "properties": {
+    "from_email": {
+      "type": "string",
+      "title": "Enviado por"
+    },
+    "from_name": {
+      "type": "string",
+      "title": "Nombre"
+    },
+    "to_email": {
+      "type": "string",
+      "title": "Invitado"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "devocional",
+        "plan_lectura",
+        "ruta",
+        "clase",
+        "reto",
+        "discusion"
+      ],
+      "title": "Tipo de estudio"
+    },
+    "resource_id": {
+      "type": "string",
+      "title": "ID del recurso"
+    },
+    "resource_title": {
+      "type": "string",
+      "title": "T\u00edtulo del recurso"
+    },
+    "message": {
+      "type": "string",
+      "title": "Mensaje personal"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pendiente",
+        "aceptada",
+        "rechazada"
+      ],
+      "default": "pendiente"
+    }
+  },
+  "required": [
+    "from_email",
+    "to_email",
+    "type"
+  ]
+}
