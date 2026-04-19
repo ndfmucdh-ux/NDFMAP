@@ -84,10 +84,8 @@ export default function BibleLifeTopics({ isDark, bgCard }) {
             <button
               key={t.id}
               onClick={() => setSelected(active ? null : t)}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl font-sans text-[11px] font-bold transition-all border ${
-                active
-                  ? `bg-gradient-to-br ${t.gradient} ${t.border} ${ICON_COLORS[t.color]}`
-                  : isDark ? 'bg-white/5 border-white/8 text-white/60 hover:border-white/15' : 'bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100'
+              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-sans text-[11px] font-bold transition-all border bg-gradient-to-r ${t.gradient} ${t.border} ${
+                active ? `${ICON_COLORS[t.color]} shadow-md ring-1 ring-current/20` : `${ICON_COLORS[t.color]} opacity-60 hover:opacity-100`
               }`}
             >
               <Icon size={13} /> {t.label}

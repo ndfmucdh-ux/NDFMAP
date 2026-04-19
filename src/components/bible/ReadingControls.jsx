@@ -35,11 +35,7 @@ export default function ReadingControls({ fontSize, setFontSize, themeMode, setT
     <div className="relative">
       <button
         onClick={() => setOpen(!open)}
-        className={`flex items-center gap-2 px-4 py-2 rounded-full border font-sans text-[12px] font-bold transition-all ${
-          isDark
-            ? "bg-white/5 border-white/10 text-white/60 hover:border-ndfm-gold/40 hover:text-ndfm-gold"
-            : "bg-black/5 border-black/10 text-black/50 hover:border-ndfm-gold hover:text-ndfm-gold"
-        }`}
+        className="flex items-center gap-2 px-4 py-2 rounded-full border font-sans text-[12px] font-bold transition-all bg-gradient-to-r from-white/10 to-white/5 backdrop-blur-md border-ndfm-gold/30 text-white hover:from-ndfm-gold/20 hover:to-amber-500/10 hover:border-ndfm-gold/50 hover:text-ndfm-gold shadow-[0_0_15px_rgba(209,171,92,0.15)]"
       >
         <Settings2 size={14} /> Lectura
       </button>

@@ -77,7 +77,7 @@ export default function BibleMoodSelector({ isDark, bgCard }) {
         </div>
 
         {/* Mood Grid */}
-        <div className="grid grid-cols-2 gap-3 mt-5">
+        <div className="grid grid-cols-4 gap-2 mt-4">
           {MOODS.map((mood, i) => {
             const Icon = mood.icon;
             const active = selected?.id === mood.id;
@@ -86,19 +86,20 @@ export default function BibleMoodSelector({ isDark, bgCard }) {
                 key={mood.id}
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: i * 0.08 }}
-                whileTap={{ scale: 0.95 }}
+                transition={{ delay: i * 0.06 }}
+                whileTap={{ scale: 0.93 }}
                 onClick={() => setSelected(active ? null : mood)}
-                className={`relative p-4 rounded-2xl border text-center transition-all overflow-hidden ${
+                className={`relative px-2 py-3 rounded-2xl border text-center transition-all overflow-hidden ${
                   active
                     ? `bg-gradient-to-br ${mood.bg} ${mood.border} ${mood.glow}`
-                    : isDark ? 'bg-white/[0.03] border-white/8 hover:border-white/15' : 'bg-gray-50/80 border-gray-200 hover:bg-gray-100'
+                    : isDark ? `bg-gradient-to-br ${mood.bg} ${mood.border} hover:shadow-lg` : `bg-gradient-to-br ${mood.bg} ${mood.border} hover:shadow-md`
                 }`}
               >
-                {active && <div className={`absolute inset-0 bg-gradient-to-br ${mood.bg} opacity-50`} />}
-                <div className="relative z-10">
-                  <span className="text-[28px] block mb-1">{mood.emoji}</span>
-                  <span className={`font-sans text-[12px] font-bold ${active ? mood.color : isDark ? 'text-white/65' : 'text-gray-600'}`}>
+                <div className="relative z-10 flex flex-col items-center gap-1">
+                  <div className={`w-9 h-9 rounded-full flex items-center justify-center ${active ? `bg-gradient-to-br ${mood.gradient} shadow-lg` : isDark ? 'bg-white/8' : 'bg-white/60'}`}>
+                    <Icon size={16} className={active ? 'text-white' : mood.color} />
+                  </div>
+                  <span className={`font-sans text-[10px] font-bold ${active ? mood.color : isDark ? 'text-white/65' : 'text-gray-600'}`}>
                     {mood.label}
                   </span>
                 </div>

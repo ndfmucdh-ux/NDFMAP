@@ -9,7 +9,6 @@ export default function BibleGrowthDashboard({ isDark, bgCard }) {
   const [report, setReport] = useState(null);
 
   const generateReport = async () => {
-    if (report) { setOpen(true); return; }
     setLoading(true);
     setOpen(true);
     try {
@@ -90,7 +89,7 @@ Responde SOLO en español. Sé animador y pastoral.`,
 
   return (
     <div className={`rounded-3xl border overflow-hidden transition-colors mb-6 ${isDark ? 'bg-gradient-to-br from-[#1E1920] via-[#1C1916] to-[#171411] border-emerald-500/15 shadow-[0_0_25px_rgba(16,185,129,0.06)]' : 'bg-white border-emerald-200/40 shadow-lg'}`}>
-      <button onClick={generateReport} className="w-full flex items-center justify-between p-6">
+      <button onClick={() => { if (report) setOpen(!open); else generateReport(); }} className="w-full flex items-center justify-between p-6">
         <div className="flex items-center gap-3">
           <motion.div
             animate={{ scale: [1, 1.08, 1] }}

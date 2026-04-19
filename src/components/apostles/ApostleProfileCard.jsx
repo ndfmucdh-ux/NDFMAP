@@ -17,19 +17,19 @@ export default function ApostleProfileCard({ name, role, bio, image, delay = 0, 
 
       <div className="relative bg-ndfm-surface border border-white/10 group-hover:border-ndfm-gold/40 rounded-[2rem] overflow-hidden transition-all duration-500 shadow-xl group-hover:shadow-[0_20px_60px_rgba(209,171,92,0.2)]">
         {/* Image area — taller for premium feel */}
-        <div className="relative h-[400px] md:h-[440px] overflow-hidden">
+        <div className="relative h-[460px] md:h-[500px] overflow-hidden">
           <img
             src={image}
             alt={name}
-            className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-[1200ms]"
+            className="w-full h-full object-cover object-[center_15%] group-hover:scale-[1.03] transition-transform duration-[1200ms]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-ndfm-surface/30 to-transparent" />
           {/* Gold accent line at bottom */}
           <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-ndfm-gold/60 to-transparent" />
         </div>
 
         {/* Content */}
-        <div className="relative -mt-20 px-6 pb-7 z-10">
+        <div className="relative -mt-16 px-6 pb-7 z-10">
           <div className="bg-ndfm-surface/95 backdrop-blur-xl border border-white/10 group-hover:border-ndfm-gold/25 rounded-2xl p-6 transition-colors duration-500">
             {/* Role badge with animated icon */}
             <div className="flex items-center gap-3 mb-3">

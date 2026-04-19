@@ -27,6 +27,7 @@ const navLinks = [
   { label: "Apóstoles Mojica", href: "/apostoles" },
   { label: "Ap. Danny Soria", href: "/ap-danny-soria" },
   { label: "Ap. Damaris Soria", href: "/ap-damaris-soria" },
+  { label: "Ap. Claribel Mojica", href: "/ap-claribel-mojica" },
   { label: "Galería y Media", href: "/galeria" },
   { label: "En Vivo", href: "/transmision" }]
 },

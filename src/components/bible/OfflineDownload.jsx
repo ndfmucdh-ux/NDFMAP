@@ -157,10 +157,10 @@ export default function OfflineDownload({ version, isDark, bgCard }) {
   const filtered = search ? ALL_BOOKS.filter(b => b.name.toLowerCase().includes(search.toLowerCase())) : ALL_BOOKS;
 
   return (
-    <div className={`${bgCard} rounded-3xl p-5 shadow-sm border transition-colors`}>
+    <div className={`rounded-3xl p-5 shadow-sm border transition-colors ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-indigo-500/15 shadow-[0_0_20px_rgba(99,102,241,0.06)]' : 'bg-white border-indigo-200/40 shadow-lg'}`}>
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <WifiOff size={16} className="text-ndfm-gold" />
+          <WifiOff size={16} className="text-indigo-400" />
           <h3 className="font-serif font-bold text-[15px]">Lectura Sin Conexión</h3>
         </div>
         <span className="font-sans text-[10px] text-ndfm-gold font-bold">{totalDownloaded}/66</span>
@@ -203,8 +203,10 @@ export default function OfflineDownload({ version, isDark, bgCard }) {
           const progress = downloading[book.id];
           const isActive = progress !== undefined;
 
+          const BOOK_COLORS = ["from-violet-500/10 to-purple-500/5 border-violet-500/15", "from-sky-500/10 to-blue-500/5 border-sky-500/15", "from-emerald-500/10 to-teal-500/5 border-emerald-500/15", "from-amber-500/10 to-yellow-500/5 border-amber-500/15", "from-rose-500/10 to-pink-500/5 border-rose-500/15", "from-indigo-500/10 to-blue-500/5 border-indigo-500/15", "from-teal-500/10 to-cyan-500/5 border-teal-500/15", "from-orange-500/10 to-red-500/5 border-orange-500/15"];
+          const bci = book.id % BOOK_COLORS.length;
           return (
-            <div key={book.id} className={`flex items-center justify-between py-2 px-3 rounded-xl ${isDark ? 'bg-white/[0.03]' : 'bg-gray-50'}`}>
+            <div key={book.id} className={`flex items-center justify-between py-2 px-3 rounded-xl border bg-gradient-to-r ${BOOK_COLORS[bci]}`}>
               <div className="flex-1 min-w-0">
                 <p className={`font-sans font-bold text-[12px] truncate ${isDark ? 'text-white/80' : 'text-gray-800'}`}>{book.name}</p>
                 <p className={`font-sans text-[9px] ${isDark ? 'text-white/35' : 'text-gray-400'}`}>{book.chapters} cap.</p>

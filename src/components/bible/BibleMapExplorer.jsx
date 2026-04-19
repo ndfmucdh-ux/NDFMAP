@@ -40,26 +40,30 @@ export default function BibleMapExplorer({ isDark, bgCard }) {
 
       <AnimatePresence>
         {open && (
-          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: "easeOut" }} className="overflow-hidden">
             <div className="px-6 pb-6 space-y-3">
               <div className="grid grid-cols-2 gap-2">
-                {BIBLE_LOCATIONS.map((loc, i) => (
+                {BIBLE_LOCATIONS.map((loc, i) => {
+                  const LOC_COLORS = ["from-teal-500/20 to-cyan-500/10 border-teal-400/25", "from-amber-500/20 to-yellow-500/10 border-amber-400/25", "from-violet-500/20 to-purple-500/10 border-violet-400/25", "from-rose-500/20 to-pink-500/10 border-rose-400/25", "from-sky-500/20 to-blue-500/10 border-sky-400/25", "from-emerald-500/20 to-green-500/10 border-emerald-400/25", "from-orange-500/20 to-red-500/10 border-orange-400/25", "from-indigo-500/20 to-blue-500/10 border-indigo-400/25", "from-lime-500/20 to-green-500/10 border-lime-400/25", "from-fuchsia-500/20 to-pink-500/10 border-fuchsia-400/25"];
+                  const LOC_TEXT = ["text-teal-400", "text-amber-400", "text-violet-400", "text-rose-400", "text-sky-400", "text-emerald-400", "text-orange-400", "text-indigo-400", "text-lime-400", "text-fuchsia-400"];
+                  const cIdx = i % LOC_COLORS.length;
+                  const isActive = selected?.name === loc.name;
+                  return (
                   <motion.button
                     key={loc.name}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: i * 0.04 }}
-                    onClick={() => setSelected(selected?.name === loc.name ? null : loc)}
-                    className={`p-3 rounded-xl border text-left transition-all ${
-                      selected?.name === loc.name
-                        ? isDark ? 'bg-teal-500/15 border-teal-400/30' : 'bg-teal-50 border-teal-300'
-                        : isDark ? 'bg-white/[0.02] border-white/5 hover:border-teal-400/20' : 'bg-gray-50 border-gray-100 hover:bg-teal-50/50'
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.03, duration: 0.2 }}
+                    onClick={() => setSelected(isActive ? null : loc)}
+                    className={`p-3 rounded-xl border text-left transition-all bg-gradient-to-br ${LOC_COLORS[cIdx]} ${
+                      isActive ? 'ring-1 ring-teal-400/50 shadow-lg' : 'hover:shadow-md'
                     }`}
                   >
                     <span className="text-[18px]">{loc.emoji}</span>
-                    <p className={`font-sans text-[11px] font-bold mt-1 ${selected?.name === loc.name ? 'text-teal-400' : isDark ? 'text-white/70' : 'text-gray-700'}`}>{loc.name}</p>
+                    <p className={`font-sans text-[11px] font-bold mt-1 ${isActive ? LOC_TEXT[cIdx] : isDark ? 'text-white/70' : 'text-gray-700'}`}>{loc.name}</p>
                   </motion.button>
-                ))}
+                  );
+                })}
               </div>
 
               <AnimatePresence>

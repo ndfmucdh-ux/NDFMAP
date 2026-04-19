@@ -55,19 +55,31 @@ export default function BibleGuidedPrayer({ isDark, bgCard }) {
             <div className="px-5 pb-5 space-y-4">
               {/* Prayer theme selector */}
               <div className="flex gap-1.5 overflow-x-auto pb-1">
-                {PRAYERS.map((p, i) => (
-                  <button
-                    key={p.theme}
-                    onClick={() => { setCurrent(i); if (speaking) { window.speechSynthesis.cancel(); setSpeaking(false); } }}
-                    className={`px-3 py-1.5 rounded-lg font-sans text-[10px] font-bold whitespace-nowrap transition-all ${
-                      i === current
-                        ? 'bg-purple-500/20 text-purple-400 border border-purple-400/30'
-                        : isDark ? 'bg-white/5 text-white/50 border border-transparent' : 'bg-gray-100 text-gray-500 border border-transparent'
-                    }`}
-                  >
-                    {p.theme}
-                  </button>
-                ))}
+                {(() => {
+                  const PRAYER_COLORS = [
+                    { bg: "from-violet-500/20 to-purple-500/10", border: "border-violet-400/30", text: "text-violet-400" },
+                    { bg: "from-sky-500/20 to-blue-500/10", border: "border-sky-400/30", text: "text-sky-400" },
+                    { bg: "from-amber-500/20 to-yellow-500/10", border: "border-amber-400/30", text: "text-amber-400" },
+                    { bg: "from-emerald-500/20 to-teal-500/10", border: "border-emerald-400/30", text: "text-emerald-400" },
+                    { bg: "from-rose-500/20 to-pink-500/10", border: "border-rose-400/30", text: "text-rose-400" },
+                  ];
+                  return PRAYERS.map((p, i) => {
+                    const pc = PRAYER_COLORS[i % PRAYER_COLORS.length];
+                    return (
+                      <button
+                        key={p.theme}
+                        onClick={() => { setCurrent(i); if (speaking) { window.speechSynthesis.cancel(); setSpeaking(false); } }}
+                        className={`px-3 py-1.5 rounded-lg font-sans text-[10px] font-bold whitespace-nowrap transition-all border ${
+                          i === current
+                            ? `bg-gradient-to-r ${pc.bg} ${pc.text} ${pc.border}`
+                            : isDark ? `bg-gradient-to-r ${pc.bg} ${pc.text} opacity-50 hover:opacity-100 ${pc.border}` : `bg-gradient-to-r ${pc.bg} ${pc.text} opacity-60 hover:opacity-100 ${pc.border}`
+                        }`}
+                      >
+                        {p.theme}
+                      </button>
+                    );
+                  });
+                })()}
               </div>
 
               {/* Prayer text */}

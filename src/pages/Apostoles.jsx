@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import { useAuth } from "@/lib/AuthContext";
 import { Edit2 } from "lucide-react";
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 
 const RAFAEL = {
@@ -29,6 +30,7 @@ const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e110
 
 export default function Apostoles() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const isAdmin = user?.role === "admin";
   const [heroData, setHeroData] = useState(null);
   const [editingHero, setEditingHero] = useState(false);
@@ -103,7 +105,9 @@ export default function Apostoles() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <ApostleProfileCard {...RAFAEL} delay={0.1} color="purple" />
-            <ApostleProfileCard {...CLARIBEL} delay={0.25} color="rose" />
+            <div onClick={() => navigate("/ap-claribel-mojica")} className="cursor-pointer">
+              <ApostleProfileCard {...CLARIBEL} delay={0.25} color="rose" />
+            </div>
           </div>
         </div>
       </section>

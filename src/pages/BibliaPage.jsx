@@ -39,6 +39,8 @@ import BibleMoodSelector from "../components/bible/BibleMoodSelector";
 import BibleGrowthDashboard from "../components/bible/BibleGrowthDashboard";
 import BibleMapExplorer from "../components/bible/BibleMapExplorer";
 import BibleSocialStudy from "../components/bible/BibleSocialStudy";
+import BibleQuiz from "../components/bible/BibleQuiz";
+import BibleVerseMemorizer from "../components/bible/BibleVerseMemorizer";
 
 const VERSIONS = [
   { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
@@ -442,30 +444,34 @@ export default function BibliaPage() {
                 </div>
 
                 {/* Navigation (Book/Chapter/Verse) */}
-                <div className={`rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border transition-colors ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-amber-500/15 shadow-[0_0_20px_rgba(234,179,8,0.05)]' : 'bg-white border-[#E0D6C2]/30'}`}>
-                  <label className="font-sans text-[11px] font-bold text-[#A6801C] uppercase tracking-wider mb-3 block">Navegación</label>
+                <div className={`rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border transition-colors ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-violet-500/15 shadow-[0_0_20px_rgba(139,92,246,0.06)]' : 'bg-white border-violet-200/40 shadow-lg'}`}>
+                  <label className="font-sans text-[11px] font-bold text-violet-400 uppercase tracking-wider mb-3 block">Navegación</label>
                   
                   <button 
                     onClick={() => { setShowBooks(!showBooks); setShowChapters(false); setShowVersesSelector(false); }}
                     className={`w-full flex items-center justify-between ${bgInput} hover:border-[#A6801C] font-serif font-bold text-[15px] px-4 py-3 rounded-xl transition-all mb-3`}
                   >
                     {book.name}
-                    <ChevronRight size={18} className={`text-[#A6801C] transition-transform ${showBooks ? 'rotate-90' : ''}`} />
+                    <ChevronRight size={18} className={`text-violet-400 transition-transform ${showBooks ? 'rotate-90' : ''}`} />
                   </button>
                   
                   <AnimatePresence>
                     {showBooks && (
                       <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden mb-4">
                         <div className="max-h-[200px] overflow-y-auto pr-2 space-y-1 custom-scrollbar">
-                          {BOOKS.map(b => (
+                          {BOOKS.map((b, bIdx) => {
+                            const BK_COLORS = ["from-violet-500/10 border-violet-500/15", "from-sky-500/10 border-sky-500/15", "from-emerald-500/10 border-emerald-500/15", "from-amber-500/10 border-amber-500/15", "from-rose-500/10 border-rose-500/15"];
+                            const bkc = bIdx % BK_COLORS.length;
+                            return (
                             <button 
                               key={b.id} 
                               onClick={() => { setBook(b); setChapter(1); setShowBooks(false); setVerses([]); }}
-                              className={`w-full text-left px-4 py-2 rounded-lg font-serif text-[14px] transition-colors ${book.id === b.id ? 'bg-[#D1AB5C] text-white font-bold' : isDark ? 'hover:bg-[#2A261F] text-white/70' : 'hover:bg-[#F5F0E6] text-[#4A4641]'}`}
+                              className={`w-full text-left px-4 py-2 rounded-lg font-serif text-[14px] transition-colors border ${book.id === b.id ? 'bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark font-bold border-ndfm-gold/50' : isDark ? `bg-gradient-to-r ${BK_COLORS[bkc]} to-transparent text-white/70 hover:text-white` : `bg-gradient-to-r ${BK_COLORS[bkc]} to-transparent text-[#4A4641]`}`}
                             >
                               {b.name}
                             </button>
-                          ))}
+                            );
+                          })}
                         </div>
                       </motion.div>
                     )}
@@ -476,7 +482,7 @@ export default function BibliaPage() {
                     className={`w-full flex items-center justify-between ${bgInput} hover:border-[#A6801C] font-serif font-bold text-[15px] px-4 py-3 rounded-xl transition-all mb-3`}
                   >
                     Capítulo {chapter}
-                    <ChevronRight size={18} className={`text-[#A6801C] transition-transform ${showChapters ? 'rotate-90' : ''}`} />
+                    <ChevronRight size={18} className={`text-amber-400 transition-transform ${showChapters ? 'rotate-90' : ''}`} />
                   </button>
 
                   <AnimatePresence>
@@ -487,7 +493,7 @@ export default function BibliaPage() {
                             <button 
                               key={i} 
                               onClick={() => { setChapter(i + 1); setShowChapters(false); setVerses([]); }}
-                              className={`aspect-square flex items-center justify-center rounded-md font-sans font-bold text-[13px] transition-colors ${chapter === i + 1 ? 'bg-[#D1AB5C] text-white shadow-md' : isDark ? 'bg-white/5 hover:bg-white/10 text-white/80' : 'bg-[#F5F0E6] hover:bg-[#E0D6C2] text-[#4A4641]'}`}
+                              className={`aspect-square flex items-center justify-center rounded-md font-sans font-bold text-[13px] transition-colors border ${chapter === i + 1 ? 'bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark shadow-md border-ndfm-gold/50' : isDark ? 'bg-gradient-to-br from-amber-500/8 to-transparent border-amber-500/10 hover:border-amber-400/30 text-white/80' : 'bg-gradient-to-br from-amber-500/10 to-transparent border-amber-200/30 text-[#4A4641]'}`}
                             >
                               {i + 1}
                             </button>
@@ -503,7 +509,7 @@ export default function BibliaPage() {
                     disabled={loading || verses.length === 0}
                   >
                     Ir a un Versículo
-                    <List size={18} className={`text-[#A6801C] transition-transform ${showVersesSelector ? 'rotate-180' : ''}`} />
+                    <List size={18} className={`text-sky-400 transition-transform ${showVersesSelector ? 'rotate-180' : ''}`} />
                   </button>
 
                   <AnimatePresence>
@@ -514,7 +520,7 @@ export default function BibliaPage() {
                             <button 
                               key={v.verse} 
                               onClick={() => scrollToVerse(v.verse)}
-                              className={`aspect-square flex items-center justify-center rounded-md font-sans font-bold text-[13px] transition-colors ${isDark ? 'bg-white/5 hover:bg-ndfm-gold text-white/80' : 'bg-[#F5F0E6] hover:bg-[#D1AB5C] hover:text-white text-[#4A4641]'}`}
+                              className={`aspect-square flex items-center justify-center rounded-md font-sans font-bold text-[13px] transition-colors border ${isDark ? 'bg-gradient-to-br from-sky-500/8 to-transparent border-sky-500/10 hover:bg-sky-500 hover:text-white text-white/80' : 'bg-gradient-to-br from-sky-500/10 to-transparent border-sky-200/30 hover:bg-sky-500 hover:text-white text-[#4A4641]'}`}
                             >
                               {v.verse}
                             </button>
@@ -827,6 +833,12 @@ export default function BibliaPage() {
                   })}
                 </div>
               )}
+
+              {/* Quiz — Step 9 */}
+              <BibleQuiz bookName={book.name} chapter={chapter} isDark={isDark} bgCard={bgCard} />
+
+              {/* Verse Memorizer — Step 10 */}
+              <BibleVerseMemorizer isDark={isDark} bgCard={bgCard} />
 
               {/* Social Bible Study */}
               <BibleSocialStudy bookName={book.name} chapter={chapter} isDark={isDark} bgCard={bgCard} />
