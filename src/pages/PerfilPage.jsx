@@ -24,6 +24,13 @@ import SquadPanel from "../components/profile/SquadPanel";
 import SpiritualRadarChart from "../components/profile/SpiritualRadarChart";
 import FaithRankBadge from "../components/profile/FaithRankBadge";
 import QuickStatsBar from "../components/profile/QuickStatsBar";
+import ProfileBanner from "../components/profile/ProfileBanner";
+import LiveStatusBadge from "../components/profile/LiveStatusBadge";
+import ProfileQuickActions from "../components/profile/ProfileQuickActions";
+import GamifiedStatsGrid from "../components/profile/GamifiedStatsGrid";
+import XpLevelBar from "../components/profile/XpLevelBar";
+import BiblicalAchievements from "../components/profile/BiblicalAchievements";
+import CelestialRewards from "../components/profile/CelestialRewards";
 import { motion } from "framer-motion";
 
 export default function PerfilPage() {
@@ -164,30 +171,42 @@ export default function PerfilPage() {
         {user ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 w-full min-w-0">
             
-            {/* Left Sidebar (User Info) */}
+            {/* Left Sidebar (User Info) — Gaming-Style Profile */}
             <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="lg:col-span-4 space-y-5 lg:space-y-6 min-w-0">
-              {/* ═══ Profile Card — warm gradient hero ═══ */}
-              <div className="relative overflow-hidden rounded-[2rem] shadow-2xl">
-                {/* Gradient background */}
-                <div className="absolute inset-0 bg-gradient-to-b from-[#2A1520] via-[#1E1518] to-[#171411]" />
-                <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-br from-rose-500/20 via-ndfm-gold/15 to-orange-500/10" />
+              {/* ═══ Profile Card — Gaming Lobby Style ═══ */}
+              <div className="relative overflow-hidden rounded-[2rem] shadow-2xl border border-white/[0.06]">
+                {/* Custom Banner */}
+                <ProfileBanner />
                 
-                <div className="relative z-10 p-5 lg:p-7 text-center">
-                  {/* Avatar with accent ring */}
-                  <div className="relative w-28 h-28 mx-auto mb-4">
-                    <div className="absolute inset-0 rounded-full bg-gradient-to-br from-rose-500 via-ndfm-gold to-orange-400 p-[3px] shadow-[0_0_24px_rgba(209,171,92,0.3)]">
-                      <div className="w-full h-full rounded-full bg-[#1A1614] flex items-center justify-center overflow-hidden">
+                <div className="relative z-10 px-5 lg:px-7 pb-5 lg:pb-7 -mt-16 text-center">
+                  {/* Avatar with glow ring */}
+                  <div className="relative w-32 h-32 mx-auto mb-3">
+                    <motion.div
+                      animate={{ boxShadow: ["0 0 20px rgba(209,171,92,0.3)", "0 0 40px rgba(209,171,92,0.5)", "0 0 20px rgba(209,171,92,0.3)"] }}
+                      transition={{ repeat: Infinity, duration: 3 }}
+                      className="absolute inset-0 rounded-3xl bg-gradient-to-br from-ndfm-gold via-amber-400 to-orange-500 p-[3px]"
+                    >
+                      <div className="w-full h-full rounded-3xl bg-[#1A1614] flex items-center justify-center overflow-hidden">
                         {user.avatar_url ? (
-                          <img src={user.avatar_url} alt="Perfil" className="w-full h-full object-cover rounded-full" />
+                          <img src={user.avatar_url} alt="Perfil" className="w-full h-full object-cover rounded-3xl" />
                         ) : (
-                          <User size={44} className="text-ndfm-gold" />
+                          <User size={48} className="text-ndfm-gold" />
                         )}
                       </div>
-                    </div>
+                    </motion.div>
                     <label className="absolute -bottom-1 -right-1 w-9 h-9 bg-ndfm-gold rounded-full flex items-center justify-center cursor-pointer shadow-gold active:scale-95 transition-transform z-20" aria-label="Cambiar foto">
                       {uploading ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin" /> : <Camera size={15} className="text-ndfm-dark" />}
                       <input type="file" accept="image/*" className="hidden" onChange={handleAvatarUpload} disabled={uploading} />
                     </label>
+                    {/* Level badge on avatar */}
+                    <div className="absolute -top-1 -left-1 bg-gradient-to-br from-ndfm-gold to-amber-600 text-ndfm-dark font-sans text-[9px] font-black px-2.5 py-1 rounded-full shadow-gold z-20 flex items-center gap-1">
+                      <Zap size={10} /> LV {Math.floor((user?.points || 0) / 100) + 1}
+                    </div>
+                  </div>
+
+                  {/* Live Status */}
+                  <div className="flex justify-center mb-3">
+                    <LiveStatusBadge status="En Línea" />
                   </div>
 
                   {/* Streak badge */}
@@ -207,39 +226,48 @@ export default function PerfilPage() {
                       </div>
                     ) : (
                       <>
-                        <h2 className="font-serif font-black text-white text-[24px] leading-tight break-words">{user.profile_name || user.full_name}</h2>
+                        <h2 className="font-serif font-black text-white text-[26px] leading-tight break-words">{user.profile_name || user.full_name}</h2>
                         <button onClick={() => { setNewName(user.profile_name || user.full_name); setEditingName(true); }} className="text-white/30 active:text-ndfm-gold p-1.5"><Edit2 size={14} /></button>
                       </>
                     )}
                   </div>
-                  <div className="flex items-center justify-center gap-2 text-white/40 font-sans text-[11px] mb-4 break-all px-2">
-                    <Mail size={12} className="shrink-0" /><span className="truncate">{user.email}</span>
+                  {/* Tagline / Bio */}
+                  <p className="font-sans text-[12px] text-ndfm-gold/70 font-bold mb-1">
+                    Level {Math.floor((user?.points || 0) / 100) + 1} • Kingdom Builder • NDFM
+                  </p>
+                  <div className="flex items-center justify-center gap-2 text-white/35 font-sans text-[10px] mb-4 break-all px-2">
+                    <Mail size={10} className="shrink-0" /><span className="truncate">{user.email}</span>
                   </div>
 
-                  {/* Role badge + Faith Rank */}
-                  <div className="flex items-center justify-center gap-4 mb-4">
+                  {/* Role badge */}
+                  <div className="flex items-center justify-center gap-3 mb-4">
                     <p className="inline-block font-sans text-[10px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-4 py-1.5 rounded-full capitalize border border-ndfm-gold/20">
                       {{ admin: 'Administrador', group_leader: 'Líder de Grupo', casa_vida_leader: 'Líder Casa de Vida', mentor: 'Mentor', pastoral_care: 'Cuidado Pastoral' }[user.role] || 'Miembro'}
                     </p>
-                    <FaithRankBadge points={user?.points} />
                   </div>
 
-                  {/* Quick Stats Bar */}
-                  <QuickStatsBar user={user} />
+                  {/* XP Level Bar */}
+                  <XpLevelBar points={user?.points || user?.faith_points || 0} />
 
-                  {/* Social bar: follow, like, share */}
-                  <div className="mt-5">
+                  {/* Quick Action Bar — gaming style */}
+                  <div className="mt-4">
+                    <ProfileQuickActions
+                      onLike={() => {}}
+                      liked={false}
+                      onFollow={() => {}}
+                      following={false}
+                      onShare={() => {
+                        if (navigator.share) navigator.share({ title: `Perfil de ${user.full_name}`, url: window.location.href });
+                        else { navigator.clipboard.writeText(window.location.href); alert("¡Enlace copiado!"); }
+                      }}
+                      isSelf={true}
+                    />
+                  </div>
+
+                  {/* Social bar */}
+                  <div className="mt-4">
                     <ProfileSocialBar profileUser={user} />
                   </div>
-
-                  {/* Quick action: Invite to study */}
-                  <motion.button
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => setShowInviteModal(true)}
-                    className="w-full mt-3 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500/20 to-purple-500/20 border border-indigo-500/25 font-sans text-[11px] font-bold text-indigo-300 hover:from-indigo-500/30 hover:to-purple-500/30 transition-all"
-                  >
-                    <BookOpen size={13} /> Invitar a Estudiar
-                  </motion.button>
 
                   <EventCheckinQR user={user} />
                 </div>
@@ -294,6 +322,20 @@ export default function PerfilPage() {
                   </div>
                 </div>
               )}
+
+              {/* Gamified Stats Dashboard — Gaming Lobby Style */}
+              <div className="bg-[#1E1B17] border border-white/[0.06] rounded-[1.5rem] p-5 lg:p-6">
+                <h3 className="font-sans text-[11px] font-black text-ndfm-gold uppercase tracking-[3px] mb-4 flex items-center gap-2">
+                  <Zap size={16} /> Stats Dashboard
+                </h3>
+                <GamifiedStatsGrid user={user} />
+              </div>
+
+              {/* Biblical Achievements — Glowing Badges */}
+              <BiblicalAchievements userEmail={user.email} />
+
+              {/* Celestial Rewards */}
+              <CelestialRewards user={user} />
 
               {/* Squad Panel */}
               <SquadPanel />
@@ -372,8 +414,7 @@ export default function PerfilPage() {
                 )}
               </div>
 
-              {/* Badges Display */}
-              {user && <UserBadgesDisplay userEmail={user.email} />}
+              {/* Note: Badges now shown via BiblicalAchievements above */}
 
               {/* Growth Ranking */}
               <div className="bg-[#1E1B17] border border-white/[0.06] rounded-[1.5rem] p-5">
