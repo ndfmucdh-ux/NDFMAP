@@ -35,6 +35,8 @@ import DailyMissionsCard from "../components/profile/DailyMissionsCard";
 import ActivityTimeline from "../components/profile/ActivityTimeline";
 import StreakFlameWidget from "../components/profile/StreakFlameWidget";
 import LeaderCommandPanel from "../components/profile/LeaderCommandPanel";
+import CommunityWallFeed from "../components/profile/CommunityWallFeed";
+import IntercessorSquads from "../components/profile/IntercessorSquads";
 import { motion } from "framer-motion";
 
 export default function PerfilPage() {
@@ -333,6 +335,12 @@ export default function PerfilPage() {
 
               {/* Activity Timeline — Personal History */}
               <ActivityTimeline />
+
+              {/* Community Wall — Social Feed with Biblical Reactions */}
+              <CommunityWallFeed />
+
+              {/* Intercession Squads — Joinable Groups with Chat */}
+              <IntercessorSquads />
 
               {/* Squad Panel */}
               <SquadPanel />

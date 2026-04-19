@@ -1,0 +1,28 @@
+{
+  "name": "SquadMessage",
+  "type": "object",
+  "properties": {
+    "squad_id": {
+      "type": "string",
+      "title": "ID del grupo"
+    },
+    "user_email": {
+      "type": "string",
+      "title": "Email del usuario"
+    },
+    "user_name": {
+      "type": "string",
+      "title": "Nombre"
+    },
+    "text": {
+      "type": "string",
+      "title": "Mensaje"
+    }
+  },
+  "required": [
+    "squad_id",
+    "user_email",
+    "user_name",
+    "text"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "name": "IntercessorSquad",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Nombre del grupo"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "oracion",
+        "estudio",
+        "ministerio",
+        "discipulado",
+        "jovenes",
+        "mujeres",
+        "hombres",
+        "matrimonios"
+      ],
+      "default": "oracion",
+      "title": "Categor\u00eda"
+    },
+    "leader_email": {
+      "type": "string",
+      "title": "Email del l\u00edder"
+    },
+    "leader_name": {
+      "type": "string",
+      "title": "Nombre del l\u00edder"
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "title": "Emails de miembros"
+    },
+    "max_members": {
+      "type": "number",
+      "default": 12,
+      "title": "M\u00e1ximo de miembros"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Imagen del grupo"
+    },
+    "missions_completed": {
+      "type": "number",
+      "default": 0,
+      "title": "Misiones completadas colectivas"
+    },
+    "total_xp": {
+      "type": "number",
+      "default": 0,
+      "title": "XP colectivo"
+    }
+  },
+  "required": [
+    "name",
+    "leader_email"
+  ]
+}

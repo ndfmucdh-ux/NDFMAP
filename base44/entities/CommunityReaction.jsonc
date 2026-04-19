@@ -1,0 +1,38 @@
+{
+  "name": "CommunityReaction",
+  "type": "object",
+  "properties": {
+    "item_type": {
+      "type": "string",
+      "enum": [
+        "badge",
+        "reto",
+        "devocional",
+        "oracion_respondida",
+        "follow"
+      ],
+      "title": "Tipo de item"
+    },
+    "item_id": {
+      "type": "string",
+      "title": "ID del item"
+    },
+    "item_key": {
+      "type": "string",
+      "title": "Clave unica del item (type+id)"
+    },
+    "reactor_email": {
+      "type": "string",
+      "title": "Email del que reacciona"
+    },
+    "emoji": {
+      "type": "string",
+      "title": "Emoji de reacci\u00f3n"
+    }
+  },
+  "required": [
+    "item_key",
+    "reactor_email",
+    "emoji"
+  ]
+}
