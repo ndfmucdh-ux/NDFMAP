@@ -9,6 +9,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { Flame, Trophy, Star, CheckCircle2, Lock, ChevronRight, Zap, Target, Calendar, Users, Sparkles, X, Plus, Award } from "lucide-react";
 import UcdhWatermark from "../components/UcdhWatermark";
+import RetoAdminForm from "../components/retos/RetoAdminForm";
 import confetti from "canvas-confetti";
 
 const LEVELS = [
@@ -26,6 +27,7 @@ export default function RetosEspirituales() {
   const [activeReto, setActiveReto] = useState(null);
   const [activeLevel, setActiveLevel] = useState(null);
   const [leaderboard, setLeaderboard] = useState([]);
+  const [showAdminForm, setShowAdminForm] = useState(false);
 
   useEffect(() => {
     base44.entities.RetoEspiritual.filter({ active: true }).then(setRetos).catch(() => {});
@@ -76,6 +78,10 @@ export default function RetosEspirituales() {
     }
   };
 
+  const loadRetos = () => {
+    base44.entities.RetoEspiritual.filter({ active: true }).then(setRetos).catch(() => {});
+  };
+
   const filteredRetos = activeLevel ? retos.filter(r => r.level === activeLevel) : retos;
 
   return (
@@ -92,7 +98,14 @@ export default function RetosEspirituales() {
       </div>
 
       <div className="max-w-[1200px] mx-auto px-4 lg:px-20 py-10 space-y-10">
-        {/* Level Selector */}
+        {/* Admin + Level Selector */}
+        <div className="flex flex-col sm:flex-row items-center gap-4">
+          {isAdmin && (
+            <button onClick={() => setShowAdminForm(true)} className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all shrink-0">
+              <Plus size={14} /> Crear Reto
+            </button>
+          )}
+        </div>
         <div className="flex gap-3 justify-center flex-wrap">
           <button onClick={() => setActiveLevel(null)} className={`px-5 py-2.5 rounded-full font-sans text-[12px] font-bold transition-all border ${!activeLevel ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "bg-white/5 text-white/50 border-white/10 hover:border-white/30"}`}>
             Todos
@@ -252,6 +265,8 @@ export default function RetosEspirituales() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {showAdminForm && <RetoAdminForm onClose={() => setShowAdminForm(false)} onSaved={loadRetos} />}
 
       <Footer />
     </div>

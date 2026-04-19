@@ -3,7 +3,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { Link } from "react-router-dom";
-import { Home, Heart, Star, Users, Video, MessageCircle, ArrowRight, X, Save, Upload, Plus, Trash2, Calendar } from "lucide-react";
+import { Home, Heart, Star, Users, Video, MessageCircle, ArrowRight, X, Save, Upload, Plus, Trash2, Calendar, Send, BookOpen, Flame, Trophy } from "lucide-react";
 import EventosMiniSection from "../components/comunidad/EventosMiniSection";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
@@ -91,6 +91,23 @@ export default function ComunidadHub() {
             </button>
           </div>
         )}
+      </div>
+
+      {/* Quick Links: Social Features */}
+      <div className="py-6 lg:py-10 px-4 lg:px-20 relative z-20 -mt-4 lg:-mt-8">
+        <div className="max-w-[1200px] mx-auto grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {[
+            { icon: Send, label: "Invitar a Estudiar", href: "/perfil", color: "from-indigo-500/20 to-purple-500/20", border: "border-indigo-500/20", text: "text-indigo-300" },
+            { icon: Flame, label: "Retos Espirituales", href: "/retos", color: "from-orange-500/20 to-rose-500/20", border: "border-orange-500/20", text: "text-orange-300" },
+            { icon: Trophy, label: "Leaderboard", href: "/perfil", color: "from-ndfm-gold/20 to-amber-500/20", border: "border-ndfm-gold/20", text: "text-ndfm-gold" },
+            { icon: BookOpen, label: "Planes de Lectura", href: "/planes-lectura", color: "from-emerald-500/20 to-teal-500/20", border: "border-emerald-500/20", text: "text-emerald-300" },
+          ].map(q => (
+            <Link key={q.label} to={q.href} className={`bg-gradient-to-br ${q.color} border ${q.border} rounded-2xl p-4 text-center hover:scale-[1.03] transition-transform`}>
+              <q.icon size={20} className={`${q.text} mx-auto mb-2`} />
+              <p className={`font-sans text-[11px] font-bold ${q.text}`}>{q.label}</p>
+            </Link>
+          ))}
+        </div>
       </div>
 
       {/* Eventos Section */}
