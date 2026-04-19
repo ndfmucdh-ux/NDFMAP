@@ -9,7 +9,7 @@ import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import LongPressWrapper from "../components/LongPressWrapper";
 import AiImageGenerator from "../components/AiImageGenerator";
-import RealTimePrayerWidget from "../components/oracion/RealTimePrayerWidget";
+import RealTimePrayerWidget from "@/components/oracion/RealTimePrayerWidget";
 import { motion } from "framer-motion";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";

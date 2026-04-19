@@ -12,6 +12,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
 import PullToRefresh from "../components/PullToRefresh";
+import RealTimePrayerWidget from "@/components/oracion/RealTimePrayerWidget";
 
 const CATEGORIAS = ["Sanidad", "Familia", "Trabajo", "Fe", "Finanzas", "Otros"];
 
@@ -212,6 +213,9 @@ Genera:
                 </button>
               </div>
             </motion.div>
+
+            {/* Real-Time Prayer Widget */}
+            <RealTimePrayerWidget />
 
             {/* Action Cards */}
             <div className="grid grid-cols-2 gap-4">
