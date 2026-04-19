@@ -35,6 +35,10 @@ import BibleBookmarkCategories from "../components/bible/BibleBookmarkCategories
 import BibleWordStudy from "../components/bible/BibleWordStudy";
 import BibleReadingTimer from "../components/bible/BibleReadingTimer";
 import BibleVerseImageCreator from "../components/bible/BibleVerseImageCreator";
+import BibleMoodSelector from "../components/bible/BibleMoodSelector";
+import BibleGrowthDashboard from "../components/bible/BibleGrowthDashboard";
+import BibleMapExplorer from "../components/bible/BibleMapExplorer";
+import BibleSocialStudy from "../components/bible/BibleSocialStudy";
 
 const VERSIONS = [
   { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
@@ -378,7 +382,7 @@ export default function BibliaPage() {
           defaultImage="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80"
         />
         <div className="relative z-10 max-w-[680px] mx-auto mt-6 flex justify-center gap-3">
-          <button onClick={() => setThemeMode(isDark ? "light" : "dark")} className="flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-5 py-2.5 rounded-full text-white font-sans text-[12px] font-bold hover:bg-white/20 transition-colors">
+          <button onClick={() => setThemeMode(isDark ? "light" : "dark")} className="flex items-center gap-2 bg-gradient-to-r from-white/10 to-white/5 backdrop-blur-md border border-ndfm-gold/30 px-5 py-2.5 rounded-full text-white font-sans text-[12px] font-bold hover:from-ndfm-gold/20 hover:to-amber-500/10 hover:border-ndfm-gold/50 transition-all shadow-[0_0_15px_rgba(209,171,92,0.15)]">
             {isDark ? <Sun size={14} className="text-ndfm-gold" /> : <Moon size={14} className="text-ndfm-gold" />}
             {isDark ? "Modo Claro" : "Modo Oscuro"}
           </button>
@@ -391,10 +395,10 @@ export default function BibliaPage() {
           
           {/* Left Sidebar - Controls */}
           <div className="lg:col-span-3 space-y-6">
-            <div className="flex gap-2 bg-black/5 p-1 rounded-xl">
-              <button onClick={() => setActiveSidebarTab("read")} className={`flex-1 py-2 font-sans font-bold text-[12px] rounded-lg transition-all ${activeSidebarTab === "read" ? "bg-ndfm-gold text-ndfm-dark shadow" : "text-[#A09B92] hover:text-[#A6801C]"}`}>Lectura</button>
-              <button onClick={() => setActiveSidebarTab("saved")} className={`flex-1 py-2 font-sans font-bold text-[12px] rounded-lg transition-all ${activeSidebarTab === "saved" ? "bg-ndfm-gold text-ndfm-dark shadow" : "text-[#A09B92] hover:text-[#A6801C]"}`}>Guardados</button>
-              <button onClick={() => setActiveSidebarTab("notes")} className={`flex-1 py-2 font-sans font-bold text-[12px] rounded-lg transition-all ${activeSidebarTab === "notes" ? "bg-ndfm-gold text-ndfm-dark shadow" : "text-[#A09B92] hover:text-[#A6801C]"}`}>Notas</button>
+            <div className={`flex gap-1 p-1.5 rounded-2xl ${isDark ? 'bg-gradient-to-r from-[#1E1920] to-[#1C1916] border border-white/8' : 'bg-gray-100 border border-gray-200'}`}>
+              <button onClick={() => setActiveSidebarTab("read")} className={`flex-1 py-2.5 font-sans font-bold text-[12px] rounded-xl transition-all ${activeSidebarTab === "read" ? "bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark shadow-gold" : isDark ? "text-white/50 hover:text-ndfm-gold hover:bg-white/5" : "text-gray-500 hover:text-ndfm-gold hover:bg-white"}`}>Lectura</button>
+              <button onClick={() => setActiveSidebarTab("saved")} className={`flex-1 py-2.5 font-sans font-bold text-[12px] rounded-xl transition-all ${activeSidebarTab === "saved" ? "bg-gradient-to-r from-violet-500 to-purple-500 text-white shadow-lg" : isDark ? "text-white/50 hover:text-violet-400 hover:bg-white/5" : "text-gray-500 hover:text-violet-500 hover:bg-white"}`}>Guardados</button>
+              <button onClick={() => setActiveSidebarTab("notes")} className={`flex-1 py-2.5 font-sans font-bold text-[12px] rounded-xl transition-all ${activeSidebarTab === "notes" ? "bg-gradient-to-r from-sky-500 to-blue-500 text-white shadow-lg" : isDark ? "text-white/50 hover:text-sky-400 hover:bg-white/5" : "text-gray-500 hover:text-sky-500 hover:bg-white"}`}>Notas</button>
             </div>
 
             {activeSidebarTab === "read" && (
@@ -542,8 +546,8 @@ export default function BibliaPage() {
 
             {activeSidebarTab === "notes" && (
               <>
-              <div className={`${bgCard} rounded-3xl p-6 shadow-sm border transition-colors max-h-[60vh] overflow-y-auto custom-scrollbar`}>
-                <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2"><MessageSquare size={18} className="text-ndfm-gold"/> Notas Personales</h3>
+              <div className={`rounded-3xl p-6 shadow-sm border transition-colors max-h-[60vh] overflow-y-auto custom-scrollbar ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-sky-500/15 shadow-[0_0_20px_rgba(14,165,233,0.06)]' : 'bg-white border-sky-200/40 shadow-lg'}`}>
+                <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2"><MessageSquare size={18} className="text-sky-400"/> Notas Personales</h3>
                 {personalNotes.length === 0 ? (
                   <p className="text-[13px] text-gray-500 font-sans">Añade notas en tus versículos mientras lees.</p>
                 ) : (
@@ -564,8 +568,8 @@ export default function BibliaPage() {
                   </div>
                 )}
               </div>
-              <div className={`${bgCard} rounded-3xl p-6 shadow-sm border transition-colors mt-6`}>
-                <h3 className="font-serif font-bold text-[15px] mb-3 flex items-center gap-2"><BookOpen size={16} className="text-ndfm-gold"/> Diccionarios y Concordancia</h3>
+              <div className={`rounded-3xl p-6 shadow-sm border transition-colors mt-6 ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-indigo-500/15 shadow-[0_0_20px_rgba(99,102,241,0.06)]' : 'bg-white border-indigo-200/40 shadow-lg'}`}>
+                <h3 className="font-serif font-bold text-[15px] mb-3 flex items-center gap-2"><BookOpen size={16} className="text-indigo-400"/> Diccionarios y Concordancia</h3>
                 <div className="flex flex-col gap-2.5">
                   <a href="https://www.biblia.es/diccionario-biblico/" target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 text-[12px] font-sans font-bold hover:text-ndfm-gold transition-colors ${isDark ? 'text-white/70' : 'text-gray-600'}`}>📖 Diccionario Bíblico (Español) →</a>
                   <a href="https://www.gotquestions.org/Espanol/" target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 text-[12px] font-sans font-bold hover:text-ndfm-gold transition-colors ${isDark ? 'text-white/70' : 'text-gray-600'}`}>❓ Preguntas Bíblicas (Español) →</a>
@@ -575,6 +579,9 @@ export default function BibliaPage() {
               </div>
               </>
             )}
+
+            {/* Bible Map Explorer - Step 7 */}
+            <BibleMapExplorer isDark={isDark} bgCard={bgCard} />
 
             {/* Reading Timer */}
             <BibleReadingTimer isDark={isDark} bgCard={bgCard} />
@@ -623,6 +630,12 @@ export default function BibliaPage() {
 
             {/* Reading Progress */}
             <BibleReadingProgress isDark={isDark} bgCard={bgCard} />
+
+            {/* How are you feeling today? */}
+            <BibleMoodSelector isDark={isDark} bgCard={bgCard} />
+
+            {/* AI Growth Dashboard */}
+            <BibleGrowthDashboard isDark={isDark} bgCard={bgCard} />
 
             {/* Bible for Real Life — Youth Topics */}
             <BibleLifeTopics isDark={isDark} bgCard={bgCard} />
@@ -815,6 +828,9 @@ export default function BibliaPage() {
                 </div>
               )}
 
+              {/* Social Bible Study */}
+              <BibleSocialStudy bookName={book.name} chapter={chapter} isDark={isDark} bgCard={bgCard} />
+
               {/* Navigation Footer */}
               <div className={`mt-16 pt-8 border-t ${isDark ? 'border-white/10' : 'border-[#E0D6C2]/50'} flex items-center justify-between max-w-[800px] mx-auto flex-wrap gap-4`}>
                 <button 
@@ -849,7 +865,7 @@ export default function BibliaPage() {
                         alert("Error al registrar lectura.");
                       }
                     }}
-                    className="font-sans font-bold text-[12px] uppercase tracking-wider bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark px-7 py-3 rounded-full hover:shadow-gold hover:scale-[1.03] active:scale-[0.97] transition-all flex items-center gap-2 shadow-lg"
+                    className="font-sans font-bold text-[12px] uppercase tracking-wider bg-gradient-to-r from-ndfm-gold via-amber-500 to-orange-500 text-ndfm-dark px-7 py-3 rounded-full hover:shadow-gold-lg hover:scale-[1.05] active:scale-[0.95] transition-all flex items-center gap-2 shadow-gold animate-pulse"
                   >
                     <CheckCircle2 size={16} /> Marcar como Leído (+5 Pts)
                   </button>

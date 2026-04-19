@@ -56,7 +56,7 @@ export default function BibleReadingTimer({ isDark, bgCard }) {
   const secs = remaining % 60;
 
   return (
-    <div className={`${bgCard} rounded-3xl border overflow-hidden transition-colors`}>
+    <div className={`rounded-3xl border overflow-hidden transition-colors ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-amber-500/15 shadow-[0_0_20px_rgba(245,158,11,0.06)]' : 'bg-white border-amber-200/40 shadow-lg'}`}>
       <button
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between p-5"

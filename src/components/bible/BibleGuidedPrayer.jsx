@@ -27,7 +27,7 @@ export default function BibleGuidedPrayer({ isDark, bgCard }) {
   };
 
   return (
-    <div className={`${bgCard} rounded-3xl border transition-colors overflow-hidden mt-6`}>
+    <div className={`rounded-3xl border transition-colors overflow-hidden mt-6 ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-purple-500/15 shadow-[0_0_20px_rgba(168,85,247,0.06)]' : 'bg-white border-purple-200/40 shadow-lg'}`}>
       <button
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between p-5"

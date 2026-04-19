@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, Shield, Users, GraduationCap, Smartphone, X, Volume2 } from "lucide-react";
+import { Heart, Shield, Users, GraduationCap, Smartphone, Volume2 } from "lucide-react";
 
 const TOPICS = [
   {
@@ -65,9 +65,12 @@ export default function BibleLifeTopics({ isDark, bgCard }) {
   };
 
   return (
-    <div className={`${bgCard} rounded-3xl p-6 border transition-colors mb-6`}>
+    <div className={`rounded-3xl p-6 border transition-colors mb-6 ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-rose-500/15 shadow-[0_0_20px_rgba(244,63,94,0.06)]' : 'bg-white border-rose-200/40 shadow-lg'}`}>
       <h3 className="font-serif font-bold text-[18px] mb-1 flex items-center gap-2">
-        <Heart size={18} className="text-rose-400" /> Biblia para la Vida Real
+        <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ repeat: Infinity, duration: 3 }}>
+          <Heart size={18} className="text-rose-400" />
+        </motion.div>
+        Biblia para la Vida Real
       </h3>
       <p className={`font-sans text-[12px] mb-4 ${isDark ? 'text-white/50' : 'text-gray-500'}`}>
         Versos para lo que estás viviendo hoy

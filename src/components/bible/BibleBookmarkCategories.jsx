@@ -45,9 +45,9 @@ export default function BibleBookmarkCategories({ savedVerses, isDark, bgCard, o
 
   if (!savedVerses.length) {
     return (
-      <div className={`${bgCard} rounded-3xl p-6 border`}>
+      <div className={`rounded-3xl p-6 border ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-violet-500/15' : 'bg-white border-violet-200/40'}`}>
         <div className="flex items-center gap-2 mb-3">
-          <Tag size={16} className="text-ndfm-gold" />
+          <Tag size={16} className="text-violet-400" />
           <h3 className={`font-serif font-bold text-[16px] ${isDark ? 'text-white' : 'text-gray-900'}`}>Colección de Favoritos</h3>
         </div>
         <p className={`font-sans text-[12px] ${isDark ? 'text-white/35' : 'text-gray-400'}`}>
@@ -58,10 +58,10 @@ export default function BibleBookmarkCategories({ savedVerses, isDark, bgCard, o
   }
 
   return (
-    <div className={`${bgCard} rounded-3xl border overflow-hidden`}>
+    <div className={`rounded-3xl border overflow-hidden ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-violet-500/15 shadow-[0_0_20px_rgba(139,92,246,0.06)]' : 'bg-white border-violet-200/40 shadow-lg'}`}>
       <div className="p-5 pb-3">
         <div className="flex items-center gap-2 mb-3">
-          <Tag size={16} className="text-ndfm-gold" />
+          <Tag size={16} className="text-violet-400" />
           <h3 className={`font-serif font-bold text-[16px] ${isDark ? 'text-white' : 'text-gray-900'}`}>Colección</h3>
           <span className={`ml-auto font-sans text-[10px] font-bold ${isDark ? 'text-white/30' : 'text-gray-400'}`}>{savedVerses.length} versículos</span>
         </div>

@@ -51,13 +51,15 @@ export default function BibleDailyChallenges({ isDark, bgCard }) {
   const pct = Math.round((completed.length / DAILY_CHALLENGES.length) * 100);
 
   return (
-    <div className={`${bgCard} rounded-3xl p-5 border transition-colors mt-6`}>
+    <div className={`rounded-3xl p-5 border transition-colors mt-6 ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-orange-500/15 shadow-[0_0_20px_rgba(249,115,22,0.06)]' : 'bg-white border-orange-200/40 shadow-lg'}`}>
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <Target size={18} className="text-ndfm-gold" />
+          <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ repeat: Infinity, duration: 2.5 }} className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500/20 to-red-500/10 border border-orange-400/20 flex items-center justify-center">
+            <Target size={16} className="text-orange-400" />
+          </motion.div>
           <h3 className="font-serif font-bold text-[16px]">Misiones del Día</h3>
         </div>
-        <span className="font-sans text-[11px] font-bold text-ndfm-gold">{totalPts} pts ganados</span>
+        <span className="font-sans text-[11px] font-bold bg-gradient-to-r from-ndfm-gold to-amber-500 bg-clip-text text-transparent">{totalPts} pts ganados</span>
       </div>
 
       {/* Progress */}
