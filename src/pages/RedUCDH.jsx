@@ -12,7 +12,7 @@ import UcdhCampusSection from "../components/ucdh/UcdhCampusSection";
 import UcdhContactSection from "../components/ucdh/UcdhContactSection";
 
 const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d58ec4a3c_Remove_all_words_202604181901.jpg";
-const LOGO = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b8e00830e_RedUCDHLogo19.png";
+const LOGO = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/29ff9c027_Remove_background_make_2026041820231.png";
 
 const FOUNDERS = [
   {
@@ -58,12 +58,12 @@ export default function RedUCDH() {
       {/* ═══ HERO ═══ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_40%] animate-ken-burns" />
+          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_30%] sm:object-[center_40%] animate-ken-burns" style={{ minHeight: '100%' }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/80 via-[#0A0806]/50 to-ndfm-dark" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(209,171,92,0.06),transparent_70%)]" />
         </div>
 
-        <div className="relative z-10 pt-32 lg:pt-44 pb-20 lg:pb-28 px-6 text-center">
+        <div className="relative z-10 pt-24 sm:pt-32 lg:pt-44 pb-14 sm:pb-20 lg:pb-28 px-4 sm:px-6 text-center">
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton />
           </div>
@@ -84,14 +84,14 @@ export default function RedUCDH() {
             </p>
           </motion.div>
 
-          {/* UCDH Logo — bottom-right circular badge */}
+          {/* UCDH Logo — bottom-right circle badge */}
           <motion.div
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.4 }}
-            className="absolute bottom-4 right-4 md:bottom-8 md:right-8 w-14 h-14 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-ndfm-gold/30 shadow-[0_4px_20px_rgba(0,0,0,0.6)] opacity-60"
+            className="absolute bottom-3 right-3 md:bottom-6 md:right-6 w-14 h-14 sm:w-16 sm:h-16 md:w-22 md:h-22 lg:w-24 lg:h-24 overflow-hidden rounded-full bg-[#1a1714] border border-ndfm-gold/25 shadow-[0_4px_24px_rgba(209,171,92,0.2)]"
           >
-            <img src={LOGO} alt="UCDH" className="w-[140%] h-[140%] object-cover object-center -ml-[20%] -mt-[10%]" />
+            <img src={LOGO} alt="UCDH" className="w-[130%] h-[130%] object-cover object-[center_35%] -ml-[15%] -mt-[5%] opacity-80" />
           </motion.div>
         </div>
       </section>

@@ -20,7 +20,7 @@ const CLARIBEL = {
 };
 
 const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/ff6a4147e_Remove_words_and_202604181936.jpg";
-const LOGO_PNG = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/28993beac_Gemini_Generated_Image_geyew8geyew8geye.png";
+const LOGO_PNG = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/c7bf48f72_Remove_logo_background_202604182020.png";
 
 export default function Apostoles() {
   return (
@@ -31,26 +31,28 @@ export default function Apostoles() {
       <section className="relative overflow-hidden">
         {/* Background */}
         <div className="absolute inset-0">
-          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_35%]" />
+          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_35%] sm:object-[center_35%]" style={{ minHeight: '100%' }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/70 via-[#0A0806]/50 to-ndfm-dark" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/60 to-transparent" />
         </div>
 
-        <div className="relative z-10 pt-32 lg:pt-40 pb-16 lg:pb-24 px-6 text-center">
+        <div className="relative z-10 pt-24 sm:pt-32 lg:pt-40 pb-12 sm:pb-16 lg:pb-24 px-4 sm:px-6 text-center">
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton fallback="/predicadores" />
           </div>
 
-          {/* Logo */}
+          {/* Logo — gold emblem in circle */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="flex justify-center mb-6"
+            className="mx-auto mb-6 w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 overflow-hidden rounded-full bg-ndfm-dark/80 border border-ndfm-gold/20 shadow-[0_4px_30px_rgba(209,171,92,0.25)]"
           >
-            <div className="w-20 h-20 md:w-28 md:h-28 rounded-full overflow-hidden border-2 border-ndfm-gold/30 shadow-[0_4px_20px_rgba(0,0,0,0.6)] opacity-70">
-              <img src={LOGO_PNG} alt="Nación de Fe" className="w-[130%] h-[130%] object-cover object-[center_30%] -ml-[15%] -mt-[5%]" />
-            </div>
+            <img
+              src={LOGO_PNG}
+              alt="Nación de Fe"
+              className="w-full h-[160%] object-cover object-top"
+            />
           </motion.div>
 
           <motion.div
