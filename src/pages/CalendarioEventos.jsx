@@ -10,6 +10,7 @@ import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay, addMonths,
 import { useAuth } from "@/lib/AuthContext";
 import AiImageGenerator from "../components/AiImageGenerator";
 import AiEventCreator from "../components/admin/AiEventCreator";
+import GoogleCalendarFeed from "../components/calendar/GoogleCalendarFeed";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 
@@ -495,6 +496,13 @@ export default function CalendarioEventos() {
           </div>
         </div>
       )}
+
+      {/* Google Calendar Feed */}
+      <div className="py-10 px-6 lg:px-20">
+        <div className="max-w-[1200px] mx-auto">
+          <GoogleCalendarFeed />
+        </div>
+      </div>
 
       {showAiCreator && (
         <AiEventCreator

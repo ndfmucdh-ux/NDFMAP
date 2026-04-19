@@ -20,6 +20,10 @@ import GrowthProgressBars from "../components/profile/GrowthProgressBars";
 import ProfileSocialBar from "../components/profile/ProfileSocialBar";
 import StudyInvitePanel from "../components/profile/StudyInvitePanel";
 import InviteToStudyModal from "../components/profile/InviteToStudyModal";
+import SquadPanel from "../components/profile/SquadPanel";
+import SpiritualRadarChart from "../components/profile/SpiritualRadarChart";
+import FaithRankBadge from "../components/profile/FaithRankBadge";
+import QuickStatsBar from "../components/profile/QuickStatsBar";
 import { motion } from "framer-motion";
 
 export default function PerfilPage() {
@@ -212,24 +216,16 @@ export default function PerfilPage() {
                     <Mail size={12} className="shrink-0" /><span className="truncate">{user.email}</span>
                   </div>
 
-                  {/* Role badge */}
-                  <p className="inline-block font-sans text-[10px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-4 py-1.5 rounded-full capitalize border border-ndfm-gold/20 mb-4">
-                    {{ admin: 'Administrador', group_leader: 'Líder de Grupo', casa_vida_leader: 'Líder Casa de Vida', mentor: 'Mentor', pastoral_care: 'Cuidado Pastoral' }[user.role] || 'Miembro'}
-                  </p>
-
-                  {/* Stats row */}
-                  <div className="grid grid-cols-3 gap-2 mt-2">
-                    {[
-                      { label: "Puntos", value: user?.points || 0 },
-                      { label: "Favoritos", value: misFavoritos.length },
-                      { label: "Eventos", value: misEventos.length },
-                    ].map(s => (
-                      <div key={s.label} className="bg-white/[0.04] border border-white/[0.06] rounded-xl py-2.5">
-                        <p className="font-serif font-black text-white text-[18px] leading-none">{s.value}</p>
-                        <p className="font-sans text-[8px] text-white/35 uppercase mt-1">{s.label}</p>
-                      </div>
-                    ))}
+                  {/* Role badge + Faith Rank */}
+                  <div className="flex items-center justify-center gap-4 mb-4">
+                    <p className="inline-block font-sans text-[10px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-4 py-1.5 rounded-full capitalize border border-ndfm-gold/20">
+                      {{ admin: 'Administrador', group_leader: 'Líder de Grupo', casa_vida_leader: 'Líder Casa de Vida', mentor: 'Mentor', pastoral_care: 'Cuidado Pastoral' }[user.role] || 'Miembro'}
+                    </p>
+                    <FaithRankBadge points={user?.points} />
                   </div>
+
+                  {/* Quick Stats Bar */}
+                  <QuickStatsBar user={user} />
 
                   {/* Social bar: follow, like, share */}
                   <div className="mt-5">
@@ -299,8 +295,14 @@ export default function PerfilPage() {
                 </div>
               )}
 
+              {/* Squad Panel */}
+              <SquadPanel />
+
               {/* Study Invitations */}
               <StudyInvitePanel />
+
+              {/* Spiritual Growth Dashboard */}
+              <SpiritualRadarChart user={user} />
 
               {/* Role Request Panel */}
               <RoleRequestPanel user={user} />

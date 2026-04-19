@@ -1,16 +1,17 @@
 import React from "react";
-import { ChevronUp, Edit, Trash2 } from "lucide-react";
+import { ChevronUp, Edit, Trash2, Share2, BookOpen, Clock } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const CAT_STYLES = {
-  General: { border: "border-slate-500/40", bg: "bg-slate-500/10", text: "text-slate-400" },
-  Fe: { border: "border-amber-500/40", bg: "bg-amber-500/10", text: "text-amber-400" },
-  Esperanza: { border: "border-emerald-500/40", bg: "bg-emerald-500/10", text: "text-emerald-400" },
-  Liderazgo: { border: "border-blue-500/40", bg: "bg-blue-500/10", text: "text-blue-400" },
-  Matrimonios: { border: "border-pink-500/40", bg: "bg-pink-500/10", text: "text-pink-400" },
-  "Jóvenes": { border: "border-cyan-500/40", bg: "bg-cyan-500/10", text: "text-cyan-400" },
-  "Propósito": { border: "border-purple-500/40", bg: "bg-purple-500/10", text: "text-purple-400" },
-  Sanidad: { border: "border-red-500/40", bg: "bg-red-500/10", text: "text-red-400" },
-  "In House Ministers": { border: "border-teal-500/40", bg: "bg-teal-500/10", text: "text-teal-400" },
+  General: { border: "border-slate-500/40", bg: "bg-slate-500/10", text: "text-slate-400", glow: "from-slate-500/20" },
+  Fe: { border: "border-amber-500/40", bg: "bg-amber-500/10", text: "text-amber-400", glow: "from-amber-500/20" },
+  Esperanza: { border: "border-emerald-500/40", bg: "bg-emerald-500/10", text: "text-emerald-400", glow: "from-emerald-500/20" },
+  Liderazgo: { border: "border-blue-500/40", bg: "bg-blue-500/10", text: "text-blue-400", glow: "from-blue-500/20" },
+  Matrimonios: { border: "border-pink-500/40", bg: "bg-pink-500/10", text: "text-pink-400", glow: "from-pink-500/20" },
+  "Jóvenes": { border: "border-cyan-500/40", bg: "bg-cyan-500/10", text: "text-cyan-400", glow: "from-cyan-500/20" },
+  "Propósito": { border: "border-purple-500/40", bg: "bg-purple-500/10", text: "text-purple-400", glow: "from-purple-500/20" },
+  Sanidad: { border: "border-red-500/40", bg: "bg-red-500/10", text: "text-red-400", glow: "from-red-500/20" },
+  "In House Ministers": { border: "border-teal-500/40", bg: "bg-teal-500/10", text: "text-teal-400", glow: "from-teal-500/20" },
 };
 
 const CAT_IMAGES = {
@@ -30,45 +31,60 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
   const style = CAT_STYLES[cat] || CAT_STYLES.General;
   const image = d.image_url || CAT_IMAGES[cat] || CAT_IMAGES.General;
 
-  return (
-    <div className={`rounded-[1.5rem] overflow-hidden transition-all duration-500 ${isOpen ? `${style.border} border-2 shadow-[0_16px_48px_rgba(0,0,0,0.3)]` : "border border-white/8 hover:border-white/15"}`}>
-      {/* Tile Face — Image + Category + Title only */}
-      <div className="relative h-[200px] md:h-[240px] overflow-hidden cursor-pointer group" onClick={onToggle}>
-        <img
-          src={image}
-          alt={d.title}
-          className={`w-full h-full object-cover transition-transform duration-700 ${isOpen ? "scale-105" : "group-hover:scale-105"}`}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/60 to-transparent" />
+  const handleShare = (e) => {
+    e.stopPropagation();
+    const url = `${window.location.origin}/devocionales?id=${d.id}`;
+    if (navigator.share) navigator.share({ title: d.title, url });
+    else { navigator.clipboard.writeText(url); alert("¡Enlace copiado!"); }
+  };
 
-        {/* Category Badge — top left */}
-        <div className="absolute top-4 left-4 z-10">
-          <span className={`${style.bg} ${style.text} border ${style.border} font-sans text-[10px] font-bold uppercase tracking-[2px] px-4 py-1.5 rounded-full backdrop-blur-md`}>
+  return (
+    <div className={`rounded-[1.5rem] overflow-hidden transition-all duration-500 group ${isOpen ? `${style.border} border-2 shadow-[0_16px_48px_rgba(0,0,0,0.3)]` : "border border-white/8 hover:border-white/15 hover:shadow-xl"}`}>
+      {/* Tile Face */}
+      <div className="relative h-[200px] md:h-[260px] overflow-hidden cursor-pointer" onClick={onToggle}>
+        <img src={image} alt={d.title} className={`w-full h-full object-cover transition-transform duration-700 ${isOpen ? "scale-105" : "group-hover:scale-105"}`} />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/60 to-transparent" />
+        {/* Subtle category glow */}
+        <div className={`absolute inset-0 bg-gradient-to-tr ${style.glow} to-transparent opacity-30`} />
+
+        {/* Top bar */}
+        <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between">
+          <span className={`${style.bg} ${style.text} border ${style.border} font-sans text-[9px] font-bold uppercase tracking-[2px] px-4 py-1.5 rounded-full backdrop-blur-md`}>
             {cat}
           </span>
+          <div className="flex gap-2">
+            <button onClick={handleShare} className="w-8 h-8 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white/60 hover:text-ndfm-gold transition-colors">
+              <Share2 size={13} />
+            </button>
+            {isAdmin && (
+              <>
+                <button onClick={(e) => { e.stopPropagation(); onEdit(d); }} className="w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Edit size={12} />
+                </button>
+                <button onClick={(e) => { e.stopPropagation(); onDelete(d.id); }} className="w-8 h-8 bg-red-500/80 rounded-full flex items-center justify-center text-white hover:bg-red-500 shadow-lg opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Trash2 size={12} />
+                </button>
+              </>
+            )}
+          </div>
         </div>
 
-        {/* Admin buttons — top right, on hover */}
-        {isAdmin && (
-          <div className="absolute top-4 right-4 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-            <button onClick={(e) => { e.stopPropagation(); onEdit(d); }} className="w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg">
-              <Edit size={13} />
-            </button>
-            <button onClick={(e) => { e.stopPropagation(); onDelete(d.id); }} className="w-8 h-8 bg-red-500/80 rounded-full flex items-center justify-center text-white hover:bg-red-500 shadow-lg">
-              <Trash2 size={13} />
-            </button>
-          </div>
-        )}
-
-        {/* Title overlay — bottom */}
-        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 z-10">
-          <div className="flex items-end justify-between gap-4">
-            <h3 className="font-serif font-black text-white text-[22px] md:text-[28px] leading-tight drop-shadow-lg flex-1">
-              {d.title}
-            </h3>
+        {/* Bottom content */}
+        <div className="absolute bottom-0 left-0 right-0 p-5 md:p-7 z-10">
+          {d.versiculo && (
+            <p className="font-sans text-[10px] text-ndfm-gold/80 font-bold mb-1.5 flex items-center gap-1.5">
+              <BookOpen size={10} /> {d.versiculo}
+            </p>
+          )}
+          <h3 className="font-serif font-black text-white text-[20px] md:text-[26px] leading-tight drop-shadow-lg">
+            {d.title}
+          </h3>
+          {d.subtitulo && <p className="font-sans text-[12px] text-white/50 mt-1">{d.subtitulo}</p>}
+          <div className="flex items-center gap-3 mt-2.5">
+            {d.fecha && <span className="font-sans text-[10px] text-white/30 flex items-center gap-1"><Clock size={9} /> {d.fecha}</span>}
             {isOpen && (
-              <div className="w-10 h-10 rounded-full bg-ndfm-gold/20 flex items-center justify-center shrink-0">
-                <ChevronUp size={20} className="text-ndfm-gold" />
+              <div className="w-8 h-8 rounded-full bg-ndfm-gold/20 flex items-center justify-center">
+                <ChevronUp size={16} className="text-ndfm-gold" />
               </div>
             )}
           </div>
@@ -76,11 +92,15 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
       </div>
 
       {/* Expanded Content */}
-      {isOpen && (
-        <div className="bg-[#1C1916]">
-          {children}
-        </div>
-      )}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}>
+            <div className="bg-[#1C1916]">
+              {children}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
