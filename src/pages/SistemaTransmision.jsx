@@ -1,10 +1,47 @@
+import { useState } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
-import { Play, Radio, Youtube, Clock, Calendar, Bell, Users, Wifi } from "lucide-react";
+import { Play, Radio, Youtube, Clock, Calendar, Bell, Users, Wifi, ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
+
+function LiveVideoPlayer() {
+  const ytChannelUrl = "https://www.youtube.com/@naciondefe/live";
+  const ytChannelVideos = "https://www.youtube.com/@naciondefe";
+
+  return (
+    <div className="aspect-video w-full bg-gradient-to-br from-ndfm-deeper to-ndfm-surface rounded-xl overflow-hidden relative border border-white/10">
+      <img
+        src="https://images.unsplash.com/photo-1478147427282-58a87a120781?w=1200&q=80"
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover opacity-20"
+      />
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <motion.div
+          animate={{ scale: [1, 1.1, 1], boxShadow: ["0 0 0px rgba(209,171,92,0)", "0 0 30px rgba(209,171,92,0.4)", "0 0 0px rgba(209,171,92,0)"] }}
+          transition={{ repeat: Infinity, duration: 2.5 }}
+          className="w-20 h-20 rounded-full bg-gradient-to-br from-red-600 to-red-500 flex items-center justify-center mb-5 shadow-lg"
+        >
+          <Play size={32} className="text-white ml-1" />
+        </motion.div>
+        <p className="font-serif text-white text-[20px] font-bold mb-1">Transmisión En Vivo</p>
+        <p className="font-sans text-white/50 text-[13px] mb-6 text-center px-6">Domingos 11:00 AM — Toca para abrir en YouTube</p>
+        <div className="flex flex-col sm:flex-row gap-3">
+          <a href={ytChannelUrl} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white font-sans font-bold text-[13px] px-7 py-3.5 rounded-full transition-all shadow-lg">
+            <Radio size={16} /> Ver En Vivo <ExternalLink size={12} />
+          </a>
+          <a href={ytChannelVideos} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-sans font-bold text-[13px] px-7 py-3.5 rounded-full transition-all border border-white/20">
+            <Youtube size={16} /> Canal de YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 const SCHEDULE = [
   { day: "Domingos", time: "11:00 AM", label: "Servicio Principal", icon: Radio, color: "from-ndfm-gold to-amber-600" },
@@ -46,15 +83,7 @@ export default function SistemaTransmision() {
         {/* Video Player */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
           className="relative rounded-[2rem] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)] mb-12 border border-white/10">
-          <div className="aspect-video w-full bg-black">
-            <iframe
-              src="https://www.youtube.com/embed/live_stream?channel=UCWmX9M_YVJoHHhEfbGdMvkQ"
-              title="NDFM En Vivo"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="w-full h-full"
-            />
-          </div>
+          <LiveVideoPlayer />
         </motion.div>
 
         {/* Schedule */}

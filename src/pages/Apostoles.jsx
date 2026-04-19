@@ -102,8 +102,8 @@ export default function Apostoles() {
             <div className="w-10 h-1 bg-ndfm-gold mx-auto mt-3 rounded-full" />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <ApostleProfileCard {...RAFAEL} delay={0.1} />
-            <ApostleProfileCard {...CLARIBEL} delay={0.25} />
+            <ApostleProfileCard {...RAFAEL} delay={0.1} color="purple" />
+            <ApostleProfileCard {...CLARIBEL} delay={0.25} color="rose" />
           </div>
         </div>
       </section>

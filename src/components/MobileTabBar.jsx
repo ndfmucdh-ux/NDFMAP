@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Home, BookOpen, Users, User, LayoutGrid, X, Bell, Search, Globe } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { motion } from "framer-motion";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import SearchModal from "./SearchModal";
@@ -129,7 +130,7 @@ export default function MobileTabBar() {
               transition: 'left 0.28s cubic-bezier(0.25, 0.1, 0.25, 1)',
             }}
           >
-            <div className="w-full h-full rounded-full bg-[#0A84FF] shadow-[0_0_8px_rgba(10,132,255,0.5)]" />
+            <div className="w-full h-full rounded-full bg-ndfm-gold shadow-[0_0_8px_rgba(209,171,92,0.5)]" />
           </div>
         )}
 
@@ -151,22 +152,29 @@ export default function MobileTabBar() {
                 style={{ WebkitTapHighlightColor: 'transparent' }}
               >
                 <div
-                  className="will-change-transform"
+                  className="will-change-transform relative"
                   style={{
                     transform: active ? 'scale(1.12) translateY(-2px)' : 'scale(1) translateY(0)',
                     transition: 'transform 0.2s cubic-bezier(0.25, 0.1, 0.25, 1)',
                   }}
                 >
+                  {active && (
+                    <motion.div
+                      className="absolute inset-[-4px] rounded-xl bg-ndfm-gold/10"
+                      animate={{ opacity: [0.3, 0.6, 0.3] }}
+                      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                  )}
                   <TabIcon
                     size={22}
                     strokeWidth={active ? 2.2 : 1.6}
                     style={{ transition: 'color 0.15s' }}
-                    className={active ? "text-[#0A84FF]" : "text-[#636366]"}
+                    className={active ? "text-ndfm-gold relative z-10" : "text-[#636366]"}
                   />
                 </div>
                 <span
                   style={{ transition: 'color 0.15s' }}
-                  className={`text-[10px] font-sans mt-0.5 ${active ? 'text-[#0A84FF] font-semibold' : 'text-[#636366] font-medium'}`}
+                  className={`text-[10px] font-sans mt-0.5 ${active ? 'text-ndfm-gold font-semibold' : 'text-[#636366] font-medium'}`}
                 >
                   {tab.label}
                 </span>

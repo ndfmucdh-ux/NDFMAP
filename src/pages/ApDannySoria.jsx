@@ -9,6 +9,7 @@ export default function ApDannySoria() {
       profileImage="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/45f140b21_IMG_4099.jpg"
       headerImage="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png"
       speakerMatchNames={["Danny Soria", "Ap. Danny", "Apóstol Danny"]}
+      accentColor="sky"
     />
   );
 }

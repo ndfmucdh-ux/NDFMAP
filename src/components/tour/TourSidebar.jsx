@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import AnimatedIcon from "../AnimatedIcon";
 
 export default function TourSidebar({ steps, currentStep, onSelect }) {
   return (
@@ -17,11 +18,16 @@ export default function TourSidebar({ steps, currentStep, onSelect }) {
                 : 'hover:bg-white/5 border border-transparent'
             }`}
           >
-            <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-              active ? `bg-gradient-to-br ${step.gradient} shadow-lg` : 'bg-white/5'
-            }`}>
-              <Icon size={13} className={active ? 'text-white' : 'text-white/40'} />
-            </div>
+            <AnimatedIcon
+              icon={Icon}
+              size={13}
+              containerSize="w-7 h-7"
+              rounded="rounded-lg"
+              gradient={active ? (step.color || "gold") : "from-white/5 to-white/3"}
+              iconClassName={active ? undefined : "text-white/40"}
+              animate={active}
+              border={false}
+            />
             <span className={`font-sans text-[11px] font-semibold truncate ${
               active ? 'text-white' : 'text-white/40'
             }`}>

@@ -4,6 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { Play, ChevronRight, Clock, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import UcdhWatermark from "./UcdhWatermark";
+import AnimatedIcon from "./AnimatedIcon";
 
 export default function SermonsTile() {
   const navigate = useNavigate();
@@ -49,13 +50,13 @@ export default function SermonsTile() {
         
         <div className="flex items-center justify-between mb-5 relative z-10">
           <div className="flex items-center gap-3">
-            <motion.div
-              animate={{ boxShadow: ["0 0 0px rgba(209,171,92,0)", "0 0 16px rgba(209,171,92,0.3)", "0 0 0px rgba(209,171,92,0)"] }}
-              transition={{ repeat: Infinity, duration: 3 }}
-              className="w-9 h-9 rounded-xl bg-gradient-to-br from-ndfm-gold/20 to-amber-500/10 flex items-center justify-center border border-ndfm-gold/20"
-            >
-              <Play size={16} className="text-ndfm-gold ml-0.5" />
-            </motion.div>
+            <AnimatedIcon
+              icon={Play}
+              size={16}
+              containerSize="w-9 h-9"
+              gradient="gold"
+              animate={true}
+            />
             <div>
               <span className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[2px] flex items-center gap-1"><Sparkles size={9} /> MENSAJES</span>
               <h3 className="font-serif font-bold text-white text-[18px] leading-tight">Predicaciones Recientes</h3>

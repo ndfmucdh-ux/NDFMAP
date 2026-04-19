@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Crown } from "lucide-react";
+import AnimatedIcon from "../AnimatedIcon";
 
-export default function UcdhLeaderCard({ name, title, image, bio, delay = 0, onNavigate }) {
+export default function UcdhLeaderCard({ name, title, image, bio, delay = 0, onNavigate, color = "gold" }) {
   const [expanded, setExpanded] = useState(false);
   return (
     <motion.div
@@ -22,9 +23,12 @@ export default function UcdhLeaderCard({ name, title, image, bio, delay = 0, onN
         </div>
         {/* Content */}
         <div className="p-6 md:p-8">
-          <span className="inline-block font-sans text-[9px] font-black tracking-[3px] text-ndfm-gold uppercase bg-ndfm-gold/10 border border-ndfm-gold/20 px-4 py-1.5 rounded-full mb-3">
-            {title}
-          </span>
+          <div className="flex items-center gap-3 mb-3">
+            <AnimatedIcon icon={Crown} size={14} containerSize="w-8 h-8" gradient={color} animate={true} rounded="rounded-lg" />
+            <span className="font-sans text-[9px] font-black tracking-[3px] text-ndfm-gold uppercase bg-ndfm-gold/10 border border-ndfm-gold/20 px-4 py-1.5 rounded-full">
+              {title}
+            </span>
+          </div>
           <h3 className="font-serif font-black text-white text-[22px] md:text-[26px] leading-tight mb-3 group-hover:text-ndfm-gold transition-colors duration-300">
             {name}
           </h3>

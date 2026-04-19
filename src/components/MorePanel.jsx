@@ -1,6 +1,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { X, Search, BookOpen, Play, Calendar, Heart, MessageSquare, Download, Bell, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Users, Home, Map, Share2, Headphones } from "lucide-react";
+import AnimatedIcon from "./AnimatedIcon";
 
 const LEADER_ROLES = ["admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
 
@@ -178,9 +179,15 @@ export default function MorePanel({ onClose, onOpenSearch }) {
             return (
               <div key={cat.title}>
                 <div className="flex items-center gap-2.5 mb-3 px-1">
-                  <div className="w-7 h-7 rounded-lg bg-ndfm-gold/10 flex items-center justify-center">
-                    <CatIcon size={14} className="text-ndfm-gold" />
-                  </div>
+                  <AnimatedIcon
+                    icon={CatIcon}
+                    size={14}
+                    containerSize="w-7 h-7"
+                    rounded="rounded-lg"
+                    gradient="gold"
+                    animate={true}
+                    border={false}
+                  />
                   <h3 className="font-sans text-[11px] font-bold text-white/40 tracking-widest uppercase">
                     {cat.title}
                   </h3>
@@ -200,16 +207,15 @@ export default function MorePanel({ onClose, onOpenSearch }) {
                         }`}
                         style={{ WebkitTapHighlightColor: "transparent" }}
                       >
-                        <div
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                            active ? "bg-ndfm-gold/20" : "bg-white/[0.06]"
-                          }`}
-                        >
-                          <Icon
-                            size={18}
-                            className={active ? "text-ndfm-gold" : "text-white/40"}
-                          />
-                        </div>
+                        <AnimatedIcon
+                          icon={Icon}
+                          size={18}
+                          containerSize="w-10 h-10"
+                          gradient={active ? "gold" : "from-white/[0.06] to-white/[0.03]"}
+                          iconClassName={active ? "text-ndfm-gold" : "text-white/40"}
+                          animate={active}
+                          border={false}
+                        />
                         <span
                           className={`font-sans text-[11px] font-semibold text-center leading-tight ${
                             active ? "text-ndfm-gold" : "text-white/55"

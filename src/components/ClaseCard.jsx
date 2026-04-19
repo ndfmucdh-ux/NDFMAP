@@ -1,8 +1,9 @@
 import React from "react";
-import { ChevronDown, ChevronRight, CheckCircle2 } from "lucide-react";
+import { ChevronDown, ChevronRight, CheckCircle2, BookOpen } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import ClaseComments from "./discipulado/ClaseComments";
 import ClaseQA from "./discipulado/ClaseQA";
+import AnimatedIcon from "./AnimatedIcon";
 
 const ICON_MAP = {
   Sparkles: "✨", Star: "⭐", Shield: "🛡️", Heart: "❤️",
@@ -10,10 +11,10 @@ const ICON_MAP = {
 };
 
 const LEVEL_STYLES = {
-  Fundamentos: { border: "border-emerald-500/40", bg: "bg-emerald-500/10", dot: "bg-emerald-500", text: "text-emerald-400" },
-  Crecimiento: { border: "border-sky-500/40", bg: "bg-sky-500/10", dot: "bg-sky-500", text: "text-sky-400" },
-  Intermedio: { border: "border-amber-500/40", bg: "bg-amber-500/10", dot: "bg-amber-500", text: "text-amber-400" },
-  Avanzado: { border: "border-purple-500/40", bg: "bg-purple-500/10", dot: "bg-purple-500", text: "text-purple-400" },
+  Fundamentos: { border: "border-emerald-500/40", bg: "bg-emerald-500/10", dot: "bg-emerald-500", text: "text-emerald-400", color: "emerald" },
+  Crecimiento: { border: "border-sky-500/40", bg: "bg-sky-500/10", dot: "bg-sky-500", text: "text-sky-400", color: "sky" },
+  Intermedio: { border: "border-amber-500/40", bg: "bg-amber-500/10", dot: "bg-amber-500", text: "text-amber-400", color: "amber" },
+  Avanzado: { border: "border-purple-500/40", bg: "bg-purple-500/10", dot: "bg-purple-500", text: "text-purple-400", color: "purple" },
 };
 
 export default function ClaseCard({ cls, isOpen, onToggle, isCompleted, onToggleComplete, user }) {
@@ -49,7 +50,7 @@ export default function ClaseCard({ cls, isOpen, onToggle, isCompleted, onToggle
         <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 z-10">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <span className="text-[24px] mb-2 block">{emoji}</span>
+              <AnimatedIcon icon={BookOpen} size={16} containerSize="w-9 h-9" gradient={style.color || "gold"} animate={true} rounded="rounded-xl" className="mb-2" />
               <h3 className="font-serif font-black text-white text-[22px] md:text-[28px] leading-tight drop-shadow-lg">
                 {cls.title}
               </h3>

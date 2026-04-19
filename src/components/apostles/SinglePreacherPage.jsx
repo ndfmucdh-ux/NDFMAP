@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
-import { Plus, X, Search, Upload, Edit2, FileText } from "lucide-react";
+import { Plus, X, Search, Upload, Edit2, FileText, Crown } from "lucide-react";
+import AnimatedIcon from "../AnimatedIcon";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import Nav from "../Nav";
@@ -141,9 +142,12 @@ export default function SinglePreacherPage({
                 </div>
                 {/* Content */}
                 <div className="flex-1 p-7 md:p-10 flex flex-col justify-center">
-                  <span className="inline-block font-sans text-[9px] font-black tracking-[3px] text-ndfm-gold uppercase bg-ndfm-gold/10 border border-ndfm-gold/20 px-4 py-1.5 rounded-full mb-4 w-fit">
-                    {role}
-                  </span>
+                  <div className="flex items-center gap-3 mb-4">
+                    <AnimatedIcon icon={Crown} size={16} containerSize="w-9 h-9" gradient={accentColor === "ndfm-gold" ? "gold" : accentColor} animate={true} rounded="rounded-lg" />
+                    <span className="font-sans text-[9px] font-black tracking-[3px] text-ndfm-gold uppercase bg-ndfm-gold/10 border border-ndfm-gold/20 px-4 py-1.5 rounded-full">
+                      {role}
+                    </span>
+                  </div>
                   <h2 className="font-serif font-black text-white text-[26px] md:text-[32px] leading-tight mb-4 group-hover:text-ndfm-gold transition-colors duration-300">
                     {name}
                   </h2>

@@ -9,6 +9,7 @@ export default function ApDamarisSoria() {
       profileImage="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f0c03e8d5_ApDamarisProfilephoto16.jpg"
       headerImage="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f04e60089_ApDam188.png"
       speakerMatchNames={["Damaris Soria", "Ap. Damaris", "Apóstol Damaris"]}
+      accentColor="teal"
     />
   );
 }

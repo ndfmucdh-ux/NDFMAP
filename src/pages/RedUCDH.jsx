@@ -84,8 +84,7 @@ export default function RedUCDH() {
           <img src={heroImage} alt="" className="w-full h-full object-cover object-top sm:object-[center_35%]" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/80 via-[#0A0806]/50 to-ndfm-dark" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(209,171,92,0.06),transparent_70%)]" />
-          {/* UCDH Logo overlay — positioned below hero text area */}
-          <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b7f23d3a7_Logotry.png" alt="" className="absolute bottom-3 right-3 sm:bottom-8 sm:right-8 h-14 sm:h-24 w-auto opacity-50 pointer-events-none select-none z-[5] drop-shadow-lg" />
+          {/* Logo removed — non-transparent image */}
         </div>
 
         {isAdmin && (
@@ -144,7 +143,7 @@ export default function RedUCDH() {
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {FOUNDERS.map((f, i) => (
-              <UcdhLeaderCard key={f.name} {...f} delay={i * 0.15} onNavigate={() => { navigate(f.link); window.scrollTo(0, 0); }} />
+              <UcdhLeaderCard key={f.name} {...f} color={i === 0 ? "purple" : "rose"} delay={i * 0.15} onNavigate={() => { navigate(f.link); window.scrollTo(0, 0); }} />
             ))}
           </div>
         </div>
@@ -161,7 +160,7 @@ export default function RedUCDH() {
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {MICHIGAN_LEADERS.map((f, i) => (
-              <UcdhLeaderCard key={f.name} {...f} delay={i * 0.15} onNavigate={() => { navigate(f.link); window.scrollTo(0, 0); }} />
+              <UcdhLeaderCard key={f.name} {...f} color={i === 0 ? "sky" : "teal"} delay={i * 0.15} onNavigate={() => { navigate(f.link); window.scrollTo(0, 0); }} />
             ))}
           </div>
         </div>

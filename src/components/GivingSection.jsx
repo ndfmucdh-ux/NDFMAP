@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { Heart, ArrowRight, DollarSign, Gift } from "lucide-react";
 import UcdhWatermark from "./UcdhWatermark";
+import AnimatedIcon from "./AnimatedIcon";
 
 export default function GivingSection() {
   const navigate = useNavigate();
@@ -42,7 +43,7 @@ export default function GivingSection() {
           </div>
           
           <div className="hidden md:flex flex-col items-center gap-2 bg-white/5 border border-white/10 rounded-2xl px-6 py-4 backdrop-blur-md">
-            <Heart size={28} className="text-ndfm-gold" />
+            <AnimatedIcon icon={Heart} size={24} containerSize="w-12 h-12" gradient="gold" animate={true} />
             <span className="font-sans text-[10px] text-white/40 text-center">Transacción segura<br/>También puedes dar en persona</span>
           </div>
           <UcdhWatermark className="absolute bottom-3 right-3 w-10 h-10 z-0" />

@@ -6,6 +6,7 @@ import Nav from "../components/Nav";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import AiImageGenerator from "../components/AiImageGenerator";
+import AnimatedIcon from "../components/AnimatedIcon";
 import TourStepCard from "../components/tour/TourStepCard";
 import TourSidebar from "../components/tour/TourSidebar";
 import TourProgressDots from "../components/tour/TourProgressDots";
@@ -15,76 +16,76 @@ const TOUR_STEPS = [
     id: "welcome", icon: Sparkles, title: "Bienvenido a NDFM", subtitle: "Tu iglesia digital",
     description: "Descubre todo lo que Nación de Fe Michigan tiene para ti. Esta guía interactiva te llevará por las secciones más importantes de la app.",
     image: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=1200&q=80",
-    gradient: "from-ndfm-gold to-amber-600", action: null,
+    gradient: "from-ndfm-gold to-amber-600", color: "gold", action: null,
   },
   {
     id: "profile", icon: User, title: "Tu Perfil", subtitle: "Tu identidad en la comunidad",
     description: "Personaliza tu avatar, registra a tu familia, consulta tus Puntos de Fe, tus badges y descargas.",
     image: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=1200&q=80",
-    gradient: "from-blue-500 to-indigo-600", action: { label: "Ir a Mi Perfil", href: "/perfil" },
+    gradient: "from-violet-500 to-purple-600", color: "violet", action: { label: "Ir a Mi Perfil", href: "/perfil" },
     tips: ["Sube una foto de perfil para que te reconozcan", "Registra a tus hijos para el check-in de SuperKids", "Revisa tus badges y certificados ganados"],
   },
   {
     id: "biblia", icon: BookOpen, title: "Biblia Interactiva", subtitle: "La Palabra al alcance de tu mano",
     description: "Lee en más de 10 traducciones, resalta versículos, toma notas personales y guarda favoritos.",
     image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1200&q=80",
-    gradient: "from-amber-600 to-orange-700", action: { label: "Abrir Biblia", href: "/biblia" },
+    gradient: "from-sky-500 to-blue-600", color: "sky", action: { label: "Abrir Biblia", href: "/biblia" },
     tips: ["Mantén presionado un versículo para compartirlo", "Usa los colores de resaltado para organizar temas"],
   },
   {
     id: "devocionales", icon: Flame, title: "Devocionales Diarios", subtitle: "Alimento espiritual cada día",
     description: "Cada día un nuevo devocional con reflexiones profundas, versículos y aplicaciones prácticas.",
     image: "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=1200&q=80",
-    gradient: "from-orange-500 to-red-600", action: { label: "Ver Devocionales", href: "/devocionales" },
+    gradient: "from-orange-500 to-red-500", color: "orange", action: { label: "Ver Devocionales", href: "/devocionales" },
     tips: ["Suscríbete para recibir notificaciones de nuevos devocionales", "Marca tus favoritos para releerlos"],
   },
   {
     id: "comunidad", icon: MessageCircle, title: "Chat Comunitario", subtitle: "Conversaciones en tiempo real",
     description: "Únete a canales temáticos: oración, discipulado, eventos, jóvenes y más.",
     image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80",
-    gradient: "from-sky-500 to-blue-600", action: { label: "Entrar al Chat", href: "/chat" },
+    gradient: "from-teal-500 to-emerald-500", color: "teal", action: { label: "Entrar al Chat", href: "/chat" },
     tips: ["Usa @nombre para mencionar a alguien", "Comparte fotos directamente en la conversación"],
   },
   {
     id: "casas", icon: Home, title: "Casas de Vida", subtitle: "Grupos pequeños",
     description: "Encuentra un grupo cerca de tu zona. Las Casas de Vida son donde el discipulado real sucede.",
     image: "https://images.unsplash.com/photo-1510627489930-0c1b0bfb6785?w=1200&q=80",
-    gradient: "from-emerald-500 to-teal-600", action: { label: "Explorar Casas", href: "/casas-de-vida" },
+    gradient: "from-emerald-500 to-green-600", color: "emerald", action: { label: "Explorar Casas", href: "/casas-de-vida" },
     tips: ["Usa el mapa interactivo para encontrar la más cercana", "Solicita unirte y el líder te contactará"],
   },
   {
     id: "oracion", icon: Heart, title: "Sistema de Oración", subtitle: "Ora y sé orado",
     description: "Comparte peticiones de oración, únete a círculos de intercesión y lleva un registro.",
     image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1200&q=80",
-    gradient: "from-purple-500 to-violet-600", action: { label: "Ir a Oración", href: "/oracion" },
+    gradient: "from-rose-500 to-pink-600", color: "rose", action: { label: "Ir a Oración", href: "/oracion" },
     tips: ["Marca cuando Dios responda tu oración", "Tus peticiones pueden ser anónimas"],
   },
   {
     id: "eventos", icon: Calendar, title: "Eventos y Calendario", subtitle: "No te pierdas nada",
     description: "Consulta todos los eventos, regístrate con un toque y recibe recordatorios.",
     image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=80",
-    gradient: "from-pink-500 to-rose-600", action: { label: "Ver Calendario", href: "/calendario" },
+    gradient: "from-cyan-500 to-blue-500", color: "cyan", action: { label: "Ver Calendario", href: "/calendario" },
     tips: ["Registra tu asistencia con el QR en cada evento", "Gana puntos y racha por asistir"],
   },
   {
     id: "rutas", icon: Map, title: "Rutas de Aprendizaje", subtitle: "Tu camino de discipulado",
     description: "Sigue rutas estructuradas de crecimiento espiritual con certificados al completar.",
     image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&q=80",
-    gradient: "from-indigo-500 to-purple-600", action: { label: "Explorar Rutas", href: "/rutas" },
+    gradient: "from-indigo-500 to-violet-600", color: "indigo", action: { label: "Explorar Rutas", href: "/rutas" },
     tips: ["Completa los pasos en orden para desbloquear el siguiente", "Cada paso te da Puntos de Fe"],
   },
   {
     id: "puntos", icon: Award, title: "Puntos de Fe", subtitle: "Gamificación espiritual",
     description: "Gana puntos leyendo la Biblia, asistiendo a eventos, completando rutas y participando.",
     image: "https://images.unsplash.com/photo-1533227268428-f9ed0900fb3b?w=1200&q=80",
-    gradient: "from-yellow-500 to-amber-600", action: null,
+    gradient: "from-amber-500 to-yellow-500", color: "amber", action: null,
     tips: ["Biblia: +5 pts por capítulo", "Eventos: +10 pts por check-in", "Rutas: +10-50 pts por paso"],
   },
   {
     id: "envivo", icon: Play, title: "Transmisión En Vivo", subtitle: "Domingos 11:00 AM",
     description: "Mira los servicios en vivo desde cualquier parte y revive mensajes anteriores.",
     image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=1200&q=80",
-    gradient: "from-red-500 to-rose-600", action: { label: "Ver En Vivo", href: "/transmision" },
+    gradient: "from-red-500 to-rose-600", color: "red", action: { label: "Ver En Vivo", href: "/transmision" },
     tips: ["Activa notificaciones para no perderte ningún servicio", "Comparte el enlace en tus redes"],
   },
 ];
@@ -242,7 +243,7 @@ export default function VirtualTour() {
               animate="center"
               exit="exit"
               transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-              className="min-h-full"
+              className="min-h-full bg-ndfm-dark"
             >
               {/* Admin edit button */}
               {isAdmin && (
@@ -268,54 +269,19 @@ export default function VirtualTour() {
                 }}
               />
 
-              {/* Quick jump grid on welcome step */}
-              {step.id === "welcome" && (
-                <div className="max-w-[800px] mx-auto px-5 pb-6">
-                  <p className="font-sans text-[10px] font-bold text-white/30 uppercase tracking-[2px] mb-3">Salta a cualquier sección</p>
-                  <div className="grid grid-cols-3 md:grid-cols-4 gap-2">
-                    {TOUR_STEPS.slice(1).map((s, i) => {
-                      const SIcon = s.icon;
-                      const visited = completedSteps.includes(i + 1);
-                      return (
-                        <motion.button
-                          key={s.id}
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 0.4 + i * 0.05 }}
-                          onClick={() => goTo(i + 1)}
-                          className={`relative flex flex-col items-center gap-1.5 py-3 px-2 rounded-xl border transition-all active:scale-[0.96] ${
-                            visited
-                              ? 'bg-white/[0.04] border-ndfm-gold/20 hover:border-ndfm-gold/40'
-                              : 'bg-white/[0.02] border-white/6 hover:border-white/15'
-                          }`}
-                        >
-                          <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${s.gradient} flex items-center justify-center shadow-md`}>
-                            <SIcon size={14} className="text-white" />
-                          </div>
-                          <span className="font-sans text-[9px] font-semibold text-white/50 text-center leading-tight">{s.title}</span>
-                          {visited && (
-                            <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-green-500 flex items-center justify-center">
-                              <CheckCircle size={10} className="text-white" />
-                            </div>
-                          )}
-                        </motion.button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
+              {/* Welcome step — no grid tiles, just proceed */}
 
               {/* Points info grid on puntos step */}
               {step.id === "puntos" && (
                 <div className="max-w-[800px] mx-auto px-5 pb-6">
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                     {[
-                      { label: "Lectura Bíblica", pts: "+5 pts/capítulo", icon: BookOpen, color: "from-amber-500/20 to-amber-600/5 border-amber-500/20" },
-                      { label: "Asistencia", pts: "+10 pts/check-in", icon: Calendar, color: "from-emerald-500/20 to-emerald-600/5 border-emerald-500/20" },
-                      { label: "Devocional", pts: "+5 pts/día", icon: Flame, color: "from-orange-500/20 to-orange-600/5 border-orange-500/20" },
-                      { label: "Rutas", pts: "+10-50 pts/paso", icon: Map, color: "from-indigo-500/20 to-indigo-600/5 border-indigo-500/20" },
-                      { label: "Oración", pts: "+3 pts/petición", icon: Heart, color: "from-purple-500/20 to-purple-600/5 border-purple-500/20" },
-                      { label: "Retos", pts: "+20 pts/reto", icon: Award, color: "from-rose-500/20 to-rose-600/5 border-rose-500/20" },
+                      { label: "Lectura Bíblica", pts: "+5 pts/capítulo", icon: BookOpen, color: "sky" },
+                      { label: "Asistencia", pts: "+10 pts/check-in", icon: Calendar, color: "cyan" },
+                      { label: "Devocional", pts: "+5 pts/día", icon: Flame, color: "orange" },
+                      { label: "Rutas", pts: "+10-50 pts/paso", icon: Map, color: "indigo" },
+                      { label: "Oración", pts: "+3 pts/petición", icon: Heart, color: "rose" },
+                      { label: "Retos", pts: "+20 pts/reto", icon: Award, color: "amber" },
                     ].map((item, i) => {
                       const IIcon = item.icon;
                       return (
@@ -324,9 +290,9 @@ export default function VirtualTour() {
                           initial={{ opacity: 0, scale: 0.9 }}
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ delay: 0.5 + i * 0.07 }}
-                          className={`bg-gradient-to-br ${item.color} border rounded-xl p-3.5 flex items-center gap-3`}
+                          className="bg-white/[0.03] border border-white/8 rounded-xl p-3.5 flex items-center gap-3"
                         >
-                          <IIcon size={18} className="text-ndfm-gold shrink-0" />
+                          <AnimatedIcon icon={IIcon} size={16} containerSize="w-9 h-9" gradient={item.color} animate={true} rounded="rounded-lg" />
                           <div>
                             <p className="font-sans text-[11px] font-bold text-white/80">{item.label}</p>
                             <p className="font-sans text-[10px] text-ndfm-gold font-bold">{item.pts}</p>

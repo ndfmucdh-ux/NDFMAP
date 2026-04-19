@@ -1,17 +1,18 @@
 import React from "react";
 import { ChevronUp, Edit, Trash2, Share2, BookOpen, Clock, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import AnimatedIcon from "./AnimatedIcon";
 
 const CAT_STYLES = {
-  General: { border: "border-ndfm-gold/30", bg: "bg-ndfm-gold/10", text: "text-ndfm-gold", glow: "from-ndfm-gold/15", accent: "#D1AB5C" },
-  Fe: { border: "border-amber-500/40", bg: "bg-amber-500/10", text: "text-amber-400", glow: "from-amber-500/20", accent: "#F59E0B" },
-  Esperanza: { border: "border-emerald-500/40", bg: "bg-emerald-500/10", text: "text-emerald-400", glow: "from-emerald-500/20", accent: "#10B981" },
-  Liderazgo: { border: "border-ndfm-gold/40", bg: "bg-ndfm-gold/10", text: "text-ndfm-gold", glow: "from-ndfm-gold/20", accent: "#D1AB5C" },
-  Matrimonios: { border: "border-rose-400/40", bg: "bg-rose-400/10", text: "text-rose-400", glow: "from-rose-400/20", accent: "#FB7185" },
-  "Jóvenes": { border: "border-amber-400/40", bg: "bg-amber-400/10", text: "text-amber-300", glow: "from-amber-400/20", accent: "#FBBF24" },
-  "Propósito": { border: "border-ndfm-gold/40", bg: "bg-ndfm-gold/10", text: "text-ndfm-gold-light", glow: "from-ndfm-gold/20", accent: "#F5E0AD" },
-  Sanidad: { border: "border-orange-400/40", bg: "bg-orange-400/10", text: "text-orange-400", glow: "from-orange-400/20", accent: "#FB923C" },
-  "In House Ministers": { border: "border-ndfm-gold-deep/40", bg: "bg-ndfm-gold-deep/10", text: "text-ndfm-gold-deep", glow: "from-ndfm-gold-deep/20", accent: "#A6801C" },
+  General: { border: "border-ndfm-gold/30", bg: "bg-ndfm-gold/10", text: "text-ndfm-gold", glow: "from-ndfm-gold/15", accent: "#D1AB5C", color: "gold" },
+  Fe: { border: "border-amber-500/40", bg: "bg-amber-500/10", text: "text-amber-400", glow: "from-amber-500/20", accent: "#F59E0B", color: "amber" },
+  Esperanza: { border: "border-emerald-500/40", bg: "bg-emerald-500/10", text: "text-emerald-400", glow: "from-emerald-500/20", accent: "#10B981", color: "emerald" },
+  Liderazgo: { border: "border-ndfm-gold/40", bg: "bg-ndfm-gold/10", text: "text-ndfm-gold", glow: "from-ndfm-gold/20", accent: "#D1AB5C", color: "purple" },
+  Matrimonios: { border: "border-rose-400/40", bg: "bg-rose-400/10", text: "text-rose-400", glow: "from-rose-400/20", accent: "#FB7185", color: "rose" },
+  "Jóvenes": { border: "border-amber-400/40", bg: "bg-amber-400/10", text: "text-amber-300", glow: "from-amber-400/20", accent: "#FBBF24", color: "orange" },
+  "Propósito": { border: "border-ndfm-gold/40", bg: "bg-ndfm-gold/10", text: "text-ndfm-gold-light", glow: "from-ndfm-gold/20", accent: "#F5E0AD", color: "indigo" },
+  Sanidad: { border: "border-orange-400/40", bg: "bg-orange-400/10", text: "text-orange-400", glow: "from-orange-400/20", accent: "#FB923C", color: "teal" },
+  "In House Ministers": { border: "border-ndfm-gold-deep/40", bg: "bg-ndfm-gold-deep/10", text: "text-ndfm-gold-deep", glow: "from-ndfm-gold-deep/20", accent: "#A6801C", color: "sky" },
 };
 
 const CAT_IMAGES = {
@@ -84,11 +85,14 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
 
         {/* Bottom content */}
         <div className="absolute bottom-0 left-0 right-0 p-5 md:p-7 z-10">
-          {d.versiculo && (
-            <p className="font-sans text-[10px] text-ndfm-gold/80 font-bold mb-1.5 flex items-center gap-1.5">
-              <BookOpen size={10} /> {d.versiculo}
-            </p>
-          )}
+          <div className="flex items-center gap-2.5 mb-2">
+            <AnimatedIcon icon={BookOpen} size={14} containerSize="w-8 h-8" gradient={style.color || "gold"} animate={true} rounded="rounded-lg" />
+            {d.versiculo && (
+              <p className="font-sans text-[10px] text-ndfm-gold/80 font-bold flex items-center gap-1.5">
+                {d.versiculo}
+              </p>
+            )}
+          </div>
           <h3 className="font-serif font-black text-white text-[20px] md:text-[26px] leading-tight drop-shadow-lg group-hover:text-ndfm-gold-light transition-colors duration-300">
             {d.title}
           </h3>
