@@ -85,14 +85,15 @@ export default function RedUCDH() {
           </motion.div>
 
           {/* UCDH Logo — bottom-right circle badge */}
-          <motion.div
+          <motion.img
+            src={LOGO}
+            alt="UCDH"
             initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: 1, scale: 1 }}
+            animate={{ opacity: 0.7, scale: 1 }}
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.4 }}
-            className="absolute bottom-3 right-3 md:bottom-6 md:right-6 w-14 h-14 sm:w-16 sm:h-16 md:w-22 md:h-22 lg:w-24 lg:h-24 overflow-hidden rounded-full bg-[#1a1714] border border-ndfm-gold/25 shadow-[0_4px_24px_rgba(209,171,92,0.2)]"
-          >
-            <img src={LOGO} alt="UCDH" className="w-[130%] h-[130%] object-cover object-[center_35%] -ml-[15%] -mt-[5%] opacity-80" />
-          </motion.div>
+            className="absolute bottom-3 right-3 md:bottom-6 md:right-6 h-16 sm:h-20 md:h-28 lg:h-32 w-auto pointer-events-none select-none mix-blend-screen"
+            draggable={false}
+          />
         </div>
       </section>
 
