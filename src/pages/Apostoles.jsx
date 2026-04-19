@@ -24,7 +24,7 @@ const CLARIBEL = {
   bio: "Apóstol Claribel Mojica es cofundadora y co-apóstol de Nación de Fe junto a su esposo, el Apóstol Rafael Mojica. Juntos dirigen el campus principal del ministerio en Kissimmee, Florida, y su red internacional de 138 iglesias. La Apóstol Claribel predica y ministra activamente al lado de su esposo en servicios, conferencias y eventos especiales, llevando la misma visión de establecer el Diseño de Dios, la Paternidad, el Reino y el Gobierno. Es una líder dedicada que apoya el crecimiento espiritual de las familias y la expansión del ministerio a través de la enseñanza, la adoración y el alcance.",
 };
 
-const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/ff6a4147e_Remove_words_and_202604181936.jpg";
+const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png";
 
 
 export default function Apostoles() {
@@ -63,7 +63,7 @@ export default function Apostoles() {
           </button>
         )}
 
-        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: 'min(55vh, 520px)' }}>
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: '75dvh' }}>
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton fallback="/predicadores" />
           </div>

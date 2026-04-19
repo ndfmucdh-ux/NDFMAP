@@ -17,7 +17,7 @@ import UcdhCampusSection from "../components/ucdh/UcdhCampusSection";
 import UcdhContactSection from "../components/ucdh/UcdhContactSection";
 import AdminHeroEditor from "../components/admin/AdminHeroEditor";
 
-const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d58ec4a3c_Remove_all_words_202604181901.jpg";
+const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/e0caf3578_Us45.png";
 
 
 const FOUNDERS = [
@@ -92,7 +92,7 @@ export default function RedUCDH() {
           </button>
         )}
 
-        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: 'min(55vh, 520px)' }}>
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: '75dvh' }}>
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton />
           </div>

@@ -92,7 +92,7 @@ export default function SinglePreacherPage({
           </button>
         )}
 
-        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-12 sm:pb-14 lg:pb-20 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: 'min(55vh, 520px)' }}>
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-12 sm:pb-14 lg:pb-20 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: '75dvh' }}>
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton fallback="/predicadores" />
           </div>
