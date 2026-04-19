@@ -111,17 +111,25 @@ export default function AnimatedIcon({
 
   return (
     <motion.div
-      whileHover={animate ? { scale: 1.1 } : undefined}
+      whileHover={animate ? { scale: 1.15 } : undefined}
+      animate={animate ? { y: [0, -3, 0] } : undefined}
+      transition={animate ? { duration: 2, repeat: Infinity, ease: "easeInOut" } : undefined}
       className={`${containerSize} ${rounded} bg-gradient-to-br ${gradientClass} flex items-center justify-center shrink-0 relative ${border ? `border ${borderClass}` : ''} ${className}`}
     >
       {animate && (
         <motion.div
           className={`absolute inset-0 ${rounded} ${glowClass}`}
-          animate={{ opacity: [0, 0.4, 0] }}
+          animate={{ opacity: [0, 0.5, 0], scale: [0.85, 1.05, 0.85] }}
           transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
         />
       )}
-      <Icon size={size} className={`relative z-10 ${resolvedIconColor}`} strokeWidth={1.8} />
+      <motion.div
+        animate={animate ? { scale: [1, 1.15, 1], rotate: [0, -6, 6, 0] } : undefined}
+        transition={animate ? { duration: 3, repeat: Infinity, ease: "easeInOut" } : undefined}
+        className="relative z-10 flex items-center justify-center"
+      >
+        <Icon size={size} className={resolvedIconColor} strokeWidth={1.8} />
+      </motion.div>
     </motion.div>
   );
 }
