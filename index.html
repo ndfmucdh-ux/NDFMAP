@@ -46,9 +46,17 @@
     </script>
     <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
     <style>
-      .skiptranslate iframe { display: none !important; }
-      body { top: 0 !important; }
+      /* Hide ALL Google Translate UI: toolbar, banners, rating prompts */
+      .skiptranslate { display: none !important; }
+      .goog-te-banner-frame { display: none !important; }
+      #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+      .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
+      body { top: 0 !important; position: static !important; }
       #google_translate_element { display: none; }
+      /* Hide "Rate this translation" and feedback popups */
+      [id^="goog-gt-"], .goog-tooltip, .goog-tooltip:hover { display: none !important; }
+      .jfk-bubble { display: none !important; }
+      iframe.goog-te-menu-frame { display: none !important; }
     </style>
     <script>
       if ('serviceWorker' in navigator) {

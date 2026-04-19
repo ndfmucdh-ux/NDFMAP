@@ -14,6 +14,16 @@ import { useNavigate } from "react-router-dom";
 import EditableHeader from "../components/EditableHeader";
 import InsightTriggerButton from "../components/insights/InsightTriggerButton";
 
+const SERMON_FALLBACKS = [
+  "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80",
+  "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=700&q=80",
+  "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=700&q=80",
+  "https://images.unsplash.com/photo-1560439514-4e9645039924?w=700&q=80",
+  "https://images.unsplash.com/photo-1508963493744-76fce69379c0?w=700&q=80",
+  "https://images.unsplash.com/photo-1447023029613-de35ab17c54e?w=700&q=80",
+];
+const getSermonThumb = (s, i) => s.thumbnail || SERMON_FALLBACKS[i % SERMON_FALLBACKS.length];
+
 export default function BlogPredicaciones() {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -162,7 +172,7 @@ export default function BlogPredicaciones() {
             <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-6">MENSAJE DESTACADO</span>
             <div className="grid lg:grid-cols-2 gap-8 bg-ndfm-surface border border-[rgba(209,171,92,0.25)] rounded-3xl overflow-hidden relative">
               <div className="relative h-[280px] lg:h-auto overflow-hidden group">
-                <img src={featured.thumbnail} alt={featured.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+                <img src={getSermonThumb(featured, 0)} alt={featured.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                 <div className="absolute inset-0 bg-[rgba(15,13,11,0.4)]" />
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="w-16 h-16 rounded-full bg-ndfm-gold/90 flex items-center justify-center shadow-gold">
@@ -267,7 +277,7 @@ export default function BlogPredicaciones() {
                   </button>
                 </div>
                 <div className="relative h-[180px] overflow-hidden">
-                  <img src={s.thumbnail || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt={s.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+                  <img src={getSermonThumb(s, i)} alt={s.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                   <div className="absolute inset-0 bg-[rgba(15,13,11,0.45)]" />
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <div className="w-12 h-12 rounded-full bg-ndfm-gold/90 flex items-center justify-center shadow-gold">

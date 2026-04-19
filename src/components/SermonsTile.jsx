@@ -23,6 +23,14 @@ export default function SermonsTile() {
 
   const go = () => { navigate("/blog-predicaciones"); window.scrollTo({ top: 0 }); };
 
+  const SERMON_THUMBS = [
+    "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=400&q=80",
+    "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=80",
+    "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=400&q=80",
+    "https://images.unsplash.com/photo-1560439514-4e9645039924?w=400&q=80",
+  ];
+  const getThumb = (s, i) => s.thumbnail || SERMON_THUMBS[i % SERMON_THUMBS.length];
+
   return (
     <section className="py-3 lg:py-8 px-4 lg:px-20 max-w-[1200px] mx-auto">
       <motion.div
@@ -75,7 +83,7 @@ export default function SermonsTile() {
               className="bg-black/30 border border-white/8 hover:border-ndfm-gold/30 rounded-xl overflow-hidden cursor-pointer transition-all group hover:shadow-[0_8px_24px_rgba(209,171,92,0.12)]"
             >
               <div className="relative h-[70px] md:h-[100px]">
-                <img src={s.thumbnail} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                <img src={getThumb(s, i)} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                   <motion.div

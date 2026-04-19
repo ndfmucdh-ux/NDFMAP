@@ -1,12 +1,10 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
-import { Play, Clock, Plus, X, Search, Wand2, Loader2, Upload, Headphones, FileText } from "lucide-react";
-import SermonPdfSummaryCard from "../sermon/SermonPdfSummaryCard";
-import PodcastLinks from "../sermon/PodcastLinks";
+import { Plus, X, Search, Upload, FileText } from "lucide-react";
 import AiImageGenerator from "../AiImageGenerator";
 import MiniCalendarPicker from "../MiniCalendarPicker";
-import ContentActionBar from "../shared/ContentActionBar";
+import OrganizedSermonGrid from "../sermons/OrganizedSermonGrid";
 
 export default function ApostlesSermonSection() {
   const { user } = useAuth();
@@ -79,61 +77,12 @@ export default function ApostlesSermonSection() {
           )}
         </div>
 
-        {/* Sermons grid */}
-        {filtered.length === 0 ? (
-          <div className="text-center py-16">
-            <Headphones size={40} className="text-white/10 mx-auto mb-4" />
-            <p className="font-serif text-white/30 text-[16px]">
-              {search ? "Sin resultados." : "Aún no hay mensajes publicados de los Apóstoles."}
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map(s => (
-              <div key={s.id} className="space-y-3">
-                <a href={s.video_url || "#"} target="_blank" rel="noopener noreferrer"
-                  className="block bg-ndfm-surface border border-white/8 rounded-2xl overflow-hidden group hover:border-ndfm-gold/40 hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300">
-                  <div className="relative h-[180px] overflow-hidden">
-                    <img src={s.thumbnail || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    <div className="absolute inset-0 bg-black/40" />
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                      <div className="w-12 h-12 rounded-full bg-ndfm-gold/90 flex items-center justify-center shadow-gold">
-                        <Play size={18} className="text-ndfm-dark ml-0.5" />
-                      </div>
-                    </div>
-                    {s.duration && (
-                      <span className="absolute bottom-2 right-2 bg-black/70 text-white/70 font-sans text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                        <Clock size={8} />{s.duration}
-                      </span>
-                    )}
-                  </div>
-                  <div className="p-5">
-                    <span className="block font-sans text-[9px] font-bold text-ndfm-gold uppercase tracking-wider mb-1">{s.series || s.category}</span>
-                    <h4 className="font-serif font-bold text-white text-[15px] leading-tight mb-1">{s.title}</h4>
-                    <p className="font-sans text-ndfm-gold text-[11px] font-semibold mb-1">{s.speaker}</p>
-                    <p className="font-sans text-white/30 text-[10px]">{s.date}</p>
-                    <PodcastLinks applePodcastUrl={s.apple_podcast_url} spotifyUrl={s.spotify_url} className="mt-2" />
-                    <div className="mt-3 pt-3 border-t border-white/5">
-                      <ContentActionBar
-                        title={s.title}
-                        shareUrl={`${window.location.origin}/blog-predicaciones?id=${s.id}`}
-                        textContent={`${s.title} — ${s.speaker}`}
-                        pdfUrl={s.pdf_url}
-                        emailSubject={`NDFM Sermón — ${s.title}`}
-                        compact
-                      />
-                    </div>
-                  </div>
-                </a>
-                <SermonPdfSummaryCard
-                  sermon={s}
-                  isAdmin={isAdmin}
-                  onUpdated={(updated) => setSermons(prev => prev.map(x => x.id === s.id ? updated : x))}
-                />
-              </div>
-            ))}
-          </div>
-        )}
+        {/* Organized Sermon Grid */}
+        <OrganizedSermonGrid
+          sermons={filtered}
+          isAdmin={isAdmin}
+          onSermonUpdated={(updated) => setSermons(prev => prev.map(x => x.id === updated.id ? updated : x))}
+        />
       </div>
 
       {/* Admin form modal */}
