@@ -1,0 +1,64 @@
+{
+  "name": "DiarioOracion",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "title": "Email del usuario"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "peticion",
+        "reflexion",
+        "gratitud",
+        "alabanza"
+      ],
+      "default": "peticion",
+      "title": "Tipo de entrada"
+    },
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "text": {
+      "type": "string",
+      "title": "Contenido"
+    },
+    "answered": {
+      "type": "boolean",
+      "default": false,
+      "title": "Contestada"
+    },
+    "answer_note": {
+      "type": "string",
+      "title": "Nota de respuesta"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha"
+    },
+    "verse_ref": {
+      "type": "string",
+      "title": "Vers\u00edculo relacionado"
+    },
+    "mood": {
+      "type": "string",
+      "enum": [
+        "grateful",
+        "hopeful",
+        "peaceful",
+        "anxious",
+        "sad",
+        "joyful"
+      ],
+      "title": "Estado de \u00e1nimo"
+    }
+  },
+  "required": [
+    "user_email",
+    "type",
+    "text",
+    "date"
+  ]
+}

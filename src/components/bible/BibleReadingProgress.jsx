@@ -16,33 +16,69 @@ export function getProgress() {
   return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 }
 
+// Organized by theological/biblical category
+const BOOK_SECTIONS = [
+  { label: "Pentateuco", color: "from-amber-500/20 to-yellow-500/10 border-amber-400/20", text: "text-amber-400",
+    books: [
+      { id: 1, name: "Génesis", ch: 50 }, { id: 2, name: "Éxodo", ch: 40 }, { id: 3, name: "Levítico", ch: 27 },
+      { id: 4, name: "Números", ch: 36 }, { id: 5, name: "Deuteronomio", ch: 34 },
+    ]},
+  { label: "Históricos", color: "from-sky-500/20 to-blue-500/10 border-sky-400/20", text: "text-sky-400",
+    books: [
+      { id: 6, name: "Josué", ch: 24 }, { id: 7, name: "Jueces", ch: 21 }, { id: 8, name: "Rut", ch: 4 },
+      { id: 9, name: "1 Samuel", ch: 31 }, { id: 10, name: "2 Samuel", ch: 24 }, { id: 11, name: "1 Reyes", ch: 22 },
+      { id: 12, name: "2 Reyes", ch: 25 }, { id: 13, name: "1 Crónicas", ch: 29 }, { id: 14, name: "2 Crónicas", ch: 36 },
+      { id: 15, name: "Esdras", ch: 10 }, { id: 16, name: "Nehemías", ch: 13 }, { id: 17, name: "Ester", ch: 10 },
+    ]},
+  { label: "Poéticos", color: "from-violet-500/20 to-purple-500/10 border-violet-400/20", text: "text-violet-400",
+    books: [
+      { id: 18, name: "Job", ch: 42 }, { id: 19, name: "Salmos", ch: 150 }, { id: 20, name: "Proverbios", ch: 31 },
+      { id: 21, name: "Eclesiastés", ch: 12 }, { id: 22, name: "Cantares", ch: 8 },
+    ]},
+  { label: "Profetas Mayores", color: "from-rose-500/20 to-pink-500/10 border-rose-400/20", text: "text-rose-400",
+    books: [
+      { id: 23, name: "Isaías", ch: 66 }, { id: 24, name: "Jeremías", ch: 52 }, { id: 25, name: "Lamentaciones", ch: 5 },
+      { id: 26, name: "Ezequiel", ch: 48 }, { id: 27, name: "Daniel", ch: 12 },
+    ]},
+  { label: "Profetas Menores", color: "from-orange-500/20 to-red-500/10 border-orange-400/20", text: "text-orange-400",
+    books: [
+      { id: 28, name: "Oseas", ch: 14 }, { id: 29, name: "Joel", ch: 3 }, { id: 30, name: "Amós", ch: 9 },
+      { id: 31, name: "Abdías", ch: 1 }, { id: 32, name: "Jonás", ch: 4 }, { id: 33, name: "Miqueas", ch: 7 },
+      { id: 34, name: "Nahúm", ch: 3 }, { id: 35, name: "Habacuc", ch: 3 }, { id: 36, name: "Sofonías", ch: 3 },
+      { id: 37, name: "Hageo", ch: 2 }, { id: 38, name: "Zacarías", ch: 14 }, { id: 39, name: "Malaquías", ch: 4 },
+    ]},
+  { label: "Evangelios", color: "from-emerald-500/20 to-teal-500/10 border-emerald-400/20", text: "text-emerald-400",
+    books: [
+      { id: 40, name: "Mateo", ch: 28 }, { id: 41, name: "Marcos", ch: 16 }, { id: 42, name: "Lucas", ch: 24 },
+      { id: 43, name: "Juan", ch: 21 },
+    ]},
+  { label: "Historia de la Iglesia", color: "from-teal-500/20 to-cyan-500/10 border-teal-400/20", text: "text-teal-400",
+    books: [
+      { id: 44, name: "Hechos", ch: 28 },
+    ]},
+  { label: "Epístolas Paulinas", color: "from-indigo-500/20 to-blue-500/10 border-indigo-400/20", text: "text-indigo-400",
+    books: [
+      { id: 45, name: "Romanos", ch: 16 }, { id: 46, name: "1 Corintios", ch: 16 }, { id: 47, name: "2 Corintios", ch: 13 },
+      { id: 48, name: "Gálatas", ch: 6 }, { id: 49, name: "Efesios", ch: 6 }, { id: 50, name: "Filipenses", ch: 4 },
+      { id: 51, name: "Colosenses", ch: 4 }, { id: 52, name: "1 Tesalonicenses", ch: 5 }, { id: 53, name: "2 Tesalonicenses", ch: 3 },
+      { id: 54, name: "1 Timoteo", ch: 6 }, { id: 55, name: "2 Timoteo", ch: 4 }, { id: 56, name: "Tito", ch: 3 },
+      { id: 57, name: "Filemón", ch: 1 },
+    ]},
+  { label: "Epístolas Generales", color: "from-fuchsia-500/20 to-pink-500/10 border-fuchsia-400/20", text: "text-fuchsia-400",
+    books: [
+      { id: 58, name: "Hebreos", ch: 13 }, { id: 59, name: "Santiago", ch: 5 }, { id: 60, name: "1 Pedro", ch: 5 },
+      { id: 61, name: "2 Pedro", ch: 3 }, { id: 62, name: "1 Juan", ch: 5 }, { id: 63, name: "2 Juan", ch: 1 },
+      { id: 64, name: "3 Juan", ch: 1 }, { id: 65, name: "Judas", ch: 1 },
+    ]},
+  { label: "Profecía", color: "from-red-500/20 to-orange-500/10 border-red-400/20", text: "text-red-400",
+    books: [
+      { id: 66, name: "Apocalipsis", ch: 22 },
+    ]},
+];
+
 const TESTAMENT_BOOKS = {
-  old: [
-    { id: 1, name: "Gn", ch: 50 }, { id: 2, name: "Ex", ch: 40 }, { id: 3, name: "Lv", ch: 27 },
-    { id: 4, name: "Nm", ch: 36 }, { id: 5, name: "Dt", ch: 34 }, { id: 6, name: "Jos", ch: 24 },
-    { id: 7, name: "Jue", ch: 21 }, { id: 8, name: "Rt", ch: 4 }, { id: 9, name: "1S", ch: 31 },
-    { id: 10, name: "2S", ch: 24 }, { id: 11, name: "1R", ch: 22 }, { id: 12, name: "2R", ch: 25 },
-    { id: 13, name: "1Cr", ch: 29 }, { id: 14, name: "2Cr", ch: 36 }, { id: 15, name: "Esd", ch: 10 },
-    { id: 16, name: "Neh", ch: 13 }, { id: 17, name: "Est", ch: 10 }, { id: 18, name: "Job", ch: 42 },
-    { id: 19, name: "Sal", ch: 150 }, { id: 20, name: "Pr", ch: 31 }, { id: 21, name: "Ecl", ch: 12 },
-    { id: 22, name: "Cnt", ch: 8 }, { id: 23, name: "Is", ch: 66 }, { id: 24, name: "Jr", ch: 52 },
-    { id: 25, name: "Lm", ch: 5 }, { id: 26, name: "Ez", ch: 48 }, { id: 27, name: "Dn", ch: 12 },
-    { id: 28, name: "Os", ch: 14 }, { id: 29, name: "Jl", ch: 3 }, { id: 30, name: "Am", ch: 9 },
-    { id: 31, name: "Abd", ch: 1 }, { id: 32, name: "Jon", ch: 4 }, { id: 33, name: "Miq", ch: 7 },
-    { id: 34, name: "Nah", ch: 3 }, { id: 35, name: "Hab", ch: 3 }, { id: 36, name: "Sof", ch: 3 },
-    { id: 37, name: "Hag", ch: 2 }, { id: 38, name: "Zac", ch: 14 }, { id: 39, name: "Mal", ch: 4 },
-  ],
-  new: [
-    { id: 40, name: "Mt", ch: 28 }, { id: 41, name: "Mc", ch: 16 }, { id: 42, name: "Lc", ch: 24 },
-    { id: 43, name: "Jn", ch: 21 }, { id: 44, name: "Hch", ch: 28 }, { id: 45, name: "Ro", ch: 16 },
-    { id: 46, name: "1Co", ch: 16 }, { id: 47, name: "2Co", ch: 13 }, { id: 48, name: "Gl", ch: 6 },
-    { id: 49, name: "Ef", ch: 6 }, { id: 50, name: "Fil", ch: 4 }, { id: 51, name: "Col", ch: 4 },
-    { id: 52, name: "1Ts", ch: 5 }, { id: 53, name: "2Ts", ch: 3 }, { id: 54, name: "1Ti", ch: 6 },
-    { id: 55, name: "2Ti", ch: 4 }, { id: 56, name: "Tit", ch: 3 }, { id: 57, name: "Flm", ch: 1 },
-    { id: 58, name: "He", ch: 13 }, { id: 59, name: "Stg", ch: 5 }, { id: 60, name: "1P", ch: 5 },
-    { id: 61, name: "2P", ch: 3 }, { id: 62, name: "1Jn", ch: 5 }, { id: 63, name: "2Jn", ch: 1 },
-    { id: 64, name: "3Jn", ch: 1 }, { id: 65, name: "Jud", ch: 1 }, { id: 66, name: "Ap", ch: 22 },
-  ]
+  old: BOOK_SECTIONS.slice(0, 5).flatMap(s => s.books),
+  new: BOOK_SECTIONS.slice(5).flatMap(s => s.books),
 };
 
 export default function BibleReadingProgress({ isDark, bgCard }) {
@@ -119,29 +155,39 @@ export default function BibleReadingProgress({ isDark, bgCard }) {
             </div>
           ))}
 
-          {/* Book grid - mini heatmap */}
-          <div>
-            <p className={`font-sans text-[10px] font-bold uppercase tracking-wider mb-2 ${isDark ? 'text-white/30' : 'text-gray-400'}`}>Vista por libro</p>
-            <div className="flex flex-wrap gap-1">
-              {[...TESTAMENT_BOOKS.old, ...TESTAMENT_BOOKS.new].map(b => {
-                let bookRead = 0;
-                for (let c = 1; c <= b.ch; c++) { if (progress[`${b.id}-${c}`]) bookRead++; }
-                const bookPct = b.ch > 0 ? bookRead / b.ch : 0;
-                const bgOpacity = bookPct === 0 ? (isDark ? 'bg-white/5' : 'bg-gray-100') 
-                  : bookPct < 0.5 ? (isDark ? 'bg-emerald-500/20' : 'bg-emerald-100')
-                  : bookPct < 1 ? (isDark ? 'bg-emerald-500/40' : 'bg-emerald-200')
-                  : (isDark ? 'bg-emerald-500/70' : 'bg-emerald-400 text-white');
-                return (
-                  <div
-                    key={b.id}
-                    title={`${b.name}: ${bookRead}/${b.ch}`}
-                    className={`px-1.5 py-0.5 rounded font-sans text-[8px] font-bold ${bgOpacity} ${isDark ? 'text-white/60' : 'text-gray-600'} cursor-default`}
-                  >
-                    {b.name}
+          {/* Book grid by theological category */}
+          <div className="space-y-3">
+            {BOOK_SECTIONS.map(section => {
+              let secRead = 0, secTotal = 0;
+              section.books.forEach(b => { secTotal += b.ch; for (let c = 1; c <= b.ch; c++) { if (progress[`${b.id}-${c}`]) secRead++; } });
+              const secPct = secTotal > 0 ? Math.round((secRead / secTotal) * 100) : 0;
+              return (
+                <div key={section.label}>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className={`font-sans text-[10px] font-bold uppercase tracking-wider ${section.text}`}>{section.label}</span>
+                    <span className={`font-sans text-[9px] font-bold ${isDark ? 'text-white/25' : 'text-gray-400'}`}>{secPct}%</span>
                   </div>
-                );
-              })}
-            </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {section.books.map(b => {
+                      let bookRead = 0;
+                      for (let c = 1; c <= b.ch; c++) { if (progress[`${b.id}-${c}`]) bookRead++; }
+                      const bookPct = b.ch > 0 ? bookRead / b.ch : 0;
+                      return (
+                        <div
+                          key={b.id}
+                          title={`${b.name}: ${bookRead}/${b.ch}`}
+                          className={`px-2 py-1 rounded-lg font-sans text-[10px] font-bold cursor-default transition-all border bg-gradient-to-r ${section.color} ${
+                            bookPct >= 1 ? `${section.text} shadow-sm ring-1 ring-current/20` : bookPct > 0 ? `${section.text} opacity-70` : `${isDark ? 'text-white/35' : 'text-gray-500'} opacity-50`
+                          }`}
+                        >
+                          {b.name}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </motion.div>
       )}

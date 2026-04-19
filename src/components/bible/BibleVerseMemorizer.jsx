@@ -69,16 +69,28 @@ export default function BibleVerseMemorizer({ isDark, bgCard }) {
             <div className="px-6 pb-6 space-y-4">
               {/* Verse selector */}
               <div className="flex gap-1.5 overflow-x-auto pb-1">
-                {MEMORIZE_VERSES.map((v, i) => (
-                  <button key={v.ref} onClick={() => { setVerseIdx(i); reset(); }}
-                    className={`px-3 py-1.5 rounded-lg font-sans text-[9px] font-bold whitespace-nowrap transition-all border ${
-                      i === verseIdx
-                        ? 'bg-gradient-to-r from-fuchsia-500/20 to-pink-500/10 border-fuchsia-400/30 text-fuchsia-400'
-                        : isDark ? 'bg-white/5 border-white/8 text-white/40' : 'bg-gray-100 border-gray-200 text-gray-500'
-                    }`}>
-                    {v.ref}
-                  </button>
-                ))}
+                {(() => {
+                  const MEM_COLORS = [
+                    { bg: "from-fuchsia-500/20 to-pink-500/10", border: "border-fuchsia-400/30", text: "text-fuchsia-400" },
+                    { bg: "from-violet-500/20 to-purple-500/10", border: "border-violet-400/30", text: "text-violet-400" },
+                    { bg: "from-sky-500/20 to-blue-500/10", border: "border-sky-400/30", text: "text-sky-400" },
+                    { bg: "from-amber-500/20 to-yellow-500/10", border: "border-amber-400/30", text: "text-amber-400" },
+                    { bg: "from-emerald-500/20 to-teal-500/10", border: "border-emerald-400/30", text: "text-emerald-400" },
+                    { bg: "from-rose-500/20 to-pink-500/10", border: "border-rose-400/30", text: "text-rose-400" },
+                    { bg: "from-indigo-500/20 to-blue-500/10", border: "border-indigo-400/30", text: "text-indigo-400" },
+                  ];
+                  return MEMORIZE_VERSES.map((v, i) => {
+                    const mc = MEM_COLORS[i % MEM_COLORS.length];
+                    return (
+                      <button key={v.ref} onClick={() => { setVerseIdx(i); reset(); }}
+                        className={`px-3 py-1.5 rounded-lg font-sans text-[9px] font-bold whitespace-nowrap transition-all border bg-gradient-to-r ${mc.bg} ${mc.border} ${
+                          i === verseIdx ? `${mc.text} shadow-md ring-1 ring-current/20` : `${mc.text} opacity-50 hover:opacity-100`
+                        }`}>
+                        {v.ref}
+                      </button>
+                    );
+                  });
+                })()}
               </div>
 
               <p className="font-sans text-[10px] font-bold text-fuchsia-400 uppercase tracking-wider">{verse.ref}</p>

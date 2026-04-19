@@ -97,8 +97,8 @@ export default function BibleAudioPlayer({ bookName, chapter, verses, isDark }) 
       {!visible && (
         <button
           onClick={() => { setVisible(true); }}
-          className={`flex items-center gap-2 px-4 py-2 rounded-full border transition-all ${
-            isDark ? 'bg-white/5 border-white/10 text-white/50 hover:border-ndfm-gold/30 hover:text-ndfm-gold' : 'bg-gray-50 border-gray-200 text-gray-500 hover:border-amber-300'
+          className={`flex items-center gap-2 px-4 py-2 rounded-full border transition-all bg-gradient-to-r ${
+            isDark ? 'from-amber-500/15 to-orange-500/10 border-amber-400/30 text-amber-400 hover:from-amber-500/25' : 'from-amber-50 to-orange-50 border-amber-200 text-amber-600 hover:border-amber-300'
           }`}
         >
           <Volume2 size={14} />

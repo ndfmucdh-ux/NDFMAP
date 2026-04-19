@@ -75,10 +75,10 @@ export default function BibleBookmarkCategories({ savedVerses, isDark, bgCard, o
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-sans text-[10px] font-bold transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-sans text-[10px] font-bold transition-all border ${
                   activeCategory === cat.id
-                    ? 'bg-ndfm-gold text-ndfm-dark shadow-sm'
-                    : isDark ? 'bg-white/5 text-white/40 hover:bg-white/10' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                    ? `bg-gradient-to-r ${cat.id === 'all' ? 'from-ndfm-gold to-amber-500 text-ndfm-dark border-ndfm-gold/50 shadow-gold' : cat.id === 'promesas' ? 'from-amber-500/25 to-yellow-500/15 border-amber-400/40 text-amber-400' : cat.id === 'oracion' ? 'from-rose-500/25 to-pink-500/15 border-rose-400/40 text-rose-400' : cat.id === 'fortaleza' ? 'from-blue-500/25 to-indigo-500/15 border-blue-400/40 text-blue-400' : cat.id === 'fuego' ? 'from-orange-500/25 to-red-500/15 border-orange-400/40 text-orange-400' : 'from-emerald-500/25 to-teal-500/15 border-emerald-400/40 text-emerald-400'} shadow-md`
+                    : `${cat.color} opacity-50 hover:opacity-100 ${isDark ? 'bg-white/5 border-white/8' : 'bg-gray-100 border-gray-200'}`
                 }`}
               >
                 <Icon size={10} />

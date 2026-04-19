@@ -58,10 +58,10 @@ Responde SOLO en español.`,
     <div className="mb-6">
       <button
         onClick={generate}
-        className={`flex items-center gap-2 mx-auto px-5 py-2.5 rounded-full border transition-all ${
+        className={`flex items-center gap-2 mx-auto px-5 py-2.5 rounded-full border transition-all bg-gradient-to-r ${
           open
-            ? isDark ? 'bg-purple-500/15 border-purple-500/30 text-purple-300' : 'bg-purple-50 border-purple-200 text-purple-600'
-            : isDark ? 'bg-white/5 border-white/10 text-white/50 hover:border-purple-500/30 hover:text-purple-300' : 'bg-gray-50 border-gray-200 text-gray-500 hover:border-purple-200 hover:text-purple-500'
+            ? isDark ? 'from-purple-500/20 to-violet-500/10 border-purple-400/40 text-purple-300 shadow-md' : 'from-purple-50 to-violet-50 border-purple-200 text-purple-600'
+            : isDark ? 'from-purple-500/10 to-violet-500/5 border-purple-500/20 text-purple-400 hover:from-purple-500/20 hover:border-purple-400/40' : 'from-purple-50 to-violet-50 border-purple-200 text-purple-500 hover:shadow-md'
         }`}
       >
         <Sparkles size={14} />

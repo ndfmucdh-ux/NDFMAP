@@ -8,7 +8,7 @@ import ReadingControls from "../components/bible/ReadingControls";
 import VerseOfTheDay from "../components/bible/VerseOfTheDay";
 import PersonalReadingPlan from "../components/bible/PersonalReadingPlan";
 import VersionCompare from "../components/bible/VersionCompare";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+// Select removed — version selector now uses custom buttons
 import { useNavigate } from "react-router-dom";
 import EditableHeader from "../components/EditableHeader";
 import { base44 } from "@/api/base44Client";
@@ -41,6 +41,8 @@ import BibleMapExplorer from "../components/bible/BibleMapExplorer";
 import BibleSocialStudy from "../components/bible/BibleSocialStudy";
 import BibleQuiz from "../components/bible/BibleQuiz";
 import BibleVerseMemorizer from "../components/bible/BibleVerseMemorizer";
+import BibleImmersiveMode from "../components/bible/BibleImmersiveMode";
+import PrayerJournal from "../components/bible/PrayerJournal";
 
 const VERSIONS = [
   { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
@@ -397,7 +399,7 @@ export default function BibliaPage() {
           
           {/* Left Sidebar - Controls */}
           <div className="lg:col-span-3 space-y-6">
-            <div className={`flex gap-1 p-1.5 rounded-2xl ${isDark ? 'bg-gradient-to-r from-[#1E1920] to-[#1C1916] border border-white/8' : 'bg-gray-100 border border-gray-200'}`}>
+            <div className={`flex gap-1 p-1.5 rounded-2xl relative z-20 ${isDark ? 'bg-gradient-to-r from-[#1E1920] to-[#1C1916] border border-white/8' : 'bg-gray-100 border border-gray-200'}`}>
               <button onClick={() => setActiveSidebarTab("read")} className={`flex-1 py-2.5 font-sans font-bold text-[12px] rounded-xl transition-all ${activeSidebarTab === "read" ? "bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark shadow-gold" : isDark ? "text-white/50 hover:text-ndfm-gold hover:bg-white/5" : "text-gray-500 hover:text-ndfm-gold hover:bg-white"}`}>Lectura</button>
               <button onClick={() => setActiveSidebarTab("saved")} className={`flex-1 py-2.5 font-sans font-bold text-[12px] rounded-xl transition-all ${activeSidebarTab === "saved" ? "bg-gradient-to-r from-violet-500 to-purple-500 text-white shadow-lg" : isDark ? "text-white/50 hover:text-violet-400 hover:bg-white/5" : "text-gray-500 hover:text-violet-500 hover:bg-white"}`}>Guardados</button>
               <button onClick={() => setActiveSidebarTab("notes")} className={`flex-1 py-2.5 font-sans font-bold text-[12px] rounded-xl transition-all ${activeSidebarTab === "notes" ? "bg-gradient-to-r from-sky-500 to-blue-500 text-white shadow-lg" : isDark ? "text-white/50 hover:text-sky-400 hover:bg-white/5" : "text-gray-500 hover:text-sky-500 hover:bg-white"}`}>Notas</button>
@@ -431,20 +433,37 @@ export default function BibliaPage() {
                 {/* Version Selector */}
                 <div className={`rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border transition-colors ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-sky-500/15 shadow-[0_0_20px_rgba(14,165,233,0.05)]' : 'bg-white border-[#E0D6C2]/30'}`}>
                   <label className="font-sans text-[11px] font-bold text-[#A6801C] uppercase tracking-wider mb-3 block">Traducción</label>
-                  <Select value={version} onValueChange={(val) => { setVersion(val); setVerses([]); }}>
-                    <SelectTrigger className={`w-full ${bgInput} font-serif font-bold text-[14px] px-4 py-6 rounded-xl border-none shadow-none`}>
-                      <SelectValue placeholder="Traducción" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-[#211F1A] border border-[#D1AB5C]/30 text-white z-[300]">
-                      {VERSIONS.map(v => (
-                        <SelectItem key={v.id} value={v.id} className="text-white hover:bg-white/10 focus:bg-white/10 focus:text-ndfm-gold">{v.name}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <div className="flex flex-wrap gap-1.5">
+                    {(() => {
+                      const VER_COLORS = [
+                        { bg: "from-ndfm-gold/20 to-amber-500/10", border: "border-ndfm-gold/30", text: "text-ndfm-gold" },
+                        { bg: "from-sky-500/20 to-blue-500/10", border: "border-sky-400/30", text: "text-sky-400" },
+                        { bg: "from-violet-500/20 to-purple-500/10", border: "border-violet-400/30", text: "text-violet-400" },
+                        { bg: "from-emerald-500/20 to-teal-500/10", border: "border-emerald-400/30", text: "text-emerald-400" },
+                        { bg: "from-rose-500/20 to-pink-500/10", border: "border-rose-400/30", text: "text-rose-400" },
+                        { bg: "from-amber-500/20 to-yellow-500/10", border: "border-amber-400/30", text: "text-amber-400" },
+                        { bg: "from-indigo-500/20 to-blue-500/10", border: "border-indigo-400/30", text: "text-indigo-400" },
+                        { bg: "from-teal-500/20 to-cyan-500/10", border: "border-teal-400/30", text: "text-teal-400" },
+                        { bg: "from-fuchsia-500/20 to-pink-500/10", border: "border-fuchsia-400/30", text: "text-fuchsia-400" },
+                        { bg: "from-orange-500/20 to-red-500/10", border: "border-orange-400/30", text: "text-orange-400" },
+                      ];
+                      return VERSIONS.map((v, i) => {
+                        const vc = VER_COLORS[i % VER_COLORS.length];
+                        return (
+                          <button key={v.id} onClick={() => { setVersion(v.id); setVerses([]); }}
+                            className={`px-3 py-2 rounded-xl font-sans text-[10px] font-bold transition-all border bg-gradient-to-r ${vc.bg} ${vc.border} ${
+                              version === v.id ? `${vc.text} shadow-md ring-1 ring-current/20` : `${vc.text} opacity-50 hover:opacity-100`
+                            }`}>
+                            {v.id}
+                          </button>
+                        );
+                      });
+                    })()}
+                  </div>
                 </div>
 
                 {/* Navigation (Book/Chapter/Verse) */}
-                <div className={`rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border transition-colors ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-violet-500/15 shadow-[0_0_20px_rgba(139,92,246,0.06)]' : 'bg-white border-violet-200/40 shadow-lg'}`}>
+                <div className={`rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border transition-colors relative z-10 ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-violet-500/15 shadow-[0_0_20px_rgba(139,92,246,0.06)]' : 'bg-white border-violet-200/40 shadow-lg'}`}>
                   <label className="font-sans text-[11px] font-bold text-violet-400 uppercase tracking-wider mb-3 block">Navegación</label>
                   
                   <button 
@@ -489,15 +508,18 @@ export default function BibliaPage() {
                     {showChapters && (
                       <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden mb-4">
                         <div className="grid grid-cols-6 md:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[180px] overflow-y-auto pr-2 custom-scrollbar">
-                          {Array.from({ length: book.chapters }).map((_, i) => (
-                            <button 
-                              key={i} 
-                              onClick={() => { setChapter(i + 1); setShowChapters(false); setVerses([]); }}
-                              className={`aspect-square flex items-center justify-center rounded-md font-sans font-bold text-[13px] transition-colors border ${chapter === i + 1 ? 'bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark shadow-md border-ndfm-gold/50' : isDark ? 'bg-gradient-to-br from-amber-500/8 to-transparent border-amber-500/10 hover:border-amber-400/30 text-white/80' : 'bg-gradient-to-br from-amber-500/10 to-transparent border-amber-200/30 text-[#4A4641]'}`}
-                            >
-                              {i + 1}
-                            </button>
-                          ))}
+                          {(() => {
+                            const CH_COLORS = ["from-violet-500/10 border-violet-500/15", "from-sky-500/10 border-sky-500/15", "from-amber-500/10 border-amber-500/15", "from-emerald-500/10 border-emerald-500/15", "from-rose-500/10 border-rose-500/15", "from-indigo-500/10 border-indigo-500/15"];
+                            return Array.from({ length: book.chapters }).map((_, i) => {
+                              const cc = CH_COLORS[i % CH_COLORS.length];
+                              return (
+                                <button key={i} onClick={() => { setChapter(i + 1); setShowChapters(false); setVerses([]); }}
+                                  className={`aspect-square flex items-center justify-center rounded-md font-sans font-bold text-[13px] transition-colors border ${chapter === i + 1 ? 'bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark shadow-md border-ndfm-gold/50' : isDark ? `bg-gradient-to-br ${cc} to-transparent hover:border-amber-400/30 text-white/80` : `bg-gradient-to-br ${cc} to-transparent text-[#4A4641]`}`}>
+                                  {i + 1}
+                                </button>
+                              );
+                            });
+                          })()}
                         </div>
                       </motion.div>
                     )}
@@ -516,15 +538,18 @@ export default function BibliaPage() {
                     {showVersesSelector && !loading && verses.length > 0 && (
                       <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden mt-3">
                         <div className="grid grid-cols-6 md:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[180px] overflow-y-auto pr-2 custom-scrollbar">
-                          {verses.map(v => (
-                            <button 
-                              key={v.verse} 
-                              onClick={() => scrollToVerse(v.verse)}
-                              className={`aspect-square flex items-center justify-center rounded-md font-sans font-bold text-[13px] transition-colors border ${isDark ? 'bg-gradient-to-br from-sky-500/8 to-transparent border-sky-500/10 hover:bg-sky-500 hover:text-white text-white/80' : 'bg-gradient-to-br from-sky-500/10 to-transparent border-sky-200/30 hover:bg-sky-500 hover:text-white text-[#4A4641]'}`}
-                            >
-                              {v.verse}
-                            </button>
-                          ))}
+                          {(() => {
+                            const VS_COLORS = ["from-sky-500/10 border-sky-500/15", "from-teal-500/10 border-teal-500/15", "from-cyan-500/10 border-cyan-500/15", "from-blue-500/10 border-blue-500/15", "from-indigo-500/10 border-indigo-500/15"];
+                            return verses.map((v, vi) => {
+                              const vc = VS_COLORS[vi % VS_COLORS.length];
+                              return (
+                                <button key={v.verse} onClick={() => scrollToVerse(v.verse)}
+                                  className={`aspect-square flex items-center justify-center rounded-md font-sans font-bold text-[13px] transition-colors border ${isDark ? `bg-gradient-to-br ${vc} to-transparent hover:bg-sky-500 hover:text-white text-white/80` : `bg-gradient-to-br ${vc} to-transparent hover:bg-sky-500 hover:text-white text-[#4A4641]`}`}>
+                                  {v.verse}
+                                </button>
+                              );
+                            });
+                          })()}
                         </div>
                       </motion.div>
                     )}
@@ -653,11 +678,12 @@ export default function BibliaPage() {
                 <div className="w-16 h-1 bg-[#D1AB5C] mx-auto rounded-full" />
               </div>
 
-              {/* Audio Player + AI Chapter Summary */}
+              {/* Audio Player + AI Chapter Summary + Immersive Mode */}
               {!loading && verses.length > 0 && (
                 <div className="flex flex-col items-center gap-3 mb-6">
                   <div className="flex gap-3 flex-wrap justify-center">
                     <BibleAudioPlayer bookName={book.name} chapter={chapter} verses={verses} isDark={isDark} />
+                    <BibleImmersiveMode verses={verses} bookName={book.name} chapter={chapter} totalChapters={book.chapters} onChapterChange={(ch) => { setChapter(ch); setVerses([]); }} isDark={isDark} />
                   </div>
                   <BibleChapterSummary bookName={book.name} chapter={chapter} verses={verses} isDark={isDark} />
                 </div>
@@ -839,6 +865,9 @@ export default function BibliaPage() {
 
               {/* Verse Memorizer — Step 10 */}
               <BibleVerseMemorizer isDark={isDark} bgCard={bgCard} />
+
+              {/* Prayer Journal — Step 11 */}
+              <PrayerJournal isDark={isDark} bgCard={bgCard} />
 
               {/* Social Bible Study */}
               <BibleSocialStudy bookName={book.name} chapter={chapter} isDark={isDark} bgCard={bgCard} />
