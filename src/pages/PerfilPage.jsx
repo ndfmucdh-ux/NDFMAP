@@ -4,7 +4,7 @@ import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
-import { User, Mail, LogOut, Award, Star, Zap, BellRing, Settings, Shield, Camera, Edit2, Users, Plus, X, AlertTriangle, Bookmark, BookOpen, MapPin, Calendar as CalendarIcon, MessageSquare, Trash2, Download, Trophy } from "lucide-react";
+import { User, Mail, LogOut, Award, Star, Zap, Camera, Edit2, Users, Plus, X, Bookmark, BookOpen, MapPin, Calendar as CalendarIcon, Trash2, Download, Trophy } from "lucide-react";
 import UserBadgesDisplay from "../components/UserBadgesDisplay";
 import GrowthRanking from "../components/GrowthRanking";
 import LeaderboardSection from "../components/LeaderboardSection";
@@ -31,6 +31,10 @@ import GamifiedStatsGrid from "../components/profile/GamifiedStatsGrid";
 import XpLevelBar from "../components/profile/XpLevelBar";
 import BiblicalAchievements from "../components/profile/BiblicalAchievements";
 import CelestialRewards from "../components/profile/CelestialRewards";
+import DailyMissionsCard from "../components/profile/DailyMissionsCard";
+import ActivityTimeline from "../components/profile/ActivityTimeline";
+import StreakFlameWidget from "../components/profile/StreakFlameWidget";
+import LeaderCommandPanel from "../components/profile/LeaderCommandPanel";
 import { motion } from "framer-motion";
 
 export default function PerfilPage() {
@@ -273,6 +277,9 @@ export default function PerfilPage() {
                 </div>
               </div>
 
+              {/* Streak Flame — visual streak tracker */}
+              <StreakFlameWidget streak={user?.streak || 0} />
+
               {/* Family */}
               <div className="bg-[#1E1B17] border border-white/[0.06] rounded-[1.5rem] p-5">
                 <div className="flex items-center justify-between mb-4">
@@ -304,24 +311,11 @@ export default function PerfilPage() {
             {/* Right Side (Dashboard) */}
             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.1 }} className="lg:col-span-8 space-y-6 lg:space-y-8 min-w-0 overflow-hidden">
               
-              {/* Leader / Admin Panel */}
-              {isLeader && (
-                <div className="bg-gradient-to-r from-ndfm-gold/15 to-[#1E1B17] border border-ndfm-gold/20 rounded-[1.5rem] p-5 lg:p-7 flex flex-col md:flex-row items-center gap-4 lg:gap-6 shadow-xl">
-                  <Shield size={40} className="text-ndfm-gold shrink-0" />
-                  <div className="flex-1 text-center md:text-left">
-                    <h3 className="font-serif font-bold text-white text-[20px] mb-1">Panel de Liderazgo</h3>
-                    <p className="font-sans text-[13px] text-white/70 mb-4">Administra tu ministerio, revisa reportes y aprueba voluntarios.</p>
-                    <div className="flex flex-wrap gap-3 justify-center md:justify-start">
-                      {isAdmin && <button onClick={() => navigate("/admin/centro")} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-ndfm-gold-light">Centro de Comando</button>}
-                      {isAdmin && <button onClick={() => navigate("/admin/reportes")} className="bg-white/10 border border-white/20 text-white font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-white/20">Métricas Globales</button>}
-                      {['group_leader', 'casa_vida_leader'].includes(user?.role) && <button onClick={() => navigate("/admin/centro")} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-ndfm-gold-light">Mi Panel</button>}
-                      {user?.role === 'mentor' && <button onClick={() => navigate("/ministerio-mentores")} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-ndfm-gold-light">Mentoría</button>}
-                      {user?.role === 'pastoral_care' && <button onClick={() => navigate("/admin/centro?tab=pastoral")} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-ndfm-gold-light">Pastoral</button>}
-                      <button onClick={() => navigate("/panel-voluntarios")} className="bg-white/10 border border-white/20 text-white font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-white/20">Gestionar Voluntarios</button>
-                    </div>
-                  </div>
-                </div>
-              )}
+              {/* Leader Command Center — Gaming Style */}
+              {isLeader && <LeaderCommandPanel user={user} />}
+
+              {/* Daily Missions — Quest System */}
+              <DailyMissionsCard />
 
               {/* Gamified Stats Dashboard — Gaming Lobby Style */}
               <div className="bg-[#1E1B17] border border-white/[0.06] rounded-[1.5rem] p-5 lg:p-6">
@@ -336,6 +330,9 @@ export default function PerfilPage() {
 
               {/* Celestial Rewards */}
               <CelestialRewards user={user} />
+
+              {/* Activity Timeline — Personal History */}
+              <ActivityTimeline />
 
               {/* Squad Panel */}
               <SquadPanel />
@@ -416,16 +413,21 @@ export default function PerfilPage() {
 
               {/* Note: Badges now shown via BiblicalAchievements above */}
 
-              {/* Growth Ranking */}
-              <div className="bg-[#1E1B17] border border-white/[0.06] rounded-[1.5rem] p-5">
-                <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2 text-white">
-                  <Trophy size={18} className="text-ndfm-gold" /> Ranking de Crecimiento
-                </h3>
-                <GrowthRanking compact />
+              {/* Growth Ranking + Leaderboard — combined gaming style */}
+              <div className="bg-gradient-to-br from-[#1A1520] to-[#171411] border border-white/[0.08] rounded-[2rem] overflow-hidden shadow-2xl">
+                <div className="px-5 pt-5 pb-3 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500/30 to-rose-500/20 flex items-center justify-center">
+                    <Trophy size={18} className="text-amber-400" />
+                  </div>
+                  <div>
+                    <h3 className="font-sans font-black text-white text-[15px]">Leaderboard</h3>
+                    <p className="font-sans text-[9px] text-white/30">Ranking de crecimiento espiritual</p>
+                  </div>
+                </div>
+                <div className="px-5 pb-5">
+                  <GrowthRanking compact />
+                </div>
               </div>
-
-              {/* Avances del Reino (Leaderboard) */}
-              <LeaderboardSection embedded title="Avances del Reino" />
 
               {/* Conexión por Intereses */}
               <div className="bg-gradient-to-r from-ndfm-gold/10 to-[#1E1B17] border border-ndfm-gold/15 rounded-[1.5rem] p-6">
