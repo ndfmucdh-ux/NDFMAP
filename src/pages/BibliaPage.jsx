@@ -20,6 +20,9 @@ import InsightTriggerButton from "../components/insights/InsightTriggerButton";
 import BibleHeroVerse from "../components/bible/BibleHeroVerse";
 import BibleReadingStreak from "../components/bible/BibleReadingStreak";
 import BibleLifeTopics from "../components/bible/BibleLifeTopics";
+import BibleGuidedPrayer from "../components/bible/BibleGuidedPrayer";
+import BibleDailyChallenges from "../components/bible/BibleDailyChallenges";
+import BibleFloatingCTA from "../components/bible/BibleFloatingCTA";
 
 const VERSIONS = [
   { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
@@ -524,6 +527,12 @@ export default function BibliaPage() {
               </>
             )}
 
+            {/* Daily Challenges */}
+            <BibleDailyChallenges isDark={isDark} bgCard={bgCard} />
+
+            {/* Guided Prayer */}
+            <BibleGuidedPrayer isDark={isDark} bgCard={bgCard} />
+
             {/* Offline Download */}
             <OfflineDownload version={version} isDark={isDark} bgCard={bgCard} />
 
@@ -813,6 +822,10 @@ export default function BibliaPage() {
         </div>
       )}
       
+      <BibleFloatingCTA onClick={() => {
+        const el = document.getElementById("bible-reading-area");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }} />
       <InsightTriggerButton contextType="bible_reading" contextData={`${book.name} ${chapter}`} />
       <Footer />
     </div>
