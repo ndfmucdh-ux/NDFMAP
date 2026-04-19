@@ -17,7 +17,7 @@ import UcdhCampusSection from "../components/ucdh/UcdhCampusSection";
 import UcdhContactSection from "../components/ucdh/UcdhContactSection";
 import AdminHeroEditor from "../components/admin/AdminHeroEditor";
 
-const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/e0caf3578_Us45.png";
+const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png";
 
 
 const FOUNDERS = [
@@ -70,7 +70,7 @@ export default function RedUCDH() {
   }, []);
 
   const heroImage = heroData?.image_url || HEADER_IMAGE;
-  const heroTag = heroData?.tag || "RED APOSTÓLICA INTERNACIONAL";
+  const heroTag = heroData?.tag || "RED APOSTÓLICA UCDH";
   const heroTitle = heroData?.title || "Una Casa de Hijos";
   const heroSubtitle = heroData?.subtitle || "UCDH — Formando líderes con pasión por el Espíritu Santo, el Diseño de Hijos del Padre y una vida de experiencias sobrenaturales.";
 
@@ -117,7 +117,7 @@ export default function RedUCDH() {
         <AdminHeroEditor
           pageId={PAGE_ID}
           current={heroData}
-          defaults={{ image_url: HEADER_IMAGE, tag: "RED APOSTÓLICA INTERNACIONAL", title: "Una Casa de Hijos", subtitle: "UCDH — Formando líderes con pasión por el Espíritu Santo, el Diseño de Hijos del Padre y una vida de experiencias sobrenaturales." }}
+          defaults={{ image_url: HEADER_IMAGE, tag: "RED APOSTÓLICA UCDH", title: "Una Casa de Hijos", subtitle: "UCDH — Formando líderes con pasión por el Espíritu Santo, el Diseño de Hijos del Padre y una vida de experiencias sobrenaturales." }}
           onSave={(updated) => { setHeroData(updated); setEditingHero(false); }}
           onClose={() => setEditingHero(false)}
         />
