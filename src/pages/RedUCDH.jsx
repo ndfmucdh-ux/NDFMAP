@@ -1,8 +1,13 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
+import EditableHeader from "../components/EditableHeader";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/lib/AuthContext";
+import { Edit2 } from "lucide-react";
+import { useState, useEffect } from "react";
+import { base44 } from "@/api/base44Client";
 import UcdhLeaderCard from "../components/ucdh/UcdhLeaderCard";
 import UcdhMissionSection from "../components/ucdh/UcdhMissionSection";
 import UcdhPillarsSection from "../components/ucdh/UcdhPillarsSection";
@@ -10,6 +15,7 @@ import UcdhStatsBar from "../components/ucdh/UcdhStatsBar";
 import UcdhUniversitySection from "../components/ucdh/UcdhUniversitySection";
 import UcdhCampusSection from "../components/ucdh/UcdhCampusSection";
 import UcdhContactSection from "../components/ucdh/UcdhContactSection";
+import AdminHeroEditor from "../components/admin/AdminHeroEditor";
 
 const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d58ec4a3c_Remove_all_words_202604181901.jpg";
 
@@ -50,6 +56,23 @@ const MICHIGAN_LEADERS = [
 
 export default function RedUCDH() {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const isAdmin = user?.role === "admin";
+  const [heroData, setHeroData] = useState(null);
+  const [editingHero, setEditingHero] = useState(false);
+
+  const PAGE_ID = "red-ucdh";
+
+  useEffect(() => {
+    base44.entities.PageSetting.filter({ page_id: PAGE_ID }).then(res => {
+      if (res.length > 0) setHeroData(res[0]);
+    }).catch(() => {});
+  }, []);
+
+  const heroImage = heroData?.image_url || HEADER_IMAGE;
+  const heroTag = heroData?.tag || "RED APOSTÓLICA INTERNACIONAL";
+  const heroTitle = heroData?.title || "Una Casa de Hijos";
+  const heroSubtitle = heroData?.subtitle || "UCDH — Formando líderes con pasión por el Espíritu Santo, el Diseño de Paternidad y una vida de experiencias sobrenaturales.";
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
@@ -58,33 +81,46 @@ export default function RedUCDH() {
       {/* ═══ HERO ═══ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-top sm:object-[center_35%]" />
+          <img src={heroImage} alt="" className="w-full h-full object-cover object-top sm:object-[center_35%]" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/80 via-[#0A0806]/50 to-ndfm-dark" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(209,171,92,0.06),transparent_70%)]" />
         </div>
 
-        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 px-4 sm:px-6 text-center min-h-[75vh] sm:min-h-0 flex flex-col justify-end sm:block">
+        {isAdmin && (
+          <button onClick={() => setEditingHero(true)} className="absolute top-20 sm:top-24 right-4 z-30 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full text-white font-sans text-[12px] font-bold flex items-center gap-2 transition-colors">
+            <Edit2 size={14} /> Editar
+          </button>
+        )}
+
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 px-4 sm:px-6 text-center min-h-[100dvh] sm:min-h-0 flex flex-col justify-end sm:block">
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton />
           </div>
 
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
             <span className="inline-flex items-center gap-2 bg-ndfm-gold/15 border border-ndfm-gold/25 text-ndfm-gold font-sans text-[10px] font-black tracking-[4px] uppercase px-6 py-2 rounded-full mb-5 backdrop-blur shadow-lg">
-              RED APOSTÓLICA INTERNACIONAL
+              {heroTag}
             </span>
             <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(30px,7vw,68px)", lineHeight: 1 }}>
-              Una Casa <span className="text-ndfm-gold">de Hijos</span>
+              {heroTitle.includes("de Hijos") ? <>Una Casa <span className="text-ndfm-gold">de Hijos</span></> : heroTitle}
             </h1>
             <div className="w-20 h-1 bg-gradient-to-r from-transparent via-ndfm-gold to-transparent mx-auto rounded-full mb-6" />
             <p className="font-serif text-white/55 text-[15px] md:text-[19px] leading-relaxed max-w-[700px] mx-auto">
-              UCDH — Formando líderes con pasión por el Espíritu Santo, el Diseño de Paternidad
-              y una vida de experiencias sobrenaturales.
+              {heroSubtitle}
             </p>
           </motion.div>
-
-
         </div>
       </section>
+
+      {editingHero && (
+        <AdminHeroEditor
+          pageId={PAGE_ID}
+          current={heroData}
+          defaults={{ image_url: HEADER_IMAGE, tag: "RED APOSTÓLICA INTERNACIONAL", title: "Una Casa de Hijos", subtitle: "UCDH — Formando líderes con pasión por el Espíritu Santo, el Diseño de Paternidad y una vida de experiencias sobrenaturales." }}
+          onSave={(updated) => { setHeroData(updated); setEditingHero(false); }}
+          onClose={() => setEditingHero(false)}
+        />
+      )}
 
       {/* ═══ STATS ═══ */}
       <UcdhStatsBar />

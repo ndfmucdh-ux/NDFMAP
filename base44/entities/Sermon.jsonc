@@ -50,6 +50,10 @@
       "type": "string",
       "title": "Resumen IA (formato devocional)"
     },
+    "pdf_url": {
+      "type": "string",
+      "title": "PDF del Serm\u00f3n"
+    },
     "featured": {
       "type": "boolean",
       "title": "Destacado",

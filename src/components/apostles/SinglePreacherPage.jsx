@@ -1,15 +1,16 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
-import { Play, Clock, Plus, X, Search, Upload, Headphones } from "lucide-react";
+import { Play, Clock, Plus, X, Search, Upload, Headphones, Edit2, FileText } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import Nav from "../Nav";
 import Footer from "../Footer";
 import BackButton from "../BackButton";
-import SermonSummaryCard from "../sermon/SermonSummaryCard";
+import SermonPdfSummaryCard from "../sermon/SermonPdfSummaryCard";
 import PodcastLinks from "../sermon/PodcastLinks";
 import AiImageGenerator from "../AiImageGenerator";
 import MiniCalendarPicker from "../MiniCalendarPicker";
+import AdminHeroEditor from "../admin/AdminHeroEditor";
 
 export default function SinglePreacherPage({
   name,
@@ -27,10 +28,25 @@ export default function SinglePreacherPage({
   const [showForm, setShowForm] = useState(false);
   const [saving, setSaving] = useState(false);
   const [bioExpanded, setBioExpanded] = useState(false);
+  const [heroData, setHeroData] = useState(null);
+  const [editingHero, setEditingHero] = useState(false);
+  const pageId = `preacher-${name.replace(/\s+/g, '-').toLowerCase()}`;
+
+  useEffect(() => {
+    base44.entities.PageSetting.filter({ page_id: pageId }).then(res => {
+      if (res.length > 0) setHeroData(res[0]);
+    }).catch(() => {});
+  }, [pageId]);
+
+  const heroImg = heroData?.image_url || headerImage;
+  const heroTag = heroData?.tag || role;
+  const heroTitle = heroData?.title || name;
+  const heroSub = heroData?.subtitle || "Nación de Fe Michigan — UCDH Casa Apostólica de Avivamiento";
+
   const [formData, setFormData] = useState({
     title: "", speaker: name, series: "", date: "", duration: "",
     category: "General", thumbnail: "", video_url: "", audio_url: "",
-    apple_podcast_url: "", spotify_url: "", featured: false,
+    apple_podcast_url: "", spotify_url: "", pdf_url: "", featured: false,
   });
 
   const load = () => {
@@ -53,7 +69,7 @@ export default function SinglePreacherPage({
     setSaving(true);
     await base44.entities.Sermon.create(formData);
     setShowForm(false);
-    setFormData({ ...formData, title: "", series: "", date: "", duration: "", thumbnail: "", video_url: "", audio_url: "", apple_podcast_url: "", spotify_url: "" });
+    setFormData({ ...formData, title: "", series: "", date: "", duration: "", thumbnail: "", video_url: "", audio_url: "", apple_podcast_url: "", spotify_url: "", pdf_url: "" });
     load();
     setSaving(false);
   };
@@ -65,28 +81,45 @@ export default function SinglePreacherPage({
       {/* ═══ HERO ═══ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={headerImage} alt="" className="w-full h-full object-cover object-[center_15%] sm:object-center" />
+          <img src={heroImg} alt="" className="w-full h-full object-cover object-[center_15%] sm:object-center" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/60 via-[#0A0806]/40 to-ndfm-dark" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/70 to-transparent" />
         </div>
-        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-12 sm:pb-14 lg:pb-20 px-4 sm:px-6 text-center min-h-[65vh] sm:min-h-0 flex flex-col justify-end sm:block">
+
+        {isAdmin && (
+          <button onClick={() => setEditingHero(true)} className="absolute top-20 sm:top-24 right-4 z-30 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full text-white font-sans text-[12px] font-bold flex items-center gap-2 transition-colors">
+            <Edit2 size={14} /> Editar
+          </button>
+        )}
+
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-12 sm:pb-14 lg:pb-20 px-4 sm:px-6 text-center min-h-[100dvh] sm:min-h-0 flex flex-col justify-end sm:block">
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton fallback="/predicadores" />
           </div>
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <span className="inline-flex items-center gap-2 bg-ndfm-gold/15 border border-ndfm-gold/25 text-ndfm-gold font-sans text-[10px] font-black tracking-[4px] uppercase px-6 py-2 rounded-full mb-5 backdrop-blur">
-              {role}
+              {heroTag}
             </span>
             <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(30px,7vw,64px)", lineHeight: 1.05 }}>
-              {name}
+              {heroTitle}
             </h1>
             <div className="w-16 h-1 bg-ndfm-gold mx-auto rounded-full mb-5" />
             <p className="font-serif text-white/55 text-[15px] md:text-[18px] leading-relaxed max-w-[600px] mx-auto">
-              Nación de Fe Michigan — UCDH Casa Apostólica de Avivamiento
+              {heroSub}
             </p>
           </motion.div>
         </div>
       </section>
+
+      {editingHero && (
+        <AdminHeroEditor
+          pageId={pageId}
+          current={heroData}
+          defaults={{ image_url: headerImage, tag: role, title: name, subtitle: "Nación de Fe Michigan — UCDH Casa Apostólica de Avivamiento" }}
+          onSave={(updated) => { setHeroData(updated); setEditingHero(false); }}
+          onClose={() => setEditingHero(false)}
+        />
+      )}
 
       {/* ═══ PROFILE CARD — full width, bigger ═══ */}
       <section className="py-16 px-4 md:px-6 bg-ndfm-deeper">
@@ -177,7 +210,7 @@ export default function SinglePreacherPage({
                       <PodcastLinks applePodcastUrl={s.apple_podcast_url} spotifyUrl={s.spotify_url} className="mt-2" />
                     </div>
                   </a>
-                  <SermonSummaryCard sermon={s} isAdmin={isAdmin} onSummaryGenerated={summary => setSermons(prev => prev.map(x => x.id === s.id ? { ...x, ai_summary: summary } : x))} />
+                  <SermonPdfSummaryCard sermon={s} isAdmin={isAdmin} onUpdated={updated => setSermons(prev => prev.map(x => x.id === s.id ? updated : x))} />
                 </div>
               ))}
             </div>
@@ -216,6 +249,17 @@ export default function SinglePreacherPage({
                   }} />
                 </label>
                 <AiImageGenerator onImageGenerated={url => setFormData(f => ({ ...f, thumbnail: url }))} contextHint="sermon thumbnail" />
+              </div>
+              <div>
+                <label className="flex items-center justify-center gap-2 w-full bg-amber-500/10 border border-amber-500/20 rounded-xl py-3 cursor-pointer hover:bg-amber-500/15 transition-colors">
+                  <FileText size={14} className="text-amber-400" /> <span className="font-sans text-[12px] font-bold text-amber-300">Subir PDF del Sermón</span>
+                  <input type="file" className="hidden" accept=".pdf" onChange={async e => {
+                    const file = e.target.files[0]; if (!file) return; setSaving(true);
+                    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+                    setFormData(f => ({ ...f, pdf_url: file_url })); setSaving(false);
+                  }} />
+                </label>
+                {formData.pdf_url && <p className="font-sans text-[11px] text-amber-400 mt-1">✓ PDF cargado</p>}
               </div>
               {formData.thumbnail && <img src={formData.thumbnail} className="h-20 rounded-lg object-cover" />}
               <button onClick={handleSave} disabled={saving || !formData.title} className="w-full py-3 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 transition-all">

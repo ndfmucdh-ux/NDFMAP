@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
-import { Play, Clock, Plus, X, Search, Wand2, Loader2, Upload, Headphones, Link as LinkIcon } from "lucide-react";
-import SermonSummaryCard from "../sermon/SermonSummaryCard";
+import { Play, Clock, Plus, X, Search, Wand2, Loader2, Upload, Headphones, FileText } from "lucide-react";
+import SermonPdfSummaryCard from "../sermon/SermonPdfSummaryCard";
 import PodcastLinks from "../sermon/PodcastLinks";
 import AiImageGenerator from "../AiImageGenerator";
 import MiniCalendarPicker from "../MiniCalendarPicker";
@@ -17,7 +17,7 @@ export default function ApostlesSermonSection() {
   const [formData, setFormData] = useState({
     title: "", speaker: "", series: "", date: "", duration: "",
     category: "Paternidad", thumbnail: "", video_url: "", audio_url: "",
-    apple_podcast_url: "", spotify_url: "", featured: false
+    apple_podcast_url: "", spotify_url: "", pdf_url: "", featured: false
   });
 
   const FOUNDERS = ["Rafael Mojica", "Claribel Mojica"];
@@ -42,7 +42,7 @@ export default function ApostlesSermonSection() {
     setSaving(true);
     await base44.entities.Sermon.create(formData);
     setShowForm(false);
-    setFormData({ title: "", speaker: "", series: "", date: "", duration: "", category: "Paternidad", thumbnail: "", video_url: "", audio_url: "", apple_podcast_url: "", spotify_url: "", featured: false });
+    setFormData({ title: "", speaker: "", series: "", date: "", duration: "", category: "Paternidad", thumbnail: "", video_url: "", audio_url: "", apple_podcast_url: "", spotify_url: "", pdf_url: "", featured: false });
     load();
     setSaving(false);
   };
@@ -114,10 +114,10 @@ export default function ApostlesSermonSection() {
                     <PodcastLinks applePodcastUrl={s.apple_podcast_url} spotifyUrl={s.spotify_url} className="mt-2" />
                   </div>
                 </a>
-                <SermonSummaryCard
+                <SermonPdfSummaryCard
                   sermon={s}
                   isAdmin={isAdmin}
-                  onSummaryGenerated={(summary) => setSermons(prev => prev.map(x => x.id === s.id ? { ...x, ai_summary: summary } : x))}
+                  onUpdated={(updated) => setSermons(prev => prev.map(x => x.id === s.id ? updated : x))}
                 />
               </div>
             ))}
@@ -166,6 +166,19 @@ export default function ApostlesSermonSection() {
                 <AiImageGenerator onImageGenerated={url => setFormData({ ...formData, thumbnail: url })} contextHint="sermon thumbnail for apostolic church" />
               </div>
               {formData.thumbnail && <img src={formData.thumbnail} className="h-20 rounded-lg object-cover" />}
+              <div>
+                <label className="flex items-center justify-center gap-2 w-full bg-amber-500/10 border border-amber-500/20 rounded-xl py-3 cursor-pointer hover:bg-amber-500/15 transition-colors">
+                  <FileText size={14} className="text-amber-400" /> <span className="font-sans text-[12px] font-bold text-amber-300">Subir PDF del Sermón</span>
+                  <input type="file" className="hidden" accept=".pdf" onChange={async e => {
+                    const file = e.target.files[0]; if (!file) return;
+                    setSaving(true);
+                    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+                    setFormData({ ...formData, pdf_url: file_url });
+                    setSaving(false);
+                  }} />
+                </label>
+                {formData.pdf_url && <p className="font-sans text-[11px] text-amber-400 mt-1">✓ PDF cargado</p>}
+              </div>
               <button onClick={handleSave} disabled={saving || !formData.title || !formData.speaker} className="w-full py-3 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 transition-all">
                 {saving ? "Guardando..." : "Publicar Mensaje"}
               </button>
