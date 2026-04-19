@@ -1,18 +1,85 @@
-import { useState } from "react";
-import { BookOpen, ChevronUp, Play, Pause, FastForward, Share2, Bookmark, Upload, Wand2, Loader2, FileText, Clock, User, ChevronDown } from "lucide-react";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  BookOpen, ChevronDown, Play, Pause, FastForward, Share2, Upload, Wand2,
+  Loader2, FileText, Bookmark, BookmarkCheck, Trophy, Mail, Flame, CheckCircle2,
+  Star, Sparkles
+} from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
 import SummaryShareModal from "./SummaryShareModal";
+import SummaryActionPoints from "./SummaryActionPoints";
 
 export default function SermonPdfSummaryCard({ sermon, isAdmin, onUpdated }) {
+  const { user } = useAuth();
   const [expanded, setExpanded] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playbackRate, setPlaybackRate] = useState(1);
   const [shareOpen, setShareOpen] = useState(false);
+  const [bookmarked, setBookmarked] = useState(false);
+  const [pointsAwarded, setPointsAwarded] = useState(false);
+  const [showPointsAnim, setShowPointsAnim] = useState(false);
+  const [emailing, setEmailing] = useState(false);
+  const [emailSent, setEmailSent] = useState(false);
 
   const hasSummary = !!sermon.ai_summary?.trim();
   const hasPdf = !!sermon.pdf_url;
+
+  // Check bookmark on mount
+  useEffect(() => {
+    if (!user || !hasSummary) return;
+    base44.entities.DevocionalFavorito.filter({ user_email: user.email, devocional_id: `sermon-${sermon.id}` })
+      .then(res => { if (res.length > 0) setBookmarked(true); })
+      .catch(() => {});
+  }, [user, sermon.id, hasSummary]);
+
+  // Award points when reading summary
+  useEffect(() => {
+    if (!expanded || !hasSummary || !user || pointsAwarded) return;
+    const timer = setTimeout(async () => {
+      const currentUser = await base44.auth.me();
+      const pts = (currentUser.faith_points || 0) + 15;
+      await base44.auth.updateMe({ faith_points: pts });
+      setPointsAwarded(true);
+      setShowPointsAnim(true);
+      setTimeout(() => setShowPointsAnim(false), 2500);
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [expanded, hasSummary, user, pointsAwarded]);
+
+  const handleBookmark = async () => {
+    if (!user) return;
+    if (bookmarked) {
+      const existing = await base44.entities.DevocionalFavorito.filter({ user_email: user.email, devocional_id: `sermon-${sermon.id}` });
+      if (existing.length > 0) await base44.entities.DevocionalFavorito.delete(existing[0].id);
+      setBookmarked(false);
+    } else {
+      await base44.entities.DevocionalFavorito.create({ user_email: user.email, devocional_id: `sermon-${sermon.id}`, devocional_title: sermon.title });
+      setBookmarked(true);
+    }
+  };
+
+  const handleEmailSummary = async () => {
+    if (!user || !hasSummary || emailing) return;
+    setEmailing(true);
+    const plainText = new DOMParser().parseFromString(sermon.ai_summary, "text/html").body.textContent || "";
+    await base44.integrations.Core.SendEmail({
+      to: user.email,
+      subject: `📖 Resumen: ${sermon.title} — ${sermon.speaker}`,
+      body: `<div style="font-family:Georgia,serif;max-width:600px;margin:auto;padding:24px;background:#171411;color:#fff;border-radius:16px;border:1px solid rgba(209,171,92,0.3)">
+        <h1 style="color:#D1AB5C;font-size:22px;margin-bottom:4px">${sermon.title}</h1>
+        <p style="color:rgba(255,255,255,0.5);font-size:13px;margin-bottom:20px">${sermon.speaker} · ${sermon.date || ""}</p>
+        <div style="line-height:1.8;font-size:14px;color:rgba(255,255,255,0.8)">${sermon.ai_summary}</div>
+        <hr style="border-color:rgba(209,171,92,0.2);margin:24px 0"/>
+        <p style="text-align:center;color:rgba(255,255,255,0.3);font-size:11px">Nación de Fe Michigan — UCDH</p>
+      </div>`,
+    });
+    setEmailing(false);
+    setEmailSent(true);
+    setTimeout(() => setEmailSent(false), 3000);
+  };
 
   const handleUploadPdf = async (e) => {
     const file = e.target.files[0];
@@ -27,7 +94,6 @@ export default function SermonPdfSummaryCard({ sermon, isAdmin, onUpdated }) {
   const generateFromPdf = async () => {
     if (!sermon.pdf_url) return;
     setGenerating(true);
-    // Extract text from the uploaded PDF
     const extracted = await base44.integrations.Core.ExtractDataFromUploadedFile({
       file_url: sermon.pdf_url,
       json_schema: {
@@ -44,7 +110,6 @@ export default function SermonPdfSummaryCard({ sermon, isAdmin, onUpdated }) {
     const keyVerses = extracted?.output?.key_verses || [];
     const mainTopic = extracted?.output?.main_topic || "";
 
-    // Generate a rich devotional summary from the extracted content
     const prompt = `Eres un escritor devocional de Nación de Fe Michigan (NDFM). A partir del siguiente contenido COMPLETO de un sermón en PDF, genera un resumen devocional rico y completo en español.
 
 REGLAS DE LENGUAJE:
@@ -68,43 +133,39 @@ ${pdfText.substring(0, 12000)}
 Genera un resumen devocional COMPLETO con este formato HTML:
 
 <h3>📖 Versículo Clave</h3>
-<blockquote>[El versículo principal del sermón — completo con referencia bíblica exacta. Usa el que más se repite o el que es central al mensaje]</blockquote>
+<blockquote>[El versículo principal del sermón — completo con referencia bíblica exacta]</blockquote>
 
 <h3>🎯 Tema Central</h3>
 <p>[Un párrafo describiendo el tema principal del sermón y su relevancia espiritual]</p>
 
 <h3>💭 Reflexión del Mensaje</h3>
-<p>[3-4 párrafos profundos resumiendo el mensaje completo del sermón, capturando la esencia de la enseñanza, usando "Padre" en vez de "Dios". Incluye las ilustraciones o ejemplos importantes que el predicador usó.]</p>
+<p>[3-4 párrafos profundos resumiendo el mensaje completo del sermón]</p>
 
 <h3>🔥 Puntos Clave</h3>
 <ul>
-<li>[Punto clave 1 — expandido con explicación]</li>
-<li>[Punto clave 2 — expandido con explicación]</li>
-<li>[Punto clave 3 — expandido con explicación]</li>
+<li>[Punto clave 1 — expandido]</li>
+<li>[Punto clave 2 — expandido]</li>
+<li>[Punto clave 3 — expandido]</li>
 <li>[Punto clave 4 si aplica]</li>
-<li>[Punto clave 5 si aplica]</li>
 </ul>
 
 <h3>📚 Versículos Referenciados</h3>
 <ul>
-<li>[Cada versículo mencionado en el sermón con su referencia completa]</li>
+<li>[Cada versículo mencionado con su referencia completa]</li>
 </ul>
 
 <h3>🙏 Aplicación Práctica</h3>
-<p>[2 párrafos con aplicaciones prácticas y concretas para la vida diaria, basadas directamente en la enseñanza]</p>
+<p>[2 párrafos con aplicaciones prácticas para la vida diaria]</p>
 
 <h3>✨ Declaración de Fe</h3>
-<p>[Una declaración de fe poderosa basada en el tema del sermón, escrita en primera persona]</p>
+<p>[Una declaración de fe poderosa en primera persona]</p>
 
 <h3>🕊️ Oración</h3>
-<p>[Una oración completa basada en el mensaje, dirigida al Padre, de al menos 3-4 oraciones]</p>`;
+<p>[Una oración completa basada en el mensaje]</p>`;
 
     const result = await base44.integrations.Core.InvokeLLM({ prompt, model: "claude_sonnet_4_6" });
     const cleaned = (typeof result === "string" ? result : "")
-      .replace(/^```html\s*/i, "")
-      .replace(/```\s*$/i, "")
-      .replace(/^\s*html\s*/i, "")
-      .trim();
+      .replace(/^```html\s*/i, "").replace(/```\s*$/i, "").replace(/^\s*html\s*/i, "").trim();
     
     await base44.entities.Sermon.update(sermon.id, { ai_summary: cleaned });
     if (onUpdated) onUpdated({ ...sermon, ai_summary: cleaned, pdf_url: sermon.pdf_url });
@@ -114,17 +175,13 @@ Genera un resumen devocional COMPLETO con este formato HTML:
 
   const toggleTTS = () => {
     if (!("speechSynthesis" in window)) return;
-    if (isPlaying) {
-      window.speechSynthesis.cancel();
-      setIsPlaying(false);
-    } else {
+    if (isPlaying) { window.speechSynthesis.cancel(); setIsPlaying(false); }
+    else {
       const text = new DOMParser().parseFromString(sermon.ai_summary || "", "text/html").body.textContent || "";
       const utt = new SpeechSynthesisUtterance(text);
-      utt.lang = "es-ES";
-      utt.rate = playbackRate;
+      utt.lang = "es-ES"; utt.rate = playbackRate;
       utt.onend = () => setIsPlaying(false);
-      window.speechSynthesis.speak(utt);
-      setIsPlaying(true);
+      window.speechSynthesis.speak(utt); setIsPlaying(true);
     }
   };
 
@@ -135,63 +192,76 @@ Genera un resumen devocional COMPLETO con este formato HTML:
   };
 
   const cleanedSummary = (sermon.ai_summary || "")
-    .replace(/^```html\s*/i, "")
-    .replace(/```\s*$/i, "")
-    .replace(/^\s*html\s*/i, "")
-    .trim();
+    .replace(/^```html\s*/i, "").replace(/```\s*$/i, "").replace(/^\s*html\s*/i, "").trim();
 
-  // If no summary and not admin, don't show anything
   if (!hasSummary && !isAdmin) return null;
 
   return (
-    <div className="rounded-[1.5rem] overflow-hidden border border-amber-500/20 bg-gradient-to-b from-amber-500/5 to-transparent">
-      {/* Header — always visible */}
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4 }}
+      className="rounded-[1.5rem] overflow-hidden border border-amber-500/20 bg-gradient-to-b from-amber-500/5 to-transparent relative"
+    >
+      {/* Points animation */}
+      <AnimatePresence>
+        {showPointsAnim && (
+          <motion.div
+            initial={{ opacity: 0, y: 0, scale: 0.5 }}
+            animate={{ opacity: 1, y: -30, scale: 1 }}
+            exit={{ opacity: 0, y: -60 }}
+            transition={{ duration: 1.5 }}
+            className="absolute top-2 right-4 z-50 flex items-center gap-1.5 bg-ndfm-gold/90 text-ndfm-dark font-sans font-black text-[12px] px-3 py-1.5 rounded-full shadow-gold"
+          >
+            <Star size={12} className="fill-current" /> +15 Puntos de Fe
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Header */}
       <button
         onClick={() => hasSummary && setExpanded(!expanded)}
         className="w-full flex items-center justify-between px-5 py-4 hover:bg-amber-500/5 transition-colors"
       >
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-ndfm-gold/15 flex items-center justify-center">
+          <motion.div
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+            className="w-9 h-9 rounded-xl bg-ndfm-gold/15 flex items-center justify-center"
+          >
             <BookOpen size={16} className="text-ndfm-gold" />
-          </div>
+          </motion.div>
           <div className="text-left">
             <span className="font-sans text-[13px] font-bold text-ndfm-gold block leading-tight">
               Resumen Devocional
             </span>
             <span className="font-sans text-[10px] text-white/35">
               {hasPdf ? "Generado desde PDF" : hasSummary ? "Resumen IA" : "Sin resumen aún"}
+              {pointsAwarded && <span className="text-ndfm-gold ml-1">· ✓ Leído</span>}
             </span>
           </div>
         </div>
         {hasSummary && (
-          <ChevronDown size={16} className={`text-ndfm-gold transition-transform ${expanded ? "rotate-180" : ""}`} />
+          <ChevronDown size={16} className={`text-ndfm-gold transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
         )}
       </button>
 
-      {/* Admin: Upload PDF + Generate buttons */}
+      {/* Admin: Upload + Generate */}
       {isAdmin && !hasSummary && (
         <div className="px-5 pb-5 space-y-2">
           <label className="flex items-center justify-center gap-2 w-full bg-ndfm-gold/10 border border-ndfm-gold/20 rounded-xl py-3 cursor-pointer hover:bg-ndfm-gold/15 transition-colors">
-            {uploading ? (
-              <Loader2 size={14} className="animate-spin text-ndfm-gold" />
-            ) : (
-              <><Upload size={14} className="text-ndfm-gold" /><span className="font-sans text-[12px] font-bold text-ndfm-gold">Subir PDF del Sermón</span></>
-            )}
+            {uploading ? <Loader2 size={14} className="animate-spin text-ndfm-gold" /> : <><Upload size={14} className="text-ndfm-gold" /><span className="font-sans text-[12px] font-bold text-ndfm-gold">Subir PDF del Sermón</span></>}
             <input type="file" className="hidden" accept=".pdf" onChange={handleUploadPdf} />
           </label>
           {hasPdf && (
-            <button
-              onClick={generateFromPdf}
-              disabled={generating}
-              className="w-full flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-3 rounded-xl shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-50"
-            >
+            <button onClick={generateFromPdf} disabled={generating} className="w-full flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-3 rounded-xl shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-50">
               {generating ? <><Loader2 size={14} className="animate-spin" /> Analizando PDF...</> : <><Wand2 size={14} /> Generar Resumen desde PDF</>}
             </button>
           )}
         </div>
       )}
 
-      {/* Admin: Already has summary but wants to re-upload or regenerate */}
+      {/* Admin: Regenerate controls */}
       {isAdmin && hasSummary && expanded && (
         <div className="px-5 pb-3 flex flex-wrap gap-2">
           <label className="flex items-center gap-1.5 bg-white/5 border border-white/10 hover:border-ndfm-gold/30 text-white/60 hover:text-ndfm-gold px-3 py-1.5 rounded-full font-sans text-[10px] font-bold transition-all cursor-pointer">
@@ -199,50 +269,76 @@ Genera un resumen devocional COMPLETO con este formato HTML:
             <input type="file" className="hidden" accept=".pdf" onChange={handleUploadPdf} />
           </label>
           {hasPdf && (
-            <button
-              onClick={generateFromPdf}
-              disabled={generating}
-              className="flex items-center gap-1.5 bg-white/5 border border-white/10 hover:border-ndfm-gold/30 text-white/60 hover:text-ndfm-gold px-3 py-1.5 rounded-full font-sans text-[10px] font-bold transition-all"
-            >
-              {generating ? <Loader2 size={12} className="animate-spin" /> : <Wand2 size={12} />} Regenerar desde PDF
+            <button onClick={generateFromPdf} disabled={generating} className="flex items-center gap-1.5 bg-white/5 border border-white/10 hover:border-ndfm-gold/30 text-white/60 hover:text-ndfm-gold px-3 py-1.5 rounded-full font-sans text-[10px] font-bold transition-all">
+              {generating ? <Loader2 size={12} className="animate-spin" /> : <Wand2 size={12} />} Regenerar
             </button>
           )}
         </div>
       )}
 
-      {/* Expanded summary content */}
-      {expanded && hasSummary && (
-        <div className="px-5 pb-6">
-          {/* Toolbar */}
-          <div className="flex items-center gap-2 flex-wrap mb-5">
-            <div className="flex items-center gap-2 bg-ndfm-gold/10 border border-ndfm-gold/20 p-1.5 px-3 rounded-full">
-              <button onClick={toggleTTS} className="w-7 h-7 rounded-full bg-ndfm-gold text-white flex items-center justify-center hover:scale-105 transition-transform shadow-md">
-                {isPlaying ? <Pause size={11} className="fill-current" /> : <Play size={11} className="fill-current ml-0.5" />}
-              </button>
-              <span className="font-sans font-bold text-[9px] text-ndfm-gold uppercase tracking-wider">Audio</span>
-              <div className="w-px h-3.5 bg-ndfm-gold/30" />
-              <button onClick={changeRate} className="text-ndfm-gold font-sans font-bold text-[10px] flex items-center gap-0.5">
-                <FastForward size={11} /> {playbackRate}x
-              </button>
+      {/* Expanded content */}
+      <AnimatePresence>
+        {expanded && hasSummary && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.35, ease: "easeInOut" }}
+            className="overflow-hidden"
+          >
+            <div className="px-5 pb-6">
+              {/* Toolbar */}
+              <div className="flex items-center gap-2 flex-wrap mb-5">
+                <div className="flex items-center gap-2 bg-ndfm-gold/10 border border-ndfm-gold/20 p-1.5 px-3 rounded-full">
+                  <button onClick={toggleTTS} className="w-7 h-7 rounded-full bg-ndfm-gold text-white flex items-center justify-center hover:scale-105 transition-transform shadow-md">
+                    {isPlaying ? <Pause size={11} className="fill-current" /> : <Play size={11} className="fill-current ml-0.5" />}
+                  </button>
+                  <span className="font-sans font-bold text-[9px] text-ndfm-gold uppercase tracking-wider">Audio</span>
+                  <div className="w-px h-3.5 bg-ndfm-gold/30" />
+                  <button onClick={changeRate} className="text-ndfm-gold font-sans font-bold text-[10px] flex items-center gap-0.5">
+                    <FastForward size={11} /> {playbackRate}x
+                  </button>
+                </div>
+
+                <motion.button
+                  whileTap={{ scale: 0.9 }}
+                  onClick={handleBookmark}
+                  className={`flex items-center gap-1.5 border px-3 py-1.5 rounded-full font-sans text-[10px] font-bold transition-all ${bookmarked ? "bg-ndfm-gold/15 border-ndfm-gold/40 text-ndfm-gold" : "bg-white/5 border-white/10 text-white/60 hover:border-ndfm-gold/30 hover:text-ndfm-gold"}`}
+                >
+                  {bookmarked ? <BookmarkCheck size={12} /> : <Bookmark size={12} />} {bookmarked ? "Guardado" : "Guardar"}
+                </motion.button>
+
+                <button onClick={() => setShareOpen(true)} className="flex items-center gap-1.5 bg-white/5 border border-white/10 hover:border-ndfm-gold/30 text-white/60 hover:text-ndfm-gold px-3 py-1.5 rounded-full font-sans text-[10px] font-bold transition-all">
+                  <Share2 size={12} /> Compartir
+                </button>
+
+                <motion.button
+                  whileTap={{ scale: 0.9 }}
+                  onClick={handleEmailSummary}
+                  disabled={emailing}
+                  className={`flex items-center gap-1.5 border px-3 py-1.5 rounded-full font-sans text-[10px] font-bold transition-all ${emailSent ? "bg-green-500/15 border-green-500/30 text-green-400" : "bg-white/5 border-white/10 text-white/60 hover:border-ndfm-gold/30 hover:text-ndfm-gold"}`}
+                >
+                  {emailing ? <Loader2 size={12} className="animate-spin" /> : emailSent ? <><CheckCircle2 size={12} /> Enviado</> : <><Mail size={12} /> Email</>}
+                </motion.button>
+
+                {sermon.pdf_url && (
+                  <a href={sermon.pdf_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 bg-white/5 border border-white/10 hover:border-ndfm-gold/30 text-white/60 hover:text-ndfm-gold px-3 py-1.5 rounded-full font-sans text-[10px] font-bold transition-all">
+                    <FileText size={12} /> PDF
+                  </a>
+                )}
+              </div>
+
+              {/* Summary content */}
+              <div className="devocional-clase-content" dangerouslySetInnerHTML={{ __html: cleanedSummary }} />
+
+              {/* Action Points Section */}
+              <SummaryActionPoints sermon={sermon} />
             </div>
-            <button onClick={() => setShareOpen(true)} className="flex items-center gap-1.5 bg-white/5 border border-white/10 hover:border-ndfm-gold/30 text-white/60 hover:text-ndfm-gold px-3 py-1.5 rounded-full font-sans text-[10px] font-bold transition-all">
-              <Share2 size={12} /> Compartir
-            </button>
-            {sermon.pdf_url && (
-              <a href={sermon.pdf_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 bg-white/5 border border-white/10 hover:border-ndfm-gold/30 text-white/60 hover:text-ndfm-gold px-3 py-1.5 rounded-full font-sans text-[10px] font-bold transition-all">
-                <FileText size={12} /> Ver PDF Original
-              </a>
-            )}
-          </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-          {/* Summary content */}
-          <div className="devocional-clase-content" dangerouslySetInnerHTML={{ __html: cleanedSummary }} />
-        </div>
-      )}
-
-      {shareOpen && (
-        <SummaryShareModal sermon={sermon} summaryHtml={cleanedSummary} onClose={() => setShareOpen(false)} />
-      )}
-    </div>
+      {shareOpen && <SummaryShareModal sermon={sermon} summaryHtml={cleanedSummary} onClose={() => setShareOpen(false)} />}
+    </motion.div>
   );
 }
