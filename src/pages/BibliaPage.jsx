@@ -3,7 +3,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
-import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X, Share2, Sun, Moon, ArrowLeftRight } from "lucide-react";
+import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X, Share2, Sun, Moon, ArrowLeftRight, Link2 } from "lucide-react";
 import ReadingControls from "../components/bible/ReadingControls";
 import VerseOfTheDay from "../components/bible/VerseOfTheDay";
 import PersonalReadingPlan from "../components/bible/PersonalReadingPlan";
@@ -29,6 +29,9 @@ import BibleContinueReading, { saveLastRead } from "../components/bible/BibleCon
 import BibleSearch from "../components/bible/BibleSearch";
 import BibleChapterSummary from "../components/bible/BibleChapterSummary";
 import BibleReadingProgress, { markChapterRead } from "../components/bible/BibleReadingProgress";
+import BibleCrossReferences from "../components/bible/BibleCrossReferences";
+import BibleAudioPlayer from "../components/bible/BibleAudioPlayer";
+import BibleBookmarkCategories from "../components/bible/BibleBookmarkCategories";
 
 const VERSIONS = [
   { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
@@ -152,6 +155,9 @@ export default function BibliaPage() {
 
   // AI Explainer state
   const [explainVerse, setExplainVerse] = useState(null); // { verseNum, text }
+
+  // Cross-references state
+  const [crossRefVerse, setCrossRefVerse] = useState(null); // { verseNum, text }
 
   // Multi-verse copy state
   const [showCopyMenu, setShowCopyMenu] = useState(null);
@@ -510,7 +516,19 @@ export default function BibliaPage() {
             )}
 
             {activeSidebarTab === "saved" && (
-              <FavoriteVersesPanel savedVerses={savedVerses} toggleSaveVerse={toggleSaveVerse} isDark={isDark} bgCard={bgCard} setBook={setBook} setChapter={setChapter} setVersion={setVersion} setActiveSidebarTab={setActiveSidebarTab} BOOKS={BOOKS} />
+              <>
+                <BibleBookmarkCategories
+                  savedVerses={savedVerses}
+                  isDark={isDark}
+                  bgCard={bgCard}
+                  onNavigate={(v) => {
+                    const foundBook = BOOKS.find(b => b.id === v.bookId);
+                    if (foundBook) { setBook(foundBook); setChapter(v.chapter); if (v.version) setVersion(v.version); setActiveSidebarTab("read"); }
+                  }}
+                  onRemove={(v) => toggleSaveVerse({ verse: v.verseNum, text: v.text })}
+                />
+                <FavoriteVersesPanel savedVerses={savedVerses} toggleSaveVerse={toggleSaveVerse} isDark={isDark} bgCard={bgCard} setBook={setBook} setChapter={setChapter} setVersion={setVersion} setActiveSidebarTab={setActiveSidebarTab} BOOKS={BOOKS} />
+              </>
             )}
 
             {activeSidebarTab === "notes" && (
@@ -604,9 +622,14 @@ export default function BibliaPage() {
                 <div className="w-16 h-1 bg-[#D1AB5C] mx-auto rounded-full" />
               </div>
 
-              {/* AI Chapter Summary */}
+              {/* Audio Player + AI Chapter Summary */}
               {!loading && verses.length > 0 && (
-                <BibleChapterSummary bookName={book.name} chapter={chapter} verses={verses} isDark={isDark} />
+                <div className="flex flex-col items-center gap-3 mb-6">
+                  <div className="flex gap-3 flex-wrap justify-center">
+                    <BibleAudioPlayer bookName={book.name} chapter={chapter} verses={verses} isDark={isDark} />
+                  </div>
+                  <BibleChapterSummary bookName={book.name} chapter={chapter} verses={verses} isDark={isDark} />
+                </div>
               )}
 
               {loading ? (
@@ -713,6 +736,10 @@ export default function BibliaPage() {
 
                           <button onClick={() => setExplainVerse({ verseNum: v.verse, text: v.text })} className="p-2 rounded-full transition-colors text-[#A09B92] hover:bg-purple-500/10 hover:text-purple-400" title="Explicación IA">
                             <Info size={16} />
+                          </button>
+
+                          <button onClick={() => setCrossRefVerse({ verseNum: v.verse, text: v.text })} className="p-2 rounded-full transition-colors text-[#A09B92] hover:bg-cyan-500/10 hover:text-cyan-400" title="Referencias cruzadas">
+                            <Link2 size={16} />
                           </button>
 
                           <div className="relative">
@@ -822,6 +849,20 @@ export default function BibliaPage() {
 
         </div>
       </div>
+
+      {/* Cross References Modal */}
+      <AnimatePresence>
+        {crossRefVerse && (
+          <BibleCrossReferences
+            bookName={book.name}
+            chapter={chapter}
+            verseNum={crossRefVerse.verseNum}
+            verseText={crossRefVerse.text}
+            isDark={isDark}
+            onClose={() => setCrossRefVerse(null)}
+          />
+        )}
+      </AnimatePresence>
 
       {/* AI Verse Explainer Modal */}
       <AnimatePresence>
