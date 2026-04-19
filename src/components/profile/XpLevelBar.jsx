@@ -30,8 +30,14 @@ export default function XpLevelBar({ points = 0 }) {
   }, [points]);
 
   return (
-    <div className="bg-ndfm-surface/80 border border-ndfm-gold/20 rounded-2xl p-4 shadow-[0_0_30px_rgba(209,171,92,0.15)]">
-      <div className="flex items-center justify-between mb-2">
+    <div className="bg-gradient-to-r from-ndfm-gold/10 via-amber-500/5 to-ndfm-gold/10 border border-ndfm-gold/25 rounded-2xl p-4 shadow-[0_0_30px_rgba(209,171,92,0.15)] relative overflow-hidden">
+      {/* Animated shimmer */}
+      <motion.div
+        animate={{ x: ["-100%", "200%"] }}
+        transition={{ repeat: Infinity, duration: 4, ease: "linear" }}
+        className="absolute top-0 left-0 w-1/3 h-full bg-gradient-to-r from-transparent via-ndfm-gold/8 to-transparent skew-x-12 pointer-events-none"
+      />
+      <div className="flex items-center justify-between mb-2 relative z-10">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-ndfm-gold to-amber-600 flex items-center justify-center shadow-gold">
             <Crown size={14} className="text-ndfm-dark" />
@@ -46,12 +52,12 @@ export default function XpLevelBar({ points = 0 }) {
         </div>
         <span className="font-sans text-[11px] font-bold text-white/50">{xpInLevel} / {xpForNext} XP</span>
       </div>
-      <div className="h-3 bg-ndfm-dark/50 rounded-full overflow-hidden border border-white/5">
+      <div className="h-3.5 bg-ndfm-dark/50 rounded-full overflow-hidden border border-white/5 relative z-10">
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: `${Math.min(progress, 100)}%` }}
           transition={{ duration: 1.2, ease: "easeOut", delay: 0.4 }}
-          className="h-full bg-gradient-to-r from-ndfm-gold via-amber-400 to-ndfm-gold-light rounded-full shadow-[0_0_10px_rgba(209,171,92,0.5)]"
+          className="h-full bg-gradient-to-r from-ndfm-gold via-amber-400 via-orange-400 to-ndfm-gold-light rounded-full shadow-[0_0_12px_rgba(209,171,92,0.5)]"
         />
       </div>
     </div>

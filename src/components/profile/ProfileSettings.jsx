@@ -17,7 +17,7 @@ export default function ProfileSettings({ user, onTogglePref }) {
 
   const ToggleSwitch = ({ checked, onChange }) => (
     <button onClick={onChange}
-      className={`w-11 h-6 rounded-full relative transition-colors ${checked ? 'bg-ndfm-gold' : 'bg-white/10'}`}>
+      className={`w-11 h-6 rounded-full relative transition-all ${checked ? 'bg-gradient-to-r from-emerald-500 to-teal-500 shadow-[0_0_10px_rgba(16,185,129,0.3)]' : 'bg-white/10'}`}>
       <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${checked ? 'translate-x-5' : 'translate-x-0'}`} />
     </button>
   );
@@ -25,9 +25,9 @@ export default function ProfileSettings({ user, onTogglePref }) {
   return (
     <div className="space-y-6">
       {/* Notification Settings */}
-      <div className="bg-black/20 border border-white/5 rounded-3xl p-6 lg:p-8">
+      <div className="bg-gradient-to-br from-[#1E1920] to-[#1C1916] border border-violet-500/15 rounded-[2rem] p-6 lg:p-8 shadow-[0_0_25px_rgba(139,92,246,0.06)]">
         <h3 className="font-serif font-bold text-white text-[18px] mb-6 flex items-center gap-2">
-          <BellRing size={18} className="text-ndfm-gold" /> Notificaciones
+          <BellRing size={18} className="text-violet-400" /> Notificaciones
         </h3>
         <div className="space-y-3">
           {NOTIFICATION_PREFS.map(pref => (
@@ -48,9 +48,9 @@ export default function ProfileSettings({ user, onTogglePref }) {
       </div>
 
       {/* Privacy Settings */}
-      <div className="bg-black/20 border border-white/5 rounded-3xl p-6 lg:p-8">
+      <div className="bg-gradient-to-br from-[#1E1920] to-[#1C1916] border border-rose-500/15 rounded-[2rem] p-6 lg:p-8 shadow-[0_0_25px_rgba(244,63,94,0.06)]">
         <h3 className="font-serif font-bold text-white text-[18px] mb-6 flex items-center gap-2">
-          <Lock size={18} className="text-ndfm-gold" /> Privacidad
+          <Lock size={18} className="text-rose-400" /> Privacidad
         </h3>
         <div className="space-y-3">
           {PRIVACY_PREFS.map(pref => (
@@ -66,9 +66,9 @@ export default function ProfileSettings({ user, onTogglePref }) {
       </div>
 
       {/* Language */}
-      <div className="bg-black/20 border border-white/5 rounded-3xl p-6 lg:p-8">
+      <div className="bg-gradient-to-br from-[#1E1920] to-[#1C1916] border border-sky-500/15 rounded-[2rem] p-6 lg:p-8 shadow-[0_0_25px_rgba(14,165,233,0.06)]">
         <h3 className="font-serif font-bold text-white text-[18px] mb-4 flex items-center gap-2">
-          <Globe size={18} className="text-ndfm-gold" /> Idioma de la App
+          <Globe size={18} className="text-sky-400" /> Idioma de la App
         </h3>
         <p className="font-sans text-[12px] text-white/40 mb-3">Cambia el idioma usando el selector de idioma en la barra de navegación superior.</p>
       </div>

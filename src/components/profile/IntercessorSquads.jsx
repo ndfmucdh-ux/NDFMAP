@@ -84,10 +84,10 @@ export default function IntercessorSquads() {
   if (loading) return null;
 
   return (
-    <div className="bg-gradient-to-br from-[#1A1520] via-[#1A1714] to-[#171411] border border-white/[0.08] rounded-[2rem] overflow-hidden shadow-2xl">
+    <div className="bg-gradient-to-br from-[#1A1520] via-[#1A1714] to-[#171411] border border-rose-500/15 rounded-[2rem] overflow-hidden shadow-[0_0_30px_rgba(244,63,94,0.08)]">
       <div className="px-5 pt-5 pb-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500/30 to-indigo-500/20 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500/30 to-indigo-500/20 flex items-center justify-center shadow-[0_0_15px_rgba(244,63,94,0.2)]">
             <Shield size={18} className="text-rose-400" />
           </div>
           <div>

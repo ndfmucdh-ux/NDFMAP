@@ -24,12 +24,12 @@ export default function GamifiedStatsGrid({ user }) {
   const faithRank = Math.floor((user?.points || user?.faith_points || 0) / 100) + 1;
 
   const stats = [
-    { label: "Faith Rank", value: faithRank, icon: Zap, color: "from-amber-500/20 to-yellow-500/15", glow: "shadow-[0_0_25px_rgba(234,179,8,0.3)]" },
-    { label: "Logros", value: badges, icon: Trophy, color: "from-purple-500/20 to-indigo-500/15", glow: "shadow-[0_0_25px_rgba(168,85,247,0.2)]" },
-    { label: "Retos", value: retos, icon: Flame, color: "from-orange-500/20 to-rose-500/15", glow: "shadow-[0_0_25px_rgba(249,115,22,0.2)]" },
-    { label: "Likes", value: likes, icon: Heart, color: "from-rose-500/20 to-pink-500/15", glow: "shadow-[0_0_25px_rgba(244,63,94,0.2)]" },
-    { label: "Squad", value: followers, icon: Users, color: "from-emerald-500/20 to-teal-500/15", glow: "shadow-[0_0_25px_rgba(16,185,129,0.2)]" },
-    { label: "Devocionales", value: devos, icon: BookOpen, color: "from-sky-500/20 to-cyan-500/15", glow: "shadow-[0_0_25px_rgba(14,165,233,0.2)]" },
+    { label: "Faith Rank", value: faithRank, icon: Zap, iconColor: "text-amber-400", color: "from-amber-500/25 to-yellow-600/15", border: "border-amber-500/25", glow: "shadow-[0_0_25px_rgba(234,179,8,0.3)]" },
+    { label: "Logros", value: badges, icon: Trophy, iconColor: "text-purple-400", color: "from-purple-500/25 to-fuchsia-500/15", border: "border-purple-500/25", glow: "shadow-[0_0_25px_rgba(168,85,247,0.25)]" },
+    { label: "Retos", value: retos, icon: Flame, iconColor: "text-orange-400", color: "from-orange-500/25 to-red-500/15", border: "border-orange-500/25", glow: "shadow-[0_0_25px_rgba(249,115,22,0.25)]" },
+    { label: "Likes", value: likes, icon: Heart, iconColor: "text-rose-400", color: "from-rose-500/25 to-pink-500/15", border: "border-rose-500/25", glow: "shadow-[0_0_25px_rgba(244,63,94,0.25)]" },
+    { label: "Squad", value: followers, icon: Users, iconColor: "text-emerald-400", color: "from-emerald-500/25 to-teal-500/15", border: "border-emerald-500/25", glow: "shadow-[0_0_25px_rgba(16,185,129,0.25)]" },
+    { label: "Devocionales", value: devos, icon: BookOpen, iconColor: "text-sky-400", color: "from-sky-500/25 to-cyan-500/15", border: "border-sky-500/25", glow: "shadow-[0_0_25px_rgba(14,165,233,0.25)]" },
   ];
 
   return (
@@ -40,12 +40,16 @@ export default function GamifiedStatsGrid({ user }) {
           initial={{ opacity: 0, y: 16, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ delay: 0.1 + i * 0.06, type: "spring", stiffness: 180 }}
-          whileHover={{ scale: 1.08, y: -4 }}
-          className={`bg-gradient-to-br ${s.color} border border-white/[0.08] rounded-2xl p-3 text-center ${s.glow} hover:border-ndfm-gold/30 transition-all cursor-default`}
+          whileHover={{ scale: 1.1, y: -6 }}
+          className={`relative overflow-hidden bg-gradient-to-br ${s.color} border ${s.border} rounded-2xl p-3 text-center ${s.glow} hover:shadow-xl transition-all cursor-default group`}
         >
-          <s.icon size={18} className="text-ndfm-gold mx-auto mb-1.5" />
-          <p className="font-sans font-black text-white text-[22px] leading-none">{s.value}</p>
-          <p className="font-sans text-[8px] font-bold text-white/40 uppercase tracking-wider mt-1">{s.label}</p>
+          {/* Animated shimmer */}
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+            <div className="absolute top-0 -left-full w-1/2 h-full bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 group-hover:left-[150%] transition-all duration-1000" />
+          </div>
+          <s.icon size={20} className={`${s.iconColor} mx-auto mb-1.5 drop-shadow-lg relative z-10`} />
+          <p className="font-sans font-black text-white text-[22px] leading-none relative z-10">{s.value}</p>
+          <p className="font-sans text-[8px] font-bold text-white/45 uppercase tracking-wider mt-1 relative z-10">{s.label}</p>
         </motion.div>
       ))}
     </div>

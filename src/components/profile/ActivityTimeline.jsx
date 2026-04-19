@@ -59,10 +59,10 @@ export default function ActivityTimeline() {
   if (items.length === 0) return null;
 
   return (
-    <div className="bg-gradient-to-br from-[#1A1714] to-[#171411] border border-white/[0.06] rounded-[2rem] overflow-hidden">
+    <div className="bg-gradient-to-br from-[#1A1714] to-[#171411] border border-sky-500/12 rounded-[2rem] overflow-hidden shadow-[0_0_30px_rgba(14,165,233,0.06)]">
       <div className="px-5 pt-5 pb-3 flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-ndfm-gold/20 to-amber-500/10 flex items-center justify-center">
-          <Activity size={16} className="text-ndfm-gold" />
+        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500/25 to-indigo-500/15 flex items-center justify-center shadow-[0_0_15px_rgba(14,165,233,0.2)]">
+          <Activity size={16} className="text-sky-400" />
         </div>
         <div>
           <h3 className="font-sans font-bold text-white text-[15px]">Tu Actividad</h3>

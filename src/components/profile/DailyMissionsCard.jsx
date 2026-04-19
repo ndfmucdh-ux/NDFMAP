@@ -48,7 +48,7 @@ export default function DailyMissionsCard() {
   const progress = (completedCount / DAILY_MISSIONS.length) * 100;
 
   return (
-    <div className="bg-gradient-to-br from-[#1E1920] via-[#1A1714] to-[#171411] border border-white/[0.08] rounded-[2rem] overflow-hidden shadow-2xl">
+    <div className="bg-gradient-to-br from-[#1E1920] via-[#1A1714] to-[#171411] border border-rose-500/15 rounded-[2rem] overflow-hidden shadow-[0_0_30px_rgba(244,63,94,0.08)]">
       {/* Header */}
       <div className="px-5 pt-5 pb-4">
         <div className="flex items-center justify-between mb-3">
@@ -56,7 +56,7 @@ export default function DailyMissionsCard() {
             <motion.div
               animate={{ rotate: [0, 10, -10, 0] }}
               transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-              className="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500/30 to-amber-500/30 flex items-center justify-center shadow-[0_0_20px_rgba(244,63,94,0.2)]"
+              className="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500/30 to-amber-500/30 flex items-center justify-center shadow-[0_0_20px_rgba(244,63,94,0.3)]"
             >
               <Crosshair size={18} className="text-rose-400" />
             </motion.div>
@@ -77,12 +77,12 @@ export default function DailyMissionsCard() {
         </div>
 
         {/* Progress bar */}
-        <div className="relative h-2.5 bg-white/[0.05] rounded-full overflow-hidden mb-1">
+        <div className="relative h-3 bg-white/[0.05] rounded-full overflow-hidden mb-1">
           <motion.div
             initial={{ width: 0 }}
             animate={{ width: `${progress}%` }}
             transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
-            className="h-full bg-gradient-to-r from-rose-500 via-amber-500 to-ndfm-gold rounded-full shadow-[0_0_12px_rgba(244,63,94,0.4)]"
+            className="h-full bg-gradient-to-r from-rose-500 via-fuchsia-500 via-amber-500 to-emerald-400 rounded-full shadow-[0_0_16px_rgba(244,63,94,0.4)]"
           />
           {/* Glow effect on progress tip */}
           {progress > 0 && progress < 100 && (

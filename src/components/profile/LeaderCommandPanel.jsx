@@ -22,7 +22,7 @@ export default function LeaderCommandPanel({ user }) {
   const actions = isAdmin ? ADMIN_ACTIONS : ADMIN_ACTIONS.filter(a => !a.adminOnly);
 
   return (
-    <div className="relative bg-gradient-to-br from-[#1A1520] via-[#1E1B17] to-[#171411] border border-ndfm-gold/20 rounded-[2rem] overflow-hidden shadow-2xl">
+    <div className="relative bg-gradient-to-br from-[#1A1520] via-[#1E1B17] to-[#171411] border border-ndfm-gold/25 rounded-[2rem] overflow-hidden shadow-[0_0_40px_rgba(209,171,92,0.12)]">
       {/* Decorative grid overlay */}
       <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "linear-gradient(rgba(209,171,92,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(209,171,92,0.5) 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
       

@@ -4,7 +4,7 @@ import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
-import { User, Mail, LogOut, Award, Star, Zap, Camera, Edit2, Users, Plus, X, Bookmark, BookOpen, MapPin, Calendar as CalendarIcon, Trash2, Download, Trophy } from "lucide-react";
+import { User, Mail, LogOut, Award, Star, Zap, Camera, Edit2, Users, Plus, X, Bookmark, BookOpen, MapPin, Calendar as CalendarIcon, Trash2, Download, Trophy, Settings } from "lucide-react";
 import UserBadgesDisplay from "../components/UserBadgesDisplay";
 import GrowthRanking from "../components/GrowthRanking";
 import LeaderboardSection from "../components/LeaderboardSection";
@@ -247,8 +247,13 @@ export default function PerfilPage() {
 
                   {/* Role badge */}
                   <div className="flex items-center justify-center gap-3 mb-4">
-                    <p className="inline-block font-sans text-[10px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-4 py-1.5 rounded-full capitalize border border-ndfm-gold/20">
-                      {{ admin: 'Administrador', group_leader: 'Líder de Grupo', casa_vida_leader: 'Líder Casa de Vida', mentor: 'Mentor', pastoral_care: 'Cuidado Pastoral' }[user.role] || 'Miembro'}
+                    <p className={`inline-block font-sans text-[10px] font-bold px-4 py-1.5 rounded-full capitalize border ${
+                      user.role === 'admin' ? 'text-rose-300 bg-rose-500/15 border-rose-500/25 shadow-[0_0_12px_rgba(244,63,94,0.15)]' :
+                      user.role === 'mentor' ? 'text-purple-300 bg-purple-500/15 border-purple-500/25' :
+                      user.role === 'group_leader' ? 'text-emerald-300 bg-emerald-500/15 border-emerald-500/25' :
+                      'text-ndfm-gold bg-ndfm-gold/10 border-ndfm-gold/20'
+                    }`}>
+                      {{ admin: '⚡ Administrador', group_leader: '🛡️ Líder de Grupo', casa_vida_leader: '🏠 Líder Casa de Vida', mentor: '🎓 Mentor', pastoral_care: '💜 Cuidado Pastoral' }[user.role] || '✨ Miembro'}
                     </p>
                   </div>
 
@@ -283,10 +288,10 @@ export default function PerfilPage() {
               <StreakFlameWidget streak={user?.streak || 0} />
 
               {/* Family */}
-              <div className="bg-[#1E1B17] border border-white/[0.06] rounded-[1.5rem] p-5">
+              <div className="bg-gradient-to-br from-[#1E1920] to-[#1C1916] border border-fuchsia-500/15 rounded-[2rem] p-5 shadow-[0_0_25px_rgba(217,70,239,0.06)]">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-serif font-bold text-white text-[18px] flex items-center gap-2">
-                    <Users size={18} className="text-ndfm-gold" /> Familia (Kids)
+                    <Users size={18} className="text-fuchsia-400" /> Familia (Kids)
                   </h3>
                   <button onClick={() => setShowAddKid(true)} className="flex items-center gap-1 font-sans text-[11px] font-bold bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full text-white"><Plus size={14} /> Añadir</button>
                 </div>
@@ -320,10 +325,17 @@ export default function PerfilPage() {
               <DailyMissionsCard />
 
               {/* Gamified Stats Dashboard — Gaming Lobby Style */}
-              <div className="bg-[#1E1B17] border border-white/[0.06] rounded-[1.5rem] p-5 lg:p-6">
-                <h3 className="font-sans text-[11px] font-black text-ndfm-gold uppercase tracking-[3px] mb-4 flex items-center gap-2">
-                  <Zap size={16} /> Stats Dashboard
-                </h3>
+              <div className="bg-gradient-to-br from-[#1E1920] via-[#1C1916] to-[#171411] border border-amber-500/15 rounded-[2rem] p-5 lg:p-6 shadow-[0_0_30px_rgba(234,179,8,0.06)]">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-sans text-[11px] font-black text-amber-400 uppercase tracking-[3px] flex items-center gap-2">
+                    <Zap size={16} className="text-amber-400" /> Stats Dashboard
+                  </h3>
+                  {isAdmin && (
+                    <button onClick={() => navigate("/admin/centro")} className="flex items-center gap-1 bg-amber-500/15 border border-amber-500/25 text-amber-300 font-sans text-[9px] font-bold px-3 py-1.5 rounded-full hover:bg-amber-500/25 transition-all">
+                      <Edit2 size={10} /> Editar
+                    </button>
+                  )}
+                </div>
                 <GamifiedStatsGrid user={user} />
               </div>
 
@@ -359,8 +371,15 @@ export default function PerfilPage() {
 
               {/* Certificates */}
               {rutasCompletadas.length > 0 && (
-                <div className="bg-[#1E1B17] border border-ndfm-gold/15 rounded-[1.5rem] p-6 shadow-xl">
-                  <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2 text-white"><Award className="text-ndfm-gold" size={20}/> Mis Certificados (Rutas Completadas)</h3>
+                <div className="bg-gradient-to-br from-[#1E1920] via-[#1C1916] to-[#171411] border border-ndfm-gold/20 rounded-[2rem] p-6 shadow-[0_0_30px_rgba(209,171,92,0.1)]">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="font-serif font-bold text-[18px] flex items-center gap-2 text-white"><Award className="text-ndfm-gold" size={20}/> Mis Certificados</h3>
+                    {isAdmin && (
+                      <button onClick={() => navigate("/rutas")} className="flex items-center gap-1 bg-ndfm-gold/15 border border-ndfm-gold/25 text-ndfm-gold font-sans text-[9px] font-bold px-3 py-1.5 rounded-full hover:bg-ndfm-gold/25 transition-all">
+                        <Edit2 size={10} /> Gestionar Rutas
+                      </button>
+                    )}
+                  </div>
                   <div className="grid md:grid-cols-2 gap-4">
                     {rutasCompletadas.map(r => (
                       <div key={r.id} className="flex justify-between items-center bg-black/40 border border-ndfm-gold/20 rounded-xl p-4">
@@ -377,35 +396,48 @@ export default function PerfilPage() {
               {/* Biblioteca Grid */}
               <div className="grid md:grid-cols-2 gap-5">
                 {/* Devocionales Guardados */}
-                <div className="bg-[#1E1B17] border border-white/[0.06] rounded-[1.5rem] p-5">
-                  <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2"><Bookmark className="text-ndfm-gold" size={18}/> Devocionales Guardados</h3>
+                <div className="bg-gradient-to-br from-[#1E1920] to-[#1C1916] border border-sky-500/15 rounded-[2rem] p-5 shadow-[0_0_25px_rgba(14,165,233,0.06)]">
+                  <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2"><Bookmark className="text-sky-400" size={18}/> Devocionales Guardados</h3>
                   <div className="space-y-3 max-h-[250px] overflow-y-auto pr-2 custom-scrollbar">
-                    {misFavoritos.length === 0 ? <p className="text-[12px] text-white/40">Sin devocionales guardados.</p> : misFavoritos.map(f => (
-                      <div key={f.id} onClick={() => navigate(`/devocionales?id=${f.devocional_id}`)} className="bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-3 cursor-pointer transition-colors flex items-center gap-3">
-                        <BookOpen size={16} className="text-ndfm-gold shrink-0"/>
-                        <p className="font-serif font-bold text-[14px] text-white line-clamp-1 flex-1">{f.devocional_title}</p>
-                      </div>
-                    ))}
+                    {misFavoritos.length === 0 ? <p className="text-[12px] text-white/40">Sin devocionales guardados.</p> : misFavoritos.map((f, i) => {
+                      const colors = ["border-sky-500/20 hover:border-sky-500/35", "border-indigo-500/20 hover:border-indigo-500/35", "border-purple-500/20 hover:border-purple-500/35", "border-teal-500/20 hover:border-teal-500/35"];
+                      return (
+                        <div key={f.id} onClick={() => navigate(`/devocionales?id=${f.devocional_id}`)} className={`bg-white/5 hover:bg-white/10 border ${colors[i % colors.length]} rounded-xl p-3 cursor-pointer transition-all flex items-center gap-3`}>
+                          <BookOpen size={16} className="text-sky-400 shrink-0"/>
+                          <p className="font-serif font-bold text-[14px] text-white line-clamp-1 flex-1">{f.devocional_title}</p>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
                 
                 {/* Versículos Guardados */}
-                <div className="bg-[#1E1B17] border border-white/[0.06] rounded-[1.5rem] p-5">
-                  <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2"><Star className="text-ndfm-gold" size={18}/> Versículos Guardados</h3>
+                <div className="bg-gradient-to-br from-[#1E1920] to-[#1C1916] border border-amber-500/15 rounded-[2rem] p-5 shadow-[0_0_25px_rgba(234,179,8,0.06)]">
+                  <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2"><Star className="text-amber-400" size={18}/> Versículos Guardados</h3>
                   <div className="space-y-3 max-h-[250px] overflow-y-auto pr-2 custom-scrollbar">
-                    {misVersos.length === 0 ? <p className="text-[12px] text-white/40">Sin versículos guardados.</p> : misVersos.map((v, i) => (
-                      <div key={i} onClick={() => navigate(`/biblia?book=${v.bookId}&chapter=${v.chapter}`)} className="bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-3 cursor-pointer transition-colors">
-                        <p className="font-sans text-[10px] text-ndfm-gold font-bold mb-1 uppercase tracking-wider">{v.bookName} {v.chapter}:{v.verseNum}</p>
-                        <p className="font-serif text-[13px] text-white/80 line-clamp-2">"{v.text}"</p>
-                      </div>
-                    ))}
+                    {misVersos.length === 0 ? <p className="text-[12px] text-white/40">Sin versículos guardados.</p> : misVersos.map((v, i) => {
+                      const colors = ["border-amber-500/20 hover:border-amber-500/35", "border-orange-500/20 hover:border-orange-500/35", "border-rose-500/20 hover:border-rose-500/35", "border-ndfm-gold/20 hover:border-ndfm-gold/35"];
+                      return (
+                        <div key={i} onClick={() => navigate(`/biblia?book=${v.bookId}&chapter=${v.chapter}`)} className={`bg-white/5 hover:bg-white/10 border ${colors[i % colors.length]} rounded-xl p-3 cursor-pointer transition-all`}>
+                          <p className="font-sans text-[10px] text-amber-400 font-bold mb-1 uppercase tracking-wider">{v.bookName} {v.chapter}:{v.verseNum}</p>
+                          <p className="font-serif text-[13px] text-white/80 line-clamp-2">"{v.text}"</p>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
 
               {/* Eventos Registrados */}
-              <div className="bg-[#1E1B17] border border-white/[0.06] rounded-[1.5rem] p-5">
-                <h3 className="font-serif font-bold text-white text-[18px] mb-4 flex items-center gap-2"><CalendarIcon className="text-ndfm-gold" size={18}/> Mis Eventos</h3>
+              <div className="bg-gradient-to-br from-[#1E1920] to-[#1C1916] border border-emerald-500/15 rounded-[2rem] p-5 shadow-[0_0_25px_rgba(16,185,129,0.06)]">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-serif font-bold text-white text-[18px] flex items-center gap-2"><CalendarIcon className="text-emerald-400" size={18}/> Mis Eventos</h3>
+                  {isAdmin && (
+                    <button onClick={() => navigate("/admin/planificador")} className="flex items-center gap-1 bg-emerald-500/15 border border-emerald-500/25 text-emerald-300 font-sans text-[9px] font-bold px-3 py-1.5 rounded-full hover:bg-emerald-500/25 transition-all">
+                      <Edit2 size={10} /> Gestionar
+                    </button>
+                  )}
+                </div>
                 {misEventos.length === 0 ? <p className="text-[12px] text-white/40">No te has registrado a ningún evento.</p> : (
                   <div className="flex gap-4 overflow-x-auto pb-4 custom-scrollbar">
                     {misEventos.map(e => (
@@ -422,15 +454,22 @@ export default function PerfilPage() {
               {/* Note: Badges now shown via BiblicalAchievements above */}
 
               {/* Growth Ranking + Leaderboard — combined gaming style */}
-              <div className="bg-gradient-to-br from-[#1A1520] to-[#171411] border border-white/[0.08] rounded-[2rem] overflow-hidden shadow-2xl">
-                <div className="px-5 pt-5 pb-3 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500/30 to-rose-500/20 flex items-center justify-center">
-                    <Trophy size={18} className="text-amber-400" />
+              <div className="bg-gradient-to-br from-[#1A1520] to-[#171411] border border-amber-500/15 rounded-[2rem] overflow-hidden shadow-[0_0_30px_rgba(234,179,8,0.08)]">
+                <div className="px-5 pt-5 pb-3 flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500/30 to-rose-500/20 flex items-center justify-center shadow-[0_0_15px_rgba(234,179,8,0.2)]">
+                      <Trophy size={18} className="text-amber-400" />
+                    </div>
+                    <div>
+                      <h3 className="font-sans font-black text-white text-[15px]">Leaderboard</h3>
+                      <p className="font-sans text-[9px] text-white/30">Ranking de crecimiento espiritual</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-sans font-black text-white text-[15px]">Leaderboard</h3>
-                    <p className="font-sans text-[9px] text-white/30">Ranking de crecimiento espiritual</p>
-                  </div>
+                  {isAdmin && (
+                    <button onClick={() => navigate("/admin/crecimiento")} className="flex items-center gap-1 bg-amber-500/15 border border-amber-500/25 text-amber-300 font-sans text-[9px] font-bold px-3 py-1.5 rounded-full hover:bg-amber-500/25 transition-all">
+                      <Edit2 size={10} /> Admin
+                    </button>
+                  )}
                 </div>
                 <div className="px-5 pb-5">
                   <GrowthRanking compact />
@@ -438,7 +477,7 @@ export default function PerfilPage() {
               </div>
 
               {/* Conexión por Intereses */}
-              <div className="bg-gradient-to-r from-ndfm-gold/10 to-[#1E1B17] border border-ndfm-gold/15 rounded-[1.5rem] p-6">
+              <div className="bg-gradient-to-r from-ndfm-gold/10 via-amber-500/5 to-[#1E1B17] border border-ndfm-gold/20 rounded-[2rem] p-6 shadow-[0_0_30px_rgba(209,171,92,0.08)]">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-serif font-bold text-white text-[20px] flex items-center gap-2"><Zap className="text-ndfm-gold" size={20}/> Conecta tus talentos!</h3>
                   <button onClick={() => { setTalentoForm(miTalento || { talents: "", availability: "", phone: "" }); setShowTalentoForm(true); }} className="font-sans font-bold text-[11px] bg-ndfm-gold text-ndfm-dark px-4 py-2 rounded-full hover:bg-ndfm-gold-light">Actualizar Mi Perfil de Servicio</button>
@@ -454,6 +493,31 @@ export default function PerfilPage() {
 
               {/* Settings Section */}
               <ProfileSettings user={user} onTogglePref={togglePref} />
+
+              {/* Admin Master Controls */}
+              {isAdmin && (
+                <div className="bg-gradient-to-br from-rose-500/8 to-[#1E1B17] border border-rose-500/15 rounded-[2rem] p-5 shadow-[0_0_25px_rgba(244,63,94,0.06)]">
+                  <h3 className="font-sans text-[11px] font-black text-rose-400 uppercase tracking-[3px] mb-4 flex items-center gap-2">
+                    <Settings size={14} /> Admin: Gestión Rápida
+                  </h3>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {[
+                      { label: "Usuarios", route: "/admin/centro", color: "from-ndfm-gold/20 to-amber-600/10 border-ndfm-gold/25 text-ndfm-gold" },
+                      { label: "Devocionales", route: "/devocionales", color: "from-sky-500/20 to-cyan-500/10 border-sky-500/25 text-sky-300" },
+                      { label: "Eventos", route: "/admin/planificador", color: "from-emerald-500/20 to-teal-500/10 border-emerald-500/25 text-emerald-300" },
+                      { label: "Badges", route: "/admin/centro", color: "from-purple-500/20 to-indigo-500/10 border-purple-500/25 text-purple-300" },
+                      { label: "Retos", route: "/retos", color: "from-orange-500/20 to-red-500/10 border-orange-500/25 text-orange-300" },
+                      { label: "Reportes", route: "/admin/reportes", color: "from-indigo-500/20 to-violet-500/10 border-indigo-500/25 text-indigo-300" },
+                      { label: "Formularios", route: "/formularios", color: "from-fuchsia-500/20 to-pink-500/10 border-fuchsia-500/25 text-fuchsia-300" },
+                      { label: "Encuestas", route: "/encuestas", color: "from-rose-500/20 to-pink-500/10 border-rose-500/25 text-rose-300" },
+                    ].map(a => (
+                      <button key={a.label} onClick={() => navigate(a.route)} className={`bg-gradient-to-br ${a.color} border rounded-xl px-3 py-2.5 font-sans text-[10px] font-bold hover:scale-[1.03] active:scale-[0.97] transition-all text-center`}>
+                        {a.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
                 <button onClick={() => logout()} className="flex items-center gap-2 text-white/50 hover:text-white font-sans text-[13px] font-bold bg-white/5 px-8 py-3 rounded-full hover:bg-white/10 transition-colors w-full sm:w-auto">

@@ -22,15 +22,16 @@ export default function CelestialRewards({ user }) {
   ];
 
   return (
-    <div className="bg-gradient-to-br from-[#1E1920] via-[#1A1714] to-[#171411] border border-ndfm-gold/15 rounded-[2rem] overflow-hidden shadow-[0_0_40px_rgba(209,171,92,0.08)]">
+    <div className="bg-gradient-to-br from-[#1E1920] via-[#1A1714] to-[#171411] border border-ndfm-gold/20 rounded-[2rem] overflow-hidden shadow-[0_0_40px_rgba(209,171,92,0.12)]">
       {/* Header with animated sparkles */}
       <div className="px-5 pt-5 pb-3 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <motion.div
             animate={{ rotate: [0, 15, -15, 0] }}
             transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+            className="w-9 h-9 rounded-xl bg-gradient-to-br from-ndfm-gold/25 to-amber-600/15 flex items-center justify-center shadow-[0_0_15px_rgba(209,171,92,0.2)]"
           >
-            <Sparkles size={18} className="text-ndfm-gold" />
+            <Sparkles size={16} className="text-ndfm-gold" />
           </motion.div>
           <h3 className="font-sans text-[11px] font-black text-ndfm-gold uppercase tracking-[3px]">Recompensas Celestiales</h3>
         </div>

@@ -67,11 +67,11 @@ export default function SquadPanel() {
   ];
 
   return (
-    <div className="bg-gradient-to-br from-[#1A1520] to-[#171411] border border-white/[0.08] rounded-[2rem] overflow-hidden shadow-2xl">
+    <div className="bg-gradient-to-br from-[#1A1520] to-[#171411] border border-indigo-500/15 rounded-[2rem] overflow-hidden shadow-[0_0_30px_rgba(99,102,241,0.08)]">
       {/* Header */}
       <div className="px-5 pt-5 pb-3">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500/30 to-rose-500/20 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500/30 to-violet-500/20 flex items-center justify-center shadow-[0_0_15px_rgba(99,102,241,0.2)]">
             <Users size={18} className="text-indigo-400" />
           </div>
           <div>
@@ -81,11 +81,14 @@ export default function SquadPanel() {
         </div>
         {/* Tabs */}
         <div className="flex gap-1 bg-white/[0.03] rounded-xl p-1">
-          {TABS.map(t => (
-            <button key={t.key} onClick={() => setTab(t.key)} className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg font-sans text-[10px] font-bold transition-all ${tab === t.key ? "bg-ndfm-gold/15 text-ndfm-gold border border-ndfm-gold/20" : "text-white/40 hover:text-white/60"}`}>
-              <t.icon size={12} /> {t.label}
-            </button>
-          ))}
+          {TABS.map(t => {
+            const tabColors = { squad: "bg-indigo-500/15 text-indigo-300 border-indigo-500/25", feed: "bg-amber-500/15 text-amber-300 border-amber-500/25", discover: "bg-emerald-500/15 text-emerald-300 border-emerald-500/25" };
+            return (
+              <button key={t.key} onClick={() => setTab(t.key)} className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg font-sans text-[10px] font-bold transition-all ${tab === t.key ? `${tabColors[t.key]} border` : "text-white/40 hover:text-white/60"}`}>
+                <t.icon size={12} /> {t.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
