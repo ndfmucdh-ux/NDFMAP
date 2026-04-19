@@ -23,11 +23,14 @@ const navLinks = [
   { label: "Blog de Predicaciones", href: "/blog-predicaciones" },
   { label: "Series de Predicaciones", href: "/series-predicaciones" },
   { label: "Predicadores", href: "/predicadores" },
-  { label: "Red Apostólica UCDH", href: "/red-ucdh" },
-  { label: "Apóstoles Mojica", href: "/apostoles" },
-  { label: "Ap. Danny Soria", href: "/ap-danny-soria" },
-  { label: "Ap. Damaris Soria", href: "/ap-damaris-soria" },
-  { label: "Ap. Claribel Mojica", href: "/ap-claribel-mojica" },
+  { type: "pill", label: "Red Ap. FCD", href: "/apostoles", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png", sub: [
+    { label: "Ap. Rafael Mojica", href: "/apostoles" },
+    { label: "Ap. Claribel Mojica", href: "/ap-claribel-mojica" },
+  ]},
+  { type: "pill", label: "Red Ap. UCDH", href: "/red-ucdh", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png", sub: [
+    { label: "Ap. Danny Soria", href: "/ap-danny-soria" },
+    { label: "Ap. Damaris Soria", href: "/ap-damaris-soria" },
+  ]},
   { label: "Galería y Media", href: "/galeria" },
   { label: "En Vivo", href: "/transmision" }]
 },
@@ -194,9 +197,26 @@ export default function Nav() {
               </button>
 
               {link.items && activeDropdown === link.label &&
-            <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-64 z-50">
+            <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-72 z-50">
               <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl shadow-2xl py-3">
                   {link.items.filter(item => !item.leaderOnly || ["admin","pastor","lider","worship_leader","av_team","production","floor_manager"].includes(user?.role)).map((item) =>
+              item.type === "pill" ? (
+                <div key={item.label} className="px-3 py-1.5">
+                  <button onClick={() => scrollTo(item.href)} className="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-[rgba(209,171,92,0.1)] transition-all group/pill">
+                    <img src={item.image} alt={item.label} className="w-11 h-11 rounded-lg object-cover object-top border border-ndfm-gold/30 shadow-md shrink-0" />
+                    <div className="text-left">
+                      <span className="font-sans text-[13px] font-bold text-ndfm-gold group-hover/pill:text-ndfm-gold-light transition-colors">{item.label}</span>
+                      <span className="block font-sans text-[10px] text-white/35">Ver hub →</span>
+                    </div>
+                  </button>
+                  {item.sub && item.sub.map(s => (
+                    <button key={s.label} onClick={() => scrollTo(s.href)} className="w-full text-left pl-[60px] pr-4 py-1.5 font-sans text-[12px] text-white/50 hover:text-ndfm-gold hover:bg-[rgba(209,171,92,0.05)] transition-all flex items-center gap-2">
+                      <span className="w-1 h-1 rounded-full bg-ndfm-gold/30" />
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
+              ) : (
               <button
                 key={item.label}
                 onClick={() => scrollTo(item.href)}
@@ -205,7 +225,7 @@ export default function Nav() {
                       <span className="w-1 h-1 rounded-full bg-ndfm-gold/40" />
                       {item.label}
                     </button>
-              )}
+              ))}
               </div>
             </div>
             }
