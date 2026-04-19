@@ -32,12 +32,12 @@ export default function Apostoles() {
       <section className="relative overflow-hidden">
         {/* Background */}
         <div className="absolute inset-0">
-          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_25%]" />
+          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_20%] sm:object-[center_25%]" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/70 via-[#0A0806]/50 to-ndfm-dark" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/60 to-transparent" />
         </div>
 
-        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-10 sm:pb-14 lg:pb-20 px-4 sm:px-6 text-center">
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 px-4 sm:px-6 text-center min-h-[75vh] sm:min-h-0 flex flex-col justify-end sm:block">
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton fallback="/predicadores" />
           </div>

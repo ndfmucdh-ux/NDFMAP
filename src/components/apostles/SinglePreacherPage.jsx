@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import { Play, Clock, Plus, X, Search, Upload, Headphones } from "lucide-react";
 import { base44 } from "@/api/base44Client";
@@ -26,6 +26,7 @@ export default function SinglePreacherPage({
   const [search, setSearch] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [bioExpanded, setBioExpanded] = useState(false);
   const [formData, setFormData] = useState({
     title: "", speaker: name, series: "", date: "", duration: "",
     category: "General", thumbnail: "", video_url: "", audio_url: "",
@@ -64,11 +65,11 @@ export default function SinglePreacherPage({
       {/* ═══ HERO ═══ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={headerImage} alt="" className="w-full h-full object-cover object-[center_20%] sm:object-center" />
+          <img src={headerImage} alt="" className="w-full h-full object-cover object-[center_15%] sm:object-center" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/60 via-[#0A0806]/40 to-ndfm-dark" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/70 to-transparent" />
         </div>
-        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-8 sm:pb-12 lg:pb-20 px-4 sm:px-6 text-center">
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-12 sm:pb-14 lg:pb-20 px-4 sm:px-6 text-center min-h-[65vh] sm:min-h-0 flex flex-col justify-end sm:block">
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton fallback="/predicadores" />
           </div>
@@ -114,9 +115,14 @@ export default function SinglePreacherPage({
                   <h2 className="font-serif font-black text-white text-[26px] md:text-[32px] leading-tight mb-4 group-hover:text-ndfm-gold transition-colors duration-300">
                     {name}
                   </h2>
-                  <p className="font-sans text-white/55 text-[13px] md:text-[14px] leading-[1.9]">
+                  <p className={`font-sans text-white/55 text-[13px] md:text-[14px] leading-[1.9] ${!bioExpanded ? "line-clamp-4 md:line-clamp-none" : ""}`}>
                     {bio}
                   </p>
+                  {bio?.length > 150 && (
+                    <button onClick={() => setBioExpanded(!bioExpanded)} className="md:hidden font-sans text-ndfm-gold text-[12px] font-bold mt-2">
+                      {bioExpanded ? "Ver menos" : "Leer más..."}
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

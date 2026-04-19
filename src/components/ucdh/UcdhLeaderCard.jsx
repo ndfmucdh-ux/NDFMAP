@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 export default function UcdhLeaderCard({ name, title, image, bio, delay = 0, onNavigate }) {
+  const [expanded, setExpanded] = useState(false);
   return (
     <motion.div
       initial={{ opacity: 0, y: 40 }}
@@ -26,7 +28,12 @@ export default function UcdhLeaderCard({ name, title, image, bio, delay = 0, onN
           <h3 className="font-serif font-black text-white text-[22px] md:text-[26px] leading-tight mb-3 group-hover:text-ndfm-gold transition-colors duration-300">
             {name}
           </h3>
-          <p className="font-sans text-white/50 text-[13px] leading-[1.85] mb-5 line-clamp-4">{bio}</p>
+          <p className={`font-sans text-white/50 text-[13px] leading-[1.85] mb-3 ${!expanded ? "line-clamp-3 md:line-clamp-none" : ""}`}>{bio}</p>
+          {bio?.length > 120 && (
+            <button onClick={() => setExpanded(!expanded)} className="md:hidden font-sans text-ndfm-gold text-[12px] font-bold mb-3">
+              {expanded ? "Ver menos" : "Leer más..."}
+            </button>
+          )}
           {onNavigate && (
             <button
               onClick={onNavigate}

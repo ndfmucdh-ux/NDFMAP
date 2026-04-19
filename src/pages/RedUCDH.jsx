@@ -12,8 +12,7 @@ import UcdhCampusSection from "../components/ucdh/UcdhCampusSection";
 import UcdhContactSection from "../components/ucdh/UcdhContactSection";
 
 const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d58ec4a3c_Remove_all_words_202604181901.jpg";
-const LOGO_PNG = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/723a2088f_logo3.png";
-const LOGO_PHOTO = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
+const UCDH_LOGO = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d778e39ff_Remove_background_make_202604182023.png";
 
 const FOUNDERS = [
   {
@@ -59,12 +58,12 @@ export default function RedUCDH() {
       {/* ═══ HERO ═══ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_30%] sm:object-[center_40%]" />
+          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_20%] sm:object-[center_40%]" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/80 via-[#0A0806]/50 to-ndfm-dark" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(209,171,92,0.06),transparent_70%)]" />
         </div>
 
-        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-10 sm:pb-14 lg:pb-20 px-4 sm:px-6 text-center">
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 px-4 sm:px-6 text-center min-h-[75vh] sm:min-h-0 flex flex-col justify-end sm:block">
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton />
           </div>
@@ -85,14 +84,14 @@ export default function RedUCDH() {
             </p>
           </motion.div>
 
-          {/* UCDH Logo — circular photo badge, bottom-right */}
+          {/* UCDH Logo — bottom-right badge */}
           <motion.div
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.4 }}
-            className="absolute bottom-3 right-3 md:bottom-5 md:right-5 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full overflow-hidden border border-ndfm-gold/25 shadow-[0_2px_12px_rgba(209,171,92,0.2)] pointer-events-none select-none"
+            className="absolute bottom-3 right-3 md:bottom-5 md:right-5 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden bg-ndfm-dark/80 border border-ndfm-gold/30 shadow-[0_2px_16px_rgba(209,171,92,0.25)] pointer-events-none select-none flex items-center justify-center"
           >
-            <img src={LOGO_PHOTO} alt="UCDH" className="w-full h-full object-cover" draggable={false} />
+            <img src={UCDH_LOGO} alt="UCDH" className="w-[85%] h-[85%] object-contain" draggable={false} />
           </motion.div>
         </div>
       </section>

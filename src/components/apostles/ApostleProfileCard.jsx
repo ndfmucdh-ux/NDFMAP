@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 
 export default function ApostleProfileCard({ name, role, bio, image, delay = 0 }) {
+  const [expanded, setExpanded] = useState(false);
   return (
     <motion.div
       initial={{ opacity: 0, y: 40 }}
@@ -34,9 +36,14 @@ export default function ApostleProfileCard({ name, role, bio, image, delay = 0 }
             <h3 className="font-serif font-black text-white text-[22px] md:text-[26px] leading-tight mb-3 group-hover:text-ndfm-gold transition-colors duration-300">
               {name}
             </h3>
-            <p className="font-sans text-white/55 text-[13px] leading-[1.85] mb-0">
+            <p className={`font-sans text-white/55 text-[13px] leading-[1.85] mb-0 ${!expanded ? "line-clamp-3 md:line-clamp-none" : ""}`}>
               {bio}
             </p>
+            {bio?.length > 120 && (
+              <button onClick={() => setExpanded(!expanded)} className="md:hidden font-sans text-ndfm-gold text-[12px] font-bold mt-2">
+                {expanded ? "Ver menos" : "Leer más..."}
+              </button>
+            )}
           </div>
         </div>
       </div>
