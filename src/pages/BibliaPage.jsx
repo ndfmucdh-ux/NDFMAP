@@ -26,6 +26,9 @@ import BibleFloatingCTA from "../components/bible/BibleFloatingCTA";
 import BibleVerseExplainer from "../components/bible/BibleVerseExplainer";
 import BibleVerseReactions from "../components/bible/BibleVerseReactions";
 import BibleContinueReading, { saveLastRead } from "../components/bible/BibleContinueReading";
+import BibleSearch from "../components/bible/BibleSearch";
+import BibleChapterSummary from "../components/bible/BibleChapterSummary";
+import BibleReadingProgress, { markChapterRead } from "../components/bible/BibleReadingProgress";
 
 const VERSIONS = [
   { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
@@ -381,6 +384,17 @@ export default function BibliaPage() {
 
             {activeSidebarTab === "read" && (
               <>
+                {/* Bible Search */}
+                <BibleSearch
+                  version={version}
+                  isDark={isDark}
+                  bgCard={bgCard}
+                  onNavigate={(bId, ch) => {
+                    const foundBook = BOOKS.find(b => b.id === bId);
+                    if (foundBook) { setBook(foundBook); setChapter(ch); setVerses([]); }
+                  }}
+                />
+
                 {/* BTX4 External Link */}
                 <a href="https://btx4-juan.sociedadbiblicaiberoamericana.net/?standalone=1" target="_blank" rel="noopener noreferrer" className={`flex items-center justify-between w-full p-4 rounded-3xl border ${isDark ? 'bg-gradient-to-r from-ndfm-gold/20 to-transparent border-ndfm-gold/30' : 'bg-gradient-to-r from-[#F5E0AD]/50 to-white border-[#D1AB5C]/30'} hover:scale-[1.02] transition-transform mb-6`}>
                   <div className="flex items-center gap-3">
@@ -577,6 +591,9 @@ export default function BibliaPage() {
             {/* Reading Streak Stats */}
             <BibleReadingStreak isDark={isDark} bgCard={bgCard} />
 
+            {/* Reading Progress */}
+            <BibleReadingProgress isDark={isDark} bgCard={bgCard} />
+
             {/* Bible for Real Life — Youth Topics */}
             <BibleLifeTopics isDark={isDark} bgCard={bgCard} />
 
@@ -586,6 +603,11 @@ export default function BibliaPage() {
                 <h2 className="font-serif font-black text-[36px] md:text-[56px] leading-none mb-4">{book.name} {chapter}</h2>
                 <div className="w-16 h-1 bg-[#D1AB5C] mx-auto rounded-full" />
               </div>
+
+              {/* AI Chapter Summary */}
+              {!loading && verses.length > 0 && (
+                <BibleChapterSummary bookName={book.name} chapter={chapter} verses={verses} isDark={isDark} />
+              )}
 
               {loading ? (
                 <div className="flex flex-col items-center justify-center py-20 text-[#A6801C]">
@@ -771,6 +793,7 @@ export default function BibliaPage() {
                             chapters_read: newChapters,
                             last_bible_read: new Date().toISOString()
                           });
+                          markChapterRead(book.id, chapter);
                           alert(`¡Capítulo completado! +5 Puntos de Fe\n🔥 Racha: ${newStreak} días\n📖 Capítulos leídos: ${newChapters}`);
                         } else {
                           alert("¡Capítulo completado! Inicia sesión para ganar puntos de fe por tu lectura.");
