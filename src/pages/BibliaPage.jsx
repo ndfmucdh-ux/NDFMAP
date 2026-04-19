@@ -3,7 +3,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
-import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X, Share2, Sun, Moon, ArrowLeftRight, Link2 } from "lucide-react";
+import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X, Share2, Sun, Moon, ArrowLeftRight, Link2, Languages, Image } from "lucide-react";
 import ReadingControls from "../components/bible/ReadingControls";
 import VerseOfTheDay from "../components/bible/VerseOfTheDay";
 import PersonalReadingPlan from "../components/bible/PersonalReadingPlan";
@@ -32,6 +32,9 @@ import BibleReadingProgress, { markChapterRead } from "../components/bible/Bible
 import BibleCrossReferences from "../components/bible/BibleCrossReferences";
 import BibleAudioPlayer from "../components/bible/BibleAudioPlayer";
 import BibleBookmarkCategories from "../components/bible/BibleBookmarkCategories";
+import BibleWordStudy from "../components/bible/BibleWordStudy";
+import BibleReadingTimer from "../components/bible/BibleReadingTimer";
+import BibleVerseImageCreator from "../components/bible/BibleVerseImageCreator";
 
 const VERSIONS = [
   { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
@@ -158,6 +161,12 @@ export default function BibliaPage() {
 
   // Cross-references state
   const [crossRefVerse, setCrossRefVerse] = useState(null); // { verseNum, text }
+
+  // Word study state
+  const [wordStudyVerse, setWordStudyVerse] = useState(null); // { verseNum, text }
+
+  // Verse image creator state
+  const [imageVerse, setImageVerse] = useState(null); // { verseNum, text }
 
   // Multi-verse copy state
   const [showCopyMenu, setShowCopyMenu] = useState(null);
@@ -414,7 +423,7 @@ export default function BibliaPage() {
                 </a>
 
                 {/* Version Selector */}
-                <div className={`${bgCard} rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border transition-colors`}>
+                <div className={`rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border transition-colors ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-sky-500/15 shadow-[0_0_20px_rgba(14,165,233,0.05)]' : 'bg-white border-[#E0D6C2]/30'}`}>
                   <label className="font-sans text-[11px] font-bold text-[#A6801C] uppercase tracking-wider mb-3 block">Traducción</label>
                   <Select value={version} onValueChange={(val) => { setVersion(val); setVerses([]); }}>
                     <SelectTrigger className={`w-full ${bgInput} font-serif font-bold text-[14px] px-4 py-6 rounded-xl border-none shadow-none`}>
@@ -429,7 +438,7 @@ export default function BibliaPage() {
                 </div>
 
                 {/* Navigation (Book/Chapter/Verse) */}
-                <div className={`${bgCard} rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border transition-colors`}>
+                <div className={`rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border transition-colors ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-amber-500/15 shadow-[0_0_20px_rgba(234,179,8,0.05)]' : 'bg-white border-[#E0D6C2]/30'}`}>
                   <label className="font-sans text-[11px] font-bold text-[#A6801C] uppercase tracking-wider mb-3 block">Navegación</label>
                   
                   <button 
@@ -567,6 +576,9 @@ export default function BibliaPage() {
               </>
             )}
 
+            {/* Reading Timer */}
+            <BibleReadingTimer isDark={isDark} bgCard={bgCard} />
+
             {/* Daily Challenges */}
             <BibleDailyChallenges isDark={isDark} bgCard={bgCard} />
 
@@ -615,7 +627,7 @@ export default function BibliaPage() {
             {/* Bible for Real Life — Youth Topics */}
             <BibleLifeTopics isDark={isDark} bgCard={bgCard} />
 
-            <div className={`${bgCard} rounded-[2.5rem] p-6 md:p-14 shadow-lg border min-h-[70vh] transition-colors relative`}>
+            <div className={`rounded-[2.5rem] p-6 md:p-14 shadow-2xl border min-h-[70vh] transition-colors relative ${isDark ? 'bg-gradient-to-br from-[#1E1920] via-[#1C1916] to-[#171411] border-ndfm-gold/15 shadow-[0_0_40px_rgba(209,171,92,0.06)]' : 'bg-white border-[#E0D6C2]/30 shadow-lg'}`}>
               
               <div className="text-center mb-10">
                 <h2 className="font-serif font-black text-[36px] md:text-[56px] leading-none mb-4">{book.name} {chapter}</h2>
@@ -742,6 +754,14 @@ export default function BibliaPage() {
                             <Link2 size={16} />
                           </button>
 
+                          <button onClick={() => setWordStudyVerse({ verseNum: v.verse, text: v.text })} className="p-2 rounded-full transition-colors text-[#A09B92] hover:bg-violet-500/10 hover:text-violet-400" title="Estudio de palabras">
+                            <Languages size={16} />
+                          </button>
+
+                          <button onClick={() => setImageVerse({ verseNum: v.verse, text: v.text })} className="p-2 rounded-full transition-colors text-[#A09B92] hover:bg-fuchsia-500/10 hover:text-fuchsia-400" title="Crear imagen">
+                            <Image size={16} />
+                          </button>
+
                           <div className="relative">
                             <button onClick={() => setShowCopyMenu(showCopyMenu === v.verse ? null : v.verse)} className="p-2 rounded-full text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold transition-colors" title="Compartir/Copiar">
                               <Share2 size={16} />
@@ -849,6 +869,34 @@ export default function BibliaPage() {
 
         </div>
       </div>
+
+      {/* Word Study Modal */}
+      <AnimatePresence>
+        {wordStudyVerse && (
+          <BibleWordStudy
+            bookName={book.name}
+            chapter={chapter}
+            verseNum={wordStudyVerse.verseNum}
+            verseText={wordStudyVerse.text}
+            isDark={isDark}
+            onClose={() => setWordStudyVerse(null)}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Verse Image Creator Modal */}
+      <AnimatePresence>
+        {imageVerse && (
+          <BibleVerseImageCreator
+            bookName={book.name}
+            chapter={chapter}
+            verseNum={imageVerse.verseNum}
+            verseText={imageVerse.text}
+            isDark={isDark}
+            onClose={() => setImageVerse(null)}
+          />
+        )}
+      </AnimatePresence>
 
       {/* Cross References Modal */}
       <AnimatePresence>

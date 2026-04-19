@@ -20,9 +20,9 @@ export default function BibleReadingStreak({ isDark, bgCard }) {
   }, []);
 
   const stats = [
-    { icon: Flame, label: "Racha", value: `${streak} días`, color: "text-orange-400", bg: "from-orange-500/20 to-red-500/10", border: "border-orange-400/20" },
-    { icon: BookOpen, label: "Capítulos", value: totalChapters, color: "text-sky-400", bg: "from-sky-500/20 to-blue-500/10", border: "border-sky-400/20" },
-    { icon: Trophy, label: "Nivel Fe", value: level, color: "text-ndfm-gold", bg: "from-ndfm-gold/20 to-amber-600/10", border: "border-ndfm-gold/20" },
+    { icon: Flame, label: "Racha", value: `${streak} días`, color: "text-orange-400", bg: "from-orange-500/20 to-red-500/10", border: "border-orange-400/20", glow: "shadow-[0_0_20px_rgba(249,115,22,0.12)]" },
+    { icon: BookOpen, label: "Capítulos", value: totalChapters, color: "text-sky-400", bg: "from-sky-500/20 to-blue-500/10", border: "border-sky-400/20", glow: "shadow-[0_0_20px_rgba(14,165,233,0.12)]" },
+    { icon: Trophy, label: "Nivel Fe", value: level, color: "text-ndfm-gold", bg: "from-ndfm-gold/20 to-amber-600/10", border: "border-ndfm-gold/20", glow: "shadow-[0_0_20px_rgba(209,171,92,0.12)]" },
   ];
 
   return (
@@ -32,14 +32,19 @@ export default function BibleReadingStreak({ isDark, bgCard }) {
         return (
           <motion.div
             key={s.label}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 * i }}
-            className={`${bgCard} border rounded-2xl p-4 text-center transition-colors`}
+            initial={{ opacity: 0, y: 16, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ delay: 0.1 * i, type: "spring", stiffness: 200 }}
+            whileHover={{ scale: 1.04, y: -2 }}
+            className={`bg-gradient-to-br from-[#1E1920] to-[#1C1916] border ${s.border} rounded-2xl p-4 text-center transition-colors ${s.glow}`}
           >
-            <div className={`w-10 h-10 mx-auto rounded-xl bg-gradient-to-br ${s.bg} border ${s.border} flex items-center justify-center mb-2`}>
+            <motion.div
+              animate={{ scale: [1, 1.1, 1] }}
+              transition={{ repeat: Infinity, duration: 3, delay: i * 0.5 }}
+              className={`w-10 h-10 mx-auto rounded-xl bg-gradient-to-br ${s.bg} border ${s.border} flex items-center justify-center mb-2`}
+            >
               <Icon size={18} className={s.color} />
-            </div>
+            </motion.div>
             <p className={`font-sans font-black text-[20px] ${isDark ? 'text-white' : 'text-ndfm-charcoal'}`}>{s.value}</p>
             <p className="font-sans text-[10px] text-ndfm-gray uppercase tracking-wider font-bold">{s.label}</p>
           </motion.div>
