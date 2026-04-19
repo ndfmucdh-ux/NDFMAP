@@ -9,6 +9,7 @@ import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import LongPressWrapper from "../components/LongPressWrapper";
 import AiImageGenerator from "../components/AiImageGenerator";
+import RealTimePrayerWidget from "../components/oracion/RealTimePrayerWidget";
 import { motion } from "framer-motion";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
@@ -118,6 +119,13 @@ export default function ComunidadHub() {
             <span className="font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase">EVENTOS DE LA COMUNIDAD</span>
           </div>
           <EventosMiniSection />
+        </div>
+      </div>
+
+      {/* Real-Time Prayer Widget */}
+      <div className="py-6 px-4 lg:px-20">
+        <div className="max-w-[1200px] mx-auto">
+          <RealTimePrayerWidget />
         </div>
       </div>
 

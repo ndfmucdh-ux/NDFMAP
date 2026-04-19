@@ -6,6 +6,7 @@ import SermonPdfSummaryCard from "../sermon/SermonPdfSummaryCard";
 import PodcastLinks from "../sermon/PodcastLinks";
 import AiImageGenerator from "../AiImageGenerator";
 import MiniCalendarPicker from "../MiniCalendarPicker";
+import ContentActionBar from "../shared/ContentActionBar";
 
 export default function ApostlesSermonSection() {
   const { user } = useAuth();
@@ -112,6 +113,16 @@ export default function ApostlesSermonSection() {
                     <p className="font-sans text-ndfm-gold text-[11px] font-semibold mb-1">{s.speaker}</p>
                     <p className="font-sans text-white/30 text-[10px]">{s.date}</p>
                     <PodcastLinks applePodcastUrl={s.apple_podcast_url} spotifyUrl={s.spotify_url} className="mt-2" />
+                    <div className="mt-3 pt-3 border-t border-white/5">
+                      <ContentActionBar
+                        title={s.title}
+                        shareUrl={`${window.location.origin}/blog-predicaciones?id=${s.id}`}
+                        textContent={`${s.title} — ${s.speaker}`}
+                        pdfUrl={s.pdf_url}
+                        emailSubject={`NDFM Sermón — ${s.title}`}
+                        compact
+                      />
+                    </div>
                   </div>
                 </a>
                 <SermonPdfSummaryCard
