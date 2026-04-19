@@ -23,6 +23,9 @@ import BibleLifeTopics from "../components/bible/BibleLifeTopics";
 import BibleGuidedPrayer from "../components/bible/BibleGuidedPrayer";
 import BibleDailyChallenges from "../components/bible/BibleDailyChallenges";
 import BibleFloatingCTA from "../components/bible/BibleFloatingCTA";
+import BibleVerseExplainer from "../components/bible/BibleVerseExplainer";
+import BibleVerseReactions from "../components/bible/BibleVerseReactions";
+import BibleContinueReading, { saveLastRead } from "../components/bible/BibleContinueReading";
 
 const VERSIONS = [
   { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
@@ -143,6 +146,9 @@ export default function BibliaPage() {
   
   // Compare versions state
   const [compareVerse, setCompareVerse] = useState(null); // { verseNum }
+
+  // AI Explainer state
+  const [explainVerse, setExplainVerse] = useState(null); // { verseNum, text }
 
   // Multi-verse copy state
   const [showCopyMenu, setShowCopyMenu] = useState(null);
@@ -316,6 +322,8 @@ export default function BibliaPage() {
       setLoading(false);
     };
     fetchChapter();
+    // Save last read position
+    saveLastRead(book.id, book.name, chapter, version);
   }, [version, book.id, chapter]);
 
   const scrollToVerse = (verseNum) => {
@@ -551,6 +559,18 @@ export default function BibliaPage() {
 
           {/* Main Reading Area */}
           <div className="lg:col-span-9">
+            {/* Continue Reading Banner */}
+            <BibleContinueReading
+              currentBookId={book.id}
+              currentChapter={chapter}
+              isDark={isDark}
+              bgCard={bgCard}
+              onNavigate={(bId, ch, ver) => {
+                const foundBook = BOOKS.find(b => b.id === bId);
+                if (foundBook) { setBook(foundBook); setChapter(ch); if (ver) setVersion(ver); setVerses([]); }
+              }}
+            />
+
             {/* Hero Verse Carousel */}
             <BibleHeroVerse />
 
@@ -619,6 +639,9 @@ export default function BibliaPage() {
                               {v.text}
                             </p>
                             
+                            {/* Verse Reactions */}
+                            <BibleVerseReactions verseKey={id} isDark={isDark} />
+
                             {/* In-line Mini Notes display */}
                             {noteCount > 0 && (
                               <div className="mt-3 flex gap-2 flex-wrap">
@@ -664,6 +687,10 @@ export default function BibliaPage() {
 
                           <button onClick={() => setCompareVerse({ verseNum: v.verse })} className="p-2 rounded-full transition-colors text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold" title="Comparar versiones">
                             <ArrowLeftRight size={16} />
+                          </button>
+
+                          <button onClick={() => setExplainVerse({ verseNum: v.verse, text: v.text })} className="p-2 rounded-full transition-colors text-[#A09B92] hover:bg-purple-500/10 hover:text-purple-400" title="Explicación IA">
+                            <Info size={16} />
                           </button>
 
                           <div className="relative">
@@ -772,6 +799,20 @@ export default function BibliaPage() {
 
         </div>
       </div>
+
+      {/* AI Verse Explainer Modal */}
+      <AnimatePresence>
+        {explainVerse && (
+          <BibleVerseExplainer
+            bookName={book.name}
+            chapter={chapter}
+            verseNum={explainVerse.verseNum}
+            verseText={explainVerse.text}
+            isDark={isDark}
+            onClose={() => setExplainVerse(null)}
+          />
+        )}
+      </AnimatePresence>
 
       {compareVerse && (
         <VersionCompare
