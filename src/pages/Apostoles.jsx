@@ -14,7 +14,7 @@ const RAFAEL = {
   name: "Apóstol Rafael Mojica",
   role: "Apóstol · Fundador",
   image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/8e86d93ee_Papaphoto12.jpg",
-  bio: "Apóstol Rafael Mojica, junto con su esposa la Apóstol Claribel Mojica, son los fundadores y líderes apostólicos de Nación de Fe, con su campus principal en Kissimmee, Florida. Su red de ministerio abarca 138 iglesias en 15 países y 14 estados de Norteamérica. Es fundador de la Escuela Online de la Paternidad, la Red Apostólica Internacional \"El Diseño Padre Hijos\" y anfitrión de la Conferencia Internacional \"Rompiendo Los Esquemas\". Apasionado predicador del Reino de Dios y de la paternidad espiritual, las enseñanzas del Apóstol Rafael se transmiten semanalmente en español e inglés por televisión, radio y redes sociales, llegando a miles de personas. Es padre de tres hijos y abuelo de cuatro nietos. Él y su familia residen en Kissimmee, Florida.",
+  bio: "Apóstol Rafael Mojica, junto con su esposa la Apóstol Claribel Mojica, son los fundadores y líderes apostólicos de Nación de Fe, con su campus principal en Kissimmee, Florida. Su red de ministerio abarca 138 iglesias en 15 países y 14 estados de Norteamérica. Es fundador de la Escuela Online de la Paternidad, la Red Apostólica Internacional \"El Diseño de Hijos del Padre\" y anfitrión de la Conferencia Internacional \"Rompiendo Los Esquemas\". Apasionado predicador del Reino de Dios y de la paternidad espiritual, las enseñanzas del Apóstol Rafael se transmiten semanalmente en español e inglés por televisión, radio y redes sociales, llegando a miles de personas. Es padre de tres hijos y abuelo de cuatro nietos. Él y su familia residen en Kissimmee, Florida.",
 };
 
 const CLARIBEL = {
@@ -43,7 +43,7 @@ export default function Apostoles() {
   const heroImage = heroData?.image_url || HEADER_IMAGE;
   const heroTag = heroData?.tag || "LIDERAZGO APOSTÓLICO";
   const heroTitle = heroData?.title || "Apóstoles Rafael & Claribel Mojica";
-  const heroSubtitle = heroData?.subtitle || 'Fundadores de Nación de Fe Internacional — Red Apostólica "El Diseño Padre Hijos" (The Fathers Children Design Apostolic Network)';
+  const heroSubtitle = heroData?.subtitle || 'Fundadores de Nación de Fe Internacional — Red Apostólica "El Diseño de Hijos del Padre"';
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
@@ -63,7 +63,7 @@ export default function Apostoles() {
           </button>
         )}
 
-        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: '75dvh' }}>
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: '85dvh' }}>
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton fallback="/predicadores" />
           </div>
@@ -72,22 +72,13 @@ export default function Apostoles() {
             <span className="inline-flex items-center gap-2 bg-ndfm-gold/15 border border-ndfm-gold/25 text-ndfm-gold font-sans text-[10px] font-black tracking-[4px] uppercase px-6 py-2 rounded-full mb-5 backdrop-blur">
               {heroTag}
             </span>
-            <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(28px,6vw,60px)", lineHeight: 1.05 }}>
+            <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(28px,6vw,56px)", lineHeight: 1.05 }}>
               {heroTitle.includes("&") ? <>{heroTitle.split("&")[0]}<span className="text-ndfm-gold">&</span>{heroTitle.split("&")[1]}</> : heroTitle}
             </h1>
             <div className="w-16 h-1 bg-ndfm-gold mx-auto rounded-full mb-5" />
-            <p className="font-serif text-white/60 text-[15px] md:text-[18px] leading-relaxed max-w-[650px] mx-auto">
+            <p className="font-serif text-white/60 text-[14px] md:text-[17px] leading-relaxed max-w-[600px] mx-auto">
               {heroSubtitle}
             </p>
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, duration: 0.5 }} className="flex flex-wrap justify-center gap-6 md:gap-10 mt-8">
-            {[{ value: "138", label: "Iglesias" }, { value: "15", label: "Países" }, { value: "14", label: "Estados" }].map(stat => (
-              <div key={stat.label} className="text-center">
-                <p className="font-serif font-black text-ndfm-gold text-[28px] md:text-[36px] leading-none">{stat.value}</p>
-                <p className="font-sans text-white/40 text-[10px] font-bold tracking-[2px] uppercase mt-1">{stat.label}</p>
-              </div>
-            ))}
           </motion.div>
         </div>
       </section>
@@ -96,7 +87,7 @@ export default function Apostoles() {
         <AdminHeroEditor
           pageId={PAGE_ID}
           current={heroData}
-          defaults={{ image_url: HEADER_IMAGE, tag: "LIDERAZGO APOSTÓLICO", title: "Apóstoles Rafael & Claribel Mojica", subtitle: 'Fundadores de Nación de Fe Internacional — Red Apostólica "El Diseño Padre Hijos"' }}
+          defaults={{ image_url: HEADER_IMAGE, tag: "LIDERAZGO APOSTÓLICO", title: "Apóstoles Rafael & Claribel Mojica", subtitle: 'Fundadores de Nación de Fe Internacional — Red Apostólica "El Diseño de Hijos del Padre"' }}
           onSave={(updated) => { setHeroData(updated); setEditingHero(false); }}
           onClose={() => setEditingHero(false)}
         />

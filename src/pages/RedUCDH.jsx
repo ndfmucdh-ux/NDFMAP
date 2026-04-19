@@ -25,7 +25,7 @@ const FOUNDERS = [
     name: "Apóstol Rafael Mojica",
     title: "Fundador · Apóstol Principal",
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/8e86d93ee_Papaphoto12.jpg",
-    bio: "Apóstol Rafael Mojica, junto con su esposa la Apóstol Claribel Mojica, son los fundadores y líderes apostólicos de Nación de Fe, con su campus principal en Kissimmee, Florida. Su red de ministerio abarca 138 iglesias en 15 países y 14 estados de Norteamérica. Apasionado predicador del Reino y de la paternidad espiritual.",
+    bio: "Apóstol Rafael Mojica, junto con su esposa la Apóstol Claribel Mojica, son los fundadores y líderes apostólicos de Nación de Fe, con su campus principal en Kissimmee, Florida. Su red de ministerio abarca 138 iglesias en 15 países y 14 estados de Norteamérica. Apasionado predicador del Reino y del Diseño de Hijos del Padre.",
     link: "/apostoles",
   },
   {
@@ -72,7 +72,7 @@ export default function RedUCDH() {
   const heroImage = heroData?.image_url || HEADER_IMAGE;
   const heroTag = heroData?.tag || "RED APOSTÓLICA INTERNACIONAL";
   const heroTitle = heroData?.title || "Una Casa de Hijos";
-  const heroSubtitle = heroData?.subtitle || "UCDH — Formando líderes con pasión por el Espíritu Santo, el Diseño de Paternidad y una vida de experiencias sobrenaturales.";
+  const heroSubtitle = heroData?.subtitle || "UCDH — Formando líderes con pasión por el Espíritu Santo, el Diseño de Hijos del Padre y una vida de experiencias sobrenaturales.";
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
@@ -84,6 +84,8 @@ export default function RedUCDH() {
           <img src={heroImage} alt="" className="w-full h-full object-cover object-top sm:object-[center_35%]" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/80 via-[#0A0806]/50 to-ndfm-dark" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(209,171,92,0.06),transparent_70%)]" />
+          {/* UCDH Logo overlay — positioned below hero text area */}
+          <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b7f23d3a7_Logotry.png" alt="" className="absolute bottom-3 right-3 sm:bottom-8 sm:right-8 h-14 sm:h-24 w-auto opacity-50 pointer-events-none select-none z-[5] drop-shadow-lg" />
         </div>
 
         {isAdmin && (
@@ -116,14 +118,14 @@ export default function RedUCDH() {
         <AdminHeroEditor
           pageId={PAGE_ID}
           current={heroData}
-          defaults={{ image_url: HEADER_IMAGE, tag: "RED APOSTÓLICA INTERNACIONAL", title: "Una Casa de Hijos", subtitle: "UCDH — Formando líderes con pasión por el Espíritu Santo, el Diseño de Paternidad y una vida de experiencias sobrenaturales." }}
+          defaults={{ image_url: HEADER_IMAGE, tag: "RED APOSTÓLICA INTERNACIONAL", title: "Una Casa de Hijos", subtitle: "UCDH — Formando líderes con pasión por el Espíritu Santo, el Diseño de Hijos del Padre y una vida de experiencias sobrenaturales." }}
           onSave={(updated) => { setHeroData(updated); setEditingHero(false); }}
           onClose={() => setEditingHero(false)}
         />
       )}
 
       {/* ═══ STATS ═══ */}
-      <UcdhStatsBar />
+      {/* Stats removed — those belong to Nación de Fe Main Campus, not UCDH */}
 
       {/* ═══ MISSION / VISION ═══ */}
       <UcdhMissionSection />
@@ -137,7 +139,7 @@ export default function RedUCDH() {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
             <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-3">PATERNIDAD Y COBERTURA APOSTÓLICA</span>
             <h2 className="font-serif font-black text-white text-[28px] md:text-[40px] leading-tight">Apóstoles y Padres Espirituales</h2>
-            <p className="font-sans text-white/40 text-[13px] mt-3 max-w-[600px] mx-auto">Fundadores de Nación de Fe Internacional y la Red Apostólica "El Diseño Padre Hijos"</p>
+            <p className="font-sans text-white/40 text-[13px] mt-3 max-w-[600px] mx-auto">Fundadores de Nación de Fe Internacional y la Red Apostólica "El Diseño de Hijos del Padre"</p>
             <div className="w-12 h-1 bg-ndfm-gold mx-auto mt-4 rounded-full" />
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
