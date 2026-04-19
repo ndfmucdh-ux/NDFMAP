@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 
 const STATS = [
-  { value: "1", label: "Universidad UCDH" },
+  { value: "1", label: "Universidad" },
   { value: "2", label: "Fundadores" },
   { value: "3", label: "Pilares" },
 ];
