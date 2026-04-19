@@ -31,28 +31,24 @@ export default function Apostoles() {
       <section className="relative overflow-hidden">
         {/* Background */}
         <div className="absolute inset-0">
-          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_35%] sm:object-[center_35%]" style={{ minHeight: '100%' }} />
+          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_25%]" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/70 via-[#0A0806]/50 to-ndfm-dark" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/60 to-transparent" />
         </div>
 
-        <div className="relative z-10 pt-24 sm:pt-32 lg:pt-40 pb-12 sm:pb-16 lg:pb-24 px-4 sm:px-6 text-center">
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-10 sm:pb-14 lg:pb-20 px-4 sm:px-6 text-center">
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton fallback="/predicadores" />
           </div>
 
-          {/* Logo — gold emblem in circle */}
+          {/* Logo — small clean circle */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="mx-auto mb-6 w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 overflow-hidden rounded-full bg-ndfm-dark/80 border border-ndfm-gold/20 shadow-[0_4px_30px_rgba(209,171,92,0.25)]"
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="mx-auto mb-5 w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 rounded-full overflow-hidden border border-ndfm-gold/25 shadow-[0_2px_16px_rgba(209,171,92,0.2)]"
           >
-            <img
-              src={LOGO_PNG}
-              alt="Nación de Fe"
-              className="w-full h-[160%] object-cover object-top"
-            />
+            <img src={LOGO_PNG} alt="NF" className="w-full h-full object-cover" draggable={false} />
           </motion.div>
 
           <motion.div

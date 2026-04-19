@@ -58,12 +58,12 @@ export default function RedUCDH() {
       {/* ═══ HERO ═══ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_30%] sm:object-[center_40%] animate-ken-burns" style={{ minHeight: '100%' }} />
+          <img src={HEADER_IMAGE} alt="" className="w-full h-full object-cover object-[center_30%] sm:object-[center_40%]" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/80 via-[#0A0806]/50 to-ndfm-dark" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(209,171,92,0.06),transparent_70%)]" />
         </div>
 
-        <div className="relative z-10 pt-24 sm:pt-32 lg:pt-44 pb-14 sm:pb-20 lg:pb-28 px-4 sm:px-6 text-center">
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-10 sm:pb-14 lg:pb-20 px-4 sm:px-6 text-center">
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton />
           </div>
@@ -84,14 +84,14 @@ export default function RedUCDH() {
             </p>
           </motion.div>
 
-          {/* UCDH Logo — bottom-right circle badge */}
+          {/* UCDH Logo — small circle badge, bottom-right */}
           <motion.div
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, ease: "easeOut", delay: 0.4 }}
-            className="absolute bottom-3 right-3 md:bottom-6 md:right-6 w-14 h-14 sm:w-16 sm:h-16 md:w-22 md:h-22 lg:w-24 lg:h-24 overflow-hidden rounded-full bg-[#1a1714] border border-ndfm-gold/25 shadow-[0_4px_24px_rgba(209,171,92,0.2)]"
+            transition={{ duration: 0.6, ease: "easeOut", delay: 0.4 }}
+            className="absolute bottom-3 right-3 md:bottom-5 md:right-5 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full overflow-hidden border border-ndfm-gold/25 shadow-[0_2px_16px_rgba(209,171,92,0.15)] pointer-events-none select-none"
           >
-            <img src={LOGO} alt="UCDH" className="w-[130%] h-[130%] object-cover object-[center_35%] -ml-[15%] -mt-[5%] opacity-80" />
+            <img src={LOGO} alt="UCDH" className="w-full h-full object-cover" draggable={false} />
           </motion.div>
         </div>
       </section>

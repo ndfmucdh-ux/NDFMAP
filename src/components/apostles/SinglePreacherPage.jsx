@@ -64,11 +64,11 @@ export default function SinglePreacherPage({
       {/* ═══ HERO ═══ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={headerImage} alt="" className="w-full h-full object-cover object-[center_20%] sm:object-center" style={{ minHeight: '100%' }} />
+          <img src={headerImage} alt="" className="w-full h-full object-cover object-[center_20%] sm:object-center" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/60 via-[#0A0806]/40 to-ndfm-dark" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/70 to-transparent" />
         </div>
-        <div className="relative z-10 pt-24 sm:pt-28 lg:pt-40 pb-10 sm:pb-14 lg:pb-24 px-4 sm:px-6 text-center">
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-8 sm:pb-12 lg:pb-20 px-4 sm:px-6 text-center">
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton fallback="/predicadores" />
           </div>

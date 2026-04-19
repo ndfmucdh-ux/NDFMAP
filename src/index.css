@@ -217,6 +217,13 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
   text-decoration: underline;
 }
 
+/* Logo transparency — strip box artifacts from logo images */
+[class*="logo"] img,
+.logo-container img {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
 /* Identity card reveal */
 .identity-card {
   opacity: 0;
