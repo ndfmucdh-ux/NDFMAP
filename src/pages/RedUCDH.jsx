@@ -12,7 +12,8 @@ import UcdhCampusSection from "../components/ucdh/UcdhCampusSection";
 import UcdhContactSection from "../components/ucdh/UcdhContactSection";
 
 const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d58ec4a3c_Remove_all_words_202604181901.jpg";
-const LOGO = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/29ff9c027_Remove_background_make_2026041820231.png";
+const LOGO_PNG = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/723a2088f_logo3.png";
+const LOGO_PHOTO = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
 
 const FOUNDERS = [
   {
@@ -84,14 +85,14 @@ export default function RedUCDH() {
             </p>
           </motion.div>
 
-          {/* UCDH Logo — small circle badge, bottom-right */}
+          {/* UCDH Logo — circular photo badge, bottom-right */}
           <motion.div
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.4 }}
-            className="absolute bottom-3 right-3 md:bottom-5 md:right-5 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full overflow-hidden border border-ndfm-gold/25 shadow-[0_2px_16px_rgba(209,171,92,0.15)] pointer-events-none select-none"
+            className="absolute bottom-3 right-3 md:bottom-5 md:right-5 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full overflow-hidden border border-ndfm-gold/25 shadow-[0_2px_12px_rgba(209,171,92,0.2)] pointer-events-none select-none"
           >
-            <img src={LOGO} alt="UCDH" className="w-full h-full object-cover" draggable={false} />
+            <img src={LOGO_PHOTO} alt="UCDH" className="w-full h-full object-cover" draggable={false} />
           </motion.div>
         </div>
       </section>

@@ -20,7 +20,8 @@ const CLARIBEL = {
 };
 
 const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/ff6a4147e_Remove_words_and_202604181936.jpg";
-const LOGO_PNG = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/c7bf48f72_Remove_logo_background_202604182020.png";
+const LOGO_PNG = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/8e041f466_logo1.png";
+const LOGO_PHOTO = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
 
 export default function Apostoles() {
   return (
@@ -41,14 +42,14 @@ export default function Apostoles() {
             <BackButton fallback="/predicadores" />
           </div>
 
-          {/* Logo — small clean circle */}
+          {/* Logo — circular photo badge like nav/watermark */}
           <motion.div
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="mx-auto mb-5 w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 rounded-full overflow-hidden border border-ndfm-gold/25 shadow-[0_2px_16px_rgba(209,171,92,0.2)]"
+            className="mx-auto mb-5 w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border border-ndfm-gold/30 shadow-[0_4px_20px_rgba(209,171,92,0.25)] pointer-events-none select-none"
           >
-            <img src={LOGO_PNG} alt="NF" className="w-full h-full object-cover" draggable={false} />
+            <img src={LOGO_PHOTO} alt="NF" className="w-full h-full object-cover" draggable={false} />
           </motion.div>
 
           <motion.div
