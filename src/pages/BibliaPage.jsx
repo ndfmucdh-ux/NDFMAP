@@ -17,6 +17,9 @@ import confetti from "canvas-confetti";
 import FavoriteVersesPanel from "../components/FavoriteVersesPanel";
 import OfflineDownload, { getOfflineChapter } from "../components/bible/OfflineDownload";
 import InsightTriggerButton from "../components/insights/InsightTriggerButton";
+import BibleHeroVerse from "../components/bible/BibleHeroVerse";
+import BibleReadingStreak from "../components/bible/BibleReadingStreak";
+import BibleLifeTopics from "../components/bible/BibleLifeTopics";
 
 const VERSIONS = [
   { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
@@ -539,6 +542,15 @@ export default function BibliaPage() {
 
           {/* Main Reading Area */}
           <div className="lg:col-span-9">
+            {/* Hero Verse Carousel */}
+            <BibleHeroVerse />
+
+            {/* Reading Streak Stats */}
+            <BibleReadingStreak isDark={isDark} bgCard={bgCard} />
+
+            {/* Bible for Real Life — Youth Topics */}
+            <BibleLifeTopics isDark={isDark} bgCard={bgCard} />
+
             <div className={`${bgCard} rounded-[2.5rem] p-6 md:p-14 shadow-lg border min-h-[70vh] transition-colors relative`}>
               
               <div className="text-center mb-10">
@@ -712,11 +724,18 @@ export default function BibliaPage() {
                   <button 
                     onClick={async () => {
                       try {
-                        confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 }, colors: ['#D1AB5C', '#ffffff', '#A6801C'] });
+                        confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 }, colors: ['#D1AB5C', '#F5E0AD', '#A6801C', '#ffffff'] });
                         const me = await base44.auth.me();
                         if (me) {
-                          await base44.auth.updateMe({ points: (me.points || 0) + 5 });
-                          alert("¡Capítulo completado! Has ganado 5 Puntos de Fe. 🌱");
+                          const newStreak = (me.bible_streak || 0) + 1;
+                          const newChapters = (me.chapters_read || 0) + 1;
+                          await base44.auth.updateMe({ 
+                            points: (me.points || 0) + 5,
+                            bible_streak: newStreak,
+                            chapters_read: newChapters,
+                            last_bible_read: new Date().toISOString()
+                          });
+                          alert(`¡Capítulo completado! +5 Puntos de Fe\n🔥 Racha: ${newStreak} días\n📖 Capítulos leídos: ${newChapters}`);
                         } else {
                           alert("¡Capítulo completado! Inicia sesión para ganar puntos de fe por tu lectura.");
                         }
@@ -724,7 +743,7 @@ export default function BibliaPage() {
                         alert("Error al registrar lectura.");
                       }
                     }}
-                    className="font-sans font-bold text-[11px] uppercase tracking-wider bg-[#D1AB5C]/10 text-[#A6801C] border border-[#D1AB5C]/30 px-5 py-2.5 rounded-full hover:bg-[#D1AB5C] hover:text-white transition-colors flex items-center gap-2"
+                    className="font-sans font-bold text-[12px] uppercase tracking-wider bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark px-7 py-3 rounded-full hover:shadow-gold hover:scale-[1.03] active:scale-[0.97] transition-all flex items-center gap-2 shadow-lg"
                   >
                     <CheckCircle2 size={16} /> Marcar como Leído (+5 Pts)
                   </button>
