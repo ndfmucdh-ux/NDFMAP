@@ -145,66 +145,93 @@ export default function PerfilPage() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
-          <BackButton />
-        </div>
-        <MobileHeader title="Mi Perfil" />
-        <EditableHeader
-          pageId="perfil"
-          icon={User}
-          defaultTag="MI ESPACIO"
-          defaultTitle="Mi Perfil"
-          defaultSubtitle="Tu centro de crecimiento espiritual, logros y conexiones en NDFM."
-          defaultImage="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80"
-        />
+      {/* Minimal top bar for desktop back button */}
+      <div className="hidden lg:block bg-ndfm-deeper pt-24 pb-4 px-6">
+        <div className="max-w-[1200px] mx-auto"><BackButton /></div>
       </div>
+      <MobileHeader title="Mi Perfil" />
 
       <div className="py-8 lg:py-16 px-4 lg:px-20 max-w-[1200px] mx-auto pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-16 overflow-x-hidden">
         {user ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 w-full min-w-0">
             
             {/* Left Sidebar (User Info) */}
-            <div className="lg:col-span-4 space-y-6 lg:space-y-8 min-w-0">
-              <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl p-5 lg:p-8 shadow-2xl text-center">
-                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-ndfm-gold/40 to-ndfm-gold/5 flex items-center justify-center mx-auto mb-6 border-2 border-ndfm-gold/30 relative">
-                  {user.avatar_url ? (
-                    <img src={user.avatar_url} alt="Perfil" className="w-full h-full object-cover rounded-full" />
-                  ) : (
-                    <User size={40} className="text-ndfm-gold" />
-                  )}
-                  <label className="absolute -bottom-1 -right-1 w-9 h-9 bg-ndfm-gold rounded-full flex items-center justify-center cursor-pointer shadow-gold active:scale-95 transition-transform" aria-label="Cambiar foto de perfil">
-                    {uploading ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin" /> : <Camera size={15} className="text-ndfm-dark" />}
-                    <input type="file" accept="image/*" className="hidden" onChange={handleAvatarUpload} disabled={uploading} />
-                  </label>
-                </div>
+            <div className="lg:col-span-4 space-y-5 lg:space-y-6 min-w-0">
+              {/* ═══ Profile Card — warm gradient hero ═══ */}
+              <div className="relative overflow-hidden rounded-[2rem] shadow-2xl">
+                {/* Gradient background */}
+                <div className="absolute inset-0 bg-gradient-to-b from-[#2A1520] via-[#1E1518] to-[#171411]" />
+                <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-br from-rose-500/20 via-ndfm-gold/15 to-orange-500/10" />
                 
-                <div className="flex items-center justify-center gap-3 mb-1">
-                  {editingName ? (
-                    <div className="flex items-center gap-2 flex-wrap justify-center">
-                      <input value={newName} onChange={e => setNewName(e.target.value)} className="bg-white/10 border border-ndfm-gold/50 rounded-lg px-3 py-2 text-white font-serif text-[16px] lg:text-[18px] focus:outline-none text-center w-full max-w-[200px]" autoFocus />
-                      <button onClick={handleNameSave} className="bg-ndfm-gold text-ndfm-dark px-4 py-2 rounded-lg text-[12px] font-sans font-bold active:scale-95 transition-transform">Guardar</button>
+                <div className="relative z-10 p-5 lg:p-7 text-center">
+                  {/* Avatar with accent ring */}
+                  <div className="relative w-28 h-28 mx-auto mb-4">
+                    <div className="absolute inset-0 rounded-full bg-gradient-to-br from-rose-500 via-ndfm-gold to-orange-400 p-[3px] shadow-[0_0_24px_rgba(209,171,92,0.3)]">
+                      <div className="w-full h-full rounded-full bg-[#1A1614] flex items-center justify-center overflow-hidden">
+                        {user.avatar_url ? (
+                          <img src={user.avatar_url} alt="Perfil" className="w-full h-full object-cover rounded-full" />
+                        ) : (
+                          <User size={44} className="text-ndfm-gold" />
+                        )}
+                      </div>
                     </div>
-                  ) : (
-                    <>
-                      <h2 className="font-serif font-black text-white text-[22px] lg:text-[28px] text-center break-words">{user.profile_name || user.full_name}</h2>
-                      <button onClick={() => { setNewName(user.profile_name || user.full_name); setEditingName(true); }} className="text-white/40 active:text-ndfm-gold transition-colors p-2" aria-label="Editar nombre"><Edit2 size={16} /></button>
-                    </>
+                    <label className="absolute -bottom-1 -right-1 w-9 h-9 bg-ndfm-gold rounded-full flex items-center justify-center cursor-pointer shadow-gold active:scale-95 transition-transform z-20" aria-label="Cambiar foto">
+                      {uploading ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin" /> : <Camera size={15} className="text-ndfm-dark" />}
+                      <input type="file" accept="image/*" className="hidden" onChange={handleAvatarUpload} disabled={uploading} />
+                    </label>
+                  </div>
+
+                  {/* Streak badge */}
+                  {(user?.streak || 0) > 0 && (
+                    <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30 px-3.5 py-1.5 rounded-full mb-3">
+                      <span className="text-[14px]">🔥</span>
+                      <span className="font-sans text-[11px] font-bold text-amber-300">{user.streak} días racha</span>
+                    </div>
                   )}
+
+                  {/* Name */}
+                  <div className="flex items-center justify-center gap-2 mb-1">
+                    {editingName ? (
+                      <div className="flex items-center gap-2 flex-wrap justify-center">
+                        <input value={newName} onChange={e => setNewName(e.target.value)} className="bg-white/10 border border-ndfm-gold/50 rounded-lg px-3 py-2 text-white font-serif text-[16px] focus:outline-none text-center w-full max-w-[200px]" autoFocus />
+                        <button onClick={handleNameSave} className="bg-ndfm-gold text-ndfm-dark px-4 py-2 rounded-lg text-[12px] font-sans font-bold">Guardar</button>
+                      </div>
+                    ) : (
+                      <>
+                        <h2 className="font-serif font-black text-white text-[24px] leading-tight break-words">{user.profile_name || user.full_name}</h2>
+                        <button onClick={() => { setNewName(user.profile_name || user.full_name); setEditingName(true); }} className="text-white/30 active:text-ndfm-gold p-1.5"><Edit2 size={14} /></button>
+                      </>
+                    )}
+                  </div>
+                  <div className="flex items-center justify-center gap-2 text-white/40 font-sans text-[11px] mb-4 break-all px-2">
+                    <Mail size={12} className="shrink-0" /><span className="truncate">{user.email}</span>
+                  </div>
+
+                  {/* Role badge */}
+                  <p className="inline-block font-sans text-[10px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-4 py-1.5 rounded-full capitalize border border-ndfm-gold/20 mb-4">
+                    {{ admin: 'Administrador', group_leader: 'Líder de Grupo', casa_vida_leader: 'Líder Casa de Vida', mentor: 'Mentor', pastoral_care: 'Cuidado Pastoral' }[user.role] || 'Miembro'}
+                  </p>
+
+                  {/* Stats row */}
+                  <div className="grid grid-cols-3 gap-2 mt-2">
+                    {[
+                      { label: "Puntos", value: user?.points || 0 },
+                      { label: "Favoritos", value: misFavoritos.length },
+                      { label: "Eventos", value: misEventos.length },
+                    ].map(s => (
+                      <div key={s.label} className="bg-white/[0.04] border border-white/[0.06] rounded-xl py-2.5">
+                        <p className="font-serif font-black text-white text-[18px] leading-none">{s.value}</p>
+                        <p className="font-sans text-[8px] text-white/35 uppercase mt-1">{s.label}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <EventCheckinQR user={user} />
                 </div>
-                <div className="flex items-center justify-center gap-2 text-white/50 font-sans text-[11px] lg:text-[13px] mb-4 break-all px-2">
-                  <Mail size={13} className="shrink-0" /><span className="truncate">{user.email}</span>
-                </div>
-                <p className="text-center font-sans text-[11px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-4 py-1.5 rounded-full w-fit mx-auto capitalize border border-ndfm-gold/20">
-                  {{ admin: 'Administrador', group_leader: 'Líder de Grupo', casa_vida_leader: 'Líder Casa de Vida', mentor: 'Mentor', pastoral_care: 'Cuidado Pastoral' }[user.role] || 'Miembro'}
-                </p>
-                
-                {/* Event Check-In QR */}
-                <EventCheckinQR user={user} />
               </div>
 
               {/* Family */}
-              <div className="bg-black/20 border border-white/5 rounded-3xl p-6">
+              <div className="bg-[#1E1B17] border border-white/[0.06] rounded-[1.5rem] p-5">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-serif font-bold text-white text-[18px] flex items-center gap-2">
                     <Users size={18} className="text-ndfm-gold" /> Familia (Kids)
@@ -236,7 +263,7 @@ export default function PerfilPage() {
               
               {/* Leader / Admin Panel */}
               {isLeader && (
-                <div className="bg-gradient-to-r from-ndfm-gold/20 to-ndfm-dark border border-ndfm-gold/30 rounded-3xl p-5 lg:p-8 flex flex-col md:flex-row items-center gap-4 lg:gap-6 shadow-xl">
+                <div className="bg-gradient-to-r from-ndfm-gold/15 to-[#1E1B17] border border-ndfm-gold/20 rounded-[1.5rem] p-5 lg:p-7 flex flex-col md:flex-row items-center gap-4 lg:gap-6 shadow-xl">
                   <Shield size={40} className="text-ndfm-gold shrink-0" />
                   <div className="flex-1 text-center md:text-left">
                     <h3 className="font-serif font-bold text-white text-[20px] mb-1">Panel de Liderazgo</h3>
@@ -261,7 +288,7 @@ export default function PerfilPage() {
 
               {/* Certificates */}
               {rutasCompletadas.length > 0 && (
-                <div className="bg-ndfm-gold/10 border border-ndfm-gold/30 rounded-3xl p-8 shadow-xl">
+                <div className="bg-[#1E1B17] border border-ndfm-gold/15 rounded-[1.5rem] p-6 shadow-xl">
                   <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2 text-white"><Award className="text-ndfm-gold" size={20}/> Mis Certificados (Rutas Completadas)</h3>
                   <div className="grid md:grid-cols-2 gap-4">
                     {rutasCompletadas.map(r => (
@@ -277,9 +304,9 @@ export default function PerfilPage() {
               )}
 
               {/* Biblioteca Grid */}
-              <div className="grid md:grid-cols-2 gap-8">
+              <div className="grid md:grid-cols-2 gap-5">
                 {/* Devocionales Guardados */}
-                <div className="bg-black/20 border border-white/5 rounded-3xl p-6">
+                <div className="bg-[#1E1B17] border border-white/[0.06] rounded-[1.5rem] p-5">
                   <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2"><Bookmark className="text-ndfm-gold" size={18}/> Devocionales Guardados</h3>
                   <div className="space-y-3 max-h-[250px] overflow-y-auto pr-2 custom-scrollbar">
                     {misFavoritos.length === 0 ? <p className="text-[12px] text-white/40">Sin devocionales guardados.</p> : misFavoritos.map(f => (
@@ -292,7 +319,7 @@ export default function PerfilPage() {
                 </div>
                 
                 {/* Versículos Guardados */}
-                <div className="bg-black/20 border border-white/5 rounded-3xl p-6">
+                <div className="bg-[#1E1B17] border border-white/[0.06] rounded-[1.5rem] p-5">
                   <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2"><Star className="text-ndfm-gold" size={18}/> Versículos Guardados</h3>
                   <div className="space-y-3 max-h-[250px] overflow-y-auto pr-2 custom-scrollbar">
                     {misVersos.length === 0 ? <p className="text-[12px] text-white/40">Sin versículos guardados.</p> : misVersos.map((v, i) => (
@@ -306,7 +333,7 @@ export default function PerfilPage() {
               </div>
 
               {/* Eventos Registrados */}
-              <div className="bg-black/20 border border-white/5 rounded-3xl p-6">
+              <div className="bg-[#1E1B17] border border-white/[0.06] rounded-[1.5rem] p-5">
                 <h3 className="font-serif font-bold text-white text-[18px] mb-4 flex items-center gap-2"><CalendarIcon className="text-ndfm-gold" size={18}/> Mis Eventos</h3>
                 {misEventos.length === 0 ? <p className="text-[12px] text-white/40">No te has registrado a ningún evento.</p> : (
                   <div className="flex gap-4 overflow-x-auto pb-4 custom-scrollbar">
@@ -325,7 +352,7 @@ export default function PerfilPage() {
               {user && <UserBadgesDisplay userEmail={user.email} />}
 
               {/* Growth Ranking */}
-              <div className="bg-black/20 border border-white/5 rounded-3xl p-6">
+              <div className="bg-[#1E1B17] border border-white/[0.06] rounded-[1.5rem] p-5">
                 <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2 text-white">
                   <Trophy size={18} className="text-ndfm-gold" /> Ranking de Crecimiento
                 </h3>
@@ -336,7 +363,7 @@ export default function PerfilPage() {
               <LeaderboardSection embedded title="Avances del Reino" />
 
               {/* Conexión por Intereses */}
-              <div className="bg-ndfm-gold/10 border border-ndfm-gold/30 rounded-3xl p-8">
+              <div className="bg-gradient-to-r from-ndfm-gold/10 to-[#1E1B17] border border-ndfm-gold/15 rounded-[1.5rem] p-6">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-serif font-bold text-white text-[20px] flex items-center gap-2"><Zap className="text-ndfm-gold" size={20}/> Conecta tus talentos!</h3>
                   <button onClick={() => { setTalentoForm(miTalento || { talents: "", availability: "", phone: "" }); setShowTalentoForm(true); }} className="font-sans font-bold text-[11px] bg-ndfm-gold text-ndfm-dark px-4 py-2 rounded-full hover:bg-ndfm-gold-light">Actualizar Mi Perfil de Servicio</button>
