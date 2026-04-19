@@ -43,6 +43,7 @@ import BibleQuiz from "../components/bible/BibleQuiz";
 import BibleVerseMemorizer from "../components/bible/BibleVerseMemorizer";
 import BibleImmersiveMode from "../components/bible/BibleImmersiveMode";
 import PrayerJournal from "../components/bible/PrayerJournal";
+import BibleKeys from "../components/bible/BibleKeys";
 
 const VERSIONS = [
   { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
@@ -868,6 +869,9 @@ export default function BibliaPage() {
 
               {/* Prayer Journal — Step 11 */}
               <PrayerJournal isDark={isDark} bgCard={bgCard} />
+
+              {/* Bible Keys — Topic-based verse collections */}
+              <BibleKeys isDark={isDark} bgCard={bgCard} />
 
               {/* Social Bible Study */}
               <BibleSocialStudy bookName={book.name} chapter={chapter} isDark={isDark} bgCard={bgCard} />

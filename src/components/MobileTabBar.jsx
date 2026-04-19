@@ -8,11 +8,11 @@ import SearchModal from "./SearchModal";
 import MorePanel from "./MorePanel";
 
 const TABS = [
-  { label: "Inicio", path: "/", icon: Home },
-  { label: "Biblia", path: "/biblia", icon: BookOpen },
-  { label: "Comunidad", path: "/comunidad", icon: Users },
-  { label: "Perfil", path: "/perfil", icon: User },
-  { label: "Más", path: "__more__", icon: LayoutGrid },
+  { label: "Inicio", path: "/", icon: Home, color: "text-amber-400", glow: "bg-amber-400/10" },
+  { label: "Biblia", path: "/biblia", icon: BookOpen, color: "text-sky-400", glow: "bg-sky-400/10" },
+  { label: "Comunidad", path: "/comunidad", icon: Users, color: "text-emerald-400", glow: "bg-emerald-400/10" },
+  { label: "Perfil", path: "/perfil", icon: User, color: "text-violet-400", glow: "bg-violet-400/10" },
+  { label: "Más", path: "__more__", icon: LayoutGrid, color: "text-rose-400", glow: "bg-rose-400/10" },
 ];
 
 export default function MobileTabBar() {
@@ -130,7 +130,7 @@ export default function MobileTabBar() {
               transition: 'left 0.28s cubic-bezier(0.25, 0.1, 0.25, 1)',
             }}
           >
-            <div className="w-full h-full rounded-full bg-ndfm-gold shadow-[0_0_8px_rgba(209,171,92,0.5)]" />
+            <div className={`w-full h-full rounded-full ${activeIdx >= 0 ? TABS[activeIdx]?.glow?.replace('/10', '') || 'bg-ndfm-gold' : 'bg-ndfm-gold'} shadow-[0_0_8px_rgba(209,171,92,0.5)]`} style={{ background: activeIdx === 0 ? '#fbbf24' : activeIdx === 1 ? '#38bdf8' : activeIdx === 2 ? '#34d399' : activeIdx === 3 ? '#a78bfa' : activeIdx === 4 ? '#fb7185' : '#D1AB5C' }} />
           </div>
         )}
 
@@ -160,7 +160,7 @@ export default function MobileTabBar() {
                 >
                   {active && (
                     <motion.div
-                      className="absolute inset-[-4px] rounded-xl bg-ndfm-gold/10"
+                      className={`absolute inset-[-4px] rounded-xl ${tab.glow}`}
                       animate={{ opacity: [0.3, 0.6, 0.3] }}
                       transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                     />
@@ -169,12 +169,12 @@ export default function MobileTabBar() {
                     size={22}
                     strokeWidth={active ? 2.2 : 1.6}
                     style={{ transition: 'color 0.15s' }}
-                    className={active ? "text-ndfm-gold relative z-10" : "text-[#636366]"}
+                    className={active ? `${tab.color} relative z-10` : "text-[#636366]"}
                   />
                 </div>
                 <span
                   style={{ transition: 'color 0.15s' }}
-                  className={`text-[10px] font-sans mt-0.5 ${active ? 'text-ndfm-gold font-semibold' : 'text-[#636366] font-medium'}`}
+                  className={`text-[10px] font-sans mt-0.5 ${active ? `${tab.color} font-semibold` : 'text-[#636366] font-medium'}`}
                 >
                   {tab.label}
                 </span>

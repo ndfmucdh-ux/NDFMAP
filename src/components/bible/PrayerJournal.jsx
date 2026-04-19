@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { BookHeart, Plus, CheckCircle2, ChevronDown, X, Sparkles, Filter, Clock, Heart, Sun, Hand } from "lucide-react";
+import { BookHeart, Plus, CheckCircle2, ChevronDown, X, Sparkles, Filter, Clock, Heart, Sun, Hand, Loader2, Tag } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
 const TYPES = [
@@ -62,6 +62,42 @@ export default function PrayerJournal({ isDark, bgCard }) {
   const deleteEntry = async (id) => {
     await base44.entities.DiarioOracion.delete(id);
     setEntries(entries.filter(e => e.id !== id));
+  };
+
+  const [analyzing, setAnalyzing] = useState(null);
+  const analyzeEntry = async (entry) => {
+    setAnalyzing(entry.id);
+    const moodLabel = MOODS.find(m => m.id === entry.mood)?.label || "";
+    const typeLabel = TYPES.find(t => t.id === entry.type)?.label || "";
+    const res = await base44.integrations.Core.InvokeLLM({
+      prompt: `Analiza esta reflexión/oración de un creyente y genera etiquetas teológicas y versículos de apoyo.
+
+Tipo: ${typeLabel}
+Estado de ánimo: ${moodLabel}
+Texto: "${entry.text}"
+${entry.verse_ref ? `Versículo relacionado: ${entry.verse_ref}` : ""}
+
+Genera:
+1. "tags": 3-4 etiquetas teológicas cortas (ej: "Confianza", "Gratitud", "Provisión", "Sanidad")
+2. "verses": 3 referencias bíblicas (solo la referencia, ej: "Salmos 46:1") que se alineen con el contenido y el estado de ánimo
+
+Responde en JSON.`,
+      response_json_schema: {
+        type: "object",
+        properties: {
+          tags: { type: "array", items: { type: "string" } },
+          verses: { type: "array", items: { type: "string" } }
+        }
+      }
+    });
+    const tags = res?.tags || [];
+    const verses = res?.verses || [];
+    const updated = await base44.entities.DiarioOracion.update(entry.id, {
+      ai_tags: JSON.stringify(tags),
+      ai_verses: JSON.stringify(verses),
+    });
+    setEntries(entries.map(e => e.id === entry.id ? { ...e, ai_tags: JSON.stringify(tags), ai_verses: JSON.stringify(verses) } : e));
+    setAnalyzing(null);
   };
 
   const filtered = filter === "all" ? entries : filter === "answered" ? entries.filter(e => e.answered) : entries.filter(e => e.type === filter);
@@ -179,10 +215,31 @@ export default function PrayerJournal({ isDark, bgCard }) {
                         </div>
                       </div>
                       <p className={`font-serif text-[13px] leading-relaxed ${isDark ? 'text-white/65' : 'text-gray-600'}`}>{e.text}</p>
+                      {/* AI Tags & Suggested Verses */}
+                      {e.ai_tags && (
+                        <div className="flex flex-wrap gap-1 mt-2">
+                          {(typeof e.ai_tags === 'string' ? JSON.parse(e.ai_tags) : e.ai_tags).map((tag, ti) => {
+                            const TAG_COLORS = ["text-violet-400 bg-violet-500/15 border-violet-500/20", "text-sky-400 bg-sky-500/15 border-sky-500/20", "text-amber-400 bg-amber-500/15 border-amber-500/20", "text-rose-400 bg-rose-500/15 border-rose-500/20", "text-emerald-400 bg-emerald-500/15 border-emerald-500/20"];
+                            return <span key={ti} className={`px-2 py-0.5 rounded-full font-sans text-[8px] font-bold border ${TAG_COLORS[ti % TAG_COLORS.length]}`}>{tag}</span>;
+                          })}
+                        </div>
+                      )}
+                      {e.ai_verses && (
+                        <div className="flex flex-wrap gap-1.5 mt-1.5">
+                          {(typeof e.ai_verses === 'string' ? JSON.parse(e.ai_verses) : e.ai_verses).map((v, vi) => (
+                            <span key={vi} className={`px-2 py-0.5 rounded-lg font-sans text-[8px] font-bold ${isDark ? 'bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/20' : 'bg-amber-50 text-amber-600 border border-amber-200/40'}`}>📖 {v}</span>
+                          ))}
+                        </div>
+                      )}
                       <div className="flex items-center gap-3 mt-2">
                         {e.verse_ref && <span className={`font-sans text-[9px] font-bold ${typeInfo.text}`}>{e.verse_ref}</span>}
                         <span className={`font-sans text-[9px] ${isDark ? 'text-white/20' : 'text-gray-400'}`}><Clock size={9} className="inline mr-0.5" />{new Date(e.date).toLocaleDateString()}</span>
                         {e.answered && e.answer_note && <span className={`font-sans text-[9px] text-emerald-400`}>✓ {e.answer_note}</span>}
+                        {!e.ai_tags && (
+                          <button onClick={(ev) => { ev.stopPropagation(); analyzeEntry(e); }} className="font-sans text-[9px] font-bold text-violet-400 hover:text-violet-300 flex items-center gap-0.5">
+                            <Sparkles size={9} /> Analizar IA
+                          </button>
+                        )}
                       </div>
                     </motion.div>
                   );

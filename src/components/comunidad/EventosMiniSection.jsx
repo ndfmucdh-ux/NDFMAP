@@ -171,19 +171,31 @@ export default function EventosMiniSection() {
           <div className="mt-4">
             <p className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-wider mb-3">Próximos Eventos</p>
             <div className="space-y-2">
-              {upcomingEvents.map(ev => (
-                <button key={ev.id} onClick={() => { setSelectedDate(ev.date); setMonth(new Date(ev.date)); }}
-                  className="w-full flex items-center gap-3 p-3 rounded-xl bg-white/3 hover:bg-white/5 border border-white/5 transition-colors text-left">
-                  <div className="w-10 h-10 rounded-xl bg-ndfm-gold/10 flex flex-col items-center justify-center shrink-0">
-                    <span className="font-sans text-[8px] font-bold text-ndfm-gold uppercase">{new Date(ev.date + 'T12:00').toLocaleDateString('es', { month: 'short' })}</span>
-                    <span className="font-sans text-[14px] font-black text-white leading-none">{new Date(ev.date + 'T12:00').getDate()}</span>
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-sans text-[12px] font-bold text-white/80 truncate">{ev.title}</p>
-                    <p className="font-sans text-[10px] text-white/35">{ev.time} {ev.location ? `· ${ev.location}` : ''}</p>
-                  </div>
-                </button>
-              ))}
+              {(() => {
+                const EV_COLORS = [
+                  { bg: "from-ndfm-gold/15 to-amber-500/5", border: "border-ndfm-gold/20", badge: "bg-ndfm-gold/15", text: "text-ndfm-gold" },
+                  { bg: "from-sky-500/15 to-blue-500/5", border: "border-sky-400/20", badge: "bg-sky-500/15", text: "text-sky-400" },
+                  { bg: "from-violet-500/15 to-purple-500/5", border: "border-violet-400/20", badge: "bg-violet-500/15", text: "text-violet-400" },
+                  { bg: "from-emerald-500/15 to-teal-500/5", border: "border-emerald-400/20", badge: "bg-emerald-500/15", text: "text-emerald-400" },
+                  { bg: "from-rose-500/15 to-pink-500/5", border: "border-rose-400/20", badge: "bg-rose-500/15", text: "text-rose-400" },
+                ];
+                return upcomingEvents.map((ev, ei) => {
+                  const ec = EV_COLORS[ei % EV_COLORS.length];
+                  return (
+                    <button key={ev.id} onClick={() => { setSelectedDate(ev.date); setMonth(new Date(ev.date)); }}
+                      className={`w-full flex items-center gap-3 p-3 rounded-xl bg-gradient-to-r ${ec.bg} border ${ec.border} hover:shadow-md transition-all text-left`}>
+                      <div className={`w-10 h-10 rounded-xl ${ec.badge} flex flex-col items-center justify-center shrink-0`}>
+                        <span className={`font-sans text-[8px] font-bold ${ec.text} uppercase`}>{new Date(ev.date + 'T12:00').toLocaleDateString('es', { month: 'short' })}</span>
+                        <span className="font-sans text-[14px] font-black text-white leading-none">{new Date(ev.date + 'T12:00').getDate()}</span>
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-sans text-[12px] font-bold text-white/80 truncate">{ev.title}</p>
+                        <p className="font-sans text-[10px] text-white/35">{ev.time} {ev.location ? `· ${ev.location}` : ''}</p>
+                      </div>
+                    </button>
+                  );
+                });
+              })()}
             </div>
           </div>
         )}

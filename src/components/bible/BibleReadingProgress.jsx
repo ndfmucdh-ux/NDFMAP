@@ -176,8 +176,8 @@ export default function BibleReadingProgress({ isDark, bgCard }) {
                         <div
                           key={b.id}
                           title={`${b.name}: ${bookRead}/${b.ch}`}
-                          className={`px-2 py-1 rounded-lg font-sans text-[10px] font-bold cursor-default transition-all border bg-gradient-to-r ${section.color} ${
-                            bookPct >= 1 ? `${section.text} shadow-sm ring-1 ring-current/20` : bookPct > 0 ? `${section.text} opacity-70` : `${isDark ? 'text-white/35' : 'text-gray-500'} opacity-50`
+                          className={`px-3 py-1.5 rounded-xl font-sans text-[11px] font-bold cursor-default transition-all border bg-gradient-to-r ${section.color} ${
+                            bookPct >= 1 ? `${section.text} shadow-md ring-1 ring-current/20` : bookPct > 0 ? `${section.text} opacity-70` : `${isDark ? 'text-white/40' : 'text-gray-500'} opacity-50`
                           }`}
                         >
                           {b.name}

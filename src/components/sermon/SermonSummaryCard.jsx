@@ -90,7 +90,7 @@ Formato:
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <button onClick={(e) => { e.stopPropagation(); setShareOpen(true); }} className="w-7 h-7 rounded-full bg-white/[0.06] flex items-center justify-center text-white/40 hover:text-ndfm-gold transition-colors">
+              <button onClick={(e) => { e.stopPropagation(); setShareOpen(true); }} className="w-7 h-7 rounded-full bg-gradient-to-r from-ndfm-gold/15 to-amber-500/10 border border-ndfm-gold/25 flex items-center justify-center text-ndfm-gold hover:shadow-gold transition-all">
                 <Share2 size={12} />
               </button>
               <ChevronDown size={16} className={`text-white/30 transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
@@ -113,15 +113,23 @@ Formato:
 
                   {/* Accordion sections */}
                   <div className="space-y-2">
-                    {sections.map((s, i) => {
-                      const isOpen = activeSection === i;
-                      return (
-                        <div key={i} className={`rounded-xl border transition-all duration-300 overflow-hidden ${isOpen ? "border-ndfm-gold/20 bg-white/[0.03]" : "border-white/[0.05] hover:border-white/[0.1]"}`}>
-                          <button onClick={() => setActiveSection(isOpen ? null : i)} className="w-full flex items-center gap-3 px-4 py-3 text-left">
-                            <span className="text-[16px]">{s.emoji}</span>
-                            <span className="font-sans text-[12px] font-bold text-white flex-1">{s.label}</span>
-                            <ChevronDown size={14} className={`text-white/30 transition-transform ${isOpen ? "rotate-180" : ""}`} />
-                          </button>
+                   {sections.map((s, i) => {
+                     const SECT_COLORS = [
+                       { bg: "from-amber-500/10 to-yellow-500/5", border: "border-amber-400/20", text: "text-amber-400" },
+                       { bg: "from-violet-500/10 to-purple-500/5", border: "border-violet-400/20", text: "text-violet-400" },
+                       { bg: "from-rose-500/10 to-pink-500/5", border: "border-rose-400/20", text: "text-rose-400" },
+                       { bg: "from-emerald-500/10 to-teal-500/5", border: "border-emerald-400/20", text: "text-emerald-400" },
+                       { bg: "from-sky-500/10 to-blue-500/5", border: "border-sky-400/20", text: "text-sky-400" },
+                     ];
+                     const sc = SECT_COLORS[i % SECT_COLORS.length];
+                     const isOpen = activeSection === i;
+                     return (
+                       <div key={i} className={`rounded-xl border transition-all duration-300 overflow-hidden bg-gradient-to-r ${sc.bg} ${isOpen ? `${sc.border} shadow-md` : `${sc.border} opacity-80 hover:opacity-100`}`}>
+                         <button onClick={() => setActiveSection(isOpen ? null : i)} className="w-full flex items-center gap-3 px-4 py-3 text-left">
+                           <span className="text-[16px]">{s.emoji}</span>
+                           <span className={`font-sans text-[12px] font-bold flex-1 ${isOpen ? sc.text : 'text-white'}`}>{s.label}</span>
+                           <ChevronDown size={14} className={`${sc.text} transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                         </button>
                           <AnimatePresence>
                             {isOpen && (
                               <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} className="overflow-hidden">

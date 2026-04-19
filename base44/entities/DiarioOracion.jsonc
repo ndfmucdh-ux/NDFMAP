@@ -53,6 +53,14 @@
         "joyful"
       ],
       "title": "Estado de \u00e1nimo"
+    },
+    "ai_tags": {
+      "type": "string",
+      "title": "Etiquetas IA (JSON)"
+    },
+    "ai_verses": {
+      "type": "string",
+      "title": "Vers\u00edculos sugeridos IA (JSON)"
     }
   },
   "required": [

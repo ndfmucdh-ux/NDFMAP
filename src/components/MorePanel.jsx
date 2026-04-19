@@ -193,9 +193,12 @@ export default function MorePanel({ onClose, onOpenSearch }) {
                   </h3>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
-                  {filteredItems.map((item) => {
+                  {filteredItems.map((item, itemIdx) => {
                     const Icon = item.icon;
                     const active = location.pathname === item.href;
+                    const ITEM_COLORS = ["from-amber-500/8 to-yellow-500/3 border-amber-500/12", "from-sky-500/8 to-blue-500/3 border-sky-500/12", "from-violet-500/8 to-purple-500/3 border-violet-500/12", "from-emerald-500/8 to-teal-500/3 border-emerald-500/12", "from-rose-500/8 to-pink-500/3 border-rose-500/12", "from-indigo-500/8 to-blue-500/3 border-indigo-500/12"];
+                    const ITEM_TEXT = ["text-amber-400", "text-sky-400", "text-violet-400", "text-emerald-400", "text-rose-400", "text-indigo-400"];
+                    const ic = itemIdx % ITEM_COLORS.length;
                     return (
                       <button
                         key={item.href + item.label}
@@ -203,7 +206,7 @@ export default function MorePanel({ onClose, onOpenSearch }) {
                         className={`flex flex-col items-center gap-1.5 py-3.5 px-2 rounded-2xl border transition-all ${
                           active
                             ? "bg-ndfm-gold/10 border-ndfm-gold/25"
-                            : "bg-white/[0.03] border-white/[0.06] active:bg-white/[0.08]"
+                            : `bg-gradient-to-br ${ITEM_COLORS[ic]} active:bg-white/[0.08]`
                         }`}
                         style={{ WebkitTapHighlightColor: "transparent" }}
                       >
@@ -212,7 +215,7 @@ export default function MorePanel({ onClose, onOpenSearch }) {
                           size={18}
                           containerSize="w-10 h-10"
                           gradient={active ? "gold" : "from-white/[0.06] to-white/[0.03]"}
-                          iconClassName={active ? "text-ndfm-gold" : "text-white/40"}
+                          iconClassName={active ? "text-ndfm-gold" : ITEM_TEXT[ic]}
                           animate={active}
                           border={false}
                         />
