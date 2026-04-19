@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { Lock, CheckCircle, ChevronRight, BookOpen } from "lucide-react";
+import NaturalVoicePlayer from "./NaturalVoicePlayer";
 
 function parseDays(content, totalDays) {
   // Split content by day markers (### Día X, **Día X:**, Día X:, etc.)
@@ -112,6 +113,14 @@ export default function PlanDayView({ plan, progress, onCompleteDay }) {
       {/* Day Content */}
       {activeDayContent && (
         <div className="bg-white/3 border border-white/8 rounded-2xl p-5 md:p-7">
+          <div className="mb-5">
+            <NaturalVoicePlayer
+              title={`${plan.title} - Día ${activeDayContent.day}`}
+              text={activeDayContent.content}
+              compact={true}
+              label="Escuchar"
+            />
+          </div>
           <ReactMarkdown components={mdComponents}>
             {activeDayContent.content}
           </ReactMarkdown>

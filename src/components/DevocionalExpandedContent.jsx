@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
-import { BookOpen, Play, Pause, FastForward, Bookmark, QrCode, Share, CheckCircle, MessageSquare, Heart, Send, User, FileDown } from "lucide-react";
+import { BookOpen, Bookmark, QrCode, Share, CheckCircle, MessageSquare, Heart, Send, User, FileDown } from "lucide-react";
 import DevocionalPrivateNotes from "./DevocionalPrivateNotes";
+import NaturalVoicePlayer from "./NaturalVoicePlayer";
 
 /* 
   Devotional content is stored as HTML (from ReactQuill). 
@@ -15,8 +16,6 @@ export default function DevocionalExpandedContent({ d, setQrData }) {
   const [comentarios, setComentarios] = useState([]);
   const [newComment, setNewComment] = useState("");
   const [sendingComment, setSendingComment] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [playbackRate, setPlaybackRate] = useState(1);
   const [completed, setCompleted] = useState(false);
 
   useEffect(() => {
@@ -29,26 +28,6 @@ export default function DevocionalExpandedContent({ d, setQrData }) {
     base44.entities.DevocionalComentario.filter({ devocional_id: d.id }, "-date", 100).then(setComentarios).catch(() => {});
     return () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); };
   }, [d.id]);
-
-  const toggleTTS = () => {
-    if (!('speechSynthesis' in window)) return alert("Tu navegador no soporta Text-to-Speech.");
-    if (isPlaying) { window.speechSynthesis.pause(); setIsPlaying(false); }
-    else {
-      if (window.speechSynthesis.paused) { window.speechSynthesis.resume(); setIsPlaying(true); }
-      else {
-        const text = new DOMParser().parseFromString(d.reflexion || "", 'text/html').body.textContent || "";
-        const utt = new SpeechSynthesisUtterance((d.title || "") + ". " + text);
-        utt.lang = 'es-ES'; utt.rate = playbackRate; utt.onend = () => setIsPlaying(false);
-        window.speechSynthesis.speak(utt); setIsPlaying(true);
-      }
-    }
-  };
-
-  const changePlaybackRate = () => {
-    const next = playbackRate === 1 ? 1.5 : playbackRate === 1.5 ? 2 : 1;
-    setPlaybackRate(next);
-    if (isPlaying) { window.speechSynthesis.cancel(); setIsPlaying(false); }
-  };
 
   const handleToggleFavorito = async () => {
     if (!user) return;
@@ -88,16 +67,11 @@ export default function DevocionalExpandedContent({ d, setQrData }) {
     <div className="px-6 md:px-10 py-8 md:py-10">
       {/* Toolbar */}
       <div className="flex items-center justify-between mb-8 flex-wrap gap-3">
-        <div className="flex items-center gap-3 bg-ndfm-gold/10 border border-ndfm-gold/20 p-2 px-3 rounded-full">
-          <button onClick={toggleTTS} className="w-9 h-9 rounded-full bg-ndfm-gold text-white flex items-center justify-center hover:scale-105 transition-transform shadow-md">
-            {isPlaying ? <Pause size={14} className="fill-current" /> : <Play size={14} className="fill-current ml-0.5" />}
-          </button>
-          <span className="font-sans font-bold text-[10px] text-ndfm-gold uppercase tracking-wider">Audio</span>
-          <div className="w-px h-5 bg-ndfm-gold/30" />
-          <button onClick={changePlaybackRate} className="text-ndfm-gold font-sans font-bold text-[11px] flex items-center gap-1">
-            <FastForward size={12} /> {playbackRate}x
-          </button>
-        </div>
+        <NaturalVoicePlayer
+          title={d.title}
+          htmlContent={d.reflexion}
+          label="Escuchar Devocional"
+        />
         <div className="flex items-center gap-2">
           <button onClick={handleToggleFavorito} className={`p-2 rounded-full transition-colors ${isFav ? 'bg-ndfm-gold text-white' : 'bg-white/5 text-white/50 hover:text-ndfm-gold border border-white/10'}`}>
             <Bookmark size={16} className={isFav ? 'fill-white' : ''} />

@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import ClaseComments from "./discipulado/ClaseComments";
 import ClaseQA from "./discipulado/ClaseQA";
 import AnimatedIcon from "./AnimatedIcon";
+import NaturalVoicePlayer from "./NaturalVoicePlayer";
 
 const ICON_MAP = {
   Sparkles: "✨", Star: "⭐", Shield: "🛡️", Heart: "❤️",
@@ -66,7 +67,15 @@ export default function ClaseCard({ cls, isOpen, onToggle, isCompleted, onToggle
       {isOpen && (
         <div className="bg-[#1C1916]">
           <div className="px-6 md:px-10 py-8 md:py-10">
-            {/* Complete button */}
+            {/* Audio Player + Complete button */}
+            <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
+              <NaturalVoicePlayer
+                title={cls.title}
+                text={cls.content}
+                compact={true}
+                label="Escuchar Clase"
+              />
+            </div>
             {user && (
               <div className="flex justify-end mb-4">
                 <button

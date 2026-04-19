@@ -11,6 +11,7 @@ import { useAuth } from "@/lib/AuthContext";
 import AiImageGenerator from "../components/AiImageGenerator";
 import AiEventCreator from "../components/admin/AiEventCreator";
 import GoogleCalendarFeed from "../components/calendar/GoogleCalendarFeed";
+import EventCheckinQR from "../components/calendar/EventCheckinQR";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 
@@ -291,7 +292,7 @@ export default function CalendarioEventos() {
                             className={`font-sans text-[12px] font-bold px-4 py-1.5 rounded-full transition-all ${registeredEvents.includes(ev.id) ? 'bg-green-500/20 text-green-400 border border-green-500/30' : 'bg-ndfm-gold/15 text-ndfm-gold border border-ndfm-gold/30 hover:bg-ndfm-gold hover:text-ndfm-dark'}`}>
                             {registering === ev.id ? '...' : registeredEvents.includes(ev.id) ? '✓ Registrado' : 'Registrarme'}
                           </button>
-                          <button onClick={(e) => { e.stopPropagation(); setQrData({ url: `${window.location.origin}/calendario?evento=${ev.id}`, title: ev.title }); }} className="p-2 text-white/30 hover:text-ndfm-gold transition-colors"><QrCode size={16}/></button>
+                          <button onClick={(e) => { e.stopPropagation(); setQrData(ev); }} className="p-2 text-white/30 hover:text-ndfm-gold transition-colors" title="QR Check-In"><QrCode size={16}/></button>
                         </div>
                       </div>
                     </motion.div>
@@ -474,7 +475,7 @@ export default function CalendarioEventos() {
                 </button>
                 <div className="flex gap-3">
                   <a href={googleCalUrl(selectedEvent)} target="_blank" rel="noopener noreferrer" className="flex-1 flex justify-center items-center gap-2 py-3 rounded-full border border-ndfm-gold/40 text-ndfm-gold font-sans font-bold text-[12px] hover:bg-ndfm-gold hover:text-ndfm-dark transition-all"><Calendar size={14} /> Google Cal</a>
-                  <button onClick={() => { setQrData({ url: `${window.location.origin}/calendario?evento=${selectedEvent.id}`, title: selectedEvent.title }); setSelectedEvent(null); }} className="flex-1 flex justify-center items-center gap-2 py-3 rounded-full border border-white/20 text-white/60 font-sans font-bold text-[12px] hover:border-ndfm-gold/40 hover:text-ndfm-gold transition-all"><QrCode size={14} /> Compartir QR</button>
+                  <button onClick={() => { setQrData(selectedEvent); setSelectedEvent(null); }} className="flex-1 flex justify-center items-center gap-2 py-3 rounded-full border border-white/20 text-white/60 font-sans font-bold text-[12px] hover:border-ndfm-gold/40 hover:text-ndfm-gold transition-all"><QrCode size={14} /> QR Check-In</button>
                 </div>
               </div>
             </div>
@@ -482,19 +483,9 @@ export default function CalendarioEventos() {
         </div>
       )}
 
-      {/* QR Modal */}
+      {/* QR Check-In Modal */}
       {qrData && (
-        <div className="fixed inset-0 z-[200] bg-black/85 flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setQrData(null)}>
-          <div className="bg-ndfm-surface border border-ndfm-gold/30 rounded-3xl p-8 max-w-[320px] w-full text-center shadow-2xl" onClick={e => e.stopPropagation()}>
-            <h3 className="font-serif font-bold text-white text-[18px] mb-2">{qrData.title}</h3>
-            <p className="font-sans text-[12px] text-white/50 mb-6">Escanea o comparte este código</p>
-            <div className="bg-white p-4 rounded-2xl inline-block mx-auto mb-6 shadow-lg">
-              <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData.url)}`} alt="QR" className="w-[180px] h-[180px] object-contain" />
-            </div>
-            <button onClick={() => { navigator.clipboard.writeText(qrData.url); alert("Enlace copiado"); }} className="w-full bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/30 hover:bg-ndfm-gold hover:text-ndfm-dark font-sans font-bold text-[13px] py-2.5 rounded-full transition-all mb-2">Copiar Enlace</button>
-            <button onClick={() => setQrData(null)} className="w-full text-white/40 hover:text-white font-sans text-[12px] py-2">Cerrar</button>
-          </div>
-        </div>
+        <EventCheckinQR event={qrData} onClose={() => setQrData(null)} />
       )}
 
       {/* Google Calendar Feed */}

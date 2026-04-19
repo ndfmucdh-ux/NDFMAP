@@ -87,6 +87,7 @@ import Apostoles from './pages/Apostoles';
 import ApDannySoria from './pages/ApDannySoria';
 import ApDamarisSoria from './pages/ApDamarisSoria';
 import RedUCDH from './pages/RedUCDH';
+import CheckinEvent from './pages/CheckinEvent';
 
 /* Scroll to top on every route change — fixes pages showing at bottom */
 function ScrollToTop() {
@@ -223,6 +224,7 @@ const AuthenticatedApp = () => {
       <Route path="/ap-danny-soria" element={<ApDannySoria />} />
       <Route path="/ap-damaris-soria" element={<ApDamarisSoria />} />
       <Route path="/red-ucdh" element={<RedUCDH />} />
+      <Route path="/checkin-event" element={<CheckinEvent />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
       </div>

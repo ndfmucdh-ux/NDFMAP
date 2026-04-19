@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { BookOpen, Wand2, Loader2, ChevronDown, Play, Pause, FastForward, Share2, Sparkles } from "lucide-react";
+import { BookOpen, Wand2, Loader2, ChevronDown, Share2, Sparkles } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { motion, AnimatePresence } from "framer-motion";
 import SummaryShareModal from "./SummaryShareModal";
+import NaturalVoicePlayer from "../NaturalVoicePlayer";
 
 const SECTIONS = [
   { id: "versiculo", emoji: "📖", label: "Versículo Clave", tag: "h3", match: "Versículo" },
@@ -38,8 +39,6 @@ export default function SermonSummaryCard({ sermon, isAdmin, onSummaryGenerated 
   const [generating, setGenerating] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [activeSection, setActiveSection] = useState(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [playbackRate, setPlaybackRate] = useState(1);
   const [shareOpen, setShareOpen] = useState(false);
 
   const generateSummary = async () => {
@@ -64,15 +63,6 @@ Formato:
     if (onSummaryGenerated) onSummaryGenerated(cleaned);
     setGenerating(false);
     setExpanded(true);
-  };
-
-  const toggleTTS = () => {
-    if (!("speechSynthesis" in window)) return;
-    if (isPlaying) { window.speechSynthesis.cancel(); setIsPlaying(false); return; }
-    const text = new DOMParser().parseFromString(sermon.ai_summary || "", "text/html").body.textContent || "";
-    const utt = new SpeechSynthesisUtterance(text);
-    utt.lang = "es-ES"; utt.rate = playbackRate; utt.onend = () => setIsPlaying(false);
-    window.speechSynthesis.speak(utt); setIsPlaying(true);
   };
 
   const cleanedSummary = (sermon.ai_summary || "").replace(/^```html\s*/i, "").replace(/```\s*$/i, "").replace(/^\s*html\s*/i, "").trim();
@@ -112,16 +102,13 @@ Formato:
               <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}>
                 <div className="px-5 pb-5">
                   {/* Audio toolbar */}
-                  <div className="flex items-center gap-2 mb-4">
-                    <div className="flex items-center gap-2 bg-ndfm-gold/10 border border-ndfm-gold/15 px-3 py-1.5 rounded-full">
-                      <button onClick={toggleTTS} className="w-6 h-6 rounded-full bg-ndfm-gold text-ndfm-dark flex items-center justify-center">
-                        {isPlaying ? <Pause size={10} /> : <Play size={10} className="ml-0.5" />}
-                      </button>
-                      <span className="font-sans text-[9px] font-bold text-ndfm-gold">Audio</span>
-                      <button onClick={() => setPlaybackRate(p => p === 1 ? 1.5 : p === 1.5 ? 2 : 1)} className="text-ndfm-gold font-sans text-[9px] font-bold flex items-center gap-0.5">
-                        <FastForward size={9} /> {playbackRate}x
-                      </button>
-                    </div>
+                  <div className="mb-4">
+                    <NaturalVoicePlayer
+                      title={sermon.title}
+                      htmlContent={cleanedSummary}
+                      compact={true}
+                      label="Escuchar"
+                    />
                   </div>
 
                   {/* Accordion sections */}
