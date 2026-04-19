@@ -1,17 +1,17 @@
 import React from "react";
-import { ChevronUp, Edit, Trash2, Share2, BookOpen, Clock } from "lucide-react";
+import { ChevronUp, Edit, Trash2, Share2, BookOpen, Clock, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const CAT_STYLES = {
-  General: { border: "border-slate-500/40", bg: "bg-slate-500/10", text: "text-slate-400", glow: "from-slate-500/20" },
-  Fe: { border: "border-amber-500/40", bg: "bg-amber-500/10", text: "text-amber-400", glow: "from-amber-500/20" },
-  Esperanza: { border: "border-emerald-500/40", bg: "bg-emerald-500/10", text: "text-emerald-400", glow: "from-emerald-500/20" },
-  Liderazgo: { border: "border-blue-500/40", bg: "bg-blue-500/10", text: "text-blue-400", glow: "from-blue-500/20" },
-  Matrimonios: { border: "border-pink-500/40", bg: "bg-pink-500/10", text: "text-pink-400", glow: "from-pink-500/20" },
-  "Jóvenes": { border: "border-cyan-500/40", bg: "bg-cyan-500/10", text: "text-cyan-400", glow: "from-cyan-500/20" },
-  "Propósito": { border: "border-purple-500/40", bg: "bg-purple-500/10", text: "text-purple-400", glow: "from-purple-500/20" },
-  Sanidad: { border: "border-red-500/40", bg: "bg-red-500/10", text: "text-red-400", glow: "from-red-500/20" },
-  "In House Ministers": { border: "border-teal-500/40", bg: "bg-teal-500/10", text: "text-teal-400", glow: "from-teal-500/20" },
+  General: { border: "border-ndfm-gold/30", bg: "bg-ndfm-gold/10", text: "text-ndfm-gold", glow: "from-ndfm-gold/15", accent: "#D1AB5C" },
+  Fe: { border: "border-amber-500/40", bg: "bg-amber-500/10", text: "text-amber-400", glow: "from-amber-500/20", accent: "#F59E0B" },
+  Esperanza: { border: "border-emerald-500/40", bg: "bg-emerald-500/10", text: "text-emerald-400", glow: "from-emerald-500/20", accent: "#10B981" },
+  Liderazgo: { border: "border-ndfm-gold/40", bg: "bg-ndfm-gold/10", text: "text-ndfm-gold", glow: "from-ndfm-gold/20", accent: "#D1AB5C" },
+  Matrimonios: { border: "border-rose-400/40", bg: "bg-rose-400/10", text: "text-rose-400", glow: "from-rose-400/20", accent: "#FB7185" },
+  "Jóvenes": { border: "border-amber-400/40", bg: "bg-amber-400/10", text: "text-amber-300", glow: "from-amber-400/20", accent: "#FBBF24" },
+  "Propósito": { border: "border-ndfm-gold/40", bg: "bg-ndfm-gold/10", text: "text-ndfm-gold-light", glow: "from-ndfm-gold/20", accent: "#F5E0AD" },
+  Sanidad: { border: "border-orange-400/40", bg: "bg-orange-400/10", text: "text-orange-400", glow: "from-orange-400/20", accent: "#FB923C" },
+  "In House Ministers": { border: "border-ndfm-gold-deep/40", bg: "bg-ndfm-gold-deep/10", text: "text-ndfm-gold-deep", glow: "from-ndfm-gold-deep/20", accent: "#A6801C" },
 };
 
 const CAT_IMAGES = {
@@ -39,18 +39,31 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
   };
 
   return (
-    <div className={`rounded-[1.5rem] overflow-hidden transition-all duration-500 group ${isOpen ? `${style.border} border-2 shadow-[0_16px_48px_rgba(0,0,0,0.3)]` : "border border-white/8 hover:border-white/15 hover:shadow-xl"}`}>
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.5 }}
+      whileHover={{ y: -4, transition: { duration: 0.25 } }}
+      className={`rounded-[1.5rem] overflow-hidden transition-all duration-500 group relative ${isOpen ? `${style.border} border-2 shadow-[0_16px_48px_rgba(209,171,92,0.15)]` : "border border-white/8 hover:border-ndfm-gold/25 hover:shadow-[0_12px_32px_rgba(209,171,92,0.12)]"}`}
+    >
+      {/* Animated gold shimmer on hover */}
+      <div className="absolute inset-0 z-[1] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+        <div className="absolute top-0 -left-full w-1/2 h-full bg-gradient-to-r from-transparent via-ndfm-gold/8 to-transparent skew-x-12 group-hover:left-[150%] transition-all duration-1000 ease-out" />
+      </div>
       {/* Tile Face */}
       <div className="relative h-[200px] md:h-[260px] overflow-hidden cursor-pointer" onClick={onToggle}>
-        <img src={image} alt={d.title} className={`w-full h-full object-cover transition-transform duration-700 ${isOpen ? "scale-105" : "group-hover:scale-105"}`} />
+        <img src={image} alt={d.title} className={`w-full h-full object-cover transition-transform duration-700 ${isOpen ? "scale-110" : "group-hover:scale-110"}`} />
         <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/60 to-transparent" />
-        {/* Subtle category glow */}
-        <div className={`absolute inset-0 bg-gradient-to-tr ${style.glow} to-transparent opacity-30`} />
+        {/* Category glow — animated pulse */}
+        <div className={`absolute inset-0 bg-gradient-to-tr ${style.glow} to-transparent opacity-30 group-hover:opacity-50 transition-opacity duration-500`} />
+        {/* Bottom gold line accent */}
+        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-ndfm-gold/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
         {/* Top bar */}
         <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between">
-          <span className={`${style.bg} ${style.text} border ${style.border} font-sans text-[9px] font-bold uppercase tracking-[2px] px-4 py-1.5 rounded-full backdrop-blur-md`}>
-            {cat}
+          <span className={`${style.bg} ${style.text} border ${style.border} font-sans text-[9px] font-bold uppercase tracking-[2px] px-4 py-1.5 rounded-full backdrop-blur-md flex items-center gap-1.5`}>
+            <Sparkles size={9} /> {cat}
           </span>
           <div className="flex gap-2">
             <button onClick={handleShare} className="w-8 h-8 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white/60 hover:text-ndfm-gold transition-colors">
@@ -76,14 +89,24 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
               <BookOpen size={10} /> {d.versiculo}
             </p>
           )}
-          <h3 className="font-serif font-black text-white text-[20px] md:text-[26px] leading-tight drop-shadow-lg">
+          <h3 className="font-serif font-black text-white text-[20px] md:text-[26px] leading-tight drop-shadow-lg group-hover:text-ndfm-gold-light transition-colors duration-300">
             {d.title}
           </h3>
           {d.subtitulo && <p className="font-sans text-[12px] text-white/50 mt-1">{d.subtitulo}</p>}
-          <div className="flex items-center gap-3 mt-2.5">
+          <div className="flex items-center gap-3 mt-3">
             {d.fecha && <span className="font-sans text-[10px] text-white/30 flex items-center gap-1"><Clock size={9} /> {d.fecha}</span>}
+            {/* Animated CTA button */}
+            {!isOpen && (
+              <motion.span
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="hidden group-hover:flex items-center gap-1.5 bg-ndfm-gold/90 text-ndfm-dark font-sans text-[10px] font-bold px-3.5 py-1.5 rounded-full shadow-gold"
+              >
+                <BookOpen size={10} /> Leer Devocional →
+              </motion.span>
+            )}
             {isOpen && (
-              <div className="w-8 h-8 rounded-full bg-ndfm-gold/20 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-full bg-ndfm-gold/20 flex items-center justify-center animate-pulse">
                 <ChevronUp size={16} className="text-ndfm-gold" />
               </div>
             )}
@@ -94,13 +117,13 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
       {/* Expanded Content */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}>
-            <div className="bg-[#1C1916]">
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease: "easeOut" }}>
+            <div className="bg-gradient-to-b from-[#1C1916] to-[#171411] border-t border-ndfm-gold/10">
               {children}
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 }

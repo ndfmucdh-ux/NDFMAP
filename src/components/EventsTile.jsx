@@ -99,24 +99,24 @@ export default function EventsTile() {
               <div
                 key={i}
                 onClick={go}
-                className="w-[220px] md:w-[280px] shrink-0 bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl overflow-hidden cursor-pointer hover:border-[rgba(209,171,92,0.4)] transition-colors"
+                className="w-[220px] md:w-[280px] shrink-0 bg-ndfm-surface border border-ndfm-gold/12 rounded-2xl overflow-hidden cursor-pointer hover:border-ndfm-gold/40 hover:shadow-[0_8px_24px_rgba(209,171,92,0.12)] transition-all duration-300 group/card"
               >
                 <div className="relative h-[90px] md:h-[110px]">
                   <img
                     src={ev.image_url || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80"}
-                    alt="" className="w-full h-full object-cover" loading="lazy"
+                    alt="" className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500" loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                  <div className="absolute top-2 left-2 bg-white/90 backdrop-blur-sm rounded-lg px-1.5 py-0.5 text-center min-w-[30px] shadow-sm">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                  <div className="absolute top-2 left-2 bg-gradient-to-br from-ndfm-gold to-amber-500 backdrop-blur-sm rounded-lg px-2 py-1 text-center min-w-[34px] shadow-gold">
                     <span className="block font-sans font-black text-ndfm-dark text-[14px] leading-none">{day}</span>
-                    <span className="font-sans text-[7px] font-bold text-ndfm-gold-deep uppercase leading-tight">{month}</span>
+                    <span className="font-sans text-[7px] font-bold text-ndfm-dark/70 uppercase leading-tight">{month}</span>
                   </div>
                   <div className="absolute bottom-0 left-0 right-0 p-2.5">
-                    <h4 className="font-sans font-bold text-white text-[12px] leading-tight line-clamp-2">{ev.title}</h4>
+                    <h4 className="font-sans font-bold text-white text-[12px] leading-tight line-clamp-2 group-hover/card:text-ndfm-gold-light transition-colors duration-300">{ev.title}</h4>
                   </div>
                 </div>
                 <div className="px-3 py-2 space-y-0.5">
-                  {ev.time && <span className="flex items-center gap-1 font-sans text-[10px] text-white/50"><Clock size={9} />{ev.time}</span>}
+                  {ev.time && <span className="flex items-center gap-1 font-sans text-[10px] text-ndfm-gold/60"><Clock size={9} />{ev.time}</span>}
                   {ev.location && <span className="flex items-center gap-1 font-sans text-[10px] text-white/35 truncate"><MapPin size={9} />{ev.location}</span>}
                 </div>
               </div>

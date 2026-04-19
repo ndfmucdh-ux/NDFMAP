@@ -253,7 +253,7 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
 
         <div className="relative z-10 flex items-center h-full px-5 gap-3.5">
           {TileIcon && (
-            <div className="w-10 h-10 rounded-xl bg-ndfm-gold/15 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-ndfm-gold/20 to-amber-500/10 flex items-center justify-center shrink-0 border border-ndfm-gold/15 shadow-[0_0_8px_rgba(209,171,92,0.15)]">
               <TileIcon size={20} className="text-ndfm-gold" strokeWidth={1.8} />
             </div>
           )}
@@ -354,7 +354,7 @@ function HalfPill({ pill, onNavigate, devocionalTitle, isOpen, onToggle }) {
         <img src={pill.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.28)' }} loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
         <div className="relative z-10 flex items-center h-full px-4 gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-ndfm-gold/15 flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-ndfm-gold/20 to-amber-500/10 flex items-center justify-center shrink-0 border border-ndfm-gold/15 shadow-[0_0_6px_rgba(209,171,92,0.12)]">
             <Icon size={16} className="text-ndfm-gold" strokeWidth={1.8} />
           </div>
           <div className="flex-1 text-left min-w-0">
