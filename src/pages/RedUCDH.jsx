@@ -84,15 +84,15 @@ export default function RedUCDH() {
             </p>
           </motion.div>
 
-          {/* UCDH Logo — bottom-right, transparent watermark */}
-          <motion.img
-            src={LOGO}
-            alt="UCDH"
+          {/* UCDH Logo — bottom-right circular badge */}
+          <motion.div
             initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: 0.35, scale: 1 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.4 }}
-            className="absolute bottom-4 right-4 md:bottom-8 md:right-8 h-14 md:h-20 w-auto object-contain opacity-30 drop-shadow-[0_2px_12px_rgba(209,171,92,0.3)]"
-          />
+            className="absolute bottom-4 right-4 md:bottom-8 md:right-8 w-14 h-14 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-ndfm-gold/30 shadow-[0_4px_20px_rgba(0,0,0,0.6)] opacity-60"
+          >
+            <img src={LOGO} alt="UCDH" className="w-[140%] h-[140%] object-cover object-center -ml-[20%] -mt-[10%]" />
+          </motion.div>
         </div>
       </section>
 

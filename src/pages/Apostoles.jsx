@@ -19,7 +19,7 @@ const CLARIBEL = {
   bio: "Apóstol Claribel Mojica es cofundadora y co-apóstol de Nación de Fe junto a su esposo, el Apóstol Rafael Mojica. Juntos dirigen el campus principal del ministerio en Kissimmee, Florida, y su red internacional de 138 iglesias. La Apóstol Claribel predica y ministra activamente al lado de su esposo en servicios, conferencias y eventos especiales, llevando la misma visión de establecer el Diseño de Dios, la Paternidad, el Reino y el Gobierno. Es una líder dedicada que apoya el crecimiento espiritual de las familias y la expansión del ministerio a través de la enseñanza, la adoración y el alcance.",
 };
 
-const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/903df3cde_Man_shadow_woman_2026041819221.jpg";
+const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/ff6a4147e_Remove_words_and_202604181936.jpg";
 const LOGO_PNG = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/28993beac_Gemini_Generated_Image_geyew8geyew8geye.png";
 
 export default function Apostoles() {
@@ -48,11 +48,9 @@ export default function Apostoles() {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="flex justify-center mb-6"
           >
-            <img
-              src={LOGO_PNG}
-              alt="Nación de Fe"
-              className="h-16 md:h-24 w-auto object-contain opacity-40 drop-shadow-[0_4px_20px_rgba(209,171,92,0.3)]"
-            />
+            <div className="w-20 h-20 md:w-28 md:h-28 rounded-full overflow-hidden border-2 border-ndfm-gold/30 shadow-[0_4px_20px_rgba(0,0,0,0.6)] opacity-70">
+              <img src={LOGO_PNG} alt="Nación de Fe" className="w-[130%] h-[130%] object-cover object-[center_30%] -ml-[15%] -mt-[5%]" />
+            </div>
           </motion.div>
 
           <motion.div
