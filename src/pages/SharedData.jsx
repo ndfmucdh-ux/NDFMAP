@@ -5,6 +5,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import SharedItemCard from "../components/sharing/SharedItemCard";
+import DraggableSharedGrid from "../components/sharing/DraggableSharedGrid";
 import ShareModal from "../components/sharing/ShareModal";
 import CreateItemModal from "../components/sharing/CreateItemModal";
 import { Plus, Download, FileText, FileSpreadsheet, Search, Filter, Bot, Loader2 } from "lucide-react";
@@ -167,18 +168,17 @@ export default function SharedData() {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-            {filtered.map(item => (
-              <SharedItemCard
-                key={item.id}
-                item={item}
-                userEmail={myEmail}
-                onShare={setSharingItem}
-                onEdit={(item) => { setEditingItem(item); setShowCreate(true); }}
-                onDelete={handleDelete}
-              />
-            ))}
-          </div>
+          <DraggableSharedGrid
+            items={filtered}
+            userEmail={myEmail}
+            onShare={setSharingItem}
+            onEdit={(item) => { setEditingItem(item); setShowCreate(true); }}
+            onDelete={handleDelete}
+            onReorder={(reordered) => setItems(prev => {
+              const ids = new Set(reordered.map(r => r.id));
+              return [...reordered, ...prev.filter(p => !ids.has(p.id))];
+            })}
+          />
         )}
       </div>
 

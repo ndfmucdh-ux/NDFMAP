@@ -1,5 +1,6 @@
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { GripVertical, Trash2, Plus, Clock, User } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const inputClass = "w-full bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-[12px] text-white font-sans focus:border-ndfm-gold outline-none";
 
@@ -27,13 +28,18 @@ export default function DraggableRunOfShow({ items, onChange }) {
         <Droppable droppableId="runOfShow">
           {(provided) => (
             <div ref={provided.innerRef} {...provided.droppableProps} className="space-y-2">
+              <AnimatePresence>
               {items.map((item, i) => (
                 <Draggable key={`run-${i}`} draggableId={`run-${i}`} index={i}>
                   {(prov, snap) => (
                     <div ref={prov.innerRef} {...prov.draggableProps}
-                      className={`bg-white/3 border rounded-xl p-3 transition-all ${snap.isDragging ? "border-ndfm-gold/40 shadow-lg bg-ndfm-gold/5" : "border-white/8"}`}>
+                      style={{
+                        ...prov.draggableProps.style,
+                        transition: snap.isDragging ? "none" : prov.draggableProps.style?.transition || "transform 0.18s cubic-bezier(0.2,0,0,1)",
+                      }}
+                      className={`bg-white/3 border rounded-xl p-3 ${snap.isDragging ? "border-ndfm-gold/40 shadow-[0_12px_40px_rgba(209,171,92,0.2)] bg-ndfm-gold/5 scale-[1.02] rotate-[0.5deg]" : "border-white/8"}`}>
                       <div className="flex items-center gap-2 mb-2">
-                        <div {...prov.dragHandleProps} className="text-white/20 hover:text-white/50 cursor-grab"><GripVertical size={16} /></div>
+                        <div {...prov.dragHandleProps} className="text-white/20 hover:text-white/50 cursor-grab active:cursor-grabbing active:text-ndfm-gold transition-colors"><GripVertical size={16} /></div>
                         <span className="font-sans text-[10px] text-white/30 font-bold">#{i + 1}</span>
                         <div className="flex-1" />
                         <button onClick={() => remove(i)} className="text-red-400/40 hover:text-red-400"><Trash2 size={13} /></button>
@@ -66,6 +72,7 @@ export default function DraggableRunOfShow({ items, onChange }) {
                   )}
                 </Draggable>
               ))}
+              </AnimatePresence>
               {provided.placeholder}
             </div>
           )}

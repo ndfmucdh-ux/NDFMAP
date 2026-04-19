@@ -4,9 +4,10 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
-import { Plus, CheckCircle2, Clock, AlertTriangle, Filter, Search } from "lucide-react";
+import { Plus, CheckCircle2, Clock, AlertTriangle, Filter, Search, LayoutGrid, List } from "lucide-react";
 import TaskCreateModal from "../components/tasks/TaskCreateModal";
 import TaskCard from "../components/tasks/TaskCard";
+import TaskKanbanBoard from "../components/tasks/TaskKanbanBoard";
 import TaskSubmitModal from "../components/tasks/TaskSubmitModal";
 
 const LEADER_ROLES = ["admin", "pastor", "lider", "worship_leader"];
@@ -21,6 +22,7 @@ export default function TareasLiderazgo() {
   const [submitTask, setSubmitTask] = useState(null);
   const [filterStatus, setFilterStatus] = useState("all");
   const [search, setSearch] = useState("");
+  const [viewMode, setViewMode] = useState("board");
 
   useEffect(() => { loadTasks(); }, [user]);
 
@@ -37,6 +39,15 @@ export default function TareasLiderazgo() {
     .filter(t => filterStatus === "all" || t.status === filterStatus)
     .filter(t => !search || t.title?.toLowerCase().includes(search.toLowerCase()) || t.assigned_name?.toLowerCase().includes(search.toLowerCase()))
     .sort((a, b) => (PRIORITY_ORDER[a.priority] ?? 9) - (PRIORITY_ORDER[b.priority] ?? 9));
+
+  const handleStatusChange = async (taskId, newStatus) => {
+    // Optimistic update for ultra-fluid feel
+    setTasks(prev => prev.map(t => t.id === taskId ? { ...t, status: newStatus, ...(newStatus === "completada" ? { completed_at: new Date().toISOString() } : {}) } : t));
+    await base44.entities.EventoTarea.update(taskId, {
+      status: newStatus,
+      ...(newStatus === "completada" ? { completed_at: new Date().toISOString() } : {}),
+    });
+  };
 
   const stats = {
     total: tasks.length,
@@ -80,9 +91,19 @@ export default function TareasLiderazgo() {
           ))}
         </div>
 
-        {/* Filters */}
-        <div className="flex flex-wrap gap-2 mb-5">
-          {["all", "pendiente", "en_progreso", "completada", "revisada", "rechazada"].map(s => (
+        {/* View Toggle + Search */}
+        <div className="flex flex-wrap items-center gap-2 mb-5">
+          <div className="flex bg-white/[0.03] rounded-xl p-1 border border-white/[0.06]">
+            <button onClick={() => setViewMode("board")}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-sans text-[11px] font-bold transition-all ${viewMode === "board" ? "bg-ndfm-gold text-ndfm-dark" : "text-white/40 hover:text-white/60"}`}>
+              <LayoutGrid size={13} /> Tablero
+            </button>
+            <button onClick={() => setViewMode("list")}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-sans text-[11px] font-bold transition-all ${viewMode === "list" ? "bg-ndfm-gold text-ndfm-dark" : "text-white/40 hover:text-white/60"}`}>
+              <List size={13} /> Lista
+            </button>
+          </div>
+          {viewMode === "list" && ["all", "pendiente", "en_progreso", "completada", "revisada", "rechazada"].map(s => (
             <button key={s} onClick={() => setFilterStatus(s)}
               className={`px-3 py-1.5 rounded-full font-sans text-[11px] font-bold border transition-all ${filterStatus === s ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "bg-white/5 text-white/50 border-white/10"}`}>
               {s === "all" ? "Todas" : s.replace("_", " ").replace(/^\w/, c => c.toUpperCase())}
@@ -97,9 +118,17 @@ export default function TareasLiderazgo() {
           </div>
         </div>
 
-        {/* Task List */}
+        {/* Task Views */}
         {loading ? (
           <div className="text-center py-16"><div className="w-8 h-8 border-2 border-ndfm-gold border-t-transparent rounded-full animate-spin mx-auto" /></div>
+        ) : viewMode === "board" ? (
+          <TaskKanbanBoard
+            tasks={filtered}
+            isLeader={isLeader}
+            onStatusChange={handleStatusChange}
+            onRefresh={loadTasks}
+            onSubmit={(task) => setSubmitTask(task)}
+          />
         ) : filtered.length === 0 ? (
           <div className="text-center py-16 bg-ndfm-surface rounded-2xl border border-white/6">
             <p className="font-sans text-white/30 text-[13px]">No hay tareas disponibles</p>

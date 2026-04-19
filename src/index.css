@@ -224,6 +224,33 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
   box-shadow: none !important;
 }
 
+/* ═══ Drag-and-Drop: Ultra-fluid, zero-lag optimizations ═══ */
+[data-rfd-draggable-id] {
+  will-change: transform;
+  -webkit-user-select: none;
+  user-select: none;
+}
+[data-rfd-draggable-id]:active {
+  cursor: grabbing !important;
+}
+/* Remove transition during active drag for zero lag */
+[data-rfd-draggable-context-id] [data-rfd-drag-handle-draggable-id] {
+  -webkit-touch-callout: none;
+}
+/* Droppable placeholder animation */
+[data-rfd-placeholder-context-id] {
+  transition: height 0.15s cubic-bezier(0.2, 0, 0, 1) !important;
+}
+/* Smooth reorder transition for non-dragged siblings */
+[data-rfd-draggable-id]:not([style*="position: fixed"]) {
+  transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1) !important;
+}
+/* GPU-accelerated dragging element */
+[style*="position: fixed"][data-rfd-draggable-id] {
+  transition: none !important;
+  z-index: 9999;
+}
+
 /* Identity card reveal */
 .identity-card {
   opacity: 0;
