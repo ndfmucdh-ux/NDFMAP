@@ -10,6 +10,9 @@ import AnimatedIcon from "../components/AnimatedIcon";
 import TourStepCard from "../components/tour/TourStepCard";
 import TourSidebar from "../components/tour/TourSidebar";
 import TourProgressDots from "../components/tour/TourProgressDots";
+import TourInteractiveMap from "../components/tour/TourInteractiveMap";
+import TourAudioNarration from "../components/tour/TourAudioNarration";
+import TourBookmark from "../components/tour/TourBookmark";
 
 const TOUR_STEPS = [
   {
@@ -106,6 +109,7 @@ export default function VirtualTour() {
     try { return JSON.parse(localStorage.getItem("ndfm_tour_visited") || "[]"); } catch { return []; }
   });
 
+  const [showMap, setShowMap] = useState(false);
   const isFirstTime = user && !user.tour_completed;
 
   useEffect(() => {
@@ -203,13 +207,18 @@ export default function VirtualTour() {
                 {isFirstTime ? <><Sparkles size={11} /> CONFIGURACIÓN INICIAL</> : <><Rocket size={11} /> GUÍA VIRTUAL</>}
               </span>
             </div>
-            <div className="flex items-center gap-3">
-              <span className="font-sans text-[10px] text-white/30 font-bold">{currentStep + 1} de {TOUR_STEPS.length}</span>
-              <div className="flex items-center gap-1">
-                {TOUR_STEPS.map((_, i) => (
-                  <div key={i} className={`h-1 rounded-full transition-all duration-300 ${i === currentStep ? 'w-4 bg-ndfm-gold' : i < currentStep ? 'w-1.5 bg-ndfm-gold/40' : 'w-1.5 bg-white/10'}`} />
-                ))}
-              </div>
+            <div className="flex items-center gap-2">
+              <TourAudioNarration stepId={step.id} stepTitle={step.title} stepDescription={step.description} />
+              <TourBookmark currentStep={currentStep} totalSteps={TOUR_STEPS.length} onRestore={goTo} />
+              <button
+                onClick={() => setShowMap(!showMap)}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-sans text-[10px] font-bold transition-all border ${
+                  showMap ? 'bg-ndfm-gold/15 border-ndfm-gold/30 text-ndfm-gold' : 'bg-white/5 border-white/10 text-white/40 hover:text-white/60'
+                }`}
+              >
+                <Map size={12} /> Mapa
+              </button>
+              <span className="font-sans text-[10px] text-white/30 font-bold hidden md:inline">{currentStep + 1}/{TOUR_STEPS.length}</span>
             </div>
           </div>
           {/* Full progress bar */}
@@ -234,6 +243,28 @@ export default function VirtualTour() {
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
+          {/* Interactive Map Panel */}
+          <AnimatePresence>
+            {showMap && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                className="overflow-hidden"
+              >
+                <div className="p-4 md:p-6 max-w-[900px] mx-auto">
+                  <TourInteractiveMap
+                    steps={TOUR_STEPS}
+                    currentStep={currentStep}
+                    onSelect={(idx) => { goTo(idx); setShowMap(false); }}
+                    completedSteps={completedSteps}
+                  />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={step.id}

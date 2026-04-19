@@ -1,18 +1,5 @@
 import { motion } from "framer-motion";
 
-/**
- * Reusable animated icon wrapper with gradient bg, subtle glow pulse.
- * 
- * Props:
- * - icon: Lucide icon component (required)
- * - size: icon pixel size (default 18)
- * - containerSize: wrapper size class (default "w-10 h-10")
- * - gradient: tailwind gradient classes (default gold brand)
- * - animate: enable pulse glow (default true)
- * - className: additional classes on outer wrapper
- * - iconClassName: override icon color class
- * - rounded: border-radius class (default "rounded-xl")
- */
 const BRAND_GRADIENTS = {
   gold: "from-ndfm-gold/25 to-amber-600/10",
   amber: "from-amber-500/25 to-yellow-600/10",
@@ -111,21 +98,21 @@ export default function AnimatedIcon({
 
   return (
     <motion.div
-      whileHover={animate ? { scale: 1.15 } : undefined}
-      animate={animate ? { y: [0, -3, 0] } : undefined}
-      transition={animate ? { duration: 2, repeat: Infinity, ease: "easeInOut" } : undefined}
+      whileHover={animate ? { scale: 1.18 } : undefined}
+      animate={animate ? { y: [0, -4, 0] } : undefined}
+      transition={animate ? { y: { duration: 1.8, repeat: Infinity, ease: "easeInOut" }, scale: { duration: 0.2 } } : undefined}
       className={`${containerSize} ${rounded} bg-gradient-to-br ${gradientClass} flex items-center justify-center shrink-0 relative ${border ? `border ${borderClass}` : ''} ${className}`}
     >
       {animate && (
         <motion.div
           className={`absolute inset-0 ${rounded} ${glowClass}`}
-          animate={{ opacity: [0, 0.5, 0], scale: [0.85, 1.05, 0.85] }}
-          transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ opacity: [0, 0.6, 0], scale: [0.8, 1.1, 0.8] }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
         />
       )}
       <motion.div
-        animate={animate ? { scale: [1, 1.15, 1], rotate: [0, -6, 6, 0] } : undefined}
-        transition={animate ? { duration: 3, repeat: Infinity, ease: "easeInOut" } : undefined}
+        animate={animate ? { scale: [1, 1.18, 1], rotate: [0, -8, 8, 0] } : undefined}
+        transition={animate ? { duration: 2.5, repeat: Infinity, ease: "easeInOut" } : undefined}
         className="relative z-10 flex items-center justify-center"
       >
         <Icon size={size} className={resolvedIconColor} strokeWidth={1.8} />
