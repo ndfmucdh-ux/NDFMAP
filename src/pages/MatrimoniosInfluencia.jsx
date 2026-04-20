@@ -2,7 +2,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { motion } from "framer-motion";
-import { Heart, Users, BookOpen, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Heart, Users, BookOpen, ArrowRight, CheckCircle2, Calendar } from "lucide-react";
 import { useState } from "react";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
@@ -114,10 +114,10 @@ export default function MatrimoniosInfluencia() {
           />
           <MinistryBadges ministryType="women" />
           <MinistryQuickActions title="Fortalezcan su Matrimonio" actions={[
-            { label: "Devocional", icon: require("lucide-react").BookOpen, href: "/devocionales", color: "from-purple-500/15 to-purple-500/5 border-purple-500/20 text-purple-400" },
-            { label: "Oración", icon: require("lucide-react").Heart, href: "/oracion", color: "from-rose-500/15 to-rose-500/5 border-rose-500/20 text-rose-400" },
-            { label: "Mentoría", icon: require("lucide-react").Users, href: "/mentoria", color: "from-sky-500/15 to-sky-500/5 border-sky-500/20 text-sky-400" },
-            { label: "Calendario", icon: require("lucide-react").Calendar, href: "/calendario", color: "from-emerald-500/15 to-emerald-500/5 border-emerald-500/20 text-emerald-400" },
+            { label: "Devocional", icon: BookOpen, href: "/devocionales", color: "from-purple-500/15 to-purple-500/5 border-purple-500/20 text-purple-400" },
+            { label: "Oración", icon: Heart, href: "/oracion", color: "from-rose-500/15 to-rose-500/5 border-rose-500/20 text-rose-400" },
+            { label: "Mentoría", icon: Users, href: "/mentoria", color: "from-sky-500/15 to-sky-500/5 border-sky-500/20 text-sky-400" },
+            { label: "Calendario", icon: Calendar, href: "/calendario", color: "from-emerald-500/15 to-emerald-500/5 border-emerald-500/20 text-emerald-400" },
           ]} />
         </div>
         <MinistryProgressPanel ministryId="matrimonios" categoryName="Matrimonios" title="Panel: Matrimonios de Influencia" />

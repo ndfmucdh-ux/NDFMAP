@@ -163,7 +163,6 @@ export default function CasasDeVida() {
           />
           <MinistryBadges ministryType="men" />
         </div>
-      </div>
 
       {/* Create Casa Modal */}
       {showCreate && (
