@@ -6,6 +6,7 @@ import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
 import { Play, Radio, Youtube, Clock, Calendar, Bell, Users, Wifi, ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 function LiveVideoPlayer() {
   const ytChannelUrl = "https://www.youtube.com/@naciondefe/live";
@@ -60,6 +61,14 @@ export default function SistemaTransmision() {
         <EditableHeader pageId="sistema-transmision" icon={Radio} defaultTag="EN VIVO / TRANSMISIÓN" defaultTitle="En Vivo" defaultSubtitle="Conéctate a nuestros servicios en vivo desde cualquier lugar del mundo." defaultImage="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1600&q=80" />
       </div>
 
+      <div className="max-w-[1100px] mx-auto px-6 lg:px-20 pt-8">
+        <MinistryDailyQuest
+          ministryId="envivo"
+          questTitle="Conecta en Vivo"
+          questDescription="Mira el servicio en vivo o un mensaje reciente en YouTube"
+          xpReward={20}
+        />
+      </div>
       <div className="max-w-[1100px] mx-auto px-6 lg:px-20 py-12">
 
         {/* Live Indicator */}

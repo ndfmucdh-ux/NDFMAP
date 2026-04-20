@@ -11,6 +11,7 @@ import FormCard from "../components/forms/FormCard";
 import FormFillModal from "../components/forms/FormFillModal";
 import FormSuccessScreen from "../components/forms/FormSuccessScreen";
 import { useNavigate } from "react-router-dom";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const CATEGORIES = ["Todos", "Eventos", "Voluntariado", "Membresía", "Grupos", "Oración", "Mentoría", "Ministerios", "General"];
 const CAT_IMAGES = {
@@ -99,6 +100,14 @@ export default function Formularios() {
         )}
       </div>
 
+      <div className="w-full max-w-[900px] mx-auto px-4 md:px-6 pt-8">
+        <MinistryDailyQuest
+          ministryId="formularios"
+          questTitle="Participa Hoy"
+          questDescription="Completa un formulario disponible y conecta con las oportunidades"
+          xpReward={20}
+        />
+      </div>
       <div className="flex-1 w-full max-w-[900px] mx-auto px-4 md:px-6 py-8">
         {/* Filters */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">

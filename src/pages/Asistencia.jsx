@@ -10,6 +10,7 @@ import { CalendarCheck, Shield, QrCode, CheckCircle, Clock, MapPin, Trophy, Zap,
 import QRScanner from "../components/QRScanner";
 import { motion, AnimatePresence } from "framer-motion";
 import TeamAttendancePanel from "../components/attendance/TeamAttendancePanel";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function Asistencia() {
   const { user } = useAuth();
@@ -102,6 +103,15 @@ export default function Asistencia() {
       <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4"><BackButton /></div>
         <EditableHeader pageId="asistencia" icon={CalendarCheck} defaultTag="CONTROL DE ASISTENCIA" defaultTitle="Registro de Asistencia" defaultSubtitle="Marca tu presencia, gana puntos y mantente conectado con la comunidad." defaultImage="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1600&q=80" />
+      </div>
+
+      <div className="px-6 lg:px-20 max-w-[900px] mx-auto pt-8 relative z-10">
+        <MinistryDailyQuest
+          ministryId="asistencia"
+          questTitle="Presente Hoy"
+          questDescription="Registra tu asistencia a un evento o servicio"
+          xpReward={20}
+        />
       </div>
 
       {/* Stats Bar */}

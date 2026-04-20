@@ -8,6 +8,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
 import EditableHeader from "../components/EditableHeader";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function Galeria() {
   const { user } = useAuth();
@@ -159,6 +160,14 @@ export default function Galeria() {
         </div>
       </div>
 
+      <div className="pt-8 px-6 lg:px-20 max-w-[1400px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="galeria"
+          questTitle="Explora Recuerdos"
+          questDescription="Mira un álbum y comparte una foto favorita con alguien"
+          xpReward={15}
+        />
+      </div>
       <div className="py-10 px-6 lg:px-20 max-w-[1400px] mx-auto">
         {loading ? (
           <div className="flex justify-center items-center h-40">

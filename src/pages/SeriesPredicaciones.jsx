@@ -8,6 +8,7 @@ import { Play, BookOpen, Plus, Edit, Trash2, X, BellRing } from "lucide-react";
 import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function SeriesPredicaciones() {
   const { user } = useAuth();
@@ -104,6 +105,14 @@ export default function SeriesPredicaciones() {
         </div>
       </div>
 
+      <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="series"
+          questTitle="Serie del Día"
+          questDescription="Escucha un mensaje de una serie y compártelo con alguien"
+          xpReward={25}
+        />
+      </div>
       <div className="py-16 px-6 lg:px-20">
         <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {loading ? (
