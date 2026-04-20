@@ -103,6 +103,7 @@ const TILES = [
   { label: "Red Apostólica UCDH", href: "/red-ucdh", icon: Church,
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png",
     items: [
+      { label: "Directorio UCDH", href: "/red-ucdh" },
       { label: "Ap. Danny Soria", href: "/ap-danny-soria" },
       { label: "Ap. Damaris Soria", href: "/ap-damaris-soria" },
     ],
@@ -280,24 +281,24 @@ function TileItem({ tile, isOpen, onToggle, onNavigate }) {
       {/* Dropdown — image tiles grid */}
       {hasItems && isOpen && (
         <div className="mx-3 mt-2 mb-1 rounded-2xl bg-[rgba(22,20,18,0.95)] backdrop-blur-md border border-white/[0.06] p-3 overflow-hidden">
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 gap-2">
             {tile.items.map((sub) => (
               <button
                 key={sub.label + sub.href}
                 onClick={() => onNavigate(sub.href)}
-                className="relative h-[56px] rounded-xl overflow-hidden text-left group active:scale-[0.97]"
-                style={{ WebkitTapHighlightColor: 'transparent', border: '1px solid rgba(255,255,255,0.06)' }}
+                className="relative h-[68px] rounded-full overflow-hidden text-left group active:scale-[0.97]"
+                style={{ WebkitTapHighlightColor: 'transparent', border: '1px solid rgba(209,171,92,0.2)' }}
               >
                 <img
                   src={SUB_IMAGES[sub.href] || tile.image}
                   alt=""
                   className="absolute inset-0 w-full h-full object-cover"
-                  style={{ filter: 'brightness(0.2) saturate(0.6)' }}
+                  style={{ filter: 'brightness(0.25) saturate(0.6)' }}
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
-                <div className="relative z-10 flex items-center h-full px-3 gap-2">
-                  <span className="font-sans text-[12px] text-white/80 font-semibold leading-tight group-hover:text-ndfm-gold transition-colors">{sub.label}</span>
+                <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
+                <div className="relative z-10 flex items-center h-full px-4 gap-2">
+                  <span className="font-sans text-[13px] text-white/90 font-semibold leading-tight group-hover:text-ndfm-gold transition-colors">{sub.label}</span>
                 </div>
               </button>
             ))}
@@ -375,15 +376,15 @@ function HalfPill({ pill, onNavigate, devocionalTitle, isOpen, onToggle }) {
       </button>
       {hasItems && isOpen && (
         <div className="mt-2 rounded-2xl bg-[rgba(22,20,18,0.95)] backdrop-blur-md border border-white/[0.06] p-2 overflow-hidden">
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="grid grid-cols-1 gap-1.5">
             {pill.items.map(sub => (
               <button key={sub.label} onClick={() => onNavigate(sub.href)}
-                className="relative h-[48px] rounded-xl overflow-hidden text-left group active:scale-[0.97]"
-                style={{ WebkitTapHighlightColor: 'transparent', border: '1px solid rgba(255,255,255,0.06)' }}>
-                <img src={sub.image || pill.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.2) saturate(0.6)' }} loading="lazy" />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
-                <div className="relative z-10 flex items-center h-full px-2.5">
-                  <span className="font-sans text-[11px] text-white/80 font-semibold leading-tight group-hover:text-ndfm-gold transition-colors">{sub.label}</span>
+                className="relative h-[52px] rounded-full overflow-hidden text-left group active:scale-[0.97]"
+                style={{ WebkitTapHighlightColor: 'transparent', border: '1px solid rgba(209,171,92,0.2)' }}>
+                <img src={sub.image || pill.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.25) saturate(0.6)' }} loading="lazy" />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
+                <div className="relative z-10 flex items-center h-full px-3.5">
+                  <span className="font-sans text-[12px] text-white/90 font-semibold leading-tight group-hover:text-ndfm-gold transition-colors">{sub.label}</span>
                 </div>
               </button>
             ))}

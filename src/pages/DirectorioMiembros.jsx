@@ -7,6 +7,7 @@ import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import { Users, Home, Shield, Mail, MapPin, User, Search, Award, Zap, Star } from "lucide-react";
+import NetworkDirectorySearch from "../components/directory/NetworkDirectorySearch";
 
 // The static casas from CasasDeVida.jsx
 const CASAS = [
@@ -78,6 +79,9 @@ export default function DirectorioMiembros() {
           defaultImage="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1600&q=80"
         />
       </div>
+
+      {/* Network Directory Search with Map */}
+      <NetworkDirectorySearch />
 
       <div className="py-12 px-6 lg:px-20 max-w-[1100px] mx-auto min-h-[500px]">
         <div className="flex flex-wrap items-center justify-center gap-2 mb-10 border-b border-white/10 pb-6">

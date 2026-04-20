@@ -13,6 +13,7 @@ import UcdhMissionSection from "../components/ucdh/UcdhMissionSection";
 import UcdhPillarsSection from "../components/ucdh/UcdhPillarsSection";
 import UcdhStatsBar from "../components/ucdh/UcdhStatsBar";
 import UcdhUniversitySection from "../components/ucdh/UcdhUniversitySection";
+import UcdhTrainingCenter from "../components/ucdh/UcdhTrainingCenter";
 import UcdhCampusSection from "../components/ucdh/UcdhCampusSection";
 import UcdhContactSection from "../components/ucdh/UcdhContactSection";
 import AdminHeroEditor from "../components/admin/AdminHeroEditor";
@@ -168,6 +169,9 @@ export default function RedUCDH() {
 
       {/* ═══ UNIVERSITY ═══ */}
       <UcdhUniversitySection />
+
+      {/* ═══ TRAINING CENTER ═══ */}
+      <UcdhTrainingCenter />
 
       {/* ═══ CAMPUSES ═══ */}
       <UcdhCampusSection />

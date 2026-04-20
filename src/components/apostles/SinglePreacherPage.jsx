@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Plus, X, Search, Upload, Edit2, FileText, Crown } from "lucide-react";
+import { Plus, X, Search, Upload, Edit2, FileText, Crown, ChevronDown } from "lucide-react";
 import AnimatedIcon from "../AnimatedIcon";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -18,6 +18,7 @@ export default function SinglePreacherPage({
   bio,
   profileImage,
   headerImage,
+  subtitle,
   speakerMatchNames,
   accentColor = "ndfm-gold",
 }) {
@@ -38,10 +39,10 @@ export default function SinglePreacherPage({
     }).catch(() => {});
   }, [pageId]);
 
-  const heroImg = heroData?.image_url || headerImage;
+  const heroImg = heroData?.image_url || profileImage;
   const heroTag = heroData?.tag || role;
   const heroTitle = heroData?.title || name;
-  const heroSub = heroData?.subtitle || "Nación de Fe Michigan — UCDH Casa Apostólica de Avivamiento";
+  const heroSub = heroData?.subtitle || subtitle || 'Fundadores de Nación de Fe Internacional — Red Apostólica "El Diseño de Hijos del Padre"';
 
   const [formData, setFormData] = useState({
     title: "", speaker: name, series: "", date: "", duration: "",
@@ -78,11 +79,11 @@ export default function SinglePreacherPage({
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
 
-      {/* ═══ HERO ═══ */}
+      {/* ═══ HERO + INTEGRATED BIO ═══ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroImg} alt="" className="w-full h-full object-cover object-[center_15%] sm:object-center" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/60 via-[#0A0806]/40 to-ndfm-dark" />
+          <img src={heroImg} alt="" className="w-full h-full object-cover object-[center_15%] sm:object-[center_20%]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/50 via-[#0A0806]/30 to-ndfm-dark" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/70 to-transparent" />
         </div>
 
@@ -92,7 +93,7 @@ export default function SinglePreacherPage({
           </button>
         )}
 
-        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-12 sm:pb-14 lg:pb-20 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: '75dvh' }}>
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-0 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: '60dvh' }}>
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton fallback="/predicadores" />
           </div>
@@ -104,9 +105,35 @@ export default function SinglePreacherPage({
               {heroTitle}
             </h1>
             <div className="w-16 h-1 bg-ndfm-gold mx-auto rounded-full mb-5" />
-            <p className="font-serif text-white/55 text-[15px] md:text-[18px] leading-relaxed max-w-[600px] mx-auto">
+            <p className="font-serif text-white/55 text-[14px] md:text-[17px] leading-relaxed max-w-[600px] mx-auto mb-8">
               {heroSub}
             </p>
+          </motion.div>
+        </div>
+
+        {/* Integrated bio card at the bottom of the hero */}
+        <div className="relative z-10 px-4 sm:px-6 pb-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="max-w-[800px] mx-auto"
+          >
+            <div className="bg-black/40 backdrop-blur-xl border border-white/10 rounded-2xl p-5 sm:p-6">
+              <div className="flex items-center gap-3 mb-3">
+                <AnimatedIcon icon={Crown} size={14} containerSize="w-7 h-7" gradient={accentColor === "ndfm-gold" ? "gold" : accentColor} animate={true} rounded="rounded-lg" />
+                <span className="font-sans text-[9px] font-black tracking-[3px] text-ndfm-gold uppercase">{role}</span>
+              </div>
+              <p className={`font-sans text-white/70 text-[13px] leading-[1.8] ${!bioExpanded ? "line-clamp-3" : ""}`}>
+                {bio}
+              </p>
+              {bio?.length > 150 && (
+                <button onClick={() => setBioExpanded(!bioExpanded)} className="flex items-center gap-1 font-sans text-ndfm-gold text-[12px] font-bold mt-2">
+                  {bioExpanded ? "Ver menos" : "Leer biografía completa"}
+                  <ChevronDown size={14} className={`transition-transform ${bioExpanded ? "rotate-180" : ""}`} />
+                </button>
+              )}
+            </div>
           </motion.div>
         </div>
       </section>
@@ -115,56 +142,11 @@ export default function SinglePreacherPage({
         <AdminHeroEditor
           pageId={pageId}
           current={heroData}
-          defaults={{ image_url: headerImage, tag: role, title: name, subtitle: "Nación de Fe Michigan — UCDH Casa Apostólica de Avivamiento" }}
+          defaults={{ image_url: profileImage, tag: role, title: name, subtitle: heroSub }}
           onSave={(updated) => { setHeroData(updated); setEditingHero(false); }}
           onClose={() => setEditingHero(false)}
         />
       )}
-
-      {/* ═══ PROFILE CARD — full width, bigger ═══ */}
-      <section className="py-16 px-4 md:px-6 bg-ndfm-deeper">
-        <div className="max-w-[900px] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.7 }}
-            className="relative group"
-          >
-            <div className="absolute -inset-[2px] bg-gradient-to-br from-ndfm-gold/40 via-transparent to-ndfm-gold/20 rounded-[2rem] opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-sm" />
-            <div className="relative bg-ndfm-surface border border-white/10 group-hover:border-ndfm-gold/40 rounded-[2rem] overflow-hidden transition-all duration-500 shadow-xl group-hover:shadow-[0_20px_60px_rgba(209,171,92,0.2)]">
-              <div className="flex flex-col md:flex-row">
-                {/* Image */}
-                <div className="relative w-full md:w-[380px] h-[360px] sm:h-[420px] md:h-[480px] shrink-0 overflow-hidden">
-                  <img src={profileImage} alt={name} className="w-full h-full object-cover object-[center_15%] group-hover:scale-[1.03] transition-transform duration-[1200ms]" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ndfm-surface/30 hidden md:block" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-transparent to-transparent md:hidden" />
-                  <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-ndfm-gold/60 to-transparent" />
-                </div>
-                {/* Content */}
-                <div className="flex-1 p-7 md:p-10 flex flex-col justify-center">
-                  <div className="flex items-center gap-3 mb-4">
-                    <AnimatedIcon icon={Crown} size={16} containerSize="w-9 h-9" gradient={accentColor === "ndfm-gold" ? "gold" : accentColor} animate={true} rounded="rounded-lg" />
-                    <span className="font-sans text-[9px] font-black tracking-[3px] text-ndfm-gold uppercase bg-ndfm-gold/10 border border-ndfm-gold/20 px-4 py-1.5 rounded-full">
-                      {role}
-                    </span>
-                  </div>
-                  <h2 className="font-serif font-black text-white text-[26px] md:text-[32px] leading-tight mb-4 group-hover:text-ndfm-gold transition-colors duration-300">
-                    {name}
-                  </h2>
-                  <p className={`font-sans text-white/55 text-[13px] md:text-[14px] leading-[1.9] ${!bioExpanded ? "line-clamp-4 md:line-clamp-none" : ""}`}>
-                    {bio}
-                  </p>
-                  {bio?.length > 150 && (
-                    <button onClick={() => setBioExpanded(!bioExpanded)} className="md:hidden font-sans text-ndfm-gold text-[12px] font-bold mt-2">
-                      {bioExpanded ? "Ver menos" : "Leer más..."}
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
 
       {/* ═══ SERMONS ═══ */}
       <section className="py-16 px-4 md:px-6">
