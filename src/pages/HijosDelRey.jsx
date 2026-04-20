@@ -7,6 +7,9 @@ import { useState } from "react";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import MinistryProgressPanel from "../components/MinistryProgressPanel";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import MinistryQuickActions from "../components/ministry/MinistryQuickActions";
+import MinistryBadges from "../components/ministry/MinistryBadges";
 import { base44 } from "@/api/base44Client";
 
 export default function HijosDelRey() {
@@ -99,6 +102,16 @@ export default function HijosDelRey() {
               </div>
             )}
           </motion.div>
+        </div>
+        <div className="mt-12 space-y-4">
+          <MinistryDailyQuest
+            ministryId="men"
+            questTitle="Misión del Guerrero"
+            questDescription="Ora por tu familia hoy y lee Josué 1:9"
+            xpReward={40}
+          />
+          <MinistryBadges ministryType="men" />
+          <MinistryQuickActions title="Conecta con tus Hermanos" />
         </div>
         <MinistryProgressPanel ministryId="hijos-del-rey" categoryName="Hombres" title="Mi Progreso: Hijos del Rey" />
       </div>

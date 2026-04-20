@@ -7,6 +7,9 @@ import { useState } from "react";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import MinistryProgressPanel from "../components/MinistryProgressPanel";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import MinistryQuickActions from "../components/ministry/MinistryQuickActions";
+import MinistryBadges from "../components/ministry/MinistryBadges";
 import { base44 } from "@/api/base44Client";
 
 export default function HijasDelRey() {
@@ -99,6 +102,16 @@ export default function HijasDelRey() {
               </div>
             )}
           </motion.div>
+        </div>
+        <div className="mt-12 space-y-4">
+          <MinistryDailyQuest
+            ministryId="women"
+            questTitle="Corona de Gracia"
+            questDescription="Lee Proverbios 31:25 y comparte tu reflexión con una hermana"
+            xpReward={30}
+          />
+          <MinistryBadges ministryType="women" />
+          <MinistryQuickActions title="Conecta con tus Hermanas" />
         </div>
         <MinistryProgressPanel ministryId="hijas-del-rey" categoryName="Mujeres" title="Mi Progreso: Hijas del Rey" />
       </div>

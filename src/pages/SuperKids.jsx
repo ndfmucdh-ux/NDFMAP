@@ -8,6 +8,9 @@ import { base44 } from "@/api/base44Client";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import MinistryProgressPanel from "../components/MinistryProgressPanel";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import MinistryQuickActions from "../components/ministry/MinistryQuickActions";
+import MinistryBadges from "../components/ministry/MinistryBadges";
 
 export default function SuperKids() {
   const [form, setForm] = useState({ parentName: "", childName: "", email: "", phone: "", age: "" });
@@ -103,6 +106,17 @@ export default function SuperKids() {
               </>
             )}
           </motion.div>
+        </div>
+        {/* Gamification Section from PDF Audit */}
+        <div className="mt-12 space-y-4">
+          <MinistryDailyQuest
+            ministryId="kids"
+            questTitle="¡Misión del Día!"
+            questDescription="Memoriza Josué 1:9 — Sé fuerte y valiente"
+            xpReward={50}
+          />
+          <MinistryBadges ministryType="kids" />
+          <MinistryQuickActions title="Conecta con SuperKids" />
         </div>
         <MinistryProgressPanel ministryId="superkids" categoryName="Infantil" title="Panel de Padres: SuperKids" />
       </div>

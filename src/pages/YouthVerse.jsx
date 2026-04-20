@@ -7,6 +7,9 @@ import { useState } from "react";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import MinistryProgressPanel from "../components/MinistryProgressPanel";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import MinistryQuickActions from "../components/ministry/MinistryQuickActions";
+import MinistryBadges from "../components/ministry/MinistryBadges";
 import { base44 } from "@/api/base44Client";
 
 export default function YouthVerse() {
@@ -101,6 +104,16 @@ export default function YouthVerse() {
               </div>
             )}
           </motion.div>
+        </div>
+        <div className="mt-12 space-y-4">
+          <MinistryDailyQuest
+            ministryId="youth"
+            questTitle="Desafío Generación Fuego"
+            questDescription="Escucha el sermón de hoy y comparte un versículo con tu squad"
+            xpReward={40}
+          />
+          <MinistryBadges ministryType="youth" />
+          <MinistryQuickActions title="Conecta con tu Squad" />
         </div>
         <MinistryProgressPanel ministryId="youthverse" categoryName="Jóvenes" title="Mi Progreso: YouthVerse" />
       </div>
