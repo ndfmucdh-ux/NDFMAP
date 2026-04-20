@@ -7,6 +7,7 @@ import { Calendar, MapPin, Clock, Share2, Mail, Phone, ChevronRight, ExternalLin
 import { base44 } from "@/api/base44Client";
 import { parseISO, format, compareAsc } from "date-fns";
 import { es } from "date-fns/locale";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const CATEGORIES = [
   { id: "escuelas_ministerios", label: "Escuelas de Ministerios", image: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=800&q=80", color: "from-indigo-600 to-purple-700", desc: "Formación ministerial avanzada para líderes en desarrollo." },
@@ -159,6 +160,14 @@ export default function CategoriasEventos() {
       </div>
 
       <div className="py-10 px-4 lg:px-20 max-w-[1200px] mx-auto pb-32">
+        <div className="mb-8">
+          <MinistryDailyQuest
+            ministryId="categorias-eventos"
+            questTitle="Explora un Evento"
+            questDescription="Conoce las próximas actividades de la iglesia por categoría"
+            xpReward={10}
+          />
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {CATEGORIES.map(cat => {
             const count = events.filter(e => (CATEGORY_MAP[cat.id] || []).some(c => (e.category || "").toLowerCase().includes(c.toLowerCase()))).length;

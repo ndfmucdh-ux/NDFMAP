@@ -17,6 +17,7 @@ import UcdhTrainingCenter from "../components/ucdh/UcdhTrainingCenter";
 import UcdhCampusSection from "../components/ucdh/UcdhCampusSection";
 import UcdhContactSection from "../components/ucdh/UcdhContactSection";
 import AdminHeroEditor from "../components/admin/AdminHeroEditor";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png";
 
@@ -123,6 +124,15 @@ export default function RedUCDH() {
           onClose={() => setEditingHero(false)}
         />
       )}
+
+      <div className="max-w-[1100px] mx-auto px-4 md:px-6 pt-8">
+        <MinistryDailyQuest
+          ministryId="red-ucdh"
+          questTitle="Conoce la Red UCDH"
+          questDescription="Explora la visión y los pilares de Una Casa de Hijos"
+          xpReward={15}
+        />
+      </div>
 
       {/* ═══ STATS ═══ */}
       {/* Stats removed — those belong to Nación de Fe Main Campus, not UCDH */}

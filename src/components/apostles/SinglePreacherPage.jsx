@@ -11,6 +11,7 @@ import AiImageGenerator from "../AiImageGenerator";
 import MiniCalendarPicker from "../MiniCalendarPicker";
 import AdminHeroEditor from "../admin/AdminHeroEditor";
 import OrganizedSermonGrid from "../sermons/OrganizedSermonGrid";
+import MinistryDailyQuest from "../ministry/MinistryDailyQuest";
 
 export default function SinglePreacherPage({
   name,
@@ -147,6 +148,15 @@ export default function SinglePreacherPage({
           onClose={() => setEditingHero(false)}
         />
       )}
+
+      <div className="max-w-[1100px] mx-auto px-4 md:px-6 pt-6">
+        <MinistryDailyQuest
+          ministryId={`preacher-${name.replace(/\s+/g, '-').toLowerCase()}`}
+          questTitle="Escucha la Palabra"
+          questDescription={`Escucha un mensaje de ${name} y compártelo`}
+          xpReward={20}
+        />
+      </div>
 
       {/* ═══ SERMONS ═══ */}
       <section className="py-16 px-4 md:px-6">

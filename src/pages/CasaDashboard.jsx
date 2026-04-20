@@ -14,6 +14,7 @@ import CasaChat from "../components/casas/CasaChat";
 import CasaMetrics from "../components/casas/CasaMetrics";
 import CasaItinerary from "../components/casas/CasaItinerary";
 import CasaDiscipulado from "../components/casas/CasaDiscipulado";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const TABS = [
   { id: "members", label: "Miembros", icon: Users },
@@ -103,6 +104,13 @@ export default function CasaDashboard() {
           </div>
           {casa.status === "pendiente" && <span className="font-sans text-[10px] bg-yellow-500/20 text-yellow-400 px-3 py-1 rounded-full">Pendiente</span>}
         </div>
+
+        <MinistryDailyQuest
+          ministryId={`casa-${casaId}`}
+          questTitle="Lidera tu Casa"
+          questDescription="Registra asistencia o envía un mensaje a tu grupo"
+          xpReward={25}
+        />
 
         {/* Tabs */}
         <div className="flex gap-1 overflow-x-auto pb-4 mb-6 -mx-1 px-1">

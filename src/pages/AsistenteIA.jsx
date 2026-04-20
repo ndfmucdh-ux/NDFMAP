@@ -4,6 +4,7 @@ import Footer from "../components/Footer";
 import NdfmAiChat from "../components/NdfmAiChat";
 import BackButton from "../components/BackButton";
 import { Bot, Sparkles, BookOpen, Calendar, Heart, MessageCircle } from "lucide-react";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const SUGGESTIONS = [
   { icon: Calendar, text: "¿Cuáles son los horarios de servicio?" },
@@ -31,6 +32,13 @@ export default function AsistenteIA() {
             Nuestro asistente IA responde usando las enseñanzas apostólicas, sermones, devocionales y toda la información de Nación de Fe Michigan.
           </p>
         </div>
+
+        <MinistryDailyQuest
+          ministryId="asistente-ia"
+          questTitle="Pregunta al IA"
+          questDescription="Hazle una pregunta espiritual o sobre la iglesia al asistente"
+          xpReward={10}
+        />
 
         {/* Suggestion cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
