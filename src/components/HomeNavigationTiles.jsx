@@ -213,9 +213,7 @@ const TILES = [
   { label: "Tareas", href: "/tareas", icon: ListChecks,
     image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&q=60",
   },
-  { label: "Asistente IA", href: "/asistente-ia", icon: Sparkles,
-    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=60",
-  },
+
   { label: "Celebración Semanal", href: "/service-planner", icon: ClipboardList, leaderOnly: true,
     image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
     items: [

@@ -1,6 +1,6 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
-import { X, Search, BookOpen, Play, Calendar, Heart, MessageSquare, Download, Bell, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Users, Home, Map, Share2, Headphones } from "lucide-react";
+import { X, Search, BookOpen, Play, Calendar, Heart, MessageSquare, Download, Bell, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Users, Home, Map, Share2, Headphones, Bot, BarChart3 } from "lucide-react";
 import AnimatedIcon from "./AnimatedIcon";
 
 const LEADER_ROLES = ["admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
@@ -88,6 +88,8 @@ const CATEGORIES = [
       { label: "Biblioteca", icon: BookOpen, href: "/biblioteca" },
       { label: "Compartidos", icon: Share2, href: "/shared-data" },
       { label: "Tareas", icon: ClipboardList, href: "/tareas" },
+      { label: "Asistente IA", icon: Bot, href: "/asistente-ia" },
+      { label: "Dashboard", icon: BarChart3, href: "/", leaderOnly: true },
     ]
   },
 ];

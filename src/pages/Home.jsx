@@ -82,7 +82,7 @@ const SECTION_MAP = {
   leader_dashboard: LeaderDashboard,
 };
 
-const DEFAULT_ORDER = ["leader_dashboard","quienes","navtiles","ai_insights","slider","giving","livestream","testimonials","scripture"];
+const DEFAULT_ORDER = ["quienes","navtiles","ai_insights","slider","giving","livestream","testimonials","scripture"];
 
 export default function Home() {
   const { user } = useAuth();
