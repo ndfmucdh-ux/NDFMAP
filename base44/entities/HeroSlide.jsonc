@@ -1,0 +1,40 @@
+{
+  "name": "HeroSlide",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "subtitle": {
+      "type": "string",
+      "title": "Subt\u00edtulo"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "URL de Imagen"
+    },
+    "href": {
+      "type": "string",
+      "title": "Enlace (ej: /visita)"
+    },
+    "cta": {
+      "type": "string",
+      "title": "Texto del Bot\u00f3n"
+    },
+    "order": {
+      "type": "number",
+      "title": "Orden",
+      "default": 0
+    },
+    "active": {
+      "type": "boolean",
+      "title": "Activo",
+      "default": true
+    }
+  },
+  "required": [
+    "title",
+    "image_url"
+  ]
+}

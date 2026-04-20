@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { GraduationCap, BookOpen, Award, ChevronRight, Download, CheckCircle2, Lock, BarChart3 } from "lucide-react";
+import { GraduationCap, BookOpen, Award, ChevronRight, Download, CheckCircle2, Lock, BarChart3, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { toast } from "sonner";
 
 const TRACKS = [
   { id: "liderazgo", title: "Liderazgo Apostólico", mentor: "Ap. Danny Soria", icon: "👑", color: "from-amber-500/20 to-yellow-500/10 border-amber-400/25", modules: 12 },
@@ -15,6 +16,7 @@ export default function UcdhTrainingCenter() {
   const { user } = useAuth();
   const [progress, setProgress] = useState({});
   const [selectedTrack, setSelectedTrack] = useState(null);
+  const [downloading, setDownloading] = useState(null);
 
   useEffect(() => {
     if (user) {
@@ -125,10 +127,32 @@ export default function UcdhTrainingCenter() {
                       <ChevronRight size={14} className="text-white/30" />
                     </a>
                     {pct >= 100 ? (
-                      <button className="flex items-center gap-3 w-full bg-ndfm-gold/10 border border-ndfm-gold/20 rounded-xl p-3 hover:bg-ndfm-gold/20 transition-colors">
-                        <Download size={16} className="text-ndfm-gold shrink-0" />
+                      <button
+                        onClick={async (e) => {
+                          e.stopPropagation();
+                          setDownloading(track.id);
+                          const res = await base44.functions.invoke("generateCertificate", {
+                            trackId: track.id,
+                            trackTitle: track.title,
+                            mentorName: track.mentor,
+                          });
+                          if (res.data) {
+                            const blob = new Blob([res.data], { type: "application/pdf" });
+                            const url = URL.createObjectURL(blob);
+                            const a = document.createElement("a");
+                            a.href = url;
+                            a.download = `Certificado_${track.title.replace(/\s+/g, "_")}.pdf`;
+                            a.click();
+                            URL.revokeObjectURL(url);
+                            toast.success("¡Certificado descargado!");
+                          }
+                          setDownloading(null);
+                        }}
+                        className="flex items-center gap-3 w-full bg-ndfm-gold/10 border border-ndfm-gold/20 rounded-xl p-3 hover:bg-ndfm-gold/20 transition-colors"
+                      >
+                        {downloading === track.id ? <Loader2 size={16} className="text-ndfm-gold animate-spin shrink-0" /> : <Download size={16} className="text-ndfm-gold shrink-0" />}
                         <div className="flex-1 text-left">
-                          <p className="font-sans text-[12px] text-ndfm-gold font-bold">Descargar Certificado</p>
+                          <p className="font-sans text-[12px] text-ndfm-gold font-bold">{downloading === track.id ? "Generando..." : "Descargar Certificado"}</p>
                           <p className="font-sans text-[10px] text-ndfm-gold/60">Certificado de {track.title}</p>
                         </div>
                         <Award size={14} className="text-ndfm-gold" />
