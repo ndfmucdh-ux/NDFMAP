@@ -9,6 +9,8 @@ import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { generateCertificate } from "@/utils/pdf";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import MinistryBadges from "../components/ministry/MinistryBadges";
 
 export default function RutasAprendizaje() {
   const { user } = useAuth();
@@ -134,6 +136,16 @@ export default function RutasAprendizaje() {
            defaultSubtitle="Sigue un plan estructurado de crecimiento espiritual a tu propio ritmo. Completa pasos y gana puntos de fe."
           defaultImage="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=1600&q=80"
         />
+      </div>
+
+      <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto space-y-4">
+        <MinistryDailyQuest
+          ministryId="rutas"
+          questTitle="Avanza un Paso"
+          questDescription="Completa el siguiente paso de tu ruta de aprendizaje activa"
+          xpReward={30}
+        />
+        <MinistryBadges ministryType="youth" />
       </div>
 
       <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">

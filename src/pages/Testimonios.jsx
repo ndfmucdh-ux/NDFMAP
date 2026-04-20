@@ -8,6 +8,7 @@ import { Send, Star, Video, Check, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function Testimonios() {
   const { user } = useAuth();
@@ -87,7 +88,15 @@ export default function Testimonios() {
         </div>
       </div>
 
-      <div className="py-16 px-6 lg:px-20 max-w-[900px] mx-auto">
+      <div className="py-8 px-6 lg:px-20 max-w-[900px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="testimonios"
+          questTitle="Comparte tu Historia"
+          questDescription="Escribe un testimonio de lo que el Padre ha hecho en tu vida hoy"
+          xpReward={30}
+        />
+      </div>
+      <div className="pb-16 px-6 lg:px-20 max-w-[900px] mx-auto">
         <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl p-8 mb-12">
           <h2 className="font-serif font-bold text-white text-[20px] mb-6">Comparte tu testimonio</h2>
           <div className="space-y-4">

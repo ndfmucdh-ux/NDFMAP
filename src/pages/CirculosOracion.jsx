@@ -7,6 +7,7 @@ import EditableHeader from "../components/EditableHeader";
 import { Users, Lock, Plus, MessageCircle, Heart, X, Send, UserPlus, Trash2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function CirculosOracion() {
   const { user } = useAuth();
@@ -105,6 +106,15 @@ export default function CirculosOracion() {
           defaultTitle="Círculos de Estudio y Oración"
           defaultSubtitle="Grupos cerrados para intercesión y crecimiento. Comparte devocionales y tus peticiones más profundas en un entorno íntimo y seguro."
           defaultImage="https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=1600&q=80"
+        />
+      </div>
+
+      <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="circulos"
+          questTitle="Intercesor Fiel"
+          questDescription="Ora por al menos 3 peticiones de tu círculo hoy"
+          xpReward={35}
         />
       </div>
 

@@ -12,6 +12,7 @@ import { motion } from "framer-motion";
 import READING_PLANS from "../data/readingPlans";
 import AiImageGenerator from "../components/AiImageGenerator";
 import CategoryTileEditor from "../components/admin/CategoryTileEditor";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const CAT_COLORS = {
   "Oración": { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/40", img: "https://images.unsplash.com/photo-1473492201326-7c01dd7e5730?w=700&q=80" },
@@ -179,6 +180,15 @@ export default function PlanesLectura() {
             </button>
           </div>
         )}
+      </div>
+
+      <div className="px-6 lg:px-20 max-w-[1200px] mx-auto pt-8">
+        <MinistryDailyQuest
+          ministryId="planes-lectura"
+          questTitle="Lectura del Día"
+          questDescription="Completa tu lectura bíblica del plan de hoy y gana puntos"
+          xpReward={25}
+        />
       </div>
 
       {/* Featured Plans */}
