@@ -14,6 +14,7 @@ import DevocionalCard from "../components/DevocionalCard";
 import DevocionalExpandedContent from "../components/DevocionalExpandedContent";
 import CategoryTileEditor from "../components/admin/CategoryTileEditor";
 import InsightTriggerButton from "../components/insights/InsightTriggerButton";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function Devocionales() {
   const { user } = useAuth();
@@ -289,6 +290,16 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
             )}
           </div>
         </div>
+      </div>
+
+      {/* Daily Devotional Quest */}
+      <div className="w-full max-w-[880px] mx-auto px-4 md:px-6 lg:px-0 pt-8">
+        <MinistryDailyQuest
+          ministryId="devocional"
+          questTitle="Reflexión Diaria"
+          questDescription="Lee el devocional de hoy y comparte tu reflexión"
+          xpReward={25}
+        />
       </div>
 
       {/* Main Content */}

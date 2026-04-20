@@ -8,6 +8,8 @@ import EditableHeader from "../components/EditableHeader";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import UcdhWatermark from "../components/UcdhWatermark";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import MinistryBadges from "../components/ministry/MinistryBadges";
 
 export default function CasasDeVida() {
   const { user } = useAuth();
@@ -148,6 +150,18 @@ export default function CasasDeVida() {
               ))}
             </div>
           )}
+        </div>
+      </div>
+
+        {/* Gamification from PDF Audit */}
+        <div className="space-y-4">
+          <MinistryDailyQuest
+            ministryId="casas"
+            questTitle="Anfitrión Fiel"
+            questDescription="Invita a alguien nuevo a tu Casa de Vida esta semana"
+            xpReward={40}
+          />
+          <MinistryBadges ministryType="men" />
         </div>
       </div>
 

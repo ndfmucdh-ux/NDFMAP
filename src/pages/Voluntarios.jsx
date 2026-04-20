@@ -15,6 +15,8 @@ const AREAS = [
 ];
 
 import { useNavigate } from "react-router-dom";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import MinistryBadges from "../components/ministry/MinistryBadges";
 
 export default function Voluntarios() {
   const navigate = useNavigate();
@@ -84,6 +86,15 @@ export default function Voluntarios() {
           </div>
         </div>
       </div>
+        <div className="mt-12 px-6 lg:px-20 max-w-[1200px] mx-auto space-y-4 pb-8">
+          <MinistryDailyQuest
+            ministryId="voluntarios"
+            questTitle="Servicio del Día"
+            questDescription="Confirma tu turno de servicio y ora por tu equipo"
+            xpReward={30}
+          />
+          <MinistryBadges ministryType="youth" />
+        </div>
       <Footer />
     </div>
   );
