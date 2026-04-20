@@ -83,7 +83,7 @@ export default function ContentActionBar({
   const btnActive = `${btnBase} bg-ndfm-gold/15 border border-ndfm-gold/40 text-ndfm-gold`;
 
   return (
-    <div className="flex items-center gap-1.5 flex-wrap" onClick={e => e.preventDefault()}>
+    <div className="flex items-center gap-1.5 flex-wrap relative" onClick={e => e.preventDefault()}>
       {/* Save */}
       <motion.button whileTap={{ scale: 0.9 }} onClick={handleSave} className={saved ? btnActive : btnDefault}>
         {saved ? <><Check size={compact ? 10 : 12} /> Guardado</> : <><Bookmark size={compact ? 10 : 12} /> Guardar</>}
@@ -128,13 +128,14 @@ export default function ContentActionBar({
             initial={{ opacity: 0, scale: 0.8, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8 }}
-            className="absolute z-50 mt-2 bg-ndfm-surface border border-ndfm-gold/30 rounded-2xl p-4 shadow-2xl"
-            style={{ top: "100%", left: 0 }}
+            className="fixed z-[200] bg-ndfm-surface border border-ndfm-gold/30 rounded-2xl p-4 shadow-2xl"
+            style={{ top: "50%", left: "50%", transform: "translate(-50%, -50%)" }}
             onClick={e => e.stopPropagation()}
           >
             <p className="font-sans text-[9px] text-ndfm-gold font-bold uppercase tracking-wider mb-2 text-center">Escanea para compartir</p>
-            <img src={qrUrl} alt="QR" className="w-[140px] h-[140px] rounded-xl mx-auto" />
-            <p className="font-sans text-[8px] text-white/30 text-center mt-2 max-w-[160px] truncate">{url}</p>
+            <img src={qrUrl} alt="QR" className="w-[160px] h-[160px] rounded-xl mx-auto" />
+            <p className="font-sans text-[8px] text-white/30 text-center mt-2 max-w-[180px] truncate">{url}</p>
+            <button onClick={(e) => { e.stopPropagation(); setShowQR(false); }} className="mt-3 w-full py-2 bg-white/10 rounded-xl font-sans text-[11px] text-white/60 font-bold hover:bg-white/20 transition-colors">Cerrar</button>
           </motion.div>
         )}
       </AnimatePresence>

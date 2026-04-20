@@ -82,8 +82,8 @@ export default function SinglePreacherPage({
       {/* ═══ HERO + INTEGRATED BIO ═══ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroImg} alt="" className="w-full h-full object-cover object-[center_15%] sm:object-[center_20%]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/50 via-[#0A0806]/30 to-ndfm-dark" />
+          <img src={heroImg} alt="" className="w-full h-full object-cover object-top" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/30 via-transparent to-ndfm-dark" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/70 to-transparent" />
         </div>
 
@@ -93,7 +93,7 @@ export default function SinglePreacherPage({
           </button>
         )}
 
-        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-0 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: '60dvh' }}>
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-0 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: '55dvh' }}>
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton fallback="/predicadores" />
           </div>

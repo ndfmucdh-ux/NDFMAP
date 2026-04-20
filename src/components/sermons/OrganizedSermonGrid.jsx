@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Clock, Star, Calendar, ChevronDown, ChevronRight, BookOpen, Flame, Filter, Sparkles } from "lucide-react";
+import { Play, Clock, Star, Calendar, ChevronDown, ChevronRight, BookOpen, Flame, Filter, Sparkles, X } from "lucide-react";
 import PodcastLinks from "../sermon/PodcastLinks";
 import SermonPdfSummaryCard from "../sermon/SermonPdfSummaryCard";
 import ContentActionBar from "../shared/ContentActionBar";
@@ -271,6 +271,11 @@ export default function OrganizedSermonGrid({ sermons, isAdmin, onSermonUpdated,
                             <SermonCard key={s.id} s={s} idx={gi * 10 + i} isAdmin={isAdmin} onUpdated={(u) => onSermonUpdated?.(u)} compact={compact} />
                           ))}
                         </div>
+                        <div className="px-5 pb-4">
+                          <button onClick={() => toggleSeries(group.name)} className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 border border-white/8 text-white/40 hover:text-white hover:bg-white/10 font-sans text-[11px] font-bold transition-colors">
+                            <X size={14} /> Cerrar
+                          </button>
+                        </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -327,6 +332,11 @@ export default function OrganizedSermonGrid({ sermons, isAdmin, onSermonUpdated,
                           {group.items.map((s, i) => (
                             <SermonCard key={s.id} s={s} idx={gi * 10 + i} isAdmin={isAdmin} onUpdated={(u) => onSermonUpdated?.(u)} compact={compact} />
                           ))}
+                        </div>
+                        <div className="px-5 pb-4">
+                          <button onClick={() => toggleMonth(group.name)} className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 border border-white/8 text-white/40 hover:text-white hover:bg-white/10 font-sans text-[11px] font-bold transition-colors">
+                            <X size={14} /> Cerrar
+                          </button>
                         </div>
                       </motion.div>
                     )}
