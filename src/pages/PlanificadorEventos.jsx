@@ -10,6 +10,7 @@ import { useAuth } from "@/lib/AuthContext";
 import EventTaskPanel from "../components/planificador/EventTaskPanel";
 import EventMaterialPanel from "../components/planificador/EventMaterialPanel";
 import EventChecklistPanel from "../components/planificador/EventChecklistPanel";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function PlanificadorEventos({ embedded }) {
   const { user } = useAuth();
@@ -104,7 +105,13 @@ export default function PlanificadorEventos({ embedded }) {
       </div>
 
       <div className="flex-1 w-full max-w-[1200px] mx-auto px-4 md:px-6 py-8">
-        <div className="grid lg:grid-cols-3 gap-6">
+        <MinistryDailyQuest
+          ministryId="planificador"
+          questTitle="Organiza un Evento"
+          questDescription="Revisa las tareas o materiales de un próximo evento"
+          xpReward={20}
+        />
+        <div className="grid lg:grid-cols-3 gap-6 mt-6">
           {/* Events List */}
           <div className="space-y-3">
             <h3 className="font-sans text-[11px] font-bold text-white/40 uppercase tracking-wider mb-2">Próximos Eventos</h3>
