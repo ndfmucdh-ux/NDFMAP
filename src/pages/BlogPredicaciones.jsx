@@ -7,6 +7,7 @@ import SermonSummaryCard from "../components/sermon/SermonSummaryCard";
 import PodcastLinks from "../components/sermon/PodcastLinks";
 import MiniCalendarPicker from "../components/MiniCalendarPicker";
 import SermonAiAssistant from "../components/sermon/SermonAiAssistant";
+import SermonLiveReactions from "../components/sermon/SermonLiveReactions";
 import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -438,6 +439,11 @@ export default function BlogPredicaciones() {
           </div>
         </div>
       )}
+
+      {/* Floating Sermon Live Reactions */}
+      <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-40">
+        <SermonLiveReactions />
+      </div>
 
       {showAiAssistant && <SermonAiAssistant onClose={() => setShowAiAssistant(false)} />}
 

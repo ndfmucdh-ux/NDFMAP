@@ -4,14 +4,18 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
-import { Users, LayoutGrid, Heart } from "lucide-react";
+import { Users, LayoutGrid, Heart, BarChart3, Sparkles } from "lucide-react";
 import LeadersMinistryTabs from "../components/leaders/LeadersMinistryTabs";
 import PastoralCareTab from "../components/leaders/PastoralCareTab";
+import AttendanceHeatmap from "../components/leaders/AttendanceHeatmap";
+import AnonymousPraiseWall from "../components/leaders/AnonymousPraiseWall";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const TABS = [
   { id: "ministries", label: "Ministerios", icon: LayoutGrid },
-  { id: "pastoral", label: "Cuidado Pastoral", icon: Heart },
+  { id: "heatmap", label: "Asistencia", icon: BarChart3 },
+  { id: "praise", label: "Alabanzas", icon: Sparkles },
+  { id: "pastoral", label: "Pastoral", icon: Heart },
 ];
 
 export default function LeadersHub() {
@@ -60,6 +64,8 @@ export default function LeadersHub() {
         </div>
 
         {tab === "ministries" && <LeadersMinistryTabs />}
+        {tab === "heatmap" && <AttendanceHeatmap />}
+        {tab === "praise" && <AnonymousPraiseWall />}
         {tab === "pastoral" && <PastoralCareTab />}
       </div>
 
