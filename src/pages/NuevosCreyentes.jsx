@@ -6,6 +6,8 @@ import { Compass, BookOpen, Heart, Navigation, ArrowRight, UserPlus, Star } from
 import { Link, useNavigate } from "react-router-dom";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import MinistryBadges from "../components/ministry/MinistryBadges";
 
 const STEPS = [
   { num: "01", title: "Conoce la Palabra", desc: "La Biblia es el manual de vida que el Padre nos dejó. Te recomendamos comenzar leyendo el libro de San Juan.", icon: BookOpen, action: "Comenzar Lectura", link: "/biblia?book=43&chapter=1", hint: "San Juan 1" },
@@ -37,6 +39,15 @@ export default function NuevosCreyentes() {
         />
       </div>
 
+      <div className="pt-8 px-6 lg:px-20 max-w-[1300px] mx-auto relative z-10 space-y-4">
+        <MinistryDailyQuest
+          ministryId="nuevos-creyentes"
+          questTitle="Paso de Fe"
+          questDescription="Lee San Juan capítulo 1 y reflexiona sobre tu nueva identidad"
+          xpReward={25}
+        />
+        <MinistryBadges ministryType="kids" />
+      </div>
       <div className="pb-24 px-6 lg:px-20 max-w-[1300px] mx-auto relative z-10">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           

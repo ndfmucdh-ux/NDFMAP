@@ -13,6 +13,7 @@ import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
 import PullToRefresh from "../components/PullToRefresh";
 import RealTimePrayerWidget from "@/components/oracion/RealTimePrayerWidget";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const CATEGORIAS = ["Sanidad", "Familia", "Trabajo", "Fe", "Finanzas", "Otros"];
 
@@ -168,6 +169,14 @@ Genera:
           />
         </div>
 
+      <div className="pt-8 px-6 lg:px-20 max-w-[1300px] mx-auto relative z-20">
+        <MinistryDailyQuest
+          ministryId="oracion"
+          questTitle="Intercesor del Día"
+          questDescription="Ora por 3 peticiones en el muro de oración"
+          xpReward={30}
+        />
+      </div>
       <PullToRefresh onRefresh={async () => { const d = await base44.entities.PeticionOracion.list("-created_date", 50); setPeticiones(d); }} className="w-full">
       <div className="pb-24 px-6 lg:px-20 max-w-[1300px] mx-auto -mt-10 relative z-20">
         <div className="grid lg:grid-cols-12 gap-10">

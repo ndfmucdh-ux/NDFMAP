@@ -12,6 +12,7 @@ import MentorMatchingPanel from "../components/mentoria/MentorMatchingPanel";
 import BookingPanel from "../components/mentoria/BookingPanel";
 import AiMentorMatcher from "../components/mentoria/AiMentorMatcher";
 import AiChatAssistant from "../components/mentoria/AiChatAssistant";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function Mentoria() {
   const { user } = useAuth();
@@ -213,7 +214,15 @@ export default function Mentoria() {
         />
       </div>
 
-      <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto">
+      <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="mentoria"
+          questTitle="Conexión de Mentoría"
+          questDescription="Envía un mensaje de ánimo a tu mentor o aprendiz hoy"
+          xpReward={30}
+        />
+      </div>
+      <div className="py-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
         {/* Mentor Dashboard for mentors */}
         {user && solicitudes.some(s => s.mentor_email === user.email && s.status === 'activa') && (
           <div className="mb-10">
