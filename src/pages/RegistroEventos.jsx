@@ -4,6 +4,7 @@ import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
 import { CheckCircle, Send, Calendar, Users, Info } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function RegistroEventos() {
   const [form, setForm] = useState({ nombre: "", email: "", telefono: "", evento: new URLSearchParams(window.location.search).get('evento') || "", personas: 1, notas: "" });
@@ -51,6 +52,14 @@ export default function RegistroEventos() {
         </div>
       </div>
       
+      <div className="pt-8 px-6 lg:px-20 max-w-[600px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="registro-eventos"
+          questTitle="Reserva tu Lugar"
+          questDescription="Registra tu asistencia a un próximo evento de la iglesia"
+          xpReward={15}
+        />
+      </div>
       <div className="py-16 px-6 lg:px-20 max-w-[600px] mx-auto">
         <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl p-8 shadow-2xl relative overflow-hidden">
           {sent ? (

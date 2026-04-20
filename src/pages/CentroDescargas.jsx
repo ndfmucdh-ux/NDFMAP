@@ -7,6 +7,7 @@ import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function CentroDescargas() {
   const { user } = useAuth();
@@ -88,6 +89,14 @@ export default function CentroDescargas() {
         </div>
       </div>
       
+      <div className="pt-8 px-6 lg:px-20 max-w-[1000px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="descargas"
+          questTitle="Recurso del Día"
+          questDescription="Descarga un material y compártelo con tu grupo pequeño"
+          xpReward={15}
+        />
+      </div>
       <div className="py-12 px-6 lg:px-20 max-w-[1000px] mx-auto">
         <div className="flex flex-col md:flex-row gap-4 mb-8">
           <div className="relative flex-1">

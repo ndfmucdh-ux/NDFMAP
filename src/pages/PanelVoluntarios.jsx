@@ -8,6 +8,7 @@ import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const AREAS = ["Ujieres", "Media", "Alabanza", "SuperKids", "Seguridad", "Cafetería"];
 
@@ -166,6 +167,14 @@ export default function PanelVoluntarios() {
         />
       </div>
 
+      <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="panel-voluntarios"
+          questTitle="Sirve con Gozo"
+          questDescription="Confirma un turno o apúntate a un nuevo turno de servicio"
+          xpReward={30}
+        />
+      </div>
       <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">
         <div className="flex flex-wrap gap-3 mb-10 border-b border-white/10 pb-4">
           <button onClick={() => setActiveTab("mis_turnos")} className={`px-6 py-2.5 rounded-full font-sans text-[13px] font-bold transition-all ${activeTab === "mis_turnos" ? "bg-ndfm-gold text-ndfm-dark" : "bg-white/5 text-white/60 hover:text-white"}`}>

@@ -10,6 +10,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { Search, Zap, X, Send, Upload, Plus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import AiImageGenerator from "../components/AiImageGenerator";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const TALENT_CATEGORIES = ["Todos","Musical","Media","A/V","Artes Creativas","Enseñanza","Tecnología","Logística","Intercesión","Niños","Jóvenes","Cocina","Otro"];
 const TALENT_OPTIONS = {
@@ -99,6 +100,14 @@ export default function DirectorioTalentos() {
         )}
       </div>
 
+      <div className="pt-8 px-4 lg:px-20 max-w-[1200px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="directorio-talentos"
+          questTitle="Descubre Talentos"
+          questDescription="Explora el directorio y conecta con alguien de tu área de interés"
+          xpReward={15}
+        />
+      </div>
       <div className="py-8 lg:py-14 px-4 lg:px-20 max-w-[1200px] mx-auto pb-24 lg:pb-16">
         <div className="flex flex-col md:flex-row items-center gap-4 mb-8">
           <div className="relative flex-1 w-full">

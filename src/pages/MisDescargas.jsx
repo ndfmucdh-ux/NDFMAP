@@ -4,6 +4,7 @@ import Footer from "../components/Footer";
 import MobileHeader from "../components/MobileHeader";
 import BackButton from "../components/BackButton";
 import { Download, Trash2, Play, Music, Video, BookOpen, Wifi, WifiOff } from "lucide-react";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const TYPE_ICONS = { predicacion: Video, musica: Music, curso: BookOpen };
 const TYPE_LABELS = { predicacion: "Predicación", musica: "Música", curso: "Curso" };
@@ -48,6 +49,14 @@ export default function MisDescargas() {
         </div>
       </div>
 
+      <div className="pt-8 px-4 lg:px-20 max-w-[900px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="mis-descargas"
+          questTitle="Escucha Offline"
+          questDescription="Reproduce un contenido guardado mientras vas en camino"
+          xpReward={10}
+        />
+      </div>
       <div className="py-10 px-4 lg:px-20 max-w-[900px] mx-auto">
         {/* Status Bar */}
         <div className="flex items-center justify-between mb-8 bg-ndfm-surface border border-white/10 rounded-2xl p-4">

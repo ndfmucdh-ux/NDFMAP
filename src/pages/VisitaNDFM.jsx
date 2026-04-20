@@ -5,6 +5,7 @@ import { Clock, MapPin, Calendar, ArrowRight, Heart, BookOpen, Star } from "luci
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import { motion } from "framer-motion";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function VisitaNDFM() {
   return (
@@ -25,6 +26,14 @@ export default function VisitaNDFM() {
         />
       </div>
 
+      <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto relative z-20">
+        <MinistryDailyQuest
+          ministryId="visita-ndfm"
+          questTitle="Invita a Alguien"
+          questDescription="Comparte la dirección de la iglesia con un amigo o familiar"
+          xpReward={20}
+        />
+      </div>
       <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto relative z-20">
         
         <div className="grid lg:grid-cols-2 gap-12 items-start mb-16">
