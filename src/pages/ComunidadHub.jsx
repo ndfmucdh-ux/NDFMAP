@@ -13,6 +13,7 @@ import RealTimePrayerWidget from "@/components/oracion/RealTimePrayerWidget";
 import { motion } from "framer-motion";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const DEFAULT_SECTIONS = [
   { icon: "MessageCircle", label: "Chat Comunitario", desc: "Únete a canales en tiempo real para oración, eventos y discipulado.", href: "/chat", image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&q=80" },
@@ -94,6 +95,16 @@ export default function ComunidadHub() {
         )}
       </div>
 
+      <div className="px-4 lg:px-20 pt-8 relative z-20">
+        <div className="max-w-[1200px] mx-auto">
+          <MinistryDailyQuest
+            ministryId="comunidad-hub"
+            questTitle="Participa en Comunidad"
+            questDescription="Envía un mensaje en el chat o comenta en un testimonio"
+            xpReward={15}
+          />
+        </div>
+      </div>
       {/* Quick Links: Social Features */}
       <div className="py-6 lg:py-10 px-4 lg:px-20 relative z-20 -mt-4 lg:-mt-8">
         <div className="max-w-[1200px] mx-auto grid grid-cols-2 sm:grid-cols-4 gap-3">

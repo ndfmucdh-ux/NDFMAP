@@ -9,6 +9,7 @@ import DraggableSharedGrid from "../components/sharing/DraggableSharedGrid";
 import ShareModal from "../components/sharing/ShareModal";
 import CreateItemModal from "../components/sharing/CreateItemModal";
 import { Plus, Download, FileText, FileSpreadsheet, Search, Filter, Bot, Loader2 } from "lucide-react";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function SharedData() {
   const { user } = useAuth();
@@ -101,6 +102,13 @@ export default function SharedData() {
           <h1 className="font-serif font-black text-white text-[28px] lg:text-[42px]">Datos Compartidos</h1>
           <p className="font-sans text-white/40 text-[13px] mt-1">Crea, comparte y exporta información con tu equipo</p>
         </div>
+
+        <MinistryDailyQuest
+          ministryId="shared-data"
+          questTitle="Comparte Conocimiento"
+          questDescription="Crea o comparte un recurso con tu equipo de liderazgo"
+          xpReward={15}
+        />
 
         {/* Actions bar */}
         <div className="flex flex-wrap items-center gap-2 mb-5">

@@ -9,6 +9,7 @@ import TaskCreateModal from "../components/tasks/TaskCreateModal";
 import TaskCard from "../components/tasks/TaskCard";
 import TaskKanbanBoard from "../components/tasks/TaskKanbanBoard";
 import TaskSubmitModal from "../components/tasks/TaskSubmitModal";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const LEADER_ROLES = ["admin", "pastor", "lider", "worship_leader"];
 const PRIORITY_ORDER = { urgente: 0, alta: 1, media: 2, baja: 3 };
@@ -74,6 +75,13 @@ export default function TareasLiderazgo() {
             </button>
           )}
         </div>
+
+        <MinistryDailyQuest
+          ministryId="tareas-liderazgo"
+          questTitle="Avanza una Tarea"
+          questDescription="Completa o actualiza el estado de una tarea asignada"
+          xpReward={25}
+        />
 
         {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">

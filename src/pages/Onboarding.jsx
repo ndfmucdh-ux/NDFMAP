@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const STEPS = [
   { num: "01", title: "Visita NDFM", desc: "Ven un domingo y conoce la familia. Sin compromisos, solo ven y experimenta la presencia del Padre.", icon: Map, action: "Ver Horarios", link: "/calendario" },
@@ -54,6 +55,14 @@ export default function Onboarding() {
         />
       </div>
 
+      <div className="pt-8 px-6 lg:px-20 max-w-[1300px] mx-auto relative z-10">
+        <MinistryDailyQuest
+          ministryId="onboarding"
+          questTitle="Da tu Primer Paso"
+          questDescription="Explora una sección de la app o llena el formulario de conexión"
+          xpReward={25}
+        />
+      </div>
       <div className="pb-24 px-6 lg:px-20 max-w-[1300px] mx-auto relative z-10">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           

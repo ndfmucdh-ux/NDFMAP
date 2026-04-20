@@ -9,6 +9,7 @@ import { format } from "date-fns";
 import ServiceDetailPanel from "../components/service/ServiceDetailPanel";
 import ServiceToolbar from "../components/service/ServiceToolbar";
 import TeamEditPanel from "../components/service/TeamEditPanel";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function AVTeam() {
   const { user } = useAuth();
@@ -39,6 +40,13 @@ export default function AVTeam() {
             <p className="font-sans text-[12px] text-white/40">Gráficos, proyección, versículos y media</p>
           </div>
         </div>
+
+        <MinistryDailyQuest
+          ministryId="av-team"
+          questTitle="Prepara el Servicio"
+          questDescription="Revisa las notas de A/V y gráficos del próximo servicio"
+          xpReward={20}
+        />
 
         {services.length === 0 ? (
           <div className="text-center py-16 bg-ndfm-surface rounded-3xl border border-white/5">

@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { MessageCircle, Send, X, ShieldAlert, Heart, CheckCircle2, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import AiPastoralChat from "../components/pastoral/AiPastoralChat";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function ChatPastoral() {
   const { user } = useAuth();
@@ -118,6 +119,14 @@ export default function ChatPastoral() {
         </div>
       </div>
 
+      <div className="w-full max-w-[1200px] mx-auto px-4 lg:px-8 pt-4">
+        <MinistryDailyQuest
+          ministryId="chat-pastoral"
+          questTitle="Conexión Pastoral"
+          questDescription="Envía una palabra de ánimo o comparte una petición con el equipo pastoral"
+          xpReward={20}
+        />
+      </div>
       <div className="flex-1 w-full max-w-[1200px] mx-auto p-4 lg:p-8">
         {/* AI Assistant Toggle */}
         <div className="flex justify-end mb-4">

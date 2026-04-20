@@ -8,6 +8,7 @@ import { format } from "date-fns";
 import ServiceDetailPanel from "../components/service/ServiceDetailPanel";
 import ServiceToolbar from "../components/service/ServiceToolbar";
 import TeamEditPanel from "../components/service/TeamEditPanel";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function ProductionTeam() {
   const [services, setServices] = useState([]);
@@ -35,6 +36,13 @@ export default function ProductionTeam() {
             <p className="font-sans text-[12px] text-white/40">Iluminación, audio, producción general</p>
           </div>
         </div>
+
+        <MinistryDailyQuest
+          ministryId="production-team"
+          questTitle="Producción Lista"
+          questDescription="Revisa las notas de iluminación y producción del próximo servicio"
+          xpReward={20}
+        />
 
         {services.length === 0 ? (
           <div className="text-center py-16 bg-ndfm-surface rounded-3xl border border-white/5">

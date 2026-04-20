@@ -9,6 +9,7 @@ import { Edit2, Crown, ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import AnimatedIcon from "../components/AnimatedIcon";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const RAFAEL_BIO = "Apóstol Rafael Mojica, junto con su esposa la Apóstol Claribel Mojica, son los fundadores y líderes apostólicos de Nación de Fe, con su campus principal en Kissimmee, Florida. Su red de ministerio abarca 138 iglesias en 15 países y 14 estados de Norteamérica. Es fundador de la Escuela Online de la Paternidad, la Red Apostólica Internacional \"El Diseño de Hijos del Padre\" y anfitrión de la Conferencia Internacional \"Rompiendo Los Esquemas\". Apasionado predicador del Reino de Dios y de la paternidad espiritual, las enseñanzas del Apóstol Rafael se transmiten semanalmente en español e inglés por televisión, radio y redes sociales, llegando a miles de personas. Es padre de tres hijos y abuelo de cuatro nietos. Él y su familia residen en Kissimmee, Florida.";
 
@@ -104,6 +105,15 @@ export default function Apostoles() {
           onClose={() => setEditingHero(false)}
         />
       )}
+
+      <div className="max-w-[900px] mx-auto px-4 lg:px-6 pt-4">
+        <MinistryDailyQuest
+          ministryId="apostoles"
+          questTitle="Palabra Apostólica"
+          questDescription="Escucha un mensaje de la cobertura apostólica de NDFM"
+          xpReward={20}
+        />
+      </div>
 
       {/* ═══════ SERMONS ═══════ */}
       <ApostlesSermonSection />

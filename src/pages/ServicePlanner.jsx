@@ -10,6 +10,7 @@ import { es } from "date-fns/locale";
 import ServiceFormModal from "../components/service/ServiceFormModal";
 import ServiceDetailPanel from "../components/service/ServiceDetailPanel";
 import CCLIReport from "../components/service/CCLIReport";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function ServicePlanner() {
   const { user } = useAuth();
@@ -66,6 +67,13 @@ export default function ServicePlanner() {
             </button>
           )}
         </div>
+
+        <MinistryDailyQuest
+          ministryId="service-planner"
+          questTitle="Planifica el Servicio"
+          questDescription="Revisa o actualiza los detalles del próximo servicio dominical"
+          xpReward={20}
+        />
 
         {/* View Toggle + CCLI */}
         <div className="flex gap-2 mb-6 flex-wrap">

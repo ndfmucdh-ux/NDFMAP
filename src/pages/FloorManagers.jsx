@@ -8,6 +8,7 @@ import { format } from "date-fns";
 import ServiceDetailPanel from "../components/service/ServiceDetailPanel";
 import ServiceToolbar from "../components/service/ServiceToolbar";
 import TeamEditPanel from "../components/service/TeamEditPanel";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function FloorManagers() {
   const [services, setServices] = useState([]);
@@ -35,6 +36,13 @@ export default function FloorManagers() {
             <p className="font-sans text-[12px] text-white/40">Logística, anuncios, flujo del servicio</p>
           </div>
         </div>
+
+        <MinistryDailyQuest
+          ministryId="floor-managers"
+          questTitle="Logística al Día"
+          questDescription="Revisa los anuncios y el flujo del próximo servicio"
+          xpReward={20}
+        />
 
         {services.length === 0 ? (
           <div className="text-center py-16 bg-ndfm-surface rounded-3xl border border-white/5">
