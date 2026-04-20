@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronRight, ChevronDown, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Home, Users, Church, ClipboardList, MapPin, Share2, Flame, ListChecks } from "lucide-react";
+import { ChevronRight, ChevronDown, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Home, Users, Church, ClipboardList, MapPin, Share2, Flame, ListChecks, Bot } from "lucide-react";
 import UcdhWatermark from "./UcdhWatermark";
 import AnimatedIcon from "./AnimatedIcon";
 import { useAuth } from "@/lib/AuthContext";
@@ -82,6 +82,7 @@ const SUB_IMAGES = {
   "/shared-data": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60",
   "/tareas": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=60",
   "/people-crm": "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=60",
+  "/asistente-ia": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&q=60",
 };
 
 const TILES = [
@@ -211,6 +212,9 @@ const TILES = [
   },
   { label: "Tareas", href: "/tareas", icon: ListChecks,
     image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&q=60",
+  },
+  { label: "Asistente IA", href: "/asistente-ia", icon: Sparkles,
+    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=60",
   },
   { label: "Celebración Semanal", href: "/service-planner", icon: ClipboardList, leaderOnly: true,
     image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",

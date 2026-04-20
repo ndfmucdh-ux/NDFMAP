@@ -89,6 +89,7 @@ import ApDamarisSoria from './pages/ApDamarisSoria';
 import RedUCDH from './pages/RedUCDH';
 import CheckinEvent from './pages/CheckinEvent';
 import ApClaribelMojica from './pages/ApClaribelMojica';
+import AsistenteIA from './pages/AsistenteIA';
 
 /* Scroll to top on every route change — fixes pages showing at bottom */
 function ScrollToTop() {
@@ -227,6 +228,7 @@ const AuthenticatedApp = () => {
       <Route path="/red-ucdh" element={<RedUCDH />} />
       <Route path="/checkin-event" element={<CheckinEvent />} />
       <Route path="/ap-claribel-mojica" element={<ApClaribelMojica />} />
+      <Route path="/asistente-ia" element={<AsistenteIA />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
       </div>
