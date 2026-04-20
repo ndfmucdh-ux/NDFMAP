@@ -14,6 +14,7 @@ import GoogleCalendarFeed from "../components/calendar/GoogleCalendarFeed";
 import EventCheckinQR from "../components/calendar/EventCheckinQR";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const ES_MONTHS = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 const ES_DAYS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
@@ -163,6 +164,15 @@ export default function CalendarioEventos() {
       <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4"><BackButton /></div>
         <EditableHeader pageId="calendario-eventos" icon={Calendar} defaultTag="PRÓXIMOS EVENTOS" defaultTitle="Calendario de Eventos" defaultSubtitle="Únete a lo que el Padre está haciendo en nuestra comunidad." defaultImage="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&q=80" />
+      </div>
+
+      <div className="px-6 lg:px-20 max-w-[1200px] mx-auto pt-8 -mb-4 relative z-10">
+        <MinistryDailyQuest
+          ministryId="calendario"
+          questTitle="Participa Hoy"
+          questDescription="Regístrate a un evento o invita a alguien a asistir contigo"
+          xpReward={20}
+        />
       </div>
 
       {/* Featured Events Carousel */}

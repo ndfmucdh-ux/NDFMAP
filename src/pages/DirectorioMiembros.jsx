@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import { Users, Home, Shield, Mail, MapPin, User, Search, Award, Zap, Star } from "lucide-react";
 import NetworkDirectorySearch from "../components/directory/NetworkDirectorySearch";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 // The static casas from CasasDeVida.jsx
 const CASAS = [
@@ -77,6 +78,15 @@ export default function DirectorioMiembros() {
           defaultTitle="Directorio de Miembros"
           defaultSubtitle="Conecta con la familia NDFM. Encuentra grupos pequeños, voluntarios y la red de miembros autorizados de forma segura."
           defaultImage="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1600&q=80"
+        />
+      </div>
+
+      <div className="px-6 lg:px-20 max-w-[1100px] mx-auto pt-8">
+        <MinistryDailyQuest
+          ministryId="directorio"
+          questTitle="Conoce a Alguien"
+          questDescription="Busca un miembro en el directorio y envíale un saludo"
+          xpReward={15}
         />
       </div>
 

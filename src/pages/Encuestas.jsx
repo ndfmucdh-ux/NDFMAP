@@ -10,6 +10,7 @@ import { useAuth } from "@/lib/AuthContext";
 import EncuestaCard from "../components/encuestas/EncuestaCard";
 import EncuestaFormModal from "../components/encuestas/EncuestaFormModal";
 import { useNavigate } from "react-router-dom";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function Encuestas() {
   const { user } = useAuth();
@@ -79,6 +80,14 @@ export default function Encuestas() {
         )}
       </div>
 
+      <div className="w-full max-w-[800px] mx-auto px-4 md:px-6 pt-8">
+        <MinistryDailyQuest
+          ministryId="encuestas"
+          questTitle="Tu Opinión Cuenta"
+          questDescription="Responde una encuesta activa y comparte tu experiencia"
+          xpReward={20}
+        />
+      </div>
       <div className="flex-1 w-full max-w-[800px] mx-auto px-4 md:px-6 py-10">
         {loading ? (
           <div className="flex justify-center py-20">

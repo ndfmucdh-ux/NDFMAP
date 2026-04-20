@@ -9,6 +9,7 @@ import { base44 } from "@/api/base44Client";
 import { Send, Hash, MessageCircle, Smile, User, Trash2, Paperclip, Users, Star, ArrowDown } from "lucide-react";
 import { format } from "date-fns";
 import { motion, AnimatePresence } from "framer-motion";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const CANALES = [
   { id: "General", name: "General", desc: "Chat abierto para toda la comunidad", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&q=80", color: "from-amber-500 to-orange-600" },
@@ -146,7 +147,7 @@ export default function ChatComunitario() {
       {/* Nav for all */}
       <div className="hidden lg:block">
         <Nav />
-        <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-24 lg:pt-32 px-6 text-center overflow-hidden">
+        <div className="relative bg-ndfm-deeper py-16 pt-28 lg:py-20 lg:pt-32 px-6 text-center overflow-hidden">
           <div className="relative z-10 max-w-[680px] mx-auto mb-4"><BackButton fallback="/comunidad" /></div>
           <EditableHeader 
             pageId="chat-comunitario"
@@ -155,6 +156,14 @@ export default function ChatComunitario() {
             defaultTitle="Chat Comunitario"
             defaultSubtitle="Conecta en tiempo real con la familia NDFM."
             defaultImage="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80"
+          />
+        </div>
+        <div className="relative z-10 max-w-[700px] mx-auto mt-6">
+          <MinistryDailyQuest
+            ministryId="chat"
+            questTitle="Conecta Hoy"
+            questDescription="Envía un mensaje de ánimo en algún canal del chat"
+            xpReward={15}
           />
         </div>
       </div>

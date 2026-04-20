@@ -11,6 +11,7 @@ import PullToRefresh from "../components/PullToRefresh";
 import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function Noticias() {
   const { user } = useAuth();
@@ -84,6 +85,14 @@ export default function Noticias() {
         </div>
       </div>
 
+      <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="noticias"
+          questTitle="Informado Hoy"
+          questDescription="Lee una noticia y compártela con alguien de la comunidad"
+          xpReward={15}
+        />
+      </div>
       <PullToRefresh onRefresh={async () => { loadData(); }}>
       <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto min-h-[400px]">
         {noticias.length === 0 ? (
