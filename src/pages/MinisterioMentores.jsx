@@ -7,6 +7,7 @@ import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
 import { Users, Calendar, MapPin, Search, Edit, Trash2, Plus, X, Heart, MessageSquare, Clock, ArrowRight, Link as LinkIcon, Camera } from "lucide-react";
 import AiImageGenerator from "../components/AiImageGenerator";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function MinisterioMentores() {
   const { user } = useAuth();
@@ -144,6 +145,14 @@ export default function MinisterioMentores() {
         </div>
       </div>
 
+      <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="mentores-ndfm"
+          questTitle="Conexión de Mentor"
+          questDescription="Conoce a un mentor o agenda una sesión de acompañamiento"
+          xpReward={25}
+        />
+      </div>
       <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto min-h-[400px]">
         {loading ? (
           <div className="flex justify-center items-center h-40">

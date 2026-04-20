@@ -9,6 +9,7 @@ import { Headphones, Play, Pause, Search, X, Clock, SkipBack, SkipForward, Volum
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import InsightTriggerButton from "../components/insights/InsightTriggerButton";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function AudioSermones() {
   const { user } = useAuth();
@@ -125,6 +126,15 @@ export default function AudioSermones() {
           </a>
         </div>
       </section>
+
+      <div className="px-6 lg:px-20 max-w-[900px] mx-auto pt-8">
+        <MinistryDailyQuest
+          ministryId="audio-sermones"
+          questTitle="Escucha la Palabra"
+          questDescription="Escucha un sermón en audio mientras caminas o conduces"
+          xpReward={20}
+        />
+      </div>
 
       {/* Search */}
       <div className="px-6 lg:px-20 py-6 bg-ndfm-dark border-b border-white/5">

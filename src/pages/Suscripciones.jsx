@@ -7,6 +7,7 @@ import { DollarSign, CheckCircle, Shield, Star, Zap, Info } from "lucide-react";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import { base44 } from "@/api/base44Client";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function Suscripciones() {
   const { user } = useAuth();
@@ -84,6 +85,14 @@ export default function Suscripciones() {
         />
       </div>
 
+      <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="suscripciones"
+          questTitle="Explora Premium"
+          questDescription="Conoce los beneficios de los planes avanzados de NDFM"
+          xpReward={10}
+        />
+      </div>
       <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto flex-1 w-full">
         {success && (
           <div className="bg-green-500/10 border border-green-500/30 rounded-2xl p-8 text-center max-w-[600px] mx-auto mb-12">

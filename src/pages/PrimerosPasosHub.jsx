@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import { Compass, Users, Calendar, MapPin, MessageSquare, ArrowRight, CheckCircle2, X, Star } from "lucide-react";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function PrimerosPasosHub() {
   const { user } = useAuth();
@@ -59,6 +60,14 @@ export default function PrimerosPasosHub() {
         />
       </div>
 
+      <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="primeros-pasos"
+          questTitle="Primer Paso"
+          questDescription="Explora un recurso para nuevos creyentes o inscríbete a una clase"
+          xpReward={25}
+        />
+      </div>
       <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto">
         
         {/* Info Classes */}

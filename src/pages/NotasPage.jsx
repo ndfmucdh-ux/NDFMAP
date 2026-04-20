@@ -6,6 +6,7 @@ import { Plus, Trash2, Save, Calendar as CalendarIcon, Edit3, QrCode, BookOpen, 
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import ReactQuill from "react-quill";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import "react-quill/dist/quill.snow.css";
 
 const NOTE_CATEGORIES = ["Todas", "Sermón", "Devocional", "Estudio Bíblico", "Reflexión Personal", "Profecía", "Oración"];
@@ -83,6 +84,14 @@ export default function NotasPage() {
         />
       </div>
 
+      <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="notas"
+          questTitle="Captura una Revelación"
+          questDescription="Escribe una nota sobre lo que el Padre te está hablando hoy"
+          xpReward={20}
+        />
+      </div>
       <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">
         <div className="grid lg:grid-cols-12 gap-8">
           

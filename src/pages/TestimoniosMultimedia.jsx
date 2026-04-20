@@ -6,6 +6,7 @@ import { Play, Plus, X, Trash2, Heart, MessageCircle, Send, CheckCircle, Video, 
 import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function TestimoniosMultimedia() {
   const { user } = useAuth();
@@ -112,6 +113,14 @@ export default function TestimoniosMultimedia() {
         </div>
       </div>
 
+      <div className="w-full max-w-[1200px] mx-auto px-6 lg:px-20 pt-8">
+        <MinistryDailyQuest
+          ministryId="testimonios-multi"
+          questTitle="Inspírate Hoy"
+          questDescription="Ve un testimonio multimedia y deja un comentario de ánimo"
+          xpReward={20}
+        />
+      </div>
       <div className="flex-1 w-full max-w-[1200px] mx-auto px-6 lg:px-20 py-16">
         {loading ? (
           <div className="flex justify-center p-10"><div className="w-8 h-8 border-4 border-ndfm-gold border-t-transparent rounded-full animate-spin" /></div>
