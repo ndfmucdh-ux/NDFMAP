@@ -9,6 +9,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { motion } from "framer-motion";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function Donaciones() {
   const { user } = useAuth();
@@ -101,6 +102,14 @@ export default function Donaciones() {
         />
       </div>
 
+      <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="siembra"
+          questTitle="Generosidad Diaria"
+          questDescription="Ora por las finanzas de la iglesia y bendice a alguien hoy"
+          xpReward={15}
+        />
+      </div>
       <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto">
         
         {/* Admin Analytics Dashboard */}

@@ -8,6 +8,7 @@ import { Play, Heart, Bookmark, Download, Filter, BookOpen, Music, Video, Star, 
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function BibliotecaMultimedia() {
   const { user } = useAuth();
@@ -141,6 +142,14 @@ export default function BibliotecaMultimedia() {
         />
       </div>
 
+      <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="biblioteca"
+          questTitle="Recurso del Día"
+          questDescription="Mira o escucha un recurso de la biblioteca multimedia"
+          xpReward={20}
+        />
+      </div>
       <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">
         <div className="flex flex-col lg:flex-row gap-6 mb-10 justify-between items-center bg-ndfm-surface border border-white/10 rounded-3xl p-4">
           <div className="flex items-center gap-2 overflow-x-auto w-full lg:w-auto custom-scrollbar pb-2 lg:pb-0">

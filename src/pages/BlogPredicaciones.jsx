@@ -13,6 +13,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { useNavigate } from "react-router-dom";
 import EditableHeader from "../components/EditableHeader";
 import InsightTriggerButton from "../components/insights/InsightTriggerButton";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const SERMON_FALLBACKS = [
   "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80",
@@ -164,6 +165,15 @@ export default function BlogPredicaciones() {
             </div>
         </div>
       </section>
+
+      <div className="px-6 lg:px-20 max-w-[1200px] mx-auto pt-8">
+        <MinistryDailyQuest
+          ministryId="predicaciones"
+          questTitle="Mensaje del Día"
+          questDescription="Escucha un mensaje y toma notas sobre lo que el Padre te habla"
+          xpReward={25}
+        />
+      </div>
 
       {/* Featured */}
       {featured && !q && (

@@ -11,6 +11,7 @@ import { Flame, Trophy, Star, CheckCircle2, Lock, ChevronRight, Zap, Target, Cal
 import UcdhWatermark from "../components/UcdhWatermark";
 import RetoAdminForm from "../components/retos/RetoAdminForm";
 import confetti from "canvas-confetti";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const LEVELS = [
   { key: "Semilla", emoji: "🌱", color: "from-emerald-400 to-green-600", bg: "bg-emerald-500/10", border: "border-emerald-500/20" },
@@ -97,6 +98,14 @@ export default function RetosEspirituales() {
           defaultImage="https://images.unsplash.com/photo-1533227268428-f9ed0900fb3b?w=1600&q=80" />
       </div>
 
+      <div className="max-w-[1200px] mx-auto px-4 lg:px-20 pt-8">
+        <MinistryDailyQuest
+          ministryId="retos"
+          questTitle="Reto Diario"
+          questDescription="Completa la tarea de hoy en tu reto espiritual activo"
+          xpReward={30}
+        />
+      </div>
       <div className="max-w-[1200px] mx-auto px-4 lg:px-20 py-10 space-y-10">
         {/* Admin + Level Selector */}
         <div className="flex flex-col sm:flex-row items-center gap-4">

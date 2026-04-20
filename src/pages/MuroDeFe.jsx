@@ -9,6 +9,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import MuroPostCard from "../components/muro/MuroPostCard";
 import MuroNewPostModal from "../components/muro/MuroNewPostModal";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function MuroDeFe() {
   const { user } = useAuth();
@@ -67,6 +68,14 @@ export default function MuroDeFe() {
           defaultImage="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80" />
       </div>
 
+      <div className="w-full max-w-[700px] mx-auto px-4 md:px-6 pt-8">
+        <MinistryDailyQuest
+          ministryId="muro-fe"
+          questTitle="Agradece Hoy"
+          questDescription="Publica un agradecimiento o palabra de fe en el muro"
+          xpReward={20}
+        />
+      </div>
       <div className="flex-1 w-full max-w-[700px] mx-auto px-4 md:px-6 py-8">
         <div className="flex items-center justify-between mb-6">
           <div className="flex flex-wrap gap-2">

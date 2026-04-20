@@ -11,6 +11,7 @@ import SalaChatPanel from "../components/oracion/SalaChatPanel";
 import SalaFormModal from "../components/oracion/SalaFormModal";
 import PrivatePetitionModal from "../components/oracion/PrivatePetitionModal";
 import { Radio, Plus, Lock, Users, Heart, Flame } from "lucide-react";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function CanalOracion() {
   const { user } = useAuth();
@@ -106,6 +107,14 @@ export default function CanalOracion() {
         </div>
       </div>
 
+      <div className="max-w-[1300px] mx-auto w-full px-4 lg:px-6 pt-6">
+        <MinistryDailyQuest
+          ministryId="canal-oracion"
+          questTitle="Intercesión en Vivo"
+          questDescription="Únete a una sala de oración y ora por al menos 5 minutos"
+          xpReward={30}
+        />
+      </div>
       <div className="flex-1 max-w-[1300px] mx-auto w-full px-4 lg:px-6 py-6 pb-[calc(90px+env(safe-area-inset-bottom))] lg:pb-10">
         {loading ? (
           <div className="flex justify-center py-20"><div className="w-8 h-8 border-4 border-ndfm-gold/30 border-t-ndfm-gold rounded-full animate-spin" /></div>

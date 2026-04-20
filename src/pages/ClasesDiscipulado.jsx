@@ -12,6 +12,7 @@ import AdminClaseForm from "../components/AdminClaseForm";
 import ClaseProgressBar from "../components/discipulado/ClaseProgressBar";
 import ClaseSearchBar from "../components/discipulado/ClaseSearchBar";
 import QALeaderDashboard from "../components/discipulado/QALeaderDashboard";
+import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const HARDCODED_CLASSES = [
   {
@@ -167,6 +168,14 @@ export default function ClasesDiscipulado() {
         />
       </div>
 
+      <div className="pt-8 px-4 md:px-6 lg:px-20 max-w-[880px] mx-auto">
+        <MinistryDailyQuest
+          ministryId="discipulado"
+          questTitle="Clase del Día"
+          questDescription="Completa una clase de discipulado y aplica los puntos de acción"
+          xpReward={35}
+        />
+      </div>
       <div className="py-6 px-4 md:px-6 lg:px-20 max-w-[880px] mx-auto">
         {/* Admin Buttons */}
         {isAdmin && (
