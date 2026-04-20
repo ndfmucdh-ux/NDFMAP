@@ -58,7 +58,9 @@ const navLinks = [
   { label: "Voluntarios", href: "/voluntarios" },
   { label: "Panel Voluntarios", href: "/panel-voluntarios" },
   { label: "Mentoría Personal", href: "/ministerio-mentores" },
-  { label: "Directorio de Talentos", href: "/directorio-talentos" }]
+  { label: "Directorio de Talentos", href: "/directorio-talentos" },
+  { label: "Guardería UCDH", href: "/guarderia" },
+  { label: "Hub de Líderes", href: "/leaders-hub", leaderOnly: true }]
 },
 {
   label: "COMUNIDAD",

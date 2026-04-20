@@ -90,6 +90,8 @@ import RedUCDH from './pages/RedUCDH';
 import CheckinEvent from './pages/CheckinEvent';
 import ApClaribelMojica from './pages/ApClaribelMojica';
 import AsistenteIA from './pages/AsistenteIA';
+import NurseryDashboard from './pages/NurseryDashboard';
+import LeadersHub from './pages/LeadersHub';
 
 /* Scroll to top on every route change — fixes pages showing at bottom */
 function ScrollToTop() {
@@ -229,6 +231,8 @@ const AuthenticatedApp = () => {
       <Route path="/checkin-event" element={<CheckinEvent />} />
       <Route path="/ap-claribel-mojica" element={<ApClaribelMojica />} />
       <Route path="/asistente-ia" element={<AsistenteIA />} />
+      <Route path="/guarderia" element={<NurseryDashboard />} />
+      <Route path="/leaders-hub" element={<LeadersHub />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
       </div>

@@ -1,0 +1,72 @@
+{
+  "name": "NurseryChild",
+  "type": "object",
+  "properties": {
+    "child_name": {
+      "type": "string",
+      "title": "Nombre del Ni\u00f1o"
+    },
+    "age_months": {
+      "type": "number",
+      "title": "Edad (meses)"
+    },
+    "parent_name": {
+      "type": "string",
+      "title": "Nombre del Padre/Madre"
+    },
+    "parent_email": {
+      "type": "string",
+      "title": "Email del Padre/Madre"
+    },
+    "parent_phone": {
+      "type": "string",
+      "title": "Tel\u00e9fono"
+    },
+    "allergies": {
+      "type": "string",
+      "title": "Alergias"
+    },
+    "special_notes": {
+      "type": "string",
+      "title": "Notas Especiales"
+    },
+    "photo_url": {
+      "type": "string",
+      "title": "Foto"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "checked_in",
+        "checked_out",
+        "registered"
+      ],
+      "default": "registered",
+      "title": "Estado"
+    },
+    "checkin_time": {
+      "type": "string",
+      "title": "Hora de Check-in"
+    },
+    "checkout_time": {
+      "type": "string",
+      "title": "Hora de Check-out"
+    },
+    "checkin_date": {
+      "type": "string",
+      "title": "Fecha Check-in"
+    },
+    "assigned_volunteer": {
+      "type": "string",
+      "title": "Voluntario Asignado"
+    },
+    "security_code": {
+      "type": "string",
+      "title": "C\u00f3digo de Seguridad"
+    }
+  },
+  "required": [
+    "child_name",
+    "parent_name"
+  ]
+}

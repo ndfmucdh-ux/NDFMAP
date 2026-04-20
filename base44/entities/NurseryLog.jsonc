@@ -1,0 +1,43 @@
+{
+  "name": "NurseryLog",
+  "type": "object",
+  "properties": {
+    "child_id": {
+      "type": "string",
+      "title": "ID del Ni\u00f1o"
+    },
+    "child_name": {
+      "type": "string",
+      "title": "Nombre"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "checkin",
+        "checkout",
+        "incident",
+        "feeding",
+        "diaper",
+        "nap",
+        "parent_alert"
+      ],
+      "title": "Acci\u00f3n"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notas"
+    },
+    "logged_by": {
+      "type": "string",
+      "title": "Registrado por"
+    },
+    "timestamp": {
+      "type": "string",
+      "title": "Hora"
+    }
+  },
+  "required": [
+    "child_name",
+    "action"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "NurseryVolunteer",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Nombre"
+    },
+    "email": {
+      "type": "string",
+      "title": "Email"
+    },
+    "phone": {
+      "type": "string",
+      "title": "Tel\u00e9fono"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "lead",
+        "caregiver",
+        "greeter",
+        "substitute"
+      ],
+      "default": "caregiver",
+      "title": "Rol"
+    },
+    "schedule_day": {
+      "type": "string",
+      "title": "D\u00eda Asignado"
+    },
+    "certified": {
+      "type": "boolean",
+      "default": false,
+      "title": "Certificado"
+    },
+    "photo_url": {
+      "type": "string",
+      "title": "Foto"
+    }
+  },
+  "required": [
+    "name",
+    "email"
+  ]
+}
