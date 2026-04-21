@@ -8,7 +8,7 @@ export default function UniversityFooter() {
         <div className="grid lg:grid-cols-[260px_1fr] gap-12 pb-10 border-b border-white/10 mb-8">
           <div>
             <div className="flex items-center gap-2.5 mb-4">
-              <img src="https://ucdhuniversity.org/images/UCDHUNIVERSTIYb.png" alt="Universidad Dimensiones" className="h-10" />
+              <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f618041f0_RedUCDHLogo19.jpg" alt="Universidad Dimensiones" className="h-10 rounded-full" />
               <div className="leading-none">
                 <span className="block text-[16px] font-extrabold text-white">UCDHU</span>
                 <span className="block text-[10px] font-semibold text-white/50 tracking-[1px] uppercase">Dimensiones</span>

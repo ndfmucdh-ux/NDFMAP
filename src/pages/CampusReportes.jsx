@@ -28,7 +28,7 @@ export default function CampusReportes() {
   const loadMetrics = async () => {
     setLoading(true);
     const [allUsers, attendance, prayers, casas] = await Promise.all([
-      base44.entities.User.list(),
+      base44.entities.User.filter({}, "-created_date", 500),
       base44.entities.Asistencia.list("-date", 2000),
       base44.entities.PeticionOracion.list("-created_date", 500),
       base44.entities.CasaDeVida.list(),

@@ -39,7 +39,7 @@ export default function UniversityNav() {
             <ArrowLeft size={18} />
           </button>
           <button onClick={() => scrollTo("uni-hero")} className="flex items-center gap-2.5">
-            <img src="https://ucdhuniversity.org/images/UCDHUNIVERSTIYb.png" alt="Universidad Dimensiones" className="h-9" />
+            <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f618041f0_RedUCDHLogo19.jpg" alt="Universidad Dimensiones" className="h-9 rounded-full" />
             <div className="leading-none">
               <span className="block text-[15px] font-extrabold text-[#14224A]">UCDHU</span>
               <span className="block text-[10px] font-semibold text-[#023E87] tracking-[1px] uppercase">Dimensiones</span>
