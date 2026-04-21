@@ -24,7 +24,7 @@ export default function UniversityEnrollment() {
                 <div className="absolute inset-0 bg-[#101435]/85" />
               </div>
               <div className="relative z-10">
-                <img src="https://ucdhuniversity.org/images/UCDHUNIVERSTIYb.png" alt="Logo" className="h-16 mx-auto mb-6 opacity-80" />
+                <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f7e2ca69c_RedUCDHLogo21.jpg" alt="Logo" className="h-16 w-16 mx-auto mb-6 rounded-full object-cover opacity-90" />
                 <h2 className="font-sans font-extrabold text-white text-[24px] mb-3">{card.title}</h2>
                 <p className="font-sans text-white/70 text-[15px] mb-6">{card.desc}</p>
                 <span className="inline-block bg-[#764DF0] text-white font-sans font-bold text-[14px] px-7 py-3 rounded-lg hover:bg-[#442490] transition-colors group-hover:-translate-y-0.5 transition-transform">

@@ -36,7 +36,7 @@ export default function UniversityNav() {
         <div className="flex items-center gap-3">
           <button onClick={() => navigate("/")} className="text-white/50 hover:text-white mr-2"><ArrowLeft size={18} /></button>
           <button onClick={() => scrollTo("uni-hero")} className="flex items-center gap-2">
-            <img src="https://ucdhuniversity.org/images/UCDHUNIVERSTIYb.png" alt="Universidad Dimensiones" className="h-10" />
+            <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f7e2ca69c_RedUCDHLogo21.jpg" alt="Universidad Dimensiones" className="h-11 w-11 rounded-full object-cover" />
             <span className="hidden sm:block font-sans font-bold text-white text-[14px]">Dimensiones</span>
           </button>
         </div>

@@ -7,7 +7,7 @@ export default function UniversityFooter() {
       <div className="max-w-[1200px] mx-auto flex flex-col lg:flex-row items-start justify-between gap-10">
         <div>
           <div className="flex items-center gap-2 mb-4">
-            <img src="https://ucdhuniversity.org/images/UCDHUNIVERSTIYb.png" alt="Universidad Dimensiones" className="h-12" />
+            <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f7e2ca69c_RedUCDHLogo21.jpg" alt="Universidad Dimensiones" className="h-12 w-12 rounded-full object-cover" />
             <span className="font-sans font-bold text-white text-[16px]">Dimensiones</span>
           </div>
           <p className="font-sans text-white/55 text-[14px] max-w-[280px] leading-relaxed">
