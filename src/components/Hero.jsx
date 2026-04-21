@@ -1,10 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import { Play, Calendar } from "lucide-react";
+import { useTenant } from "@/context/TenantContext";
 
 const HERO_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/3ae4a295e_Avivamiento1.jpg";
 
 export default function Hero() {
   const navigate = useNavigate();
+  const { currentCampus } = useTenant();
+  const campusName = currentCampus?.name || "Michigan";
 
   return (
     <section id="inicio" className="relative overflow-hidden">
@@ -32,7 +35,7 @@ export default function Hero() {
             Nación de Fe
           </h1>
           <h2 className="font-serif font-black text-ndfm-gold tracking-tight leading-[0.95] mt-1.5" style={{ fontSize: "clamp(18px,4.5vw,24px)" }}>
-            Michigan
+            {campusName}
           </h2>
 
           {/* Gold divider */}
@@ -82,7 +85,7 @@ export default function Hero() {
             Nación de Fe
           </h1>
           <h2 className="font-serif font-black text-ndfm-gold" style={{ fontSize: "clamp(28px,4vw,48px)", lineHeight: 0.95 }}>
-            Michigan
+            {campusName}
           </h2>
 
           <div className="flex items-center justify-center gap-4 my-6">
@@ -95,7 +98,7 @@ export default function Hero() {
             Red Apostólica UCDH
           </p>
           <p className="font-serif text-white/60 text-[18px] leading-relaxed max-w-[500px] mx-auto mb-10">
-            Casa Apostólica de Avivamiento — Discipulando naciones desde Michigan.
+            Casa Apostólica de Avivamiento — Discipulando naciones desde {campusName}.
           </p>
 
           <div className="flex gap-4 justify-center">

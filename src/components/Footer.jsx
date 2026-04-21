@@ -1,7 +1,10 @@
 import { useNavigate } from "react-router-dom";
+import { useTenant } from "@/context/TenantContext";
 
 export default function Footer() {
   const navigate = useNavigate();
+  const { currentCampus } = useTenant();
+  const campusName = currentCampus?.name || "Michigan";
 
   const links = [
     { label: "Inicio", href: "/" },
@@ -26,7 +29,7 @@ export default function Footer() {
             />
             <div>
               <p className="font-sans font-black text-ndfm-gold tracking-[3px] text-[14px]">NDFM</p>
-              <p className="font-serif text-white/50 text-[12px]">Nación de Fe Michigan</p>
+              <p className="font-serif text-white/50 text-[12px]">Nación de Fe {campusName}</p>
               <p className="font-sans text-white/30 text-[10px] tracking-wider">UCDH — Casa Apostólica de Avivamiento</p>
             </div>
           </div>
@@ -40,7 +43,7 @@ export default function Footer() {
         </div>
         <div className="border-t border-white/8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <p className="font-sans text-[11px] text-white/25">© {new Date().getFullYear()} Una Casa de Hijos (UCDH) — Nación de Fe Michigan</p>
+            <p className="font-sans text-[11px] text-white/25">© {new Date().getFullYear()} Una Casa de Hijos (UCDH) — Nación de Fe {campusName}</p>
             <p className="font-sans text-[9px] text-white/15 mt-1">Todos los derechos reservados. Patent-pending: Gamificación Bíblica IA + Multi-Campus + Hermana Elena</p>
           </div>
           <a href="https://www.youtube.com/@naciondefe" target="_blank" rel="noopener noreferrer" className="font-sans text-[11px] text-ndfm-gold/50 hover:text-ndfm-gold transition-colors">

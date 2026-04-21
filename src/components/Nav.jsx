@@ -4,6 +4,7 @@ import { Menu, X, Search, Bell, User, Globe } from "lucide-react";
 import SearchModal from "./SearchModal";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
+import { useTenant } from "@/context/TenantContext";
 import MobileTabBar from "./MobileTabBar";
 
 
@@ -104,6 +105,8 @@ const navLinks = [
 export default function Nav() {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { currentCampus } = useTenant();
+  const campusLabel = currentCampus?.name ? `UCDH ${currentCampus.name}` : "UCDH";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
@@ -181,7 +184,7 @@ export default function Nav() {
           <div className="flex flex-col gap-0.5">
             <span className="font-sans text-[13px] font-black tracking-[3px] text-ndfm-gold leading-none">NDFM</span>
             <div className="h-px bg-[rgba(209,171,92,0.3)]" />
-            <span className="font-sans text-[9px] font-semibold tracking-[2.5px] text-ndfm-gray leading-none">UCDH</span>
+            <span className="font-sans text-[9px] font-semibold tracking-[2.5px] text-ndfm-gray leading-none">{campusLabel}</span>
           </div>
         </button>
 
