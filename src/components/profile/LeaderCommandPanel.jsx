@@ -17,7 +17,7 @@ const ROLE_ACTIONS = {
 
 export default function LeaderCommandPanel({ user }) {
   const navigate = useNavigate();
-  const isAdmin = user?.role === "admin";
+  const isAdmin = user?.role === "admin" || user?.role === "master_admin";
   const roleAction = ROLE_ACTIONS[user?.role];
   const actions = isAdmin ? ADMIN_ACTIONS : ADMIN_ACTIONS.filter(a => !a.adminOnly);
 
@@ -44,7 +44,7 @@ export default function LeaderCommandPanel({ user }) {
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             </h3>
             <p className="font-sans text-[10px] text-ndfm-gold/60 font-bold uppercase tracking-wider">
-              {{ admin: "Administrador", group_leader: "Líder de Grupo", casa_vida_leader: "Líder Casa de Vida", mentor: "Mentor", pastoral_care: "Cuidado Pastoral" }[user?.role] || "Líder"} • NDFM
+              {{ master_admin: "Master Admin", admin: "Administrador", group_leader: "Líder de Grupo", casa_vida_leader: "Líder Casa de Vida", mentor: "Mentor", pastoral_care: "Cuidado Pastoral" }[user?.role] || "Líder"} • NDFM
             </p>
           </div>
         </div>

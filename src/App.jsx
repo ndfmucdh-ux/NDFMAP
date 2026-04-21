@@ -5,6 +5,7 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'r
 import { useState, useEffect, useCallback } from 'react';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
+import { TenantProvider } from '@/context/TenantContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 // Add page imports here
 import Home from './pages/Home';
@@ -93,6 +94,7 @@ import AsistenteIA from './pages/AsistenteIA';
 import NurseryDashboard from './pages/NurseryDashboard';
 import LeadersHub from './pages/LeadersHub';
 import MultiCampus from './pages/MultiCampus';
+import CampusReportes from './pages/CampusReportes';
 
 /* Scroll to top on every route change — fixes pages showing at bottom */
 function ScrollToTop() {
@@ -147,6 +149,7 @@ const AuthenticatedApp = () => {
 
   // Render the main app
   return (
+      <TenantProvider>
       <div className="w-full min-h-screen bg-ndfm-dark animate-[fadeIn_0.15s_ease-out]">
         <ScrollToTop />
         <Routes>
@@ -235,9 +238,11 @@ const AuthenticatedApp = () => {
       <Route path="/guarderia" element={<NurseryDashboard />} />
       <Route path="/leaders-hub" element={<LeadersHub />} />
       <Route path="/campus" element={<MultiCampus />} />
+      <Route path="/admin/campus-reportes" element={<CampusReportes />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
       </div>
+      </TenantProvider>
   );
 };
 

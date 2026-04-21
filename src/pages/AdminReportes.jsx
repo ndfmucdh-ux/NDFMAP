@@ -35,7 +35,7 @@ export default function AdminReportes() {
   };
 
   useEffect(() => {
-    if (user?.role === 'admin') {
+    if (['admin', 'master_admin'].includes(user?.role)) {
       Promise.all([
         base44.entities.User.list(),
         base44.entities.Asistencia.list(),
@@ -102,7 +102,7 @@ export default function AdminReportes() {
     }
   }, [user]);
 
-  if (!user || user.role !== 'admin') {
+  if (!user || !['admin', 'master_admin'].includes(user.role)) {
     return (
       <div className="bg-ndfm-dark min-h-screen">
         <Nav />

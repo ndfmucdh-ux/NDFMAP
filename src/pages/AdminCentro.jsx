@@ -41,6 +41,9 @@ export default function AdminCentro() {
   const params = new URLSearchParams(window.location.search);
   const tab = params.get("tab") || "dashboard";
 
+  const MASTER_EMAILS_LIST = ["pastords@me.com", "endofchaos77@gmail.com"];
+  const ALLOWED_ROLES_LIST = ['master_admin', 'admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care'];
+
   const loadData = async () => {
     try {
       const results = await Promise.allSettled([
@@ -72,13 +75,11 @@ export default function AdminCentro() {
   };
 
   useEffect(() => {
-    if (ALLOWED_ROLES.includes(user?.role)) loadData();
+    if (ALLOWED_ROLES_LIST.includes(user?.role) || MASTER_EMAILS_LIST.includes(user?.email)) loadData();
     else setLoading(false);
   }, [user]);
 
-  const ALLOWED_ROLES = ['master_admin', 'admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care'];
-  
-  if (!user || !ALLOWED_ROLES.includes(user.role)) {
+  if (!user || (!ALLOWED_ROLES_LIST.includes(user.role) && !MASTER_EMAILS_LIST.includes(user.email))) {
     return (
       <div className="bg-ndfm-dark min-h-screen flex items-center justify-center p-6">
         <div className="text-center">
@@ -101,7 +102,7 @@ export default function AdminCentro() {
     pastoral_care: ['dashboard', 'pastoral', 'mentoria'],
   };
   
-  const allowedTabs = ROLE_TAB_ACCESS[user.role];
+  const allowedTabs = MASTER_EMAILS_LIST.includes(user.email) ? null : ROLE_TAB_ACCESS[user.role];
 
   const renderContent = () => {
     const activeTab = tab || mobileTab;

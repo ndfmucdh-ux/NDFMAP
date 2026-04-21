@@ -95,7 +95,10 @@ const navLinks = [
 { label: "TAREAS", href: "/tareas", items: null },
 { label: "PERSONAS", href: "/people-crm", items: null },
 { label: "DAR", href: "/donaciones", items: null },
-{ label: "CAMPUS", href: "/campus", items: null }];
+{ label: "CAMPUS", href: "/campus", items: [
+  { label: "Hub Multi-Campus", href: "/campus" },
+  { label: "Reportes por Campus", href: "/admin/campus-reportes", leaderOnly: true }
+]}];
 
 
 export default function Nav() {
@@ -202,7 +205,7 @@ export default function Nav() {
               {link.items && activeDropdown === link.label &&
             <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-72 z-50">
               <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl shadow-2xl py-3">
-                  {link.items.filter(item => !item.leaderOnly || ["master_admin","admin","pastor","lider","worship_leader","av_team","production","floor_manager"].includes(user?.role)).map((item) =>
+                  {link.items.filter(item => !item.leaderOnly || ["master_admin","admin","pastor","lider","worship_leader","av_team","production","floor_manager"].includes(user?.role) || ["pastords@me.com","endofchaos77@gmail.com"].includes(user?.email)).map((item) =>
               item.type === "pill" ? (
                 <div key={item.label} className="px-3 py-1.5">
                   <button onClick={() => scrollTo(item.href)} className="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-[rgba(209,171,92,0.1)] transition-all group/pill">
