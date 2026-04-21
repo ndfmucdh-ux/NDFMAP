@@ -42,8 +42,8 @@ import { motion } from "framer-motion";
 export default function PerfilPage() {
   const navigate = useNavigate();
   const { user, logout, checkAppState } = useAuth();
-  const isAdmin = user?.role === 'admin';
-  const isLeader = ['admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care'].includes(user?.role);
+  const isAdmin = user?.role === 'admin' || user?.role === 'master_admin';
+  const isLeader = ['master_admin', 'admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care'].includes(user?.role);
   
   const [uploading, setUploading] = useState(false);
   const [editingName, setEditingName] = useState(false);
@@ -248,12 +248,13 @@ export default function PerfilPage() {
                   {/* Role badge */}
                   <div className="flex items-center justify-center gap-3 mb-4">
                     <p className={`inline-block font-sans text-[10px] font-bold px-4 py-1.5 rounded-full capitalize border ${
+                      user.role === 'master_admin' ? 'text-amber-200 bg-gradient-to-r from-amber-500/20 to-rose-500/15 border-amber-500/30 shadow-[0_0_15px_rgba(234,179,8,0.2)]' :
                       user.role === 'admin' ? 'text-rose-300 bg-rose-500/15 border-rose-500/25 shadow-[0_0_12px_rgba(244,63,94,0.15)]' :
                       user.role === 'mentor' ? 'text-purple-300 bg-purple-500/15 border-purple-500/25' :
                       user.role === 'group_leader' ? 'text-emerald-300 bg-emerald-500/15 border-emerald-500/25' :
                       'text-ndfm-gold bg-ndfm-gold/10 border-ndfm-gold/20'
                     }`}>
-                      {{ admin: '⚡ Administrador', group_leader: '🛡️ Líder de Grupo', casa_vida_leader: '🏠 Líder Casa de Vida', mentor: '🎓 Mentor', pastoral_care: '💜 Cuidado Pastoral' }[user.role] || '✨ Miembro'}
+                      {{ master_admin: '👑 Master Admin', admin: '⚡ Administrador', group_leader: '🛡️ Líder de Grupo', casa_vida_leader: '🏠 Líder Casa de Vida', mentor: '🎓 Mentor', pastoral_care: '💜 Cuidado Pastoral' }[user.role] || '✨ Miembro'}
                     </p>
                   </div>
 
