@@ -6,7 +6,10 @@ export default function UniversityFooter() {
     <footer className="bg-black/30 border-t border-white/[0.06] pt-16 pb-10 px-4 lg:px-20">
       <div className="max-w-[1200px] mx-auto flex flex-col lg:flex-row items-start justify-between gap-10">
         <div>
-          <img src="https://ucdhuniversity.org/images/UCDHUNIVERSTIYb.png" alt="UCDH University" className="h-12 mb-4" />
+          <div className="flex items-center gap-2 mb-4">
+            <img src="https://ucdhuniversity.org/images/UCDHUNIVERSTIYb.png" alt="Universidad Dimensiones" className="h-12" />
+            <span className="font-sans font-bold text-white text-[16px]">Dimensiones</span>
+          </div>
           <p className="font-sans text-white/55 text-[14px] max-w-[280px] leading-relaxed">
             Formando hijos con identidad en Cristo, líderes con carácter y ministros que transforman.
           </p>
@@ -34,14 +37,14 @@ export default function UniversityFooter() {
         <div>
           <h3 className="font-sans font-bold text-white text-[16px] mb-3">Contacto</h3>
           <address className="font-sans text-white/55 text-[14px] not-italic leading-relaxed">
-            UCDH University<br />
+            Universidad: Dimensiones<br />
             Grandville, Michigan<br />
             Presencial & Online
           </address>
         </div>
       </div>
       <div className="max-w-[1200px] mx-auto border-t border-white/[0.06] mt-10 pt-6 text-center">
-        <p className="font-sans text-white/25 text-[13px]">© {new Date().getFullYear()} Casa de Hijos University (UCDH) — Todos los derechos reservados.</p>
+        <p className="font-sans text-white/25 text-[13px]">© {new Date().getFullYear()} Universidad: Dimensiones — Casa de Hijos (UCDH) — Todos los derechos reservados.</p>
       </div>
     </footer>
   );

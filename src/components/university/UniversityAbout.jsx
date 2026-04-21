@@ -4,7 +4,7 @@ export default function UniversityAbout() {
       <div className="max-w-[1200px] mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
         <div>
           <span className="font-sans text-[12px] font-bold tracking-[3px] uppercase text-[#764DF0] mb-3 block">Quiénes Somos</span>
-          <h2 className="font-sans font-extrabold text-white text-[28px] lg:text-[36px] leading-tight mb-5">Universidad para la vida y el ministerio</h2>
+          <h2 className="font-sans font-extrabold text-white text-[28px] lg:text-[36px] leading-tight mb-5">Dimensiones: Universidad para la vida y el ministerio</h2>
           <p className="font-sans text-white/75 text-[16px] leading-relaxed mb-6">
             Nuestra misión es desarrollar el carácter de Cristo en cada estudiante y equiparlo con herramientas bíblicas y prácticas para liderar Casas de Vida, servir en su iglesia local y discipular a otros.
           </p>

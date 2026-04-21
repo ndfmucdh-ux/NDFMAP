@@ -14,7 +14,7 @@ export default function UniversityEnrollment() {
         
         <div className="grid md:grid-cols-2 gap-8 max-w-[900px] mx-auto">
           {[
-            { title: "Regístrate", desc: "Crea tu cuenta y accede a todos los módulos formativos de UCDH University.", href: "https://ucdhuniversity.org/uch/moodle/login/signup.php", bg: "https://ucdhuniversity.org/images/misc/l3.webp" },
+            { title: "Regístrate", desc: "Crea tu cuenta y accede a todos los módulos formativos de Universidad: Dimensiones.", href: "https://ucdhuniversity.org/uch/moodle/login/signup.php", bg: "https://ucdhuniversity.org/images/misc/l3.webp" },
             { title: "Ingresa", desc: "Ya tienes cuenta? Accede directamente a tu panel de estudiante.", href: "https://ucdhuniversity.org/uch/moodle/login/index.php", bg: "https://ucdhuniversity.org/images/misc/l4.webp" },
           ].map((card, i) => (
             <a key={i} href={card.href} target="_blank" rel="noopener noreferrer"

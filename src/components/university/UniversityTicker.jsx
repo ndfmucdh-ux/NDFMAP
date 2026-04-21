@@ -1,6 +1,6 @@
 export default function UniversityTicker() {
-  const row1 = ["Identidad en Cristo", "Fundamentos de Reino Básicos", "Discipulado", "Liderazgo", "Evangelismo", "Carácter Cristiano"];
-  const row2 = ["Casas de Vida", "Servicio", "Familia", "Adoración", "Llamado y Propósito"];
+  const row1 = ["Escuela del Reino", "Escuela de Ministerios", "Panorama Bíblico", "Lo Primero", "El Líder", "Kingdom School"];
+  const row2 = ["Casas de Vida", "Servicio", "Familia", "Adoración", "Llamado y Propósito", "Identidad en Cristo"];
 
   return (
     <section className="overflow-hidden bg-[#101435] py-2">

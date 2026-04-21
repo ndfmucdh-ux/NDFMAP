@@ -2,6 +2,7 @@ import UniversityNav from "../components/university/UniversityNav";
 import UniversityHero from "../components/university/UniversityHero";
 import UniversityAbout from "../components/university/UniversityAbout";
 import UniversityTicker from "../components/university/UniversityTicker";
+import UniversityCourses from "../components/university/UniversityCourses";
 import UniversityBenefits from "../components/university/UniversityBenefits";
 import UniversityVision from "../components/university/UniversityVision";
 import UniversitySpeakers from "../components/university/UniversitySpeakers";
@@ -17,6 +18,7 @@ export default function UCDHUniversity() {
       <div id="uni-hero"><UniversityHero /></div>
       <div id="uni-about"><UniversityAbout /></div>
       <UniversityTicker />
+      <div id="uni-courses"><UniversityCourses /></div>
       <div id="uni-benefits"><UniversityBenefits /></div>
       <UniversityVision />
       <div id="uni-speakers"><UniversitySpeakers /></div>

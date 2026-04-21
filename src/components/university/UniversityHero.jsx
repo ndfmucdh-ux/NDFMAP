@@ -1,4 +1,4 @@
-import { GraduationCap, Play } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 
 export default function UniversityHero() {
   return (
@@ -11,8 +11,8 @@ export default function UniversityHero() {
       <div className="relative z-10 w-full pb-16 lg:pb-24 px-4 lg:px-20">
         <div className="max-w-[1200px] mx-auto flex flex-col lg:flex-row items-end justify-between gap-8">
           <div>
-            <h1 className="font-sans font-extrabold text-white uppercase leading-none" style={{ fontSize: "clamp(56px, 10vw, 120px)" }}>UCDH</h1>
-            <h1 className="font-sans font-extrabold text-white uppercase leading-none mb-6" style={{ fontSize: "clamp(56px, 10vw, 120px)" }}>University</h1>
+            <p className="font-sans text-[#764DF0] text-[14px] font-bold tracking-[4px] uppercase mb-2">UNIVERSIDAD</p>
+            <h1 className="font-sans font-extrabold text-white uppercase leading-none mb-6" style={{ fontSize: "clamp(56px, 10vw, 120px)" }}>Dimensiones</h1>
           </div>
           <div className="lg:max-w-[380px] pb-2">
             <p className="font-sans text-white/90 text-[16px] leading-relaxed mb-4">

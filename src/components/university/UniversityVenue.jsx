@@ -2,8 +2,8 @@ import { MapPin, Wifi, Clock } from "lucide-react";
 
 const ITEMS = [
   { icon: MapPin, title: "Grandville, Michigan", desc: "Campus principal con aulas, capilla y espacios de mentoría." },
-  { icon: Wifi, title: "100% Online", desc: "Acceso completo desde cualquier lugar del mundo vía Moodle." },
-  { icon: Clock, title: "Horarios Flexibles", desc: "Sesiones semanales + material on-demand disponible 24/7." },
+  { icon: Wifi, title: "100% Online", desc: "Acceso completo desde cualquier lugar del mundo vía Moodle 4.5." },
+  { icon: Clock, title: "Horarios Flexibles", desc: "Sesiones semanales + material on-demand (Disponible 24/7)." },
 ];
 
 export default function UniversityVenue() {

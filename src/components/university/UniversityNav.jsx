@@ -5,6 +5,7 @@ import { Menu, X, ArrowLeft } from "lucide-react";
 const LINKS = [
   { label: "Inicio", id: "uni-hero" },
   { label: "Quiénes Somos", id: "uni-about" },
+  { label: "Cursos", id: "uni-courses" },
   { label: "Por qué Estudiar", id: "uni-benefits" },
   { label: "Mentores", id: "uni-speakers" },
   { label: "Campus", id: "uni-venue" },
@@ -34,7 +35,10 @@ export default function UniversityNav() {
       <div className="max-w-[1200px] mx-auto px-4 lg:px-6 flex items-center justify-between h-[68px]">
         <div className="flex items-center gap-3">
           <button onClick={() => navigate("/")} className="text-white/50 hover:text-white mr-2"><ArrowLeft size={18} /></button>
-          <img src="https://ucdhuniversity.org/images/UCDHUNIVERSTIYb.png" alt="UCDH University" className="h-10 cursor-pointer" onClick={() => scrollTo("uni-hero")} />
+          <button onClick={() => scrollTo("uni-hero")} className="flex items-center gap-2">
+            <img src="https://ucdhuniversity.org/images/UCDHUNIVERSTIYb.png" alt="Universidad Dimensiones" className="h-10" />
+            <span className="hidden sm:block font-sans font-bold text-white text-[14px]">Dimensiones</span>
+          </button>
         </div>
 
         <ul className="hidden lg:flex items-center gap-1">
