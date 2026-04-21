@@ -51,7 +51,37 @@
     },
     "assigned_to": {
       "type": "string",
-      "title": "Asignado a (email)"
+      "title": "Asignado a (email) - legacy"
+    },
+    "assigned_team": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "title": "Equipo asignado (emails de pastores/l\u00edderes)"
+    },
+    "related_users": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          }
+        }
+      },
+      "default": [],
+      "title": "Usuarios relacionados para seguimiento"
     },
     "resolved_at": {
       "type": "string",

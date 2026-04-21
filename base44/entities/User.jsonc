@@ -5,6 +5,7 @@
     "role": {
       "type": "string",
       "enum": [
+        "super_admin",
         "master_admin",
         "admin",
         "user",
@@ -31,10 +32,11 @@
       "type": "string",
       "enum": [
         "active",
+        "pending_approval",
         "suspended",
         "blocked"
       ],
-      "default": "active",
+      "default": "pending_approval",
       "title": "Estado de la cuenta"
     },
     "suspended_until": {
@@ -44,6 +46,14 @@
     "suspended_reason": {
       "type": "string",
       "title": "Raz\u00f3n de suspensi\u00f3n"
+    },
+    "approved_by": {
+      "type": "string",
+      "title": "Aprobado por (email)"
+    },
+    "approved_date": {
+      "type": "string",
+      "title": "Fecha de aprobaci\u00f3n"
     },
     "avatar_url": {
       "type": "string",
