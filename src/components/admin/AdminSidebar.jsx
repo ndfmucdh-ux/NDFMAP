@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Users, Shield, BarChart3, Award, MessageSquare, Calendar, FileText, Heart, ChevronLeft, Send, ClipboardList, FileCheck, Flame, Sparkles, ShieldCheck, Wand2, BookOpen } from "lucide-react";
+import { LayoutDashboard, Users, Shield, BarChart3, Award, MessageSquare, Calendar, FileText, Heart, ChevronLeft, Send, ClipboardList, FileCheck, Flame, Sparkles, ShieldCheck, Wand2, BookOpen, Mail, Newspaper } from "lucide-react";
 
 const LINKS = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/admin/centro" },
@@ -13,12 +13,15 @@ const LINKS = [
   { icon: BarChart3, label: "Reportes", href: "/admin/centro?tab=reportes" },
   { icon: Flame, label: "Muro de Fe", href: "/muro-de-fe" },
   { icon: Sparkles, label: "Sermones IA", href: "/sermon-assistant" },
-  { icon: FileText, label: "Análisis", href: "/admin/analisis" },
-  { icon: MessageSquare, label: "Pastoral", href: "/admin/pastoral" },
-  { icon: Calendar, label: "Planificador", href: "/admin/planificador" },
+  { icon: FileText, label: "Análisis", href: "/admin/centro?tab=analisis" },
+  { icon: MessageSquare, label: "Pastoral", href: "/admin/centro?tab=pastoral" },
+  { icon: Calendar, label: "Planificador", href: "/admin/centro?tab=planificador" },
   { icon: ShieldCheck, label: "Solicitudes de Rol", href: "/admin/centro?tab=solicitudes_rol" },
   { icon: Wand2, label: "Reportes IA", href: "/admin/centro?tab=ai_reportes" },
+  { icon: Heart, label: "Cuidado Pastoral", href: "/admin/centro?tab=cuidado_pastoral" },
+  { icon: Mail, label: "Emails Log", href: "/admin/centro?tab=email_logs" },
   { icon: BookOpen, label: "Contenido IA", href: "/admin/centro?tab=ai_contenido" },
+  { icon: Newspaper, label: "Changelog", href: "/changelog" },
 ];
 
 export default function AdminSidebar({ collapsed, onToggle }) {

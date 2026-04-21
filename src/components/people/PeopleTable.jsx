@@ -4,14 +4,16 @@ import { formatDistanceToNow } from "date-fns";
 import { es } from "date-fns/locale";
 
 const ROLE_LABELS = {
-  admin: "Admin", user: "Miembro", pastor: "Pastor", lider: "Líder",
+  master_admin: "Master", admin: "Admin", user: "Miembro", pastor: "Pastor", lider: "Líder",
   worship_leader: "Adoración", av_team: "A/V", production: "Producción",
   floor_manager: "Floor Mgr", mentor: "Mentor", pastoral_care: "Pastoral",
   group_leader: "Líder Grupo", casa_vida_leader: "Líder Casa",
 };
 const ROLE_COLORS = {
-  admin: "bg-red-500/20 text-red-400", pastor: "bg-purple-500/20 text-purple-400",
+  master_admin: "bg-amber-500/20 text-amber-400", admin: "bg-red-500/20 text-red-400", pastor: "bg-purple-500/20 text-purple-400",
   lider: "bg-blue-500/20 text-blue-400", worship_leader: "bg-pink-500/20 text-pink-400",
+  mentor: "bg-indigo-500/20 text-indigo-400", group_leader: "bg-emerald-500/20 text-emerald-400",
+  casa_vida_leader: "bg-teal-500/20 text-teal-400", pastoral_care: "bg-rose-500/20 text-rose-400",
 };
 
 const LEVEL_COLORS = {

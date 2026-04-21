@@ -1,0 +1,41 @@
+{
+  "name": "PlatformUpdate",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "feature",
+        "improvement",
+        "fix",
+        "announcement"
+      ],
+      "default": "feature",
+      "title": "Categor\u00eda"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha (YYYY-MM-DD)"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Imagen"
+    },
+    "version": {
+      "type": "string",
+      "title": "Versi\u00f3n"
+    }
+  },
+  "required": [
+    "title",
+    "date"
+  ]
+}

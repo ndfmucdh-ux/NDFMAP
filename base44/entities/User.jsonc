@@ -44,6 +44,68 @@
     "suspended_reason": {
       "type": "string",
       "title": "Raz\u00f3n de suspensi\u00f3n"
+    },
+    "avatar_url": {
+      "type": "string",
+      "title": "Foto de perfil"
+    },
+    "banner_url": {
+      "type": "string",
+      "title": "Banner de perfil"
+    },
+    "profile_name": {
+      "type": "string",
+      "title": "Nombre de perfil"
+    },
+    "points": {
+      "type": "number",
+      "default": 0,
+      "title": "Puntos de Fe"
+    },
+    "faith_points": {
+      "type": "number",
+      "default": 0,
+      "title": "Faith Points"
+    },
+    "streak": {
+      "type": "number",
+      "default": 0,
+      "title": "Racha (d\u00edas)"
+    },
+    "phone": {
+      "type": "string",
+      "title": "Tel\u00e9fono"
+    },
+    "bible_saved": {
+      "type": "string",
+      "title": "Vers\u00edculos guardados (JSON)"
+    },
+    "tour_completed": {
+      "type": "boolean",
+      "default": false,
+      "title": "Tour completado"
+    },
+    "home_sections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "title": "Orden de secciones del Home"
+    },
+    "pref_notifications": {
+      "type": "boolean",
+      "default": true,
+      "title": "Preferencia: Notificaciones"
+    },
+    "pref_devocional_email": {
+      "type": "boolean",
+      "default": true,
+      "title": "Preferencia: Email devocional"
+    },
+    "pref_event_reminders": {
+      "type": "boolean",
+      "default": true,
+      "title": "Preferencia: Recordatorios eventos"
     }
   },
   "required": []

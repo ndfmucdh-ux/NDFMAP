@@ -15,6 +15,7 @@ export default function Footer() {
     { label: "Calendario", href: "/calendario" },
     { label: "En Vivo", href: "/transmision" },
     { label: "Siembra", href: "/donaciones" },
+    { label: "Novedades", href: "/changelog" },
   ];
 
   return (

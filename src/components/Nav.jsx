@@ -97,6 +97,7 @@ const navLinks = [
 { label: "TAREAS", href: "/tareas", items: null },
 { label: "PERSONAS", href: "/people-crm", items: null },
 { label: "DAR", href: "/donaciones", items: null },
+{ label: "NOVEDADES", href: "/changelog", items: null },
 { label: "CAMPUS", href: "/campus", items: [
   { label: "Hub Multi-Campus", href: "/campus" },
   { label: "Reportes por Campus", href: "/admin/campus-reportes", leaderOnly: true }

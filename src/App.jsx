@@ -96,6 +96,7 @@ import LeadersHub from './pages/LeadersHub';
 import MultiCampus from './pages/MultiCampus';
 import CampusReportes from './pages/CampusReportes';
 import UCDHUniversity from './pages/UCDHUniversity';
+import Changelog from './pages/Changelog';
 
 /* Scroll to top on every route change — fixes pages showing at bottom */
 function ScrollToTop() {
@@ -241,6 +242,7 @@ const AuthenticatedApp = () => {
       <Route path="/campus" element={<MultiCampus />} />
       <Route path="/admin/campus-reportes" element={<CampusReportes />} />
       <Route path="/universidad" element={<UCDHUniversity />} />
+      <Route path="/changelog" element={<Changelog />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
       </div>
