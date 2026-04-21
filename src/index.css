@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600;1,700;1,800&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600;1,700;1,800&family=DM+Sans:wght@300;400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -107,6 +107,10 @@ body { top: 0 !important; }
 
 /* Quick page fade-in to mask reload flash */
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* University ticker animations */
+@keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes tickerScrollReverse { from { transform: translateX(0); } to { transform: translateX(50%); } }
 
 /* Scroll reveal */
 .fade-up {

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Plus, BarChart3, Trash2, Eye, EyeOff, Edit2, X, Save, Users } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import EncuestaResultsPanel from "./EncuestaResultsPanel";
+import AiEncuestaGenerator from "../ai/AiEncuestaGenerator";
 
 const CATEGORIES = ["Mensaje", "Necesidades", "Evento", "General", "Liderazgo"];
 const Q_TYPES = [
@@ -130,6 +131,7 @@ export default function EncuestasAdmin() {
             </div>
 
             <div className="space-y-4">
+              <AiEncuestaGenerator onGenerated={(data) => setForm({ ...form, title: data.title || form.title, description: data.description || form.description, category: data.category || form.category, questions: data.questions?.length ? data.questions.map(q => ({ text: q.text, type: q.type || "opcion_multiple", options: q.options || ["", ""] })) : form.questions })} />
               <input value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} placeholder="Título de la encuesta *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-serif font-bold text-[16px] focus:border-ndfm-gold outline-none" />
               <textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} placeholder="Descripción (opcional)" rows={2} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none resize-none" />
               

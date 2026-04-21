@@ -43,7 +43,8 @@ const navLinks = [
   { label: "Planes de Lectura", href: "/planes-lectura" },
   { label: "Rutas de Aprendizaje", href: "/rutas" },
   { label: "La Biblia Interactiva", href: "/biblia" },
-  { label: "Clases de Discipulado", href: "/clases-discipulado" }]
+  { label: "Clases de Discipulado", href: "/clases-discipulado" },
+  { label: "UCDH University", href: "/universidad" }]
 },
 {
   label: "MINISTERIOS",

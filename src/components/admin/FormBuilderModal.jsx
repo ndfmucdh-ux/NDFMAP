@@ -2,6 +2,7 @@ import { useState } from "react";
 import { X, Save, Plus, Trash2, GripVertical, Upload } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import AiImageGenerator from "../AiImageGenerator";
+import AiFormularioGenerator from "../ai/AiFormularioGenerator";
 
 const CATEGORIES = ["Eventos", "Voluntariado", "Membresía", "Grupos", "Oración", "Mentoría", "Ministerios", "General"];
 const FIELD_TYPES = [
@@ -67,6 +68,7 @@ export default function FormBuilderModal({ initial, onSave, onClose }) {
         </div>
 
         <div className="space-y-4">
+          <AiFormularioGenerator onGenerated={(data) => setForm({ ...form, title: data.title || form.title, description: data.description || form.description, category: data.category || form.category, confirmation_message: data.confirmation_message || form.confirmation_message, fields: data.fields?.length ? data.fields.map(f => ({ label: f.label, type: f.type || "text", required: f.required ?? true, options: f.options || [], placeholder: f.placeholder || "" })) : form.fields })} />
           {/* Basic info */}
           <input value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} placeholder="Título del formulario *"
             className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-serif font-bold text-[16px] focus:border-ndfm-gold outline-none" />

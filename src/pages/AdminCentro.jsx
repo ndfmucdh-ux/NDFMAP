@@ -45,39 +45,29 @@ export default function AdminCentro() {
   const ALLOWED_ROLES_LIST = ['master_admin', 'admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care'];
 
   const loadData = async () => {
-    try {
-      // Fetch users separately first to isolate potential errors
-      let userList = [];
-      try {
-        userList = await base44.entities.User.list("-created_date", 500);
-      } catch (userErr) {
-        console.error("Failed to load users:", userErr);
-      }
-
-      const results = await Promise.allSettled([
-        base44.entities.Asistencia.list("-created_date", 500),
-        base44.entities.PeticionOracion.list("-created_date", 200),
-        base44.entities.TurnoVoluntario.list("-created_date", 200),
-        base44.entities.CasaDeVida.list(),
-        base44.entities.Testimonio.list(),
-        base44.entities.Devocional.list(),
-        base44.entities.UserBadge.list("-created_date", 500),
-      ]);
-      const vals = results.map(r => r.status === 'fulfilled' ? r.value : []);
-      setUsers(userList);
-      setStats({
-        users: userList.length,
-        asistencia: vals[0].length,
-        peticiones: vals[1].length,
-        voluntarios: vals[2].length,
-        casas: vals[3].length,
-        testimonios: vals[4].length,
-        devocionales: vals[5].length,
-        badges: vals[6].length,
-      });
-    } catch(e) {
-      console.error('Error loading admin data:', e);
-    }
+    const results = await Promise.allSettled([
+      base44.entities.User.list("-created_date", 500),
+      base44.entities.Asistencia.list("-created_date", 500),
+      base44.entities.PeticionOracion.list("-created_date", 200),
+      base44.entities.TurnoVoluntario.list("-created_date", 200),
+      base44.entities.CasaDeVida.list(),
+      base44.entities.Testimonio.list(),
+      base44.entities.Devocional.list(),
+      base44.entities.UserBadge.list("-created_date", 500),
+    ]);
+    const vals = results.map(r => r.status === 'fulfilled' ? r.value : []);
+    const userList = vals[0];
+    setUsers(userList);
+    setStats({
+      users: userList.length,
+      asistencia: vals[1].length,
+      peticiones: vals[2].length,
+      voluntarios: vals[3].length,
+      casas: vals[4].length,
+      testimonios: vals[5].length,
+      devocionales: vals[6].length,
+      badges: vals[7].length,
+    });
     setLoading(false);
   };
 
