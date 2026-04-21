@@ -4,9 +4,11 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
-import { Calendar, Plus, ClipboardCheck, Package, Users, ChevronDown, Check, Trash2, Edit2, AlertCircle } from "lucide-react";
+import { Calendar, Plus, ClipboardCheck, Package, Users, ChevronDown, Check, Trash2, Edit2, AlertCircle, Sparkles, Zap } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import AiEventGenerator from "../components/ai/AiEventGenerator";
+import FusionEventCreator from "../components/fusion/FusionEventCreator";
 import EventTaskPanel from "../components/planificador/EventTaskPanel";
 import EventMaterialPanel from "../components/planificador/EventMaterialPanel";
 import EventChecklistPanel from "../components/planificador/EventChecklistPanel";
@@ -19,6 +21,8 @@ export default function PlanificadorEventos({ embedded }) {
   const [selectedEvento, setSelectedEvento] = useState(null);
   const [activeTab, setActiveTab] = useState("tareas");
   const [loading, setLoading] = useState(true);
+  const [showAiGen, setShowAiGen] = useState(false);
+  const [showFusion, setShowFusion] = useState(false);
 
   useEffect(() => {
     loadEventos();
@@ -111,6 +115,16 @@ export default function PlanificadorEventos({ embedded }) {
           questDescription="Revisa las tareas o materiales de un próximo evento"
           xpReward={20}
         />
+        {isAdmin && (
+          <div className="flex gap-3 mt-4">
+            <button onClick={() => setShowAiGen(true)} className="flex items-center gap-2 bg-purple-500/15 border border-purple-500/20 text-purple-300 px-5 py-2.5 rounded-full font-sans text-[12px] font-bold hover:bg-purple-500/25 transition-all">
+              <Sparkles size={14} /> Generar Evento con IA
+            </button>
+            <button onClick={() => setShowFusion(true)} className="flex items-center gap-2 bg-ndfm-gold/15 border border-ndfm-gold/20 text-ndfm-gold px-5 py-2.5 rounded-full font-sans text-[12px] font-bold hover:bg-ndfm-gold/25 transition-all">
+              <Zap size={14} /> Evento Fusión
+            </button>
+          </div>
+        )}
         <div className="grid lg:grid-cols-3 gap-6 mt-6">
           {/* Events List */}
           <div className="space-y-3">
@@ -176,6 +190,8 @@ export default function PlanificadorEventos({ embedded }) {
           </div>
         </div>
       </div>
+      {showAiGen && <AiEventGenerator onEventCreated={loadEventos} onClose={() => setShowAiGen(false)} />}
+      {showFusion && <FusionEventCreator onCreated={loadEventos} onClose={() => setShowFusion(false)} />}
       <Footer />
     </div>
   );

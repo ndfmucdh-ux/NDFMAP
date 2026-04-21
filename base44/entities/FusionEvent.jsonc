@@ -1,0 +1,62 @@
+{
+  "name": "FusionEvent",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha (YYYY-MM-DD)"
+    },
+    "time": {
+      "type": "string",
+      "title": "Hora"
+    },
+    "location": {
+      "type": "string",
+      "title": "Lugar"
+    },
+    "ministries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "title": "Ministerios fusionados"
+    },
+    "xp_multiplier": {
+      "type": "number",
+      "default": 2,
+      "title": "Multiplicador XP"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Imagen"
+    },
+    "capacity": {
+      "type": "number",
+      "default": 200,
+      "title": "Capacidad"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "completed"
+      ],
+      "default": "draft",
+      "title": "Estado"
+    }
+  },
+  "required": [
+    "title",
+    "date",
+    "ministries"
+  ]
+}

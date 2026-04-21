@@ -5,24 +5,18 @@
     "role": {
       "type": "string",
       "enum": [
+        "master_admin",
         "admin",
-        "group_leader",
-        "casa_vida_leader",
-        "mentor",
-        "pastoral_care",
-        "user"
+        "user",
+        "pastor",
+        "lider",
+        "worship_leader",
+        "av_team",
+        "production",
+        "floor_manager"
       ],
-      "default": "user"
-    },
-    "points": {
-      "type": "number",
-      "default": 0,
-      "description": "Puntos de gamificaci\u00f3n del usuario"
-    },
-    "level": {
-      "type": "string",
-      "default": "Nuevo Creyente",
-      "description": "Nivel actual en el sistema de gamificaci\u00f3n"
+      "default": "user",
+      "description": "Role in the church organization"
     }
   },
   "required": []

@@ -1,0 +1,42 @@
+{
+  "name": "DailyBibleQuestion",
+  "type": "object",
+  "properties": {
+    "question": {
+      "type": "string",
+      "title": "Pregunta"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "title": "Opciones"
+    },
+    "correct_index": {
+      "type": "number",
+      "title": "\u00cdndice correcto (0-3)"
+    },
+    "theme": {
+      "type": "string",
+      "title": "Tema"
+    },
+    "verse_ref": {
+      "type": "string",
+      "title": "Vers\u00edculo referencia"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha (YYYY-MM-DD)"
+    },
+    "xp_reward": {
+      "type": "number",
+      "default": 50,
+      "title": "XP Recompensa"
+    }
+  },
+  "required": [
+    "question",
+    "date"
+  ]
+}

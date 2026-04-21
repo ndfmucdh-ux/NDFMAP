@@ -4,10 +4,11 @@ import Footer from "../components/Footer";
 import MobileHeader from "../components/MobileHeader";
 import BackButton from "../components/BackButton";
 import EditableHeader from "../components/EditableHeader";
-import { ClipboardList, CheckCircle, Clock, Lock, Plus } from "lucide-react";
+import { ClipboardList, CheckCircle, Clock, Lock, Plus, Sparkles } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import EncuestaCard from "../components/encuestas/EncuestaCard";
+import AiFormHelper from "../components/ai/AiFormHelper";
 import EncuestaFormModal from "../components/encuestas/EncuestaFormModal";
 import { useNavigate } from "react-router-dom";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
@@ -81,6 +82,11 @@ export default function Encuestas() {
       </div>
 
       <div className="w-full max-w-[800px] mx-auto px-4 md:px-6 pt-8">
+        {isAdmin && (
+          <div className="mb-4">
+            <AiFormHelper context="Encuestas activas de la iglesia. Ayuda a analizar respuestas, sugerir nuevas preguntas y generar reportes." department="Encuestas" buttonLabel="IA: Analizar Encuestas" />
+          </div>
+        )}
         <MinistryDailyQuest
           ministryId="encuestas"
           questTitle="Tu Opinión Cuenta"

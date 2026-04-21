@@ -75,7 +75,7 @@ export default function AdminCentro() {
     else setLoading(false);
   }, [user]);
 
-  const ALLOWED_ROLES = ['admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care'];
+  const ALLOWED_ROLES = ['master_admin', 'admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care'];
   
   if (!user || !ALLOWED_ROLES.includes(user.role)) {
     return (
@@ -92,6 +92,7 @@ export default function AdminCentro() {
 
   // Role-based tab filtering
   const ROLE_TAB_ACCESS = {
+    master_admin: null, // full access to everything
     admin: null, // null = all tabs
     group_leader: ['dashboard', 'mentoria', 'encuestas', 'reportes'],
     casa_vida_leader: ['dashboard', 'mentoria', 'reportes'],

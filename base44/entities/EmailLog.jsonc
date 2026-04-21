@@ -1,0 +1,48 @@
+{
+  "name": "EmailLog",
+  "type": "object",
+  "properties": {
+    "department": {
+      "type": "string",
+      "title": "Departamento"
+    },
+    "sender_email": {
+      "type": "string",
+      "title": "Enviado por"
+    },
+    "sender_name": {
+      "type": "string",
+      "title": "Nombre remitente"
+    },
+    "recipient_emails": {
+      "type": "string",
+      "title": "Destinatarios"
+    },
+    "subject": {
+      "type": "string",
+      "title": "Asunto"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "sent",
+        "failed",
+        "opened"
+      ],
+      "default": "sent",
+      "title": "Estado"
+    },
+    "sent_at": {
+      "type": "string",
+      "title": "Fecha de env\u00edo"
+    },
+    "type": {
+      "type": "string",
+      "title": "Tipo (manual, auto, ai)"
+    }
+  },
+  "required": [
+    "subject",
+    "sender_email"
+  ]
+}

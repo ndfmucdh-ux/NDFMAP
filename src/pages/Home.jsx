@@ -15,6 +15,8 @@ import HomeNavigationTiles from "../components/HomeNavigationTiles";
 import PlanesHighlightTile from "../components/PlanesHighlightTile";
 import HomeEditMode from "../components/HomeEditMode";
 import BattlePassCrown from "../components/BattlePassCrown";
+import DailyBibleQuiz from "../components/gamification/DailyBibleQuiz";
+import FusionEventsBanner from "../components/fusion/FusionEventsBanner";
 import EventsTile from "../components/EventsTile";
 import SermonsTile from "../components/SermonsTile";
 import DevotionalTile from "../components/DevotionalTile";
@@ -64,6 +66,8 @@ function BibleTile() {
 
 const SECTION_MAP = {
   battlepass: BattlePassCrown,
+  fusion_events: FusionEventsBanner,
+  bible_quiz: () => <section className="py-3 lg:py-6 px-4 lg:px-20 max-w-[1200px] mx-auto"><DailyBibleQuiz /></section>,
   slider: HeroSlider,
   bible: BibleTile,
   devotional: DevotionalTile,
@@ -84,7 +88,7 @@ const SECTION_MAP = {
   leader_dashboard: LeaderDashboard,
 };
 
-const DEFAULT_ORDER = ["battlepass","quienes","navtiles","ai_insights","slider","giving","livestream","testimonials","scripture"];
+const DEFAULT_ORDER = ["battlepass","fusion_events","bible_quiz","quienes","navtiles","ai_insights","slider","giving","livestream","testimonials","scripture"];
 
 export default function Home() {
   const { user } = useAuth();

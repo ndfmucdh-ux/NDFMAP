@@ -4,10 +4,11 @@ import Footer from "../components/Footer";
 import MobileHeader from "../components/MobileHeader";
 import BackButton from "../components/BackButton";
 import EditableHeader from "../components/EditableHeader";
-import { FileText, Clock, CheckCircle, Users, Filter, Search, Plus, Sparkles } from "lucide-react";
+import { FileText, Clock, CheckCircle, Users, Filter, Search, Plus } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import FormCard from "../components/forms/FormCard";
+import AiFormHelper from "../components/ai/AiFormHelper";
 import FormFillModal from "../components/forms/FormFillModal";
 import FormSuccessScreen from "../components/forms/FormSuccessScreen";
 import { useNavigate } from "react-router-dom";
@@ -101,6 +102,11 @@ export default function Formularios() {
       </div>
 
       <div className="w-full max-w-[900px] mx-auto px-4 md:px-6 pt-8">
+        {isAdmin && (
+          <div className="mb-4">
+            <AiFormHelper context="Formularios de la iglesia para inscripciones, membresía y voluntariado. Ayuda a optimizar formularios, generar reportes y seguimiento." department="Formularios" buttonLabel="IA: Optimizar Formularios" />
+          </div>
+        )}
         <MinistryDailyQuest
           ministryId="formularios"
           questTitle="Participa Hoy"

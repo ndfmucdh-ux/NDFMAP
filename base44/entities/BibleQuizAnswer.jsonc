@@ -1,0 +1,35 @@
+{
+  "name": "BibleQuizAnswer",
+  "type": "object",
+  "properties": {
+    "question_id": {
+      "type": "string",
+      "title": "ID Pregunta"
+    },
+    "user_email": {
+      "type": "string",
+      "title": "Email usuario"
+    },
+    "selected_index": {
+      "type": "number",
+      "title": "Respuesta seleccionada"
+    },
+    "correct": {
+      "type": "boolean",
+      "title": "Correcta"
+    },
+    "xp_awarded": {
+      "type": "number",
+      "default": 0,
+      "title": "XP otorgado"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha"
+    }
+  },
+  "required": [
+    "question_id",
+    "user_email"
+  ]
+}

@@ -6,23 +6,25 @@ import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import { Baby, LogIn, ClipboardList, Users, UserPlus } from "lucide-react";
+import { Baby, LogIn, ClipboardList, Users, UserPlus, Brain } from "lucide-react";
 import NurseryCheckinGrid from "../components/nursery/NurseryCheckinGrid";
 import NurseryActivityLog from "../components/nursery/NurseryActivityLog";
 import NurseryVolunteers from "../components/nursery/NurseryVolunteers";
 import NurseryRegisterForm from "../components/nursery/NurseryRegisterForm";
+import NurseryAiSummary from "../components/nursery/NurseryAiSummary";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const TABS = [
   { id: "checkin", label: "Check-in", icon: LogIn },
   { id: "activity", label: "Actividad", icon: ClipboardList },
+  { id: "ai_watch", label: "IA Vigilancia", icon: Brain },
   { id: "volunteers", label: "Voluntarios", icon: Users },
   { id: "register", label: "Registrar", icon: UserPlus },
 ];
 
 export default function NurseryDashboard() {
   const { user } = useAuth();
-  const isAdmin = ["admin", "pastor", "lider"].includes(user?.role);
+  const isAdmin = ["master_admin", "admin", "pastor", "lider"].includes(user?.role);
   const [tab, setTab] = useState("checkin");
   const [children, setChildren] = useState([]);
   const [logs, setLogs] = useState([]);
@@ -89,6 +91,7 @@ export default function NurseryDashboard() {
           <>
             {tab === "checkin" && <NurseryCheckinGrid children={children} onRefresh={loadData} user={user} />}
             {tab === "activity" && <NurseryActivityLog children={children} logs={logs} user={user} onRefresh={loadData} />}
+            {tab === "ai_watch" && <NurseryAiSummary children={children} logs={logs} user={user} />}
             {tab === "volunteers" && <NurseryVolunteers volunteers={volunteers} isAdmin={isAdmin} onRefresh={loadData} />}
             {tab === "register" && <NurseryRegisterForm onRefresh={loadData} />}
           </>
