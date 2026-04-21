@@ -1,8 +1,14 @@
 import { useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { Search, User, Mail, Shield, Award, ChevronDown, UserPlus, MoreHorizontal } from "lucide-react";
+import { useAuth } from "@/lib/AuthContext";
+import { Search, User, Mail, Shield, Award, ChevronDown, UserPlus, MoreHorizontal, Ban } from "lucide-react";
+import MasterAdminActions from "./MasterAdminActions";
+
+const MASTER_EMAILS = ["pastords@me.com", "endofchaos77@gmail.com"];
 
 export default function UserManagement({ users, onRefresh }) {
+  const { user: currentUser } = useAuth();
+  const isMaster = currentUser?.role === 'master_admin' || MASTER_EMAILS.includes(currentUser?.email);
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState("all");
   const [sortBy, setSortBy] = useState("created_date");
@@ -52,7 +58,7 @@ export default function UserManagement({ users, onRefresh }) {
           />
         </div>
         <div className="flex gap-2 shrink-0">
-          {["all", "admin", "leader", "user"].map(r => (
+          {["all", "master_admin", "admin", "pastor", "lider", "user"].map(r => (
             <button
               key={r}
               onClick={() => setRoleFilter(r)}
@@ -60,7 +66,7 @@ export default function UserManagement({ users, onRefresh }) {
                 roleFilter === r ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "text-white/50 border-white/10 hover:border-white/30"
               }`}
             >
-              {r === "all" ? "Todos" : r === "admin" ? "Admin" : r === "leader" ? "Líder" : "Miembro"}
+              {r === "all" ? "Todos" : r === "master_admin" ? "Master" : r === "admin" ? "Admin" : r === "pastor" ? "Pastor" : r === "lider" ? "Líder" : "Miembro"}
             </button>
           ))}
         </div>
@@ -110,11 +116,14 @@ export default function UserManagement({ users, onRefresh }) {
               </div>
               <div className="flex items-center gap-3 shrink-0">
                 <span className={`font-sans text-[10px] font-bold uppercase px-2.5 py-1 rounded-full ${
+                  u.role === "master_admin" ? "bg-ndfm-gold/20 text-ndfm-gold" :
                   u.role === "admin" ? "bg-red-500/15 text-red-400" :
-                  u.role === "leader" ? "bg-blue-500/15 text-blue-400" :
+                  ["pastor","lider"].includes(u.role) ? "bg-blue-500/15 text-blue-400" :
                   "bg-white/5 text-white/50"
                 }`}>
-                  {u.role === "admin" ? "Admin" : u.role === "leader" ? "Líder" : "Miembro"}
+                  {u.role || "user"}
+                  {u.status === 'suspended' && <Ban size={10} className="inline ml-1 text-amber-400" />}
+                  {u.status === 'blocked' && <Ban size={10} className="inline ml-1 text-red-400" />}
                 </span>
                 <div className="text-right hidden sm:block">
                   <p className="font-sans text-[11px] text-ndfm-gold font-bold">{u.points || 0} pts</p>
@@ -127,9 +136,9 @@ export default function UserManagement({ users, onRefresh }) {
             {expandedUser === u.id && (
               <div className="px-4 pb-4 pt-0 border-t border-white/5">
                 <div className="flex flex-wrap gap-3 mt-3">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-sans text-[11px] text-white/50">Cambiar rol:</span>
-                    {["user", "leader", "admin"].map(r => (
+                    {["user", "lider", "pastor", "admin"].map(r => (
                       <button
                         key={r}
                         onClick={() => handleRoleChange(u.id, r)}
@@ -138,10 +147,11 @@ export default function UserManagement({ users, onRefresh }) {
                           u.role === r ? "bg-ndfm-gold text-ndfm-dark" : "bg-white/5 text-white/50 hover:bg-white/10"
                         }`}
                       >
-                        {r === "admin" ? "Admin" : r === "leader" ? "Líder" : "Miembro"}
+                        {r}
                       </button>
                     ))}
                   </div>
+                  {isMaster && <MasterAdminActions targetUser={u} currentUser={currentUser} onRefresh={onRefresh} />}
                   <a href={`mailto:${u.email}`} className="font-sans text-[11px] text-ndfm-gold hover:underline flex items-center gap-1">
                     <Mail size={12} /> Contactar
                   </a>

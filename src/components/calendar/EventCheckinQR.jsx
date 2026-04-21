@@ -45,7 +45,7 @@ export default function EventCheckinQR({ event, onClose }) {
         </p>
 
         {/* QR Code */}
-        <div className="bg-white p-5 rounded-2xl inline-block mx-auto mb-5 shadow-lg">
+        <div className="notranslate bg-white p-5 rounded-2xl inline-block mx-auto mb-5 shadow-lg" translate="no">
           <img
             src={qrUrl}
             alt="Check-In QR"

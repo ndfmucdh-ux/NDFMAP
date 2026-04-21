@@ -1,11 +1,13 @@
 import { useNavigate } from "react-router-dom";
-import { BarChart3, FileText, MessageSquare, Calendar, Users, Download, Shield, Zap, UserSearch } from "lucide-react";
+import { BarChart3, FileText, MessageSquare, Calendar, Users, Download, Shield, Zap, UserSearch, Mail, Building2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useState } from "react";
+import AiEmailComposer from "../ai/AiEmailComposer";
 
 export default function AdminQuickActions() {
   const navigate = useNavigate();
   const [exporting, setExporting] = useState(false);
+  const [showEmailComposer, setShowEmailComposer] = useState(false);
 
   const handleExport = async () => {
     setExporting(true);
@@ -32,12 +34,14 @@ export default function AdminQuickActions() {
     { icon: MessageSquare, label: "Pastoral", desc: "Seguimiento espiritual", onClick: () => navigate("/admin/centro?tab=pastoral") },
     { icon: Calendar, label: "Planificador", desc: "Gestión de eventos", onClick: () => navigate("/admin/centro?tab=planificador") },
     { icon: Download, label: "Exportar PDF", desc: exporting ? "Generando..." : "Reporte completo", onClick: handleExport },
+    { icon: Mail, label: "Email IA", desc: "Hermana Elena", onClick: () => setShowEmailComposer(true) },
+    { icon: Building2, label: "Campus", desc: "Multi-sitio", onClick: () => navigate("/campus") },
   ];
 
   return (
     <div>
       <h3 className="font-serif font-bold text-white text-[18px] mb-4">Acciones Rápidas</h3>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
         {actions.map(a => {
           const Icon = a.icon;
           return (
@@ -49,6 +53,7 @@ export default function AdminQuickActions() {
           );
         })}
       </div>
+      {showEmailComposer && <AiEmailComposer onClose={() => setShowEmailComposer(false)} />}
     </div>
   );
 }

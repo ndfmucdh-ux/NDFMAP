@@ -13,10 +13,37 @@
         "worship_leader",
         "av_team",
         "production",
-        "floor_manager"
+        "floor_manager",
+        "group_leader",
+        "casa_vida_leader",
+        "mentor",
+        "pastoral_care"
       ],
       "default": "user",
       "description": "Role in the church organization"
+    },
+    "campus_id": {
+      "type": "string",
+      "title": "Campus ID",
+      "description": "ID del campus al que pertenece el usuario"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "suspended",
+        "blocked"
+      ],
+      "default": "active",
+      "title": "Estado de la cuenta"
+    },
+    "suspended_until": {
+      "type": "string",
+      "title": "Suspendido hasta (fecha)"
+    },
+    "suspended_reason": {
+      "type": "string",
+      "title": "Raz\u00f3n de suspensi\u00f3n"
     }
   },
   "required": []

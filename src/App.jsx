@@ -92,6 +92,7 @@ import ApClaribelMojica from './pages/ApClaribelMojica';
 import AsistenteIA from './pages/AsistenteIA';
 import NurseryDashboard from './pages/NurseryDashboard';
 import LeadersHub from './pages/LeadersHub';
+import MultiCampus from './pages/MultiCampus';
 
 /* Scroll to top on every route change — fixes pages showing at bottom */
 function ScrollToTop() {
@@ -233,6 +234,7 @@ const AuthenticatedApp = () => {
       <Route path="/asistente-ia" element={<AsistenteIA />} />
       <Route path="/guarderia" element={<NurseryDashboard />} />
       <Route path="/leaders-hub" element={<LeadersHub />} />
+      <Route path="/campus" element={<MultiCampus />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
       </div>

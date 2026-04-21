@@ -21,6 +21,10 @@
         "ausente"
       ],
       "default": "presente"
+    },
+    "campus_id": {
+      "type": "string",
+      "title": "Campus ID"
     }
   },
   "required": [

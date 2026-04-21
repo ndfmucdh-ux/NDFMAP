@@ -64,7 +64,7 @@ export default function EventCheckinQR({ user }) {
 
       {/* QR Code */}
       <div className="flex flex-col items-center gap-4">
-        <div className={`p-3 rounded-2xl border-2 transition-all ${alreadyCheckedIn ? 'bg-green-500/10 border-green-500/30' : 'bg-white border-ndfm-gold/30 hover:shadow-gold'}`}>
+        <div className={`notranslate p-3 rounded-2xl border-2 transition-all ${alreadyCheckedIn ? 'bg-green-500/10 border-green-500/30' : 'bg-white border-ndfm-gold/30 hover:shadow-gold'}`} translate="no">
           <img src={qrUrl} alt="QR Check-in" className="w-[130px] h-[130px]" />
         </div>
 

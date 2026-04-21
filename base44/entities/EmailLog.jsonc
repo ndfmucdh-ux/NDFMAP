@@ -39,6 +39,23 @@
     "type": {
       "type": "string",
       "title": "Tipo (manual, auto, ai)"
+    },
+    "campus_id": {
+      "type": "string",
+      "title": "Campus ID"
+    },
+    "template_used": {
+      "type": "string",
+      "title": "Plantilla usada"
+    },
+    "ai_generated": {
+      "type": "boolean",
+      "default": false,
+      "title": "Generado por IA"
+    },
+    "body_preview": {
+      "type": "string",
+      "title": "Preview del contenido"
     }
   },
   "required": [

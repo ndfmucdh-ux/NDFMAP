@@ -38,6 +38,10 @@
       "type": "number",
       "title": "Capacidad M\u00e1xima",
       "default": 100
+    },
+    "campus_id": {
+      "type": "string",
+      "title": "Campus ID"
     }
   },
   "required": [

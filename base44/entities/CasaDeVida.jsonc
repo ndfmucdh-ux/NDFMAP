@@ -1,0 +1,84 @@
+{
+  "name": "CasaDeVida",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Nombre del Grupo"
+    },
+    "leader": {
+      "type": "string",
+      "title": "Nombre del L\u00edder"
+    },
+    "leader_email": {
+      "type": "string",
+      "title": "Email del L\u00edder"
+    },
+    "day": {
+      "type": "string",
+      "title": "D\u00eda de Reuni\u00f3n",
+      "enum": [
+        "Lunes",
+        "Martes",
+        "Mi\u00e9rcoles",
+        "Jueves",
+        "Viernes",
+        "S\u00e1bado",
+        "Domingo"
+      ],
+      "default": "Jueves"
+    },
+    "time": {
+      "type": "string",
+      "title": "Hora",
+      "default": "19:00"
+    },
+    "zone": {
+      "type": "string",
+      "title": "Zona / Ciudad"
+    },
+    "address": {
+      "type": "string",
+      "title": "Direcci\u00f3n"
+    },
+    "lat": {
+      "type": "number"
+    },
+    "lng": {
+      "type": "number"
+    },
+    "members_count": {
+      "type": "number",
+      "default": 0
+    },
+    "category": {
+      "type": "string",
+      "default": "General"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "activa",
+        "pendiente",
+        "inactiva"
+      ],
+      "default": "pendiente"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Imagen"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
+    },
+    "campus_id": {
+      "type": "string",
+      "title": "Campus ID"
+    }
+  },
+  "required": [
+    "name",
+    "leader_email"
+  ]
+}

@@ -58,7 +58,7 @@ export default function QRScanner({ onScan, onClose }) {
           <p className="font-sans text-white/50 text-[12px]">Apunta la cámara al código QR del perfil del usuario</p>
         </div>
         
-        <div id="qr-reader" className="w-full bg-black min-h-[300px] flex items-center justify-center">
+        <div id="qr-reader" className="notranslate w-full bg-black min-h-[300px] flex items-center justify-center" translate="no">
           {!error && <div className="text-white/40 text-sm animate-pulse">Cargando cámara...</div>}
         </div>
         

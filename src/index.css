@@ -89,6 +89,22 @@ body::before {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* ═══ Language Audit: Protect critical elements from Google Translate ═══ */
+/* Elements with class "notranslate" or translate="no" are skipped by Google Translate */
+.notranslate, [translate="no"] {
+  font-feature-settings: normal !important;
+}
+/* Prevent Translate from breaking canvas QR codes, charts, and code blocks */
+canvas, pre, code, .recharts-wrapper, .recharts-surface,
+[data-rfd-draggable-id], [data-rfd-droppable-id] {
+  -webkit-user-modify: read-only;
+}
+/* Hide Google Translate bar overlay */
+.goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame {
+  display: none !important;
+}
+body { top: 0 !important; }
+
 /* Quick page fade-in to mask reload flash */
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 

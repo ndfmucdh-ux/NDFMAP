@@ -1,0 +1,69 @@
+{
+  "name": "Campus",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Nombre del Campus"
+    },
+    "code": {
+      "type": "string",
+      "title": "C\u00f3digo de acceso"
+    },
+    "city": {
+      "type": "string",
+      "title": "Ciudad"
+    },
+    "state": {
+      "type": "string",
+      "title": "Estado/Provincia"
+    },
+    "address": {
+      "type": "string",
+      "title": "Direcci\u00f3n"
+    },
+    "pastor_name": {
+      "type": "string",
+      "title": "Pastor principal"
+    },
+    "pastor_email": {
+      "type": "string",
+      "title": "Email del pastor"
+    },
+    "phone": {
+      "type": "string",
+      "title": "Tel\u00e9fono"
+    },
+    "logo_url": {
+      "type": "string",
+      "title": "Logo URL"
+    },
+    "cover_url": {
+      "type": "string",
+      "title": "Imagen de portada"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "pending"
+      ],
+      "default": "active",
+      "title": "Estado"
+    },
+    "member_count": {
+      "type": "number",
+      "default": 0,
+      "title": "Cantidad de miembros"
+    },
+    "timezone": {
+      "type": "string",
+      "title": "Zona horaria"
+    }
+  },
+  "required": [
+    "name",
+    "city"
+  ]
+}

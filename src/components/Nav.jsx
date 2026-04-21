@@ -94,7 +94,8 @@ const navLinks = [
 { label: "COMPARTIR", href: "/shared-data", items: null },
 { label: "TAREAS", href: "/tareas", items: null },
 { label: "PERSONAS", href: "/people-crm", items: null },
-{ label: "DAR", href: "/donaciones", items: null }];
+{ label: "DAR", href: "/donaciones", items: null },
+{ label: "CAMPUS", href: "/campus", items: null }];
 
 
 export default function Nav() {

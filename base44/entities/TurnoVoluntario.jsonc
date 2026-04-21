@@ -28,6 +28,10 @@
         "completado"
       ],
       "default": "disponible"
+    },
+    "campus_id": {
+      "type": "string",
+      "title": "Campus ID"
     }
   },
   "required": [

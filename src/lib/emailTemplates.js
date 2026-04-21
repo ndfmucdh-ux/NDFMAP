@@ -2,7 +2,7 @@
 const LOGO_URL = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
 const APP_URL = "https://naciondefe.com";
 
-export function buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl, bgImage, footerNote }) {
+export function buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl, bgImage, footerNote, department, senderName, senderEmail }) {
   return `<!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -49,13 +49,19 @@ export function buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl
     </div>
     <p class="fallback">Si el botón no funciona: <a href="${ctaUrl || APP_URL}">${ctaUrl || APP_URL}</a></p>
   </div>
+  ${senderName ? `<div style="background:rgba(255,255,255,0.03);border-top:1px solid rgba(255,255,255,0.06);padding:18px 32px;display:flex;align-items:center;gap:12px">
+    <div style="width:32px;height:32px;border-radius:50%;background:rgba(209,171,92,0.15);display:flex;align-items:center;justify-content:center;color:#D1AB5C;font-size:13px;font-weight:bold">${(senderName || 'N')[0].toUpperCase()}</div>
+    <div><p style="color:rgba(255,255,255,0.8);font-size:12px;font-weight:bold;margin:0">Enviado por ${senderName}</p><p style="color:rgba(255,255,255,0.35);font-size:10px;margin:2px 0 0">${senderEmail || ''} · ${department ? `Depto: ${department}` : 'NDFM'}</p></div>
+  </div>` : ''}
   <div class="footer">
     <img src="${LOGO_URL}" alt="NDFM" class="footer-logo"/>
     <p class="footer-text">⛪ <strong>Nación de Fe Michigan</strong> — Casa Apostólica de Avivamiento UCDH</p>
+    ${department ? `<p class="footer-text" style="margin-top:4px;color:#D1AB5C;font-weight:bold">${department}</p>` : ''}
     ${footerNote ? `<p class="footer-text" style="margin-top:8px;font-style:italic">${footerNote}</p>` : ''}
     <p class="footer-text" style="margin-top:12px">
       <a href="${APP_URL}" class="footer-link">naciondefe.com</a>
     </p>
+    <p class="footer-text" style="margin-top:8px;font-size:9px;color:#555">© ${new Date().getFullYear()} UCDH – Todos los derechos reservados</p>
   </div>
 </div>
 </div>
