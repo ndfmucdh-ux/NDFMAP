@@ -37,7 +37,7 @@ export default function AdminReportes() {
   useEffect(() => {
     if (['admin', 'master_admin'].includes(user?.role)) {
       Promise.all([
-        base44.entities.User.filter({}, "-created_date", 500),
+        base44.entities.User.list(),
         base44.entities.Asistencia.list(),
         base44.entities.PeticionOracion.list(),
         base44.entities.TurnoVoluntario.list(),

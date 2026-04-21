@@ -22,7 +22,7 @@ export default function PeopleCRM() {
   const loadData = async () => {
     setRefreshing(true);
     const [usersRes, engRes] = await Promise.allSettled([
-      base44.entities.User.filter({}, "-created_date", 500),
+      base44.entities.User.list(),
       base44.functions.invoke("computeEngagement", {}),
     ]);
     if (usersRes.status === "fulfilled") setMembers(usersRes.value);
