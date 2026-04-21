@@ -1,102 +1,60 @@
-import { CheckCircle, ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle } from "lucide-react";
 
 export default function UniversityHero() {
   return (
-    <section className="pt-28 lg:pt-36 pb-16 lg:pb-20 px-4 lg:px-6">
-      <div className="max-w-[1280px] mx-auto text-center">
-        <div className="inline-flex items-center gap-2 bg-[#f0ebff] text-[#764DF0] text-[12px] font-bold px-3 py-1 rounded-full mb-6">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#764DF0]" />
-          Inscripciones Abiertas 2026
-        </div>
+    <section className="relative min-h-[100vh] flex items-end overflow-hidden">
+      {/* Background image */}
+      <div className="absolute inset-0">
+        <img
+          src="https://ucdhuniversity.org/images/s56.png"
+          alt=""
+          className="w-full h-full object-cover object-top"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0D0B1A] via-[#0D0B1A]/70 to-[#0D0B1A]/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0B1A]/80 via-transparent to-transparent" />
+      </div>
 
-        <h1 className="text-[clamp(36px,6vw,68px)] font-extrabold text-[#14224A] leading-[1.08] mb-5 max-w-[840px] mx-auto">
-          Formación para la vida y el <span className="text-[#023E87]">ministerio</span>
-        </h1>
+      {/* Animated vertical ribbon lines */}
+      <div className="absolute right-[8%] top-0 bottom-0 w-[3px] bg-gradient-to-b from-transparent via-purple-500/60 to-transparent animate-pulse" />
+      <div className="absolute right-[12%] top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-indigo-400/40 to-transparent animate-pulse" style={{ animationDelay: "0.5s" }} />
+      <div className="absolute right-[16%] top-0 bottom-0 w-[3px] bg-gradient-to-b from-transparent via-purple-600/50 to-transparent animate-pulse" style={{ animationDelay: "1s" }} />
+      <div className="absolute right-[20%] top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-violet-400/30 to-transparent animate-pulse" style={{ animationDelay: "1.5s" }} />
+      <div className="absolute right-[5%] top-0 bottom-0 w-[4px] bg-gradient-to-b from-transparent via-fuchsia-500/40 to-transparent animate-pulse" style={{ animationDelay: "0.3s" }} />
 
-        <p className="text-[17px] text-gray-500 max-w-[540px] mx-auto mb-9 leading-relaxed">
-          Formamos hijos con identidad en Cristo, líderes con carácter y ministros que transforman su ciudad — presencial y online.
-        </p>
+      {/* Content */}
+      <div className="relative z-10 w-full pb-16 lg:pb-24 pt-32 px-6 lg:px-12">
+        <div className="max-w-[1280px] mx-auto">
+          <div className="max-w-[640px]">
+            <p className="text-[10px] font-bold tracking-[4px] uppercase text-purple-400 mb-4">
+              UNIVERSIDAD BÍBLICA
+            </p>
+            <h1 className="text-[clamp(40px,8vw,80px)] font-black text-white leading-[0.95] mb-6 tracking-tight">
+              DIMENSIONES
+            </h1>
+            <p className="text-[16px] lg:text-[18px] text-white/70 leading-relaxed mb-4 max-w-[480px]">
+              Formamos hijos con identidad en Cristo, líderes con carácter y ministros que transforman su ciudad — presencial y online.
+            </p>
+            <p className="text-[13px] text-white/40 mb-8">
+              Grandville, Michigan
+            </p>
 
-        <div className="flex items-center justify-center gap-3 flex-wrap mb-14">
-          <a href="https://ucdhuniversity.org/uch/moodle/login/signup.php" target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#023E87] text-white text-[14px] font-semibold px-6 py-3 rounded-lg hover:bg-[#012d63] hover:-translate-y-0.5 hover:shadow-lg transition-all">
-            Comienza Gratis <ArrowRight size={16} />
-          </a>
-          <a href="https://ucdhuniversity.org/uch/moodle/login/index.php" target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-gray-600 text-[14px] font-semibold px-6 py-3 rounded-lg border border-gray-200 hover:border-[#023E87] hover:bg-[#e8f0fb] transition-all">
-            Ya tengo cuenta
-          </a>
-        </div>
-
-        <div className="flex items-center justify-center gap-7 flex-wrap text-[13px] text-gray-400 mb-14">
-          {["6 cursos activos", "Certificado digital", "100% gratuito"].map((t, i) => (
-            <span key={i} className="flex items-center gap-1.5">
-              <CheckCircle size={14} className="text-green-500" /> {t}
-            </span>
-          ))}
-        </div>
-
-        {/* Dashboard Preview */}
-        <div className="max-w-[1000px] mx-auto rounded-2xl overflow-hidden shadow-xl border border-gray-200 bg-gray-50">
-          <div className="bg-white border-b border-gray-200 px-4 py-2.5 flex items-center gap-3">
-            <div className="flex gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
-              <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
-              <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
+            <div className="flex items-center gap-3 flex-wrap mb-8">
+              <a href="https://ucdhuniversity.org/uch/moodle/login/signup.php" target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-purple-600 text-white text-[13px] font-bold px-7 py-3.5 rounded-xl hover:bg-purple-500 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-purple-500/30 transition-all">
+                Comienza Gratis <ArrowRight size={16} />
+              </a>
+              <a href="https://ucdhuniversity.org/uch/moodle/login/index.php" target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-white/70 text-[13px] font-semibold px-6 py-3.5 rounded-xl border border-white/15 hover:border-purple-500/40 hover:bg-white/5 transition-all">
+                Ya tengo cuenta
+              </a>
             </div>
-            <div className="flex-1 bg-gray-100 rounded-md px-3 py-1 text-[11px] text-gray-400">ucdhuniversity.org/moodle</div>
-          </div>
-          <div className="grid grid-cols-[180px_1fr]">
-            <div className="bg-[#14224A] p-4 hidden md:block">
-              <div className="flex items-center gap-2 text-white text-[13px] font-bold border-b border-white/10 pb-3 mb-3">
-                <span className="text-[#764DF0] text-[16px]">✦</span> UCDHU
-              </div>
-              {["Dashboard", "Mis Cursos", "Calendario", "Calificaciones", "Certificados", "Comunidad"].map((item, i) => (
-                <div key={i} className={`text-[11px] px-2 py-2 rounded-md flex items-center gap-2 mb-0.5 ${i === 0 ? "bg-white/10 text-white border-l-2 border-[#764DF0]" : "text-white/50"}`}>
-                  {item}
-                </div>
+
+            <div className="flex items-center gap-6 flex-wrap text-[12px] text-white/40">
+              {["6 cursos activos", "Certificado digital", "100% gratuito"].map((t, i) => (
+                <span key={i} className="flex items-center gap-1.5">
+                  <CheckCircle size={13} className="text-purple-400" /> {t}
+                </span>
               ))}
-            </div>
-            <div className="bg-gray-50 p-4 md:p-5">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <div className="text-[14px] font-bold text-[#14224A]">Dashboard</div>
-                  <div className="text-[11px] text-gray-400">Bienvenido, Estudiante</div>
-                </div>
-              </div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 mb-4">
-                {[
-                  { val: "6", label: "Cursos", color: "text-[#023E87]" },
-                  { val: "92", label: "Estudiantes", color: "text-green-600" },
-                  { val: "44", label: "Lecciones", color: "text-[#764DF0]" },
-                  { val: "100%", label: "Gratis", color: "text-amber-600" },
-                ].map((s, i) => (
-                  <div key={i} className="bg-white border border-gray-200 rounded-lg p-3">
-                    <div className={`text-[20px] font-extrabold ${s.color}`}>{s.val}</div>
-                    <div className="text-[10px] text-gray-400 mt-0.5">{s.label}</div>
-                  </div>
-                ))}
-              </div>
-              <div className="grid md:grid-cols-2 gap-2.5">
-                <div className="bg-white border border-gray-200 rounded-lg p-3">
-                  <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">Cursos Recientes</div>
-                  {["Escuela del Reino", "Escuela de Ministerios", "Panorama Bíblico"].map((c, i) => (
-                    <div key={i} className="flex items-center gap-2 py-1.5 border-b border-gray-50 last:border-0 text-[11px] text-gray-600">
-                      <span className={`w-1.5 h-1.5 rounded-full ${["bg-[#023E87]", "bg-green-500", "bg-amber-500"][i]}`} />
-                      {c}
-                    </div>
-                  ))}
-                </div>
-                <div className="bg-white border border-gray-200 rounded-lg p-3">
-                  <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">Próximas Sesiones</div>
-                  {["Mar · Escuela del Reino · 7PM", "Jue · Ministerios · 7PM", "Sáb · Lo Primero · 10AM"].map((s, i) => (
-                    <div key={i} className="flex items-center gap-2 py-1.5 border-b border-gray-50 last:border-0 text-[11px] text-gray-600">
-                      <span className={`w-1.5 h-1.5 rounded-full ${["bg-[#764DF0]", "bg-cyan-500", "bg-red-400"][i]}`} />
-                      {s}
-                    </div>
-                  ))}
-                </div>
-              </div>
             </div>
           </div>
         </div>

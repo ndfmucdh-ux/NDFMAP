@@ -19,24 +19,24 @@ export default function UniversityFAQ() {
   const FaqItem = ({ faq, idx }) => {
     const isOpen = openIdx === idx;
     return (
-      <div className="border-b border-gray-200">
+      <div className="border-b border-white/8">
         <button onClick={() => setOpenIdx(isOpen ? null : idx)} className="w-full flex items-center justify-between py-5 text-left group">
-          <span className={`text-[15px] font-semibold transition-colors ${isOpen ? "text-[#023E87]" : "text-[#14224A] group-hover:text-[#023E87]"}`}>{faq.q}</span>
-          <Plus size={18} className={`text-[#023E87] shrink-0 ml-3 transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`} />
+          <span className={`text-[14px] font-semibold transition-colors ${isOpen ? "text-purple-400" : "text-white/70 group-hover:text-purple-300"}`}>{faq.q}</span>
+          <Plus size={18} className={`text-purple-400 shrink-0 ml-3 transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`} />
         </button>
         <div className={`overflow-hidden transition-all duration-300 ${isOpen ? "max-h-[200px] pb-5" : "max-h-0"}`}>
-          <p className="text-[14px] text-gray-500 leading-relaxed">{faq.a}</p>
+          <p className="text-[14px] text-white/40 leading-relaxed">{faq.a}</p>
         </div>
       </div>
     );
   };
 
   return (
-    <section className="py-20 lg:py-24 px-4 lg:px-6 bg-gray-50">
+    <section className="py-20 lg:py-28 px-6 lg:px-12 bg-[#0A0818]">
       <div className="max-w-[1280px] mx-auto">
         <div className="text-center mb-14">
-          <span className="text-[11px] font-bold tracking-[2px] uppercase text-[#023E87] mb-3 block">FAQ</span>
-          <h2 className="text-[clamp(26px,4vw,44px)] font-extrabold text-[#14224A] leading-tight">Preguntas Frecuentes</h2>
+          <span className="text-[10px] font-bold tracking-[3px] uppercase text-purple-400 mb-3 block">FAQ</span>
+          <h2 className="text-[clamp(26px,4vw,44px)] font-black text-white leading-tight">Preguntas Frecuentes</h2>
         </div>
         <div className="grid lg:grid-cols-2 gap-x-16 max-w-[960px] mx-auto">
           <div>{col1.map((faq, i) => <FaqItem key={i} faq={faq} idx={i} />)}</div>

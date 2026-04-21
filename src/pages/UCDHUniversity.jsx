@@ -14,7 +14,7 @@ import UniversityFooter from "../components/university/UniversityFooter";
 
 export default function UCDHUniversity() {
   return (
-    <div className="bg-white min-h-screen overflow-x-hidden" style={{ fontFamily: "'Inter', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif" }}>
+    <div className="bg-[#0D0B1A] min-h-screen overflow-x-hidden" style={{ fontFamily: "'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" }}>
       <UniversityNav />
       <div id="uni-hero"><UniversityHero /></div>
       <UniversityTrustBar />

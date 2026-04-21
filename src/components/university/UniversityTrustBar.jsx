@@ -1,24 +1,20 @@
-import { Shield, BookOpen, Users, Award } from "lucide-react";
-
-const ITEMS = [
-  { icon: Shield, label: "Red Apostólica UCDH" },
-  { icon: BookOpen, label: "6 Cursos Activos" },
-  { icon: Users, label: "92+ Estudiantes" },
-  { icon: Award, label: "Certificación Digital" },
-];
-
 export default function UniversityTrustBar() {
+  const ITEMS = [
+    "Casas de Vida", "Servicio", "Familia", "Adoración", "Identidad en Cristo",
+    "Llamado y Propósito", "Casas de Vida", "Servicio", "Familia", "Adoración",
+    "Identidad en Cristo", "Llamado y Propósito",
+  ];
+
   return (
-    <div className="bg-gray-50 border-y border-gray-100 py-4 px-4">
-      <div className="max-w-[1280px] mx-auto flex items-center justify-center gap-10 flex-wrap">
-        {ITEMS.map((item, i) => {
-          const Icon = item.icon;
-          return (
-            <span key={i} className="flex items-center gap-2 text-[13px] font-semibold text-gray-500">
-              <Icon size={15} className="text-[#023E87]" /> {item.label}
-            </span>
-          );
-        })}
+    <div className="relative overflow-hidden bg-[#0D0B1A] border-y border-purple-500/10 py-3">
+      {/* Scrolling ticker */}
+      <div className="flex gap-8 whitespace-nowrap" style={{ animation: "tickerScroll 30s linear infinite" }}>
+        {[...ITEMS, ...ITEMS].map((item, i) => (
+          <span key={i} className="flex items-center gap-3 text-[12px] font-bold uppercase tracking-[2px] text-purple-400/70 shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
+            {item}
+          </span>
+        ))}
       </div>
     </div>
   );

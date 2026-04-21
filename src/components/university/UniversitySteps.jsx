@@ -7,24 +7,24 @@ const STEPS = [
 
 export default function UniversitySteps() {
   return (
-    <section className="py-20 lg:py-24 px-4 lg:px-6">
+    <section className="py-20 lg:py-28 px-6 lg:px-12">
       <div className="max-w-[1280px] mx-auto">
         <div className="text-center mb-14">
-          <span className="text-[11px] font-bold tracking-[2px] uppercase text-[#023E87] mb-3 block">Cómo Funciona</span>
-          <h2 className="text-[clamp(26px,4vw,44px)] font-extrabold text-[#14224A] leading-tight">Comienza en 4 pasos</h2>
+          <span className="text-[10px] font-bold tracking-[3px] uppercase text-purple-400 mb-3 block">Cómo Funciona</span>
+          <h2 className="text-[clamp(26px,4vw,44px)] font-black text-white leading-tight">Comienza en 4 pasos</h2>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
           {/* Connector line */}
-          <div className="hidden lg:block absolute top-7 left-[60px] right-[60px] h-0.5 bg-gradient-to-r from-[#e8f0fb] via-[#f0ebff] to-[#e8f0fb]" />
+          <div className="hidden lg:block absolute top-7 left-[60px] right-[60px] h-0.5 bg-gradient-to-r from-purple-500/20 via-purple-500/40 to-purple-500/20" />
           
           {STEPS.map((step, i) => (
             <div key={i} className="text-center relative">
-              <div className="w-14 h-14 rounded-full bg-white border-2 border-[#023E87] flex items-center justify-center text-[20px] font-extrabold text-[#023E87] mx-auto mb-4 relative z-10">
+              <div className="w-14 h-14 rounded-full bg-purple-600/20 border-2 border-purple-500/40 flex items-center justify-center text-[20px] font-extrabold text-purple-300 mx-auto mb-4 relative z-10">
                 {step.num}
               </div>
-              <h4 className="text-[15px] font-bold text-[#14224A] mb-2">{step.title}</h4>
-              <p className="text-[13px] text-gray-500 leading-relaxed">{step.desc}</p>
+              <h4 className="text-[15px] font-bold text-white mb-2">{step.title}</h4>
+              <p className="text-[13px] text-white/40 leading-relaxed">{step.desc}</p>
             </div>
           ))}
         </div>
