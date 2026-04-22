@@ -1,4 +1,18 @@
-// Shared email template builder for NDFM
+// ═══════════════════════════════════════════════════════════════════
+// NDFM Global Email Template — Standard for ALL emails across the app
+// ═══════════════════════════════════════════════════════════════════
+// Features:
+// - Black elegant background (#0F0D0B / #171411)
+// - Church logo in hero + footer
+// - Sender name & department details
+// - "Auto-generated" footer stamp
+// - Gold accent (#D1AB5C) branding throughout
+// - Responsive design
+//
+// Usage: buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl,
+//        bgImage, footerNote, department, senderName, senderEmail })
+// ═══════════════════════════════════════════════════════════════════
+
 const LOGO_URL = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
 const APP_URL = "https://naciondefe.com";
 
@@ -21,6 +35,7 @@ export function buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl
   .scripture-text{color:rgba(255,255,255,0.75);font-size:16px;font-style:italic;margin:0;line-height:1.7}
   .scripture-ref{color:#D1AB5C;font-size:11px;font-weight:bold;margin-top:10px;letter-spacing:1.5px;display:block;font-family:'DM Sans',Helvetica,Arial,sans-serif}
   .body-text{color:rgba(255,255,255,0.7);font-size:16px;line-height:1.85;margin-bottom:24px}
+  .info-box{background:rgba(209,171,92,0.06);border-left:4px solid #D1AB5C;border-radius:0 16px 16px 0;padding:20px 24px;margin-bottom:24px}
   .cta-wrap{text-align:center;padding:8px 0 16px}
   .cta-btn{display:inline-block;background:linear-gradient(135deg,#D1AB5C,#F5E0AD);color:#171411;text-decoration:none;padding:18px 48px;border-radius:50px;font-weight:900;font-size:15px;font-family:'DM Sans',Helvetica,Arial,sans-serif;letter-spacing:0.5px;box-shadow:0 8px 32px rgba(209,171,92,0.4)}
   .divider{height:1px;background:rgba(209,171,92,0.12);margin:32px 0}
@@ -44,14 +59,17 @@ export function buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl
   </div>
   <div class="body-section">
     ${bodyHtml}
-    <div class="cta-wrap">
-      <a href="${ctaUrl || APP_URL}" class="cta-btn">${ctaText || "Abrir la App →"}</a>
+    ${ctaText ? `<div class="cta-wrap">
+      <a href="${ctaUrl || APP_URL}" class="cta-btn">${ctaText}</a>
     </div>
-    <p class="fallback">Si el botón no funciona: <a href="${ctaUrl || APP_URL}">${ctaUrl || APP_URL}</a></p>
+    <p class="fallback">Si el botón no funciona: <a href="${ctaUrl || APP_URL}">${ctaUrl || APP_URL}</a></p>` : ''}
   </div>
   ${senderName ? `<div style="background:rgba(255,255,255,0.03);border-top:1px solid rgba(255,255,255,0.06);padding:18px 32px;display:flex;align-items:center;gap:12px">
     <div style="width:32px;height:32px;border-radius:50%;background:rgba(209,171,92,0.15);display:flex;align-items:center;justify-content:center;color:#D1AB5C;font-size:13px;font-weight:bold">${(senderName || 'N')[0].toUpperCase()}</div>
-    <div><p style="color:rgba(255,255,255,0.8);font-size:12px;font-weight:bold;margin:0">Enviado por ${senderName}</p><p style="color:rgba(255,255,255,0.35);font-size:10px;margin:2px 0 0">${senderEmail || ''} · ${department ? `Depto: ${department}` : 'NDFM'}</p></div>
+    <div>
+      <p style="color:rgba(255,255,255,0.8);font-size:12px;font-weight:bold;margin:0">Enviado por ${senderName}</p>
+      <p style="color:rgba(255,255,255,0.35);font-size:10px;margin:2px 0 0">${senderEmail || ''} · ${department ? `Depto: ${department}` : 'NDFM'}</p>
+    </div>
   </div>` : ''}
   <div class="footer">
     <img src="${LOGO_URL}" alt="NDFM" class="footer-logo"/>
@@ -61,7 +79,7 @@ export function buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl
     <p class="footer-text" style="margin-top:12px">
       <a href="${APP_URL}" class="footer-link">naciondefe.com</a>
     </p>
-    <p class="footer-text" style="margin-top:8px;font-size:9px;color:#555">© ${new Date().getFullYear()} UCDH – Todos los derechos reservados</p>
+    <p class="footer-text" style="margin-top:8px;font-size:9px;color:#555">Este email fue generado automáticamente · © ${new Date().getFullYear()} UCDH – Todos los derechos reservados</p>
   </div>
 </div>
 </div>
