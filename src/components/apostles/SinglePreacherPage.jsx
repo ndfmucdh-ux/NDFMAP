@@ -22,6 +22,7 @@ export default function SinglePreacherPage({
   subtitle,
   speakerMatchNames,
   accentColor = "ndfm-gold",
+  children,
 }) {
   const { user } = useAuth();
   const isAdmin = ["admin", "super_admin", "master_admin"].includes(user?.role);
@@ -161,6 +162,9 @@ export default function SinglePreacherPage({
           xpReward={20}
         />
       </div>
+
+      {/* ═══ EXTRA SECTIONS (children) ═══ */}
+      {children}
 
       {/* ═══ SERMONS ═══ */}
       <section className="py-16 px-4 md:px-6">

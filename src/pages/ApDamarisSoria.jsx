@@ -1,4 +1,5 @@
 import SinglePreacherPage from "../components/apostles/SinglePreacherPage";
+import EncuentroSection from "../components/EncuentroSection";
 
 export default function ApDamarisSoria() {
   return (
@@ -11,6 +12,8 @@ export default function ApDamarisSoria() {
       subtitle="Cofundadora de la Red Apostólica UCDH · Madre Espiritual de Nación de Fe Michigan Campus"
       speakerMatchNames={["Damaris Soria", "Ap. Damaris", "Apóstol Damaris"]}
       accentColor="teal"
-    />
+    >
+      <EncuentroSection />
+    </SinglePreacherPage>
   );
 }
