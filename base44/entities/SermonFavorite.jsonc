@@ -1,0 +1,22 @@
+{
+  "name": "SermonFavorite",
+  "type": "object",
+  "properties": {
+    "sermon_id": {
+      "type": "string",
+      "title": "Sermon ID"
+    },
+    "user_email": {
+      "type": "string",
+      "title": "Email del usuario"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notas personales"
+    }
+  },
+  "required": [
+    "sermon_id",
+    "user_email"
+  ]
+}

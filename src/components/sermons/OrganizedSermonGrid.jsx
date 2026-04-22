@@ -6,6 +6,7 @@ import PodcastLinks from "../sermon/PodcastLinks";
 import SermonPdfSummaryCard from "../sermon/SermonPdfSummaryCard";
 import ContentActionBar from "../shared/ContentActionBar";
 import SermonListenButton from "../audio/SermonListenButton";
+import SermonFavoriteButton from "../sermon/SermonFavoriteButton";
 
 const FALLBACK_THUMBNAILS = [
   "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80",
@@ -74,6 +75,9 @@ function SermonCard({ s, idx, isAdmin, onUpdated, compact, onNavigate }) {
             <div className="w-12 h-12 rounded-full bg-ndfm-gold/90 flex items-center justify-center shadow-gold">
               <Play size={18} className="text-ndfm-dark ml-0.5" />
             </div>
+          </div>
+          <div className="absolute top-2 right-2 z-10">
+            <SermonFavoriteButton sermonId={s.id} />
           </div>
           {s.featured && (
             <span className="absolute top-2 left-2 bg-ndfm-gold/90 text-ndfm-dark font-sans text-[8px] font-black px-2 py-0.5 rounded-full flex items-center gap-1">

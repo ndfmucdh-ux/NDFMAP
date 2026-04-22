@@ -9,6 +9,8 @@ import PodcastLinks from "../components/sermon/PodcastLinks";
 import ContentActionBar from "../components/shared/ContentActionBar";
 import SermonListenButton from "../components/audio/SermonListenButton";
 import NewsletterSignup from "../components/newsletter/NewsletterSignup";
+import SermonQuiz from "../components/sermon/SermonQuiz";
+import SermonFavoriteButton from "../components/sermon/SermonFavoriteButton";
 
 function getYouTubeId(url) {
   if (!url) return null;
@@ -80,6 +82,7 @@ export default function SermonDetail() {
 
             {/* Meta */}
             <div className="flex flex-wrap items-center gap-3 mb-6">
+              <SermonFavoriteButton sermonId={sermon.id} variant="pill" />
               {sermon.speaker && (
                 <span className="flex items-center gap-1.5 font-sans text-[12px] text-ndfm-gold font-semibold">
                   <User size={12} /> {sermon.speaker}
@@ -189,6 +192,13 @@ export default function SermonDetail() {
               </div>
               <ExternalLink size={14} className="text-amber-400/40 ml-auto" />
             </a>
+          )}
+
+          {/* Quiz */}
+          {sermon.ai_summary && (
+            <div className="mb-8">
+              <SermonQuiz sermon={sermon} />
+            </div>
           )}
 
           {/* Newsletter */}

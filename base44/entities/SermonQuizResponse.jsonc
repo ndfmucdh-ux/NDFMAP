@@ -1,0 +1,32 @@
+{
+  "name": "SermonQuizResponse",
+  "type": "object",
+  "properties": {
+    "sermon_id": {
+      "type": "string",
+      "title": "Sermon ID"
+    },
+    "user_email": {
+      "type": "string",
+      "title": "Email del usuario"
+    },
+    "score": {
+      "type": "number",
+      "title": "Puntuaci\u00f3n (0-100)"
+    },
+    "answers": {
+      "type": "string",
+      "title": "Respuestas JSON"
+    },
+    "passed": {
+      "type": "boolean",
+      "default": false,
+      "title": "Aprobado"
+    }
+  },
+  "required": [
+    "sermon_id",
+    "user_email",
+    "score"
+  ]
+}
