@@ -9,6 +9,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import SummaryShareModal from "./SummaryShareModal";
 import SummaryActionPoints from "./SummaryActionPoints";
+import SermonListenButton from "../audio/SermonListenButton";
 
 export default function SermonPdfSummaryCard({ sermon, isAdmin, onUpdated }) {
   const { user } = useAuth();
@@ -289,16 +290,7 @@ Genera un resumen devocional COMPLETO con este formato HTML:
             <div className="px-5 pb-6">
               {/* Toolbar */}
               <div className="flex items-center gap-2 flex-wrap mb-5">
-                <div className="flex items-center gap-2 bg-ndfm-gold/10 border border-ndfm-gold/20 p-1.5 px-3 rounded-full">
-                  <button onClick={toggleTTS} className="w-7 h-7 rounded-full bg-ndfm-gold text-white flex items-center justify-center hover:scale-105 transition-transform shadow-md">
-                    {isPlaying ? <Pause size={11} className="fill-current" /> : <Play size={11} className="fill-current ml-0.5" />}
-                  </button>
-                  <span className="font-sans font-bold text-[9px] text-ndfm-gold uppercase tracking-wider">Audio</span>
-                  <div className="w-px h-3.5 bg-ndfm-gold/30" />
-                  <button onClick={changeRate} className="text-ndfm-gold font-sans font-bold text-[10px] flex items-center gap-0.5">
-                    <FastForward size={11} /> {playbackRate}x
-                  </button>
-                </div>
+                <SermonListenButton sermon={sermon} />
 
                 <motion.button
                   whileTap={{ scale: 0.9 }}

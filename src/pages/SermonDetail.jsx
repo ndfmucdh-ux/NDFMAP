@@ -7,6 +7,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import PodcastLinks from "../components/sermon/PodcastLinks";
 import ContentActionBar from "../components/shared/ContentActionBar";
+import SermonListenButton from "../components/audio/SermonListenButton";
 
 function getYouTubeId(url) {
   if (!url) return null;
@@ -160,9 +161,12 @@ export default function SermonDetail() {
           {sermon.ai_summary && (
             <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="mb-8">
               <div className="bg-ndfm-surface border border-ndfm-gold/15 rounded-2xl p-6 sm:p-8">
-                <div className="flex items-center gap-2 mb-5">
-                  <div className="w-1.5 h-6 bg-ndfm-gold rounded-full" />
-                  <h2 className="font-serif font-bold text-white text-[20px]">Resumen del Sermón</h2>
+                <div className="flex items-center justify-between gap-2 mb-5">
+                  <div className="flex items-center gap-2">
+                    <div className="w-1.5 h-6 bg-ndfm-gold rounded-full" />
+                    <h2 className="font-serif font-bold text-white text-[20px]">Resumen del Sermón</h2>
+                  </div>
+                  <SermonListenButton sermon={sermon} />
                 </div>
                 <div
                   className="devocional-clase-content"

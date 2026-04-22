@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
-import { Search, User, Mail, Shield, Award, ChevronDown, UserPlus, MoreHorizontal, Ban } from "lucide-react";
+import { Search, User, Mail, Shield, Award, ChevronDown, UserPlus, MoreHorizontal, Ban, CheckCircle2, Clock } from "lucide-react";
 import MasterAdminActions from "./MasterAdminActions";
 import { SUPER_ADMIN_EMAILS, getEffectiveRole } from "@/lib/roles";
 
@@ -10,6 +10,7 @@ export default function UserManagement({ users, onRefresh }) {
   const isSuperAdmin = ['super_admin', 'master_admin'].includes(currentUser?.role) || SUPER_ADMIN_EMAILS.includes(currentUser?.email);
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("all");
   const [sortBy, setSortBy] = useState("created_date");
   const [expandedUser, setExpandedUser] = useState(null);
   const [inviteEmail, setInviteEmail] = useState("");
@@ -20,9 +21,12 @@ export default function UserManagement({ users, onRefresh }) {
   const normalizedUsers = users.map(u => SUPER_ADMIN_EMAILS.includes(u.email) && u.role !== 'super_admin' 
     ? { ...u, role: 'super_admin' } : u);
 
+  const pendingCount = normalizedUsers.filter(u => u.status === 'pending_approval').length;
+
   const filtered = normalizedUsers
     .filter(u => {
       if (roleFilter !== "all" && u.role !== roleFilter) return false;
+      if (statusFilter !== "all" && (u.status || 'active') !== statusFilter) return false;
       if (search) {
         const q = search.toLowerCase();
         return u.full_name?.toLowerCase().includes(q) || u.email?.toLowerCase().includes(q);
@@ -36,6 +40,20 @@ export default function UserManagement({ users, onRefresh }) {
 
   const handleRoleChange = async (userId, newRole) => {
     await base44.entities.User.update(userId, { role: newRole });
+    onRefresh();
+  };
+
+  const handleApproveUser = async (userId) => {
+    await base44.entities.User.update(userId, {
+      status: 'active',
+      approved_by: currentUser?.email,
+      approved_date: new Date().toISOString(),
+    });
+    onRefresh();
+  };
+
+  const handleRejectUser = async (userId) => {
+    await base44.entities.User.update(userId, { status: 'blocked', suspended_reason: 'Registro rechazado' });
     onRefresh();
   };
 
@@ -78,6 +96,26 @@ export default function UserManagement({ users, onRefresh }) {
         </button>
       </div>
 
+      {/* Status filter bar */}
+      <div className="flex gap-2 mb-4 overflow-x-auto pb-1">
+        {[
+          { key: "all", label: "Todos", icon: null },
+          { key: "pending_approval", label: `Pendientes (${pendingCount})`, icon: Clock, color: pendingCount > 0 ? "text-amber-400 border-amber-500/30 bg-amber-500/10" : "" },
+          { key: "active", label: "Activos", icon: CheckCircle2 },
+          { key: "suspended", label: "Suspendidos", icon: Ban },
+          { key: "blocked", label: "Bloqueados", icon: Ban },
+        ].map(s => (
+          <button key={s.key} onClick={() => setStatusFilter(s.key)}
+            className={`flex items-center gap-1.5 font-sans text-[11px] font-bold px-3.5 py-2 rounded-full border transition-all shrink-0 ${
+              statusFilter === s.key
+                ? (s.color || "bg-ndfm-gold text-ndfm-dark border-ndfm-gold")
+                : "text-white/50 border-white/10 hover:border-white/30"
+            }`}>
+            {s.icon && <s.icon size={12} />} {s.label}
+          </button>
+        ))}
+      </div>
+
       {/* Invite form */}
       {showInvite && (
         <div className="bg-ndfm-gold/10 border border-ndfm-gold/30 rounded-2xl p-5 mb-6 flex flex-col sm:flex-row gap-3 items-end">
@@ -118,14 +156,27 @@ export default function UserManagement({ users, onRefresh }) {
                 <p className="font-sans text-[11px] text-white/40 truncate">{u.email}</p>
               </div>
               <div className="flex items-center gap-3 shrink-0">
+                {u.status === 'pending_approval' && (
+                  <div className="flex gap-1.5">
+                    <button onClick={(e) => { e.stopPropagation(); handleApproveUser(u.id); }}
+                      className="flex items-center gap-1 bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-sans text-[10px] font-bold px-3 py-1 rounded-full hover:bg-emerald-500/25 transition-colors">
+                      <CheckCircle2 size={10} /> Aprobar
+                    </button>
+                    <button onClick={(e) => { e.stopPropagation(); handleRejectUser(u.id); }}
+                      className="flex items-center gap-1 bg-red-500/10 border border-red-500/20 text-red-400 font-sans text-[10px] font-bold px-3 py-1 rounded-full hover:bg-red-500/20 transition-colors">
+                      <Ban size={10} /> Rechazar
+                    </button>
+                  </div>
+                )}
                 <span className={`font-sans text-[10px] font-bold uppercase px-2.5 py-1 rounded-full ${
+                  u.status === 'pending_approval' ? "bg-amber-500/15 text-amber-400" :
                   u.role === "super_admin" ? "bg-purple-500/20 text-purple-400" :
                   u.role === "master_admin" ? "bg-ndfm-gold/20 text-ndfm-gold" :
                   u.role === "admin" ? "bg-red-500/15 text-red-400" :
                   ["pastor","lider"].includes(u.role) ? "bg-blue-500/15 text-blue-400" :
                   "bg-white/5 text-white/50"
                 }`}>
-                  {u.role || "user"}
+                  {u.status === 'pending_approval' ? 'pendiente' : u.role || "user"}
                   {u.status === 'suspended' && <Ban size={10} className="inline ml-1 text-amber-400" />}
                   {u.status === 'blocked' && <Ban size={10} className="inline ml-1 text-red-400" />}
                 </span>

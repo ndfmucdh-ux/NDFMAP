@@ -30,9 +30,14 @@ export default function MasterAdminActions({ targetUser, currentUser, onRefresh 
         updates.suspended_reason = reason || 'Bloqueado por administración';
         break;
       case 'activate':
+      case 'approve':
         updates.status = 'active';
         updates.suspended_until = '';
         updates.suspended_reason = '';
+        if (action === 'approve') {
+          updates.approved_by = currentUser?.email;
+          updates.approved_date = new Date().toISOString();
+        }
         break;
       case 'revoke_role':
         updates.role = 'user';

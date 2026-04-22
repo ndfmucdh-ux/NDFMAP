@@ -5,6 +5,7 @@ import { Play, Clock, Star, Calendar, ChevronDown, ChevronRight, BookOpen, Flame
 import PodcastLinks from "../sermon/PodcastLinks";
 import SermonPdfSummaryCard from "../sermon/SermonPdfSummaryCard";
 import ContentActionBar from "../shared/ContentActionBar";
+import SermonListenButton from "../audio/SermonListenButton";
 
 const FALLBACK_THUMBNAILS = [
   "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80",
@@ -96,6 +97,11 @@ function SermonCard({ s, idx, isAdmin, onUpdated, compact, onNavigate }) {
           {!compact && <p className="font-sans text-ndfm-gold text-[11px] font-semibold mb-1">{s.speaker}</p>}
           <p className="font-sans text-white/30 text-[10px]">{s.date}</p>
           <PodcastLinks applePodcastUrl={s.apple_podcast_url} spotifyUrl={s.spotify_url} className="mt-2" />
+          {s.ai_summary && (
+            <div className="mt-2">
+              <SermonListenButton sermon={s} />
+            </div>
+          )}
           <div className="mt-3 pt-3 border-t border-white/5">
             <ContentActionBar
               title={s.title}

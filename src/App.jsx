@@ -6,6 +6,9 @@ import { useState, useEffect, useCallback } from 'react';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { TenantProvider } from '@/context/TenantContext';
+import { AudioPlayerProvider } from '@/context/AudioPlayerContext';
+import PersistentAudioBar from '@/components/audio/PersistentAudioBar';
+import PendingApprovalScreen from '@/components/approval/PendingApprovalScreen';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 // Add page imports here
 import Home from './pages/Home';
@@ -114,7 +117,7 @@ function ScrollToTop() {
 }
 
 const AuthenticatedApp = () => {
-  const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
+  const { user, isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
 
   // Avoid flashing loader on iOS back-swipe (bfcache restore).
   // Only show spinner after a short delay so instant restores never flash.
@@ -150,9 +153,16 @@ const AuthenticatedApp = () => {
     }
   }
 
+  // Check if user is pending approval (skip for super admin emails)
+  const SUPER_EMAILS = ["pastords@me.com", "endofchaos77@gmail.com"];
+  if (user && user.status === 'pending_approval' && !SUPER_EMAILS.includes(user.email)) {
+    return <PendingApprovalScreen user={user} />;
+  }
+
   // Render the main app
   return (
       <TenantProvider>
+      <AudioPlayerProvider>
       <div className="w-full min-h-screen bg-ndfm-dark animate-[fadeIn_0.15s_ease-out]">
         <ScrollToTop />
         <Routes>
@@ -247,7 +257,9 @@ const AuthenticatedApp = () => {
       <Route path="/sermon" element={<SermonDetail />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
+        <PersistentAudioBar />
       </div>
+      </AudioPlayerProvider>
       </TenantProvider>
   );
 };
