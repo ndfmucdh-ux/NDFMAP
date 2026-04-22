@@ -2,7 +2,7 @@ import { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Shield, Ban, Clock, Unlock, AlertTriangle, UserX } from "lucide-react";
 
-const MASTER_EMAILS = ["pastords@me.com", "endofchaos77@gmail.com"];
+const SUPER_ADMIN_EMAILS = ["pastords@me.com", "endofchaos77@gmail.com"];
 
 export default function MasterAdminActions({ targetUser, currentUser, onRefresh }) {
   const [showConfirm, setShowConfirm] = useState(null);
@@ -10,9 +10,9 @@ export default function MasterAdminActions({ targetUser, currentUser, onRefresh 
   const [suspendDays, setSuspendDays] = useState(7);
   const [processing, setProcessing] = useState(false);
 
-  const isMaster = currentUser?.role === 'master_admin' || MASTER_EMAILS.includes(currentUser?.email);
-  if (!isMaster) return null;
-  if (MASTER_EMAILS.includes(targetUser.email)) return null; // Can't act on other master admins
+  const isSuperAdmin = ['super_admin', 'master_admin'].includes(currentUser?.role) || SUPER_ADMIN_EMAILS.includes(currentUser?.email);
+  if (!isSuperAdmin) return null;
+  if (SUPER_ADMIN_EMAILS.includes(targetUser.email)) return null; // Can't act on other super admins
 
   const handleAction = async (action) => {
     setProcessing(true);

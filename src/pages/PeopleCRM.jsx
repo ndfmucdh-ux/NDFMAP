@@ -17,7 +17,7 @@ export default function PeopleCRM() {
   const [selectedPerson, setSelectedPerson] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
 
-  const ADMIN_ROLES = ["admin", "pastor", "lider", "pastoral_care"];
+  const ADMIN_ROLES = ["super_admin", "master_admin", "admin", "pastor", "lider", "pastoral_care"];
 
   const loadData = async () => {
     setRefreshing(true);
