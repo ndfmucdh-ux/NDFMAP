@@ -134,8 +134,8 @@ export default function SermonSummaryCard({ sermon, isAdmin, onSummaryGenerated 
                   </div>
 
                   {isAdmin && (
-                    <button onClick={generateSummary} disabled={generating} className="mt-3 flex items-center gap-2 font-sans text-[10px] font-bold text-purple-400 hover:text-purple-300">
-                      {generating ? <Loader2 size={12} className="animate-spin" /> : <Wand2 size={12} />} Regenerar
+                    <button onClick={generateSummary} disabled={generating} className="mt-4 flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[11px] px-4 py-2 rounded-xl shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-50">
+                      {generating ? <><Loader2 size={13} className="animate-spin" /> Regenerando...</> : <><Wand2 size={13} /> Regenerar Resumen IA</>}
                     </button>
                   )}
                 </div>

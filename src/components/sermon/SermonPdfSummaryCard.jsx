@@ -236,36 +236,25 @@ export default function SermonPdfSummaryCard({ sermon, isAdmin, onUpdated }) {
             </span>
           </div>
         </div>
-        {hasSummary && (
-          <ChevronDown size={16} className={`text-ndfm-gold transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
-        )}
-      </button>
-
-      {/* Admin: Upload + Generate */}
-      {isAdmin && !hasSummary && (
-        <div className="px-5 pb-5 space-y-2">
-          <label className="flex items-center justify-center gap-2 w-full bg-ndfm-gold/10 border border-ndfm-gold/20 rounded-xl py-3 cursor-pointer hover:bg-ndfm-gold/15 transition-colors">
-            {uploading ? <Loader2 size={14} className="animate-spin text-ndfm-gold" /> : <><Upload size={14} className="text-ndfm-gold" /><span className="font-sans text-[12px] font-bold text-ndfm-gold">Subir PDF del Sermón</span></>}
-            <input type="file" className="hidden" accept=".pdf" onChange={handleUploadPdf} />
-          </label>
-          {hasPdf && (
-            <button onClick={generateFromPdf} disabled={generating} className="w-full flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-3 rounded-xl shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-50">
-              {generating ? <><Loader2 size={14} className="animate-spin" /> Analizando PDF...</> : <><Wand2 size={14} /> Generar Resumen desde PDF</>}
-            </button>
+        <div className="flex items-center gap-2">
+          {generating && <Loader2 size={14} className="animate-spin text-ndfm-gold" />}
+          {hasSummary && (
+            <ChevronDown size={16} className={`text-ndfm-gold transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
           )}
         </div>
-      )}
+      </button>
 
-      {/* Admin: Regenerate controls */}
-      {isAdmin && hasSummary && expanded && (
-        <div className="px-5 pb-3 flex flex-wrap gap-2">
-          <label className="flex items-center gap-1.5 bg-white/5 border border-white/10 hover:border-ndfm-gold/30 text-white/60 hover:text-ndfm-gold px-3 py-1.5 rounded-full font-sans text-[10px] font-bold transition-all cursor-pointer">
-            {uploading ? <Loader2 size={12} className="animate-spin" /> : <Upload size={12} />} {hasPdf ? "Resubir PDF" : "Subir PDF"}
+      {/* Admin controls — always visible for admins */}
+      {isAdmin && (
+        <div className="px-5 pb-4 flex flex-wrap gap-2">
+          <label className="flex items-center justify-center gap-1.5 bg-ndfm-gold/10 border border-ndfm-gold/20 hover:bg-ndfm-gold/15 px-4 py-2 rounded-xl cursor-pointer transition-colors">
+            {uploading ? <Loader2 size={13} className="animate-spin text-ndfm-gold" /> : <Upload size={13} className="text-ndfm-gold" />}
+            <span className="font-sans text-[11px] font-bold text-ndfm-gold">{hasPdf ? "Resubir PDF" : "Subir PDF"}</span>
             <input type="file" className="hidden" accept=".pdf" onChange={handleUploadPdf} />
           </label>
           {hasPdf && (
-            <button onClick={generateFromPdf} disabled={generating} className="flex items-center gap-1.5 bg-white/5 border border-white/10 hover:border-ndfm-gold/30 text-white/60 hover:text-ndfm-gold px-3 py-1.5 rounded-full font-sans text-[10px] font-bold transition-all">
-              {generating ? <Loader2 size={12} className="animate-spin" /> : <Wand2 size={12} />} Regenerar
+            <button onClick={generateFromPdf} disabled={generating} className="flex items-center gap-1.5 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[11px] px-4 py-2 rounded-xl shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-50">
+              {generating ? <><Loader2 size={13} className="animate-spin" /> Analizando...</> : <><Wand2 size={13} /> {hasSummary ? "Regenerar IA" : "Generar Resumen"}</>}
             </button>
           )}
         </div>
