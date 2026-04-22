@@ -8,6 +8,7 @@ import Footer from "../components/Footer";
 import PodcastLinks from "../components/sermon/PodcastLinks";
 import ContentActionBar from "../components/shared/ContentActionBar";
 import SermonListenButton from "../components/audio/SermonListenButton";
+import NewsletterSignup from "../components/newsletter/NewsletterSignup";
 
 function getYouTubeId(url) {
   if (!url) return null;
@@ -189,6 +190,11 @@ export default function SermonDetail() {
               <ExternalLink size={14} className="text-amber-400/40 ml-auto" />
             </a>
           )}
+
+          {/* Newsletter */}
+          <div className="mb-8">
+            <NewsletterSignup compact />
+          </div>
 
           {/* Action Bar */}
           <div className="pt-6 border-t border-white/5">

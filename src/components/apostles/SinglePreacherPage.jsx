@@ -12,6 +12,7 @@ import MiniCalendarPicker from "../MiniCalendarPicker";
 import AdminHeroEditor from "../admin/AdminHeroEditor";
 import OrganizedSermonGrid from "../sermons/OrganizedSermonGrid";
 import MinistryDailyQuest from "../ministry/MinistryDailyQuest";
+import NewsletterSignup from "../newsletter/NewsletterSignup";
 
 export default function SinglePreacherPage({
   name,
@@ -162,6 +163,9 @@ export default function SinglePreacherPage({
           xpReward={20}
         />
       </div>
+
+      {/* ═══ NEWSLETTER ═══ */}
+      <NewsletterSignup />
 
       {/* ═══ EXTRA SECTIONS (children) ═══ */}
       {children}

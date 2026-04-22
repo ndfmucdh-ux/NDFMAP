@@ -1,0 +1,34 @@
+{
+  "name": "NewsletterSubscription",
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string",
+      "title": "Email"
+    },
+    "user_name": {
+      "type": "string",
+      "title": "Nombre"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "title": "Activo"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "sermones",
+        "escuelas",
+        "devocionales"
+      ],
+      "title": "Categor\u00edas de inter\u00e9s"
+    }
+  },
+  "required": [
+    "email"
+  ]
+}
