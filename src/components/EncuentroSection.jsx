@@ -52,11 +52,11 @@ export default function EncuentroSection() {
       <div className="max-w-[1200px] mx-auto">
 
         {/* ═══ HEADER BANNER ═══ */}
-        <div className="relative rounded-2xl lg:rounded-3xl overflow-hidden mb-8 bg-[#1a0f0a]">
+        <div className="relative rounded-2xl lg:rounded-3xl overflow-hidden mb-8">
           <img
             src={HEADER_IMAGE}
             alt="Encuentro! — Ap. Damaris Soria"
-            className="w-full h-[140px] sm:h-[200px] lg:h-[260px] object-contain"
+            className="w-full h-[100px] sm:h-[140px] lg:h-[180px] object-cover"
           />
         </div>
 
@@ -115,12 +115,14 @@ function VideoCard({ video, isActive, onPlay, onClose }) {
         <button onClick={onClose} className="absolute top-3 right-3 z-20 bg-black/60 hover:bg-black/80 text-white p-1.5 rounded-full transition-colors">
           <X size={14} />
         </button>
-        <div style={{ position: "relative", width: "100%", height: 0, paddingBottom: "56.25%" }}>
+        <div style={{ position: "relative", width: "100%", height: "0px", paddingBottom: "56.250%" }}>
           <iframe
             allow="fullscreen"
             allowFullScreen
-            src={video.src}
-            style={{ border: "none", width: "100%", height: "100%", position: "absolute", left: 0, top: 0, overflow: "hidden" }}
+            width="100%"
+            height="100%"
+            src={`https://streamable.com/e/${video.id}?`}
+            style={{ border: "none", width: "100%", height: "100%", position: "absolute", left: "0px", top: "0px", overflow: "hidden" }}
           />
         </div>
       </div>
