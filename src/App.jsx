@@ -101,6 +101,8 @@ import CampusReportes from './pages/CampusReportes';
 import UCDHUniversity from './pages/UCDHUniversity';
 import Changelog from './pages/Changelog';
 import SermonDetail from './pages/SermonDetail';
+import MultiSiteUCDH from './pages/MultiSiteUCDH';
+import MultiSiteFCD from './pages/MultiSiteFCD';
 
 /* Scroll to top on every route change — fixes pages showing at bottom */
 function ScrollToTop() {
@@ -255,6 +257,8 @@ const AuthenticatedApp = () => {
       <Route path="/universidad" element={<UCDHUniversity />} />
       <Route path="/changelog" element={<Changelog />} />
       <Route path="/sermon" element={<SermonDetail />} />
+      <Route path="/multi-site-ucdh" element={<MultiSiteUCDH />} />
+      <Route path="/multi-site-fcd" element={<MultiSiteFCD />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
         <PersistentAudioBar />

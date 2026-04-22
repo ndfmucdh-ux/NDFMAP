@@ -1,8 +1,31 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { Building2, Users, MapPin, Activity, BarChart3, Eye } from "lucide-react";
+import { Building2, Users, MapPin, Activity, BarChart3, Eye, Edit2, Trash2, X } from "lucide-react";
 
-export default function CampusMasterView({ campuses, onSelectCampus }) {
+export default function CampusMasterView({ campuses, onSelectCampus, onCampusDeleted, onCampusUpdated }) {
+  const [editingCampus, setEditingCampus] = useState(null);
+  const [editForm, setEditForm] = useState({});
+  const [deleting, setDeleting] = useState(null);
+
+  const handleEdit = (c) => {
+    setEditingCampus(c.id);
+    setEditForm({ name: c.name || "", city: c.city || "", state: c.state || "", pastor_name: c.pastor_name || "", status: c.status || "active", code: c.code || "" });
+  };
+
+  const handleSaveEdit = async () => {
+    if (!editingCampus) return;
+    const updated = await base44.entities.Campus.update(editingCampus, editForm);
+    onCampusUpdated?.(updated);
+    setEditingCampus(null);
+  };
+
+  const handleDelete = async (c) => {
+    if (!confirm(`¿Eliminar el campus "${c.name}" permanentemente?`)) return;
+    setDeleting(c.id);
+    await base44.entities.Campus.delete(c.id);
+    onCampusDeleted?.(c.id);
+    setDeleting(null);
+  };
   const [stats, setStats] = useState({});
   const [loading, setLoading] = useState(true);
 
@@ -81,14 +104,47 @@ export default function CampusMasterView({ campuses, onSelectCampus }) {
                   <span className="font-sans text-[11px] text-white/50"><strong className="text-white">{stats[c.id]?.vols || 0}</strong> voluntarios</span>
                 </div>
                 {c.pastor_name && <p className="font-sans text-[11px] text-ndfm-gold mb-3">Pastor: {c.pastor_name}</p>}
-                <button onClick={() => onSelectCampus(c)} className="w-full flex items-center justify-center gap-2 bg-ndfm-gold/10 border border-ndfm-gold/30 text-ndfm-gold font-sans font-bold text-[12px] py-2.5 rounded-xl hover:bg-ndfm-gold/20 transition-colors">
-                  <Eye size={14} /> Ver Dashboard
-                </button>
+                <div className="flex gap-2">
+                  <button onClick={() => onSelectCampus(c)} className="flex-1 flex items-center justify-center gap-2 bg-ndfm-gold/10 border border-ndfm-gold/30 text-ndfm-gold font-sans font-bold text-[12px] py-2.5 rounded-xl hover:bg-ndfm-gold/20 transition-colors">
+                    <Eye size={14} /> Ver
+                  </button>
+                  <button onClick={() => handleEdit(c)} className="flex items-center justify-center gap-1 bg-white/5 border border-white/15 text-white/60 font-sans font-bold text-[11px] px-3 py-2.5 rounded-xl hover:bg-white/10 transition-colors">
+                    <Edit2 size={12} />
+                  </button>
+                  <button onClick={() => handleDelete(c)} disabled={deleting === c.id} className="flex items-center justify-center gap-1 bg-red-500/10 border border-red-500/20 text-red-400 font-sans font-bold text-[11px] px-3 py-2.5 rounded-xl hover:bg-red-500/20 transition-colors disabled:opacity-40">
+                    <Trash2 size={12} />
+                  </button>
+                </div>
               </div>
             </div>
           ))}
         </div>
       </div>
+      {/* Edit Campus Modal */}
+      {editingCampus && (
+        <div className="fixed inset-0 z-[200] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setEditingCampus(null)}>
+          <div className="bg-ndfm-surface border border-ndfm-gold/30 rounded-3xl p-6 max-w-[480px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-5">
+              <h3 className="font-serif font-bold text-white text-[18px]">Editar Campus</h3>
+              <button onClick={() => setEditingCampus(null)} className="text-white/40 hover:text-white"><X size={18} /></button>
+            </div>
+            <div className="space-y-3">
+              <input value={editForm.name} onChange={e => setEditForm({...editForm, name: e.target.value})} placeholder="Nombre" className="w-full px-4 py-3 font-sans text-[13px] bg-black/30 border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none" />
+              <div className="grid grid-cols-2 gap-3">
+                <input value={editForm.city} onChange={e => setEditForm({...editForm, city: e.target.value})} placeholder="Ciudad" className="w-full px-4 py-3 font-sans text-[13px] bg-black/30 border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none" />
+                <input value={editForm.state} onChange={e => setEditForm({...editForm, state: e.target.value})} placeholder="Estado" className="w-full px-4 py-3 font-sans text-[13px] bg-black/30 border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none" />
+              </div>
+              <input value={editForm.pastor_name} onChange={e => setEditForm({...editForm, pastor_name: e.target.value})} placeholder="Nombre del Pastor" className="w-full px-4 py-3 font-sans text-[13px] bg-black/30 border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none" />
+              <input value={editForm.code} onChange={e => setEditForm({...editForm, code: e.target.value.toUpperCase()})} placeholder="Código de Campus" className="w-full px-4 py-3 font-sans text-[13px] bg-black/30 border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none tracking-widest" />
+              <select value={editForm.status} onChange={e => setEditForm({...editForm, status: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-ndfm-surface border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none">
+                <option value="active">Activo</option>
+                <option value="pending">Pendiente</option>
+              </select>
+              <button onClick={handleSaveEdit} className="w-full py-3 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light transition-all">Guardar Cambios</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

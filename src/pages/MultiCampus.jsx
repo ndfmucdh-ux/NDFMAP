@@ -138,7 +138,12 @@ export default function MultiCampus() {
           <>
             {/* Master view for master admins */}
             {isMasterAdmin && !loading && (
-              <CampusMasterView campuses={campuses} onSelectCampus={setSelectedCampus} />
+              <CampusMasterView
+                campuses={campuses}
+                onSelectCampus={setSelectedCampus}
+                onCampusDeleted={(id) => setCampuses(prev => prev.filter(c => c.id !== id))}
+                onCampusUpdated={(updated) => setCampuses(prev => prev.map(c => c.id === updated.id ? updated : c))}
+              />
             )}
           </>
         )}

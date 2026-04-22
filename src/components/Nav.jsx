@@ -100,6 +100,8 @@ const navLinks = [
 { label: "NOVEDADES", href: "/changelog", items: null },
 { label: "CAMPUS", href: "/campus", items: [
   { label: "Hub Multi-Campus", href: "/campus" },
+  { label: "Red UCDH Multi-Site", href: "/multi-site-ucdh" },
+  { label: "Red FCD Multi-Site", href: "/multi-site-fcd" },
   { label: "Reportes por Campus", href: "/admin/campus-reportes", leaderOnly: true }
 ]}];
 

@@ -12,7 +12,7 @@ import MiniCalendarPicker from "../MiniCalendarPicker";
 import AdminHeroEditor from "../admin/AdminHeroEditor";
 import OrganizedSermonGrid from "../sermons/OrganizedSermonGrid";
 import MinistryDailyQuest from "../ministry/MinistryDailyQuest";
-import NewsletterSignup from "../newsletter/NewsletterSignup";
+
 
 export default function SinglePreacherPage({
   name,
@@ -56,12 +56,20 @@ export default function SinglePreacherPage({
     apple_podcast_url: "", spotify_url: "", pdf_url: "", featured: false,
   });
 
-  const load = () => {
-    base44.entities.Sermon.list("-created_date", 200).then(all => {
-      setSermons(all.filter(s =>
-        speakerMatchNames.some(n => s.speaker?.toLowerCase().includes(n.toLowerCase()))
-      ));
-    }).catch(() => {});
+  const load = async () => {
+    // Load ALL sermons (paginate if needed) to avoid missing any
+    let all = [];
+    let batch = await base44.entities.Sermon.list("-created_date", 500);
+    all = batch;
+    // If exactly 500 came back, there might be more
+    if (batch.length === 500) {
+      const batch2 = await base44.entities.Sermon.list("created_date", 500);
+      const ids = new Set(all.map(s => s.id));
+      batch2.forEach(s => { if (!ids.has(s.id)) all.push(s); });
+    }
+    setSermons(all.filter(s =>
+      speakerMatchNames.some(n => s.speaker?.toLowerCase().includes(n.toLowerCase()))
+    ));
   };
 
   useEffect(() => { load(); }, []);
@@ -164,8 +172,7 @@ export default function SinglePreacherPage({
         />
       </div>
 
-      {/* ═══ NEWSLETTER ═══ */}
-      <NewsletterSignup />
+      {/* Newsletter moved to profile page */}
 
       {/* ═══ EXTRA SECTIONS (children) ═══ */}
       {children}

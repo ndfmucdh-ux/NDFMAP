@@ -60,6 +60,15 @@
     "timezone": {
       "type": "string",
       "title": "Zona horaria"
+    },
+    "network": {
+      "type": "string",
+      "enum": [
+        "ucdh",
+        "fcd"
+      ],
+      "default": "ucdh",
+      "title": "Red Apost\u00f3lica (UCDH o FCD)"
     }
   },
   "required": [

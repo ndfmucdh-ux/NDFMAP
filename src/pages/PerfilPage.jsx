@@ -37,6 +37,7 @@ import StreakFlameWidget from "../components/profile/StreakFlameWidget";
 import LeaderCommandPanel from "../components/profile/LeaderCommandPanel";
 import CommunityWallFeed from "../components/profile/CommunityWallFeed";
 import IntercessorSquads from "../components/profile/IntercessorSquads";
+import NewsletterSignup from "../components/newsletter/NewsletterSignup";
 import { motion } from "framer-motion";
 
 export default function PerfilPage() {
@@ -496,6 +497,9 @@ export default function PerfilPage() {
                   </div>
                 ) : <p className="text-[12px] text-ndfm-gold font-bold italic">No has registrado tus talentos aún.</p>}
               </div>
+
+              {/* Newsletter / Boletín de la Casa */}
+              <NewsletterSignup />
 
               {/* Settings Section */}
               <ProfileSettings user={user} onTogglePref={togglePref} />

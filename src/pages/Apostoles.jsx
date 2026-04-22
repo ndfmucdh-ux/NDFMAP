@@ -17,7 +17,7 @@ const PROFILE_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e11
 
 export default function Apostoles() {
   const { user } = useAuth();
-  const isAdmin = ["admin", "super_admin", "master_admin"].includes(user?.role);
+  const isAdmin = ["admin", "super_admin", "master_admin"].includes(user?.role) || ["pastords@me.com", "endofchaos77@gmail.com"].includes(user?.email);
   const [heroData, setHeroData] = useState(null);
   const [editingHero, setEditingHero] = useState(false);
   const [bioExpanded, setBioExpanded] = useState(false);

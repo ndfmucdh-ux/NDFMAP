@@ -59,7 +59,7 @@ const MICHIGAN_LEADERS = [
 export default function RedUCDH() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const isAdmin = user?.role === "admin";
+  const isAdmin = ["admin", "super_admin", "master_admin"].includes(user?.role);
   const [heroData, setHeroData] = useState(null);
   const [editingHero, setEditingHero] = useState(false);
 

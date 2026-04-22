@@ -8,7 +8,7 @@ import OrganizedSermonGrid from "../sermons/OrganizedSermonGrid";
 
 export default function ApostlesSermonSection() {
   const { user } = useAuth();
-  const isAdmin = user?.role === "admin";
+  const isAdmin = ["admin", "super_admin", "master_admin"].includes(user?.role);
   const [sermons, setSermons] = useState([]);
   const [search, setSearch] = useState("");
   const [showForm, setShowForm] = useState(false);
@@ -21,12 +21,18 @@ export default function ApostlesSermonSection() {
 
   const FOUNDERS = ["Rafael Mojica", "Claribel Mojica"];
 
-  const load = () => {
-    base44.entities.Sermon.list("-created_date", 200).then(all => {
-      setSermons(all.filter(s =>
-        FOUNDERS.some(f => s.speaker?.toLowerCase().includes(f.toLowerCase()))
-      ));
-    }).catch(() => {});
+  const load = async () => {
+    let all = [];
+    let batch = await base44.entities.Sermon.list("-created_date", 500);
+    all = batch;
+    if (batch.length === 500) {
+      const batch2 = await base44.entities.Sermon.list("created_date", 500);
+      const ids = new Set(all.map(s => s.id));
+      batch2.forEach(s => { if (!ids.has(s.id)) all.push(s); });
+    }
+    setSermons(all.filter(s =>
+      FOUNDERS.some(f => s.speaker?.toLowerCase().includes(f.toLowerCase()))
+    ));
   };
 
   useEffect(() => { load(); }, []);
