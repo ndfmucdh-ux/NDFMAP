@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Shield, Ban, Clock, Unlock, AlertTriangle, UserX } from "lucide-react";
-
-const SUPER_ADMIN_EMAILS = ["pastords@me.com", "endofchaos77@gmail.com"];
+import { SUPER_ADMIN_EMAILS } from "@/lib/roles";
 
 export default function MasterAdminActions({ targetUser, currentUser, onRefresh }) {
   const [showConfirm, setShowConfirm] = useState(null);

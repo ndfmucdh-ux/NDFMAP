@@ -3,8 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { Search, User, Mail, Shield, Award, ChevronDown, UserPlus, MoreHorizontal, Ban } from "lucide-react";
 import MasterAdminActions from "./MasterAdminActions";
-
-const SUPER_ADMIN_EMAILS = ["pastords@me.com", "endofchaos77@gmail.com"];
+import { SUPER_ADMIN_EMAILS, getEffectiveRole } from "@/lib/roles";
 
 export default function UserManagement({ users, onRefresh }) {
   const { user: currentUser } = useAuth();
@@ -17,7 +16,11 @@ export default function UserManagement({ users, onRefresh }) {
   const [inviteRole, setInviteRole] = useState("user");
   const [showInvite, setShowInvite] = useState(false);
 
-  const filtered = users
+  // Normalize roles for display — super admin emails always show as super_admin
+  const normalizedUsers = users.map(u => SUPER_ADMIN_EMAILS.includes(u.email) && u.role !== 'super_admin' 
+    ? { ...u, role: 'super_admin' } : u);
+
+  const filtered = normalizedUsers
     .filter(u => {
       if (roleFilter !== "all" && u.role !== roleFilter) return false;
       if (search) {
