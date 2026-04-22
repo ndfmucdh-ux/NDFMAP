@@ -1,7 +1,7 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import { Shield, LayoutDashboard, Users, ShieldCheck, Award, Heart, ArrowLeft, Home, Send, ClipboardList, FileText, BarChart3, Mic, Flame, Calendar, MessageSquare, Zap, Sparkles, Mail, Building2 } from "lucide-react";
+import { Shield, LayoutDashboard, Users, ShieldCheck, Award, Heart, ArrowLeft, Home, Send, ClipboardList, FileText, BarChart3, Mic, Flame, Calendar, MessageSquare, Zap, Sparkles, Mail, Building2, Wand2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import AdminSidebar from "../components/admin/AdminSidebar";
 import AdminStatsGrid from "../components/admin/AdminStatsGrid";
@@ -27,6 +27,7 @@ import TestEmailSender from "../components/admin/TestEmailSender";
 import { UpcomingServicesWidget, GivingSummaryWidget, WorkflowCardsWidget } from "../components/admin/DashboardWidgets";
 import PastoralCareReport from "../components/admin/PastoralCareReport";
 import EmailLogViewer from "../components/admin/EmailLogViewer";
+import BulkRegenerate from "./BulkRegenerate";
 
 export default function AdminCentro() {
   const { user } = useAuth();
@@ -135,6 +136,8 @@ export default function AdminCentro() {
         return <PastoralCareReport />;
       case "email_logs":
         return <EmailLogViewer />;
+      case "bulk_regenerate":
+        return <BulkRegenerate embedded />;
       case "planificador":
         return <PlanificadorEventos embedded />;
       case "sermones_ai":
@@ -189,6 +192,7 @@ export default function AdminCentro() {
     { key: "ai_contenido", label: "Contenido IA", icon: Flame, color: "from-emerald-500 to-teal-600" },
     { key: "cuidado_pastoral", label: "Cuidado Pastoral", icon: Heart, color: "from-rose-500 to-red-600" },
     { key: "email_logs", label: "Emails Log", icon: Mail, color: "from-sky-500 to-blue-600" },
+    { key: "bulk_regenerate", label: "Bulk Regenerar", icon: Wand2, color: "from-orange-500 to-red-600" },
   ];
 
   const visibleTabs = allowedTabs ? TABS.filter(t => allowedTabs.includes(t.key)) : TABS;

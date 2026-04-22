@@ -4,7 +4,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { Wand2, Loader2, CheckCircle2, XCircle, Play, Pause, ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-export default function BulkRegenerate() {
+export default function BulkRegenerate({ embedded }) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const isAdmin = ["admin", "super_admin", "master_admin"].includes(user?.role);
@@ -101,12 +101,16 @@ export default function BulkRegenerate() {
 
   const pct = stats.total > 0 ? Math.round((stats.currentIndex / stats.total) * 100) : 0;
 
+  const Wrapper = embedded ? "div" : "div";
+
   return (
-    <div className="min-h-screen bg-ndfm-dark p-4 sm:p-8">
-      <div className="max-w-[700px] mx-auto">
-        <button onClick={() => navigate(-1)} className="flex items-center gap-2 font-sans text-[12px] text-white/40 hover:text-ndfm-gold mb-6">
-          <ArrowLeft size={14} /> Volver
-        </button>
+    <div className={embedded ? "" : "min-h-screen bg-ndfm-dark p-4 sm:p-8"}>
+      <div className={embedded ? "" : "max-w-[700px] mx-auto"}>
+        {!embedded && (
+          <button onClick={() => navigate(-1)} className="flex items-center gap-2 font-sans text-[12px] text-white/40 hover:text-ndfm-gold mb-6">
+            <ArrowLeft size={14} /> Volver
+          </button>
+        )}
 
         <div className="bg-ndfm-surface border border-ndfm-gold/20 rounded-3xl p-6 sm:p-8">
           <div className="flex items-center gap-3 mb-6">
