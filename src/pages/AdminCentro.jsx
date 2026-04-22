@@ -28,6 +28,7 @@ import { UpcomingServicesWidget, GivingSummaryWidget, WorkflowCardsWidget } from
 import PastoralCareReport from "../components/admin/PastoralCareReport";
 import EmailLogViewer from "../components/admin/EmailLogViewer";
 import BulkRegenerate from "./BulkRegenerate";
+import { isAdminRole, SUPER_ADMIN_EMAILS } from "@/lib/roles";
 
 export default function AdminCentro() {
   const { user } = useAuth();
@@ -42,8 +43,8 @@ export default function AdminCentro() {
   const params = new URLSearchParams(window.location.search);
   const tab = params.get("tab") || "dashboard";
 
-  const MASTER_EMAILS_LIST = ["pastords@me.com", "endofchaos77@gmail.com"];
-  const ALLOWED_ROLES_LIST = ['master_admin', 'admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care'];
+  const MASTER_EMAILS_LIST = SUPER_ADMIN_EMAILS;
+  const ALLOWED_ROLES_LIST = ['master_admin', 'admin', 'super_admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care'];
 
   const loadData = async () => {
     // Load users separately to avoid silent failures in Promise.allSettled

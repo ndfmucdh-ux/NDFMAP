@@ -7,6 +7,7 @@ import { base44 } from "@/api/base44Client";
 import { Shield, Search, User, Mail, MessageCircle, AlertCircle, Heart, Calendar, Clock, Activity, Video } from "lucide-react";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
+import { isAdminRole } from "@/lib/roles";
 
 export default function AdminPastoral({ embedded }) {
   const { user } = useAuth();
@@ -18,7 +19,7 @@ export default function AdminPastoral({ embedded }) {
   const [tab, setTab] = useState("dashboard");
 
   useEffect(() => {
-    if (user?.role === 'admin') {
+    if (isAdminRole(user)) {
       Promise.all([
         base44.entities.User.list(),
         base44.entities.PeticionOracion.list('-created_date', 30),
@@ -34,7 +35,7 @@ export default function AdminPastoral({ embedded }) {
     }
   }, [user]);
 
-  if (!user || user.role !== 'admin') {
+  if (!user || !isAdminRole(user)) {
     return (
       <div className="bg-ndfm-dark min-h-screen">
         <Nav />

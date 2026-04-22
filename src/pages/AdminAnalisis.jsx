@@ -8,6 +8,7 @@ import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, AreaChart, Area, PieChart, Pie, Cell } from "recharts";
 import { base44 } from "@/api/base44Client";
+import { isAdminRole } from "@/lib/roles";
 
 const COLORS = ['#D1AB5C', '#A6801C', '#F5E0AD', '#4A4641'];
 
@@ -17,7 +18,7 @@ export default function AdminAnalisis({ embedded }) {
   const [metrics, setMetrics] = useState(null);
 
   useEffect(() => {
-    if (user?.role === 'admin') {
+    if (isAdminRole(user)) {
       // Simulate fetching advanced metrics
       setTimeout(() => {
         setMetrics({
@@ -60,7 +61,7 @@ export default function AdminAnalisis({ embedded }) {
     }
   }, [user]);
 
-  if (!user || user.role !== 'admin') {
+  if (!user || !isAdminRole(user)) {
     return (
       <div className="bg-ndfm-dark min-h-screen">
         <Nav />

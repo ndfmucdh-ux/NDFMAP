@@ -3,11 +3,12 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { Wand2, Loader2, CheckCircle2, XCircle, Play, Pause, ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { isAdminRole } from "@/lib/roles";
 
 export default function BulkRegenerate({ embedded }) {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const isAdmin = ["admin", "super_admin", "master_admin"].includes(user?.role);
+  const isAdmin = isAdminRole(user);
   const [running, setRunning] = useState(false);
   const [paused, setPaused] = useState(false);
   const pauseRef = useRef(false);
