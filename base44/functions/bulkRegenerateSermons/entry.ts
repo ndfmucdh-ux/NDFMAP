@@ -63,10 +63,11 @@ Deno.serve(async (req) => {
   const body = await req.json();
   const speakerFilter = body.speakers || ["Danny Soria", "Rafael Mojica"];
   const batchSize = body.batchSize || 1;
+  
   const skipIds = body.skipIds || [];
   const startIndex = body.startIndex || 0;
   const maxCount = body.maxCount || 5;
-  const model = body.model || "gemini_3_1_pro";
+  const model = body.model || "claude_sonnet_4_6";
 
   console.log(`Starting bulk regeneration for speakers: ${speakerFilter.join(", ")}`);
 

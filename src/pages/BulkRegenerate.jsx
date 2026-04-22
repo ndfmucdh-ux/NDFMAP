@@ -33,7 +33,7 @@ export default function BulkRegenerate() {
     setLog([]);
     setStats({ total: 0, success: 0, failed: 0, currentIndex: 0 });
 
-    const BATCH_SIZE = 3;
+    const BATCH_SIZE = 1;
     const SPEAKERS = ["Danny Soria", "Rafael Mojica"];
     let startIndex = 0;
     let totalSermons = 999;
@@ -59,7 +59,7 @@ export default function BulkRegenerate() {
           maxCount: BATCH_SIZE,
           startIndex,
           batchSize: BATCH_SIZE,
-          model: "gpt_5"
+          model: "claude_sonnet_4_6"
         });
 
         const data = res.data;
