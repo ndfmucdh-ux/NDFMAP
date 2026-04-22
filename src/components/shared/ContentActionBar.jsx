@@ -74,6 +74,7 @@ export default function ContentActionBar({
   };
 
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}&bgcolor=171411&color=D1AB5C`;
+  const logoUrl = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
 
   const btnBase = compact
     ? "flex items-center gap-1 px-2.5 py-1.5 rounded-lg font-sans text-[9px] font-bold transition-all duration-200"
@@ -83,21 +84,21 @@ export default function ContentActionBar({
   const btnActive = `${btnBase} bg-ndfm-gold/15 border border-ndfm-gold/40 text-ndfm-gold`;
 
   return (
-    <div className="flex items-center gap-1.5 flex-wrap relative" onClick={e => e.preventDefault()}>
+    <div className="flex items-center gap-1.5 flex-wrap relative" onClick={e => { e.preventDefault(); e.stopPropagation(); }}>
       {/* Save */}
-      <motion.button whileTap={{ scale: 0.9 }} onClick={handleSave} className={saved ? btnActive : btnDefault}>
+      <motion.button whileTap={{ scale: 0.9 }} onClick={(e) => { e.stopPropagation(); handleSave(); }} className={saved ? btnActive : btnDefault}>
         {saved ? <><Check size={compact ? 10 : 12} /> Guardado</> : <><Bookmark size={compact ? 10 : 12} /> Guardar</>}
       </motion.button>
 
       {/* Share */}
-      <motion.button whileTap={{ scale: 0.9 }} onClick={handleShare} className={btnDefault}>
+      <motion.button whileTap={{ scale: 0.9 }} onClick={(e) => { e.stopPropagation(); handleShare(); }} className={btnDefault}>
         <Share2 size={compact ? 10 : 12} /> Compartir
       </motion.button>
 
       {/* Email */}
       <motion.button
         whileTap={{ scale: 0.9 }}
-        onClick={handleEmail}
+        onClick={(e) => { e.stopPropagation(); handleEmail(); }}
         disabled={emailing}
         className={emailSent ? btnActive : btnDefault}
       >
@@ -112,12 +113,12 @@ export default function ContentActionBar({
       )}
 
       {/* Copy Text */}
-      <motion.button whileTap={{ scale: 0.9 }} onClick={handleCopy} className={copied ? btnActive : btnDefault}>
+      <motion.button whileTap={{ scale: 0.9 }} onClick={(e) => { e.stopPropagation(); handleCopy(); }} className={copied ? btnActive : btnDefault}>
         {copied ? <><Check size={compact ? 10 : 12} /> Copiado</> : <><Copy size={compact ? 10 : 12} /> Copiar</>}
       </motion.button>
 
       {/* QR */}
-      <motion.button whileTap={{ scale: 0.9 }} onClick={() => setShowQR(!showQR)} className={showQR ? btnActive : btnDefault}>
+      <motion.button whileTap={{ scale: 0.9 }} onClick={(e) => { e.stopPropagation(); setShowQR(!showQR); }} className={showQR ? btnActive : btnDefault}>
         <QrCode size={compact ? 10 : 12} /> QR
       </motion.button>
 
@@ -133,7 +134,12 @@ export default function ContentActionBar({
             onClick={e => e.stopPropagation()}
           >
             <p className="font-sans text-[9px] text-ndfm-gold font-bold uppercase tracking-wider mb-2 text-center">Escanea para compartir</p>
-            <img src={qrUrl} alt="QR" className="w-[160px] h-[160px] rounded-xl mx-auto" />
+            <div className="relative w-[160px] h-[160px] mx-auto">
+              <img src={qrUrl} alt="QR" className="w-full h-full rounded-xl" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <img src={logoUrl} alt="NDFM" className="w-9 h-9 rounded-full border-2 border-ndfm-gold/50 object-cover shadow-lg" />
+              </div>
+            </div>
             <p className="font-sans text-[8px] text-white/30 text-center mt-2 max-w-[180px] truncate">{url}</p>
             <button onClick={(e) => { e.stopPropagation(); setShowQR(false); }} className="mt-3 w-full py-2 bg-white/10 rounded-xl font-sans text-[11px] text-white/60 font-bold hover:bg-white/20 transition-colors">Cerrar</button>
           </motion.div>

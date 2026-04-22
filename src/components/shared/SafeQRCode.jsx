@@ -26,6 +26,31 @@ export default function SafeQRCode({ value, size = 200 }) {
       ctx.fillStyle = "#171411";
       ctx.fillRect(0, 0, size, size);
       ctx.drawImage(img, 0, 0, size, size);
+      // Overlay NDFM logo in center
+      const logo = new Image();
+      logo.crossOrigin = "anonymous";
+      logo.onload = () => {
+        const logoSize = Math.round(size * 0.22);
+        const pad = 4;
+        const x = (size - logoSize) / 2;
+        const y = (size - logoSize) / 2;
+        // White circle background for contrast
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, logoSize / 2 + pad, 0, Math.PI * 2);
+        ctx.fillStyle = "#171411";
+        ctx.fill();
+        ctx.strokeStyle = "#D1AB5C";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        // Draw logo clipped to circle
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, logoSize / 2, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(logo, x, y, logoSize, logoSize);
+        ctx.restore();
+      };
+      logo.src = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
     };
     img.onerror = () => {
       // Fallback: render text

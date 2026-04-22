@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
-import { ArrowLeft, Play, Headphones, Calendar, Clock, BookOpen, User, Share2, ExternalLink } from "lucide-react";
+import { ArrowLeft, Play, Headphones, Calendar, Clock, BookOpen, User, Share2, ExternalLink, Flame } from "lucide-react";
 import { motion } from "framer-motion";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
@@ -159,6 +159,28 @@ export default function SermonDetail() {
             <div className="mb-8">
               <PodcastLinks applePodcastUrl={sermon.apple_podcast_url} spotifyUrl={sermon.spotify_url} />
             </div>
+          )}
+
+          {/* Key Takeaways */}
+          {sermon.key_takeaways?.length > 0 && (
+            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }} className="mb-8">
+              <div className="bg-ndfm-gold/5 border border-ndfm-gold/15 rounded-2xl p-6 sm:p-8">
+                <div className="flex items-center gap-2 mb-5">
+                  <div className="w-1.5 h-6 bg-ndfm-gold rounded-full" />
+                  <h2 className="font-serif font-bold text-white text-[20px] flex items-center gap-2">
+                    <Flame size={18} className="text-ndfm-gold" /> 7 Puntos Clave
+                  </h2>
+                </div>
+                <ol className="space-y-3">
+                  {sermon.key_takeaways.map((t, i) => (
+                    <li key={i} className="flex items-start gap-3 font-sans text-[14px] text-white/75 leading-relaxed">
+                      <span className="shrink-0 w-7 h-7 rounded-full bg-ndfm-gold/15 text-ndfm-gold font-bold text-[11px] flex items-center justify-center mt-0.5">{i + 1}</span>
+                      {t}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </motion.div>
           )}
 
           {/* AI Summary */}

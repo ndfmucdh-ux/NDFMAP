@@ -88,8 +88,79 @@ export default function SermonPdfSummaryCard({ sermon, isAdmin, onUpdated }) {
     setUploading(true);
     const { file_url } = await base44.integrations.Core.UploadFile({ file });
     await base44.entities.Sermon.update(sermon.id, { pdf_url: file_url });
-    if (onUpdated) onUpdated({ ...sermon, pdf_url: file_url });
+    const updatedSermon = { ...sermon, pdf_url: file_url };
+    if (onUpdated) onUpdated(updatedSermon);
     setUploading(false);
+    // Auto-trigger AI analysis
+    autoAnalyzeTranscript(updatedSermon, file_url);
+  };
+
+  const autoAnalyzeTranscript = async (s, pdfUrl) => {
+    setGenerating(true);
+    const extracted = await base44.integrations.Core.ExtractDataFromUploadedFile({
+      file_url: pdfUrl,
+      json_schema: {
+        type: "object",
+        properties: {
+          full_text: { type: "string", description: "The complete text content of the sermon PDF" },
+          key_verses: { type: "array", items: { type: "string" }, description: "Bible verses mentioned" },
+          main_topic: { type: "string", description: "The main topic or theme" },
+        }
+      }
+    });
+    const pdfText = extracted?.output?.full_text || JSON.stringify(extracted?.output || "");
+    const keyVerses = extracted?.output?.key_verses || [];
+    const mainTopic = extracted?.output?.main_topic || "";
+
+    const prompt = `Eres un escritor devocional de Nación de Fe Michigan (NDFM). A partir del siguiente contenido COMPLETO de un sermón en PDF, genera DOS cosas:
+
+1. Un resumen devocional de AL MENOS 500 PALABRAS (esto es MUY IMPORTANTE — debe ser extenso y rico)
+2. Exactamente 7 puntos clave (takeaways) del sermón
+
+REGLAS DE LENGUAJE:
+- Siempre usa "Padre" o "el Padre" en lugar de "Dios", EXCEPTO en citas bíblicas textuales.
+- Siempre usa "Las Sagradas Escrituras" en lugar de "la Biblia" o "La Palabra de Dios".
+- Escribe en español con calidez pastoral y profundidad espiritual.
+- NO incluyas la palabra "html" ni ningún tag técnico al inicio.
+- Genera SOLO JSON válido como respuesta.
+
+DATOS DEL SERMÓN:
+Título: "${s.title}"
+Predicador: ${s.speaker}
+Serie: ${s.series || "N/A"}
+Fecha: ${s.date || "N/A"}
+Tema principal: ${mainTopic}
+Versículos clave encontrados: ${keyVerses.join(", ") || "No especificados"}
+
+CONTENIDO COMPLETO DEL PDF:
+${pdfText.substring(0, 12000)}`;
+
+    const result = await base44.integrations.Core.InvokeLLM({
+      prompt,
+      model: "claude_sonnet_4_6",
+      response_json_schema: {
+        type: "object",
+        properties: {
+          summary_html: {
+            type: "string",
+            description: "Resumen devocional en HTML con h3, p, blockquote, ul/li. Mínimo 500 palabras. Secciones: Versículo Clave, Tema Central, Reflexión del Mensaje (3-4 párrafos), Puntos Clave (lista), Versículos Referenciados, Aplicación Práctica, Declaración de Fe, Oración."
+          },
+          key_takeaways: {
+            type: "array",
+            items: { type: "string" },
+            description: "Exactamente 7 puntos clave (takeaways) del sermón, cada uno en una oración clara y concisa."
+          }
+        }
+      }
+    });
+
+    const summaryHtml = (result?.summary_html || "").replace(/^```html\s*/i, "").replace(/```\s*$/i, "").trim();
+    const takeaways = result?.key_takeaways || [];
+
+    await base44.entities.Sermon.update(s.id, { ai_summary: summaryHtml, key_takeaways: takeaways });
+    if (onUpdated) onUpdated({ ...s, ai_summary: summaryHtml, key_takeaways: takeaways });
+    setGenerating(false);
+    setExpanded(true);
   };
 
   const generateFromPdf = async () => {
@@ -111,14 +182,16 @@ export default function SermonPdfSummaryCard({ sermon, isAdmin, onUpdated }) {
     const keyVerses = extracted?.output?.key_verses || [];
     const mainTopic = extracted?.output?.main_topic || "";
 
-    const prompt = `Eres un escritor devocional de Nación de Fe Michigan (NDFM). A partir del siguiente contenido COMPLETO de un sermón en PDF, genera un resumen devocional rico y completo en español.
+    const result = await base44.integrations.Core.InvokeLLM({
+      prompt: `Eres un escritor devocional de Nación de Fe Michigan (NDFM). A partir del siguiente contenido COMPLETO de un sermón en PDF, genera DOS cosas:
+
+1. Un resumen devocional de AL MENOS 500 PALABRAS en HTML
+2. Exactamente 7 puntos clave (takeaways) del sermón
 
 REGLAS DE LENGUAJE:
 - Siempre usa "Padre" o "el Padre" en lugar de "Dios", EXCEPTO en citas bíblicas textuales.
 - Siempre usa "Las Sagradas Escrituras" en lugar de "la Biblia" o "La Palabra de Dios".
 - Escribe en español con calidez pastoral y profundidad espiritual.
-- NO incluyas la palabra "html" ni ningún tag técnico al inicio.
-- Genera SOLO el contenido HTML limpio sin preámbulos.
 
 DATOS DEL SERMÓN:
 Título: "${sermon.title}"
@@ -126,50 +199,32 @@ Predicador: ${sermon.speaker}
 Serie: ${sermon.series || "N/A"}
 Fecha: ${sermon.date || "N/A"}
 Tema principal: ${mainTopic}
-Versículos clave encontrados: ${keyVerses.join(", ") || "No especificados"}
+Versículos clave: ${keyVerses.join(", ") || "No especificados"}
 
-CONTENIDO COMPLETO DEL PDF:
-${pdfText.substring(0, 12000)}
+CONTENIDO DEL PDF:
+${pdfText.substring(0, 12000)}`,
+      model: "claude_sonnet_4_6",
+      response_json_schema: {
+        type: "object",
+        properties: {
+          summary_html: {
+            type: "string",
+            description: "Resumen devocional en HTML con h3, p, blockquote, ul/li. Mínimo 500 palabras. Secciones: Versículo Clave, Tema Central, Reflexión del Mensaje (3-4 párrafos), Puntos Clave, Versículos Referenciados, Aplicación Práctica, Declaración de Fe, Oración."
+          },
+          key_takeaways: {
+            type: "array",
+            items: { type: "string" },
+            description: "Exactamente 7 puntos clave del sermón, cada uno en una oración clara y concisa."
+          }
+        }
+      }
+    });
 
-Genera un resumen devocional COMPLETO con este formato HTML:
-
-<h3>📖 Versículo Clave</h3>
-<blockquote>[El versículo principal del sermón — completo con referencia bíblica exacta]</blockquote>
-
-<h3>🎯 Tema Central</h3>
-<p>[Un párrafo describiendo el tema principal del sermón y su relevancia espiritual]</p>
-
-<h3>💭 Reflexión del Mensaje</h3>
-<p>[3-4 párrafos profundos resumiendo el mensaje completo del sermón]</p>
-
-<h3>🔥 Puntos Clave</h3>
-<ul>
-<li>[Punto clave 1 — expandido]</li>
-<li>[Punto clave 2 — expandido]</li>
-<li>[Punto clave 3 — expandido]</li>
-<li>[Punto clave 4 si aplica]</li>
-</ul>
-
-<h3>📚 Versículos Referenciados</h3>
-<ul>
-<li>[Cada versículo mencionado con su referencia completa]</li>
-</ul>
-
-<h3>🙏 Aplicación Práctica</h3>
-<p>[2 párrafos con aplicaciones prácticas para la vida diaria]</p>
-
-<h3>✨ Declaración de Fe</h3>
-<p>[Una declaración de fe poderosa en primera persona]</p>
-
-<h3>🕊️ Oración</h3>
-<p>[Una oración completa basada en el mensaje]</p>`;
-
-    const result = await base44.integrations.Core.InvokeLLM({ prompt, model: "claude_sonnet_4_6" });
-    const cleaned = (typeof result === "string" ? result : "")
-      .replace(/^```html\s*/i, "").replace(/```\s*$/i, "").replace(/^\s*html\s*/i, "").trim();
+    const cleaned = (result?.summary_html || "").replace(/^```html\s*/i, "").replace(/```\s*$/i, "").trim();
+    const takeaways = result?.key_takeaways || [];
     
-    await base44.entities.Sermon.update(sermon.id, { ai_summary: cleaned });
-    if (onUpdated) onUpdated({ ...sermon, ai_summary: cleaned, pdf_url: sermon.pdf_url });
+    await base44.entities.Sermon.update(sermon.id, { ai_summary: cleaned, key_takeaways: takeaways });
+    if (onUpdated) onUpdated({ ...sermon, ai_summary: cleaned, key_takeaways: takeaways, pdf_url: sermon.pdf_url });
     setGenerating(false);
     setExpanded(true);
   };
@@ -319,6 +374,23 @@ Genera un resumen devocional COMPLETO con este formato HTML:
                   </a>
                 )}
               </div>
+
+              {/* Key Takeaways */}
+              {sermon.key_takeaways?.length > 0 && (
+                <div className="mb-6 bg-ndfm-gold/5 border border-ndfm-gold/15 rounded-2xl p-5">
+                  <h4 className="font-sans text-[11px] font-black tracking-[2px] text-ndfm-gold uppercase mb-3 flex items-center gap-2">
+                    <Flame size={14} /> 7 Puntos Clave
+                  </h4>
+                  <ol className="space-y-2">
+                    {sermon.key_takeaways.map((t, i) => (
+                      <li key={i} className="flex items-start gap-3 font-sans text-[13px] text-white/75 leading-relaxed">
+                        <span className="shrink-0 w-6 h-6 rounded-full bg-ndfm-gold/15 text-ndfm-gold font-bold text-[10px] flex items-center justify-center mt-0.5">{i + 1}</span>
+                        {t}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
 
               {/* Summary content */}
               <div className="devocional-clase-content" dangerouslySetInnerHTML={{ __html: cleanedSummary }} />

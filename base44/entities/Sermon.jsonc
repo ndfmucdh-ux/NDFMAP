@@ -50,6 +50,14 @@
       "type": "string",
       "title": "Resumen IA (formato devocional)"
     },
+    "key_takeaways": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "title": "7 Puntos Clave del Serm\u00f3n"
+    },
     "pdf_url": {
       "type": "string",
       "title": "PDF del Serm\u00f3n"
