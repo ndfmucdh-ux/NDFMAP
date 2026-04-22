@@ -3,6 +3,7 @@ import { useAuth } from '@/lib/AuthContext';
 import { base44 } from '@/api/base44Client';
 import { Edit2, Save, X, Upload } from 'lucide-react';
 import AiImageGenerator from './AiImageGenerator';
+import ImagePositionEditor from './admin/ImagePositionEditor';
 import { motion } from 'framer-motion';
 
 export default function EditableHeader({ 
@@ -14,12 +15,15 @@ export default function EditableHeader({
   icon: Icon
 }) {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = ['admin', 'super_admin', 'master_admin'].includes(user?.role);
   const [data, setData] = useState({
     title: defaultTitle,
     subtitle: defaultSubtitle,
     tag: defaultTag,
-    image_url: defaultImage
+    image_url: defaultImage,
+    image_position_x: 50,
+    image_position_y: 30,
+    image_scale: 100,
   });
   const [dbRecord, setDbRecord] = useState(null);
   const [editing, setEditing] = useState(false);
@@ -34,7 +38,10 @@ export default function EditableHeader({
           title: res[0].title || defaultTitle,
           subtitle: res[0].subtitle || defaultSubtitle,
           tag: res[0].tag || defaultTag,
-          image_url: res[0].image_url || defaultImage
+          image_url: res[0].image_url || defaultImage,
+          image_position_x: res[0].image_position_x ?? 50,
+          image_position_y: res[0].image_position_y ?? 30,
+          image_scale: res[0].image_scale ?? 100,
         });
       }
     }).catch(() => {});
@@ -43,7 +50,7 @@ export default function EditableHeader({
   const handleSave = async () => {
     setSaving(true);
     try {
-      const payload = { ...form, page_id: pageId };
+      const payload = { ...form, page_id: pageId, image_position_x: form.image_position_x ?? 50, image_position_y: form.image_position_y ?? 30, image_scale: form.image_scale ?? 100 };
       if (dbRecord) {
         const up = await base44.entities.PageSetting.update(dbRecord.id, payload);
         setDbRecord(up);
@@ -62,7 +69,8 @@ export default function EditableHeader({
   return (
     <>
       <div className="absolute inset-0">
-        <img src={data.image_url} alt="" className="w-full h-full object-cover opacity-40 mix-blend-luminosity" />
+        <img src={data.image_url} alt="" className="w-full h-full object-cover opacity-40 mix-blend-luminosity"
+          style={{ objectPosition: `${data.image_position_x}% ${data.image_position_y}%`, transform: data.image_scale > 100 ? `scale(${data.image_scale / 100})` : undefined, transformOrigin: `${data.image_position_x}% ${data.image_position_y}%` }} />
         <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/80 to-ndfm-dark" />
       </div>
       
@@ -117,6 +125,15 @@ export default function EditableHeader({
                 </label>
                 <AiImageGenerator onImageGenerated={(url) => setForm({...form, image_url: url})} contextHint="page header background image" />
               </div>
+
+              {/* Image Position Sliders */}
+              <ImagePositionEditor
+                imageUrl={form.image_url}
+                posX={form.image_position_x ?? 50}
+                posY={form.image_position_y ?? 30}
+                scale={form.image_scale ?? 100}
+                onChange={({ posX, posY, scale }) => setForm({ ...form, image_position_x: posX, image_position_y: posY, image_scale: scale })}
+              />
 
               <div>
                 <label className="block text-[11px] font-sans text-white/50 uppercase tracking-wider mb-2">Etiqueta (Tag)</label>

@@ -17,6 +17,21 @@
     "image_url": {
       "type": "string"
     },
+    "image_position_x": {
+      "type": "number",
+      "default": 50,
+      "title": "Posici\u00f3n horizontal imagen (%)"
+    },
+    "image_position_y": {
+      "type": "number",
+      "default": 30,
+      "title": "Posici\u00f3n vertical imagen (%)"
+    },
+    "image_scale": {
+      "type": "number",
+      "default": 100,
+      "title": "Escala imagen (%)"
+    },
     "data": {
       "type": "string",
       "title": "Extra JSON data"

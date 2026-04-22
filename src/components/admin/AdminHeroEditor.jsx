@@ -2,6 +2,7 @@ import { useState } from "react";
 import { X, Save, Upload } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import AiImageGenerator from "../AiImageGenerator";
+import ImagePositionEditor from "./ImagePositionEditor";
 
 export default function AdminHeroEditor({ pageId, current, defaults, onSave, onClose }) {
   const [form, setForm] = useState({
@@ -9,6 +10,9 @@ export default function AdminHeroEditor({ pageId, current, defaults, onSave, onC
     title: current?.title || defaults.title || "",
     subtitle: current?.subtitle || defaults.subtitle || "",
     image_url: current?.image_url || defaults.image_url || "",
+    image_position_x: current?.image_position_x ?? 50,
+    image_position_y: current?.image_position_y ?? 30,
+    image_scale: current?.image_scale ?? 100,
   });
   const [saving, setSaving] = useState(false);
 
@@ -36,7 +40,6 @@ export default function AdminHeroEditor({ pageId, current, defaults, onSave, onC
         <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-2">
           <div>
             <label className="block text-[11px] font-sans text-white/50 uppercase tracking-wider mb-2">Imagen de Fondo</label>
-            {form.image_url && <img src={form.image_url} className="w-full h-32 object-cover rounded-xl mb-3 border border-white/10" />}
             <label className="flex items-center justify-center gap-2 w-full bg-black/40 border border-white/20 rounded-xl py-3 cursor-pointer hover:bg-white/5 transition-colors">
               <Upload size={16} className="text-ndfm-gold" />
               <span className="font-sans text-[13px] font-bold text-white">Subir Nueva Imagen</span>
@@ -51,6 +54,15 @@ export default function AdminHeroEditor({ pageId, current, defaults, onSave, onC
             </label>
             <AiImageGenerator onImageGenerated={(url) => setForm({ ...form, image_url: url })} contextHint="page header background" />
           </div>
+
+          {/* Image Position Sliders */}
+          <ImagePositionEditor
+            imageUrl={form.image_url}
+            posX={form.image_position_x}
+            posY={form.image_position_y}
+            scale={form.image_scale}
+            onChange={({ posX, posY, scale }) => setForm({ ...form, image_position_x: posX, image_position_y: posY, image_scale: scale })}
+          />
 
           <div>
             <label className="block text-[11px] font-sans text-white/50 uppercase tracking-wider mb-2">Etiqueta (Tag)</label>

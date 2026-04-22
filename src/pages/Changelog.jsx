@@ -17,7 +17,7 @@ const CAT_CONFIG = {
 
 export default function Changelog() {
   const { user } = useAuth();
-  const isAdmin = user?.role === "admin" || user?.role === "master_admin";
+  const isAdmin = ["admin", "super_admin", "master_admin"].includes(user?.role);
   const [updates, setUpdates] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);

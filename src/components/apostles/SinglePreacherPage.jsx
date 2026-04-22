@@ -24,7 +24,7 @@ export default function SinglePreacherPage({
   accentColor = "ndfm-gold",
 }) {
   const { user } = useAuth();
-  const isAdmin = user?.role === "admin";
+  const isAdmin = ["admin", "super_admin", "master_admin"].includes(user?.role);
   const [sermons, setSermons] = useState([]);
   const [search, setSearch] = useState("");
   const [showForm, setShowForm] = useState(false);
@@ -44,6 +44,9 @@ export default function SinglePreacherPage({
   const heroTag = heroData?.tag || role;
   const heroTitle = heroData?.title || name;
   const heroSub = heroData?.subtitle || subtitle || 'Fundadores de Nación de Fe Internacional — Red Apostólica "El Diseño de Hijos del Padre"';
+  const heroPosX = heroData?.image_position_x ?? 50;
+  const heroPosY = heroData?.image_position_y ?? 30;
+  const heroScale = heroData?.image_scale ?? 100;
 
   const [formData, setFormData] = useState({
     title: "", speaker: name, series: "", date: "", duration: "",
@@ -83,9 +86,10 @@ export default function SinglePreacherPage({
       {/* ═══ HERO + INTEGRATED BIO ═══ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroImg} alt="" className="w-full h-full object-cover object-top" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/30 via-transparent to-ndfm-dark" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/70 to-transparent" />
+          <img src={heroImg} alt="" className="w-full h-full object-cover"
+            style={{ objectPosition: `${heroPosX}% ${heroPosY}%`, transform: heroScale > 100 ? `scale(${heroScale / 100})` : undefined, transformOrigin: `${heroPosX}% ${heroPosY}%` }} />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/20 via-transparent to-ndfm-dark" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/50 to-transparent" />
         </div>
 
         {isAdmin && (
@@ -94,7 +98,7 @@ export default function SinglePreacherPage({
           </button>
         )}
 
-        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-0 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: '55dvh' }}>
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-0 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: '60dvh' }}>
           <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
             <BackButton fallback="/predicadores" />
           </div>

@@ -22,7 +22,7 @@ const PREACHER_PAGE_LINKS = {
 
 function PreacherCard({ p, index, onEdit, isAdmin }) {
   const navigate = useNavigate();
-  const posY = p.avatar_position_y ?? 30;
+  const posY = p.avatar_position_y ?? 20;
   const lower = (p.name || "").toLowerCase();
   const pageLink = Object.entries(PREACHER_PAGE_LINKS).find(([k]) => lower.includes(k))?.[1] || null;
   return (
@@ -32,7 +32,7 @@ function PreacherCard({ p, index, onEdit, isAdmin }) {
       transition={{ delay: index * 0.08, duration: 0.5 }}
       className="group relative rounded-[1.5rem] overflow-hidden border border-white/8 hover:border-ndfm-gold/40 transition-all duration-500 bg-ndfm-surface shadow-lg hover:shadow-[0_12px_40px_rgba(209,171,92,0.15)]"
     >
-      <div className="relative h-[340px] md:h-[360px] overflow-hidden">
+      <div className="relative h-[380px] md:h-[400px] overflow-hidden">
         {p.image ? (
           <img src={p.image} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" style={{ objectPosition: `center ${posY}%` }} />
         ) : (
@@ -40,7 +40,7 @@ function PreacherCard({ p, index, onEdit, isAdmin }) {
             <span className="font-serif font-black text-[64px] text-ndfm-gold/30">{p.name?.charAt(0) || "?"}</span>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0806] via-[#0A0806]/20 to-transparent opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0806] via-transparent to-transparent opacity-80" />
         {isAdmin && onEdit && (
           <button onClick={(e) => { e.stopPropagation(); onEdit(p); }} className="absolute top-3 right-3 z-20 w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg opacity-0 group-hover:opacity-100 transition-opacity">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
@@ -49,7 +49,7 @@ function PreacherCard({ p, index, onEdit, isAdmin }) {
         {/* Watermark */}
         <UcdhWatermark className="absolute bottom-2 right-2 w-10 h-10 z-10" />
       </div>
-      <div className="relative z-10 -mt-16 px-5 pb-6">
+      <div className="relative z-10 -mt-14 px-5 pb-6">
         <div className="bg-ndfm-surface/90 backdrop-blur-xl border border-white/10 rounded-2xl p-5 group-hover:border-ndfm-gold/20 transition-colors">
           <h3 className="font-serif font-bold text-white text-[18px] leading-tight mb-1 group-hover:text-ndfm-gold transition-colors">{p.name}</h3>
           <p className="font-sans text-ndfm-gold text-[12px] font-bold tracking-wide uppercase mb-3">{p.role || "Predicador"}</p>
@@ -167,12 +167,12 @@ function FounderCard({ name, role, image, delay = 0, onNavigate }) {
       className="group relative rounded-[1.5rem] overflow-hidden border border-ndfm-gold/25 hover:border-ndfm-gold/50 transition-all duration-500 bg-ndfm-surface shadow-lg hover:shadow-[0_16px_50px_rgba(209,171,92,0.25)] cursor-pointer"
       onClick={onNavigate}
     >
-      <div className="relative h-[340px] md:h-[360px] overflow-hidden">
+      <div className="relative h-[380px] md:h-[400px] overflow-hidden">
         <img src={image} alt={name} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0806] via-[#0A0806]/20 to-transparent opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0806] via-transparent to-transparent opacity-80" />
         <UcdhWatermark className="absolute bottom-2 right-2 w-10 h-10 z-10" />
       </div>
-      <div className="relative z-10 -mt-16 px-5 pb-6">
+      <div className="relative z-10 -mt-14 px-5 pb-6">
         <div className="bg-ndfm-surface/90 backdrop-blur-xl border border-ndfm-gold/15 rounded-2xl p-5 group-hover:border-ndfm-gold/30 transition-colors">
           <span className="inline-block font-sans text-[8px] font-black tracking-[3px] text-ndfm-gold uppercase bg-ndfm-gold/10 px-3 py-1 rounded-full mb-2">FUNDADOR</span>
           <h3 className="font-serif font-bold text-white text-[18px] leading-tight mb-1 group-hover:text-ndfm-gold transition-colors">{name}</h3>
@@ -189,7 +189,7 @@ function FounderCard({ name, role, image, delay = 0, onNavigate }) {
 export default function Predicadores() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const isAdmin = user?.role === "admin";
+  const isAdmin = ["admin", "super_admin", "master_admin"].includes(user?.role);
   const [preachers, setPreachers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [editPreacher, setEditPreacher] = useState(null);
