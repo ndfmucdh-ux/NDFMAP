@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Clock, Star, Calendar, ChevronDown, ChevronRight, BookOpen, Flame, Filter, Sparkles, X } from "lucide-react";
 import PodcastLinks from "../sermon/PodcastLinks";
@@ -53,7 +54,7 @@ function parseSermonDate(dateStr) {
 
 const MONTH_NAMES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
-function SermonCard({ s, idx, isAdmin, onUpdated, compact }) {
+function SermonCard({ s, idx, isAdmin, onUpdated, compact, onNavigate }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -61,11 +62,9 @@ function SermonCard({ s, idx, isAdmin, onUpdated, compact }) {
       transition={{ delay: Math.min(idx * 0.04, 0.5) }}
       className="space-y-3"
     >
-      <a
-        href={s.video_url || "#"}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block bg-ndfm-surface border border-white/8 rounded-2xl overflow-hidden group hover:border-ndfm-gold/40 hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300"
+      <div
+        onClick={() => onNavigate?.(s.id)}
+        className="block bg-ndfm-surface border border-white/8 rounded-2xl overflow-hidden group hover:border-ndfm-gold/40 hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 cursor-pointer"
       >
         <div className="relative h-[180px] overflow-hidden">
           <img src={getThumb(s, idx)} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -100,7 +99,7 @@ function SermonCard({ s, idx, isAdmin, onUpdated, compact }) {
           <div className="mt-3 pt-3 border-t border-white/5">
             <ContentActionBar
               title={s.title}
-              shareUrl={`${window.location.origin}/blog-predicaciones?id=${s.id}`}
+              shareUrl={`${window.location.origin}/sermon?id=${s.id}`}
               textContent={`${s.title} — ${s.speaker}`}
               pdfUrl={s.pdf_url}
               emailSubject={`NDFM Sermón — ${s.title}`}
@@ -108,16 +107,19 @@ function SermonCard({ s, idx, isAdmin, onUpdated, compact }) {
             />
           </div>
         </div>
-      </a>
+      </div>
       <SermonPdfSummaryCard sermon={s} isAdmin={isAdmin} onUpdated={onUpdated} />
     </motion.div>
   );
 }
 
 export default function OrganizedSermonGrid({ sermons, isAdmin, onSermonUpdated, compact }) {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("featured");
   const [expandedSeries, setExpandedSeries] = useState(null);
   const [expandedMonth, setExpandedMonth] = useState(null);
+
+  const goToSermon = (id) => { navigate(`/sermon?id=${id}`); window.scrollTo(0, 0); };
 
   const { featured, latest, seriesList, monthsList } = useMemo(() => {
     const feat = sermons.filter(s => s.featured);
@@ -205,7 +207,7 @@ export default function OrganizedSermonGrid({ sermons, isAdmin, onSermonUpdated,
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {featured.map((s, i) => (
-                  <SermonCard key={s.id} s={s} idx={i} isAdmin={isAdmin} onUpdated={(u) => onSermonUpdated?.(u)} compact={compact} />
+                  <SermonCard key={s.id} s={s} idx={i} isAdmin={isAdmin} onUpdated={(u) => onSermonUpdated?.(u)} compact={compact} onNavigate={goToSermon} />
                 ))}
               </div>
             )}
@@ -217,7 +219,7 @@ export default function OrganizedSermonGrid({ sermons, isAdmin, onSermonUpdated,
           <motion.div key="latest" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {latest.slice(0, 12).map((s, i) => (
-                <SermonCard key={s.id} s={s} idx={i} isAdmin={isAdmin} onUpdated={(u) => onSermonUpdated?.(u)} compact={compact} />
+                <SermonCard key={s.id} s={s} idx={i} isAdmin={isAdmin} onUpdated={(u) => onSermonUpdated?.(u)} compact={compact} onNavigate={goToSermon} />
               ))}
             </div>
           </motion.div>
@@ -268,7 +270,7 @@ export default function OrganizedSermonGrid({ sermons, isAdmin, onSermonUpdated,
                       >
                         <div className="px-5 pb-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                           {group.items.map((s, i) => (
-                            <SermonCard key={s.id} s={s} idx={gi * 10 + i} isAdmin={isAdmin} onUpdated={(u) => onSermonUpdated?.(u)} compact={compact} />
+                            <SermonCard key={s.id} s={s} idx={gi * 10 + i} isAdmin={isAdmin} onUpdated={(u) => onSermonUpdated?.(u)} compact={compact} onNavigate={goToSermon} />
                           ))}
                         </div>
                         <div className="px-5 pb-4">
@@ -330,7 +332,7 @@ export default function OrganizedSermonGrid({ sermons, isAdmin, onSermonUpdated,
                       >
                         <div className="px-5 pb-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                           {group.items.map((s, i) => (
-                            <SermonCard key={s.id} s={s} idx={gi * 10 + i} isAdmin={isAdmin} onUpdated={(u) => onSermonUpdated?.(u)} compact={compact} />
+                            <SermonCard key={s.id} s={s} idx={gi * 10 + i} isAdmin={isAdmin} onUpdated={(u) => onSermonUpdated?.(u)} compact={compact} onNavigate={goToSermon} />
                           ))}
                         </div>
                         <div className="px-5 pb-4">
