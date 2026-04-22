@@ -4,14 +4,9 @@ import { base44 } from "@/api/base44Client";
 import { motion, AnimatePresence } from "framer-motion";
 import SummaryShareModal from "./SummaryShareModal";
 import NaturalVoicePlayer from "../NaturalVoicePlayer";
+import { REQUIRED_SECTIONS, buildSermonPrompt, SUMMARY_JSON_SCHEMA } from "@/lib/sermonPrompt";
 
-const SECTIONS = [
-  { id: "versiculo", emoji: "📖", label: "Versículo Clave", tag: "h3", match: "Versículo" },
-  { id: "reflexion", emoji: "💭", label: "Reflexión", tag: "h3", match: "Reflexión" },
-  { id: "puntos", emoji: "🔥", label: "Puntos Clave", tag: "h3", match: "Puntos" },
-  { id: "aplicacion", emoji: "🙏", label: "Aplicación Práctica", tag: "h3", match: "Aplicación" },
-  { id: "oracion", emoji: "✨", label: "Oración", tag: "h3", match: "Oración" },
-];
+const SECTIONS = REQUIRED_SECTIONS.map(s => ({ ...s, tag: "h3" }));
 
 function parseSections(html) {
   if (!html) return [];
@@ -43,23 +38,19 @@ export default function SermonSummaryCard({ sermon, isAdmin, onSummaryGenerated 
 
   const generateSummary = async () => {
     setGenerating(true);
-    const prompt = `Eres un pastor y escritor devocional cristiano de Nación de Fe Michigan (NDFM). A partir del siguiente sermón, genera un resumen en formato de devocional espiritual en español.
+    const prompt = buildSermonPrompt({
+      title: sermon.title, speaker: sermon.speaker, series: sermon.series, date: sermon.date,
+      mainTopic: sermon.category || "", keyVerses: [], pdfText: null
+    });
 
-REGLAS: Usa "Padre" en lugar de "Dios" (excepto citas bíblicas). Usa "Las Sagradas Escrituras" en lugar de "la Biblia". Escribe con calidez pastoral. Genera SOLO HTML limpio.
+    const result = await base44.integrations.Core.InvokeLLM({
+      prompt, model: "claude_sonnet_4_6", response_json_schema: SUMMARY_JSON_SCHEMA
+    });
 
-Sermón: "${sermon.title}" por ${sermon.speaker}
-Serie: ${sermon.series || "N/A"}
+    const cleaned = (result?.summary_html || "").replace(/^```html\s*/i, "").replace(/```\s*$/i, "").trim();
+    const takeaways = result?.key_takeaways || [];
 
-Formato:
-<h3>📖 Versículo Clave</h3><blockquote>[versículo con referencia]</blockquote>
-<h3>💭 Reflexión</h3><p>[2-3 párrafos]</p>
-<h3>🔥 Puntos Clave</h3><ul><li>[3 puntos]</li></ul>
-<h3>🙏 Aplicación Práctica</h3><p>[aplicación concreta]</p>
-<h3>✨ Oración</h3><p>[oración al Padre]</p>`;
-
-    const result = await base44.integrations.Core.InvokeLLM({ prompt });
-    const cleaned = (typeof result === "string" ? result : "").replace(/^```html\s*/i, "").replace(/```\s*$/i, "").replace(/^\s*html\s*/i, "").trim();
-    await base44.entities.Sermon.update(sermon.id, { ai_summary: cleaned });
+    await base44.entities.Sermon.update(sermon.id, { ai_summary: cleaned, key_takeaways: takeaways });
     if (onSummaryGenerated) onSummaryGenerated(cleaned);
     setGenerating(false);
     setExpanded(true);

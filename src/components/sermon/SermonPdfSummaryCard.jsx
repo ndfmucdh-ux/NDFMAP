@@ -10,6 +10,7 @@ import { useAuth } from "@/lib/AuthContext";
 import SummaryShareModal from "./SummaryShareModal";
 import SummaryActionPoints from "./SummaryActionPoints";
 import SermonListenButton from "../audio/SermonListenButton";
+import { buildSermonPrompt, SUMMARY_JSON_SCHEMA } from "@/lib/sermonPrompt";
 
 export default function SermonPdfSummaryCard({ sermon, isAdmin, onUpdated }) {
   const { user } = useAuth();
@@ -112,46 +113,13 @@ export default function SermonPdfSummaryCard({ sermon, isAdmin, onUpdated }) {
     const keyVerses = extracted?.output?.key_verses || [];
     const mainTopic = extracted?.output?.main_topic || "";
 
-    const prompt = `Eres un escritor devocional de Nación de Fe Michigan (NDFM). A partir del siguiente contenido COMPLETO de un sermón en PDF, genera DOS cosas:
-
-1. Un resumen devocional de AL MENOS 500 PALABRAS (esto es MUY IMPORTANTE — debe ser extenso y rico)
-2. Exactamente 7 puntos clave (takeaways) del sermón
-
-REGLAS DE LENGUAJE:
-- Siempre usa "Padre" o "el Padre" en lugar de "Dios", EXCEPTO en citas bíblicas textuales.
-- Siempre usa "Las Sagradas Escrituras" en lugar de "la Biblia" o "La Palabra de Dios".
-- Escribe en español con calidez pastoral y profundidad espiritual.
-- NO incluyas la palabra "html" ni ningún tag técnico al inicio.
-- Genera SOLO JSON válido como respuesta.
-
-DATOS DEL SERMÓN:
-Título: "${s.title}"
-Predicador: ${s.speaker}
-Serie: ${s.series || "N/A"}
-Fecha: ${s.date || "N/A"}
-Tema principal: ${mainTopic}
-Versículos clave encontrados: ${keyVerses.join(", ") || "No especificados"}
-
-CONTENIDO COMPLETO DEL PDF:
-${pdfText.substring(0, 12000)}`;
+    const prompt = buildSermonPrompt({
+      title: s.title, speaker: s.speaker, series: s.series, date: s.date,
+      mainTopic, keyVerses, pdfText
+    });
 
     const result = await base44.integrations.Core.InvokeLLM({
-      prompt,
-      model: "claude_sonnet_4_6",
-      response_json_schema: {
-        type: "object",
-        properties: {
-          summary_html: {
-            type: "string",
-            description: "Resumen devocional en HTML con h3, p, blockquote, ul/li. Mínimo 500 palabras. Secciones: Versículo Clave, Tema Central, Reflexión del Mensaje (3-4 párrafos), Puntos Clave (lista), Versículos Referenciados, Aplicación Práctica, Declaración de Fe, Oración."
-          },
-          key_takeaways: {
-            type: "array",
-            items: { type: "string" },
-            description: "Exactamente 7 puntos clave (takeaways) del sermón, cada uno en una oración clara y concisa."
-          }
-        }
-      }
+      prompt, model: "claude_sonnet_4_6", response_json_schema: SUMMARY_JSON_SCHEMA
     });
 
     const summaryHtml = (result?.summary_html || "").replace(/^```html\s*/i, "").replace(/```\s*$/i, "").trim();
@@ -182,42 +150,13 @@ ${pdfText.substring(0, 12000)}`;
     const keyVerses = extracted?.output?.key_verses || [];
     const mainTopic = extracted?.output?.main_topic || "";
 
+    const prompt = buildSermonPrompt({
+      title: sermon.title, speaker: sermon.speaker, series: sermon.series, date: sermon.date,
+      mainTopic, keyVerses, pdfText
+    });
+
     const result = await base44.integrations.Core.InvokeLLM({
-      prompt: `Eres un escritor devocional de Nación de Fe Michigan (NDFM). A partir del siguiente contenido COMPLETO de un sermón en PDF, genera DOS cosas:
-
-1. Un resumen devocional de AL MENOS 500 PALABRAS en HTML
-2. Exactamente 7 puntos clave (takeaways) del sermón
-
-REGLAS DE LENGUAJE:
-- Siempre usa "Padre" o "el Padre" en lugar de "Dios", EXCEPTO en citas bíblicas textuales.
-- Siempre usa "Las Sagradas Escrituras" en lugar de "la Biblia" o "La Palabra de Dios".
-- Escribe en español con calidez pastoral y profundidad espiritual.
-
-DATOS DEL SERMÓN:
-Título: "${sermon.title}"
-Predicador: ${sermon.speaker}
-Serie: ${sermon.series || "N/A"}
-Fecha: ${sermon.date || "N/A"}
-Tema principal: ${mainTopic}
-Versículos clave: ${keyVerses.join(", ") || "No especificados"}
-
-CONTENIDO DEL PDF:
-${pdfText.substring(0, 12000)}`,
-      model: "claude_sonnet_4_6",
-      response_json_schema: {
-        type: "object",
-        properties: {
-          summary_html: {
-            type: "string",
-            description: "Resumen devocional en HTML con h3, p, blockquote, ul/li. Mínimo 500 palabras. Secciones: Versículo Clave, Tema Central, Reflexión del Mensaje (3-4 párrafos), Puntos Clave, Versículos Referenciados, Aplicación Práctica, Declaración de Fe, Oración."
-          },
-          key_takeaways: {
-            type: "array",
-            items: { type: "string" },
-            description: "Exactamente 7 puntos clave del sermón, cada uno en una oración clara y concisa."
-          }
-        }
-      }
+      prompt, model: "claude_sonnet_4_6", response_json_schema: SUMMARY_JSON_SCHEMA
     });
 
     const cleaned = (result?.summary_html || "").replace(/^```html\s*/i, "").replace(/```\s*$/i, "").trim();
