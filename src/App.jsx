@@ -106,6 +106,9 @@ import MultiSiteFCD from './pages/MultiSiteFCD';
 import BulkRegenerate from './pages/BulkRegenerate';
 import RedFCD from './pages/RedFCD';
 import SanctuaryCollective from './pages/SanctuaryCollective';
+import AdminTienda from './pages/AdminTienda';
+import SermonesUCDH from './pages/SermonesUCDH';
+import SermonesFCD from './pages/sermonesFCD';
 
 /* Scroll to top on every route change — fixes pages showing at bottom */
 function ScrollToTop() {
@@ -265,6 +268,9 @@ const AuthenticatedApp = () => {
       <Route path="/admin/bulk-regenerate" element={<BulkRegenerate />} />
       <Route path="/red-fcd" element={<RedFCD />} />
       <Route path="/sanctuary" element={<SanctuaryCollective />} />
+      <Route path="/admin/tienda" element={<AdminTienda />} />
+      <Route path="/sermones-ucdh" element={<SermonesUCDH />} />
+      <Route path="/sermones-fcd" element={<SermonesFCD />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
         <PersistentAudioBar />

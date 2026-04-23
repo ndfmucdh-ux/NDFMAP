@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { X, ShoppingBag, Heart, BookOpen, ChevronLeft, ChevronRight, Minus, Plus, Star } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, ShoppingBag, Heart, BookOpen, ChevronLeft, ChevronRight, Minus, Plus, Star, CreditCard } from "lucide-react";
+import PaymentMethodModal from "./PaymentMethodModal";
 
 export default function ProductQuickView({ product, onClose, onAddToCart }) {
   const [selectedSize, setSelectedSize] = useState(product.sizes?.[0] || null);
@@ -8,6 +9,8 @@ export default function ProductQuickView({ product, onClose, onAddToCart }) {
   const [qty, setQty] = useState(1);
   const [imgIdx, setImgIdx] = useState(0);
   const [showStory, setShowStory] = useState(false);
+  const [showPayment, setShowPayment] = useState(false);
+  const hasPaymentLinks = !!(product.tithely_url || product.mercantile_url);
 
   const images = product.images?.length ? product.images : ["https://images.unsplash.com/photo-1507692049790-de58290a4334?w=800&q=80"];
 
@@ -129,17 +132,33 @@ export default function ProductQuickView({ product, onClose, onAddToCart }) {
             )}
 
             {/* Actions */}
-            <div className="mt-auto flex gap-3">
-              <button
-                onClick={() => onAddToCart?.({ ...product, selectedSize, selectedColor, qty })}
-                className="flex-1 flex items-center justify-center gap-2 bg-ndfm-gold hover:bg-ndfm-gold-light text-ndfm-dark font-sans font-black text-[13px] tracking-[1px] py-4 rounded-xl shadow-gold transition-all"
-              >
-                <ShoppingBag size={16} /> Add to Cart — ${(product.price * qty).toFixed(2)}
-              </button>
+            <div className="mt-auto flex flex-col gap-3">
+              <div className="flex gap-3">
+                <button
+                  onClick={() => onAddToCart?.({ ...product, selectedSize, selectedColor, qty })}
+                  className="flex-1 flex items-center justify-center gap-2 bg-ndfm-gold hover:bg-ndfm-gold-light text-ndfm-dark font-sans font-black text-[13px] tracking-[1px] py-4 rounded-xl shadow-gold transition-all"
+                >
+                  <ShoppingBag size={16} /> Add to Cart — ${(product.price * qty).toFixed(2)}
+                </button>
+              </div>
+              {hasPaymentLinks && (
+                <button
+                  onClick={() => setShowPayment(true)}
+                  className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-sans font-bold text-[13px] py-3.5 rounded-xl transition-all"
+                >
+                  <CreditCard size={16} /> Comprar Ahora
+                </button>
+              )}
             </div>
           </div>
         </div>
       </motion.div>
+
+      <AnimatePresence>
+        {showPayment && (
+          <PaymentMethodModal product={product} qty={qty} onClose={() => setShowPayment(false)} />
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }

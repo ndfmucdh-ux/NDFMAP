@@ -2,7 +2,10 @@ import { useState, useEffect, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { AnimatePresence, motion } from "framer-motion";
-import { Search, Filter, ShoppingBag, X, ArrowLeft } from "lucide-react";
+import { Search, Filter, ShoppingBag, X, ArrowLeft, Settings } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { isAdminRole } from "@/lib/roles";
+import PaymentMethodModal from "../components/store/PaymentMethodModal";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import StoreHero from "../components/store/StoreHero";
@@ -26,6 +29,8 @@ const CATEGORIES = [
 
 export default function SanctuaryCollective() {
   const { user } = useAuth();
+  const navigate = useNavigate();
+  const isAdmin = isAdminRole(user);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -33,6 +38,7 @@ export default function SanctuaryCollective() {
   const [quickView, setQuickView] = useState(null);
   const [cart, setCart] = useState([]);
   const [showCart, setShowCart] = useState(false);
+  const [paymentItem, setPaymentItem] = useState(null);
   const shopRef = useRef(null);
 
   useEffect(() => {
@@ -70,6 +76,16 @@ export default function SanctuaryCollective() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
+
+      {/* Admin quick link */}
+      {isAdmin && (
+        <button
+          onClick={() => navigate("/admin/tienda")}
+          className="fixed top-24 right-4 z-50 flex items-center gap-2 bg-ndfm-surface/80 backdrop-blur-md border border-ndfm-gold/20 px-4 py-2 rounded-full text-ndfm-gold font-sans text-[11px] font-bold hover:bg-ndfm-surface transition-colors"
+        >
+          <Settings size={14} /> Admin Tienda
+        </button>
+      )}
 
       {/* ═══ IMMERSIVE HERO ═══ */}
       <StoreHero onExplore={scrollToShop} />
@@ -220,7 +236,18 @@ export default function SanctuaryCollective() {
                     <span className="font-sans text-white/50 text-[14px]">Subtotal</span>
                     <span className="font-sans font-black text-white text-[18px]">${cartTotal.toFixed(2)}</span>
                   </div>
-                  <button className="w-full bg-ndfm-gold hover:bg-ndfm-gold-light text-ndfm-dark font-sans font-black text-[13px] tracking-[1px] py-4 rounded-xl shadow-gold transition-all">
+                  <button
+                    onClick={() => {
+                      // Find first cart item with payment links
+                      const withLinks = cart.find(i => i.tithely_url || i.mercantile_url);
+                      if (withLinks) {
+                        setPaymentItem({ ...withLinks, price: cartTotal, qty: 1 });
+                      } else {
+                        toast("No hay enlaces de pago configurados. Contacta al administrador.");
+                      }
+                    }}
+                    className="w-full bg-ndfm-gold hover:bg-ndfm-gold-light text-ndfm-dark font-sans font-black text-[13px] tracking-[1px] py-4 rounded-xl shadow-gold transition-all"
+                  >
                     Proceed to Checkout
                   </button>
                   <p className="text-center font-sans text-[10px] text-white/25 mt-3">Every purchase supports ministry</p>
@@ -235,6 +262,13 @@ export default function SanctuaryCollective() {
       <AnimatePresence>
         {quickView && (
           <ProductQuickView product={quickView} onClose={() => setQuickView(null)} onAddToCart={addToCart} />
+        )}
+      </AnimatePresence>
+
+      {/* ═══ PAYMENT METHOD MODAL ═══ */}
+      <AnimatePresence>
+        {paymentItem && (
+          <PaymentMethodModal product={paymentItem} qty={1} onClose={() => setPaymentItem(null)} />
         )}
       </AnimatePresence>
 

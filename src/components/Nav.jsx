@@ -26,10 +26,12 @@ const navLinks = [
   { label: "Predicadores", href: "/predicadores" },
   { type: "pill", label: "Red Ap. FCD", href: "/red-fcd", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png", sub: [
     { label: "Hub Red FCD", href: "/red-fcd" },
+    { label: "Mensajes FCD", href: "/sermones-fcd" },
     { label: "Ap. Rafael Mojica", href: "/apostoles" },
     { label: "Ap. Claribel Mojica", href: "/ap-claribel-mojica" },
   ]},
   { type: "pill", label: "Red Ap. UCDH", href: "/red-ucdh", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png", sub: [
+    { label: "Mensajes UCDH", href: "/sermones-ucdh" },
     { label: "Ap. Danny Soria", href: "/ap-danny-soria" },
     { label: "Ap. Damaris Soria", href: "/ap-damaris-soria" },
   ]},
