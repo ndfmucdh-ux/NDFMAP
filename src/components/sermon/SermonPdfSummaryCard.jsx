@@ -10,7 +10,86 @@ import { useAuth } from "@/lib/AuthContext";
 import SummaryShareModal from "./SummaryShareModal";
 import SummaryActionPoints from "./SummaryActionPoints";
 import SermonListenButton from "../audio/SermonListenButton";
+import SermonSectionContent from "./SermonSectionContent";
 import { isAdminRole } from "@/lib/roles";
+import { REQUIRED_SECTIONS } from "@/lib/sermonPrompt";
+
+const SECTIONS_META = REQUIRED_SECTIONS.map(s => ({ ...s, tag: "h3" }));
+
+const SECT_COLORS = [
+  { bg: "from-amber-500/10 to-yellow-500/5", border: "border-amber-400/20", text: "text-amber-400" },
+  { bg: "from-violet-500/10 to-purple-500/5", border: "border-violet-400/20", text: "text-violet-400" },
+  { bg: "from-rose-500/10 to-pink-500/5", border: "border-rose-400/20", text: "text-rose-400" },
+  { bg: "from-emerald-500/10 to-teal-500/5", border: "border-emerald-400/20", text: "text-emerald-400" },
+  { bg: "from-sky-500/10 to-blue-500/5", border: "border-sky-400/20", text: "text-sky-400" },
+  { bg: "from-fuchsia-500/10 to-purple-500/5", border: "border-fuchsia-400/20", text: "text-fuchsia-400" },
+  { bg: "from-teal-500/10 to-cyan-500/5", border: "border-teal-400/20", text: "text-teal-400" },
+  { bg: "from-orange-500/10 to-red-500/5", border: "border-orange-400/20", text: "text-orange-400" },
+];
+
+const LEGACY_MATCHERS = [
+  { match: "Puntos Clave", target: "puntos" },
+  { match: "Puntos", target: "puntos" },
+];
+
+function parseSectionsFromHtml(html) {
+  if (!html) return [];
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, "text/html");
+  const nodes = Array.from(doc.body.children);
+  const sections = [];
+  let current = null;
+  for (const node of nodes) {
+    if (node.tagName === "H3") {
+      if (current) sections.push(current);
+      const text = node.textContent || "";
+      let meta = SECTIONS_META.find(s => text.includes(s.match));
+      if (!meta) {
+        const legacy = LEGACY_MATCHERS.find(l => text.includes(l.match));
+        if (legacy) meta = SECTIONS_META.find(s => s.id === legacy.target);
+      }
+      if (!meta) meta = { id: `s${sections.length}`, emoji: "📌", label: text.replace(/[📖💭🔥🙏✨📌📚🎯🕊️]/g, "").trim() };
+      current = { ...meta, label: meta.label || text, content: "" };
+    } else if (current) {
+      current.content += node.outerHTML;
+    }
+  }
+  if (current) sections.push(current);
+  return sections;
+}
+
+function SermonParsedSections({ htmlContent, sermonId }) {
+  const [activeSection, setActiveSection] = useState(null);
+  const sections = parseSectionsFromHtml(htmlContent);
+  if (!sections.length) return <div className="devocional-clase-content" dangerouslySetInnerHTML={{ __html: htmlContent }} />;
+
+  return (
+    <div className="space-y-2">
+      {sections.map((s, i) => {
+        const sc = SECT_COLORS[i % SECT_COLORS.length];
+        const isOpen = activeSection === i;
+        return (
+          <div key={i} className={`rounded-xl border transition-all duration-300 overflow-hidden bg-gradient-to-r ${sc.bg} ${isOpen ? `${sc.border} shadow-md` : `${sc.border} opacity-80 hover:opacity-100`}`}>
+            <button onClick={() => setActiveSection(isOpen ? null : i)} className="w-full flex items-center gap-3 px-4 py-3 text-left">
+              <span className="text-[16px]">{s.emoji}</span>
+              <span className={`font-sans text-[12px] font-bold flex-1 ${isOpen ? sc.text : 'text-white'}`}>{s.label}</span>
+              <ChevronDown size={14} className={`${sc.text} transition-transform ${isOpen ? "rotate-180" : ""}`} />
+            </button>
+            <AnimatePresence>
+              {isOpen && (
+                <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} className="overflow-hidden">
+                  <div className="px-4 pb-4">
+                    <SermonSectionContent htmlContent={s.content} sectionId={s.id} sermonId={sermonId} />
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function SermonPdfSummaryCard({ sermon, isAdmin, onUpdated }) {
   const { user } = useAuth();
@@ -266,21 +345,33 @@ export default function SermonPdfSummaryCard({ sermon, isAdmin, onUpdated }) {
               {sermon.key_takeaways?.length > 0 && (
                 <div className="mb-6 bg-ndfm-gold/5 border border-ndfm-gold/15 rounded-2xl p-5">
                   <h4 className="font-sans text-[11px] font-black tracking-[2px] text-ndfm-gold uppercase mb-3 flex items-center gap-2">
-                    <Flame size={14} /> 7 Puntos Clave
+                    <Flame size={14} /> Puntos de Acción
                   </h4>
                   <ol className="space-y-2">
-                    {sermon.key_takeaways.map((t, i) => (
-                      <li key={i} className="flex items-start gap-3 font-sans text-[13px] text-white/75 leading-relaxed">
-                        <span className="shrink-0 w-6 h-6 rounded-full bg-ndfm-gold/15 text-ndfm-gold font-bold text-[10px] flex items-center justify-center mt-0.5">{i + 1}</span>
-                        {t}
-                      </li>
-                    ))}
+                    {sermon.key_takeaways.map((t, i) => {
+                      const ACTION_COLORS = [
+                        { bg: "bg-amber-500/10", border: "border-amber-500/25", numBg: "bg-amber-500/20", numText: "text-amber-400" },
+                        { bg: "bg-violet-500/10", border: "border-violet-500/25", numBg: "bg-violet-500/20", numText: "text-violet-400" },
+                        { bg: "bg-emerald-500/10", border: "border-emerald-500/25", numBg: "bg-emerald-500/20", numText: "text-emerald-400" },
+                        { bg: "bg-rose-500/10", border: "border-rose-500/25", numBg: "bg-rose-500/20", numText: "text-rose-400" },
+                        { bg: "bg-sky-500/10", border: "border-sky-500/25", numBg: "bg-sky-500/20", numText: "text-sky-400" },
+                        { bg: "bg-fuchsia-500/10", border: "border-fuchsia-500/25", numBg: "bg-fuchsia-500/20", numText: "text-fuchsia-400" },
+                        { bg: "bg-teal-500/10", border: "border-teal-500/25", numBg: "bg-teal-500/20", numText: "text-teal-400" },
+                      ];
+                      const ac = ACTION_COLORS[i % ACTION_COLORS.length];
+                      return (
+                        <li key={i} className={`flex items-start gap-3 ${ac.bg} border ${ac.border} rounded-xl px-3.5 py-2.5`}>
+                          <span className={`shrink-0 w-6 h-6 rounded-full ${ac.numBg} ${ac.numText} font-bold text-[10px] flex items-center justify-center mt-0.5`}>{i + 1}</span>
+                          <span className="font-sans text-[13px] text-white/75 leading-relaxed">{t}</span>
+                        </li>
+                      );
+                    })}
                   </ol>
                 </div>
               )}
 
-              {/* Summary content */}
-              <div className="devocional-clase-content" dangerouslySetInnerHTML={{ __html: cleanedSummary }} />
+              {/* Summary content — parsed into colored sections */}
+              <SermonParsedSections htmlContent={cleanedSummary} sermonId={sermon.id} />
 
               {/* Action Points Section */}
               <SummaryActionPoints sermon={sermon} />

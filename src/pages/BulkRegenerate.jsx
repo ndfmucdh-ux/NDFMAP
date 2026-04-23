@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
-import { Wand2, Loader2, CheckCircle2, XCircle, Play, Pause, ArrowLeft, AlertTriangle, RotateCcw } from "lucide-react";
+import { Wand2, Loader2, CheckCircle2, XCircle, Play, Pause, ArrowLeft, AlertTriangle, RotateCcw, Search, ChevronDown } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { isAdminRole } from "@/lib/roles";
 
@@ -27,6 +27,9 @@ export default function BulkRegenerate({ embedded }) {
   const [log, setLog] = useState([]);
   const [stats, setStats] = useState({ total: 0, success: 0, failed: 0, currentIndex: 0 });
   const logEndRef = useRef(null);
+  const [manualSearch, setManualSearch] = useState("");
+  const [manualProcessing, setManualProcessing] = useState(null); // sermonId being processed
+  const [showManual, setShowManual] = useState(false);
 
   useEffect(() => {
     if (!isAdmin) { setLoading(false); return; }
@@ -117,6 +120,30 @@ export default function BulkRegenerate({ embedded }) {
     setPaused(false);
   };
 
+  const regenerateSingle = async (s) => {
+    setManualProcessing(s.id);
+    addLog(`[Manual] Processing: ${s.title}`, "info");
+    try {
+      const res = await base44.functions.invoke("regenerateSingleSermon", { sermonId: s.id });
+      if (res.data?.success) {
+        addLog(`✓ ${s.title} (${res.data.chars} chars)`, "success");
+        // Refresh sermons list
+        const all = await base44.entities.Sermon.list("-created_date", 500);
+        setSermons(all);
+        setNeedsFix(all.filter(s2 => !hasProperFormat(s2.ai_summary)));
+      } else {
+        addLog(`✗ ${s.title}: ${res.data?.error || "Unknown error"}`, "error");
+      }
+    } catch (err) {
+      addLog(`✗ ${s.title}: ${err.message}`, "error");
+    }
+    setManualProcessing(null);
+  };
+
+  const filteredSermons = manualSearch.trim()
+    ? sermons.filter(s => s.title?.toLowerCase().includes(manualSearch.toLowerCase()) || s.speaker?.toLowerCase().includes(manualSearch.toLowerCase()))
+    : sermons;
+
   const pct = stats.total > 0 ? Math.round((stats.currentIndex / stats.total) * 100) : 0;
 
   return (
@@ -198,6 +225,50 @@ export default function BulkRegenerate({ embedded }) {
             {running && (
               <div className="flex items-center gap-2 font-sans text-[12px] text-ndfm-gold">
                 <Loader2 size={14} className="animate-spin" /> Procesando...
+              </div>
+            )}
+          </div>
+
+          {/* Manual single-sermon regeneration */}
+          <div className="mb-6">
+            <button onClick={() => setShowManual(!showManual)} className="flex items-center gap-2 font-sans text-[12px] font-bold text-white/50 hover:text-ndfm-gold transition-colors mb-3">
+              <Wand2 size={13} /> Regenerar Individual
+              <ChevronDown size={13} className={`transition-transform ${showManual ? "rotate-180" : ""}`} />
+            </button>
+            {showManual && (
+              <div className="bg-black/20 border border-white/10 rounded-2xl p-4">
+                <div className="relative mb-3">
+                  <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30" />
+                  <input
+                    value={manualSearch}
+                    onChange={(e) => setManualSearch(e.target.value)}
+                    placeholder="Buscar sermón por título o predicador..."
+                    className="w-full bg-black/30 border border-white/10 rounded-xl pl-9 pr-4 py-2.5 font-sans text-[13px] text-white placeholder:text-white/25 focus:border-ndfm-gold/40 outline-none"
+                  />
+                </div>
+                <div className="max-h-[250px] overflow-y-auto space-y-1.5">
+                  {filteredSermons.slice(0, 30).map((s) => {
+                    const hasFormat = hasProperFormat(s.ai_summary);
+                    const isProcessing = manualProcessing === s.id;
+                    return (
+                      <div key={s.id} className="flex items-center gap-2 font-sans text-[11px] group">
+                        <span className={`w-2 h-2 rounded-full shrink-0 ${hasFormat ? "bg-emerald-400" : "bg-amber-400"}`} />
+                        <span className="text-white/60 truncate flex-1">{s.title}</span>
+                        <span className="text-white/20 shrink-0">{s.speaker}</span>
+                        <button
+                          onClick={() => regenerateSingle(s)}
+                          disabled={isProcessing || running}
+                          className="shrink-0 flex items-center gap-1 bg-ndfm-gold/10 border border-ndfm-gold/20 hover:bg-ndfm-gold/20 text-ndfm-gold font-bold text-[10px] px-2.5 py-1 rounded-lg transition-all disabled:opacity-40"
+                        >
+                          {isProcessing ? <Loader2 size={10} className="animate-spin" /> : <RotateCcw size={10} />}
+                          {isProcessing ? "..." : "Regenerar"}
+                        </button>
+                      </div>
+                    );
+                  })}
+                  {filteredSermons.length === 0 && <p className="text-white/25 text-center py-4 text-[11px]">No se encontraron sermones</p>}
+                  {filteredSermons.length > 30 && <p className="text-white/20 text-center text-[10px] pt-2">Mostrando 30 de {filteredSermons.length} — refina tu búsqueda</p>}
+                </div>
               </div>
             )}
           </div>

@@ -4,10 +4,17 @@ import { base44 } from "@/api/base44Client";
 import { motion, AnimatePresence } from "framer-motion";
 import SummaryShareModal from "./SummaryShareModal";
 import NaturalVoicePlayer from "../NaturalVoicePlayer";
+import SermonSectionContent from "./SermonSectionContent";
 import { REQUIRED_SECTIONS } from "@/lib/sermonPrompt";
 import { isAdminRole } from "@/lib/roles";
 
 const SECTIONS = REQUIRED_SECTIONS.map(s => ({ ...s, tag: "h3" }));
+
+// Extra matchers for legacy sermons that used "Puntos Clave" instead of "Enseñanzas"
+const LEGACY_MATCHERS = [
+  { match: "Puntos Clave", target: "puntos" },
+  { match: "Puntos", target: "puntos" },
+];
 
 function parseSections(html) {
   if (!html) return [];
@@ -21,7 +28,12 @@ function parseSections(html) {
     if (node.tagName === "H3") {
       if (current) sections.push(current);
       const text = node.textContent || "";
-      const meta = SECTIONS.find(s => text.includes(s.match)) || { id: `s${sections.length}`, emoji: "📌", label: text.replace(/[📖💭🔥🙏✨📌]/g, "").trim() };
+      let meta = SECTIONS.find(s => text.includes(s.match));
+      if (!meta) {
+        const legacy = LEGACY_MATCHERS.find(l => text.includes(l.match));
+        if (legacy) meta = SECTIONS.find(s => s.id === legacy.target);
+      }
+      if (!meta) meta = { id: `s${sections.length}`, emoji: "📌", label: text.replace(/[📖💭🔥🙏✨📌📚🎯🕊️]/g, "").trim() };
       current = { ...meta, label: meta.label || text, content: "" };
     } else if (current) {
       current.content += node.outerHTML;
@@ -109,6 +121,9 @@ export default function SermonSummaryCard({ sermon, isAdmin, onSummaryGenerated 
                        { bg: "from-rose-500/10 to-pink-500/5", border: "border-rose-400/20", text: "text-rose-400" },
                        { bg: "from-emerald-500/10 to-teal-500/5", border: "border-emerald-400/20", text: "text-emerald-400" },
                        { bg: "from-sky-500/10 to-blue-500/5", border: "border-sky-400/20", text: "text-sky-400" },
+                       { bg: "from-fuchsia-500/10 to-purple-500/5", border: "border-fuchsia-400/20", text: "text-fuchsia-400" },
+                       { bg: "from-teal-500/10 to-cyan-500/5", border: "border-teal-400/20", text: "text-teal-400" },
+                       { bg: "from-orange-500/10 to-red-500/5", border: "border-orange-400/20", text: "text-orange-400" },
                      ];
                      const sc = SECT_COLORS[i % SECT_COLORS.length];
                      const isOpen = activeSection === i;
@@ -122,7 +137,9 @@ export default function SermonSummaryCard({ sermon, isAdmin, onSummaryGenerated 
                           <AnimatePresence>
                             {isOpen && (
                               <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} className="overflow-hidden">
-                                <div className="px-4 pb-4 devocional-clase-content" dangerouslySetInnerHTML={{ __html: s.content }} />
+                                <div className="px-4 pb-4">
+                                  <SermonSectionContent htmlContent={s.content} sectionId={s.id} sermonId={sermon.id} />
+                                </div>
                               </motion.div>
                             )}
                           </AnimatePresence>
