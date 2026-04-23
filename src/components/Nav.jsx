@@ -24,7 +24,8 @@ const navLinks = [
   { label: "Blog de Predicaciones", href: "/blog-predicaciones" },
   { label: "Series de Predicaciones", href: "/series-predicaciones" },
   { label: "Predicadores", href: "/predicadores" },
-  { type: "pill", label: "Red Ap. FCD", href: "/apostoles", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png", sub: [
+  { type: "pill", label: "Red Ap. FCD", href: "/red-fcd", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png", sub: [
+    { label: "Hub Red FCD", href: "/red-fcd" },
     { label: "Ap. Rafael Mojica", href: "/apostoles" },
     { label: "Ap. Claribel Mojica", href: "/ap-claribel-mojica" },
   ]},
@@ -97,6 +98,7 @@ const navLinks = [
 { label: "TAREAS", href: "/tareas", items: null },
 { label: "PERSONAS", href: "/people-crm", items: null },
 { label: "DAR", href: "/donaciones", items: null },
+{ label: "TIENDA", href: "/sanctuary", items: null },
 { label: "NOVEDADES", href: "/changelog", items: null },
 { label: "CAMPUS", href: "/campus", items: [
   { label: "Hub Multi-Campus", href: "/campus" },

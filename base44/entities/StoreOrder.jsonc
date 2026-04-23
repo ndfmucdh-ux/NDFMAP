@@ -1,0 +1,60 @@
+{
+  "name": "StoreOrder",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "title": "Email del comprador"
+    },
+    "user_name": {
+      "type": "string",
+      "title": "Nombre"
+    },
+    "items": {
+      "type": "string",
+      "title": "Items JSON (array of {product_id, name, qty, price, size, color})"
+    },
+    "subtotal": {
+      "type": "number",
+      "title": "Subtotal"
+    },
+    "donation_amount": {
+      "type": "number",
+      "default": 0,
+      "title": "Donaci\u00f3n adicional"
+    },
+    "total": {
+      "type": "number",
+      "title": "Total"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "paid",
+        "processing",
+        "shipped",
+        "delivered",
+        "cancelled"
+      ],
+      "default": "pending",
+      "title": "Estado"
+    },
+    "shipping_address": {
+      "type": "string",
+      "title": "Direcci\u00f3n de env\u00edo"
+    },
+    "tracking_number": {
+      "type": "string",
+      "title": "N\u00famero de rastreo"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notas"
+    }
+  },
+  "required": [
+    "user_email",
+    "total"
+  ]
+}

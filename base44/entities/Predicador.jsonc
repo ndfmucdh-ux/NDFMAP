@@ -21,6 +21,16 @@
     "messages": {
       "type": "number",
       "default": 0
+    },
+    "network": {
+      "type": "string",
+      "enum": [
+        "ucdh",
+        "fcd",
+        "both"
+      ],
+      "default": "both",
+      "title": "Red Apost\u00f3lica"
     }
   },
   "required": [

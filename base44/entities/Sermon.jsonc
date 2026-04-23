@@ -66,6 +66,16 @@
       "type": "boolean",
       "title": "Destacado",
       "default": false
+    },
+    "network": {
+      "type": "string",
+      "enum": [
+        "ucdh",
+        "fcd",
+        "shared"
+      ],
+      "default": "shared",
+      "title": "Red Apost\u00f3lica"
     }
   },
   "required": [
