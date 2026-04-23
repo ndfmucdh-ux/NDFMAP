@@ -16,15 +16,15 @@ import StoreImpactBar from "../components/store/StoreImpactBar";
 import { toast } from "sonner";
 
 const CATEGORIES = [
-  { key: "all", label: "All" },
-  { key: "apparel", label: "Apparel" },
-  { key: "devotional", label: "Devotionals" },
-  { key: "jewelry", label: "Jewelry" },
-  { key: "books", label: "Books" },
-  { key: "bundles", label: "Bundles" },
-  { key: "art", label: "Art" },
-  { key: "music", label: "Music" },
-  { key: "accessories", label: "Accessories" },
+  { key: "all", label: "Todos" },
+  { key: "apparel", label: "Ropa" },
+  { key: "devotional", label: "Devocionales" },
+  { key: "jewelry", label: "Joyería" },
+  { key: "books", label: "Libros" },
+  { key: "bundles", label: "Paquetes" },
+  { key: "art", label: "Arte" },
+  { key: "music", label: "Música" },
+  { key: "accessories", label: "Accesorios" },
 ];
 
 export default function SanctuaryCollective() {
@@ -101,8 +101,8 @@ export default function SanctuaryCollective() {
         <section className="py-20 px-4 md:px-6 bg-ndfm-deeper">
           <div className="max-w-[1200px] mx-auto">
             <div className="text-center mb-12">
-              <span className="font-sans text-[9px] font-black tracking-[6px] text-ndfm-gold/60 uppercase mb-3 block">EDITOR'S PICKS</span>
-              <h2 className="font-serif font-black text-white text-[28px] md:text-[40px]">Featured</h2>
+              <span className="font-sans text-[9px] font-black tracking-[6px] text-ndfm-gold/60 uppercase mb-3 block">SELECCIÓN ESPECIAL</span>
+              <h2 className="font-serif font-black text-white text-[28px] md:text-[40px]">Destacados</h2>
               <div className="w-12 h-[2px] bg-ndfm-gold/40 mx-auto mt-4" />
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -118,8 +118,8 @@ export default function SanctuaryCollective() {
       <section ref={shopRef} className="py-20 px-4 md:px-6">
         <div className="max-w-[1200px] mx-auto">
           <div className="text-center mb-10">
-            <span className="font-sans text-[9px] font-black tracking-[6px] text-ndfm-gold/60 uppercase mb-3 block">THE COLLECTION</span>
-            <h2 className="font-serif font-black text-white text-[28px] md:text-[40px]">Shop All</h2>
+            <span className="font-sans text-[9px] font-black tracking-[6px] text-ndfm-gold/60 uppercase mb-3 block">LA COLECCIÓN</span>
+            <h2 className="font-serif font-black text-white text-[28px] md:text-[40px]">Tienda Completa</h2>
             <div className="w-12 h-[2px] bg-ndfm-gold/40 mx-auto mt-4" />
           </div>
 
@@ -130,7 +130,7 @@ export default function SanctuaryCollective() {
               <input
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                placeholder="Search products..."
+                placeholder="Buscar productos..."
                 className="w-full pl-10 pr-4 py-3 font-sans text-[13px] text-white bg-ndfm-surface border border-white/8 rounded-xl focus:border-ndfm-gold/40 outline-none transition-colors"
               />
             </div>
@@ -167,8 +167,8 @@ export default function SanctuaryCollective() {
             </div>
           ) : filtered.length === 0 ? (
             <div className="text-center py-20">
-              <p className="font-serif text-white/30 text-[18px] mb-2">No products found</p>
-              <p className="font-sans text-white/20 text-[13px]">Try a different search or category</p>
+              <p className="font-serif text-white/30 text-[18px] mb-2">No se encontraron productos</p>
+              <p className="font-sans text-white/20 text-[13px]">Intenta con otra categoría o búsqueda</p>
             </div>
           ) : (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -207,12 +207,12 @@ export default function SanctuaryCollective() {
               onClick={e => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-6">
-                <h3 className="font-serif font-bold text-white text-[20px]">Your Cart ({cart.length})</h3>
+                <h3 className="font-serif font-bold text-white text-[20px]">Tu Carrito ({cart.length})</h3>
                 <button onClick={() => setShowCart(false)} className="text-white/40 hover:text-white"><X size={20} /></button>
               </div>
 
               {cart.length === 0 ? (
-                <p className="text-center text-white/30 font-sans text-[13px] py-10">Your cart is empty</p>
+                <p className="text-center text-white/30 font-sans text-[13px] py-10">Tu carrito está vacío</p>
               ) : (
                 <div className="space-y-4">
                   {cart.map(item => (
@@ -249,9 +249,9 @@ export default function SanctuaryCollective() {
                     }}
                     className="w-full bg-ndfm-gold hover:bg-ndfm-gold-light text-ndfm-dark font-sans font-black text-[13px] tracking-[1px] py-4 rounded-xl shadow-gold transition-all"
                   >
-                    Proceed to Checkout
+                    Proceder al Pago
                   </button>
-                  <p className="text-center font-sans text-[10px] text-white/25 mt-3">Every purchase supports ministry</p>
+                  <p className="text-center font-sans text-[10px] text-white/25 mt-3">Cada compra apoya al ministerio</p>
                 </div>
               )}
             </motion.div>

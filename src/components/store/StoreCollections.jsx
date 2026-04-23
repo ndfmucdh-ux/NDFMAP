@@ -15,13 +15,13 @@ export default function StoreCollections({ onSelectCollection }) {
     <section className="py-24 px-4 md:px-6 bg-ndfm-dark">
       <div className="max-w-[1100px] mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-          <span className="inline-block font-sans text-[9px] font-black tracking-[6px] text-ndfm-gold/60 uppercase mb-3">CURATED WITH PURPOSE</span>
+          <span className="inline-block font-sans text-[9px] font-black tracking-[6px] text-ndfm-gold/60 uppercase mb-3">CURADAS CON PROPÓSITO</span>
           <h2 className="font-serif font-black text-white text-[32px] md:text-[44px] leading-tight mb-4">
-            Faith <span className="bg-gradient-to-r from-ndfm-gold to-amber-300 bg-clip-text text-transparent">Journeys</span>
+            Jornadas de <span className="bg-gradient-to-r from-ndfm-gold to-amber-300 bg-clip-text text-transparent">Fe</span>
           </h2>
           <div className="w-16 h-[2px] bg-gradient-to-r from-transparent via-ndfm-gold/50 to-transparent mx-auto mb-6" />
           <p className="font-serif text-white/40 text-[15px] max-w-[500px] mx-auto">
-            Curated collections designed for every season of your spiritual walk.
+            Colecciones curadas para cada temporada de tu caminar espiritual.
           </p>
         </motion.div>
 

@@ -39,7 +39,7 @@ export default function StoreHero({ onExplore }) {
           className="font-serif font-black text-white leading-[0.95] mb-6"
           style={{ fontSize: "clamp(42px, 9vw, 86px)" }}
         >
-          Sanctuary<br />
+          The UCDH<br />
           <span className="bg-gradient-to-r from-ndfm-gold via-amber-300 to-ndfm-gold bg-clip-text text-transparent">Collective</span>
         </motion.h1>
 

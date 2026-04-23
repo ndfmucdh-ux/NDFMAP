@@ -58,5 +58,13 @@ module.exports = {
   		},
   	},
   },
+  safelist: [
+    // Ministry page accent colors
+    'from-amber-400','to-orange-500','text-amber-400','bg-amber-400/15','border-amber-400/20',
+    'from-cyan-400','to-blue-600','text-cyan-400','bg-cyan-400/15','border-cyan-400/20',
+    'from-rose-400','to-pink-600','text-rose-400','bg-rose-400/15','border-rose-400/20',
+    'from-slate-400','to-blue-700','text-slate-300','bg-slate-400/15','border-slate-400/20',
+    'from-red-400','to-rose-600','text-red-400','bg-red-400/15','border-red-400/20',
+  ],
   plugins: [require("tailwindcss-animate")],
 }
