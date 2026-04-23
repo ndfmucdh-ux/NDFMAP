@@ -60,6 +60,7 @@ import CirculosOracion from './pages/CirculosOracion';
 import RutasAprendizaje from './pages/RutasAprendizaje';
 import BibliotecaMultimedia from './pages/BibliotecaMultimedia';
 import ChatWidget from './components/ChatWidget';
+import FirstTimeSplash from './components/effects/FirstTimeSplash';
 import Suscripciones from './pages/Suscripciones';
 import PrimerosPasosHub from './pages/PrimerosPasosHub';
 import MinisterioMentores from './pages/MinisterioMentores';
@@ -291,6 +292,7 @@ function App() {
     <AuthProvider>
       <QueryClientProvider client={queryClientInstance}>
         <Router>
+          <FirstTimeSplash />
           <AuthenticatedApp />
           <ChatWidget />
         </Router>

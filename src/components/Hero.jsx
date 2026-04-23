@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { Play, Calendar } from "lucide-react";
 import { useTenant } from "@/context/TenantContext";
+import SacredRibbons from "./effects/SacredRibbons";
 
 const HERO_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/3ae4a295e_Avivamiento1.jpg";
 
@@ -18,6 +19,7 @@ export default function Hero() {
           <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" style={{ transform: 'translateZ(0)' }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0908]/50 via-[#0F0D0B]/35 to-[#171411]" />
         </div>
+        <SacredRibbons />
 
         {/* Content */}
         <div className="relative z-10 text-center w-full max-w-[400px]">
@@ -74,6 +76,7 @@ export default function Hero() {
           <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-[rgba(15,13,11,0.5)] via-[rgba(15,13,11,0.25)] to-[rgba(15,13,11,0.9)]" />
         </div>
+        <SacredRibbons />
 
         <div className="relative z-10 text-center px-6 max-w-[800px] mx-auto">
           <img
