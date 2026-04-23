@@ -86,6 +86,7 @@ const navLinks = [
   { label: "Control de Asistencia", href: "/asistencia" }]
 },
 { label: "CALENDARIO", href: "/calendario", items: [
+  { label: "✦ Gather in Grace", href: "/gather" },
   { label: "Categorías de Eventos", href: "/categorias-eventos" },
   { label: "Próximos Eventos", href: "/calendario" },
   { label: "Celebración Semanal", href: "/service-planner", leaderOnly: true },

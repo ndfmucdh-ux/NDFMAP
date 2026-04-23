@@ -186,10 +186,11 @@ export default function SanctuaryCollective() {
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           onClick={() => setShowCart(true)}
-          className="fixed bottom-24 right-4 lg:bottom-8 lg:right-8 z-50 w-14 h-14 bg-ndfm-gold rounded-full flex items-center justify-center shadow-gold-lg hover:scale-105 transition-transform"
+          className="fixed bottom-24 left-4 lg:bottom-8 lg:left-8 z-[95] w-16 h-16 bg-gradient-to-br from-ndfm-gold to-amber-600 rounded-full flex items-center justify-center shadow-gold-lg hover:scale-110 active:scale-95 transition-transform"
         >
-          <ShoppingBag size={20} className="text-ndfm-dark" />
-          <span className="absolute -top-1 -right-1 w-5 h-5 bg-rose-500 text-white rounded-full text-[10px] font-bold flex items-center justify-center">{cart.length}</span>
+          <ShoppingBag size={22} className="text-ndfm-dark" />
+          <span className="absolute -top-1 -right-1 w-6 h-6 bg-rose-500 text-white rounded-full text-[11px] font-black flex items-center justify-center shadow-lg animate-pulse">{cart.length}</span>
+          <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-ndfm-dark/80 backdrop-blur-sm text-ndfm-gold font-sans text-[9px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap border border-ndfm-gold/30">${cartTotal.toFixed(2)}</span>
         </motion.button>
       )}
 

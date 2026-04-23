@@ -31,11 +31,11 @@ export default function ProductCard({ product, onQuickView, onAddToCart, delay =
       className="group"
     >
       {/* Image container */}
-      <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-ndfm-surface mb-4 cursor-pointer" onClick={() => onQuickView?.(product)}>
+      <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-ndfm-surface mb-4 cursor-pointer shadow-lg group-hover:shadow-[0_16px_48px_rgba(0,0,0,0.5)] transition-shadow duration-500" onClick={() => onQuickView?.(product)}>
         <img
           src={mainImage}
           alt={product.name}
-          className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
+          className={`w-full h-full object-cover transition-all duration-700 group-hover:scale-110 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
           onLoad={() => setImageLoaded(true)}
         />
         {!imageLoaded && <div className="absolute inset-0 bg-ndfm-surface animate-pulse" />}
