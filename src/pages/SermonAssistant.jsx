@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import { Sparkles, BookOpen, Music, Target, Presentation, Loader2, Copy, ChevronRight, FileText } from "lucide-react";
 import ReactMarkdown from "react-markdown";
+import { isAdminRole } from "@/lib/roles";
 
 const TABS = [
   { id: "topics", label: "Temas", icon: Sparkles, desc: "Sugiere temas basados en eventos actuales o temas bíblicos" },
@@ -19,7 +20,7 @@ const TABS = [
 
 export default function SermonAssistant({ embedded }) {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const [activeTab, setActiveTab] = useState("topics");
   const [prompt, setPrompt] = useState("");
   const [result, setResult] = useState("");
@@ -51,7 +52,7 @@ export default function SermonAssistant({ embedded }) {
     alert("Contenido copiado al portapapeles");
   };
 
-  if (!user || user.role !== 'admin') {
+  if (!user || !isAdminRole(user)) {
     return (
       <div className="bg-ndfm-dark min-h-screen">
         <Nav />

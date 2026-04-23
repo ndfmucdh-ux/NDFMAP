@@ -28,7 +28,7 @@ import { UpcomingServicesWidget, GivingSummaryWidget, WorkflowCardsWidget } from
 import PastoralCareReport from "../components/admin/PastoralCareReport";
 import EmailLogViewer from "../components/admin/EmailLogViewer";
 import BulkRegenerate from "./BulkRegenerate";
-import { isAdminRole, SUPER_ADMIN_EMAILS } from "@/lib/roles";
+import { isAdminRole, isSuperAdmin, getEffectiveRole, SUPER_ADMIN_EMAILS } from "@/lib/roles";
 
 export default function AdminCentro() {
   const { user } = useAuth();
@@ -43,7 +43,7 @@ export default function AdminCentro() {
   const params = new URLSearchParams(window.location.search);
   const tab = params.get("tab") || "dashboard";
 
-  const MASTER_EMAILS_LIST = SUPER_ADMIN_EMAILS;
+  const effectiveRole = getEffectiveRole(user);
   const ALLOWED_ROLES_LIST = ['master_admin', 'admin', 'super_admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care'];
 
   const loadData = async () => {
@@ -80,11 +80,11 @@ export default function AdminCentro() {
   };
 
   useEffect(() => {
-    if (ALLOWED_ROLES_LIST.includes(user?.role) || MASTER_EMAILS_LIST.includes(user?.email)) loadData();
+    if (ALLOWED_ROLES_LIST.includes(effectiveRole)) loadData();
     else setLoading(false);
   }, [user]);
 
-  if (!user || (!ALLOWED_ROLES_LIST.includes(user.role) && !MASTER_EMAILS_LIST.includes(user.email))) {
+  if (!user || !ALLOWED_ROLES_LIST.includes(effectiveRole)) {
     return (
       <div className="bg-ndfm-dark min-h-screen flex items-center justify-center p-6">
         <div className="text-center">
@@ -99,15 +99,16 @@ export default function AdminCentro() {
 
   // Role-based tab filtering
   const ROLE_TAB_ACCESS = {
-    master_admin: null, // full access to everything
-    admin: null, // null = all tabs
+    super_admin: null, // full access to everything
+    master_admin: null,
+    admin: null,
     group_leader: ['dashboard', 'mentoria', 'encuestas', 'reportes'],
     casa_vida_leader: ['dashboard', 'mentoria', 'reportes'],
     mentor: ['dashboard', 'mentoria'],
     pastoral_care: ['dashboard', 'pastoral', 'mentoria'],
   };
   
-  const allowedTabs = MASTER_EMAILS_LIST.includes(user.email) ? null : ROLE_TAB_ACCESS[user.role];
+  const allowedTabs = ROLE_TAB_ACCESS[effectiveRole] ?? null;
 
   const renderContent = () => {
     const activeTab = tab || mobileTab;
@@ -225,7 +226,7 @@ export default function AdminCentro() {
               <div>
                 <p className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[3px] mb-1">ADMINISTRACIÓN</p>
                 <h1 className="font-serif font-black text-white text-[22px] lg:text-[28px]">Centro de Comando</h1>
-                <p className="font-sans text-[12px] text-white/50 mt-1">Bienvenido, {user.full_name || "Admin"}</p>
+                <p className="font-sans text-[12px] text-white/50 mt-1">Bienvenido, {user.full_name || "Admin"} <span className="text-ndfm-gold/40">({effectiveRole})</span></p>
               </div>
               <div className="w-10 h-10 rounded-full bg-ndfm-gold/20 border border-ndfm-gold/40 flex items-center justify-center overflow-hidden">
                 {user.avatar_url ? <img src={user.avatar_url} className="w-full h-full object-cover" /> : <Shield size={16} className="text-ndfm-gold" />}
