@@ -40,27 +40,40 @@ export default function FirstTimeSplash() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="relative z-10 flex flex-col items-center px-8"
           >
-            {/* Animated logo with golden ring */}
+            {/* Animated logo with golden glow */}
             <motion.div
               initial={{ scale: 0.4, opacity: 0, rotate: -8 }}
               animate={{ scale: 1, opacity: 1, rotate: 0 }}
               transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
               className="relative mb-10"
             >
-              {/* Pulsing outer ring */}
+              {/* Soft pulsing gold glow — large diffuse */}
               <motion.div
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: [0.8, 1.15, 1], opacity: [0, 0.6, 0.3] }}
-                transition={{ duration: 2, ease: "easeOut", delay: 0.3 }}
-                className="absolute inset-[-16px] rounded-full border border-ndfm-gold/40"
+                animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.35, 0.15] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute inset-[-40px] rounded-full"
+                style={{ background: "radial-gradient(circle, rgba(209,171,92,0.45) 0%, rgba(209,171,92,0.12) 40%, transparent 70%)" }}
               />
-              {/* Glow halo */}
-              <div className="absolute inset-[-24px] rounded-full bg-ndfm-gold/10 blur-2xl" />
+              {/* Inner warm halo */}
+              <motion.div
+                animate={{ scale: [1, 1.08, 1], opacity: [0.25, 0.5, 0.25] }}
+                transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                className="absolute inset-[-20px] rounded-full"
+                style={{ background: "radial-gradient(circle, rgba(251,191,36,0.3) 0%, rgba(234,179,8,0.08) 50%, transparent 70%)" }}
+              />
+              {/* Spinning ring accent */}
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+                className="absolute inset-[-14px] rounded-full"
+                style={{ background: "conic-gradient(from 0deg, transparent 0%, rgba(209,171,92,0.4) 15%, transparent 30%, transparent 50%, rgba(245,224,173,0.3) 65%, transparent 80%)" }}
+              />
               {/* Logo image */}
               <img
                 src={LOGO_URL}
                 alt="NDFM"
-                className="w-28 h-28 md:w-36 md:h-36 rounded-full object-cover border-2 border-ndfm-gold/60 shadow-[0_0_60px_rgba(209,171,92,0.4)] relative z-10"
+                className="w-28 h-28 md:w-36 md:h-36 rounded-full object-cover border-2 border-ndfm-gold/50 relative z-10"
+                style={{ boxShadow: "0 0 40px rgba(209,171,92,0.35), 0 0 80px rgba(209,171,92,0.15)" }}
               />
             </motion.div>
 
