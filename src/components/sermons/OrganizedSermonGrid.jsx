@@ -1,21 +1,7 @@
 import { useState, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Clock, Star, Calendar, ChevronDown, ChevronRight, BookOpen, Flame, Filter, Sparkles, X } from "lucide-react";
-import PodcastLinks from "../sermon/PodcastLinks";
-import SermonPdfSummaryCard from "../sermon/SermonPdfSummaryCard";
-import ContentActionBar from "../shared/ContentActionBar";
-import SermonListenButton from "../audio/SermonListenButton";
-import SermonFavoriteButton from "../sermon/SermonFavoriteButton";
-
-const FALLBACK_THUMBNAILS = [
-  "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80",
-  "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=700&q=80",
-  "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=700&q=80",
-  "https://images.unsplash.com/photo-1560439514-4e9645039924?w=700&q=80",
-  "https://images.unsplash.com/photo-1508963493744-76fce69379c0?w=700&q=80",
-  "https://images.unsplash.com/photo-1447023029613-de35ab17c54e?w=700&q=80",
-];
+import { Star, Calendar, ChevronDown, ChevronRight, BookOpen, Flame, Sparkles, X } from "lucide-react";
+import SermonExpandableCard from "./SermonExpandableCard";
 
 const SERIES_COLORS = [
   { border: "border-amber-500/25", bg: "from-amber-500/15 to-amber-600/5", text: "text-amber-400", pill: "bg-amber-500/15 text-amber-300 border-amber-500/25" },
@@ -35,11 +21,6 @@ const TABS = [
   { key: "month", label: "Por Mes", icon: Calendar },
 ];
 
-function getThumb(s, idx) {
-  if (s.thumbnail) return s.thumbnail;
-  return FALLBACK_THUMBNAILS[idx % FALLBACK_THUMBNAILS.length];
-}
-
 function parseSermonDate(dateStr) {
   if (!dateStr) return null;
   const months = { ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, sep: 8, oct: 9, nov: 10, dic: 11 };
@@ -56,80 +37,27 @@ function parseSermonDate(dateStr) {
 
 const MONTH_NAMES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
-function SermonCard({ s, idx, isAdmin, onUpdated, compact, onNavigate }) {
+function renderSermonGrid(items, isAdmin, onSermonUpdated, compact, offset = 0) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: Math.min(idx * 0.04, 0.5) }}
-      className="space-y-3"
-    >
-      <div
-        onClick={() => onNavigate?.(s.id)}
-        className="block bg-ndfm-surface border border-white/8 rounded-2xl overflow-hidden group hover:border-ndfm-gold/40 hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 cursor-pointer"
-      >
-        <div className="relative h-[180px] overflow-hidden">
-          <img src={getThumb(s, idx)} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-            <div className="w-12 h-12 rounded-full bg-ndfm-gold/90 flex items-center justify-center shadow-gold">
-              <Play size={18} className="text-ndfm-dark ml-0.5" />
-            </div>
-          </div>
-          <div className="absolute top-2 right-2 z-10">
-            <SermonFavoriteButton sermonId={s.id} />
-          </div>
-          {s.featured && (
-            <span className="absolute top-2 left-2 bg-ndfm-gold/90 text-ndfm-dark font-sans text-[8px] font-black px-2 py-0.5 rounded-full flex items-center gap-1">
-              <Star size={8} /> DESTACADO
-            </span>
-          )}
-          {s.duration && (
-            <span className="absolute bottom-2 right-2 bg-black/70 text-white/70 font-sans text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-              <Clock size={8} />{s.duration}
-            </span>
-          )}
-          {s.series && (
-            <span className="absolute bottom-2 left-2 bg-black/60 backdrop-blur-sm text-ndfm-gold font-sans text-[8px] font-bold px-2 py-0.5 rounded-full border border-ndfm-gold/20">
-              {s.series}
-            </span>
-          )}
-        </div>
-        <div className="p-5">
-          <span className="block font-sans text-[9px] font-bold text-ndfm-gold uppercase tracking-wider mb-1">{s.series || s.category}</span>
-          <h4 className="font-serif font-bold text-white text-[15px] leading-tight mb-1">{s.title}</h4>
-          {!compact && <p className="font-sans text-ndfm-gold text-[11px] font-semibold mb-1">{s.speaker}</p>}
-          <p className="font-sans text-white/30 text-[10px]">{s.date}</p>
-          <PodcastLinks applePodcastUrl={s.apple_podcast_url} spotifyUrl={s.spotify_url} className="mt-2" />
-          {s.ai_summary && (
-            <div className="mt-2">
-              <SermonListenButton sermon={s} />
-            </div>
-          )}
-          <div className="mt-3 pt-3 border-t border-white/5">
-            <ContentActionBar
-              title={s.title}
-              shareUrl={`${window.location.origin}/sermon?id=${s.id}`}
-              textContent={`${s.title} — ${s.speaker}`}
-              pdfUrl={s.pdf_url}
-              emailSubject={`NDFM Sermón — ${s.title}`}
-              compact
-            />
-          </div>
-        </div>
-      </div>
-      <SermonPdfSummaryCard sermon={s} isAdmin={isAdmin} onUpdated={onUpdated} />
-    </motion.div>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {items.map((s, i) => (
+        <SermonExpandableCard
+          key={s.id}
+          s={s}
+          idx={offset + i}
+          isAdmin={isAdmin}
+          onUpdated={(u) => onSermonUpdated?.(u)}
+          compact={compact}
+        />
+      ))}
+    </div>
   );
 }
 
 export default function OrganizedSermonGrid({ sermons, isAdmin, onSermonUpdated, compact }) {
-  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("featured");
   const [expandedSeries, setExpandedSeries] = useState(null);
   const [expandedMonth, setExpandedMonth] = useState(null);
-
-  const goToSermon = (id) => { navigate(`/sermon?id=${id}`); window.scrollTo(0, 0); };
 
   const { featured, latest, seriesList, monthsList } = useMemo(() => {
     const feat = sermons.filter(s => s.featured);
@@ -142,7 +70,6 @@ export default function OrganizedSermonGrid({ sermons, isAdmin, onSermonUpdated,
       return db - da;
     });
 
-    // Group by series
     const seriesMap = {};
     sermons.forEach(s => {
       const key = s.series || "Sin Serie";
@@ -153,7 +80,6 @@ export default function OrganizedSermonGrid({ sermons, isAdmin, onSermonUpdated,
       .map(([name, items]) => ({ name, items, count: items.length }))
       .sort((a, b) => b.count - a.count);
 
-    // Group by month+year
     const monthMap = {};
     sermons.forEach(s => {
       const d = parseSermonDate(s.date);
@@ -171,7 +97,6 @@ export default function OrganizedSermonGrid({ sermons, isAdmin, onSermonUpdated,
   const toggleSeries = (name) => setExpandedSeries(prev => prev === name ? null : name);
   const toggleMonth = (name) => setExpandedMonth(prev => prev === name ? null : name);
 
-  // Auto-open first if nothing selected
   const hasContent = sermons.length > 0;
 
   return (
@@ -214,24 +139,14 @@ export default function OrganizedSermonGrid({ sermons, isAdmin, onSermonUpdated,
           <motion.div key="featured" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             {featured.length === 0 ? (
               <p className="text-center py-10 font-sans text-[13px] text-white/30">No hay sermones destacados.</p>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {featured.map((s, i) => (
-                  <SermonCard key={s.id} s={s} idx={i} isAdmin={isAdmin} onUpdated={(u) => onSermonUpdated?.(u)} compact={compact} onNavigate={goToSermon} />
-                ))}
-              </div>
-            )}
+            ) : renderSermonGrid(featured, isAdmin, onSermonUpdated, compact)}
           </motion.div>
         )}
 
         {/* LATEST */}
         {activeTab === "latest" && (
           <motion.div key="latest" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {latest.slice(0, 12).map((s, i) => (
-                <SermonCard key={s.id} s={s} idx={i} isAdmin={isAdmin} onUpdated={(u) => onSermonUpdated?.(u)} compact={compact} onNavigate={goToSermon} />
-              ))}
-            </div>
+            {renderSermonGrid(latest.slice(0, 12), isAdmin, onSermonUpdated, compact)}
           </motion.div>
         )}
 
@@ -249,12 +164,9 @@ export default function OrganizedSermonGrid({ sermons, isAdmin, onSermonUpdated,
                   transition={{ delay: gi * 0.05 }}
                   className={`bg-gradient-to-r ${colors.bg} border ${colors.border} rounded-2xl overflow-hidden transition-all`}
                 >
-                  <button
-                    onClick={() => toggleSeries(group.name)}
-                    className="w-full flex items-center justify-between p-5 text-left"
-                  >
+                  <button onClick={() => toggleSeries(group.name)} className="w-full flex items-center justify-between p-5 text-left">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className={`w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0`}>
+                      <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
                         <BookOpen size={16} className={colors.text} />
                       </div>
                       <div className="min-w-0">
@@ -263,25 +175,15 @@ export default function OrganizedSermonGrid({ sermons, isAdmin, onSermonUpdated,
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className={`font-sans text-[10px] font-bold px-3 py-1 rounded-full border ${colors.pill}`}>
-                        {group.count}
-                      </span>
+                      <span className={`font-sans text-[10px] font-bold px-3 py-1 rounded-full border ${colors.pill}`}>{group.count}</span>
                       {isOpen ? <ChevronDown size={16} className="text-white/40" /> : <ChevronRight size={16} className="text-white/40" />}
                     </div>
                   </button>
                   <AnimatePresence>
                     {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-5 pb-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                          {group.items.map((s, i) => (
-                            <SermonCard key={s.id} s={s} idx={gi * 10 + i} isAdmin={isAdmin} onUpdated={(u) => onSermonUpdated?.(u)} compact={compact} onNavigate={goToSermon} />
-                          ))}
+                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
+                        <div className="px-5 pb-5">
+                          {renderSermonGrid(group.items, isAdmin, onSermonUpdated, compact, gi * 10)}
                         </div>
                         <div className="px-5 pb-4">
                           <button onClick={() => toggleSeries(group.name)} className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 border border-white/8 text-white/40 hover:text-white hover:bg-white/10 font-sans text-[11px] font-bold transition-colors">
@@ -311,10 +213,7 @@ export default function OrganizedSermonGrid({ sermons, isAdmin, onSermonUpdated,
                   transition={{ delay: gi * 0.05 }}
                   className={`bg-gradient-to-r ${colors.bg} border ${colors.border} rounded-2xl overflow-hidden transition-all`}
                 >
-                  <button
-                    onClick={() => toggleMonth(group.name)}
-                    className="w-full flex items-center justify-between p-5 text-left"
-                  >
+                  <button onClick={() => toggleMonth(group.name)} className="w-full flex items-center justify-between p-5 text-left">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
                         <Calendar size={16} className={colors.text} />
@@ -325,25 +224,15 @@ export default function OrganizedSermonGrid({ sermons, isAdmin, onSermonUpdated,
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className={`font-sans text-[10px] font-bold px-3 py-1 rounded-full border ${colors.pill}`}>
-                        {group.count}
-                      </span>
+                      <span className={`font-sans text-[10px] font-bold px-3 py-1 rounded-full border ${colors.pill}`}>{group.count}</span>
                       {isOpen ? <ChevronDown size={16} className="text-white/40" /> : <ChevronRight size={16} className="text-white/40" />}
                     </div>
                   </button>
                   <AnimatePresence>
                     {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-5 pb-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                          {group.items.map((s, i) => (
-                            <SermonCard key={s.id} s={s} idx={gi * 10 + i} isAdmin={isAdmin} onUpdated={(u) => onSermonUpdated?.(u)} compact={compact} onNavigate={goToSermon} />
-                          ))}
+                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
+                        <div className="px-5 pb-5">
+                          {renderSermonGrid(group.items, isAdmin, onSermonUpdated, compact, gi * 10)}
                         </div>
                         <div className="px-5 pb-4">
                           <button onClick={() => toggleMonth(group.name)} className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 border border-white/8 text-white/40 hover:text-white hover:bg-white/10 font-sans text-[11px] font-bold transition-colors">

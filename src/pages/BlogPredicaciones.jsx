@@ -3,8 +3,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect, useRef } from "react";
 import { Play, Clock, Search, X, Plus, Trash2, QrCode, Edit, BellRing, Link as LinkIcon, Wand2, Headphones } from "lucide-react";
-import SermonSummaryCard from "../components/sermon/SermonSummaryCard";
-import PodcastLinks from "../components/sermon/PodcastLinks";
+import SermonExpandableCard from "../components/sermons/SermonExpandableCard";
 import MiniCalendarPicker from "../components/MiniCalendarPicker";
 import SermonAiAssistant from "../components/sermon/SermonAiAssistant";
 import SermonLiveReactions from "../components/sermon/SermonLiveReactions";
@@ -265,51 +264,13 @@ export default function BlogPredicaciones() {
           )}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((s, i) => (
-              <div key={s.id} className={`space-y-3 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"} transition-all duration-300`} style={{ transitionDelay: `${i * 60}ms` }}>
-              <a href={s.video_url || "https://www.youtube.com/@naciondefe"} target="_blank" rel="noopener noreferrer" className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 cursor-pointer block">
-                {isAdmin && (
-                  <div className="absolute top-2 right-2 z-10 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleEdit(s); }} className="bg-white/80 text-ndfm-dark p-2 rounded-full hover:bg-white transition-colors shadow">
-                      <Edit size={12} />
-                    </button>
-                    <button onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleDelete(s.id); }} className="bg-red-500/80 text-white p-2 rounded-full hover:bg-red-500 transition-colors shadow">
-                      <Trash2 size={12} />
-                    </button>
-                  </div>
-                )}
-                <div className="absolute top-2 left-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <button onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const url = `${window.location.origin}/blog-predicaciones?sermon=${s.id}`;
-                    setQrData({ url, title: s.title });
-                  }} className="p-2 bg-black/50 hover:bg-ndfm-gold text-white hover:text-ndfm-dark rounded-full backdrop-blur-sm transition-colors">
-                    <QrCode size={14} />
-                  </button>
-                </div>
-                <div className="relative h-[180px] overflow-hidden">
-                  <img src={getSermonThumb(s, i)} alt={s.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
-                  <div className="absolute inset-0 bg-[rgba(15,13,11,0.45)]" />
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="w-12 h-12 rounded-full bg-ndfm-gold/90 flex items-center justify-center shadow-gold">
-                      <Play size={18} className="text-ndfm-dark ml-0.5" />
-                    </div>
-                  </div>
-                  {s.duration && (
-                    <span className="absolute bottom-3 right-3 flex items-center gap-1 bg-[rgba(15,13,11,0.8)] text-white/70 font-sans text-[10px] font-bold px-2 py-0.5 rounded-full">
-                      <Clock size={9} />{s.duration}
-                    </span>
-                  )}
-                </div>
-                <div className="p-5">
-                  <span className="block font-sans text-[9px] font-bold text-ndfm-gold uppercase tracking-wider mb-1">{s.series}</span>
-                  <h4 className="font-serif font-bold text-white text-[16px] mb-1 leading-tight">{s.title}</h4>
-                  <p className="font-sans font-semibold text-ndfm-gold text-[12px] mb-1">{s.speaker}</p>
-                  <p className="font-sans text-[11px] text-white/35 mb-2">{s.date}</p>
-                  <PodcastLinks applePodcastUrl={s.apple_podcast_url} spotifyUrl={s.spotify_url} />
-                </div>
-              </a>
-              <SermonSummaryCard sermon={s} isAdmin={isAdmin} onSummaryGenerated={(summary) => setSermons(prev => prev.map(x => x.id === s.id ? {...x, ai_summary: summary} : x))} />
+              <div key={s.id} className={`${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"} transition-all duration-300`} style={{ transitionDelay: `${Math.min(i * 60, 600)}ms` }}>
+                <SermonExpandableCard
+                  s={s}
+                  idx={i}
+                  isAdmin={isAdmin}
+                  onUpdated={(updated) => setSermons(prev => prev.map(x => x.id === updated.id ? updated : x))}
+                />
               </div>
             ))}
             {filtered.length === 0 && (
