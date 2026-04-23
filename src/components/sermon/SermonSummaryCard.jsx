@@ -4,7 +4,8 @@ import { base44 } from "@/api/base44Client";
 import { motion, AnimatePresence } from "framer-motion";
 import SummaryShareModal from "./SummaryShareModal";
 import NaturalVoicePlayer from "../NaturalVoicePlayer";
-import { REQUIRED_SECTIONS, buildSermonPrompt, SUMMARY_JSON_SCHEMA } from "@/lib/sermonPrompt";
+import { REQUIRED_SECTIONS } from "@/lib/sermonPrompt";
+import { isAdminRole } from "@/lib/roles";
 
 const SECTIONS = REQUIRED_SECTIONS.map(s => ({ ...s, tag: "h3" }));
 
@@ -38,22 +39,19 @@ export default function SermonSummaryCard({ sermon, isAdmin, onSummaryGenerated 
 
   const generateSummary = async () => {
     setGenerating(true);
-    const prompt = buildSermonPrompt({
-      title: sermon.title, speaker: sermon.speaker, series: sermon.series, date: sermon.date,
-      mainTopic: sermon.category || "", keyVerses: [], pdfText: null
-    });
-
-    const result = await base44.integrations.Core.InvokeLLM({
-      prompt, model: "claude_sonnet_4_6", response_json_schema: SUMMARY_JSON_SCHEMA
-    });
-
-    const cleaned = (result?.summary_html || "").replace(/^```html\s*/i, "").replace(/```\s*$/i, "").trim();
-    const takeaways = result?.key_takeaways || [];
-
-    await base44.entities.Sermon.update(sermon.id, { ai_summary: cleaned, key_takeaways: takeaways });
-    if (onSummaryGenerated) onSummaryGenerated(cleaned);
+    try {
+      const res = await base44.functions.invoke("regenerateSingleSermon", { sermonId: sermon.id });
+      if (res.data?.success) {
+        const updated = await base44.entities.Sermon.filter({ id: sermon.id });
+        if (updated.length > 0) {
+          if (onSummaryGenerated) onSummaryGenerated(updated[0].ai_summary);
+        }
+        setExpanded(true);
+      }
+    } catch (err) {
+      console.error("Regeneration failed:", err);
+    }
     setGenerating(false);
-    setExpanded(true);
   };
 
   const cleanedSummary = (sermon.ai_summary || "").replace(/^```html\s*/i, "").replace(/```\s*$/i, "").replace(/^\s*html\s*/i, "").trim();

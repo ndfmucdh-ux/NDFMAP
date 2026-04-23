@@ -10,7 +10,7 @@ import { useAuth } from "@/lib/AuthContext";
 import SummaryShareModal from "./SummaryShareModal";
 import SummaryActionPoints from "./SummaryActionPoints";
 import SermonListenButton from "../audio/SermonListenButton";
-import { buildSermonPrompt, SUMMARY_JSON_SCHEMA } from "@/lib/sermonPrompt";
+import { isAdminRole } from "@/lib/roles";
 
 export default function SermonPdfSummaryCard({ sermon, isAdmin, onUpdated }) {
   const { user } = useAuth();
@@ -98,74 +98,33 @@ export default function SermonPdfSummaryCard({ sermon, isAdmin, onUpdated }) {
 
   const autoAnalyzeTranscript = async (s, pdfUrl) => {
     setGenerating(true);
-    const extracted = await base44.integrations.Core.ExtractDataFromUploadedFile({
-      file_url: pdfUrl,
-      json_schema: {
-        type: "object",
-        properties: {
-          full_text: { type: "string", description: "The complete text content of the sermon PDF" },
-          key_verses: { type: "array", items: { type: "string" }, description: "Bible verses mentioned" },
-          main_topic: { type: "string", description: "The main topic or theme" },
-        }
+    try {
+      const res = await base44.functions.invoke("regenerateSingleSermon", { sermonId: s.id });
+      if (res.data?.success) {
+        const updated = await base44.entities.Sermon.filter({ id: s.id });
+        if (updated.length > 0 && onUpdated) onUpdated(updated[0]);
+        setExpanded(true);
       }
-    });
-    const pdfText = extracted?.output?.full_text || JSON.stringify(extracted?.output || "");
-    const keyVerses = extracted?.output?.key_verses || [];
-    const mainTopic = extracted?.output?.main_topic || "";
-
-    const prompt = buildSermonPrompt({
-      title: s.title, speaker: s.speaker, series: s.series, date: s.date,
-      mainTopic, keyVerses, pdfText
-    });
-
-    const result = await base44.integrations.Core.InvokeLLM({
-      prompt, model: "claude_sonnet_4_6", response_json_schema: SUMMARY_JSON_SCHEMA
-    });
-
-    const summaryHtml = (result?.summary_html || "").replace(/^```html\s*/i, "").replace(/```\s*$/i, "").trim();
-    const takeaways = result?.key_takeaways || [];
-
-    await base44.entities.Sermon.update(s.id, { ai_summary: summaryHtml, key_takeaways: takeaways });
-    if (onUpdated) onUpdated({ ...s, ai_summary: summaryHtml, key_takeaways: takeaways });
+    } catch (err) {
+      console.error("Auto-analyze failed:", err);
+    }
     setGenerating(false);
-    setExpanded(true);
   };
 
   const generateFromPdf = async () => {
-    if (!sermon.pdf_url) return;
     setGenerating(true);
-    const extracted = await base44.integrations.Core.ExtractDataFromUploadedFile({
-      file_url: sermon.pdf_url,
-      json_schema: {
-        type: "object",
-        properties: {
-          full_text: { type: "string", description: "The complete text content of the sermon PDF" },
-          key_verses: { type: "array", items: { type: "string" }, description: "Bible verses mentioned" },
-          main_topic: { type: "string", description: "The main topic or theme" },
-        }
+    try {
+      const res = await base44.functions.invoke("regenerateSingleSermon", { sermonId: sermon.id });
+      if (res.data?.success) {
+        // Reload sermon data
+        const updated = await base44.entities.Sermon.filter({ id: sermon.id });
+        if (updated.length > 0 && onUpdated) onUpdated(updated[0]);
+        setExpanded(true);
       }
-    });
-
-    const pdfText = extracted?.output?.full_text || JSON.stringify(extracted?.output || "");
-    const keyVerses = extracted?.output?.key_verses || [];
-    const mainTopic = extracted?.output?.main_topic || "";
-
-    const prompt = buildSermonPrompt({
-      title: sermon.title, speaker: sermon.speaker, series: sermon.series, date: sermon.date,
-      mainTopic, keyVerses, pdfText
-    });
-
-    const result = await base44.integrations.Core.InvokeLLM({
-      prompt, model: "claude_sonnet_4_6", response_json_schema: SUMMARY_JSON_SCHEMA
-    });
-
-    const cleaned = (result?.summary_html || "").replace(/^```html\s*/i, "").replace(/```\s*$/i, "").trim();
-    const takeaways = result?.key_takeaways || [];
-    
-    await base44.entities.Sermon.update(sermon.id, { ai_summary: cleaned, key_takeaways: takeaways });
-    if (onUpdated) onUpdated({ ...sermon, ai_summary: cleaned, key_takeaways: takeaways, pdf_url: sermon.pdf_url });
+    } catch (err) {
+      console.error("Regeneration failed:", err);
+    }
     setGenerating(false);
-    setExpanded(true);
   };
 
   const toggleTTS = () => {
