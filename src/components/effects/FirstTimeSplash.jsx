@@ -2,19 +2,14 @@ import { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const LOGO_URL = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
-const STORAGE_KEY = "ndfm_splash_seen";
 const AUTO_DISMISS_MS = 3200;
 
 export default function FirstTimeSplash() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    if (!localStorage.getItem(STORAGE_KEY)) {
-      setVisible(true);
-      localStorage.setItem(STORAGE_KEY, "1");
-      const t = setTimeout(() => setVisible(false), AUTO_DISMISS_MS);
-      return () => clearTimeout(t);
-    }
+    const t = setTimeout(() => setVisible(false), AUTO_DISMISS_MS);
+    return () => clearTimeout(t);
   }, []);
 
   const dismiss = useCallback(() => setVisible(false), []);
