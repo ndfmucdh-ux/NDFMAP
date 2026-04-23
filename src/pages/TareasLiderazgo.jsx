@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import BackButton from "../components/BackButton";
+import PageHero from "../components/shared/PageHero";
+import AnimatedSection from "../components/shared/AnimatedSection";
+import StatsRow from "../components/shared/StatsRow";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { Plus, CheckCircle2, Clock, AlertTriangle, Filter, Search, LayoutGrid, List } from "lucide-react";
@@ -59,22 +60,22 @@ export default function TareasLiderazgo() {
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
-      <Nav />
-      <div className="pt-20 lg:pt-28 pb-32 px-4 lg:px-20 max-w-[1200px] mx-auto">
-        <div className="hidden lg:block mb-4"><BackButton /></div>
-
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <span className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[3px]">GESTIÓN</span>
-            <h1 className="font-serif font-black text-white text-[24px] lg:text-[36px]">Tareas & Asignaciones</h1>
-          </div>
-          {isLeader && (
+      <PageHero
+        pageId="tareas-liderazgo" icon={Filter} tag="GESTIÓN" title="Tareas & Asignaciones"
+        subtitle="Organiza, asigna y da seguimiento a las tareas de tu equipo de liderazgo."
+        image="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80"
+        mobileTitle="Tareas"
+      >
+        {isLeader && (
+          <div className="relative z-10 mt-6 flex items-center justify-center">
             <button onClick={() => setShowCreate(true)}
-              className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+              className="flex items-center gap-2 bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark font-sans font-bold text-[12px] px-6 py-3 rounded-full shadow-gold hover:shadow-gold-lg hover:scale-[1.03] active:scale-[0.97] transition-all">
               <Plus size={14} /> Nueva Tarea
             </button>
-          )}
-        </div>
+          </div>
+        )}
+      </PageHero>
+      <div className="pb-32 px-4 lg:px-20 max-w-[1200px] mx-auto pt-8">
 
         <MinistryDailyQuest
           ministryId="tareas-liderazgo"
@@ -84,19 +85,13 @@ export default function TareasLiderazgo() {
         />
 
         {/* Stats */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-          {[
-            { label: "Total", value: stats.total, icon: Filter, color: "text-white/60" },
-            { label: "Pendientes", value: stats.pending, icon: Clock, color: "text-yellow-400" },
-            { label: "Completadas", value: stats.completed, icon: CheckCircle2, color: "text-green-400" },
-            { label: "Vencidas", value: stats.overdue, icon: AlertTriangle, color: "text-red-400" },
-          ].map(s => (
-            <div key={s.label} className="bg-ndfm-surface border border-white/8 rounded-2xl p-4">
-              <s.icon size={16} className={s.color} />
-              <p className="font-sans font-black text-white text-[22px] mt-1">{s.value}</p>
-              <p className="font-sans text-[10px] text-white/40">{s.label}</p>
-            </div>
-          ))}
+        <div className="mb-6">
+          <StatsRow stats={[
+            { icon: Filter, value: stats.total, label: "Total", color: "from-white/20 to-white/5" },
+            { icon: Clock, value: stats.pending, label: "Pendientes", color: "from-yellow-500 to-amber-600" },
+            { icon: CheckCircle2, value: stats.completed, label: "Completadas", color: "from-green-500 to-emerald-600" },
+            { icon: AlertTriangle, value: stats.overdue, label: "Vencidas", color: "from-red-500 to-rose-600" },
+          ]} />
         </div>
 
         {/* View Toggle + Search */}

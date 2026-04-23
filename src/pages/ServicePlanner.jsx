@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import BackButton from "../components/BackButton";
+import PageHero from "../components/shared/PageHero";
+import AnimatedSection from "../components/shared/AnimatedSection";
+import GlassCard from "../components/shared/GlassCard";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { Calendar, Plus, ChevronRight, Clock, User, BookOpen, Music, Tv, Lightbulb, ClipboardList, X, Save, ChevronLeft, FileText, Library } from "lucide-react";
@@ -52,21 +53,22 @@ export default function ServicePlanner() {
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
-      <Nav />
-      <div className="pt-20 lg:pt-28 pb-32 px-4 lg:px-20 max-w-[1400px] mx-auto">
-        <div className="hidden lg:block mb-4"><BackButton /></div>
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <span className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[3px]">PLANIFICACIÓN</span>
-            <h1 className="font-serif font-black text-white text-[24px] lg:text-[36px]">Celebración Semanal</h1>
-          </div>
-          {isAdmin && (
+      <PageHero
+        pageId="service-planner" icon={Calendar} tag="PLANIFICACIÓN" title="Celebración Semanal"
+        subtitle="Organiza cada servicio con excelencia — desde la alabanza hasta la predicación."
+        image="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&q=80"
+        mobileTitle="Celebración"
+      >
+        {isAdmin && (
+          <div className="relative z-10 mt-6 flex items-center justify-center">
             <button onClick={() => { setEditService(null); setShowForm(true); }}
-              className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+              className="flex items-center gap-2 bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark font-sans font-bold text-[12px] px-6 py-3 rounded-full shadow-gold hover:shadow-gold-lg hover:scale-[1.03] active:scale-[0.97] transition-all">
               <Plus size={14} /> Nuevo Servicio
             </button>
-          )}
-        </div>
+          </div>
+        )}
+      </PageHero>
+      <div className="pb-32 px-4 lg:px-20 max-w-[1400px] mx-auto pt-8">
 
         <MinistryDailyQuest
           ministryId="service-planner"
@@ -193,6 +195,7 @@ export default function ServicePlanner() {
             </div>
           </div>
         </div>
+      </div>
       </div>
 
       {showForm && <ServiceFormModal service={editService} selectedDate={selectedDate} onSave={handleSave} onClose={() => { setShowForm(false); setEditService(null); }} />}

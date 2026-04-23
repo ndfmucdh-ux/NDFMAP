@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
-import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import BackButton from "../components/BackButton";
+import PageHero from "../components/shared/PageHero";
+import AnimatedSection from "../components/shared/AnimatedSection";
+import GlassCard from "../components/shared/GlassCard";
+import { Share2 } from "lucide-react";
 import SharedItemCard from "../components/sharing/SharedItemCard";
 import DraggableSharedGrid from "../components/sharing/DraggableSharedGrid";
 import ShareModal from "../components/sharing/ShareModal";
@@ -94,14 +96,13 @@ export default function SharedData() {
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
-      <Nav />
-      <div className="pt-4 lg:pt-[90px] px-4 lg:px-20 max-w-[1200px] mx-auto pb-32">
-        <BackButton />
-
-        <div className="mt-4 mb-6">
-          <h1 className="font-serif font-black text-white text-[28px] lg:text-[42px]">Datos Compartidos</h1>
-          <p className="font-sans text-white/40 text-[13px] mt-1">Crea, comparte y exporta información con tu equipo</p>
-        </div>
+      <PageHero
+        pageId="shared-data" icon={Share2} tag="COLABORACIÓN" title="Datos Compartidos"
+        subtitle="Crea, comparte y exporta información con tu equipo"
+        image="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80"
+        mobileTitle="Compartir"
+      />
+      <div className="px-4 lg:px-20 max-w-[1200px] mx-auto pb-32 pt-8">
 
         <MinistryDailyQuest
           ministryId="shared-data"
@@ -113,7 +114,7 @@ export default function SharedData() {
         {/* Actions bar */}
         <div className="flex flex-wrap items-center gap-2 mb-5">
           <button onClick={() => { setEditingItem(null); setShowCreate(true); }}
-            className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-4 py-2.5 rounded-full flex items-center gap-1.5 shadow-gold hover:bg-ndfm-gold-light">
+            className="bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark font-sans font-bold text-[12px] px-4 py-2.5 rounded-full flex items-center gap-1.5 shadow-gold hover:shadow-gold-lg hover:scale-[1.03] active:scale-[0.97] transition-all">
             <Plus size={14} /> Nuevo Elemento
           </button>
           <button onClick={() => handleExport("csv")} disabled={exporting === "csv"}
@@ -131,7 +132,7 @@ export default function SharedData() {
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-1 mb-4 bg-white/3 rounded-full p-1">
+        <div className="flex gap-1 mb-4 bg-white/[0.03] backdrop-blur-sm rounded-full p-1 border border-white/[0.06]">
           {tabs.map(t => (
             <button key={t.id} onClick={() => setTab(t.id)}
               className={`flex-1 font-sans text-[11px] font-bold py-2 rounded-full transition-all ${

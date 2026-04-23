@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import BackButton from "../components/BackButton";
+import PageHero from "../components/shared/PageHero";
+import GlassCard from "../components/shared/GlassCard";
 import { base44 } from "@/api/base44Client";
 import { Users, Megaphone, ChevronRight, Calendar, ClipboardList, AlertCircle, Edit2 } from "lucide-react";
 import { format } from "date-fns";
@@ -25,17 +25,13 @@ export default function FloorManagers() {
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
-      <Nav />
-      <div className="pt-20 lg:pt-28 pb-32 px-4 lg:px-20 max-w-[1200px] mx-auto">
-        <div className="hidden lg:block mb-4"><BackButton /></div>
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 flex items-center justify-center"><Users size={22} className="text-emerald-400" /></div>
-          <div>
-            <span className="font-sans text-[10px] font-bold text-emerald-400 uppercase tracking-[3px]">EQUIPO</span>
-            <h1 className="font-serif font-black text-white text-[24px] lg:text-[32px]">Floor Managers</h1>
-            <p className="font-sans text-[12px] text-white/40">Logística, anuncios, flujo del servicio</p>
-          </div>
-        </div>
+      <PageHero
+        pageId="floor-managers" icon={Users} tag="EQUIPO DE PISO" title="Floor Managers"
+        subtitle="Logística, anuncios y flujo del servicio — asegurando una experiencia excelente."
+        image="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80"
+        mobileTitle="Floor Team"
+      />
+      <div className="pb-32 px-4 lg:px-20 max-w-[1200px] mx-auto pt-8">
 
         <MinistryDailyQuest
           ministryId="floor-managers"

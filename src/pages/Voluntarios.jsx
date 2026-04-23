@@ -1,9 +1,8 @@
-import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import BackButton from "../components/BackButton";
+import PageHero from "../components/shared/PageHero";
+import AnimatedSection from "../components/shared/AnimatedSection";
+import GlassCard from "../components/shared/GlassCard";
 import { Heart, Music, Users, Camera, Home, Shield, Award } from "lucide-react";
-import EditableHeader from "../components/EditableHeader";
-import MobileHeader from "../components/MobileHeader";
 
 const AREAS = [
   { id: "adoracion", title: "Adoración", desc: "Músicos, cantantes y técnicos de sonido.", icon: Music, color: "text-purple-400", bg: "bg-purple-400/10" },
@@ -22,21 +21,12 @@ export default function Voluntarios() {
   const navigate = useNavigate();
   return (
     <div className="bg-ndfm-dark min-h-screen">
-      <Nav />
-      <MobileHeader title="Voluntarios" />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
-          <BackButton />
-        </div>
-        <EditableHeader 
-          pageId="voluntarios"
-          icon={Award}
-          defaultTag="SERVICIO"
-          defaultTitle="Voluntarios"
-          defaultSubtitle="Servir es una expresión de quiénes somos como hijos del Padre."
-          defaultImage="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80"
-        />
-      </div>
+      <PageHero
+        pageId="voluntarios" icon={Award} tag="SERVICIO" title="Voluntarios"
+        subtitle="Servir es una expresión de quiénes somos como hijos del Padre."
+        image="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80"
+        mobileTitle="Voluntarios"
+      />
       <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto">
         <div className="text-center max-w-[800px] mx-auto mb-16">
           <Award size={48} className="text-ndfm-gold mx-auto mb-6" />

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import BackButton from "../components/BackButton";
+import PageHero from "../components/shared/PageHero";
+import GlassCard from "../components/shared/GlassCard";
 import { base44 } from "@/api/base44Client";
 import { Radio, Clock, Lightbulb, ChevronRight, Calendar, ClipboardList, Edit2 } from "lucide-react";
 import { format } from "date-fns";
@@ -25,17 +25,13 @@ export default function ProductionTeam() {
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
-      <Nav />
-      <div className="pt-20 lg:pt-28 pb-32 px-4 lg:px-20 max-w-[1200px] mx-auto">
-        <div className="hidden lg:block mb-4"><BackButton /></div>
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-orange-500/15 flex items-center justify-center"><Radio size={22} className="text-orange-400" /></div>
-          <div>
-            <span className="font-sans text-[10px] font-bold text-orange-400 uppercase tracking-[3px]">EQUIPO</span>
-            <h1 className="font-serif font-black text-white text-[24px] lg:text-[32px]">Production Managers</h1>
-            <p className="font-sans text-[12px] text-white/40">Iluminación, audio, producción general</p>
-          </div>
-        </div>
+      <PageHero
+        pageId="production-team" icon={Radio} tag="EQUIPO DE PRODUCCIÓN" title="Production Managers"
+        subtitle="Iluminación, audio y producción general para cada celebración."
+        image="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1600&q=80"
+        mobileTitle="Production"
+      />
+      <div className="pb-32 px-4 lg:px-20 max-w-[1200px] mx-auto pt-8">
 
         <MinistryDailyQuest
           ministryId="production-team"

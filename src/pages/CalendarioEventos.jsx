@@ -1,8 +1,5 @@
-import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import BackButton from "../components/BackButton";
-import MobileHeader from "../components/MobileHeader";
-import EditableHeader from "../components/EditableHeader";
+import PageHero from "../components/shared/PageHero";
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Plus, X, Calendar, MapPin, Clock, Star, QrCode, Edit, Trash2, Search, Sparkles } from "lucide-react";
 import { base44 } from "@/api/base44Client";
@@ -157,14 +154,12 @@ export default function CalendarioEventos() {
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
-      <Nav />
-      <MobileHeader title="Calendario" />
-
-      {/* Immersive Hero */}
-      <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4"><BackButton /></div>
-        <EditableHeader pageId="calendario-eventos" icon={Calendar} defaultTag="PRÓXIMOS EVENTOS" defaultTitle="Calendario de Eventos" defaultSubtitle="Únete a lo que el Padre está haciendo en nuestra comunidad." defaultImage="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&q=80" />
-      </div>
+      <PageHero
+        pageId="calendario-eventos" icon={Calendar} tag="PRÓXIMOS EVENTOS" title="Calendario de Eventos"
+        subtitle="Únete a lo que el Padre está haciendo en nuestra comunidad."
+        image="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&q=80"
+        mobileTitle="Calendario"
+      />
 
       <div className="px-6 lg:px-20 max-w-[1200px] mx-auto pt-8 -mb-4 relative z-10">
         <MinistryDailyQuest
