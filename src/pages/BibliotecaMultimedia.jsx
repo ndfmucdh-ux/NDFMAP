@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from "react";
-import Nav from "../components/Nav";
-import Footer from "../components/Footer";
-import BackButton from "../components/BackButton";
-import MobileHeader from "../components/MobileHeader";
-import EditableHeader from "../components/EditableHeader";
 import { Play, Heart, Bookmark, Download, Filter, BookOpen, Music, Video, Star, Search, X, Edit, Trash2 } from "lucide-react";
+import PageHero from "../components/shared/PageHero";
+import AnimatedSection from "../components/shared/AnimatedSection";
+import GlassCard from "../components/shared/GlassCard";
+import Footer from "../components/Footer";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -126,21 +125,12 @@ export default function BibliotecaMultimedia() {
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
-      <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
-          <BackButton fallback="/mensajes-hub" />
-        </div>
-        <MobileHeader title="Biblioteca" />
-        <EditableHeader 
-          pageId="biblioteca-multimedia"
-          icon={Play}
-          defaultTag="RECURSOS"
-          defaultTitle="Biblioteca Multimedia"
-          defaultSubtitle="Cursos, predicaciones y alabanza. Guarda tus favoritos y continúa viendo desde donde te quedaste."
-          defaultImage="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&q=80"
-        />
-      </div>
+      <PageHero
+        pageId="biblioteca-multimedia" icon={Play} tag="RECURSOS" title="Biblioteca Multimedia"
+        subtitle="Cursos, predicaciones y alabanza. Guarda tus favoritos y continúa viendo desde donde te quedaste."
+        image="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&q=80"
+        mobileTitle="Biblioteca" backFallback="/mensajes-hub"
+      />
 
       <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
         <MinistryDailyQuest

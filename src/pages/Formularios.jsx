@@ -1,10 +1,8 @@
 import { useState, useEffect } from "react";
-import Nav from "../components/Nav";
-import Footer from "../components/Footer";
-import MobileHeader from "../components/MobileHeader";
-import BackButton from "../components/BackButton";
-import EditableHeader from "../components/EditableHeader";
 import { FileText, Clock, CheckCircle, Users, Filter, Search, Plus } from "lucide-react";
+import PageHero from "../components/shared/PageHero";
+import AnimatedSection from "../components/shared/AnimatedSection";
+import Footer from "../components/Footer";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import FormCard from "../components/forms/FormCard";
@@ -78,28 +76,21 @@ export default function Formularios() {
 
   return (
     <div className="bg-ndfm-dark min-h-screen flex flex-col">
-      <Nav />
-      <MobileHeader title="Formularios" />
-
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden shrink-0">
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4"><BackButton /></div>
-        <EditableHeader
-          pageId="formularios"
-          icon={FileText}
-          defaultTag="FORMULARIOS"
-          defaultTitle="Centro de Formularios"
-          defaultSubtitle="Inscríbete, aplica y conecta con las oportunidades de la iglesia."
-          defaultImage="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1600&q=80"
-        />
+      <PageHero
+        pageId="formularios" icon={FileText} tag="FORMULARIOS" title="Centro de Formularios"
+        subtitle="Inscríbete, aplica y conecta con las oportunidades de la iglesia."
+        image="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1600&q=80"
+        mobileTitle="Formularios"
+      >
         {isAdmin && (
           <div className="relative z-10 mt-6 flex items-center justify-center gap-3">
             <button onClick={() => navigate('/admin/centro?tab=formularios')}
-              className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:shadow-gold-lg hover:scale-[1.03] active:scale-[0.97] transition-all">
               <Plus size={16} /> Crear Formulario
             </button>
           </div>
         )}
-      </div>
+      </PageHero>
 
       <div className="w-full max-w-[900px] mx-auto px-4 md:px-6 pt-8">
         {isAdmin && (

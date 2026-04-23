@@ -1,7 +1,7 @@
-import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import BackButton from "../components/BackButton";
-import MobileHeader from "../components/MobileHeader";
+import PageHero from "../components/shared/PageHero";
+import AnimatedSection from "../components/shared/AnimatedSection";
+import GlassCard from "../components/shared/GlassCard";
 import { useState, useEffect } from "react";
 import { Send, Heart, Users, Flame, BookOpen, HandHeart, Sparkles, Bell, CheckCircle2, Wand2, Loader2 } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -9,7 +9,6 @@ import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
 import { motion, AnimatePresence } from "framer-motion";
-import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
 import PullToRefresh from "../components/PullToRefresh";
 import RealTimePrayerWidget from "@/components/oracion/RealTimePrayerWidget";
@@ -153,21 +152,12 @@ Genera:
 
   return (
     <div className="bg-ndfm-dark min-h-screen overflow-hidden">
-      <Nav />
-        <MobileHeader title="Muro de Oración" />
-        <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-          <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
-            <BackButton />
-          </div>
-          <EditableHeader 
-            pageId="sistema-oracion"
-            icon={Flame}
-            defaultTag="MINISTERIO DE INTERCESIÓN"
-            defaultTitle="Muro de Oración"
-            defaultSubtitle="No estás solo en tus batallas. Somos una familia que clama, intercede y cree en el poder milagroso de la oración unida."
-            defaultImage="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1800&q=85"
-          />
-        </div>
+      <PageHero
+        pageId="sistema-oracion" icon={Flame} tag="MINISTERIO DE INTERCESIÓN" title="Muro de Oración"
+        subtitle="No estás solo en tus batallas. Somos una familia que clama, intercede y cree en el poder milagroso de la oración unida."
+        image="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1800&q=85"
+        mobileTitle="Muro de Oración"
+      />
 
       <div className="pt-8 px-6 lg:px-20 max-w-[1300px] mx-auto relative z-20">
         <MinistryDailyQuest

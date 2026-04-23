@@ -1,10 +1,8 @@
-import Nav from "../components/Nav";
-import Footer from "../components/Footer";
-import BackButton from "../components/BackButton";
 import { useState } from "react";
 import { Plus, Trash2, Save, Calendar as CalendarIcon, Edit3, QrCode, BookOpen, Tag, Search, FolderOpen } from "lucide-react";
-import EditableHeader from "../components/EditableHeader";
-import MobileHeader from "../components/MobileHeader";
+import PageHero from "../components/shared/PageHero";
+import GlassCard from "../components/shared/GlassCard";
+import Footer from "../components/Footer";
 import ReactQuill from "react-quill";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import "react-quill/dist/quill.snow.css";
@@ -68,21 +66,12 @@ export default function NotasPage() {
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
-      <Nav />
-      <MobileHeader title="Notas" />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
-          <BackButton />
-        </div>
-        <EditableHeader 
-          pageId="notas-estudio"
-          icon={BookOpen}
-          defaultTag="STUDIO"
-          defaultTitle="Notas de Estudio"
-          defaultSubtitle="Captura revelaciones, mensajes y apuntes personales en un solo lugar seguro."
-          defaultImage="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&q=80"
-        />
-      </div>
+      <PageHero
+        pageId="notas-estudio" icon={BookOpen} tag="STUDIO" title="Notas de Estudio"
+        subtitle="Captura revelaciones, mensajes y apuntes personales en un solo lugar seguro."
+        image="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&q=80"
+        mobileTitle="Notas"
+      />
 
       <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
         <MinistryDailyQuest

@@ -1,10 +1,8 @@
 import { useState, useEffect } from "react";
-import Nav from "../components/Nav";
-import Footer from "../components/Footer";
-import MobileHeader from "../components/MobileHeader";
-import BackButton from "../components/BackButton";
-import EditableHeader from "../components/EditableHeader";
 import { Flame, Plus } from "lucide-react";
+import PageHero from "../components/shared/PageHero";
+import AnimatedSection from "../components/shared/AnimatedSection";
+import Footer from "../components/Footer";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import MuroPostCard from "../components/muro/MuroPostCard";
@@ -59,14 +57,12 @@ export default function MuroDeFe() {
 
   return (
     <div className="bg-ndfm-dark min-h-screen flex flex-col">
-      <Nav />
-      <MobileHeader title="Muro de Fe" />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden shrink-0">
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4"><BackButton /></div>
-        <EditableHeader pageId="muro-fe" icon={Flame} defaultTag="MURO DE FE" defaultTitle="Muro de Fe"
-          defaultSubtitle="Comparte tu agradecimiento y celebra lo que el Padre hace en tu vida."
-          defaultImage="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80" />
-      </div>
+      <PageHero
+        pageId="muro-fe" icon={Flame} tag="MURO DE FE" title="Muro de Fe"
+        subtitle="Comparte tu agradecimiento y celebra lo que el Padre hace en tu vida."
+        image="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80"
+        mobileTitle="Muro de Fe"
+      />
 
       <div className="w-full max-w-[700px] mx-auto px-4 md:px-6 pt-8">
         <MinistryDailyQuest

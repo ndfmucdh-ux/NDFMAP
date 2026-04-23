@@ -1,10 +1,8 @@
 import { useState, useEffect } from "react";
-import Nav from "../components/Nav";
-import Footer from "../components/Footer";
-import MobileHeader from "../components/MobileHeader";
-import BackButton from "../components/BackButton";
-import EditableHeader from "../components/EditableHeader";
 import { ClipboardList, CheckCircle, Clock, Lock, Plus, Sparkles } from "lucide-react";
+import PageHero from "../components/shared/PageHero";
+import AnimatedSection from "../components/shared/AnimatedSection";
+import Footer from "../components/Footer";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import EncuestaCard from "../components/encuestas/EncuestaCard";
@@ -58,28 +56,21 @@ export default function Encuestas() {
 
   return (
     <div className="bg-ndfm-dark min-h-screen flex flex-col">
-      <Nav />
-      <MobileHeader title="Encuestas" />
-
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden shrink-0">
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4"><BackButton /></div>
-        <EditableHeader
-          pageId="encuestas"
-          icon={ClipboardList}
-          defaultTag="ENCUESTAS"
-          defaultTitle="Tu Voz Importa"
-          defaultSubtitle="Comparte tu experiencia y ayúdanos a crecer como comunidad de fe."
-          defaultImage="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600&q=80"
-        />
+      <PageHero
+        pageId="encuestas" icon={ClipboardList} tag="ENCUESTAS" title="Tu Voz Importa"
+        subtitle="Comparte tu experiencia y ayúdanos a crecer como comunidad de fe."
+        image="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600&q=80"
+        mobileTitle="Encuestas"
+      >
         {isAdmin && (
           <div className="relative z-10 mt-6 flex items-center justify-center">
             <button onClick={() => navigate('/admin/centro?tab=encuestas')}
-              className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:shadow-gold-lg hover:scale-[1.03] active:scale-[0.97] transition-all">
               <Plus size={16} /> Crear Encuesta
             </button>
           </div>
         )}
-      </div>
+      </PageHero>
 
       <div className="w-full max-w-[800px] mx-auto px-4 md:px-6 pt-8">
         {isAdmin && (

@@ -1,16 +1,17 @@
 import { useState, useEffect } from "react";
-import Nav from "../components/Nav";
-import Footer from "../components/Footer";
-import BackButton from "../components/BackButton";
-import MobileHeader from "../components/MobileHeader";
-import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import { CalendarCheck, Shield, QrCode, CheckCircle, Clock, MapPin, Trophy, Zap, Search, ChevronRight, Star, Brain, Loader2 } from "lucide-react";
+import { CalendarCheck, Shield, QrCode, CheckCircle, Clock, MapPin, Trophy, Zap, Search, Star, Brain, Loader2 } from "lucide-react";
 import QRScanner from "../components/QRScanner";
 import { motion, AnimatePresence } from "framer-motion";
 import TeamAttendancePanel from "../components/attendance/TeamAttendancePanel";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import PageHero from "../components/shared/PageHero";
+import AnimatedSection from "../components/shared/AnimatedSection";
+import GlassCard from "../components/shared/GlassCard";
+import StatsRow from "../components/shared/StatsRow";
+import Nav from "../components/Nav";
+import Footer from "../components/Footer";
 
 export default function Asistencia() {
   const { user } = useAuth();
@@ -85,10 +86,12 @@ export default function Asistencia() {
       <div className="bg-ndfm-dark min-h-screen">
         <Nav />
         <div className="py-48 px-6 text-center max-w-[600px] mx-auto">
-          <Shield size={56} className="text-ndfm-gold/50 mx-auto mb-6" />
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="w-24 h-24 rounded-full bg-ndfm-gold/10 flex items-center justify-center mx-auto mb-6 border border-ndfm-gold/20">
+            <Shield size={40} className="text-ndfm-gold" />
+          </motion.div>
           <h2 className="font-serif font-black text-white text-[28px] mb-4">Registro de Asistencia</h2>
-          <p className="font-serif text-white/60 text-[16px] mb-8">Debes iniciar sesión para registrar tu asistencia.</p>
-          <button onClick={() => base44.auth.redirectToLogin(window.location.href)} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-3.5 rounded-full shadow-gold">Iniciar Sesión</button>
+          <p className="font-serif text-white/50 text-[16px] mb-8">Debes iniciar sesión para registrar tu asistencia.</p>
+          <button onClick={() => base44.auth.redirectToLogin(window.location.href)} className="bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark font-sans font-bold text-[14px] px-8 py-3.5 rounded-full shadow-gold hover:shadow-gold-lg hover:scale-[1.03] active:scale-[0.97] transition-all">Iniciar Sesión</button>
         </div>
         <Footer />
       </div>
@@ -97,39 +100,25 @@ export default function Asistencia() {
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
-      <Nav />
-      <MobileHeader title="Asistencia" />
-
-      <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4"><BackButton /></div>
-        <EditableHeader pageId="asistencia" icon={CalendarCheck} defaultTag="CONTROL DE ASISTENCIA" defaultTitle="Registro de Asistencia" defaultSubtitle="Marca tu presencia, gana puntos y mantente conectado con la comunidad." defaultImage="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1600&q=80" />
-      </div>
+      <PageHero
+        pageId="asistencia" icon={CalendarCheck} tag="CONTROL DE ASISTENCIA" title="Registro de Asistencia"
+        subtitle="Marca tu presencia, gana puntos y mantente conectado con la comunidad."
+        image="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1600&q=80"
+        mobileTitle="Asistencia"
+      />
 
       <div className="px-6 lg:px-20 max-w-[900px] mx-auto pt-8 relative z-10">
-        <MinistryDailyQuest
-          ministryId="asistencia"
-          questTitle="Presente Hoy"
-          questDescription="Registra tu asistencia a un evento o servicio"
-          xpReward={20}
-        />
+        <MinistryDailyQuest ministryId="asistencia" questTitle="Presente Hoy" questDescription="Registra tu asistencia a un evento o servicio" xpReward={20} />
       </div>
 
       {/* Stats Bar */}
-      <div className="bg-gradient-to-b from-ndfm-deeper to-ndfm-dark py-8 px-6 -mt-4 relative z-10">
-        <div className="max-w-[900px] mx-auto grid grid-cols-3 gap-4">
-          {[
+      <div className="py-8 px-6 relative z-10">
+        <div className="max-w-[900px] mx-auto">
+          <StatsRow stats={[
             { icon: Trophy, label: "Total Asistencias", value: totalAsistencias, color: "from-amber-500 to-orange-600" },
             { icon: Star, label: "Este Mes", value: thisMonth, color: "from-blue-500 to-cyan-600" },
             { icon: Zap, label: "Racha Activa", value: `${streak}🔥`, color: "from-red-500 to-pink-600" },
-          ].map((s, i) => (
-            <motion.div key={s.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}
-              className="bg-ndfm-surface border border-white/8 rounded-2xl p-5 text-center relative overflow-hidden">
-              <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${s.color}`} />
-              <s.icon size={24} className="text-ndfm-gold mx-auto mb-2" />
-              <p className="font-serif font-black text-white text-[28px] leading-none">{s.value}</p>
-              <p className="font-sans text-[10px] text-white/40 uppercase tracking-wider mt-1">{s.label}</p>
-            </motion.div>
-          ))}
+          ]} />
         </div>
       </div>
 
