@@ -196,7 +196,6 @@ export default function ServicePlanner() {
           </div>
         </div>
       </div>
-      </div>
 
       {showForm && <ServiceFormModal service={editService} selectedDate={selectedDate} onSave={handleSave} onClose={() => { setShowForm(false); setEditService(null); }} />}
       {detailService && <ServiceDetailPanel service={detailService} isAdmin={isAdmin} onEdit={(s) => { setEditService(s); setDetailService(null); setShowForm(true); }} onClose={() => setDetailService(null)} onRefresh={loadServices} />}
