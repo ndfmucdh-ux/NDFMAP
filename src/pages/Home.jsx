@@ -1,5 +1,6 @@
 import Nav from "../components/Nav";
 import Hero from "../components/Hero";
+
 import PlanVisitSection from "../components/PlanVisitSection";
 import StepsSection from "../components/StepsSection";
 import MinistryGrid from "../components/MinistryGrid";
