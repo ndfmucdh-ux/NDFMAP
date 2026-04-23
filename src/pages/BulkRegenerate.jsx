@@ -8,12 +8,18 @@ import { isAdminRole } from "@/lib/roles";
 // Check if a sermon has the proper 8-section format
 function hasProperFormat(summary) {
   if (!summary || summary.trim().length < 300) return false;
-  const required = ["Versículo Clave", "Tema Central", "Reflexión", "Aplicación", "Declaración", "Oración"];
-  const optional = ["Puntos Clave", "Enseñanzas del Mensaje", "Enseñanza"]; // old or new name
-  const found = required.filter(s => summary.includes(s));
-  const hasTeachings = optional.some(s => summary.includes(s));
-  const hasVerses = summary.includes("Versículos Referenciados") || summary.includes("Versículos");
-  return found.length >= 5 && (hasTeachings || hasVerses); // core sections + at least teachings or verses
+  const ALL_EIGHT = [
+    "Versículo Clave",
+    "Tema Central",
+    "Reflexión del Mensaje",
+    "Enseñanza",           // matches "Enseñanzas del Mensaje"
+    "Versículos Referenciados",
+    "Aplicación Práctica",
+    "Declaración de Fe",
+    "Oración",
+  ];
+  const found = ALL_EIGHT.filter(s => summary.includes(s));
+  return found.length >= 7; // require at least 7 of 8 (allowing minor variations)
 }
 
 export default function BulkRegenerate({ embedded }) {
