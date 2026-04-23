@@ -108,26 +108,7 @@ body { top: 0 !important; }
 /* Quick page fade-in to mask reload flash */
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-/* ═══ Sacred Vertical Stripe Animations (UCDH University style) ═══ */
-.sacred-vstripe {
-  position: absolute;
-  top: -10%;
-  height: 120%;
-  border-radius: 999px;
-  filter: blur(6px);
-  pointer-events: none;
-  will-change: transform, opacity;
-  animation: sacredStripeFlow ease-in-out infinite;
-  transform: translateX(var(--stripe-shift, 0));
-  transition: transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-@keyframes sacredStripeFlow {
-  0%   { transform: translateX(var(--stripe-shift, 0)) scaleY(1);    opacity: 0.5; }
-  25%  { transform: translateX(calc(var(--stripe-shift, 0) + 6px)) scaleY(1.04);  opacity: 0.85; }
-  50%  { transform: translateX(calc(var(--stripe-shift, 0) - 4px)) scaleY(0.97);  opacity: 0.6; }
-  75%  { transform: translateX(calc(var(--stripe-shift, 0) + 3px)) scaleY(1.02);  opacity: 0.9; }
-  100% { transform: translateX(var(--stripe-shift, 0)) scaleY(1);    opacity: 0.5; }
-}
+/* ═══ Sacred Ribbon Marquee (horizontal ticker bands) ═══ */
 /* Metallic gold brand text overlay */
 .sacred-brand-text {
   font-family: 'Playfair Display', serif;
