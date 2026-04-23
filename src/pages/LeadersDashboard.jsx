@@ -7,7 +7,8 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { motion } from "framer-motion";
 import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Area, AreaChart } from "recharts";
-import { TrendingUp, Users, Calendar, Heart, DollarSign, BookOpen, Activity, Flame, Target, ChevronRight, Loader2 } from "lucide-react";
+import { TrendingUp, Users, Calendar, Heart, DollarSign, BookOpen, Activity, Flame, Target, ChevronRight, Loader2, MapPin } from "lucide-react";
+import { useTenant } from "@/context/TenantContext";
 
 const COLORS = ["#D1AB5C", "#22d3ee", "#fb7185", "#a78bfa", "#34d399", "#f59e0b", "#60a5fa"];
 
@@ -31,6 +32,7 @@ function StatCard({ icon: Icon, label, value, change, color, delay = 0 }) {
 export default function LeadersDashboard() {
   const { user } = useAuth();
   const isAdmin = isAdminRole(user);
+  const { currentCampus } = useTenant();
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({});
   const [attendanceData, setAttendanceData] = useState([]);
@@ -113,6 +115,12 @@ export default function LeadersDashboard() {
               Panel de <span className="text-ndfm-gold">Líderes</span>
             </h1>
             <p className="font-serif text-white/45 text-[15px] max-w-[500px]">Métricas en tiempo real de asistencia, donaciones e impacto espiritual.</p>
+            {currentCampus && (
+              <div className="flex items-center gap-2 mt-3 bg-ndfm-gold/10 border border-ndfm-gold/20 px-4 py-2 rounded-full w-fit">
+                <MapPin size={13} className="text-ndfm-gold" />
+                <span className="font-sans text-[11px] font-bold text-ndfm-gold">{currentCampus.name}</span>
+              </div>
+            )}
           </motion.div>
         </div>
       </section>

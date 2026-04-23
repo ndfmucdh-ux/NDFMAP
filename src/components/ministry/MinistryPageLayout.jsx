@@ -7,10 +7,13 @@ import MinistryProgressPanel from "../MinistryProgressPanel";
 import MinistryDailyQuest from "./MinistryDailyQuest";
 import MinistryQuickActions from "./MinistryQuickActions";
 import MinistryBadges from "./MinistryBadges";
+import MinistryPrayerWall from "./MinistryPrayerWall";
+import MinistryMediaLibrary from "./MinistryMediaLibrary";
 import { motion } from "framer-motion";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { base44 } from "@/api/base44Client";
+import { useTenant } from "@/context/TenantContext";
 
 /**
  * Reusable ministry page with unique theming per group.
@@ -23,6 +26,7 @@ import { base44 } from "@/api/base44Client";
  */
 export default function MinistryPageLayout({ config }) {
   const c = config;
+  const { currentCampus } = useTenant();
   const [form, setForm] = useState(() => {
     const init = {};
     c.form.fields.forEach(f => { init[f.key] = ""; });
@@ -97,6 +101,30 @@ export default function MinistryPageLayout({ config }) {
 
       {/* ═══ CUSTOM SECTIONS ═══ */}
       {c.sections?.map((SectionComp, i) => <SectionComp key={i} />)}
+
+      {/* ═══ PRAYER WALL ═══ */}
+      <MinistryPrayerWall ministryId={c.id} accentText={c.accentText} accentBg={c.accentBg} accentBorder={c.accentBorder} accentGlow={c.accentGlow} />
+
+      {/* ═══ MULTIMEDIA LIBRARY ═══ */}
+      <MinistryMediaLibrary ministryId={c.id} accentText={c.accentText} accentBg={c.accentBg} accentBorder={c.accentBorder} />
+
+      {/* ═══ CAMPUS INFO ═══ */}
+      {currentCampus && (
+        <section className="py-8 px-6 lg:px-20">
+          <div className="max-w-[1200px] mx-auto">
+            <div className={`bg-ndfm-surface border ${c.accentBorder} rounded-2xl p-5 flex items-center gap-4`}>
+              <div className={`w-12 h-12 rounded-xl ${c.accentBg} flex items-center justify-center shrink-0`}>
+                <Icon size={20} className={c.accentText} />
+              </div>
+              <div>
+                <p className="font-sans text-[10px] font-black tracking-[3px] text-white/40 uppercase">TU CAMPUS</p>
+                <p className="font-serif font-bold text-white text-[16px]">{currentCampus.name} — {c.title}</p>
+                {currentCampus.pastor_name && <p className="font-sans text-white/40 text-[11px]">Pastor: {currentCampus.pastor_name}</p>}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ═══ REGISTRATION FORM ═══ */}
       <section className="py-16 px-6 lg:px-20">

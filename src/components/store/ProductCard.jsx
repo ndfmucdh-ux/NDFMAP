@@ -4,14 +4,14 @@ import { Heart, ShoppingBag, Sparkles, BookOpen, CreditCard } from "lucide-react
 import PaymentMethodModal from "./PaymentMethodModal";
 
 const CATEGORY_LABELS = {
-  apparel: "Apparel",
-  devotional: "Devotionals",
-  jewelry: "Jewelry",
-  books: "Books",
-  bundles: "Faith Journeys",
-  art: "Sacred Art",
-  music: "Worship Music",
-  accessories: "Accessories",
+  apparel: "Ropa",
+  devotional: "Devocionales",
+  jewelry: "Joyería",
+  books: "Libros",
+  bundles: "Paquetes de Fe",
+  art: "Arte Sagrado",
+  music: "Música de Adoración",
+  accessories: "Accesorios",
 };
 
 export default function ProductCard({ product, onQuickView, onAddToCart, delay = 0 }) {
@@ -58,7 +58,7 @@ export default function ProductCard({ product, onQuickView, onAddToCart, delay =
               onClick={(e) => { e.stopPropagation(); onAddToCart?.(product); }}
               className="flex-1 flex items-center justify-center gap-2 bg-ndfm-gold hover:bg-ndfm-gold-light text-ndfm-dark font-sans font-bold text-[11px] py-3 rounded-xl transition-all"
             >
-              <ShoppingBag size={14} /> Add to Cart
+              <ShoppingBag size={14} /> Añadir
             </button>
             <button
               onClick={(e) => { e.stopPropagation(); setLiked(!liked); }}
@@ -73,7 +73,7 @@ export default function ProductCard({ product, onQuickView, onAddToCart, delay =
         <div className="absolute top-3 left-3 flex flex-col gap-1.5">
           {product.limited_edition && (
             <span className="flex items-center gap-1 bg-amber-500/90 text-ndfm-dark font-sans text-[8px] font-black tracking-wider uppercase px-2.5 py-1 rounded-full">
-              <Sparkles size={8} /> Limited
+              <Sparkles size={8} /> Limitada
             </span>
           )}
           {hasDiscount && (

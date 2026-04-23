@@ -56,8 +56,8 @@ export default function StoreHero({ onExplore }) {
           transition={{ delay: 1, duration: 0.8 }}
           className="font-serif text-white/50 text-[16px] md:text-[20px] leading-relaxed max-w-[550px] mx-auto mb-12"
         >
-          Where faith meets beauty. Every purchase supports ministry,
-          deepens devotion, and connects community.
+          Donde la fe se encuentra con la belleza. Cada compra apoya al ministerio,
+          profundiza la devoción y conecta la comunidad.
         </motion.p>
 
         <motion.div
@@ -70,24 +70,24 @@ export default function StoreHero({ onExplore }) {
             onClick={onExplore}
             className="group relative bg-gradient-to-r from-ndfm-gold to-amber-500 hover:from-ndfm-gold-light hover:to-amber-400 text-ndfm-dark font-sans font-black text-[13px] tracking-[2px] uppercase px-10 py-4 rounded-full shadow-gold hover:shadow-gold-lg transition-all duration-300 hover:scale-105 active:scale-95"
           >
-            Enter the Sanctuary
+            Entrar al Santuario
             <span className="absolute inset-0 rounded-full bg-ndfm-gold opacity-0 group-hover:opacity-30 blur-2xl transition-opacity" />
           </button>
           <button
             onClick={() => window.scrollTo({ top: window.innerHeight * 2, behavior: "smooth" })}
             className="font-sans text-[12px] font-bold text-white/40 hover:text-ndfm-gold transition-colors tracking-[2px] uppercase flex items-center gap-2"
           >
-            Explore Collections <ChevronDown size={14} />
+            Explorar Colecciones <ChevronDown size={14} />
           </button>
         </motion.div>
 
         {/* Trust badges */}
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8, duration: 0.8 }} className="flex items-center justify-center gap-6 mt-10">
-          <span className="flex items-center gap-1.5 font-sans text-[9px] text-white/25 font-bold tracking-wider uppercase"><ShieldCheck size={11} className="text-emerald-500/50" /> Secure Payments</span>
+          <span className="flex items-center gap-1.5 font-sans text-[9px] text-white/25 font-bold tracking-wider uppercase"><ShieldCheck size={11} className="text-emerald-500/50" /> Pagos Seguros</span>
           <span className="w-px h-3 bg-white/10" />
-          <span className="flex items-center gap-1.5 font-sans text-[9px] text-white/25 font-bold tracking-wider uppercase">100% Ministry Impact</span>
+          <span className="flex items-center gap-1.5 font-sans text-[9px] text-white/25 font-bold tracking-wider uppercase">100% Impacto Ministerial</span>
           <span className="w-px h-3 bg-white/10 hidden sm:block" />
-          <span className="hidden sm:flex items-center gap-1.5 font-sans text-[9px] text-white/25 font-bold tracking-wider uppercase">Faith-Crafted</span>
+          <span className="hidden sm:flex items-center gap-1.5 font-sans text-[9px] text-white/25 font-bold tracking-wider uppercase">Hecho con Fe</span>
         </motion.div>
       </div>
 
@@ -97,7 +97,7 @@ export default function StoreHero({ onExplore }) {
         className="absolute bottom-8 right-8 z-20 flex items-center gap-2 bg-white/5 border border-white/10 hover:border-ndfm-gold/30 px-4 py-2.5 rounded-full text-white/30 hover:text-ndfm-gold font-sans text-[10px] font-bold transition-all"
       >
         {audioOn ? <Volume2 size={14} /> : <VolumeX size={14} />}
-        {audioOn ? "Sacred Sound On" : "Sacred Sound"}
+        {audioOn ? "Sonido Sagrado On" : "Sonido Sagrado"}
       </button>
 
       {/* Scroll indicator */}

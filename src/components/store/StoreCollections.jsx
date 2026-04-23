@@ -2,12 +2,12 @@ import { motion } from "framer-motion";
 import { Gift, BookOpen, Heart, Music, Gem, Palette } from "lucide-react";
 
 const COLLECTIONS = [
-  { id: "new-believer", name: "New Believer Kit", desc: "Everything for your first steps of faith", icon: Gift, gradient: "from-amber-500/15 to-yellow-500/5", border: "border-amber-500/20", text: "text-amber-400", glow: "rgba(245,158,11,0.15)" },
-  { id: "devotional", name: "Daily Devotion", desc: "Journals, guides & prayer resources", icon: BookOpen, gradient: "from-sky-500/15 to-blue-500/5", border: "border-sky-500/20", text: "text-sky-400", glow: "rgba(56,189,248,0.15)" },
-  { id: "worship", name: "Worship Essentials", desc: "For worship leaders & teams", icon: Music, gradient: "from-purple-500/15 to-indigo-500/5", border: "border-purple-500/20", text: "text-purple-400", glow: "rgba(168,85,247,0.15)" },
-  { id: "jewelry", name: "Sacred Jewelry", desc: "Handcrafted faith symbols", icon: Gem, gradient: "from-rose-500/15 to-pink-500/5", border: "border-rose-500/20", text: "text-rose-400", glow: "rgba(251,113,133,0.15)" },
-  { id: "art", name: "Sacred Art", desc: "Limited edition prints & originals", icon: Palette, gradient: "from-emerald-500/15 to-teal-500/5", border: "border-emerald-500/20", text: "text-emerald-400", glow: "rgba(52,211,153,0.15)" },
-  { id: "mission", name: "Mission Trip Gear", desc: "Outreach-ready apparel & tools", icon: Heart, gradient: "from-orange-500/15 to-red-500/5", border: "border-orange-500/20", text: "text-orange-400", glow: "rgba(251,146,60,0.15)" },
+  { id: "new-believer", name: "Kit Nuevo Creyente", desc: "Todo para tus primeros pasos de fe", icon: Gift, gradient: "from-amber-500/15 to-yellow-500/5", border: "border-amber-500/20", text: "text-amber-400", glow: "rgba(245,158,11,0.15)" },
+  { id: "devotional", name: "Devoción Diaria", desc: "Diarios, guías y recursos de oración", icon: BookOpen, gradient: "from-sky-500/15 to-blue-500/5", border: "border-sky-500/20", text: "text-sky-400", glow: "rgba(56,189,248,0.15)" },
+  { id: "worship", name: "Esenciales de Adoración", desc: "Para líderes y equipos de worship", icon: Music, gradient: "from-purple-500/15 to-indigo-500/5", border: "border-purple-500/20", text: "text-purple-400", glow: "rgba(168,85,247,0.15)" },
+  { id: "jewelry", name: "Joyería Sagrada", desc: "Símbolos de fe hechos a mano", icon: Gem, gradient: "from-rose-500/15 to-pink-500/5", border: "border-rose-500/20", text: "text-rose-400", glow: "rgba(251,113,133,0.15)" },
+  { id: "art", name: "Arte Sagrado", desc: "Impresiones de edición limitada y originales", icon: Palette, gradient: "from-emerald-500/15 to-teal-500/5", border: "border-emerald-500/20", text: "text-emerald-400", glow: "rgba(52,211,153,0.15)" },
+  { id: "mission", name: "Equipo de Misiones", desc: "Ropa y herramientas listas para alcance", icon: Heart, gradient: "from-orange-500/15 to-red-500/5", border: "border-orange-500/20", text: "text-orange-400", glow: "rgba(251,146,60,0.15)" },
 ];
 
 export default function StoreCollections({ onSelectCollection }) {

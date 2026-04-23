@@ -49,7 +49,7 @@ export default function ProductQuickView({ product, onClose, onAddToCart }) {
               </>
             )}
             {product.limited_edition && (
-              <span className="absolute top-4 left-4 bg-amber-500 text-ndfm-dark font-sans text-[9px] font-black tracking-wider uppercase px-3 py-1.5 rounded-full">Limited Edition</span>
+              <span className="absolute top-4 left-4 bg-amber-500 text-ndfm-dark font-sans text-[9px] font-black tracking-wider uppercase px-3 py-1.5 rounded-full">Edición Limitada</span>
             )}
           </div>
 
@@ -74,7 +74,7 @@ export default function ProductQuickView({ product, onClose, onAddToCart }) {
               <button onClick={() => setShowStory(!showStory)} className="flex items-center gap-2 bg-ndfm-gold/8 border border-ndfm-gold/15 rounded-xl px-4 py-2.5 mb-5 hover:bg-ndfm-gold/12 transition-colors text-left">
                 <BookOpen size={14} className="text-ndfm-gold shrink-0" />
                 <span className="font-sans text-[11px] font-bold text-ndfm-gold">
-                  {showStory ? "Hide" : "Story & Scripture"}
+                  {showStory ? "Ocultar" : "Historia y Escritura"}
                   {product.scripture_ref && !showStory && ` — ${product.scripture_ref}`}
                 </span>
               </button>
@@ -88,7 +88,7 @@ export default function ProductQuickView({ product, onClose, onAddToCart }) {
             {/* Sizes */}
             {product.sizes?.length > 0 && (
               <div className="mb-5">
-                <span className="font-sans text-[10px] font-bold text-white/40 uppercase tracking-wider mb-2 block">Size</span>
+                <span className="font-sans text-[10px] font-bold text-white/40 uppercase tracking-wider mb-2 block">Talla</span>
                 <div className="flex flex-wrap gap-2">
                   {product.sizes.map(s => (
                     <button key={s} onClick={() => setSelectedSize(s)} className={`px-4 py-2 rounded-lg font-sans text-[12px] font-bold border transition-all ${selectedSize === s ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "bg-white/5 text-white/60 border-white/10 hover:border-white/30"}`}>
@@ -103,6 +103,7 @@ export default function ProductQuickView({ product, onClose, onAddToCart }) {
             {product.colors?.length > 0 && (
               <div className="mb-5">
                 <span className="font-sans text-[10px] font-bold text-white/40 uppercase tracking-wider mb-2 block">Color</span>
+
                 <div className="flex flex-wrap gap-2">
                   {product.colors.map(c => (
                     <button key={c} onClick={() => setSelectedColor(c)} className={`px-4 py-2 rounded-lg font-sans text-[12px] font-bold border transition-all ${selectedColor === c ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "bg-white/5 text-white/60 border-white/10 hover:border-white/30"}`}>
@@ -115,7 +116,7 @@ export default function ProductQuickView({ product, onClose, onAddToCart }) {
 
             {/* Qty */}
             <div className="flex items-center gap-3 mb-6">
-              <span className="font-sans text-[10px] font-bold text-white/40 uppercase tracking-wider">Qty</span>
+              <span className="font-sans text-[10px] font-bold text-white/40 uppercase tracking-wider">Cant.</span>
               <div className="flex items-center border border-white/10 rounded-lg">
                 <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-9 h-9 flex items-center justify-center text-white/50 hover:text-white"><Minus size={14} /></button>
                 <span className="w-10 text-center font-sans text-[14px] font-bold text-white">{qty}</span>
@@ -138,7 +139,7 @@ export default function ProductQuickView({ product, onClose, onAddToCart }) {
                   onClick={() => onAddToCart?.({ ...product, selectedSize, selectedColor, qty })}
                   className="flex-1 flex items-center justify-center gap-2 bg-ndfm-gold hover:bg-ndfm-gold-light text-ndfm-dark font-sans font-black text-[13px] tracking-[1px] py-4 rounded-xl shadow-gold transition-all"
                 >
-                  <ShoppingBag size={16} /> Add to Cart — ${(product.price * qty).toFixed(2)}
+                  <ShoppingBag size={16} /> Añadir al Carrito — ${(product.price * qty).toFixed(2)}
                 </button>
               </div>
               {hasPaymentLinks && (

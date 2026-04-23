@@ -2,17 +2,17 @@ import { motion } from "framer-motion";
 import { Heart, Droplets, GraduationCap, Home } from "lucide-react";
 
 const IMPACTS = [
-  { icon: Droplets, value: "2,400+", label: "Meals Funded", color: "text-sky-400", bg: "bg-sky-400/10" },
-  { icon: GraduationCap, value: "85", label: "Scholarships", color: "text-purple-400", bg: "bg-purple-400/10" },
-  { icon: Home, value: "12", label: "Homes Built", color: "text-emerald-400", bg: "bg-emerald-400/10" },
-  { icon: Heart, value: "$142K", label: "Ministry Funded", color: "text-rose-400", bg: "bg-rose-400/10" },
+  { icon: Droplets, value: "2,400+", label: "Comidas Financiadas", color: "text-sky-400", bg: "bg-sky-400/10" },
+  { icon: GraduationCap, value: "85", label: "Becas Otorgadas", color: "text-purple-400", bg: "bg-purple-400/10" },
+  { icon: Home, value: "12", label: "Hogares Construidos", color: "text-emerald-400", bg: "bg-emerald-400/10" },
+  { icon: Heart, value: "$142K", label: "Ministerio Financiado", color: "text-rose-400", bg: "bg-rose-400/10" },
 ];
 
 export default function StoreImpactBar() {
   return (
     <section className="py-16 px-4 bg-gradient-to-r from-ndfm-gold/5 via-amber-500/8 to-ndfm-gold/5 border-y border-ndfm-gold/10">
       <div className="max-w-[900px] mx-auto text-center">
-        <span className="font-sans text-[9px] font-black tracking-[5px] text-ndfm-gold/50 uppercase">YOUR PURCHASES MAKE AN IMPACT</span>
+        <span className="font-sans text-[9px] font-black tracking-[5px] text-ndfm-gold/50 uppercase">TUS COMPRAS HACEN UN IMPACTO</span>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-8">
           {IMPACTS.map((s, i) => (
             <motion.div

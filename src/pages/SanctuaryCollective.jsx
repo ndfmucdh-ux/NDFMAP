@@ -59,7 +59,7 @@ export default function SanctuaryCollective() {
 
   const addToCart = (item) => {
     setCart(prev => [...prev, { ...item, cartId: Date.now() }]);
-    toast.success(`${item.name} added to cart`);
+    toast.success(`${item.name} añadido al carrito`);
     setQuickView(null);
   };
 
