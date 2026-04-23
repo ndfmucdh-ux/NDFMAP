@@ -14,14 +14,40 @@ function parseDateFromFilename(filename) {
     .replace(/\.docx$/i, "")
     .replace(/Bosquejo[-_]?/i, "")
     .replace(/jueves|domingo|sabado|lunes|martes|miercoles|viernes/gi, "")
-    .replace(/serie[^0-9]*/gi, "")
+    .replace(/[-_]?[Ss]erie[-_]?[A-Za-záéíóú_ ]*/gi, "")
     .replace(/Ao_del_Tiempo_Oportuno/gi, "")
-    .replace(/El_Reino_de_los_Cielos/gi, "")
+    .replace(/El[Rr]eino[Dd]e[Ll]os[Cc]ielos/gi, "")
     .replace(/En_los_Negocios_de_mi_Padre/gi, "")
     .replace(/Semilla/gi, "")
+    .replace(/Enfoque|Enfoqe/gi, "")
     .trim();
 
-  // Try pattern: "30dediciembrede2021" or "30_de_diciembre_de_2021" or "30dediciembre2024"
+  // Pattern: MMDDYY (e.g. "092224" -> Sep 22, 2024)
+  const mmddyy = clean.match(/(\d{2})(\d{2})(\d{2})$/);
+  if (mmddyy) {
+    const mm = parseInt(mmddyy[1]);
+    const dd = parseInt(mmddyy[2]);
+    const yy = parseInt(mmddyy[3]);
+    if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
+      const year = yy < 50 ? 2000 + yy : 1900 + yy;
+      const monthNames = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+      return `${dd} ${monthNames[mm - 1]} ${year}`;
+    }
+  }
+
+  // Pattern: "febrero262026" or "agosto32025" (month + day + year, no separator)
+  const monthFirst = clean.match(/([a-záéíóú]+)(\d{1,2})(\d{4})/i);
+  if (monthFirst) {
+    const monthRaw = monthFirst[1].toLowerCase().replace(/á/g,"a").replace(/é/g,"e").replace(/í/g,"i").replace(/ó/g,"o").replace(/ú/g,"u");
+    const day = parseInt(monthFirst[2]);
+    const year = parseInt(monthFirst[3]);
+    const monthAbbr = MONTHS[monthRaw];
+    if (monthAbbr && !isNaN(day) && !isNaN(year)) {
+      return `${day} ${monthAbbr} ${year}`;
+    }
+  }
+
+  // Standard patterns: "30dediciembrede2021" etc.
   const patterns = [
     /(\d{1,2})\s*de\s*([a-záéíóú]+)\s*(?:de\s*)?(\d{4})/i,
     /(\d{1,2})_de_([a-záéíóú]+)_(?:de_)?(\d{4})/i,
@@ -53,8 +79,9 @@ function parseDayOfWeek(filename) {
 }
 
 function parseSeriesFromFilename(filename) {
-  if (/Reino_de_los_Cielos|reino_de_los_cielos/i.test(filename)) return "El Reino de los Cielos";
-  if (/Negocios_de_mi_Padre/i.test(filename)) return "En los Negocios de mi Padre";
+  if (/[Rr]eino.*[Cc]ielos|Reino_de_los_Cielos/i.test(filename)) return "El Reino de los Cielos";
+  if (/Negocios.*Padre|Negocios_de_mi_Padre/i.test(filename)) return "En los Negocios de mi Padre";
+  if (/[Ee]nfoq[ue]e?/i.test(filename)) return "Enfoque";
   if (/Semilla/i.test(filename)) return "Semilla";
   if (/Tiempo_Oportuno/i.test(filename)) return "Año del Tiempo Oportuno";
   return "";
