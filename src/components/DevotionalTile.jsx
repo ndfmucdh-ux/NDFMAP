@@ -45,8 +45,8 @@ export default function DevotionalTile() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        whileHover={{ scale: 1.01, transition: { duration: 0.3 } }}
-        className="relative border border-white/[0.08] rounded-2xl lg:rounded-[2rem] overflow-hidden shadow-[0_8px_40px_rgba(209,171,92,0.06)] group hover:border-ndfm-gold/25 hover:shadow-[0_12px_48px_rgba(209,171,92,0.1)] transition-all duration-500"
+        whileHover={{ scale: 1.008, transition: { duration: 0.4, ease: [0.25, 0.1, 0.25, 1] } }}
+        className="relative border border-white/[0.05] rounded-2xl lg:rounded-[2.5rem] overflow-hidden shadow-[0_12px_48px_rgba(0,0,0,0.12),0_4px_20px_rgba(209,171,92,0.04)] group hover:border-ndfm-gold/20 hover:shadow-[0_16px_64px_rgba(0,0,0,0.16),0_8px_32px_rgba(209,171,92,0.08)] transition-all duration-600"
       >
         {/* Full background image with ken-burns */}
         <div className="absolute inset-0">
@@ -58,7 +58,7 @@ export default function DevotionalTile() {
         {/* Top gold accent line */}
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-ndfm-gold/60 to-transparent" />
         
-        <div className="relative z-10 p-6 md:p-8">
+        <div className="relative z-10 p-7 md:p-9">
           <div className="flex items-center gap-2 mb-2 flex-wrap">
             <motion.span
               animate={{ boxShadow: ["0 0 0px rgba(209,171,92,0)", "0 0 12px rgba(209,171,92,0.4)", "0 0 0px rgba(209,171,92,0)"] }}
@@ -74,15 +74,15 @@ export default function DevotionalTile() {
             )}
           </div>
           
-          <h3 className="font-serif font-bold text-white text-[17px] md:text-[22px] leading-tight mb-1.5 line-clamp-2 group-hover:text-ndfm-gold-light transition-colors duration-300">{devocional.title}</h3>
+          <h3 className="font-serif font-bold text-white text-[18px] md:text-[23px] leading-tight mb-2.5 line-clamp-2 group-hover:text-ndfm-gold-light transition-colors duration-400">{devocional.title}</h3>
           
           {devocional.versiculo && (
-            <p className="font-serif italic text-ndfm-gold/50 text-[12px] leading-relaxed line-clamp-1 mb-3">
+            <p className="font-serif italic text-ndfm-gold/45 text-[12px] leading-relaxed line-clamp-1 mb-4">
               "{devocional.versiculo}"
             </p>
           )}
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-3">
             {completed ? (
               <motion.span
                 initial={{ scale: 0.8 }}
