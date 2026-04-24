@@ -48,6 +48,7 @@ module.exports = {
   			'ken-burns': { from: { transform: 'scale(1.0)' }, to: { transform: 'scale(1.06)' } },
   			'fade-up': { from: { opacity: '0', transform: 'translateY(28px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
   			'scroll-pulse': { '0%, 100%': { transform: 'translateY(0)', opacity: '1' }, '50%': { transform: 'translateY(8px)', opacity: '0.4' } },
+  			'heroScaleIn': { from: { transform: 'scale(1.08)' }, to: { transform: 'scale(1)' } },
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',

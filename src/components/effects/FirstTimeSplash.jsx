@@ -48,25 +48,14 @@ export default function FirstTimeSplash() {
               transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
               className="relative mb-10"
             >
-              {/* Soft pulsing gold glow — large diffuse */}
-              <motion.div
-                animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.35, 0.15] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute inset-[-40px] rounded-full"
-                style={{ background: "radial-gradient(circle, rgba(209,171,92,0.45) 0%, rgba(209,171,92,0.12) 40%, transparent 70%)" }}
+              {/* Gold glow — CSS pulse, no JS animation loop */}
+              <div
+                className="absolute inset-[-40px] rounded-full animate-pulse"
+                style={{ background: "radial-gradient(circle, rgba(209,171,92,0.35) 0%, rgba(209,171,92,0.1) 40%, transparent 70%)" }}
               />
-              {/* Inner warm halo */}
-              <motion.div
-                animate={{ scale: [1, 1.08, 1], opacity: [0.25, 0.5, 0.25] }}
-                transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="absolute inset-[-20px] rounded-full"
-                style={{ background: "radial-gradient(circle, rgba(251,191,36,0.3) 0%, rgba(234,179,8,0.08) 50%, transparent 70%)" }}
-              />
-              {/* Spinning ring accent */}
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-[-14px] rounded-full"
+              {/* Spinning ring accent — CSS animation, not framer-motion */}
+              <div
+                className="absolute inset-[-14px] rounded-full splash-cross-spin"
                 style={{ background: "conic-gradient(from 0deg, transparent 0%, rgba(209,171,92,0.4) 15%, transparent 30%, transparent 50%, rgba(245,224,173,0.3) 65%, transparent 80%)" }}
               />
               {/* Logo image */}

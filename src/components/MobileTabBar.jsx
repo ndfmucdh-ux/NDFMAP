@@ -56,38 +56,38 @@ export default function MobileTabBar() {
   return (
     <>
       {/* Top-right floating Search, Notifications & Language icons on mobile — vertical stack */}
-      <div className="lg:hidden fixed top-0 right-0 z-[51] flex flex-col items-center gap-2 pr-2" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 10px)' }}>
+      <div className="lg:hidden fixed top-0 right-0 z-[51] flex flex-col items-center gap-1.5 pr-2" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 8px)' }}>
         <button
           onClick={() => setSearchOpen(true)}
-          className="w-11 h-11 rounded-2xl bg-[rgba(23,20,17,0.9)] backdrop-blur-xl border border-white/15 flex items-center justify-center text-white/80 active:text-ndfm-gold transition-colors shadow-lg"
+          className="w-10 h-10 rounded-2xl bg-[rgba(23,20,17,0.92)] backdrop-blur-xl border border-white/12 flex items-center justify-center text-white/80 active:text-ndfm-gold active:scale-90 transition-all shadow-lg"
           aria-label="Buscar"
         >
-          <Search size={18} />
+          <Search size={17} />
         </button>
         <button
           onClick={() => { navigate('/notificaciones'); window.scrollTo(0,0); }}
-          className="w-11 h-11 rounded-2xl bg-[rgba(23,20,17,0.9)] backdrop-blur-xl border border-white/15 flex items-center justify-center text-white/80 active:text-ndfm-gold transition-colors shadow-lg relative"
+          className="w-10 h-10 rounded-2xl bg-[rgba(23,20,17,0.92)] backdrop-blur-xl border border-white/12 flex items-center justify-center text-white/80 active:text-ndfm-gold active:scale-90 transition-all shadow-lg relative"
           aria-label="Notificaciones"
         >
-          <Bell size={18} />
+          <Bell size={17} />
           {unreadCount > 0 && (
-            <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
-              <span className="text-[9px] font-bold text-white">{unreadCount > 9 ? "9+" : unreadCount}</span>
+            <span className="absolute -top-1 -right-1 w-4.5 h-4.5 bg-red-500 rounded-full flex items-center justify-center" style={{ width: 18, height: 18 }}>
+              <span className="text-[8px] font-bold text-white">{unreadCount > 9 ? "9+" : unreadCount}</span>
             </span>
           )}
         </button>
-        <div className="relative group">
-          <button
-            className="w-11 h-11 rounded-2xl bg-[rgba(23,20,17,0.9)] backdrop-blur-xl border border-white/15 flex items-center justify-center text-white/80 active:text-ndfm-gold transition-colors shadow-lg"
-            aria-label="Idioma"
-            onClick={() => {
-              const el = document.getElementById('mobile-lang-menu');
-              if (el) el.classList.toggle('hidden');
-            }}
-          >
-            <Globe size={18} />
-          </button>
-          <div id="mobile-lang-menu" className="hidden absolute top-full right-0 mt-1 w-36 bg-[rgba(23,20,17,0.97)] backdrop-blur-xl border border-white/15 rounded-xl shadow-2xl py-1 z-50">
+        <button
+          className="w-10 h-10 rounded-2xl bg-[rgba(23,20,17,0.92)] backdrop-blur-xl border border-white/12 flex items-center justify-center text-white/80 active:text-ndfm-gold active:scale-90 transition-all shadow-lg"
+          aria-label="Idioma"
+          onClick={() => {
+            const el = document.getElementById('mobile-lang-menu');
+            if (el) el.classList.toggle('hidden');
+          }}
+        >
+          <Globe size={17} />
+        </button>
+        <div className="relative">
+          <div id="mobile-lang-menu" className="hidden absolute top-0 right-full mr-2 w-36 bg-[rgba(23,20,17,0.97)] backdrop-blur-xl border border-white/15 rounded-xl shadow-2xl py-1 z-50">
             {[['es','🇪🇸 Español'],['en','🇺🇸 English'],['pt','🇧🇷 Português'],['fr','🇫🇷 Français'],['ht','🇭🇹 Kreyòl']].map(([code, name]) => (
               <button key={code} onClick={() => {
                 document.getElementById('mobile-lang-menu')?.classList.add('hidden');
@@ -113,9 +113,9 @@ export default function MobileTabBar() {
         style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 2px)' }}
       >
         <div className="absolute inset-0" style={{
-          background: 'linear-gradient(to top, rgba(10,10,12,0.92), rgba(18,18,22,0.88))',
-          backdropFilter: 'blur(40px) saturate(200%)',
-          WebkitBackdropFilter: 'blur(40px) saturate(200%)',
+          background: 'linear-gradient(to top, rgba(10,10,12,0.95), rgba(18,18,22,0.92))',
+          backdropFilter: 'blur(24px) saturate(180%)',
+          WebkitBackdropFilter: 'blur(24px) saturate(180%)',
           borderTop: '0.5px solid rgba(255,255,255,0.06)',
         }} />
 
@@ -152,8 +152,8 @@ export default function MobileTabBar() {
               <div
                 className="relative"
                 style={{
-                  transform: active ? 'scale(1.15) translateY(-3px)' : 'scale(1) translateY(0)',
-                  transition: 'transform 0.25s cubic-bezier(0.25,0.1,0.25,1)',
+                  transform: active ? 'scale(1.12) translateY(-2px)' : 'scale(1) translateY(0)',
+                  transition: 'transform 0.2s cubic-bezier(0.25,0.1,0.25,1)',
                 }}
               >
                 {active && (

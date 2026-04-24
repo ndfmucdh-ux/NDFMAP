@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600;1,700;1,800&family=DM+Sans:wght@300;400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -37,7 +37,9 @@
     overflow-x: hidden;
     background-color: #171411 !important;
     -webkit-overflow-scrolling: touch;
-    /* Disable scroll-behavior: smooth to prevent fighting with iOS back-swipe */
+    /* iOS: Disable text size adjustment to prevent layout shifts */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -175,6 +177,12 @@ body { top: 0 !important; }
 @keyframes iconFloat {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-3px); }
+}
+
+/* PageHero background scale-in — replaces framer-motion.div */
+@keyframes heroScaleIn {
+  from { transform: scale(1.08); }
+  to   { transform: scale(1); }
 }
 
 /* Scroll reveal */
@@ -361,7 +369,7 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
     width: 100%;
   }
   
-  /* Accessibility: Ensure minimum contrast (4.5:1) for Apple guidelines on mobile */
+  /* Accessibility: Ensure minimum contrast (4.5:1) for Apple HIG on mobile */
   .text-white\/35, .text-white\/40, .text-white\/50 {
     color: rgba(255, 255, 255, 0.65) !important;
   }
@@ -376,7 +384,8 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
     padding-bottom: 0 !important;
   }
   
-  /* Performance: Optimize expensive transitions to avoid frame drops (jank) on mobile */
+  /* Performance: Restrict transition-all to compositor-friendly properties only
+     Apple HIG: Animations must run at 60fps; layout/paint transitions cause jank */
   .transition-all {
     transition-property: opacity, transform, background-color, border-color, color !important;
     transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1) !important;
@@ -387,7 +396,7 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
     will-change: transform;
   }
 
-  /* Reduce motion for users who prefer it */
+  /* Apple HIG: Respect reduced motion preference — mandatory for App Store */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -404,5 +413,54 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
   /* Smooth scrolling fix: prevent overscroll bounce causing lag with tab bar */
   main, .min-h-screen {
     -webkit-overflow-scrolling: touch;
+  }
+
+  /* ═══ iOS Native Touch Targets — Apple HIG minimum 44×44pt ═══ */
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  /* Exempt tiny inline elements (badges, pills, icon-only micro buttons) */
+  .text-\[9px\], .text-\[10px\], .text-\[8px\],
+  [class*="w-5 h-5"], [class*="w-6 h-6"], [class*="w-2 h-2"],
+  span > button, nav button {
+    min-height: unset;
+    min-width: unset;
+  }
+  /* Tab bar buttons are already correct size — override the global rule */
+  nav[class*="fixed bottom-0"] button {
+    min-height: 52px;
+  }
+
+  /* ═══ iOS Momentum Scroll — native feel for scrollable containers ═══ */
+  .overflow-y-auto, .overflow-x-auto, .overflow-auto {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: auto;
+  }
+
+  /* ═══ Backdrop-filter perf — limit blur radius on low-end devices ═══ */
+  .backdrop-blur-xl {
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+  }
+  .backdrop-blur-sm {
+    -webkit-backdrop-filter: blur(8px) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+
+  /* ═══ Compact Page Heroes on mobile — reduce vertical whitespace ═══ */
+  .py-28.pt-36 {
+    padding-top: 5rem !important;
+    padding-bottom: 3rem !important;
+  }
+  .py-20.pt-28 {
+    padding-top: 4.5rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+  .lg\:py-28 { /* no-op on mobile */ }
+
+  /* ═══ Safe area insets for notched devices ═══ */
+  .fixed.top-0 {
+    padding-top: env(safe-area-inset-top) !important;
   }
 }
