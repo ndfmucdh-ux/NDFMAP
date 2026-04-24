@@ -99,7 +99,7 @@ export default function EventsTile() {
               <div
                 key={i}
                 onClick={go}
-                className="w-[220px] md:w-[280px] shrink-0 bg-ndfm-surface border border-ndfm-gold/12 rounded-2xl overflow-hidden cursor-pointer hover:border-ndfm-gold/40 hover:shadow-[0_8px_24px_rgba(209,171,92,0.12)] transition-all duration-300 group/card"
+                className="w-[220px] md:w-[280px] shrink-0 bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-2xl overflow-hidden cursor-pointer hover:border-ndfm-gold/25 hover:shadow-[0_8px_40px_rgba(209,171,92,0.06)] transition-all duration-500 group/card"
               >
                 <div className="relative h-[90px] md:h-[110px]">
                   <img
@@ -115,7 +115,7 @@ export default function EventsTile() {
                     <h4 className="font-sans font-bold text-white text-[12px] leading-tight line-clamp-2 group-hover/card:text-ndfm-gold-light transition-colors duration-300">{ev.title}</h4>
                   </div>
                 </div>
-                <div className="px-3 py-2 space-y-0.5">
+                <div className="px-3.5 py-3 space-y-1">
                   {ev.time && <span className="flex items-center gap-1 font-sans text-[10px] text-ndfm-gold/60"><Clock size={9} />{ev.time}</span>}
                   {ev.location && <span className="flex items-center gap-1 font-sans text-[10px] text-white/35 truncate"><MapPin size={9} />{ev.location}</span>}
                 </div>

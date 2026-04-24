@@ -46,7 +46,7 @@ export default function DevotionalTile() {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
         whileHover={{ scale: 1.01, transition: { duration: 0.3 } }}
-        className="relative border border-ndfm-gold/30 rounded-2xl lg:rounded-[2rem] overflow-hidden shadow-[0_8px_32px_rgba(209,171,92,0.15)] group"
+        className="relative border border-white/[0.08] rounded-2xl lg:rounded-[2rem] overflow-hidden shadow-[0_8px_40px_rgba(209,171,92,0.06)] group hover:border-ndfm-gold/25 hover:shadow-[0_12px_48px_rgba(209,171,92,0.1)] transition-all duration-500"
       >
         {/* Full background image with ken-burns */}
         <div className="absolute inset-0">
@@ -58,7 +58,7 @@ export default function DevotionalTile() {
         {/* Top gold accent line */}
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-ndfm-gold/60 to-transparent" />
         
-        <div className="relative z-10 p-5 md:p-7">
+        <div className="relative z-10 p-6 md:p-8">
           <div className="flex items-center gap-2 mb-2 flex-wrap">
             <motion.span
               animate={{ boxShadow: ["0 0 0px rgba(209,171,92,0)", "0 0 12px rgba(209,171,92,0.4)", "0 0 0px rgba(209,171,92,0)"] }}

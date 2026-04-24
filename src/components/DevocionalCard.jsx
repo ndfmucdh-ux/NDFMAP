@@ -46,14 +46,14 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5 }}
       whileHover={{ y: -4, transition: { duration: 0.25 } }}
-      className={`rounded-[1.5rem] overflow-hidden transition-all duration-500 group relative ${isOpen ? `${style.border} border-2 shadow-[0_16px_48px_rgba(209,171,92,0.15)]` : "border border-white/8 hover:border-ndfm-gold/25 hover:shadow-[0_12px_32px_rgba(209,171,92,0.12)]"}`}
+      className={`rounded-2xl overflow-hidden transition-all duration-500 group relative ${isOpen ? `${style.border} border-2 shadow-[0_12px_48px_rgba(209,171,92,0.1)]` : "border border-white/[0.06] hover:border-ndfm-gold/20 hover:shadow-[0_8px_40px_rgba(209,171,92,0.06)]"} bg-white/[0.02] backdrop-blur-sm`}
     >
       {/* Animated gold shimmer on hover */}
       <div className="absolute inset-0 z-[1] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700">
         <div className="absolute top-0 -left-full w-1/2 h-full bg-gradient-to-r from-transparent via-ndfm-gold/8 to-transparent skew-x-12 group-hover:left-[150%] transition-all duration-1000 ease-out" />
       </div>
       {/* Tile Face */}
-      <div className="relative h-[200px] md:h-[260px] overflow-hidden cursor-pointer" onClick={onToggle}>
+      <div className="relative h-[220px] md:h-[280px] overflow-hidden cursor-pointer" onClick={onToggle}>
         <img src={image} alt={d.title} className={`w-full h-full object-cover transition-transform duration-700 ${isOpen ? "scale-110" : "group-hover:scale-110"}`} />
         <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/60 to-transparent" />
         {/* Category glow — animated pulse */}
@@ -84,7 +84,7 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
         </div>
 
         {/* Bottom content */}
-        <div className="absolute bottom-0 left-0 right-0 p-5 md:p-7 z-10">
+        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 z-10">
           <div className="flex items-center gap-2.5 mb-2">
             <AnimatedIcon icon={BookOpen} size={14} containerSize="w-8 h-8" gradient={style.color || "gold"} animate={true} rounded="rounded-lg" />
             {d.versiculo && (
@@ -96,8 +96,8 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
           <h3 className="font-serif font-black text-white text-[20px] md:text-[26px] leading-tight drop-shadow-lg group-hover:text-ndfm-gold-light transition-colors duration-300">
             {d.title}
           </h3>
-          {d.subtitulo && <p className="font-sans text-[12px] text-white/50 mt-1">{d.subtitulo}</p>}
-          <div className="flex items-center gap-3 mt-3">
+          {d.subtitulo && <p className="font-sans text-[12px] text-white/45 mt-2">{d.subtitulo}</p>}
+          <div className="flex items-center gap-3 mt-4">
             {d.fecha && <span className="font-sans text-[10px] text-white/30 flex items-center gap-1"><Clock size={9} /> {d.fecha}</span>}
             {/* Animated CTA button */}
             {!isOpen && (
