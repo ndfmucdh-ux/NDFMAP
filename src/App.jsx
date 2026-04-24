@@ -112,6 +112,7 @@ import SermonesUCDH from './pages/SermonesUCDH';
 import SermonesFCD from './pages/sermonesFCD';
 import GatherInGrace from './pages/GatherInGrace';
 import LeadersDashboard from './pages/LeadersDashboard';
+import ThankYou from './pages/ThankYou';
 
 /* Scroll to top on every route change — fixes pages showing at bottom */
 function ScrollToTop() {
@@ -276,6 +277,7 @@ const AuthenticatedApp = () => {
       <Route path="/sermones-fcd" element={<SermonesFCD />} />
       <Route path="/gather" element={<GatherInGrace />} />
       <Route path="/leaders-dashboard" element={<LeadersDashboard />} />
+      <Route path="/thank-you" element={<ThankYou />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
         <PersistentAudioBar />

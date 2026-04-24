@@ -1,15 +1,40 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { X, ExternalLink, CreditCard, Shield } from "lucide-react";
+import { X, ExternalLink, CreditCard, Shield, Loader2, ShoppingBag } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import { toast } from "sonner";
 
-export default function PaymentMethodModal({ product, qty = 1, onClose }) {
-  const total = (product.price * qty).toFixed(2);
-  const hasTithely = !!product.tithely_url;
-  const hasMercantile = !!product.mercantile_url;
-  const hasAny = hasTithely || hasMercantile;
+export default function PaymentMethodModal({ product, qty = 1, onClose, cartItems }) {
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const total = cartItems
+    ? cartItems.reduce((sum, i) => sum + (i.price * (i.qty || 1)), 0).toFixed(2)
+    : (product.price * qty).toFixed(2);
+  const hasTithely = !!product?.tithely_url;
+  const hasMercantile = !!product?.mercantile_url;
 
   const openLink = (url) => {
     window.open(url, "_blank", "noopener,noreferrer");
     onClose();
+  };
+
+  const handleSecureCheckout = async () => {
+    setCheckoutLoading(true);
+    try {
+      const items = cartItems
+        ? cartItems.map(i => ({ name: i.name, quantity: i.qty || 1, price: i.price.toFixed(2) }))
+        : [{ name: product.name, quantity: qty, price: product.price.toFixed(2) }];
+
+      const res = await base44.functions.invoke("createCheckout", { items, type: "store" });
+      if (res.data?.redirectUrl) {
+        window.location.href = res.data.redirectUrl;
+      } else {
+        toast.error("Error al crear la sesión de pago.");
+      }
+    } catch (e) {
+      console.error("Checkout error:", e);
+      toast.error("Error al procesar el pago. Intenta de nuevo.");
+    }
+    setCheckoutLoading(false);
   };
 
   return (
@@ -34,14 +59,22 @@ export default function PaymentMethodModal({ product, qty = 1, onClose }) {
 
         {/* Product summary */}
         <div className="flex items-center gap-3 bg-black/20 rounded-xl p-3 mb-6">
-          <img
-            src={product.images?.[0] || "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=100&q=60"}
-            alt={product.name}
-            className="w-14 h-14 rounded-lg object-cover shrink-0"
-          />
+          {cartItems ? (
+            <div className="w-14 h-14 rounded-lg bg-ndfm-gold/10 flex items-center justify-center shrink-0">
+              <ShoppingBag size={22} className="text-ndfm-gold" />
+            </div>
+          ) : (
+            <img
+              src={product?.images?.[0] || "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=100&q=60"}
+              alt={product?.name}
+              className="w-14 h-14 rounded-lg object-cover shrink-0"
+            />
+          )}
           <div className="flex-1 min-w-0">
-            <h4 className="font-sans font-bold text-white text-[13px] truncate">{product.name}</h4>
-            <p className="font-sans text-white/40 text-[11px]">Qty: {qty}</p>
+            <h4 className="font-sans font-bold text-white text-[13px] truncate">
+              {cartItems ? `${cartItems.length} artículo${cartItems.length > 1 ? "s" : ""}` : product?.name}
+            </h4>
+            {!cartItems && <p className="font-sans text-white/40 text-[11px]">Qty: {qty}</p>}
           </div>
           <span className="font-sans font-black text-ndfm-gold text-[18px]">${total}</span>
         </div>
@@ -49,6 +82,22 @@ export default function PaymentMethodModal({ product, qty = 1, onClose }) {
         <p className="font-sans text-white/40 text-[12px] text-center mb-5">Elige cómo deseas completar tu compra:</p>
 
         <div className="space-y-3">
+          {/* Base44 Payments — primary option */}
+          <button
+            onClick={handleSecureCheckout}
+            disabled={checkoutLoading}
+            className="w-full flex items-center gap-4 bg-gradient-to-r from-ndfm-gold/10 to-amber-500/10 hover:from-ndfm-gold/20 hover:to-amber-500/20 border border-ndfm-gold/30 hover:border-ndfm-gold/60 rounded-2xl p-4 transition-all group"
+          >
+            <div className="w-12 h-12 rounded-xl bg-ndfm-gold/15 flex items-center justify-center shrink-0">
+              {checkoutLoading ? <Loader2 size={22} className="text-ndfm-gold animate-spin" /> : <CreditCard size={22} className="text-ndfm-gold" />}
+            </div>
+            <div className="flex-1 text-left">
+              <span className="font-sans font-bold text-white text-[14px] group-hover:text-ndfm-gold-light transition-colors">Pago Seguro</span>
+              <p className="font-sans text-white/35 text-[11px]">Tarjeta de crédito, débito y más</p>
+            </div>
+            <Shield size={16} className="text-ndfm-gold/40 group-hover:text-ndfm-gold transition-colors shrink-0" />
+          </button>
+
           {hasTithely && (
             <button
               onClick={() => openLink(product.tithely_url)}
@@ -59,7 +108,7 @@ export default function PaymentMethodModal({ product, qty = 1, onClose }) {
               </div>
               <div className="flex-1 text-left">
                 <span className="font-sans font-bold text-white text-[14px] group-hover:text-[#8b83ff] transition-colors">Tithe.ly</span>
-                <p className="font-sans text-white/35 text-[11px]">Pago seguro con tarjeta de crédito/débito</p>
+                <p className="font-sans text-white/35 text-[11px]">Pago seguro con tarjeta vía Tithe.ly</p>
               </div>
               <ExternalLink size={16} className="text-white/20 group-hover:text-[#6c63ff] transition-colors shrink-0" />
             </button>
@@ -81,13 +130,6 @@ export default function PaymentMethodModal({ product, qty = 1, onClose }) {
             </button>
           )}
         </div>
-
-        {!hasAny && (
-          <div className="text-center py-6">
-            <p className="font-sans text-white/40 text-[13px]">Este producto aún no tiene enlaces de pago configurados.</p>
-            <p className="font-sans text-white/25 text-[11px] mt-1">Contacta al administrador para más información.</p>
-          </div>
-        )}
 
         <p className="text-center font-sans text-[9px] text-white/20 mt-5 flex items-center justify-center gap-1">
           <Shield size={9} /> Transacciones seguras · Toda compra apoya el ministerio

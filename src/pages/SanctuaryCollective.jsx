@@ -239,13 +239,8 @@ export default function SanctuaryCollective() {
                   </div>
                   <button
                     onClick={() => {
-                      // Find first cart item with payment links
-                      const withLinks = cart.find(i => i.tithely_url || i.mercantile_url);
-                      if (withLinks) {
-                        setPaymentItem({ ...withLinks, price: cartTotal, qty: 1 });
-                      } else {
-                        toast("No hay enlaces de pago configurados. Contacta al administrador.");
-                      }
+                      setPaymentItem({ name: "Carrito", price: cartTotal, qty: 1 });
+                      setShowCart(false);
                     }}
                     className="w-full bg-ndfm-gold hover:bg-ndfm-gold-light text-ndfm-dark font-sans font-black text-[13px] tracking-[1px] py-4 rounded-xl shadow-gold transition-all"
                   >
@@ -269,7 +264,12 @@ export default function SanctuaryCollective() {
       {/* ═══ PAYMENT METHOD MODAL ═══ */}
       <AnimatePresence>
         {paymentItem && (
-          <PaymentMethodModal product={paymentItem} qty={1} onClose={() => setPaymentItem(null)} />
+          <PaymentMethodModal
+            product={paymentItem}
+            qty={1}
+            cartItems={cart.length > 0 ? cart : undefined}
+            onClose={() => setPaymentItem(null)}
+          />
         )}
       </AnimatePresence>
 
