@@ -1,25 +1,23 @@
 import { useState, useRef, useEffect } from "react";
-import { Home, BookOpen, Users, User, LayoutGrid, X, Bell, Search, Globe, Heart } from "lucide-react";
+import { Home, BookOpen, Heart, CalendarDays, User, X, Bell, Search, Globe } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import SearchModal from "./SearchModal";
-import MorePanel from "./MorePanel";
 
 const TABS = [
   { label: "Inicio", path: "/", icon: Home, color: "text-amber-400", glow: "bg-amber-400/10" },
   { label: "Crecer", path: "/devocionales", icon: BookOpen, color: "text-sky-400", glow: "bg-sky-400/10" },
-  { label: "Comunidad", path: "/comunidad", icon: Users, color: "text-emerald-400", glow: "bg-emerald-400/10" },
-  { label: "Dar", path: "/donaciones", icon: Heart, color: "text-rose-400", glow: "bg-rose-400/10" },
-  { label: "Más", path: "__more__", icon: LayoutGrid, color: "text-violet-400", glow: "bg-violet-400/10" },
+  { label: "Conectar", path: "/comunidad", icon: Heart, color: "text-emerald-400", glow: "bg-emerald-400/10" },
+  { label: "Vivir", path: "/calendario", icon: CalendarDays, color: "text-violet-400", glow: "bg-violet-400/10" },
+  { label: "Yo", path: "/perfil", icon: User, color: "text-rose-400", glow: "bg-rose-400/10" },
 ];
 
 export default function MobileTabBar() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
-  const [moreOpen, setMoreOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const tabRefs = useRef([]);
@@ -39,10 +37,8 @@ export default function MobileTabBar() {
     return () => clearInterval(interval);
   }, [user]);
 
-  // Active index: "More" tab when panel is open, otherwise match route
-  const activeIdx = moreOpen
-    ? TABS.findIndex(t => t.path === "__more__")
-    : TABS.findIndex(t => t.path !== "__more__" && location.pathname === t.path);
+  // Active index: match current route to tabs
+  const activeIdx = TABS.findIndex(t => t.path && location.pathname === t.path);
 
   // Position the bubble indicator with CSS transition
   useEffect(() => {
@@ -55,7 +51,7 @@ export default function MobileTabBar() {
       setBubbleLeft(newLeft);
       if (!bubbleReady) setBubbleReady(true);
     }
-  }, [activeIdx, location.pathname, moreOpen]);
+  }, [activeIdx, location.pathname]);
 
   return (
     <>
@@ -140,15 +136,13 @@ export default function MobileTabBar() {
 
         <div className="relative flex items-end justify-around h-[52px] px-2">
           {TABS.map((tab, i) => {
-            const isMore = tab.path === "__more__";
-            const active = isMore ? moreOpen : (tab.path && location.pathname === tab.path);
+            const active = tab.path && location.pathname === tab.path;
             const TabIcon = tab.icon;
             return (
               <button
               key={tab.label}
               ref={el => tabRefs.current[i] = el}
               onClick={() => {
-                if (isMore) { setMoreOpen(true); return; }
                 navigate(tab.path);
                 window.scrollTo({ top: 0 });
               }}
@@ -190,14 +184,6 @@ export default function MobileTabBar() {
           })}
         </div>
       </nav>
-
-      {/* More Panel */}
-      {moreOpen && (
-        <MorePanel
-          onClose={() => setMoreOpen(false)}
-          onOpenSearch={() => setSearchOpen(true)}
-        />
-      )}
 
       {searchOpen && <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />}
     </>

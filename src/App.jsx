@@ -114,6 +114,7 @@ const SermonesFCD = lazy(() => import('./pages/sermonesFCD'));
 const GatherInGrace = lazy(() => import('./pages/GatherInGrace'));
 const LeadersDashboard = lazy(() => import('./pages/LeadersDashboard'));
 const ThankYou = lazy(() => import('./pages/ThankYou'));
+const MisEnvios = lazy(() => import('./pages/MisEnvios'));
 
 /* Minimal spinner for lazy-loaded page chunks */
 function PageLoader() {
@@ -281,6 +282,7 @@ const AuthenticatedApp = () => {
       <Route path="/gather" element={<GatherInGrace />} />
       <Route path="/leaders-dashboard" element={<LeadersDashboard />} />
       <Route path="/thank-you" element={<ThankYou />} />
+      <Route path="/mis-envios" element={<MisEnvios />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
         </Suspense>

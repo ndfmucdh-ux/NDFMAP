@@ -4,7 +4,7 @@ import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
-import { User, Mail, LogOut, Award, Star, Zap, Camera, Edit2, Users, Plus, X, Bookmark, BookOpen, MapPin, Calendar as CalendarIcon, Trash2, Download, Trophy, Settings } from "lucide-react";
+import { User, Mail, LogOut, Award, Star, Zap, Camera, Edit2, Users, Plus, X, Bookmark, BookOpen, MapPin, Calendar as CalendarIcon, Trash2, Download, Trophy, Settings, FileText } from "lucide-react";
 import UserBadgesDisplay from "../components/UserBadgesDisplay";
 import GrowthRanking from "../components/GrowthRanking";
 import LeaderboardSection from "../components/LeaderboardSection";
@@ -289,6 +289,11 @@ export default function PerfilPage() {
                   </div>
 
                   <EventCheckinQR user={user} />
+
+                  {/* Quick link to Mis Envíos */}
+                  <button onClick={() => navigate("/mis-envios")} className="w-full mt-4 flex items-center justify-center gap-2 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-ndfm-gold/25 rounded-xl py-3 font-sans text-[12px] font-bold text-white/60 hover:text-ndfm-gold transition-all">
+                    <FileText size={14} /> Mis Envíos y Registros
+                  </button>
                 </div>
               </div>
 
