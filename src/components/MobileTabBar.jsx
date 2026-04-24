@@ -27,12 +27,16 @@ export default function MobileTabBar() {
   const [bubbleReady, setBubbleReady] = useState(false);
 
   useEffect(() => {
-    if (user) {
+    if (!user) return;
+    const fetchNotifs = () => {
       base44.entities.Notificacion.list("-date", 50).then(res => {
         const my = res.filter(n => !n.user_email || n.user_email === user.email);
         setUnreadCount(my.filter(n => !n.read).length);
       }).catch(() => {});
-    }
+    };
+    fetchNotifs();
+    const interval = setInterval(fetchNotifs, 120000); // 2 min — Nav already polls at 60s
+    return () => clearInterval(interval);
   }, [user]);
 
   // Active index: "More" tab when panel is open, otherwise match route

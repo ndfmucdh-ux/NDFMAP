@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, Suspense, lazy } from 'react';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { TenantProvider } from '@/context/TenantContext';
@@ -10,117 +10,124 @@ import { AudioPlayerProvider } from '@/context/AudioPlayerContext';
 import PersistentAudioBar from '@/components/audio/PersistentAudioBar';
 import PendingApprovalScreen from '@/components/approval/PendingApprovalScreen';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
-// Add page imports here
-import Home from './pages/Home';
-import CalendarioEventos from './pages/CalendarioEventos';
-import PeticionesOracion from './pages/PeticionesOracion';
-import BibliaPage from './pages/BibliaPage';
-import Devocionales from './pages/Devocionales';
-import SuperKids from './pages/SuperKids';
-import YouthVerse from './pages/YouthVerse';
-import HijasDelRey from './pages/HijasDelRey';
-import HijosDelRey from './pages/HijosDelRey';
-import MatrimoniosInfluencia from './pages/MatrimoniosInfluencia';
-import Voluntarios from './pages/Voluntarios';
-import Galeria from './pages/Galeria';
-import Testimonios from './pages/Testimonios';
-import BlogPredicaciones from './pages/BlogPredicaciones';
-import SeriesPredicaciones from './pages/SeriesPredicaciones';
-import Predicadores from './pages/Predicadores';
-import SistemaOracion from './pages/SistemaOracion';
-import CasasDeVida from './pages/CasasDeVida';
-import Onboarding from './pages/Onboarding';
-import MinisteriosHub from './pages/MinisteriosHub';
-import MensajesHub from './pages/MensajesHub';
-import CentroDescargas from './pages/CentroDescargas';
-import RegistroEventos from './pages/RegistroEventos';
-import PlanificadorEventos from './pages/PlanificadorEventos';
-import CheckInScanner from './pages/CheckInScanner';
-
-import SistemaTransmision from './pages/SistemaTransmision';
-import TestimoniosMultimedia from './pages/TestimoniosMultimedia';
-import DirectorioMiembros from './pages/DirectorioMiembros';
-import Notificaciones from './pages/Notificaciones';
-import Asistencia from './pages/Asistencia';
-import NotasPage from './pages/NotasPage';
-import PerfilPage from './pages/PerfilPage';
-import ChatComunitario from './pages/ChatComunitario';
-import NuevosCreyentes from './pages/NuevosCreyentes';
-import VisitaNDFM from './pages/VisitaNDFM';
-import ChatPastoral from './pages/ChatPastoral';
-import ComunidadHub from './pages/ComunidadHub';
-import Noticias from './pages/Noticias';
-import Donaciones from './pages/Donaciones';
-import PanelVoluntarios from './pages/PanelVoluntarios';
-import AdminReportes from './pages/AdminReportes';
-import AdminPastoral from './pages/AdminPastoral';
-import AdminAnalisis from './pages/AdminAnalisis';
-import Mentoria from './pages/Mentoria';
-import CirculosOracion from './pages/CirculosOracion';
-import RutasAprendizaje from './pages/RutasAprendizaje';
-import BibliotecaMultimedia from './pages/BibliotecaMultimedia';
 import ChatWidget from './components/ChatWidget';
 import FloatingGiveButton from './components/FloatingGiveButton';
 import FirstTimeSplash from './components/effects/FirstTimeSplash';
-import Suscripciones from './pages/Suscripciones';
-import PrimerosPasosHub from './pages/PrimerosPasosHub';
-import MinisterioMentores from './pages/MinisterioMentores';
-import ClasesDiscipulado from './pages/ClasesDiscipulado';
-import AdminCentro from './pages/AdminCentro';
-import PlanesLectura from './pages/PlanesLectura';
-import MisDescargas from './pages/MisDescargas';
-import Encuestas from './pages/Encuestas';
-import Formularios from './pages/Formularios';
-import MuroDeFe from './pages/MuroDeFe';
-import VirtualTour from './pages/VirtualTour';
-import SermonAssistant from './pages/SermonAssistant';
-import EquipoMinisterial from './pages/EquipoMinisterial';
-import DirectorioTalentos from './pages/DirectorioTalentos';
-import AdminCrecimiento from './pages/AdminCrecimiento';
-import CanalOracion from './pages/CanalOracion';
-import CasaDashboard from './pages/CasaDashboard';
-import RetosEspirituales from './pages/RetosEspirituales';
-import ServicePlanner from './pages/ServicePlanner';
-import AVTeam from './pages/AVTeam';
-import ProductionTeam from './pages/ProductionTeam';
-import FloorManagers from './pages/FloorManagers';
-import SharedData from './pages/SharedData';
-import TareasLiderazgo from './pages/TareasLiderazgo';
-import PeopleCRM from './pages/PeopleCRM';
-import CategoriasEventos from './pages/CategoriasEventos';
-import AudioSermones from './pages/AudioSermones';
-import Apostoles from './pages/Apostoles';
-import ApDannySoria from './pages/ApDannySoria';
-import ApDamarisSoria from './pages/ApDamarisSoria';
-import RedUCDH from './pages/RedUCDH';
-import CheckinEvent from './pages/CheckinEvent';
-import ApClaribelMojica from './pages/ApClaribelMojica';
-import AsistenteIA from './pages/AsistenteIA';
-import NurseryDashboard from './pages/NurseryDashboard';
-import LeadersHub from './pages/LeadersHub';
-import MultiCampus from './pages/MultiCampus';
-import CampusReportes from './pages/CampusReportes';
-import UCDHUniversity from './pages/UCDHUniversity';
-import Changelog from './pages/Changelog';
-import SermonDetail from './pages/SermonDetail';
-import MultiSiteUCDH from './pages/MultiSiteUCDH';
-import MultiSiteFCD from './pages/MultiSiteFCD';
-import BulkRegenerate from './pages/BulkRegenerate';
-import RedFCD from './pages/RedFCD';
-import SanctuaryCollective from './pages/SanctuaryCollective';
-import AdminTienda from './pages/AdminTienda';
-import SermonesUCDH from './pages/SermonesUCDH';
-import SermonesFCD from './pages/sermonesFCD';
-import GatherInGrace from './pages/GatherInGrace';
-import LeadersDashboard from './pages/LeadersDashboard';
-import ThankYou from './pages/ThankYou';
+
+// ═══ Lazy-loaded pages — only downloaded when the route is visited ═══
+const Home = lazy(() => import('./pages/Home'));
+const CalendarioEventos = lazy(() => import('./pages/CalendarioEventos'));
+const PeticionesOracion = lazy(() => import('./pages/PeticionesOracion'));
+const BibliaPage = lazy(() => import('./pages/BibliaPage'));
+const Devocionales = lazy(() => import('./pages/Devocionales'));
+const SuperKids = lazy(() => import('./pages/SuperKids'));
+const YouthVerse = lazy(() => import('./pages/YouthVerse'));
+const HijasDelRey = lazy(() => import('./pages/HijasDelRey'));
+const HijosDelRey = lazy(() => import('./pages/HijosDelRey'));
+const MatrimoniosInfluencia = lazy(() => import('./pages/MatrimoniosInfluencia'));
+const Voluntarios = lazy(() => import('./pages/Voluntarios'));
+const Galeria = lazy(() => import('./pages/Galeria'));
+const Testimonios = lazy(() => import('./pages/Testimonios'));
+const BlogPredicaciones = lazy(() => import('./pages/BlogPredicaciones'));
+const SeriesPredicaciones = lazy(() => import('./pages/SeriesPredicaciones'));
+const Predicadores = lazy(() => import('./pages/Predicadores'));
+const SistemaOracion = lazy(() => import('./pages/SistemaOracion'));
+const CasasDeVida = lazy(() => import('./pages/CasasDeVida'));
+const Onboarding = lazy(() => import('./pages/Onboarding'));
+const MinisteriosHub = lazy(() => import('./pages/MinisteriosHub'));
+const MensajesHub = lazy(() => import('./pages/MensajesHub'));
+const CentroDescargas = lazy(() => import('./pages/CentroDescargas'));
+const RegistroEventos = lazy(() => import('./pages/RegistroEventos'));
+const PlanificadorEventos = lazy(() => import('./pages/PlanificadorEventos'));
+const CheckInScanner = lazy(() => import('./pages/CheckInScanner'));
+const SistemaTransmision = lazy(() => import('./pages/SistemaTransmision'));
+const TestimoniosMultimedia = lazy(() => import('./pages/TestimoniosMultimedia'));
+const DirectorioMiembros = lazy(() => import('./pages/DirectorioMiembros'));
+const Notificaciones = lazy(() => import('./pages/Notificaciones'));
+const Asistencia = lazy(() => import('./pages/Asistencia'));
+const NotasPage = lazy(() => import('./pages/NotasPage'));
+const PerfilPage = lazy(() => import('./pages/PerfilPage'));
+const ChatComunitario = lazy(() => import('./pages/ChatComunitario'));
+const NuevosCreyentes = lazy(() => import('./pages/NuevosCreyentes'));
+const VisitaNDFM = lazy(() => import('./pages/VisitaNDFM'));
+const ChatPastoral = lazy(() => import('./pages/ChatPastoral'));
+const ComunidadHub = lazy(() => import('./pages/ComunidadHub'));
+const Noticias = lazy(() => import('./pages/Noticias'));
+const Donaciones = lazy(() => import('./pages/Donaciones'));
+const PanelVoluntarios = lazy(() => import('./pages/PanelVoluntarios'));
+const AdminReportes = lazy(() => import('./pages/AdminReportes'));
+const AdminPastoral = lazy(() => import('./pages/AdminPastoral'));
+const AdminAnalisis = lazy(() => import('./pages/AdminAnalisis'));
+const Mentoria = lazy(() => import('./pages/Mentoria'));
+const CirculosOracion = lazy(() => import('./pages/CirculosOracion'));
+const RutasAprendizaje = lazy(() => import('./pages/RutasAprendizaje'));
+const BibliotecaMultimedia = lazy(() => import('./pages/BibliotecaMultimedia'));
+const Suscripciones = lazy(() => import('./pages/Suscripciones'));
+const PrimerosPasosHub = lazy(() => import('./pages/PrimerosPasosHub'));
+const MinisterioMentores = lazy(() => import('./pages/MinisterioMentores'));
+const ClasesDiscipulado = lazy(() => import('./pages/ClasesDiscipulado'));
+const AdminCentro = lazy(() => import('./pages/AdminCentro'));
+const PlanesLectura = lazy(() => import('./pages/PlanesLectura'));
+const MisDescargas = lazy(() => import('./pages/MisDescargas'));
+const Encuestas = lazy(() => import('./pages/Encuestas'));
+const Formularios = lazy(() => import('./pages/Formularios'));
+const MuroDeFe = lazy(() => import('./pages/MuroDeFe'));
+const VirtualTour = lazy(() => import('./pages/VirtualTour'));
+const SermonAssistant = lazy(() => import('./pages/SermonAssistant'));
+const EquipoMinisterial = lazy(() => import('./pages/EquipoMinisterial'));
+const DirectorioTalentos = lazy(() => import('./pages/DirectorioTalentos'));
+const AdminCrecimiento = lazy(() => import('./pages/AdminCrecimiento'));
+const CanalOracion = lazy(() => import('./pages/CanalOracion'));
+const CasaDashboard = lazy(() => import('./pages/CasaDashboard'));
+const RetosEspirituales = lazy(() => import('./pages/RetosEspirituales'));
+const ServicePlanner = lazy(() => import('./pages/ServicePlanner'));
+const AVTeam = lazy(() => import('./pages/AVTeam'));
+const ProductionTeam = lazy(() => import('./pages/ProductionTeam'));
+const FloorManagers = lazy(() => import('./pages/FloorManagers'));
+const SharedData = lazy(() => import('./pages/SharedData'));
+const TareasLiderazgo = lazy(() => import('./pages/TareasLiderazgo'));
+const PeopleCRM = lazy(() => import('./pages/PeopleCRM'));
+const CategoriasEventos = lazy(() => import('./pages/CategoriasEventos'));
+const AudioSermones = lazy(() => import('./pages/AudioSermones'));
+const Apostoles = lazy(() => import('./pages/Apostoles'));
+const ApDannySoria = lazy(() => import('./pages/ApDannySoria'));
+const ApDamarisSoria = lazy(() => import('./pages/ApDamarisSoria'));
+const RedUCDH = lazy(() => import('./pages/RedUCDH'));
+const CheckinEvent = lazy(() => import('./pages/CheckinEvent'));
+const ApClaribelMojica = lazy(() => import('./pages/ApClaribelMojica'));
+const AsistenteIA = lazy(() => import('./pages/AsistenteIA'));
+const NurseryDashboard = lazy(() => import('./pages/NurseryDashboard'));
+const LeadersHub = lazy(() => import('./pages/LeadersHub'));
+const MultiCampus = lazy(() => import('./pages/MultiCampus'));
+const CampusReportes = lazy(() => import('./pages/CampusReportes'));
+const UCDHUniversity = lazy(() => import('./pages/UCDHUniversity'));
+const Changelog = lazy(() => import('./pages/Changelog'));
+const SermonDetail = lazy(() => import('./pages/SermonDetail'));
+const MultiSiteUCDH = lazy(() => import('./pages/MultiSiteUCDH'));
+const MultiSiteFCD = lazy(() => import('./pages/MultiSiteFCD'));
+const BulkRegenerate = lazy(() => import('./pages/BulkRegenerate'));
+const RedFCD = lazy(() => import('./pages/RedFCD'));
+const SanctuaryCollective = lazy(() => import('./pages/SanctuaryCollective'));
+const AdminTienda = lazy(() => import('./pages/AdminTienda'));
+const SermonesUCDH = lazy(() => import('./pages/SermonesUCDH'));
+const SermonesFCD = lazy(() => import('./pages/sermonesFCD'));
+const GatherInGrace = lazy(() => import('./pages/GatherInGrace'));
+const LeadersDashboard = lazy(() => import('./pages/LeadersDashboard'));
+const ThankYou = lazy(() => import('./pages/ThankYou'));
+
+/* Minimal spinner for lazy-loaded page chunks */
+function PageLoader() {
+  return (
+    <div className="fixed inset-0 bg-ndfm-dark flex items-center justify-center">
+      <div className="w-8 h-8 border-4 border-white/10 border-t-ndfm-gold rounded-full animate-spin" />
+    </div>
+  );
+}
 
 /* Scroll to top on every route change — fixes pages showing at bottom */
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    // Reinforce manual scroll restoration on every navigation
-    // (some browsers/webviews reset it after popstate)
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
@@ -132,8 +139,6 @@ function ScrollToTop() {
 const AuthenticatedApp = () => {
   const { user, isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
 
-  // Avoid flashing loader on iOS back-swipe (bfcache restore).
-  // Only show spinner after a short delay so instant restores never flash.
   const [showSpinner, setShowSpinner] = useState(false);
   useEffect(() => {
     if (isLoadingPublicSettings || isLoadingAuth) {
@@ -155,29 +160,26 @@ const AuthenticatedApp = () => {
     );
   }
 
-  // Handle authentication errors
   if (authError) {
     if (authError.type === 'user_not_registered') {
       return <UserNotRegisteredError />;
     } else if (authError.type === 'auth_required') {
-      // Redirect to login automatically
       navigateToLogin();
       return null;
     }
   }
 
-  // Check if user is pending approval (skip for super admin emails)
   const SUPER_EMAILS = ["pastords@me.com", "endofchaos77@gmail.com"];
   if (user && user.status === 'pending_approval' && !SUPER_EMAILS.includes(user.email)) {
     return <PendingApprovalScreen user={user} />;
   }
 
-  // Render the main app
   return (
       <TenantProvider>
       <AudioPlayerProvider>
       <div className="w-full min-h-screen bg-ndfm-dark animate-[fadeIn_0.15s_ease-out]">
         <ScrollToTop />
+        <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/calendario" element={<CalendarioEventos />} />
@@ -281,6 +283,7 @@ const AuthenticatedApp = () => {
       <Route path="/thank-you" element={<ThankYou />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
+        </Suspense>
         <PersistentAudioBar />
         <FloatingGiveButton />
       </div>
@@ -291,7 +294,6 @@ const AuthenticatedApp = () => {
 
 
 function App() {
-
   return (
     <AuthProvider>
       <QueryClientProvider client={queryClientInstance}>
