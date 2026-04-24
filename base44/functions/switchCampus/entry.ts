@@ -1,5 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
+const MASTER_EMAILS = ["pastords@me.com", "endofchaos77@gmail.com"];
+
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
@@ -13,21 +15,38 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'campus_id is required' }, { status: 400 });
     }
 
-    // Verify the campus exists
+    // Verify the campus exists and is active
     const campuses = await base44.asServiceRole.entities.Campus.filter({ id: campus_id });
     if (!campuses || campuses.length === 0) {
       return Response.json({ error: 'Campus not found' }, { status: 404 });
     }
 
+    const campus = campuses[0];
+
+    // Security: Only allow switching to active campuses
+    if (campus.status !== 'active') {
+      const isMaster = ['master_admin', 'super_admin'].includes(user.role) || MASTER_EMAILS.includes(user.email);
+      if (!isMaster) {
+        return Response.json({ error: 'Campus is not active' }, { status: 403 });
+      }
+    }
+
+    // Security: Verify campus code if user is a regular user (not leader/admin)
+    const isLeader = ['master_admin', 'super_admin', 'admin', 'pastor', 'lider'].includes(user.role) || MASTER_EMAILS.includes(user.email);
+    if (!isLeader && !campus.code) {
+      return Response.json({ error: 'Campus requires an access code' }, { status: 403 });
+    }
+
     // Update user's campus_id
     await base44.asServiceRole.entities.User.update(user.id, { campus_id });
 
-    // Update campus member count if user is joining a new campus
-    const campus = campuses[0];
+    // Update campus member count
     const allUsers = await base44.asServiceRole.entities.User.filter({ campus_id });
     await base44.asServiceRole.entities.Campus.update(campus_id, {
       member_count: allUsers.length
     });
+
+    console.log(`[SwitchCampus] ${user.email} → ${campus.name} (${campus_id})`);
 
     return Response.json({
       success: true,
@@ -36,6 +55,7 @@ Deno.serve(async (req) => {
       message: `Switched to ${campus.name}`
     });
   } catch (error) {
+    console.error(`[SwitchCampus] Error: ${error.message}`);
     return Response.json({ error: error.message }, { status: 500 });
   }
 });

@@ -1,4 +1,6 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+
+const PROTECTED_EMAILS = ["pastords@me.com", "endofchaos77@gmail.com"];
 
 Deno.serve(async (req) => {
     try {
@@ -9,11 +11,24 @@ Deno.serve(async (req) => {
             return Response.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
+        // Security: Prevent deletion of super admin accounts
+        if (PROTECTED_EMAILS.includes(user.email)) {
+            return Response.json({ error: 'Protected accounts cannot be deleted' }, { status: 403 });
+        }
+
+        // Security: Prevent admin deletion without confirmation
+        if (['admin', 'master_admin', 'super_admin'].includes(user.role)) {
+            return Response.json({ error: 'Admin accounts must be deleted by a super admin' }, { status: 403 });
+        }
+
+        console.log(`[DeleteAccount] User ${user.email} (${user.full_name}) requested account deletion`);
+
         // Delete user's own record using service role
         await base44.asServiceRole.entities.User.delete(user.id);
         
         return Response.json({ success: true });
     } catch (error) {
+        console.error(`[DeleteAccount] Error: ${error.message}`);
         return Response.json({ error: error.message }, { status: 500 });
     }
 });

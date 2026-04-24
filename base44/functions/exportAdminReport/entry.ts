@@ -1,13 +1,15 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { jsPDF } from 'npm:jspdf@4.0.0';
+
+const ADMIN_ROLES = ['admin', 'master_admin', 'super_admin'];
 
 Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
         const user = await base44.auth.me();
 
-        if (!user || user.role !== 'admin') {
-            return Response.json({ error: 'Unauthorized' }, { status: 401 });
+        if (!user || !ADMIN_ROLES.includes(user.role)) {
+            return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
         }
 
         const [users, asistencia, voluntarios, casas] = await Promise.all([

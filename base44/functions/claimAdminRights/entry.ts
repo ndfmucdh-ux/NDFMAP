@@ -1,15 +1,12 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+
+// ═══ DISABLED — CRITICAL SECURITY VULNERABILITY ═══
+// This function previously allowed ANY authenticated user to self-escalate to admin.
+// It has been permanently disabled. Use assignSuperAdmin.js for authorized role changes.
 
 Deno.serve(async (req) => {
-  try {
-    const base44 = createClientFromRequest(req);
-    const user = await base44.auth.me();
-    if (!user) return Response.json({ error: "No autenticado" }, { status: 401 });
-
-    const updatedUser = await base44.asServiceRole.entities.User.update(user.id, { role: 'admin' });
-    
-    return Response.json({ status: 'ok', message: "Eres administrador ahora. Por favor recarga la página.", user: updatedUser });
-  } catch (error) {
-    return Response.json({ error: error.message }, { status: 500 });
-  }
+  return Response.json({ 
+    error: 'This endpoint has been permanently disabled for security reasons. Contact a super admin.',
+    disabled: true 
+  }, { status: 403 });
 });

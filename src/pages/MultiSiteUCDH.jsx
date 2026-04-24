@@ -12,11 +12,11 @@ import CampusDashboard from "../components/campus/CampusDashboard";
 import CampusCreateForm from "../components/campus/CampusCreateForm";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
-const MASTER_EMAILS = ["pastords@me.com", "endofchaos77@gmail.com"];
+import { SUPER_ADMIN_EMAILS } from "@/lib/roles";
 
 export default function MultiSiteUCDH() {
   const { user } = useAuth();
-  const isMasterAdmin = user?.role === 'master_admin' || user?.role === 'super_admin' || MASTER_EMAILS.includes(user?.email);
+  const isMasterAdmin = user?.role === 'master_admin' || user?.role === 'super_admin' || SUPER_ADMIN_EMAILS.includes(user?.email);
   const isLeader = ['master_admin', 'super_admin', 'admin', 'pastor', 'lider'].includes(user?.role);
   const [campuses, setCampuses] = useState([]);
   const [selectedCampus, setSelectedCampus] = useState(null);
@@ -40,14 +40,15 @@ export default function MultiSiteUCDH() {
   const handleJoin = async () => {
     if (!joinCode.trim()) return;
     setJoining(true);
-    const match = campuses.find(c => c.code === joinCode.toUpperCase());
+    // Security: Only match UCDH-network campuses to prevent cross-network joining
+    const match = campuses.find(c => c.code === joinCode.toUpperCase() && (!c.network || c.network === "ucdh") && c.status === "active");
     if (match) {
       await base44.auth.updateMe({ campus_id: match.id });
       await base44.entities.Campus.update(match.id, { member_count: (match.member_count || 0) + 1 });
       alert(`¡Te uniste a ${match.name}!`);
       window.location.reload();
     } else {
-      alert("Código no encontrado.");
+      alert("Código no encontrado o campus no activo.");
     }
     setJoining(false);
   };

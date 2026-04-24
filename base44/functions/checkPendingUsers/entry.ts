@@ -4,6 +4,16 @@ Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
 
+    // Security: This function runs via automation (no user auth) or by admin
+    // Verify caller is admin if called directly
+    const isAuth = await base44.auth.isAuthenticated();
+    if (isAuth) {
+      const user = await base44.auth.me();
+      if (!['admin', 'master_admin', 'super_admin'].includes(user?.role)) {
+        return Response.json({ error: 'Forbidden' }, { status: 403 });
+      }
+    }
+
     // Fetch all users
     const allUsers = await base44.asServiceRole.entities.User.list('-created_date', 500);
     
