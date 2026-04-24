@@ -2,13 +2,15 @@ import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
+import { useNavigate } from "react-router-dom";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { motion } from "framer-motion";
 import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Area, AreaChart } from "recharts";
-import { TrendingUp, Users, Calendar, Heart, DollarSign, BookOpen, Activity, Flame, Target, ChevronRight, Loader2, MapPin } from "lucide-react";
+import { TrendingUp, Users, Calendar, Heart, DollarSign, BookOpen, Activity, Flame, Target, ChevronRight, Loader2, MapPin, ClipboardList, MessageSquare, Music, Tv, Footprints, Settings, FileText, Shield, Baby, BarChart3 as BarChart3Icon, Share2 } from "lucide-react";
 import { useTenant } from "@/context/TenantContext";
+import MobileHeader from "../components/MobileHeader";
 
 const COLORS = ["#D1AB5C", "#22d3ee", "#fb7185", "#a78bfa", "#34d399", "#f59e0b", "#60a5fa"];
 
@@ -31,6 +33,7 @@ function StatCard({ icon: Icon, label, value, change, color, delay = 0 }) {
 
 export default function LeadersDashboard() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const isAdmin = isAdminRole(user);
   const { currentCampus } = useTenant();
   const [loading, setLoading] = useState(true);
@@ -104,17 +107,18 @@ export default function LeadersDashboard() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
+      <MobileHeader title="Dashboard Líderes" />
       
       {/* Hero */}
-      <section className="relative py-20 pt-28 lg:pt-36 px-6 bg-gradient-to-b from-ndfm-deeper to-ndfm-dark">
+      <section className="relative py-16 pt-28 lg:pt-36 px-6 bg-gradient-to-b from-ndfm-deeper to-ndfm-dark">
         <div className="max-w-[1200px] mx-auto">
-          <div className="hidden lg:block mb-4"><BackButton fallback="/leaders-hub" /></div>
+          <div className="hidden lg:block mb-4"><BackButton fallback="/" /></div>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <span className="font-sans text-[9px] font-black tracking-[5px] text-ndfm-gold/60 uppercase mb-3 block">TABLERO DE CONTROL</span>
-            <h1 className="font-serif font-black text-white text-[32px] md:text-[48px] leading-tight mb-3">
+            <span className="font-sans text-[9px] font-black tracking-[5px] text-ndfm-gold/60 uppercase mb-3 block">CENTRO DE COMANDO</span>
+            <h1 className="font-serif font-black text-white text-[28px] md:text-[42px] leading-tight mb-2">
               Panel de <span className="text-ndfm-gold">Líderes</span>
             </h1>
-            <p className="font-serif text-white/45 text-[15px] max-w-[500px]">Métricas en tiempo real de asistencia, donaciones e impacto espiritual.</p>
+            <p className="font-serif text-white/45 text-[14px] max-w-[500px]">Métricas, equipos y herramientas — todo en un solo lugar.</p>
             {currentCampus && (
               <div className="flex items-center gap-2 mt-3 bg-ndfm-gold/10 border border-ndfm-gold/20 px-4 py-2 rounded-full w-fit">
                 <MapPin size={13} className="text-ndfm-gold" />
@@ -124,6 +128,33 @@ export default function LeadersDashboard() {
           </motion.div>
         </div>
       </section>
+
+      {/* Quick Access Grid — All Leader Tools */}
+      <div className="px-6 lg:px-20 -mt-2 mb-6 relative z-10">
+        <div className="max-w-[1200px] mx-auto">
+          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+            {[
+              { label: "Hub Líderes", href: "/leaders-hub", icon: Shield, color: "text-amber-400 bg-amber-500/10 border-amber-500/15" },
+              { label: "Tareas", href: "/tareas", icon: ClipboardList, color: "text-sky-400 bg-sky-500/10 border-sky-500/15" },
+              { label: "Personas", href: "/people-crm", icon: Users, color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/15" },
+              { label: "Pastoral", href: "/chat-pastoral", icon: MessageSquare, color: "text-rose-400 bg-rose-500/10 border-rose-500/15" },
+              { label: "Planificador", href: "/service-planner", icon: Music, color: "text-violet-400 bg-violet-500/10 border-violet-500/15" },
+              { label: "Voluntarios", href: "/panel-voluntarios", icon: Heart, color: "text-pink-400 bg-pink-500/10 border-pink-500/15" },
+              { label: "Reportes", href: "/admin/reportes", icon: BarChart3Icon, color: "text-cyan-400 bg-cyan-500/10 border-cyan-500/15" },
+              { label: "Admin", href: "/admin/centro", icon: Settings, color: "text-orange-400 bg-orange-500/10 border-orange-500/15" },
+            ].map(tool => {
+              const Icon = tool.icon;
+              return (
+                <button key={tool.label} onClick={() => { navigate(tool.href); window.scrollTo(0,0); }}
+                  className={`flex flex-col items-center gap-1.5 py-3 px-2 rounded-xl border ${tool.color} hover:scale-[1.03] active:scale-[0.97] transition-all`}>
+                  <Icon size={18} />
+                  <span className="font-sans text-[9px] font-bold text-center leading-tight text-white/60">{tool.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
 
       {loading ? (
         <div className="flex justify-center py-20"><Loader2 size={32} className="animate-spin text-ndfm-gold" /></div>

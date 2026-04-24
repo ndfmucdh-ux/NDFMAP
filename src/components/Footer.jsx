@@ -8,14 +8,14 @@ export default function Footer() {
 
   const links = [
     { label: "Inicio", href: "/" },
-    { label: "Mensajes", href: "/mensajes-hub" },
     { label: "Crecer", href: "/devocionales" },
-    { label: "Ministerios", href: "/ministerios-hub" },
-    { label: "Comunidad", href: "/comunidad" },
-    { label: "Eventos", href: "/calendario" },
+    { label: "Conectar", href: "/comunidad" },
+    { label: "Vivir", href: "/calendario" },
+    { label: "Mensajes", href: "/blog-predicaciones" },
     { label: "En Vivo", href: "/transmision" },
     { label: "Dar", href: "/donaciones" },
     { label: "Tienda", href: "/sanctuary" },
+    { label: "Mis Envíos", href: "/mis-envios" },
     { label: "Novedades", href: "/changelog" },
   ];
 

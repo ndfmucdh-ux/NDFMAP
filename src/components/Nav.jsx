@@ -8,33 +8,14 @@ import { useTenant } from "@/context/TenantContext";
 import MobileTabBar from "./MobileTabBar";
 
 
+const LEADER_ROLES = ["master_admin","admin","pastor","lider","worship_leader","av_team","production","floor_manager"];
+const SUPER_EMAILS = ["pastords@me.com","endofchaos77@gmail.com"];
+
 const navLinks = [
 {
   label: "INICIO",
   href: "/",
   items: null
-},
-{
-  label: "MENSAJES",
-  href: "/mensajes-hub",
-  items: [
-  { label: "Blog de Predicaciones", href: "/blog-predicaciones" },
-  { label: "Series de Predicaciones", href: "/series-predicaciones" },
-  { label: "Audio & Podcasts", href: "/audio-sermones" },
-  { label: "Predicadores", href: "/predicadores" },
-  { type: "pill", label: "Red Ap. FCD", href: "/red-fcd", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png", sub: [
-    { label: "Hub Red FCD", href: "/red-fcd" },
-    { label: "Mensajes FCD", href: "/sermones-fcd" },
-    { label: "Ap. Rafael Mojica", href: "/apostoles" },
-    { label: "Ap. Claribel Mojica", href: "/ap-claribel-mojica" },
-  ]},
-  { type: "pill", label: "Red Ap. UCDH", href: "/red-ucdh", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png", sub: [
-    { label: "Mensajes UCDH", href: "/sermones-ucdh" },
-    { label: "Ap. Danny Soria", href: "/ap-danny-soria" },
-    { label: "Ap. Damaris Soria", href: "/ap-damaris-soria" },
-  ]},
-  { label: "Galería y Media", href: "/galeria" },
-  { label: "En Vivo", href: "/transmision" }]
 },
 {
   label: "CRECER",
@@ -43,76 +24,91 @@ const navLinks = [
   { label: "Devocionales", href: "/devocionales" },
   { label: "Biblia Interactiva", href: "/biblia" },
   { label: "Planes de Lectura", href: "/planes-lectura" },
-  { label: "Rutas de Aprendizaje", href: "/rutas" },
   { label: "Clases de Discipulado", href: "/clases-discipulado" },
+  { label: "Rutas de Aprendizaje", href: "/rutas" },
   { label: "Retos Espirituales", href: "/retos" },
   { label: "Mentoría", href: "/mentoria" },
-  { label: "Universidad: Dimensiones", href: "/universidad" }]
+  { label: "Universidad: Dimensiones", href: "/universidad" },
+  { label: "Notas Espirituales", href: "/notas" }]
 },
 {
-  label: "MINISTERIOS",
-  href: "/ministerios-hub",
-  items: [
-  { label: "SuperKids", href: "/superkids" },
-  { label: "YouthVerse", href: "/youthverse" },
-  { label: "Hijas del Rey", href: "/hijas-del-rey" },
-  { label: "Hijos del Rey", href: "/hijos-del-rey" },
-  { label: "Matrimonios de Influencia", href: "/matrimonios" },
-  { label: "Casas de Vida", href: "/casas-de-vida" },
-  { label: "Voluntarios", href: "/voluntarios" },
-  { label: "Directorio de Talentos", href: "/directorio-talentos" },
-  { label: "Equipo Ministerial", href: "/equipo-ministerial" }]
-},
-{
-  label: "COMUNIDAD",
+  label: "CONECTAR",
   href: "/comunidad",
   items: [
+  { type: "section", label: "Comunidad" },
   { label: "Noticias", href: "/noticias" },
   { label: "Chat Comunitario", href: "/chat" },
-  { label: "Oración", href: "/oracion" },
-  { label: "Círculos de Oración", href: "/circulos-oracion" },
   { label: "Testimonios", href: "/testimonios" },
   { label: "Muro de Fe", href: "/muro-de-fe" },
   { label: "Directorio", href: "/directorio" },
-  { label: "Encuestas", href: "/encuestas" }]
-},
-{
-  label: "EVENTOS",
-  href: "/calendario",
-  items: [
-  { label: "✦ Gather in Grace", href: "/gather" },
-  { label: "Categorías de Eventos", href: "/categorias-eventos" },
-  { label: "Calendario", href: "/calendario" },
-  { label: "Celebración Semanal", href: "/service-planner", leaderOnly: true },
-  { label: "A/V Team", href: "/av-team", leaderOnly: true },
-  { label: "Producción", href: "/production-team", leaderOnly: true },
-  { label: "Floor Managers", href: "/floor-managers", leaderOnly: true }]
-},
-{
-  label: "DAR",
-  href: "/donaciones",
-  items: [
+  { type: "section", label: "Oración" },
+  { label: "Muro de Oración", href: "/oracion" },
+  { label: "Círculos de Oración", href: "/circulos-oracion" },
+  { type: "section", label: "Ministerios" },
+  { label: "Hub de Ministerios", href: "/ministerios-hub" },
+  { label: "Voluntarios", href: "/voluntarios" },
+  { label: "Casas de Vida", href: "/casas-de-vida" },
+  { type: "section", label: "Dar" },
   { label: "Sembrar", href: "/donaciones" },
   { label: "Tienda UCDH", href: "/sanctuary" }]
 },
 {
+  label: "VIVIR",
+  href: "/calendario",
+  items: [
+  { type: "section", label: "Eventos" },
+  { label: "Calendario", href: "/calendario" },
+  { label: "Categorías de Eventos", href: "/categorias-eventos" },
+  { label: "✦ Gather in Grace", href: "/gather" },
+  { type: "section", label: "Mensajes" },
+  { label: "Blog de Predicaciones", href: "/blog-predicaciones" },
+  { label: "Series", href: "/series-predicaciones" },
+  { label: "Audio & Podcasts", href: "/audio-sermones" },
+  { label: "Predicadores", href: "/predicadores" },
+  { type: "pill", label: "Red Ap. FCD", href: "/red-fcd", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png", sub: [
+    { label: "Hub Red FCD", href: "/red-fcd" },
+    { label: "Mensajes FCD", href: "/sermones-fcd" },
+  ]},
+  { type: "pill", label: "Red Ap. UCDH", href: "/red-ucdh", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png", sub: [
+    { label: "Mensajes UCDH", href: "/sermones-ucdh" },
+  ]},
+  { type: "section", label: "Media" },
+  { label: "Galería", href: "/galeria" },
+  { label: "En Vivo", href: "/transmision" }]
+},
+{
+  label: "YO",
+  href: "/perfil",
+  items: [
+  { label: "Mi Perfil", href: "/perfil" },
+  { label: "Mis Envíos", href: "/mis-envios" },
+  { label: "Notificaciones", href: "/notificaciones" },
+  { label: "Encuestas", href: "/encuestas" },
+  { label: "Formularios", href: "/formularios" },
+  { label: "Novedades", href: "/changelog" }]
+},
+{
   label: "LÍDERES",
-  href: "/leaders-hub",
+  href: "/leaders-dashboard",
   leaderOnly: true,
   items: [
-  { label: "Hub de Líderes", href: "/leaders-hub", leaderOnly: true },
   { label: "Dashboard", href: "/leaders-dashboard", leaderOnly: true },
+  { label: "Hub de Líderes", href: "/leaders-hub", leaderOnly: true },
   { label: "Tareas", href: "/tareas", leaderOnly: true },
   { label: "Personas CRM", href: "/people-crm", leaderOnly: true },
   { label: "Chat Pastoral", href: "/chat-pastoral", leaderOnly: true },
-  { label: "Panel Voluntarios", href: "/panel-voluntarios", leaderOnly: true },
-  { label: "Guardería", href: "/guarderia", leaderOnly: true },
-  { label: "Compartidos", href: "/shared-data", leaderOnly: true },
+  { type: "section", label: "Celebración", leaderOnly: true },
+  { label: "Planificador", href: "/service-planner", leaderOnly: true },
+  { label: "A/V Team", href: "/av-team", leaderOnly: true },
+  { label: "Producción", href: "/production-team", leaderOnly: true },
+  { label: "Floor Managers", href: "/floor-managers", leaderOnly: true },
+  { type: "section", label: "Administración", leaderOnly: true },
   { label: "Admin Centro", href: "/admin/centro", leaderOnly: true },
   { label: "Reportes", href: "/admin/reportes", leaderOnly: true },
-  { label: "Campus", href: "/campus", leaderOnly: true }]
-},
-{ label: "NOVEDADES", href: "/changelog", items: null }];
+  { label: "Panel Voluntarios", href: "/panel-voluntarios", leaderOnly: true },
+  { label: "Guardería", href: "/guarderia", leaderOnly: true },
+  { label: "Multi-Campus", href: "/campus", leaderOnly: true }]
+}];
 
 
 export default function Nav() {
@@ -203,7 +199,7 @@ export default function Nav() {
 
         {/* Desktop links */}
         <ul className="hidden lg:flex items-center gap-1 list-none">
-          {navLinks.filter(link => !link.leaderOnly || ["master_admin","admin","pastor","lider","worship_leader","av_team","production","floor_manager"].includes(user?.role) || ["pastords@me.com","endofchaos77@gmail.com"].includes(user?.email)).map((link) =>
+          {navLinks.filter(link => !link.leaderOnly || LEADER_ROLES.includes(user?.role) || SUPER_EMAILS.includes(user?.email)).map((link) =>
           <li
             key={link.label}
             className="relative"
@@ -221,8 +217,12 @@ export default function Nav() {
               {link.items && activeDropdown === link.label &&
             <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-72 z-50">
               <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl shadow-2xl py-3">
-                  {link.items.filter(item => !item.leaderOnly || ["master_admin","admin","pastor","lider","worship_leader","av_team","production","floor_manager"].includes(user?.role) || ["pastords@me.com","endofchaos77@gmail.com"].includes(user?.email)).map((item) =>
-              item.type === "pill" ? (
+                  {link.items.filter(item => !item.leaderOnly || LEADER_ROLES.includes(user?.role) || SUPER_EMAILS.includes(user?.email)).map((item) =>
+              item.type === "section" ? (
+                <div key={item.label} className="px-4 pt-3 pb-1 first:pt-1">
+                  <p className="font-sans text-[9px] font-bold text-ndfm-gold/50 uppercase tracking-[2px]">{item.label}</p>
+                </div>
+              ) : item.type === "pill" ? (
                 <div key={item.label} className="px-3 py-1.5">
                   <button onClick={() => scrollTo(item.href)} className="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-[rgba(209,171,92,0.1)] transition-all group/pill">
                     <img src={item.image} alt={item.label} className="w-11 h-11 rounded-lg object-cover object-top border border-ndfm-gold/30 shadow-md shrink-0" />
