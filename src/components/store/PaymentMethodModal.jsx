@@ -1,41 +1,19 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { X, ExternalLink, CreditCard, Shield, Loader2, ShoppingBag } from "lucide-react";
-import { base44 } from "@/api/base44Client";
-import { toast } from "sonner";
+import { X, ExternalLink, CreditCard, Shield, ShoppingBag } from "lucide-react";
 
 export default function PaymentMethodModal({ product, qty = 1, onClose, cartItems }) {
-  const [checkoutLoading, setCheckoutLoading] = useState(false);
   const total = cartItems
     ? cartItems.reduce((sum, i) => sum + (i.price * (i.qty || 1)), 0).toFixed(2)
     : (product.price * qty).toFixed(2);
-  const hasTithely = !!product?.tithely_url;
-  const hasMercantile = !!product?.mercantile_url;
 
   const openLink = (url) => {
     window.open(url, "_blank", "noopener,noreferrer");
     onClose();
   };
 
-  const handleSecureCheckout = async () => {
-    setCheckoutLoading(true);
-    try {
-      const items = cartItems
-        ? cartItems.map(i => ({ name: i.name, quantity: i.qty || 1, price: i.price.toFixed(2) }))
-        : [{ name: product.name, quantity: qty, price: product.price.toFixed(2) }];
-
-      const res = await base44.functions.invoke("createCheckout", { items, type: "store" });
-      if (res.data?.redirectUrl) {
-        window.location.href = res.data.redirectUrl;
-      } else {
-        toast.error("Error al crear la sesión de pago.");
-      }
-    } catch (e) {
-      console.error("Checkout error:", e);
-      toast.error("Error al procesar el pago. Intenta de nuevo.");
-    }
-    setCheckoutLoading(false);
-  };
+  const TITHELY_URL = product?.tithely_url || "https://give.tithe.ly/?formId=cad441dc-fe65-4b80-a519-3404ff3a70ec";
+  const MERCANTILE_URL = product?.mercantile_url || "https://app.autobooks.co/pay/nacion-de-fe-una-casa-de-hijos";
 
   return (
     <motion.div
@@ -82,53 +60,35 @@ export default function PaymentMethodModal({ product, qty = 1, onClose, cartItem
         <p className="font-sans text-white/40 text-[12px] text-center mb-5">Elige cómo deseas completar tu compra:</p>
 
         <div className="space-y-3">
-          {/* Base44 Payments — primary option */}
+          {/* Tithe.ly — always visible */}
           <button
-            onClick={handleSecureCheckout}
-            disabled={checkoutLoading}
-            className="w-full flex items-center gap-4 bg-gradient-to-r from-ndfm-gold/10 to-amber-500/10 hover:from-ndfm-gold/20 hover:to-amber-500/20 border border-ndfm-gold/30 hover:border-ndfm-gold/60 rounded-2xl p-4 transition-all group"
+            onClick={() => openLink(TITHELY_URL)}
+            className="w-full flex items-center gap-4 bg-[#1a1a2e] hover:bg-[#222240] border border-[#4a3fdb]/30 hover:border-[#4a3fdb]/60 rounded-2xl p-4 transition-all group"
           >
-            <div className="w-12 h-12 rounded-xl bg-ndfm-gold/15 flex items-center justify-center shrink-0">
-              {checkoutLoading ? <Loader2 size={22} className="text-ndfm-gold animate-spin" /> : <CreditCard size={22} className="text-ndfm-gold" />}
+            <div className="w-12 h-12 rounded-xl bg-[#4a3fdb]/20 flex items-center justify-center shrink-0">
+              <CreditCard size={22} className="text-[#6c63ff]" />
             </div>
             <div className="flex-1 text-left">
-              <span className="font-sans font-bold text-white text-[14px] group-hover:text-ndfm-gold-light transition-colors">Pago Seguro</span>
-              <p className="font-sans text-white/35 text-[11px]">Tarjeta de crédito, débito y más</p>
+              <span className="font-sans font-bold text-white text-[14px] group-hover:text-[#8b83ff] transition-colors">Tithe.ly</span>
+              <p className="font-sans text-white/35 text-[11px]">Pago seguro con tarjeta vía Tithe.ly</p>
             </div>
-            <Shield size={16} className="text-ndfm-gold/40 group-hover:text-ndfm-gold transition-colors shrink-0" />
+            <ExternalLink size={16} className="text-white/20 group-hover:text-[#6c63ff] transition-colors shrink-0" />
           </button>
 
-          {hasTithely && (
-            <button
-              onClick={() => openLink(product.tithely_url)}
-              className="w-full flex items-center gap-4 bg-[#1a1a2e] hover:bg-[#222240] border border-[#4a3fdb]/30 hover:border-[#4a3fdb]/60 rounded-2xl p-4 transition-all group"
-            >
-              <div className="w-12 h-12 rounded-xl bg-[#4a3fdb]/20 flex items-center justify-center shrink-0">
-                <CreditCard size={22} className="text-[#6c63ff]" />
-              </div>
-              <div className="flex-1 text-left">
-                <span className="font-sans font-bold text-white text-[14px] group-hover:text-[#8b83ff] transition-colors">Tithe.ly</span>
-                <p className="font-sans text-white/35 text-[11px]">Pago seguro con tarjeta vía Tithe.ly</p>
-              </div>
-              <ExternalLink size={16} className="text-white/20 group-hover:text-[#6c63ff] transition-colors shrink-0" />
-            </button>
-          )}
-
-          {hasMercantile && (
-            <button
-              onClick={() => openLink(product.mercantile_url)}
-              className="w-full flex items-center gap-4 bg-[#1a2e1a] hover:bg-[#224022] border border-emerald-500/20 hover:border-emerald-500/50 rounded-2xl p-4 transition-all group"
-            >
-              <div className="w-12 h-12 rounded-xl bg-emerald-500/15 flex items-center justify-center shrink-0">
-                <Shield size={22} className="text-emerald-400" />
-              </div>
-              <div className="flex-1 text-left">
-                <span className="font-sans font-bold text-white text-[14px] group-hover:text-emerald-300 transition-colors">Mercantile</span>
-                <p className="font-sans text-white/35 text-[11px]">Procesar pago vía Mercantile</p>
-              </div>
-              <ExternalLink size={16} className="text-white/20 group-hover:text-emerald-400 transition-colors shrink-0" />
-            </button>
-          )}
+          {/* Mercantile — always visible */}
+          <button
+            onClick={() => openLink(MERCANTILE_URL)}
+            className="w-full flex items-center gap-4 bg-[#1a2e1a] hover:bg-[#224022] border border-emerald-500/20 hover:border-emerald-500/50 rounded-2xl p-4 transition-all group"
+          >
+            <div className="w-12 h-12 rounded-xl bg-emerald-500/15 flex items-center justify-center shrink-0 overflow-hidden p-1">
+              <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b97d02512_uuid873CAAE0-C908-4CAA-8513-11EA4C50DBF9code001library1type1mode1loctruecaptrue.jpeg" alt="Mercantile" className="w-full h-full object-contain" />
+            </div>
+            <div className="flex-1 text-left">
+              <span className="font-sans font-bold text-white text-[14px] group-hover:text-emerald-300 transition-colors">Mercantile Bank</span>
+              <p className="font-sans text-white/35 text-[11px]">Procesar pago vía Mercantile</p>
+            </div>
+            <ExternalLink size={16} className="text-white/20 group-hover:text-emerald-400 transition-colors shrink-0" />
+          </button>
         </div>
 
         <p className="text-center font-sans text-[9px] text-white/20 mt-5 flex items-center justify-center gap-1">

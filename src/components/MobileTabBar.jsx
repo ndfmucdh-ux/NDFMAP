@@ -141,43 +141,46 @@ export default function MobileTabBar() {
             const TabIcon = tab.icon;
             return (
               <button
-                key={tab.label}
-                ref={el => tabRefs.current[i] = el}
-                onClick={() => {
-                  if (isMore) { setMoreOpen(true); return; }
-                  navigate(tab.path);
-                  window.scrollTo({ top: 0 });
-                }}
-                className="flex flex-col items-center justify-center flex-1 pb-1 relative"
-                style={{ WebkitTapHighlightColor: 'transparent' }}
+              key={tab.label}
+              ref={el => tabRefs.current[i] = el}
+              onClick={() => {
+                if (isMore) { setMoreOpen(true); return; }
+                navigate(tab.path);
+                window.scrollTo({ top: 0 });
+              }}
+              className="flex flex-col items-center justify-center flex-1 pb-1 relative"
+              style={{ WebkitTapHighlightColor: 'transparent' }}
               >
-                <div
-                  className="will-change-transform relative"
-                  style={{
-                    transform: active ? 'scale(1.12) translateY(-2px)' : 'scale(1) translateY(0)',
-                    transition: 'transform 0.2s cubic-bezier(0.25, 0.1, 0.25, 1)',
-                  }}
-                >
-                  {active && (
-                    <motion.div
-                      className={`absolute inset-[-4px] rounded-xl ${tab.glow}`}
-                      animate={{ opacity: [0.3, 0.6, 0.3] }}
-                      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                    />
-                  )}
-                  <TabIcon
-                    size={22}
-                    strokeWidth={active ? 2.2 : 1.6}
-                    style={{ transition: 'color 0.15s' }}
-                    className={active ? `${tab.color} relative z-10` : "text-[#636366]"}
+              <motion.div
+                className="will-change-transform relative"
+                animate={{
+                  scale: active ? 1.15 : 1,
+                  y: active ? -3 : 0,
+                }}
+                transition={{ type: "spring", stiffness: 400, damping: 22, mass: 0.8 }}
+              >
+                {active && (
+                  <motion.div
+                    className={`absolute inset-[-4px] rounded-xl ${tab.glow}`}
+                    initial={{ opacity: 0, scale: 0.6 }}
+                    animate={{ opacity: [0.3, 0.6, 0.3], scale: 1 }}
+                    transition={{ opacity: { duration: 2, repeat: Infinity, ease: "easeInOut" }, scale: { duration: 0.3 } }}
                   />
-                </div>
-                <span
+                )}
+                <TabIcon
+                  size={22}
+                  strokeWidth={active ? 2.2 : 1.6}
                   style={{ transition: 'color 0.15s' }}
-                  className={`text-[10px] font-sans mt-0.5 ${active ? `${tab.color} font-semibold` : 'text-[#636366] font-medium'}`}
-                >
-                  {tab.label}
-                </span>
+                  className={active ? `${tab.color} relative z-10` : "text-[#636366]"}
+                />
+              </motion.div>
+              <motion.span
+                animate={{ opacity: active ? 1 : 0.7, y: active ? 0 : 1 }}
+                transition={{ duration: 0.2 }}
+                className={`text-[10px] font-sans mt-0.5 ${active ? `${tab.color} font-semibold` : 'text-[#636366] font-medium'}`}
+              >
+                {tab.label}
+              </motion.span>
               </button>
             );
           })}

@@ -27,6 +27,7 @@ import TestEmailSender from "../components/admin/TestEmailSender";
 import { UpcomingServicesWidget, GivingSummaryWidget, WorkflowCardsWidget } from "../components/admin/DashboardWidgets";
 import PastoralCareReport from "../components/admin/PastoralCareReport";
 import EmailLogViewer from "../components/admin/EmailLogViewer";
+import DataExportPanel from "../components/admin/DataExportPanel";
 import BulkRegenerate from "./BulkRegenerate";
 import { isAdminRole, isSuperAdmin, getEffectiveRole, SUPER_ADMIN_EMAILS } from "@/lib/roles";
 
@@ -129,7 +130,7 @@ export default function AdminCentro() {
       case "formularios":
         return <FormulariosAdmin />;
       case "reportes":
-        return <AdminReportsVisual />;
+        return <div className="space-y-8"><AdminReportsVisual /><DataExportPanel /></div>;
       case "analisis":
         return <AdminAnalisis embedded />;
       case "pastoral":

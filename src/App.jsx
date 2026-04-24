@@ -60,6 +60,7 @@ import CirculosOracion from './pages/CirculosOracion';
 import RutasAprendizaje from './pages/RutasAprendizaje';
 import BibliotecaMultimedia from './pages/BibliotecaMultimedia';
 import ChatWidget from './components/ChatWidget';
+import FloatingGiveButton from './components/FloatingGiveButton';
 import FirstTimeSplash from './components/effects/FirstTimeSplash';
 import Suscripciones from './pages/Suscripciones';
 import PrimerosPasosHub from './pages/PrimerosPasosHub';
@@ -281,6 +282,7 @@ const AuthenticatedApp = () => {
       <Route path="*" element={<PageNotFound />} />
         </Routes>
         <PersistentAudioBar />
+        <FloatingGiveButton />
       </div>
       </AudioPlayerProvider>
       </TenantProvider>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Heart, FileText, Download, DollarSign, Calendar, Lock, ArrowRight, ShieldCheck, CreditCard, HandHeart, Target, Sparkles, Loader2 } from "lucide-react";
+import { Heart, FileText, Download, DollarSign, Calendar, Lock, ArrowRight, ShieldCheck, CreditCard, HandHeart, Target, Sparkles } from "lucide-react";
 import DonacionesAnalytics from "../components/admin/DonacionesAnalytics";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -17,7 +17,6 @@ export default function Donaciones() {
   const [donaciones, setDonaciones] = useState([]);
   const [loading, setLoading] = useState(true);
   const [downloadingId, setDownloadingId] = useState(null);
-  const [donationCheckoutLoading, setDonationCheckoutLoading] = useState(false);
 
   useEffect(() => {
     const fetchFinances = async () => {
@@ -63,27 +62,7 @@ export default function Donaciones() {
 
   const totalDonado = donaciones.reduce((acc, curr) => acc + curr.amount, 0);
 
-  const handleSecureDonation = async () => {
-    if (!user) { base44.auth.redirectToLogin(window.location.href); return; }
-    const amt = prompt("Ingresa el monto a sembrar (USD):");
-    if (!amt || isNaN(amt) || parseFloat(amt) <= 0) return;
-    setDonationCheckoutLoading(true);
-    try {
-      const res = await base44.functions.invoke("createCheckout", {
-        items: [{ name: "Siembra — Nación de Fe", quantity: 1, price: parseFloat(amt).toFixed(2) }],
-        type: "donation",
-      });
-      if (res.data?.redirectUrl) {
-        window.location.href = res.data.redirectUrl;
-      } else {
-        alert("Error al crear la sesión de pago.");
-      }
-    } catch (e) {
-      console.error("Donation checkout error:", e);
-      alert("Error al procesar. Intenta de nuevo.");
-    }
-    setDonationCheckoutLoading(false);
-  };
+  // Removed secure checkout — only Tithe.ly and Mercantile are used
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
@@ -136,21 +115,6 @@ export default function Donaciones() {
                 <CreditCard className="text-ndfm-gold" size={22} /> Sembrar en Línea
               </h2>
               <div className="space-y-4">
-                {/* Primary: Secure online payment */}
-                <motion.button whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.98 }}
-                  onClick={handleSecureDonation}
-                  disabled={donationCheckoutLoading}
-                  className="w-full relative h-24 bg-gradient-to-r from-ndfm-gold/10 to-amber-500/10 border border-ndfm-gold/30 hover:border-ndfm-gold/60 rounded-2xl flex items-center gap-5 px-6 group transition-all shadow-lg hover:shadow-[0_12px_40px_rgba(209,171,92,0.12)]">
-                  <div className="w-14 h-14 rounded-xl bg-ndfm-gold/15 flex items-center justify-center shrink-0">
-                    {donationCheckoutLoading ? <Loader2 size={24} className="text-ndfm-gold animate-spin" /> : <CreditCard size={24} className="text-ndfm-gold" />}
-                  </div>
-                  <div className="text-left">
-                    <span className="font-sans font-bold text-white text-[15px] group-hover:text-ndfm-gold-light transition-colors">Pago Seguro en Línea</span>
-                    <p className="font-sans text-white/40 text-[11px]">Tarjeta de crédito, débito y más opciones</p>
-                  </div>
-                  <ShieldCheck size={18} className="text-ndfm-gold/30 group-hover:text-ndfm-gold ml-auto shrink-0 transition-colors" />
-                </motion.button>
-
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <motion.a whileHover={{ scale: 1.03, y: -4 }} whileTap={{ scale: 0.98 }}
                     href="https://app.autobooks.co/pay/nacion-de-fe-una-casa-de-hijos" target="_blank" rel="noopener noreferrer"
