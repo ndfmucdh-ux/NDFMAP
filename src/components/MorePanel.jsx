@@ -1,9 +1,9 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
-import { X, Search, BookOpen, Play, Calendar, Heart, MessageSquare, Download, Bell, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Users, Home, Map, Share2, Headphones, Bot, BarChart3 } from "lucide-react";
+import { X, Search, BookOpen, Play, Calendar, Heart, MessageSquare, Download, Bell, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Users, Home, Map, Share2, Headphones, Bot, BarChart3, ShoppingBag, User, Settings, Shield, Baby, Music, Tv, Footprints } from "lucide-react";
 import AnimatedIcon from "./AnimatedIcon";
 
-const LEADER_ROLES = ["admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
+const LEADER_ROLES = ["super_admin", "master_admin", "admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
 
 const HERO = {
   title: "Explorar NDFM",
@@ -11,41 +11,30 @@ const HERO = {
   image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=80",
 };
 
-const CATEGORIES = [
+/* ═══ MEMBER-FACING CATEGORIES ═══ */
+const MEMBER_CATEGORIES = [
+  {
+    title: "Mi Fe",
+    icon: BookOpen,
+    items: [
+      { label: "Biblia", icon: BookOpen, href: "/biblia" },
+      { label: "Devocionales", icon: BookOpen, href: "/devocionales" },
+      { label: "Planes", icon: Map, href: "/planes-lectura" },
+      { label: "Discipulado", icon: GraduationCap, href: "/clases-discipulado" },
+      { label: "Rutas", icon: Map, href: "/rutas" },
+      { label: "Retos", icon: Flame, href: "/retos" },
+      { label: "Universidad", icon: GraduationCap, href: "/universidad" },
+    ]
+  },
   {
     title: "Mensajes & Media",
     icon: Mic,
     items: [
       { label: "Mensajes", icon: Mic, href: "/mensajes-hub" },
       { label: "Predicaciones", icon: Play, href: "/blog-predicaciones" },
-      { label: "Audio & Podcasts", icon: Headphones, href: "/audio-sermones" },
+      { label: "Audio", icon: Headphones, href: "/audio-sermones" },
       { label: "En Vivo", icon: Play, href: "/transmision" },
       { label: "Galería", icon: Award, href: "/galeria" },
-    ]
-  },
-  {
-    title: "Crecimiento Espiritual",
-    icon: Flame,
-    items: [
-      { label: "Devocionales", icon: BookOpen, href: "/devocionales" },
-      { label: "Planes de Lectura", icon: BookOpen, href: "/planes-lectura" },
-      { label: "Discipulado", icon: GraduationCap, href: "/clases-discipulado" },
-      { label: "Rutas", icon: Map, href: "/rutas" },
-      { label: "Retos", icon: Flame, href: "/retos" },
-      { label: "Mentoría", icon: Users, href: "/mentoria" },
-      { label: "Suscripciones", icon: Heart, href: "/suscripciones" },
-    ]
-  },
-  {
-    title: "Ministerios",
-    icon: Church,
-    items: [
-      { label: "Ministerios", icon: Church, href: "/ministerios-hub" },
-      { label: "Equipo", icon: UsersRound, href: "/equipo-ministerial" },
-      { label: "Voluntarios", icon: HandHeart, href: "/voluntarios" },
-      { label: "Panel Vol.", icon: ClipboardList, href: "/panel-voluntarios" },
-      { label: "Talentos", icon: Zap, href: "/directorio-talentos" },
-      { label: "Casas", icon: Home, href: "/casas-de-vida" },
     ]
   },
   {
@@ -54,20 +43,30 @@ const CATEGORIES = [
     items: [
       { label: "Noticias", icon: FileText, href: "/noticias" },
       { label: "Chat", icon: MessageSquare, href: "/chat" },
-      { label: "Chat Pastoral", icon: MessageSquare, href: "/chat-pastoral" },
-      { label: "Directorio", icon: Users, href: "/directorio" },
-      { label: "Muro de Fe", icon: Flame, href: "/muro-de-fe" },
+      { label: "Oración", icon: Heart, href: "/oracion" },
+      { label: "Círculos", icon: Heart, href: "/circulos-oracion" },
       { label: "Testimonios", icon: Award, href: "/testimonios" },
+      { label: "Muro de Fe", icon: Flame, href: "/muro-de-fe" },
+      { label: "Directorio", icon: Users, href: "/directorio" },
     ]
   },
   {
-    title: "Oración & Fe",
-    icon: Heart,
+    title: "Ministerios",
+    icon: Church,
     items: [
-      { label: "Oración", icon: Heart, href: "/oracion" },
-      { label: "Círculos", icon: Heart, href: "/circulos-oracion" },
-      { label: "Canal", icon: Heart, href: "/canal-oracion" },
-      { label: "Semillas", icon: HandHeart, href: "/donaciones" },
+      { label: "Ministerios", icon: Church, href: "/ministerios-hub" },
+      { label: "Voluntarios", icon: HandHeart, href: "/voluntarios" },
+      { label: "Mentoría", icon: Users, href: "/mentoria" },
+      { label: "Casas", icon: Home, href: "/casas-de-vida" },
+      { label: "Talentos", icon: Zap, href: "/directorio-talentos" },
+    ]
+  },
+  {
+    title: "Dar & Tienda",
+    icon: HandHeart,
+    items: [
+      { label: "Sembrar", icon: HandHeart, href: "/donaciones" },
+      { label: "Tienda", icon: ShoppingBag, href: "/sanctuary" },
     ]
   },
   {
@@ -76,20 +75,61 @@ const CATEGORIES = [
     items: [
       { label: "Eventos", icon: Calendar, href: "/categorias-eventos" },
       { label: "Calendario", icon: Calendar, href: "/calendario" },
-      { label: "Celebración", icon: ClipboardList, href: "/service-planner", leaderOnly: true },
+      { label: "Notas", icon: BookOpen, href: "/notas" },
+      { label: "Descargas", icon: Download, href: "/descargas" },
       { label: "Encuestas", icon: ClipboardList, href: "/encuestas" },
       { label: "Formularios", icon: FileText, href: "/formularios" },
-      { label: "Descargas", icon: Download, href: "/descargas" },
-      { label: "Mis Descargas", icon: Download, href: "/mis-descargas" },
-      { label: "Notas", icon: BookOpen, href: "/notas" },
-      { label: "Alertas", icon: Bell, href: "/notificaciones" },
-      { label: "Check-In", icon: Users, href: "/checkin" },
-      { label: "Asistencia", icon: ClipboardList, href: "/asistencia" },
       { label: "Biblioteca", icon: BookOpen, href: "/biblioteca" },
       { label: "Compartidos", icon: Share2, href: "/shared-data" },
-      { label: "Tareas", icon: ClipboardList, href: "/tareas" },
+      { label: "Alertas", icon: Bell, href: "/notificaciones" },
+      { label: "Perfil", icon: User, href: "/perfil" },
       { label: "Asistente IA", icon: Bot, href: "/asistente-ia" },
-      { label: "Dashboard", icon: BarChart3, href: "/", leaderOnly: true },
+    ]
+  },
+];
+
+/* ═══ LEADER-ONLY CATEGORIES ═══ */
+const LEADER_CATEGORIES = [
+  {
+    title: "Liderazgo",
+    icon: Shield,
+    leaderOnly: true,
+    items: [
+      { label: "Dashboard", icon: BarChart3, href: "/leaders-dashboard" },
+      { label: "Hub Líderes", icon: Shield, href: "/leaders-hub" },
+      { label: "Tareas", icon: ClipboardList, href: "/tareas" },
+      { label: "Personas CRM", icon: Users, href: "/people-crm" },
+      { label: "Chat Pastoral", icon: MessageSquare, href: "/chat-pastoral" },
+      { label: "Equipo", icon: UsersRound, href: "/equipo-ministerial" },
+      { label: "Panel Vol.", icon: ClipboardList, href: "/panel-voluntarios" },
+      { label: "Guardería", icon: Baby, href: "/guarderia" },
+    ]
+  },
+  {
+    title: "Celebración",
+    icon: Music,
+    leaderOnly: true,
+    items: [
+      { label: "Planificador", icon: Music, href: "/service-planner" },
+      { label: "A/V Team", icon: Tv, href: "/av-team" },
+      { label: "Producción", icon: Tv, href: "/production-team" },
+      { label: "Floor Mgr", icon: Footprints, href: "/floor-managers" },
+    ]
+  },
+  {
+    title: "Administración",
+    icon: Settings,
+    leaderOnly: true,
+    items: [
+      { label: "Centro Admin", icon: Settings, href: "/admin/centro" },
+      { label: "Reportes", icon: BarChart3, href: "/admin/reportes" },
+      { label: "Pastoral", icon: Heart, href: "/admin/pastoral" },
+      { label: "Análisis", icon: BarChart3, href: "/admin/analisis" },
+      { label: "Crecimiento", icon: Flame, href: "/admin/crecimiento" },
+      { label: "Admin Tienda", icon: ShoppingBag, href: "/admin/tienda" },
+      { label: "Planificador", icon: Calendar, href: "/admin/planificador" },
+      { label: "Multi-Campus", icon: Church, href: "/campus" },
+      { label: "Campus Rep.", icon: BarChart3, href: "/admin/campus-reportes" },
     ]
   },
 ];
@@ -99,6 +139,11 @@ export default function MorePanel({ onClose, onOpenSearch }) {
   const location = useLocation();
   const { user } = useAuth();
   const userRole = user?.role || "user";
+  const isLeader = LEADER_ROLES.includes(userRole);
+
+  const allCategories = isLeader
+    ? [...MEMBER_CATEGORIES, ...LEADER_CATEGORIES]
+    : MEMBER_CATEGORIES;
 
   const go = (href) => {
     onClose();
@@ -111,10 +156,10 @@ export default function MorePanel({ onClose, onOpenSearch }) {
       className="lg:hidden fixed inset-0 z-[55] flex flex-col"
       style={{ touchAction: "none" }}
     >
-      {/* Solid background — no bleed-through */}
+      {/* Solid background */}
       <div className="absolute inset-0 bg-[#0A0A0C]" />
 
-      {/* Hero Header — NOT scrollable */}
+      {/* Hero Header */}
       <div className="relative shrink-0 overflow-hidden">
         <img
           src={HERO.image}
@@ -148,10 +193,10 @@ export default function MorePanel({ onClose, onOpenSearch }) {
           {/* Quick Access Pills */}
           <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
             {[
+              { label: "📖 Biblia", href: "/biblia" },
               { label: "🔥 Retos", href: "/retos" },
-              { label: "📖 Devocionales", href: "/devocionales" },
-              { label: "🎯 Rutas de Fe", href: "/rutas" },
               { label: "🙏 Oración", href: "/oracion" },
+              { label: "🎯 Rutas de Fe", href: "/rutas" },
             ].map((q) => (
               <button
                 key={q.href}
@@ -165,17 +210,13 @@ export default function MorePanel({ onClose, onOpenSearch }) {
         </div>
       </div>
 
-      {/* Scrollable Categories — isolated scroll */}
+      {/* Scrollable Categories */}
       <div
         className="relative flex-1 overflow-y-auto overscroll-contain px-4 pb-24"
         onTouchMove={(e) => e.stopPropagation()}
       >
         <div className="space-y-6 pt-3">
-          {CATEGORIES.map((cat) => {
-            const filteredItems = cat.items.filter(
-              (item) => !item.leaderOnly || LEADER_ROLES.includes(userRole)
-            );
-            if (filteredItems.length === 0) return null;
+          {allCategories.map((cat) => {
             const CatIcon = cat.icon;
 
             return (
@@ -186,16 +227,17 @@ export default function MorePanel({ onClose, onOpenSearch }) {
                     size={14}
                     containerSize="w-7 h-7"
                     rounded="rounded-lg"
-                    gradient="gold"
+                    gradient={cat.leaderOnly ? "from-amber-500/20 to-orange-500/10" : "gold"}
                     animate={true}
                     border={false}
                   />
-                  <h3 className="font-sans text-[11px] font-bold text-white/40 tracking-widest uppercase">
+                  <h3 className="font-sans text-[11px] font-bold tracking-widest uppercase" style={{ color: cat.leaderOnly ? "rgba(245,200,100,0.6)" : "rgba(255,255,255,0.4)" }}>
                     {cat.title}
+                    {cat.leaderOnly && <span className="ml-2 text-[8px] bg-ndfm-gold/20 text-ndfm-gold px-1.5 py-0.5 rounded-full font-bold tracking-normal normal-case">Líder</span>}
                   </h3>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
-                  {filteredItems.map((item, itemIdx) => {
+                  {cat.items.map((item, itemIdx) => {
                     const Icon = item.icon;
                     const active = location.pathname === item.href;
                     const ITEM_COLORS = ["from-amber-500/8 to-yellow-500/3 border-amber-500/12", "from-sky-500/8 to-blue-500/3 border-sky-500/12", "from-violet-500/8 to-purple-500/3 border-violet-500/12", "from-emerald-500/8 to-teal-500/3 border-emerald-500/12", "from-rose-500/8 to-pink-500/3 border-rose-500/12", "from-indigo-500/8 to-blue-500/3 border-indigo-500/12"];

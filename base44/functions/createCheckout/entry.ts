@@ -19,28 +19,28 @@ Deno.serve(async (req) => {
       return Response.json({ error: "No items provided" }, { status: 400 });
     }
 
-    // Build origin from request header
+    // Build origin from request header (Deno req.url is not the real app URL)
     const origin = req.headers.get("Origin") || req.headers.get("Referer")?.replace(/\/[^/]*$/, "") || "https://app.base44.com";
 
-    const thankYouPath = "/thank-you";
-    const postFlowPath = type === "donation" ? "/donaciones" : "/sanctuary";
+    const thankYouPageUrl = `${origin}/thank-you`;
+    const postFlowUrl = type === "donation" ? `${origin}/donaciones` : `${origin}/sanctuary`;
 
     const body = {
       cart: {
         items: items.map(item => ({
-          name: item.name,
-          quantity: item.quantity || 1,
-          price: String(item.price),
+          name: String(item.name).slice(0, 255),
+          quantity: Math.max(1, item.quantity || 1),
+          price: String(parseFloat(item.price).toFixed(2)),
         })),
         customerInfo: {
           email: user.email,
-          firstName: user.full_name?.split(" ")[0] || "",
-          lastName: user.full_name?.split(" ").slice(1).join(" ") || "",
+          firstName: (user.full_name?.split(" ")[0] || "").slice(0, 100),
+          lastName: (user.full_name?.split(" ").slice(1).join(" ") || "").slice(0, 100),
         },
       },
       callbackUrls: {
-        thankYouPageUrl: `${origin}${thankYouPath}`,
-        postFlowUrl: `${origin}${postFlowPath}`,
+        thankYouPageUrl,
+        postFlowUrl,
       },
     };
 
@@ -60,9 +60,9 @@ Deno.serve(async (req) => {
     );
 
     if (!response.ok) {
-      const errorData = await response.text();
-      console.error("Wix API error:", response.status, errorData);
-      return Response.json({ error: "Payment service error", details: errorData }, { status: response.status });
+      const errorText = await response.text();
+      console.error("Wix API error:", response.status, errorText);
+      return Response.json({ error: "Payment service error", details: errorText }, { status: response.status });
     }
 
     const data = await response.json();
@@ -73,7 +73,7 @@ Deno.serve(async (req) => {
       sessionId: data.checkoutSession.id,
     });
   } catch (error) {
-    console.error("createCheckout error:", error.message);
+    console.error("createCheckout error:", error.message, error.stack);
     return Response.json({ error: error.message }, { status: 500 });
   }
 });

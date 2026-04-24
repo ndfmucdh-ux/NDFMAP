@@ -12,10 +12,7 @@ const navLinks = [
 {
   label: "INICIO",
   href: "/",
-  items: [
-  { label: "Página Principal", href: "/" },
-  { label: "Guía Virtual", href: "/virtual-tour" },
-  { label: "Equipo Ministerial", href: "/equipo-ministerial" }]
+  items: null
 },
 {
   label: "MENSAJES",
@@ -23,6 +20,7 @@ const navLinks = [
   items: [
   { label: "Blog de Predicaciones", href: "/blog-predicaciones" },
   { label: "Series de Predicaciones", href: "/series-predicaciones" },
+  { label: "Audio & Podcasts", href: "/audio-sermones" },
   { label: "Predicadores", href: "/predicadores" },
   { type: "pill", label: "Red Ap. FCD", href: "/red-fcd", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png", sub: [
     { label: "Hub Red FCD", href: "/red-fcd" },
@@ -39,14 +37,16 @@ const navLinks = [
   { label: "En Vivo", href: "/transmision" }]
 },
 {
-  label: "DISCIPULADO",
+  label: "CRECER",
   href: "/devocionales",
   items: [
   { label: "Devocionales", href: "/devocionales" },
+  { label: "Biblia Interactiva", href: "/biblia" },
   { label: "Planes de Lectura", href: "/planes-lectura" },
   { label: "Rutas de Aprendizaje", href: "/rutas" },
-  { label: "La Biblia Interactiva", href: "/biblia" },
   { label: "Clases de Discipulado", href: "/clases-discipulado" },
+  { label: "Retos Espirituales", href: "/retos" },
+  { label: "Mentoría", href: "/mentoria" },
   { label: "Universidad: Dimensiones", href: "/universidad" }]
 },
 {
@@ -59,14 +59,9 @@ const navLinks = [
   { label: "Hijos del Rey", href: "/hijos-del-rey" },
   { label: "Matrimonios de Influencia", href: "/matrimonios" },
   { label: "Casas de Vida", href: "/casas-de-vida" },
-  { label: "Mentoría", href: "/mentoria" },
   { label: "Voluntarios", href: "/voluntarios" },
-  { label: "Panel Voluntarios", href: "/panel-voluntarios" },
-  { label: "Mentoría Personal", href: "/ministerio-mentores" },
   { label: "Directorio de Talentos", href: "/directorio-talentos" },
-  { label: "Guardería UCDH", href: "/guarderia" },
-  { label: "Hub de Líderes", href: "/leaders-hub", leaderOnly: true },
-  { label: "Dashboard Líderes", href: "/leaders-dashboard", leaderOnly: true }]
+  { label: "Equipo Ministerial", href: "/equipo-ministerial" }]
 },
 {
   label: "COMUNIDAD",
@@ -74,42 +69,50 @@ const navLinks = [
   items: [
   { label: "Noticias", href: "/noticias" },
   { label: "Chat Comunitario", href: "/chat" },
-  { label: "Sistema de Oración", href: "/oracion" },
-  { label: "Canal de Oración", href: "/canal-oracion" },
+  { label: "Oración", href: "/oracion" },
   { label: "Círculos de Oración", href: "/circulos-oracion" },
   { label: "Testimonios", href: "/testimonios" },
   { label: "Muro de Fe", href: "/muro-de-fe" },
   { label: "Directorio", href: "/directorio" },
-  { label: "Notas Espirituales", href: "/notas" },
-  { label: "Biblioteca Multimedia", href: "/biblioteca" },
-  { label: "Encuestas", href: "/encuestas" },
-  { label: "Formularios", href: "/formularios" },
-  { label: "Control de Asistencia", href: "/asistencia" }]
+  { label: "Encuestas", href: "/encuestas" }]
 },
-{ label: "CALENDARIO", href: "/calendario", items: [
+{
+  label: "EVENTOS",
+  href: "/calendario",
+  items: [
   { label: "✦ Gather in Grace", href: "/gather" },
   { label: "Categorías de Eventos", href: "/categorias-eventos" },
-  { label: "Próximos Eventos", href: "/calendario" },
+  { label: "Calendario", href: "/calendario" },
   { label: "Celebración Semanal", href: "/service-planner", leaderOnly: true },
   { label: "A/V Team", href: "/av-team", leaderOnly: true },
-  { label: "Production Team", href: "/production-team", leaderOnly: true },
-  { label: "Floor Managers", href: "/floor-managers", leaderOnly: true },
-  { label: "Planificador (Admin)", href: "/admin/planificador", leaderOnly: true },
-  { label: "Centro de Comando (Admin)", href: "/admin/centro", leaderOnly: true },
-  { label: "Crecimiento (Admin)", href: "/admin/crecimiento", leaderOnly: true }
-]},
-{ label: "COMPARTIR", href: "/shared-data", items: null },
-{ label: "TAREAS", href: "/tareas", items: null },
-{ label: "PERSONAS", href: "/people-crm", items: null },
-{ label: "DAR", href: "/donaciones", items: null },
-{ label: "TIENDA", href: "/sanctuary", items: null },
-{ label: "NOVEDADES", href: "/changelog", items: null },
-{ label: "CAMPUS", href: "/campus", items: [
-  { label: "Hub Multi-Campus", href: "/campus" },
-  { label: "Red UCDH Multi-Site", href: "/multi-site-ucdh" },
-  { label: "Red FCD Multi-Site", href: "/multi-site-fcd" },
-  { label: "Reportes por Campus", href: "/admin/campus-reportes", leaderOnly: true }
-]}];
+  { label: "Producción", href: "/production-team", leaderOnly: true },
+  { label: "Floor Managers", href: "/floor-managers", leaderOnly: true }]
+},
+{
+  label: "DAR",
+  href: "/donaciones",
+  items: [
+  { label: "Sembrar", href: "/donaciones" },
+  { label: "Tienda UCDH", href: "/sanctuary" }]
+},
+{
+  label: "LÍDERES",
+  href: "/leaders-hub",
+  leaderOnly: true,
+  items: [
+  { label: "Hub de Líderes", href: "/leaders-hub", leaderOnly: true },
+  { label: "Dashboard", href: "/leaders-dashboard", leaderOnly: true },
+  { label: "Tareas", href: "/tareas", leaderOnly: true },
+  { label: "Personas CRM", href: "/people-crm", leaderOnly: true },
+  { label: "Chat Pastoral", href: "/chat-pastoral", leaderOnly: true },
+  { label: "Panel Voluntarios", href: "/panel-voluntarios", leaderOnly: true },
+  { label: "Guardería", href: "/guarderia", leaderOnly: true },
+  { label: "Compartidos", href: "/shared-data", leaderOnly: true },
+  { label: "Admin Centro", href: "/admin/centro", leaderOnly: true },
+  { label: "Reportes", href: "/admin/reportes", leaderOnly: true },
+  { label: "Campus", href: "/campus", leaderOnly: true }]
+},
+{ label: "NOVEDADES", href: "/changelog", items: null }];
 
 
 export default function Nav() {
@@ -200,7 +203,7 @@ export default function Nav() {
 
         {/* Desktop links */}
         <ul className="hidden lg:flex items-center gap-1 list-none">
-          {navLinks.map((link) =>
+          {navLinks.filter(link => !link.leaderOnly || ["master_admin","admin","pastor","lider","worship_leader","av_team","production","floor_manager"].includes(user?.role) || ["pastords@me.com","endofchaos77@gmail.com"].includes(user?.email)).map((link) =>
           <li
             key={link.label}
             className="relative"

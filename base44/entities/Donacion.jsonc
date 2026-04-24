@@ -3,22 +3,28 @@
   "type": "object",
   "properties": {
     "user_name": {
-      "type": "string"
+      "type": "string",
+      "title": "Nombre"
     },
     "user_email": {
-      "type": "string"
+      "type": "string",
+      "title": "Email"
     },
     "amount": {
-      "type": "number"
+      "type": "number",
+      "title": "Monto"
     },
     "date": {
-      "type": "string"
+      "type": "string",
+      "title": "Fecha"
     },
     "project_id": {
-      "type": "string"
+      "type": "string",
+      "title": "Proyecto ID"
     },
     "project_name": {
-      "type": "string"
+      "type": "string",
+      "title": "Nombre del Proyecto"
     },
     "status": {
       "type": "string",
@@ -26,13 +32,31 @@
         "completada",
         "pendiente"
       ],
-      "default": "completada"
+      "default": "completada",
+      "title": "Estado"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "online",
+        "cash",
+        "transfer",
+        "other"
+      ],
+      "default": "online",
+      "title": "M\u00e9todo de pago"
+    },
+    "reference": {
+      "type": "string",
+      "title": "Referencia de pago"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notas"
     }
   },
   "required": [
-    "user_name",
     "user_email",
-    "amount",
-    "date"
+    "amount"
   ]
 }

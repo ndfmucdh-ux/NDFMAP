@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Home, BookOpen, Users, User, LayoutGrid, X, Bell, Search, Globe } from "lucide-react";
+import { Home, BookOpen, Users, User, LayoutGrid, X, Bell, Search, Globe, Heart } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useAuth } from "@/lib/AuthContext";
@@ -9,10 +9,10 @@ import MorePanel from "./MorePanel";
 
 const TABS = [
   { label: "Inicio", path: "/", icon: Home, color: "text-amber-400", glow: "bg-amber-400/10" },
-  { label: "Biblia", path: "/biblia", icon: BookOpen, color: "text-sky-400", glow: "bg-sky-400/10" },
+  { label: "Crecer", path: "/devocionales", icon: BookOpen, color: "text-sky-400", glow: "bg-sky-400/10" },
   { label: "Comunidad", path: "/comunidad", icon: Users, color: "text-emerald-400", glow: "bg-emerald-400/10" },
-  { label: "Perfil", path: "/perfil", icon: User, color: "text-violet-400", glow: "bg-violet-400/10" },
-  { label: "Más", path: "__more__", icon: LayoutGrid, color: "text-rose-400", glow: "bg-rose-400/10" },
+  { label: "Dar", path: "/donaciones", icon: Heart, color: "text-rose-400", glow: "bg-rose-400/10" },
+  { label: "Más", path: "__more__", icon: LayoutGrid, color: "text-violet-400", glow: "bg-violet-400/10" },
 ];
 
 export default function MobileTabBar() {
