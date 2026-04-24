@@ -28,12 +28,13 @@ const SECTION_META = {
   leader_dashboard: { label: "Dashboard Líder",  editHref: "/leaders-dashboard" },
 };
 
-export default function HomeSectionWrapper({ id, children, onEditClick, onHide, onMoveUp, onMoveDown, isFirst, isLast }) {
+export default function HomeSectionWrapper({ id, children, onEditClick, onHide, onMoveUp, onMoveDown, isFirst, isLast, index = 0 }) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const isAdmin = user?.role === "admin";
   const [showMenu, setShowMenu] = useState(false);
-  const [visible, setVisible] = useState(isFirst); // first section renders immediately
+  // First 3 sections render immediately (above-fold); rest lazy-load
+  const [visible, setVisible] = useState(isFirst || index < 3);
   const ref = useRef(null);
 
   // Lazy-render: only mount children when section scrolls near viewport
@@ -43,7 +44,7 @@ export default function HomeSectionWrapper({ id, children, onEditClick, onHide, 
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.disconnect(); } },
-      { rootMargin: "200px" } // start loading 200px before visible
+      { rootMargin: "400px" } // pre-load 400px ahead for seamless scroll
     );
     observer.observe(el);
     return () => observer.disconnect();

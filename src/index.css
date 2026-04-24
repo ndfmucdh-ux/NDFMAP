@@ -162,13 +162,20 @@ body { top: 0 !important; }
   .sacred-brand-text,
   .splash-cross-spin,
   .splash-brand-text,
-  .splash-progress { animation: none !important; }
+  .splash-progress,
+  [style*="iconFloat"] { animation: none !important; }
   .sacred-strand { opacity: 0.3; }
 }
 
 /* University ticker animations */
 @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes tickerScrollReverse { from { transform: translateX(0); } to { transform: translateX(50%); } }
+
+/* Lightweight icon float — replaces 3 JS animation loops per icon */
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
 
 /* Scroll reveal */
 .fade-up {

@@ -167,6 +167,7 @@ export default function Home() {
             <HomeSectionWrapper
               key={id}
               id={id}
+              index={idx}
               isFirst={idx === 0}
               isLast={idx === sectionOrder.length - 1}
               onEditClick={() => setEditMode(true)}

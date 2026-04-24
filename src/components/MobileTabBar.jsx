@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Home, BookOpen, Heart, CalendarDays, User, X, Bell, Search, Globe } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { motion } from "framer-motion";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import SearchModal from "./SearchModal";
@@ -24,16 +23,17 @@ export default function MobileTabBar() {
   const [bubbleLeft, setBubbleLeft] = useState(0);
   const [bubbleReady, setBubbleReady] = useState(false);
 
+  // Notification polling: 120s interval — reduced from 50 to 30 records
   useEffect(() => {
     if (!user) return;
     const fetchNotifs = () => {
-      base44.entities.Notificacion.list("-date", 50).then(res => {
+      base44.entities.Notificacion.list("-date", 30).then(res => {
         const my = res.filter(n => !n.user_email || n.user_email === user.email);
         setUnreadCount(my.filter(n => !n.read).length);
       }).catch(() => {});
     };
     fetchNotifs();
-    const interval = setInterval(fetchNotifs, 120000); // 2 min — Nav already polls at 60s
+    const interval = setInterval(fetchNotifs, 120000);
     return () => clearInterval(interval);
   }, [user]);
 
@@ -149,21 +149,15 @@ export default function MobileTabBar() {
               className="flex flex-col items-center justify-center flex-1 pb-1 relative"
               style={{ WebkitTapHighlightColor: 'transparent' }}
               >
-              <motion.div
-                className="will-change-transform relative"
-                animate={{
-                  scale: active ? 1.15 : 1,
-                  y: active ? -3 : 0,
+              <div
+                className="relative"
+                style={{
+                  transform: active ? 'scale(1.15) translateY(-3px)' : 'scale(1) translateY(0)',
+                  transition: 'transform 0.25s cubic-bezier(0.25,0.1,0.25,1)',
                 }}
-                transition={{ type: "spring", stiffness: 400, damping: 22, mass: 0.8 }}
               >
                 {active && (
-                  <motion.div
-                    className={`absolute inset-[-4px] rounded-xl ${tab.glow}`}
-                    initial={{ opacity: 0, scale: 0.6 }}
-                    animate={{ opacity: [0.3, 0.6, 0.3], scale: 1 }}
-                    transition={{ opacity: { duration: 2, repeat: Infinity, ease: "easeInOut" }, scale: { duration: 0.3 } }}
-                  />
+                  <div className={`absolute inset-[-4px] rounded-xl ${tab.glow} opacity-40`} />
                 )}
                 <TabIcon
                   size={22}
@@ -171,14 +165,12 @@ export default function MobileTabBar() {
                   style={{ transition: 'color 0.15s' }}
                   className={active ? `${tab.color} relative z-10` : "text-[#636366]"}
                 />
-              </motion.div>
-              <motion.span
-                animate={{ opacity: active ? 1 : 0.7, y: active ? 0 : 1 }}
-                transition={{ duration: 0.2 }}
-                className={`text-[10px] font-sans mt-0.5 ${active ? `${tab.color} font-semibold` : 'text-[#636366] font-medium'}`}
+              </div>
+              <span
+                className={`text-[10px] font-sans mt-0.5 transition-opacity duration-200 ${active ? `${tab.color} font-semibold` : 'text-[#636366] font-medium opacity-70'}`}
               >
                 {tab.label}
-              </motion.span>
+              </span>
               </button>
             );
           })}

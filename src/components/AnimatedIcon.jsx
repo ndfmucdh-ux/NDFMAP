@@ -1,4 +1,9 @@
-import { motion } from "framer-motion";
+/**
+ * AnimatedIcon — lightweight version.
+ * Eliminated 3 concurrent framer-motion infinite JS loops per instance.
+ * Now uses a single CSS animation for the subtle float effect.
+ * This saves ~45 JS animation frames/sec on the Home page (15 tiles × 3 loops).
+ */
 
 const BRAND_GRADIENTS = {
   gold: "from-ndfm-gold/25 to-amber-600/10",
@@ -21,63 +26,21 @@ const BRAND_GRADIENTS = {
 };
 
 const ICON_COLORS = {
-  gold: "text-ndfm-gold",
-  amber: "text-amber-400",
-  warm: "text-orange-400",
-  rose: "text-rose-400",
-  purple: "text-purple-400",
-  teal: "text-teal-400",
-  sky: "text-sky-400",
-  indigo: "text-indigo-400",
-  emerald: "text-emerald-400",
-  cyan: "text-cyan-400",
-  fuchsia: "text-fuchsia-400",
-  orange: "text-orange-400",
-  lime: "text-lime-400",
-  violet: "text-violet-400",
-  blue: "text-blue-400",
-  red: "text-red-400",
-  pink: "text-pink-400",
-};
-
-const GLOW_COLORS = {
-  gold: "bg-ndfm-gold/10",
-  amber: "bg-amber-400/10",
-  warm: "bg-orange-400/10",
-  rose: "bg-rose-400/10",
-  purple: "bg-purple-400/10",
-  teal: "bg-teal-400/10",
-  sky: "bg-sky-400/10",
-  indigo: "bg-indigo-400/10",
-  emerald: "bg-emerald-400/10",
-  cyan: "bg-cyan-400/10",
-  fuchsia: "bg-fuchsia-400/10",
-  orange: "bg-orange-400/10",
-  lime: "bg-lime-400/10",
-  violet: "bg-violet-400/10",
-  blue: "bg-blue-400/10",
-  red: "bg-red-400/10",
-  pink: "bg-pink-400/10",
+  gold: "text-ndfm-gold", amber: "text-amber-400", warm: "text-orange-400",
+  rose: "text-rose-400", purple: "text-purple-400", teal: "text-teal-400",
+  sky: "text-sky-400", indigo: "text-indigo-400", emerald: "text-emerald-400",
+  cyan: "text-cyan-400", fuchsia: "text-fuchsia-400", orange: "text-orange-400",
+  lime: "text-lime-400", violet: "text-violet-400", blue: "text-blue-400",
+  red: "text-red-400", pink: "text-pink-400",
 };
 
 const BORDER_COLORS = {
-  gold: "border-ndfm-gold/15",
-  amber: "border-amber-400/15",
-  warm: "border-orange-400/15",
-  rose: "border-rose-400/15",
-  purple: "border-purple-400/15",
-  teal: "border-teal-400/15",
-  sky: "border-sky-400/15",
-  indigo: "border-indigo-400/15",
-  emerald: "border-emerald-400/15",
-  cyan: "border-cyan-400/15",
-  fuchsia: "border-fuchsia-400/15",
-  orange: "border-orange-400/15",
-  lime: "border-lime-400/15",
-  violet: "border-violet-400/15",
-  blue: "border-blue-400/15",
-  red: "border-red-400/15",
-  pink: "border-pink-400/15",
+  gold: "border-ndfm-gold/15", amber: "border-amber-400/15", warm: "border-orange-400/15",
+  rose: "border-rose-400/15", purple: "border-purple-400/15", teal: "border-teal-400/15",
+  sky: "border-sky-400/15", indigo: "border-indigo-400/15", emerald: "border-emerald-400/15",
+  cyan: "border-cyan-400/15", fuchsia: "border-fuchsia-400/15", orange: "border-orange-400/15",
+  lime: "border-lime-400/15", violet: "border-violet-400/15", blue: "border-blue-400/15",
+  red: "border-red-400/15", pink: "border-pink-400/15",
 };
 
 export default function AnimatedIcon({
@@ -93,30 +56,14 @@ export default function AnimatedIcon({
 }) {
   const gradientClass = BRAND_GRADIENTS[gradient] || gradient;
   const resolvedIconColor = iconClassName !== "text-ndfm-gold" ? iconClassName : (ICON_COLORS[gradient] || "text-ndfm-gold");
-  const glowClass = GLOW_COLORS[gradient] || "bg-ndfm-gold/10";
   const borderClass = BORDER_COLORS[gradient] || "border-ndfm-gold/15";
 
   return (
-    <motion.div
-      whileHover={animate ? { scale: 1.18 } : undefined}
-      animate={animate ? { y: [0, -4, 0] } : undefined}
-      transition={animate ? { y: { duration: 1.8, repeat: Infinity, ease: "easeInOut" }, scale: { duration: 0.2 } } : undefined}
+    <div
       className={`${containerSize} ${rounded} bg-gradient-to-br ${gradientClass} flex items-center justify-center shrink-0 relative ${border ? `border ${borderClass}` : ''} ${className}`}
+      style={animate ? { animation: 'iconFloat 3s ease-in-out infinite' } : undefined}
     >
-      {animate && (
-        <motion.div
-          className={`absolute inset-0 ${rounded} ${glowClass}`}
-          animate={{ opacity: [0, 0.6, 0], scale: [0.8, 1.1, 0.8] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-        />
-      )}
-      <motion.div
-        animate={animate ? { scale: [1, 1.18, 1], rotate: [0, -8, 8, 0] } : undefined}
-        transition={animate ? { duration: 2.5, repeat: Infinity, ease: "easeInOut" } : undefined}
-        className="relative z-10 flex items-center justify-center"
-      >
-        <Icon size={size} className={resolvedIconColor} strokeWidth={1.8} />
-      </motion.div>
-    </motion.div>
+      <Icon size={size} className={`relative z-10 ${resolvedIconColor}`} strokeWidth={1.8} />
+    </div>
   );
 }

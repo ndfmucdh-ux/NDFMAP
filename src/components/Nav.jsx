@@ -143,18 +143,18 @@ export default function Nav() {
     return false;
   };
 
+  // Notification polling: 120s interval (MobileTabBar also reads same data)
   useEffect(() => {
-    if (user) {
-      const fetchNotifs = () => {
-        base44.entities.Notificacion.list("-date", 50).then(res => {
-          const myNotifs = res.filter(n => !n.user_email || n.user_email === user.email);
-          setUnreadCount(myNotifs.filter(n => !n.read).length);
-        }).catch(e => console.error("Error fetching notifs:", e));
-      };
-      fetchNotifs();
-      const interval = setInterval(fetchNotifs, 60000);
-      return () => clearInterval(interval);
-    }
+    if (!user) return;
+    const fetchNotifs = () => {
+      base44.entities.Notificacion.list("-date", 30).then(res => {
+        const myNotifs = res.filter(n => !n.user_email || n.user_email === user.email);
+        setUnreadCount(myNotifs.filter(n => !n.read).length);
+      }).catch(() => {});
+    };
+    fetchNotifs();
+    const interval = setInterval(fetchNotifs, 120000);
+    return () => clearInterval(interval);
   }, [user]);
 
   useEffect(() => {

@@ -42,12 +42,12 @@ export default function SearchModal({ isOpen, onClose }) {
     const search = async () => {
       try {
         const [evts, nws, mins, sermonsData, resourcesData, devosData] = await Promise.all([
-          base44.entities.Evento.list("-date", 100).catch(() => []),
-          base44.entities.Noticia.list("-created_date", 100).catch(() => []),
-          base44.entities.Ministerio.list("-created_date", 50).catch(() => []),
-          base44.entities.Sermon.list("-created_date", 100).catch(() => []),
-          base44.entities.RecursoDescargable.list("-created_date", 100).catch(() => []),
-          base44.entities.Devocional.list("-created_date", 100).catch(() => [])
+          base44.entities.Evento.list("-date", 30).catch(() => []),
+          base44.entities.Noticia.list("-created_date", 30).catch(() => []),
+          base44.entities.Ministerio.list("-created_date", 30).catch(() => []),
+          base44.entities.Sermon.list("-created_date", 40).catch(() => []),
+          base44.entities.RecursoDescargable.list("-created_date", 30).catch(() => []),
+          base44.entities.Devocional.list("-created_date", 30).catch(() => [])
         ]);
         
         let bibleResults = [];
@@ -82,7 +82,7 @@ export default function SearchModal({ isOpen, onClose }) {
       setSearching(false);
     };
     
-    const t = setTimeout(search, 500);
+    const t = setTimeout(search, 350); // faster debounce — data is lighter now
     return () => clearTimeout(t);
   }, [query]);
 

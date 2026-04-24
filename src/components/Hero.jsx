@@ -16,7 +16,7 @@ export default function Hero() {
       <div className="lg:hidden relative flex flex-col items-center justify-center px-6" style={{ height: '48vh' }}>
         {/* Background — fixed size, no resize on scroll */}
         <div className="absolute inset-0 overflow-hidden">
-          <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" style={{ transform: 'translateZ(0)' }} />
+          <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" fetchpriority="high" decoding="async" style={{ transform: 'translateZ(0)' }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0908]/50 via-[#0F0D0B]/35 to-[#171411]" />
         </div>
         <SacredRibbons />
@@ -73,7 +73,7 @@ export default function Hero() {
       {/* === DESKTOP HERO — Full immersive === */}
       <div className="hidden lg:flex relative h-[85vh] min-h-[600px] items-center justify-center">
         <div className="absolute inset-0">
-          <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" />
+          <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" fetchpriority="high" decoding="async" />
           <div className="absolute inset-0 bg-gradient-to-b from-[rgba(15,13,11,0.5)] via-[rgba(15,13,11,0.25)] to-[rgba(15,13,11,0.9)]" />
         </div>
         <SacredRibbons />
