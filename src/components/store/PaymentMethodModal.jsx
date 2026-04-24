@@ -1,11 +1,8 @@
-import { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
-import { X, ExternalLink, CreditCard, Shield, ShoppingBag, Loader2, Wallet } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { X, ExternalLink, CreditCard, Shield, ShoppingBag } from "lucide-react";
 
 export default function PaymentMethodModal({ product, qty = 1, onClose, cartItems }) {
-  const [checkoutLoading, setCheckoutLoading] = useState(false);
-
   const total = cartItems
     ? cartItems.reduce((sum, i) => sum + (i.price * (i.qty || 1)), 0).toFixed(2)
     : (product.price * qty).toFixed(2);
@@ -13,23 +10,6 @@ export default function PaymentMethodModal({ product, qty = 1, onClose, cartItem
   const openLink = (url) => {
     window.open(url, "_blank", "noopener,noreferrer");
     onClose();
-  };
-
-  const handleSecureCheckout = async () => {
-    setCheckoutLoading(true);
-    try {
-      const items = cartItems
-        ? cartItems.map(i => ({ name: i.name, quantity: i.qty || 1, price: i.price }))
-        : [{ name: product.name, quantity: qty, price: product.price }];
-      const res = await base44.functions.invoke("createCheckout", { items, type: "store" });
-      if (res.data?.redirectUrl) {
-        window.location.href = res.data.redirectUrl;
-      }
-    } catch (e) {
-      console.error("Checkout error:", e);
-      alert("Error al procesar el pago. Intenta con otro método.");
-    }
-    setCheckoutLoading(false);
   };
 
   const TITHELY_URL = product?.tithely_url || "https://give.tithe.ly/?formId=cad441dc-fe65-4b80-a519-3404ff3a70ec";
@@ -80,23 +60,7 @@ export default function PaymentMethodModal({ product, qty = 1, onClose, cartItem
         <p className="font-sans text-white/40 text-[12px] text-center mb-5">Elige cómo deseas completar tu compra:</p>
 
         <div className="space-y-3">
-          {/* Base44 Payments — secure card checkout */}
-          <button
-            onClick={handleSecureCheckout}
-            disabled={checkoutLoading}
-            className="w-full flex items-center gap-4 bg-gradient-to-r from-ndfm-gold/15 to-amber-500/10 hover:from-ndfm-gold/25 hover:to-amber-500/15 border border-ndfm-gold/30 hover:border-ndfm-gold/60 rounded-2xl p-4 transition-all group"
-          >
-            <div className="w-12 h-12 rounded-xl bg-ndfm-gold/20 flex items-center justify-center shrink-0">
-              {checkoutLoading ? <Loader2 size={22} className="text-ndfm-gold animate-spin" /> : <Wallet size={22} className="text-ndfm-gold" />}
-            </div>
-            <div className="flex-1 text-left">
-              <span className="font-sans font-bold text-white text-[14px] group-hover:text-ndfm-gold transition-colors">Pago Seguro</span>
-              <p className="font-sans text-white/35 text-[11px]">Tarjeta de crédito/débito · Checkout seguro</p>
-            </div>
-            <Shield size={16} className="text-ndfm-gold/40 group-hover:text-ndfm-gold transition-colors shrink-0" />
-          </button>
-
-          {/* Tithe.ly — always visible */}
+          {/* Tithe.ly — primary */}
           <button
             onClick={() => openLink(TITHELY_URL)}
             className="w-full flex items-center gap-4 bg-[#1a1a2e] hover:bg-[#222240] border border-[#4a3fdb]/30 hover:border-[#4a3fdb]/60 rounded-2xl p-4 transition-all group"

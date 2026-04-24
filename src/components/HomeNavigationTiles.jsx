@@ -17,7 +17,7 @@ const SUB_IMAGES = {
   "/categorias-eventos?cat=meet_ministries": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400&q=60",
   "/categorias-eventos": "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=400&q=60",
   "/virtual-tour": "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=400&q=60",
-  "/equipo-ministerial": "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60",
+  "/equipo-ministerial": "https://images.unsplash.com/photo-1475137979732-b349acb6b7e3?w=400&q=60",
   "/directorio-talentos": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60",
   "/planes-lectura": "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=400&q=60",
   "/blog-predicaciones": "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60",
@@ -90,7 +90,7 @@ const TILES = [
     image: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=800&q=60",
     items: [
       { label: "Virtual Tour", href: "/virtual-tour" },
-      { label: "Equipo Apostólico", href: "/equipo-ministerial" },
+      { label: "Equipo Apostólico", href: "/equipo-ministerial", image: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
       { label: "Directorio de Talentos", href: "/directorio-talentos" },
     ],
   },

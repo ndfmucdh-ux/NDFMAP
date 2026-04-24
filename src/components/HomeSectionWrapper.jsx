@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Settings, ExternalLink, EyeOff, ChevronUp, ChevronDown, LayoutGrid, Pencil } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
@@ -21,6 +21,11 @@ const SECTION_META = {
   testimonials: { label: "Testimonios",         editHref: "/testimonios" },
   prayer:       { label: "Oración",             editHref: "/oracion" },
   canalOracion: { label: "Canal de Oración",    editHref: "/canal-oracion" },
+  battlepass:   { label: "Battle Pass",          editHref: null },
+  fusion_events:{ label: "Fusion Events",        editHref: null },
+  bible_quiz:   { label: "Quiz Bíblico",         editHref: null },
+  ai_insights:  { label: "Insights IA",          editHref: null },
+  leader_dashboard: { label: "Dashboard Líder",  editHref: "/leaders-dashboard" },
 };
 
 export default function HomeSectionWrapper({ id, children, onEditClick, onHide, onMoveUp, onMoveDown, isFirst, isLast }) {
@@ -28,8 +33,27 @@ export default function HomeSectionWrapper({ id, children, onEditClick, onHide, 
   const navigate = useNavigate();
   const isAdmin = user?.role === "admin";
   const [showMenu, setShowMenu] = useState(false);
+  const [visible, setVisible] = useState(isFirst); // first section renders immediately
+  const ref = useRef(null);
 
-  if (!isAdmin) return <>{children}</>;
+  // Lazy-render: only mount children when section scrolls near viewport
+  useEffect(() => {
+    if (visible) return;
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.disconnect(); } },
+      { rootMargin: "200px" } // start loading 200px before visible
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [visible]);
+
+  const placeholder = !visible ? (
+    <div ref={ref} className="min-h-[120px]" />
+  ) : null;
+
+  if (!isAdmin) return placeholder || <>{children}</>;
 
   const meta = SECTION_META[id] || { label: id, editHref: null };
 
@@ -113,7 +137,7 @@ export default function HomeSectionWrapper({ id, children, onEditClick, onHide, 
         </>
       )}
 
-      {children}
+      {!visible ? <div ref={ref} className="min-h-[120px]" /> : children}
     </div>
   );
 }

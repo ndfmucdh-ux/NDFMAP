@@ -37,9 +37,9 @@ export default function FloatingGiveButton() {
           href={TITHELY_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="relative flex items-center gap-2.5 bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-sans font-black text-[12px] tracking-[1px] uppercase px-5 py-3.5 rounded-full shadow-[0_8px_30px_rgba(225,29,72,0.4)] hover:shadow-[0_12px_40px_rgba(225,29,72,0.5)] hover:scale-105 active:scale-95 transition-all"
+          className="relative flex items-center gap-2.5 bg-gradient-to-r from-[#1a1714] via-[#2a2318] to-[#1a1714] hover:from-[#2a2318] hover:via-[#3a3028] hover:to-[#2a2318] text-ndfm-gold border border-ndfm-gold/40 font-sans font-black text-[12px] tracking-[1px] uppercase px-5 py-3.5 rounded-full shadow-[0_8px_30px_rgba(209,171,92,0.25)] hover:shadow-[0_12px_40px_rgba(209,171,92,0.35)] hover:scale-105 active:scale-95 transition-all"
         >
-          <Heart size={16} className="fill-white" />
+          <Heart size={16} className="fill-ndfm-gold text-ndfm-gold" />
           Sembrar
           {pulse && (
             <span className="absolute -top-1 -right-1 flex h-3 w-3">

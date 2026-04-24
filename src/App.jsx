@@ -127,7 +127,7 @@ function PageLoader() {
   );
 }
 
-/* Scroll to top on every route change — fixes pages showing at bottom */
+/* Scroll to top + fade-in on every route change */
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -137,6 +137,12 @@ function ScrollToTop() {
     window.scrollTo(0, 0);
   }, [pathname]);
   return null;
+}
+
+/* Auto fade wrapper — re-mounts on route change for a smooth transition */
+function PageFadeWrapper({ children }) {
+  const { pathname } = useLocation();
+  return <div key={pathname} className="animate-[fadeIn_0.2s_ease-out]">{children}</div>;
 }
 
 const AuthenticatedApp = () => {
@@ -183,6 +189,7 @@ const AuthenticatedApp = () => {
       <div className="w-full min-h-screen bg-ndfm-dark animate-[fadeIn_0.15s_ease-out]">
         <ScrollToTop />
         <Breadcrumbs />
+        <PageFadeWrapper>
         <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -289,6 +296,7 @@ const AuthenticatedApp = () => {
       <Route path="*" element={<PageNotFound />} />
         </Routes>
         </Suspense>
+        </PageFadeWrapper>
         <PersistentAudioBar />
         <FloatingGiveButton />
         <InstallPrompt />
