@@ -4,10 +4,11 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import { Users, Shield, RefreshCw } from "lucide-react";
+import { Users, Shield, RefreshCw, Database, Cloud, ArrowUpDown } from "lucide-react";
 import PeopleTable from "../components/people/PeopleTable";
 import PersonDetailPanel from "../components/people/PersonDetailPanel";
 import CrmStatsBar from "../components/people/CrmStatsBar";
+import BreezePeopleTab from "../components/people/BreezePeopleTab";
 
 export default function PeopleCRM() {
   const { user } = useAuth();
@@ -16,6 +17,9 @@ export default function PeopleCRM() {
   const [loading, setLoading] = useState(true);
   const [selectedPerson, setSelectedPerson] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [activeTab, setActiveTab] = useState("local");
+  const [syncing, setSyncing] = useState(false);
+  const [lastSync, setLastSync] = useState(null);
 
   const ADMIN_ROLES = ["super_admin", "master_admin", "admin", "pastor", "lider", "pastoral_care"];
 
@@ -31,9 +35,42 @@ export default function PeopleCRM() {
     setRefreshing(false);
   };
 
+  const loadSyncState = async () => {
+    try {
+      const states = await base44.entities.SyncState.filter({ sync_type: 'breeze_people' });
+      if (states[0]) setLastSync(states[0].last_sync);
+    } catch {}
+  };
+
+  const handleBreezeSync = async () => {
+    setSyncing(true);
+    try {
+      const res = await base44.functions.invoke("syncBreezePeople", {});
+      setLastSync(new Date().toISOString());
+      alert(`Sincronización completada: ${res.data?.updated || 0} actualizados, ${res.data?.total_breeze || 0} personas en Breeze`);
+      loadData();
+    } catch (e) {
+      alert("Error en la sincronización: " + e.message);
+    }
+    setSyncing(false);
+  };
+
+  const handleEventSync = async () => {
+    setSyncing(true);
+    try {
+      const res = await base44.functions.invoke("syncBreezeEvents", {});
+      alert(`Eventos sincronizados: ${res.data?.created || 0} creados, ${res.data?.updated || 0} actualizados`);
+    } catch (e) {
+      alert("Error sincronizando eventos: " + e.message);
+    }
+    setSyncing(false);
+  };
+
   useEffect(() => {
-    if (user && ADMIN_ROLES.includes(user.role)) loadData();
-    else setLoading(false);
+    if (user && ADMIN_ROLES.includes(user.role)) {
+      loadData();
+      loadSyncState();
+    } else setLoading(false);
   }, [user]);
 
   // Build email -> engagement map for table
@@ -71,19 +108,46 @@ export default function PeopleCRM() {
             </h1>
             <p className="font-sans text-[12px] text-white/40 mt-1">Vista completa del engagement de cada miembro</p>
           </div>
-          <button onClick={loadData} disabled={refreshing}
-            className="flex items-center gap-2 bg-white/5 border border-white/10 text-white/50 hover:text-ndfm-gold hover:border-ndfm-gold/30 font-sans text-[11px] font-bold px-4 py-2 rounded-full transition-all">
-            <RefreshCw size={13} className={refreshing ? "animate-spin" : ""} /> Actualizar
+          <div className="flex items-center gap-2">
+            <button onClick={handleBreezeSync} disabled={syncing}
+              className="flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 text-blue-400 hover:bg-blue-500/20 font-sans text-[11px] font-bold px-4 py-2 rounded-full transition-all">
+              <ArrowUpDown size={13} className={syncing ? "animate-spin" : ""} /> {syncing ? "Sincronizando..." : "Sync Breeze"}
+            </button>
+            <button onClick={handleEventSync} disabled={syncing}
+              className="flex items-center gap-2 bg-purple-500/10 border border-purple-500/20 text-purple-400 hover:bg-purple-500/20 font-sans text-[11px] font-bold px-4 py-2 rounded-full transition-all">
+              <Cloud size={13} /> Sync Eventos
+            </button>
+            <button onClick={loadData} disabled={refreshing}
+              className="flex items-center gap-2 bg-white/5 border border-white/10 text-white/50 hover:text-ndfm-gold hover:border-ndfm-gold/30 font-sans text-[11px] font-bold px-4 py-2 rounded-full transition-all">
+              <RefreshCw size={13} className={refreshing ? "animate-spin" : ""} /> Actualizar
+            </button>
+          </div>
+        </div>
+
+        {/* Tab Switcher */}
+        <div className="flex items-center gap-2 mb-4">
+          <button onClick={() => setActiveTab("local")}
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-sans text-[12px] font-bold border transition-all ${activeTab === "local" ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "text-white/50 border-white/15 hover:border-white/30"}`}>
+            <Database size={13} /> App ({members.length})
           </button>
+          <button onClick={() => setActiveTab("breeze")}
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-sans text-[12px] font-bold border transition-all ${activeTab === "breeze" ? "bg-blue-500 text-white border-blue-500" : "text-white/50 border-white/15 hover:border-white/30"}`}>
+            <Cloud size={13} /> Breeze ChMS
+          </button>
+          {lastSync && (
+            <span className="font-sans text-[10px] text-white/25 ml-2">Última sync: {new Date(lastSync).toLocaleString()}</span>
+          )}
         </div>
 
         {loading ? (
           <div className="flex justify-center py-20"><div className="w-8 h-8 border-4 border-white/20 border-t-ndfm-gold rounded-full animate-spin" /></div>
-        ) : (
+        ) : activeTab === "local" ? (
           <>
             <CrmStatsBar summary={engagementData?.summary} />
             <PeopleTable members={members} onSelectPerson={setSelectedPerson} engagementMap={engagementMap} />
           </>
+        ) : (
+          <BreezePeopleTab />
         )}
       </div>
 

@@ -42,6 +42,10 @@
     "campus_id": {
       "type": "string",
       "title": "Campus ID"
+    },
+    "breeze_event_id": {
+      "type": "string",
+      "title": "Breeze Instance ID"
     }
   },
   "required": [

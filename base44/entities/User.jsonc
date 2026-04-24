@@ -116,6 +116,14 @@
       "type": "boolean",
       "default": true,
       "title": "Preferencia: Recordatorios eventos"
+    },
+    "breeze_id": {
+      "type": "string",
+      "title": "Breeze ChMS Person ID"
+    },
+    "breeze_avatar": {
+      "type": "string",
+      "title": "Breeze Avatar URL"
     }
   },
   "required": []

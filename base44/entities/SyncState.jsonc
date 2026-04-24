@@ -2,8 +2,25 @@
   "name": "SyncState",
   "type": "object",
   "properties": {
+    "sync_type": {
+      "type": "string",
+      "title": "Tipo de sincronizaci\u00f3n"
+    },
     "sync_token": {
       "type": "string"
+    },
+    "last_sync": {
+      "type": "string",
+      "title": "\u00daltima sincronizaci\u00f3n (ISO)"
+    },
+    "last_count": {
+      "type": "number",
+      "title": "Cantidad \u00faltima sync",
+      "default": 0
+    },
+    "details": {
+      "type": "string",
+      "title": "Detalles JSON"
     }
   },
   "required": []

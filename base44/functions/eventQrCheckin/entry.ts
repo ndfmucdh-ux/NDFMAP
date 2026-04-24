@@ -1,5 +1,39 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
+const BREEZE_API_KEY = Deno.env.get("BREEZE_API_KEY");
+const RAW_SUBDOMAIN = Deno.env.get("BREEZE_SUBDOMAIN") || "";
+const BREEZE_SUBDOMAIN = RAW_SUBDOMAIN.replace(/^https?:\/\//, '').replace(/\.breezechms\.com.*$/, '').replace(/\/$/, '');
+
+async function syncAttendanceToBreeze(userEmail, userName, eventTitle) {
+  if (!BREEZE_API_KEY || !BREEZE_SUBDOMAIN) return;
+  try {
+    // Try to find person in Breeze by name
+    const base = `https://${BREEZE_SUBDOMAIN}.breezechms.com/api`;
+    const searchUrl = `${base}/people?details=0&limit=5&filter_json=${encodeURIComponent(JSON.stringify({ name: userName }))}`;
+    const searchRes = await fetch(searchUrl, { headers: { 'Content-Type': 'application/json', 'Api-Key': BREEZE_API_KEY } });
+    if (!searchRes.ok) return;
+    const people = await searchRes.json();
+    if (!people || people.length === 0) return;
+    const personId = people[0].id;
+
+    // Find today's event in Breeze
+    const today = new Date().toISOString().split('T')[0];
+    const evUrl = `${base}/events?start=${today}&end=${today}`;
+    const evRes = await fetch(evUrl, { headers: { 'Content-Type': 'application/json', 'Api-Key': BREEZE_API_KEY } });
+    if (!evRes.ok) return;
+    const events = await evRes.json();
+    const match = events.find(e => e.name && eventTitle && e.name.toLowerCase().includes(eventTitle.toLowerCase().slice(0, 10)));
+    if (!match) return;
+
+    // Record attendance in Breeze
+    const attUrl = `${base}/events/attendance/add?person_id=${personId}&instance_id=${match.id}&direction=in`;
+    await fetch(attUrl, { headers: { 'Content-Type': 'application/json', 'Api-Key': BREEZE_API_KEY } });
+    console.log(`[BreezeSync] Attendance synced for ${userName} → event ${match.name}`);
+  } catch (e) {
+    console.error(`[BreezeSync] Attendance sync error: ${e.message}`);
+  }
+}
+
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
@@ -65,6 +99,9 @@ Deno.serve(async (req) => {
       checkin_streak: newStreak,
       last_checkin_date: today
     });
+
+    // Sync attendance to Breeze in background (don't await to avoid slowing response)
+    syncAttendanceToBreeze(user.email, user.full_name || user.email, event_title || `Evento ${event_id}`);
 
     return Response.json({
       success: true,
