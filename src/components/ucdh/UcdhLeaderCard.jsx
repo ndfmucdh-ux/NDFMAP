@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Crown } from "lucide-react";
 import AnimatedIcon from "../AnimatedIcon";
 
-export default function UcdhLeaderCard({ name, title, image, bio, delay = 0, onNavigate, color = "gold" }) {
+export default function UcdhLeaderCard({ name, title, image, bio, delay = 0, onNavigate, color = "gold", imagePositionY }) {
   const [expanded, setExpanded] = useState(false);
   return (
     <motion.div
@@ -17,7 +17,8 @@ export default function UcdhLeaderCard({ name, title, image, bio, delay = 0, onN
       <div className="relative bg-ndfm-surface border border-white/8 group-hover:border-ndfm-gold/40 rounded-[2rem] overflow-hidden transition-all duration-500 shadow-xl group-hover:shadow-[0_20px_60px_rgba(209,171,92,0.15)]">
         {/* Photo */}
         <div className="relative h-[300px] sm:h-[360px] overflow-hidden">
-          <img src={image} alt={name} className="w-full h-full object-cover object-[center_15%] group-hover:scale-[1.04] transition-transform duration-[1200ms]" />
+          <img src={image} alt={name} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[1200ms]"
+            style={{ objectPosition: `center ${imagePositionY ?? 20}%` }} />
           <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-transparent to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-ndfm-gold/50 to-transparent" />
         </div>

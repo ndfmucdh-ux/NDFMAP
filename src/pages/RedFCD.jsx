@@ -31,6 +31,7 @@ const FCD_FOUNDERS = [
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/54f6c87b6_MomPhoto13.jpg",
     bio: "Apóstol Claribel Mojica es cofundadora y co-apóstol de Nación de Fe. Predica y ministra activamente, llevando la visión de establecer el Diseño del Padre, la Paternidad, el Reino y el Gobierno.",
     link: "/ap-claribel-mojica",
+    imagePositionY: 15,
   },
 ];
 

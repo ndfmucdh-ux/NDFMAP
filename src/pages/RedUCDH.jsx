@@ -35,7 +35,8 @@ const FOUNDERS = [
     title: "Cofundadora · Apóstol",
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/54f6c87b6_MomPhoto13.jpg",
     bio: "Apóstol Claribel Mojica es cofundadora y co-apóstol de Nación de Fe. Predica y ministra activamente en servicios, conferencias y eventos especiales, llevando la visión de establecer el Diseño del Padre, la Paternidad, el Reino y el Gobierno.",
-    link: "/apostoles",
+    link: "/ap-claribel-mojica",
+    imagePositionY: 15,
   },
 ];
 
@@ -53,6 +54,7 @@ const MICHIGAN_LEADERS = [
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f0c03e8d5_ApDamarisProfilephoto16.jpg",
     bio: "Apóstol Damaris Soria es cofundadora de la Red Apostólica UCDH y de la UCDH University – Campus Michigan. Reconocida como 'madre de la casa' por su amor, enseñanza y ejemplo vivo en la formación espiritual de familias y líderes.",
     link: "/ap-damaris-soria",
+    imagePositionY: 15,
   },
 ];
 

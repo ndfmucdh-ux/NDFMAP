@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Crown } from "lucide-react";
 import AnimatedIcon from "../AnimatedIcon";
 
-export default function ApostleProfileCard({ name, role, bio, image, delay = 0, color = "gold" }) {
+export default function ApostleProfileCard({ name, role, bio, image, delay = 0, color = "gold", imagePositionY }) {
   const [expanded, setExpanded] = useState(false);
   return (
     <motion.div
@@ -21,7 +21,8 @@ export default function ApostleProfileCard({ name, role, bio, image, delay = 0, 
           <img
             src={image}
             alt={name}
-            className="w-full h-full object-cover object-[center_25%] group-hover:scale-[1.03] transition-transform duration-[1200ms]"
+            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-[1200ms]"
+            style={{ objectPosition: `center ${imagePositionY ?? 30}%` }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-ndfm-surface/30 to-transparent" />
           {/* Gold accent line at bottom */}

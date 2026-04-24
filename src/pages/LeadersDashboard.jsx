@@ -130,7 +130,7 @@ export default function LeadersDashboard() {
       </section>
 
       {/* Quick Access Grid — All Leader Tools */}
-      <div className="px-6 lg:px-20 -mt-2 mb-6 relative z-10">
+      <div className="px-6 lg:px-20 mb-8 relative z-20">
         <div className="max-w-[1200px] mx-auto">
           <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 gap-2">
             {[
@@ -163,7 +163,7 @@ export default function LeadersDashboard() {
           <div className="max-w-[1200px] mx-auto space-y-8">
 
             {/* ═══ STAT CARDS ═══ */}
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 -mt-10 relative z-10">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 relative">
               <StatCard icon={Users} label="Miembros Activos" value={stats.totalMembers || 0} change={12} color="bg-ndfm-gold/15 text-ndfm-gold" delay={0} />
               <StatCard icon={Calendar} label="Eventos" value={stats.totalEvents || 0} change={8} color="bg-cyan-400/15 text-cyan-400" delay={0.05} />
               <StatCard icon={DollarSign} label="Donaciones" value={`$${(stats.totalDonations || 0).toLocaleString()}`} change={15} color="bg-emerald-400/15 text-emerald-400" delay={0.1} />
@@ -260,17 +260,24 @@ export default function LeadersDashboard() {
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 className="bg-ndfm-surface border border-white/8 rounded-2xl p-6"
               >
-                <h3 className="font-serif font-bold text-white text-[18px] mb-4">Alertas Pastorales Recientes</h3>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-serif font-bold text-white text-[18px]">Alertas Pastorales Recientes</h3>
+                  <button onClick={() => { navigate("/admin/pastoral"); window.scrollTo(0,0); }} className="font-sans text-[11px] font-bold text-ndfm-gold hover:text-ndfm-gold-light transition-colors flex items-center gap-1">
+                    Ver Todas <ChevronRight size={14} />
+                  </button>
+                </div>
                 <div className="space-y-3">
                   {recentAlerts.map(a => (
-                    <div key={a.id} className="flex items-center gap-4 bg-white/5 rounded-xl p-4 border border-white/5">
+                    <button key={a.id} onClick={() => { navigate("/admin/pastoral"); window.scrollTo(0,0); }}
+                      className="w-full flex items-center gap-4 bg-white/5 hover:bg-white/8 rounded-xl p-4 border border-white/5 hover:border-ndfm-gold/20 transition-all text-left cursor-pointer group">
                       <div className={`w-3 h-3 rounded-full shrink-0 ${a.severity === "urgent" ? "bg-red-500" : a.severity === "warning" ? "bg-amber-500" : "bg-emerald-500"}`} />
                       <div className="flex-1 min-w-0">
-                        <p className="font-sans text-white/70 text-[13px] font-bold truncate">{a.user_name || a.user_email}</p>
+                        <p className="font-sans text-white/70 text-[13px] font-bold truncate group-hover:text-white transition-colors">{a.user_name || a.user_email}</p>
                         <p className="font-sans text-white/40 text-[11px] truncate">{a.message}</p>
                       </div>
                       <span className={`shrink-0 font-sans text-[10px] font-bold px-2.5 py-1 rounded-full ${a.status === "pendiente" ? "bg-amber-500/20 text-amber-400" : "bg-emerald-500/20 text-emerald-400"}`}>{a.status}</span>
-                    </div>
+                      <ChevronRight size={14} className="text-white/20 group-hover:text-ndfm-gold shrink-0 transition-colors" />
+                    </button>
                   ))}
                 </div>
               </motion.div>
