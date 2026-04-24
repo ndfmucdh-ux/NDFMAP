@@ -67,9 +67,12 @@ Deno.serve(async (req) => {
     
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+    const sevenDaysAgoISO = sevenDaysAgo.toISOString();
     
-    const allAttendance = await base44.asServiceRole.entities.Asistencia.list("-created_date", 5000);
-    const recentAttendance = allAttendance.filter(a => new Date(a.created_date) >= sevenDaysAgo);
+    // Server-side date filter — only fetch last 7 days instead of all records
+    const recentAttendance = await base44.asServiceRole.entities.Asistencia.filter(
+      { created_date: { $gte: sevenDaysAgoISO } }, "-created_date", 5000
+    );
     
     const counts = {};
     let total = 0;
