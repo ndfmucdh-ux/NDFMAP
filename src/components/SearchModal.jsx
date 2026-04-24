@@ -1,13 +1,35 @@
 import { useState, useEffect } from "react";
-import { Search, X, Calendar, Newspaper, Users, Video, FileText, BookOpen, Bookmark } from "lucide-react";
+import { Search, X, Calendar, Newspaper, Users, Video, FileText, BookOpen, Bookmark, ArrowRight, Clock, TrendingUp, Heart, MessageCircle, Flame } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
+
+const QUICK_LINKS = [
+  { label: "Devocionales", href: "/devocionales", icon: Flame, color: "text-orange-400" },
+  { label: "Calendario", href: "/calendario", icon: Calendar, color: "text-cyan-400" },
+  { label: "Oración", href: "/oracion", icon: Heart, color: "text-rose-400" },
+  { label: "Chat", href: "/chat", icon: MessageCircle, color: "text-emerald-400" },
+  { label: "Biblia", href: "/biblia", icon: BookOpen, color: "text-sky-400" },
+  { label: "En Vivo", href: "/transmision", icon: Video, color: "text-red-400" },
+];
 
 export default function SearchModal({ isOpen, onClose }) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState({ events: [], news: [], ministries: [], sermons: [], resources: [], devotionals: [], bible: [] });
   const [searching, setSearching] = useState(false);
   const navigate = useNavigate();
+
+  // Cmd+K / Ctrl+K global shortcut
+  useEffect(() => {
+    const handler = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        if (isOpen) onClose();
+        // Parent component handles opening via its own state
+      }
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     if (!query || query.length < 2) {
@@ -86,6 +108,30 @@ export default function SearchModal({ isOpen, onClose }) {
           <button onClick={onClose} className="text-white/40 hover:text-white flex-shrink-0"><X size={20} /></button>
         </div>
         
+        {/* Quick links when no query */}
+        {(!query || query.length < 2) && (
+          <div className="p-5 space-y-4">
+            <div>
+              <h3 className="font-sans text-[9px] font-bold text-white/30 tracking-[2px] uppercase mb-3">ACCESO RÁPIDO</h3>
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                {QUICK_LINKS.map(link => {
+                  const Icon = link.icon;
+                  return (
+                    <button key={link.href} onClick={() => { onClose(); navigate(link.href); window.scrollTo(0,0); }}
+                      className="flex flex-col items-center gap-1.5 py-3 px-2 rounded-xl bg-white/[0.03] border border-white/5 hover:border-ndfm-gold/20 hover:bg-white/[0.06] transition-all">
+                      <Icon size={18} className={link.color} />
+                      <span className="font-sans text-[10px] text-white/60 font-semibold">{link.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <p className="font-sans text-[10px] text-white/20 text-center">
+              Tip: Usa <kbd className="bg-white/10 px-1.5 py-0.5 rounded text-white/40">⌘K</kbd> para abrir la búsqueda
+            </p>
+          </div>
+        )}
+
         {query && query.length >= 2 && (
           <div className="p-6 max-h-[65vh] overflow-y-auto space-y-6 custom-scrollbar">
             

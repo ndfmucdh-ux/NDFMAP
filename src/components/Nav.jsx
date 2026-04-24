@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Menu, X, Search, Bell, User, Globe } from "lucide-react";
 import SearchModal from "./SearchModal";
 import { useAuth } from "@/lib/AuthContext";
@@ -113,6 +113,7 @@ const navLinks = [
 
 export default function Nav() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { user } = useAuth();
   const { currentCampus } = useTenant();
   const campusLabel = currentCampus?.name ? `UCDH ${currentCampus.name}` : "UCDH";
@@ -121,6 +122,26 @@ export default function Nav() {
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
+
+  // Cmd+K / Ctrl+K global keyboard shortcut for search
+  useEffect(() => {
+    const handler = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        setSearchOpen(prev => !prev);
+      }
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, []);
+
+  // Check if a nav link is active (current page or child page)
+  const isLinkActive = (link) => {
+    if (link.href === "/" && location.pathname === "/") return true;
+    if (link.href !== "/" && location.pathname.startsWith(link.href)) return true;
+    if (link.items) return link.items.some(item => item.href && location.pathname === item.href);
+    return false;
+  };
 
   useEffect(() => {
     if (user) {
@@ -208,15 +229,19 @@ export default function Nav() {
             
               <button
               onClick={() => link.items ? setActiveDropdown(activeDropdown === link.label ? null : link.label) : scrollTo(link.href)}
-              className="font-sans text-[12px] font-medium text-white/80 px-3 py-2 hover:text-ndfm-gold transition-colors duration-200 relative group">
+              className={`font-sans text-[12px] font-medium px-3 py-2 transition-colors duration-200 relative group ${
+                isLinkActive(link) ? "text-ndfm-gold" : "text-white/80 hover:text-ndfm-gold"
+              }`}>
               
                 {link.label}
-                <span className="absolute bottom-1 left-3 w-0 h-px bg-ndfm-gold group-hover:w-[calc(100%-24px)] transition-all duration-300" />
+                <span className={`absolute bottom-1 left-3 h-px bg-ndfm-gold transition-all duration-300 ${
+                  isLinkActive(link) ? "w-[calc(100%-24px)]" : "w-0 group-hover:w-[calc(100%-24px)]"
+                }`} />
               </button>
 
               {link.items && activeDropdown === link.label &&
-            <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-72 z-50">
-              <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl shadow-2xl py-3">
+            <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-72 z-50 animate-[fadeIn_0.15s_ease-out]">
+              <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl shadow-2xl py-3 backdrop-blur-xl">
                   {link.items.filter(item => !item.leaderOnly || LEADER_ROLES.includes(user?.role) || SUPER_EMAILS.includes(user?.email)).map((item) =>
               item.type === "section" ? (
                 <div key={item.label} className="px-4 pt-3 pb-1 first:pt-1">
@@ -242,9 +267,13 @@ export default function Nav() {
               <button
                 key={item.label}
                 onClick={() => scrollTo(item.href)}
-                className="w-full text-left px-4 py-2.5 font-sans text-[13px] text-white/70 hover:text-ndfm-gold hover:bg-[rgba(209,171,92,0.08)] transition-all duration-150 flex items-center gap-2">
+                className={`w-full text-left px-4 py-2.5 font-sans text-[13px] transition-all duration-150 flex items-center gap-2 ${
+                  location.pathname === item.href
+                    ? "text-ndfm-gold bg-ndfm-gold/8 font-bold"
+                    : "text-white/70 hover:text-ndfm-gold hover:bg-[rgba(209,171,92,0.08)]"
+                }`}>
                 
-                      <span className="w-1 h-1 rounded-full bg-ndfm-gold/40" />
+                      <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === item.href ? "bg-ndfm-gold" : "bg-ndfm-gold/30"}`} />
                       {item.label}
                     </button>
               ))}
@@ -310,9 +339,10 @@ export default function Nav() {
           </button>
           <button 
             onClick={() => setSearchOpen(true)}
-            className="p-2 text-white/70 hover:text-ndfm-gold transition-colors hidden lg:block"
+            className="p-2 text-white/70 hover:text-ndfm-gold transition-colors hidden lg:flex items-center gap-1.5"
           >
             <Search size={18} />
+            <kbd className="font-sans text-[9px] text-white/20 bg-white/5 border border-white/10 px-1.5 py-0.5 rounded">⌘K</kbd>
           </button>
           {/* Theme toggle removed - uses device system theme */}
           {user ? (

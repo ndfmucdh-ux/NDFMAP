@@ -13,6 +13,8 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ChatWidget from './components/ChatWidget';
 import FloatingGiveButton from './components/FloatingGiveButton';
 import FirstTimeSplash from './components/effects/FirstTimeSplash';
+import Breadcrumbs from './components/Breadcrumbs';
+import InstallPrompt from './components/InstallPrompt';
 
 // ═══ Lazy-loaded pages — only downloaded when the route is visited ═══
 const Home = lazy(() => import('./pages/Home'));
@@ -180,6 +182,7 @@ const AuthenticatedApp = () => {
       <AudioPlayerProvider>
       <div className="w-full min-h-screen bg-ndfm-dark animate-[fadeIn_0.15s_ease-out]">
         <ScrollToTop />
+        <Breadcrumbs />
         <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -288,6 +291,7 @@ const AuthenticatedApp = () => {
         </Suspense>
         <PersistentAudioBar />
         <FloatingGiveButton />
+        <InstallPrompt />
       </div>
       </AudioPlayerProvider>
       </TenantProvider>
