@@ -68,7 +68,7 @@ Deno.serve(async (req) => {
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
     
-    const allAttendance = await base44.asServiceRole.entities.Asistencia.list();
+    const allAttendance = await base44.asServiceRole.entities.Asistencia.list("-created_date", 5000);
     const recentAttendance = allAttendance.filter(a => new Date(a.created_date) >= sevenDaysAgo);
     
     const counts = {};
@@ -102,7 +102,7 @@ Deno.serve(async (req) => {
       footerNote: "Reporte automatizado enviado semanalmente al equipo pastoral."
     });
 
-    const users = await base44.asServiceRole.entities.User.list();
+    const users = await base44.asServiceRole.entities.User.list("-created_date", 5000);
     const admins = users.filter(u => ['admin','super_admin','master_admin'].includes(u.role));
     
     for (const admin of admins) {

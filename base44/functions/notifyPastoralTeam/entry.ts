@@ -62,7 +62,7 @@ Deno.serve(async (req) => {
     const { data: peticion } = body;
     if (!peticion) return Response.json({ success: true });
 
-    const users = await base44.asServiceRole.entities.User.list();
+    const users = await base44.asServiceRole.entities.User.list("-created_date", 5000);
     const admins = users.filter(u => ['admin','super_admin','master_admin','pastor'].includes(u.role));
 
     const nombre = peticion.anonimo ? 'Anónimo' : (peticion.nombre || 'Sin nombre');

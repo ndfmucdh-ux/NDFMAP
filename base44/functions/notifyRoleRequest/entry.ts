@@ -13,8 +13,8 @@ Deno.serve(async (req) => {
       const roleRequest = await base44.asServiceRole.entities.RoleRequest.create(requestData);
 
       // Notify all admins via Notificacion entity
-      const allUsers = await base44.asServiceRole.entities.User.list();
-      const admins = allUsers.filter(u => u.role === 'admin');
+      const allUsers = await base44.asServiceRole.entities.User.list("-created_date", 5000);
+      const admins = allUsers.filter(u => ['admin', 'master_admin', 'super_admin'].includes(u.role));
 
       const ROLE_LABELS = {
         admin: 'Administrador Completo',
@@ -39,8 +39,8 @@ Deno.serve(async (req) => {
     }
 
     if (action === 'review') {
-      // Only admins can review
-      if (user.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
+      // Only admin roles can review
+      if (!['admin', 'master_admin', 'super_admin'].includes(user.role)) return Response.json({ error: 'Forbidden' }, { status: 403 });
 
       const { status } = requestData;
       const roleReq = await base44.asServiceRole.entities.RoleRequest.update(requestId, {
@@ -51,8 +51,8 @@ Deno.serve(async (req) => {
 
       // If approved, update the user's role
       if (status === 'approved') {
-        const allUsers = await base44.asServiceRole.entities.User.list();
-        const targetUser = allUsers.find(u => u.email === roleReq.user_email);
+        const targetUsers = await base44.asServiceRole.entities.User.filter({ email: roleReq.user_email });
+        const targetUser = targetUsers[0];
         if (targetUser) {
           await base44.asServiceRole.entities.User.update(targetUser.id, { role: roleReq.requested_role });
         }

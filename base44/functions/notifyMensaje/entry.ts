@@ -66,7 +66,7 @@ Deno.serve(async (req) => {
 
     const sermonUrl = `${APP_URL}/blog-predicaciones?sermon=${sermon.id}`;
 
-    const allUsers = await base44.asServiceRole.entities.User.list();
+    const allUsers = await base44.asServiceRole.entities.User.list("-created_date", 5000);
     
     const notificationPromises = allUsers.map(u => 
       base44.asServiceRole.entities.Notificacion.create({

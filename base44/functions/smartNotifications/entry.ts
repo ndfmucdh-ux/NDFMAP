@@ -3,9 +3,13 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const user = await base44.auth.me();
-    if (user?.role !== 'admin') {
-      return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+    // Security: Allow admin roles + scheduled automation (no user context)
+    const isAuth = await base44.auth.isAuthenticated();
+    if (isAuth) {
+      const user = await base44.auth.me();
+      if (!['admin', 'master_admin', 'super_admin'].includes(user?.role)) {
+        return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+      }
     }
 
     const today = new Date();
