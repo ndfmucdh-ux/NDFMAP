@@ -91,6 +91,22 @@ const HANDLERS = {
   'account.log': (p) => breezeRequest('/account/list_log', { action: p.action, start: p.start, end: p.end, user_id: p.user_id, details: p.details, limit: p.limit }),
 };
 
+// Actions that mutate or destroy Breeze data — restricted to leader roles
+const DESTRUCTIVE_ACTIONS = new Set([
+  'people.update', 'people.delete', 'people.add',
+  'tags.delete', 'tags.add', 'tags.assign', 'tags.unassign',
+  'tags.addFolder', 'tags.deleteFolder',
+  'events.add', 'events.delete',
+  'attendance.add', 'attendance.delete',
+  'volunteers.add', 'volunteers.remove', 'volunteers.update',
+  'volunteers.addRole', 'volunteers.removeRole',
+  'forms.removeEntry',
+  'families.create', 'families.destroy', 'families.add', 'families.remove',
+]);
+
+const LEADER_ROLES = ['master_admin', 'super_admin', 'admin', 'pastor', 'lider'];
+const SUPER_EMAILS = ['pastords@me.com', 'endofchaos77@gmail.com'];
+
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
@@ -106,7 +122,16 @@ Deno.serve(async (req) => {
       return Response.json({ error: `Unknown action: ${action}. Available: ${Object.keys(HANDLERS).join(', ')}` }, { status: 400 });
     }
 
-    console.log(`[BreezeAPI] User: ${user.email}, Action: ${action}`);
+    // Security: Destructive operations require leader role
+    if (DESTRUCTIVE_ACTIONS.has(action)) {
+      const isLeader = LEADER_ROLES.includes(user.role) || SUPER_EMAILS.includes(user.email);
+      if (!isLeader) {
+        console.warn(`[BreezeAPI] BLOCKED: ${user.email} (role: ${user.role}) attempted destructive action: ${action}`);
+        return Response.json({ error: 'Forbidden: Leader access required for this operation' }, { status: 403 });
+      }
+    }
+
+    console.log(`[BreezeAPI] User: ${user.email} (${user.role}), Action: ${action}`);
     const result = await HANDLERS[action](params);
     return Response.json({ success: true, data: result });
   } catch (error) {

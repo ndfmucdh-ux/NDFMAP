@@ -31,9 +31,9 @@ export default function CampusMasterView({ campuses, onSelectCampus, onCampusDel
 
   useEffect(() => {
     const loadStats = async () => {
-      const users = await base44.entities.User.list();
-      const casas = await base44.entities.CasaDeVida.list();
-      const vols = await base44.entities.TurnoVoluntario.list("-created_date", 500);
+      const users = await base44.entities.User.list("-created_date", 5000);
+      const casas = await base44.entities.CasaDeVida.list("-created_date", 5000);
+      const vols = await base44.entities.TurnoVoluntario.list("-created_date", 5000);
       
       const byC = {};
       campuses.forEach(c => {
@@ -135,7 +135,10 @@ export default function CampusMasterView({ campuses, onSelectCampus, onCampusDel
                 <input value={editForm.state} onChange={e => setEditForm({...editForm, state: e.target.value})} placeholder="Estado" className="w-full px-4 py-3 font-sans text-[13px] bg-black/30 border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none" />
               </div>
               <input value={editForm.pastor_name} onChange={e => setEditForm({...editForm, pastor_name: e.target.value})} placeholder="Nombre del Pastor" className="w-full px-4 py-3 font-sans text-[13px] bg-black/30 border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none" />
-              <input value={editForm.code} onChange={e => setEditForm({...editForm, code: e.target.value.toUpperCase()})} placeholder="Código de Campus" className="w-full px-4 py-3 font-sans text-[13px] bg-black/30 border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none tracking-widest" />
+              <div className="relative">
+                <input value={editForm.code} onChange={e => setEditForm({...editForm, code: e.target.value.toUpperCase()})} placeholder="Código de Campus" className="w-full px-4 py-3 font-sans text-[13px] bg-black/30 border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none tracking-widest" type="password" autoComplete="off" />
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 font-sans text-[9px] text-white/25">Oculto</span>
+              </div>
               <select value={editForm.status} onChange={e => setEditForm({...editForm, status: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-ndfm-surface border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none">
                 <option value="active">Activo</option>
                 <option value="pending">Pendiente</option>

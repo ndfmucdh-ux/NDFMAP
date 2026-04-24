@@ -10,14 +10,15 @@ export default function CampusDashboard({ campus, onBack, isMasterAdmin }) {
 
   useEffect(() => {
     const load = async () => {
+      // Server-side filtering by campus_id — only fetch data for this campus
       const [u, c, e] = await Promise.all([
-        base44.entities.User.list(),
-        base44.entities.CasaDeVida.list(),
-        base44.entities.Evento.list("-date", 50),
+        base44.entities.User.filter({ campus_id: campus.id }, "-created_date", 5000),
+        base44.entities.CasaDeVida.filter({ campus_id: campus.id }, "-created_date", 500),
+        base44.entities.Evento.filter({ campus_id: campus.id }, "-date", 50),
       ]);
-      setUsers(u.filter(x => x.campus_id === campus.id));
-      setCasas(c.filter(x => x.campus_id === campus.id));
-      setEvents(e.filter(x => x.campus_id === campus.id));
+      setUsers(u);
+      setCasas(c);
+      setEvents(e);
       setLoading(false);
     };
     load();
