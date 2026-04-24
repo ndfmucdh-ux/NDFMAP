@@ -29,6 +29,13 @@ Deno.serve(async (req) => {
     const breezePeople = await breezeGet('/people', { details: 1, limit: 500 });
     let pUpdated = 0;
 
+    // Pre-fetch all app users to avoid N+1 queries
+    const allUsers = await base44.asServiceRole.entities.User.list('-created_date', 5000);
+    const usersByEmail = {};
+    for (const u of allUsers) {
+      if (u.email) usersByEmail[u.email.toLowerCase()] = u;
+    }
+
     for (const person of breezePeople) {
       let email = '';
       let phone = '';
@@ -43,20 +50,17 @@ Deno.serve(async (req) => {
         }
       }
 
-      // Try to find and update matching user
       if (email) {
-        try {
-          const users = await base44.asServiceRole.entities.User.filter({ email });
-          if (users.length > 0) {
-            const updates = { breeze_id: person.id };
-            if (phone && !users[0].phone) updates.phone = phone;
-            if (person.path && !person.path.includes('generic')) {
-              updates.breeze_avatar = `https://${SUBDOMAIN}.breezechms.com/${person.path}`;
-            }
-            await base44.asServiceRole.entities.User.update(users[0].id, updates);
-            pUpdated++;
+        const existing = usersByEmail[email.toLowerCase()];
+        if (existing) {
+          const updates = { breeze_id: person.id };
+          if (phone && !existing.phone) updates.phone = phone;
+          if (person.path && !person.path.includes('generic')) {
+            updates.breeze_avatar = `https://${SUBDOMAIN}.breezechms.com/${person.path}`;
           }
-        } catch {}
+          await base44.asServiceRole.entities.User.update(existing.id, updates);
+          pUpdated++;
+        }
       }
     }
 

@@ -39,16 +39,20 @@ Deno.serve(async (req) => {
     const lastSyncDate = syncState?.last_sync || '2000-01-01';
     let created = 0, updated = 0, skipped = 0;
 
+    // Pre-fetch all app users to avoid N+1 queries (one query vs 500+)
+    const allUsers = await base44.asServiceRole.entities.User.list('-created_date', 5000);
+    const usersByEmail = {};
+    const usersByBreezeId = {};
+    for (const u of allUsers) {
+      if (u.email) usersByEmail[u.email.toLowerCase()] = u;
+      if (u.breeze_id) usersByBreezeId[u.breeze_id] = u;
+    }
+
     for (const person of breezePeople) {
-      const firstName = person.force_first_name || person.first_name || '';
-      const lastName = person.last_name || '';
-      const fullName = `${firstName} ${lastName}`.trim();
-      
       // Extract email from details if available
       let email = '';
       let phone = '';
       if (person.details) {
-        // Breeze details come as field groups
         for (const section of Object.values(person.details)) {
           if (Array.isArray(section)) {
             for (const field of section) {
@@ -59,21 +63,10 @@ Deno.serve(async (req) => {
         }
       }
 
-      // Try to find existing user by breeze_id or email
-      let existingUsers = [];
-      try {
-        existingUsers = await base44.asServiceRole.entities.User.filter({ breeze_id: person.id });
-      } catch { /* no results */ }
+      // Match by breeze_id first, then by email — O(1) lookups
+      const existing = usersByBreezeId[person.id] || (email ? usersByEmail[email.toLowerCase()] : null);
 
-      if (existingUsers.length === 0 && email) {
-        try {
-          existingUsers = await base44.asServiceRole.entities.User.filter({ email: email });
-        } catch { /* no results */ }
-      }
-
-      if (existingUsers.length > 0) {
-        // Update existing user with Breeze data
-        const existing = existingUsers[0];
+      if (existing) {
         const updateData = { breeze_id: person.id };
         if (phone && !existing.phone) updateData.phone = phone;
         if (person.path && !person.path.includes('generic')) {
@@ -82,7 +75,7 @@ Deno.serve(async (req) => {
         await base44.asServiceRole.entities.User.update(existing.id, updateData);
         updated++;
       } else {
-        skipped++; // Can't create User entities directly — they need to sign up
+        skipped++;
       }
     }
 

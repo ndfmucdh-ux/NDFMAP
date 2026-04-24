@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Play, ChevronRight, Clock, Sparkles } from "lucide-react";
-import { motion } from "framer-motion";
 import UcdhWatermark from "./UcdhWatermark";
 import AnimatedIcon from "./AnimatedIcon";
 
@@ -34,13 +33,7 @@ export default function SermonsTile() {
 
   return (
     <section className="py-3 lg:py-8 px-4 lg:px-20 max-w-[1200px] mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="bg-gradient-to-br from-ndfm-deeper to-ndfm-surface border border-ndfm-gold/15 rounded-2xl lg:rounded-[2rem] p-4 md:p-8 shadow-[0_8px_32px_rgba(209,171,92,0.08)] overflow-hidden relative group/tile"
-      >
+      <div className="bg-gradient-to-br from-ndfm-deeper to-ndfm-surface border border-ndfm-gold/15 rounded-2xl lg:rounded-[2rem] p-4 md:p-8 shadow-[0_8px_32px_rgba(209,171,92,0.08)] overflow-hidden relative group/tile fade-up visible">
         {/* Animated glow orbs */}
         <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-ndfm-gold/8 rounded-full blur-3xl pointer-events-none group-hover/tile:bg-ndfm-gold/15 transition-colors duration-700" />
         <div className="absolute -top-8 -right-8 w-32 h-32 bg-amber-500/5 rounded-full blur-2xl pointer-events-none" />
@@ -62,37 +55,28 @@ export default function SermonsTile() {
               <h3 className="font-serif font-bold text-white text-[18px] leading-tight">Predicaciones Recientes</h3>
             </div>
           </div>
-          <motion.button
+          <button
             onClick={go}
-            whileTap={{ scale: 0.95 }}
-            className="font-sans text-[11px] font-bold text-ndfm-gold hover:text-ndfm-gold-light flex items-center gap-1 bg-ndfm-gold/10 px-3 py-1.5 rounded-full border border-ndfm-gold/20 hover:border-ndfm-gold/40 transition-all"
+            className="font-sans text-[11px] font-bold text-ndfm-gold hover:text-ndfm-gold-light flex items-center gap-1 bg-ndfm-gold/10 px-3 py-1.5 rounded-full border border-ndfm-gold/20 hover:border-ndfm-gold/40 active:scale-95 transition-all"
           >
             Ver todos <ChevronRight size={14} />
-          </motion.button>
+          </button>
         </div>
 
         <div className="grid grid-cols-2 gap-3 relative z-10">
           {sermons.map((s, i) => (
-            <motion.div
+            <div
               key={s.id}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-              whileHover={{ y: -3, transition: { duration: 0.2 } }}
               onClick={go}
-              className="bg-black/30 border border-white/8 hover:border-ndfm-gold/30 rounded-xl overflow-hidden cursor-pointer transition-all group hover:shadow-[0_8px_24px_rgba(209,171,92,0.12)]"
+              className="bg-black/30 border border-white/8 hover:border-ndfm-gold/30 rounded-xl overflow-hidden cursor-pointer hover:-translate-y-1 transition-all duration-200 group hover:shadow-[0_8px_24px_rgba(209,171,92,0.12)]"
             >
               <div className="relative h-[70px] md:h-[100px]">
-                <img src={getThumb(s, i)} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                <img src={getThumb(s, i)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <motion.div
-                    whileHover={{ scale: 1.1 }}
-                    className="w-8 h-8 rounded-full bg-gradient-to-br from-ndfm-gold to-amber-500 flex items-center justify-center shadow-gold"
-                  >
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-ndfm-gold to-amber-500 flex items-center justify-center shadow-gold">
                     <Play size={12} className="text-ndfm-dark ml-0.5" />
-                  </motion.div>
+                  </div>
                 </div>
                 {s.duration && (
                   <span className="absolute bottom-1.5 right-1.5 bg-black/70 text-white/70 font-sans text-[8px] font-bold px-1.5 py-0.5 rounded flex items-center gap-0.5">
@@ -104,10 +88,10 @@ export default function SermonsTile() {
                   <h4 className="font-serif font-bold text-white text-[12px] leading-tight line-clamp-2 group-hover:text-ndfm-gold-light transition-colors duration-300">{s.title}</h4>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

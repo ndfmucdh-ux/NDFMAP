@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Calendar, ChevronRight, Clock, MapPin } from "lucide-react";
 import UcdhWatermark from "./UcdhWatermark";
-import { parseISO, compareAsc } from "date-fns";
+import { parseISO } from "date-fns";
 
 const ES_MONTHS = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
 
@@ -104,7 +104,7 @@ export default function EventsTile() {
                 <div className="relative h-[90px] md:h-[110px]">
                   <img
                     src={ev.image_url || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80"}
-                    alt="" className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500" loading="lazy"
+                    alt="" className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500" loading="lazy" decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                   <div className="absolute top-2 left-2 bg-gradient-to-br from-ndfm-gold to-amber-500 backdrop-blur-sm rounded-lg px-2 py-1 text-center min-w-[34px] shadow-gold">

@@ -9,7 +9,7 @@ Deno.serve(async (req) => {
     }
 
     const [users, attendance, donations, existingAlerts] = await Promise.all([
-      base44.asServiceRole.entities.User.list(),
+      base44.asServiceRole.entities.User.list('-created_date', 5000),
       base44.asServiceRole.entities.Asistencia.list("-created_date", 2000),
       base44.asServiceRole.entities.Donacion.list("-date", 1000),
       base44.asServiceRole.entities.PastoralAlert.filter({ status: "pendiente" }, "-created_date", 500),
@@ -23,11 +23,26 @@ Deno.serve(async (req) => {
     const existingEmails = new Set(existingAlerts.map(a => `${a.user_email}:${a.type}`));
     const newAlerts = [];
 
+    // Build indexed lookups to avoid O(N×M) nested loops
+    const attendanceByEmail = {};
+    for (const a of attendance) {
+      if (!a.user_email) continue;
+      if (!attendanceByEmail[a.user_email]) attendanceByEmail[a.user_email] = [];
+      attendanceByEmail[a.user_email].push(a);
+    }
+    const donationsByEmail = {};
+    for (const d of donations) {
+      if (!d.user_email) continue;
+      if (!donationsByEmail[d.user_email]) donationsByEmail[d.user_email] = [];
+      donationsByEmail[d.user_email].push(d);
+    }
+
     for (const u of users) {
       const email = u.email;
+      if (!email) continue;
 
       // Check for inactivity (no attendance in 90 days)
-      const userAttendance = attendance.filter(a => a.user_email === email);
+      const userAttendance = attendanceByEmail[email] || [];
       const recentAttendance = userAttendance.filter(a => a.created_date && new Date(a.created_date) > ninetyDaysAgo);
 
       if (userAttendance.length > 0 && recentAttendance.length === 0 && !existingEmails.has(`${email}:inactividad`)) {
@@ -41,7 +56,7 @@ Deno.serve(async (req) => {
         });
       }
 
-      // New believer follow-up (registered in last 30 days, no mentorship)
+      // New believer follow-up (registered in last 30 days)
       if (u.created_date && new Date(u.created_date) > thirtyDaysAgo && !existingEmails.has(`${email}:bienvenida`)) {
         newAlerts.push({
           user_email: email,
@@ -53,7 +68,7 @@ Deno.serve(async (req) => {
       }
 
       // Significant giving drop (had donations before but none in 60 days)
-      const userDonations = donations.filter(d => d.user_email === email);
+      const userDonations = donationsByEmail[email] || [];
       const oldDonations = userDonations.filter(d => d.date && new Date(d.date) < sixtyDaysAgo);
       const recentDonations = userDonations.filter(d => d.date && new Date(d.date) > sixtyDaysAgo);
 
