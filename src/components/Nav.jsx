@@ -135,7 +135,7 @@ export default function Nav() {
         }).catch(e => console.error("Error fetching notifs:", e));
       };
       fetchNotifs();
-      const interval = setInterval(fetchNotifs, 10000);
+      const interval = setInterval(fetchNotifs, 60000);
       return () => clearInterval(interval);
     }
   }, [user]);

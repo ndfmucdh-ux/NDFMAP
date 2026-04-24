@@ -23,6 +23,7 @@ export default function SinglePreacherPage({
   subtitle,
   speakerMatchNames,
   accentColor = "ndfm-gold",
+  imagePositionY,
   children,
 }) {
   const { user } = useAuth();
@@ -47,7 +48,7 @@ export default function SinglePreacherPage({
   const heroTitle = heroData?.title || name;
   const heroSub = heroData?.subtitle || subtitle || 'Fundadores de Nación de Fe Internacional — Red Apostólica "El Diseño de Hijos del Padre"';
   const heroPosX = heroData?.image_position_x ?? 50;
-  const heroPosY = heroData?.image_position_y ?? 30;
+  const heroPosY = heroData?.image_position_y ?? imagePositionY ?? 30;
   const heroScale = heroData?.image_scale ?? 100;
 
   const [formData, setFormData] = useState({

@@ -28,7 +28,7 @@ export default function FloatingGiveButton() {
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0, opacity: 0 }}
-        className="fixed bottom-24 right-4 lg:bottom-8 lg:right-8 z-[55] flex flex-col items-end gap-2"
+        className="fixed bottom-24 left-4 lg:bottom-8 lg:left-8 z-[55] flex flex-col items-start gap-2"
       >
         <button onClick={() => setDismissed(true)} className="w-6 h-6 bg-black/60 rounded-full flex items-center justify-center text-white/40 hover:text-white transition-colors">
           <X size={12} />

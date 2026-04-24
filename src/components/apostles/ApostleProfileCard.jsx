@@ -21,7 +21,7 @@ export default function ApostleProfileCard({ name, role, bio, image, delay = 0, 
           <img
             src={image}
             alt={name}
-            className="w-full h-full object-cover object-[center_15%] group-hover:scale-[1.03] transition-transform duration-[1200ms]"
+            className="w-full h-full object-cover object-[center_25%] group-hover:scale-[1.03] transition-transform duration-[1200ms]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-ndfm-surface/30 to-transparent" />
           {/* Gold accent line at bottom */}

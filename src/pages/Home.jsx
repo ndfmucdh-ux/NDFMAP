@@ -96,20 +96,17 @@ export default function Home() {
   const [editMode, setEditMode] = useState(false);
   const [sectionOrder, setSectionOrder] = useState(DEFAULT_ORDER);
 
-  // First-time user redirect to Virtual Tour
+  // First-time user redirect to Virtual Tour (user already comes from AuthContext — no extra .me() call)
   useEffect(() => {
     if (user) {
-      base44.auth.me().then(me => {
-        // Only redirect if user hasn't completed tour AND hasn't dismissed it via localStorage
-        const tourDismissed = localStorage.getItem(`tour_done_${user.email}`);
-        if (!me.tour_completed && !tourDismissed) {
-          navigate("/virtual-tour", { replace: true });
-          return;
-        }
-        if (me.home_sections && Array.isArray(me.home_sections)) {
-          setSectionOrder(me.home_sections);
-        }
-      }).catch(() => {});
+      const tourDismissed = localStorage.getItem(`tour_done_${user.email}`);
+      if (!user.tour_completed && !tourDismissed) {
+        navigate("/virtual-tour", { replace: true });
+        return;
+      }
+      if (user.home_sections && Array.isArray(user.home_sections)) {
+        setSectionOrder(user.home_sections);
+      }
     }
   }, [user]);
 

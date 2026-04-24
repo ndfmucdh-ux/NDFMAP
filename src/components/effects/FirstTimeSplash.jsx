@@ -5,12 +5,18 @@ const LOGO_URL = "https://media.base44.com/images/public/69d3233a0a95b78e1102b25
 const AUTO_DISMISS_MS = 3200;
 
 export default function FirstTimeSplash() {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(() => {
+    // Only show once per browser session
+    if (sessionStorage.getItem("ndfm_splash_shown")) return false;
+    return true;
+  });
 
   useEffect(() => {
+    if (!visible) return;
+    sessionStorage.setItem("ndfm_splash_shown", "1");
     const t = setTimeout(() => setVisible(false), AUTO_DISMISS_MS);
     return () => clearTimeout(t);
-  }, []);
+  }, [visible]);
 
   const dismiss = useCallback(() => setVisible(false), []);
 
