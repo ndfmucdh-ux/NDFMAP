@@ -109,6 +109,7 @@ const MultiSiteUCDH = lazy(() => import('./pages/MultiSiteUCDH'));
 const MultiSiteFCD = lazy(() => import('./pages/MultiSiteFCD'));
 const BulkRegenerate = lazy(() => import('./pages/BulkRegenerate'));
 const RedFCD = lazy(() => import('./pages/RedFCD'));
+const DirectorioFCD = lazy(() => import('./pages/DirectorioFCD'));
 const SanctuaryCollective = lazy(() => import('./pages/SanctuaryCollective'));
 const AdminTienda = lazy(() => import('./pages/AdminTienda'));
 const SermonesUCDH = lazy(() => import('./pages/SermonesUCDH'));
@@ -285,6 +286,7 @@ const AuthenticatedApp = () => {
       <Route path="/multi-site-fcd" element={<MultiSiteFCD />} />
       <Route path="/admin/bulk-regenerate" element={<BulkRegenerate />} />
       <Route path="/red-fcd" element={<RedFCD />} />
+      <Route path="/directorio-fcd" element={<DirectorioFCD />} />
       <Route path="/sanctuary" element={<SanctuaryCollective />} />
       <Route path="/admin/tienda" element={<AdminTienda />} />
       <Route path="/sermones-ucdh" element={<SermonesUCDH />} />

@@ -42,6 +42,7 @@ const MEMBER_CATEGORIES = [
     icon: Church,
     items: [
       { label: "Red Ap. FCD", icon: Church, href: "/red-fcd" },
+      { label: "Directorio FCD", icon: Users, href: "/directorio-fcd" },
       { label: "Mensajes FCD", icon: Mic, href: "/sermones-fcd" },
       { label: "Multi-Site FCD", icon: Map, href: "/multi-site-fcd" },
       { label: "Red Ap. UCDH", icon: Church, href: "/red-ucdh" },

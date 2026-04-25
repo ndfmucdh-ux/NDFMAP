@@ -67,6 +67,7 @@ const navLinks = [
   { label: "Predicadores", href: "/predicadores" },
   { type: "pill", label: "Red Ap. FCD", href: "/red-fcd", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png", sub: [
     { label: "Hub Red FCD", href: "/red-fcd" },
+    { label: "Directorio FCD", href: "/directorio-fcd" },
     { label: "Mensajes FCD", href: "/sermones-fcd" },
     { label: "Multi-Site FCD", href: "/multi-site-fcd" },
   ]},
