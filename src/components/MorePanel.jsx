@@ -209,7 +209,8 @@ export default function MorePanel({ onClose, onOpenSearch }) {
               { label: "📖 Biblia", href: "/biblia" },
               { label: "🔥 Retos", href: "/retos" },
               { label: "🙏 Oración", href: "/oracion" },
-              { label: "🎯 Rutas de Fe", href: "/rutas" },
+              { label: "⛪ Red FCD", href: "/red-fcd" },
+              { label: "🏠 Red UCDH", href: "/red-ucdh" },
             ].map((q) => (
               <button
                 key={q.href}

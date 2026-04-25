@@ -68,10 +68,10 @@ export default function SermonsTile() {
             <div
               key={s.id}
               onClick={go}
-              className="bg-black/30 border border-white/8 hover:border-ndfm-gold/30 rounded-xl overflow-hidden cursor-pointer hover:-translate-y-1 transition-all duration-200 group hover:shadow-[0_8px_24px_rgba(209,171,92,0.12)]"
+              className="bg-black/30 border border-white/8 hover:border-ndfm-gold/30 rounded-xl overflow-hidden cursor-pointer transition-[border-color] duration-200 group"
             >
               <div className="relative h-[70px] md:h-[100px]">
-                <img src={getThumb(s, i)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <img src={getThumb(s, i)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" style={{ backgroundColor: '#171411' }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                   <div className="w-8 h-8 rounded-full bg-gradient-to-br from-ndfm-gold to-amber-500 flex items-center justify-center shadow-gold">

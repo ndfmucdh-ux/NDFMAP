@@ -39,10 +39,10 @@ export default function DevotionalTile() {
 
   return (
     <section className="py-3 lg:py-8 px-4 lg:px-20 max-w-[1200px] mx-auto">
-      <div className="relative border border-white/[0.05] rounded-2xl lg:rounded-[2.5rem] overflow-hidden shadow-[0_12px_48px_rgba(0,0,0,0.12),0_4px_20px_rgba(209,171,92,0.04)] group hover:border-ndfm-gold/20 hover:shadow-[0_16px_64px_rgba(0,0,0,0.16),0_8px_32px_rgba(209,171,92,0.08)] transition-all duration-500 fade-up visible">
+      <div className="relative border border-white/[0.05] rounded-2xl lg:rounded-[2.5rem] overflow-hidden shadow-[0_12px_48px_rgba(0,0,0,0.12),0_4px_20px_rgba(209,171,92,0.04)] group hover:border-ndfm-gold/20 transition-[border-color,box-shadow] duration-500 hover:shadow-[0_16px_64px_rgba(0,0,0,0.16),0_8px_32px_rgba(209,171,92,0.08)] fade-up visible">
         {/* Full background image */}
         <div className="absolute inset-0">
-          <img src={bgImage} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <img src={bgImage} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" style={{ backgroundColor: '#171411' }} />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/92 via-[#0A0806]/78 to-[#0A0806]/50" />
         </div>
         {/* Top gold accent line */}

@@ -15,7 +15,7 @@ import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function Noticias() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = ['admin', 'super_admin', 'master_admin'].includes(user?.role);
   const [noticias, setNoticias] = useState([]);
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({ title: "", category: "General", excerpt: "", content: "", date: "", image_url: "" });
@@ -105,7 +105,7 @@ export default function Noticias() {
             
             {/* Featured Article */}
             {featured && (
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl overflow-hidden group hover:border-ndfm-gold/50 hover:shadow-2xl transition-all cursor-pointer grid lg:grid-cols-2 items-center">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl overflow-hidden group hover:border-ndfm-gold/50 transition-[border-color,box-shadow] duration-300 hover:shadow-2xl cursor-pointer grid lg:grid-cols-2 items-center">
                 {isAdmin && (
                   <div className="absolute top-4 right-4 z-20 flex gap-2">
                     <button onClick={(e) => handleEdit(e, featured)} className="p-2.5 bg-white/80 rounded-full text-black hover:bg-white transition-colors shadow-lg"><Edit size={14}/></button>
@@ -114,7 +114,7 @@ export default function Noticias() {
                 )}
                 <div className="relative h-[300px] lg:h-full w-full overflow-hidden">
                   {featured.image_url ? (
-                    <img src={featured.image_url} alt={featured.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                    <img src={featured.image_url} alt={featured.title} loading="lazy" decoding="async" className="w-full h-full object-cover" style={{ backgroundColor: '#171411' }} />
                   ) : (
                     <div className="w-full h-full bg-[#1A1714] flex items-center justify-center"><ImageIcon size={48} className="text-white/10" /></div>
                   )}
@@ -141,16 +141,16 @@ export default function Noticias() {
             {rest.length > 0 && (
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {rest.map((n, i) => (
-                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }} key={n.id} className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl overflow-hidden group hover:border-[rgba(209,171,92,0.4)] transition-all duration-300 cursor-pointer shadow-lg flex flex-col">
+                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }} key={n.id} className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl overflow-hidden group hover:border-[rgba(209,171,92,0.4)] transition-[border-color] duration-300 cursor-pointer shadow-lg flex flex-col">
                     {isAdmin && (
-                      <div className="absolute top-3 right-3 z-10 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="absolute top-3 right-3 z-10 flex gap-2 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                         <button onClick={(e) => handleEdit(e, n)} className="p-2 bg-white/90 rounded-full text-black hover:bg-white shadow"><Edit size={12}/></button>
                         <button onClick={(e) => handleDelete(e, n.id)} className="p-2 bg-red-500/90 rounded-full text-white hover:bg-red-500 shadow"><Trash2 size={12}/></button>
                       </div>
                     )}
                     <div className="relative h-[220px] overflow-hidden shrink-0">
                       {n.image_url ? (
-                        <img src={n.image_url} alt={n.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                        <img src={n.image_url} alt={n.title} loading="lazy" decoding="async" className="w-full h-full object-cover" style={{ backgroundColor: '#171411' }} />
                       ) : (
                         <div className="w-full h-full bg-[#1A1714] flex items-center justify-center"><ImageIcon size={32} className="text-white/10" /></div>
                       )}

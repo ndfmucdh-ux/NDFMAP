@@ -405,9 +405,9 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
     }
   }
 
-  /* Optimize images for performance */
+  /* Image rendering: removed content-visibility:auto which caused blank-on-scroll flicker */
   img {
-    content-visibility: auto;
+    will-change: auto;
   }
 
   /* Smooth scrolling fix: prevent overscroll bounce causing lag with tab bar */

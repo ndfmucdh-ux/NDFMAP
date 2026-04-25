@@ -32,7 +32,7 @@ export default function SermonExpandableCard({ s, idx, isAdmin, onUpdated, compa
 
   return (
     <div className="space-y-3">
-      <div className="bg-ndfm-surface border border-white/8 rounded-2xl overflow-hidden hover:border-ndfm-gold/40 transition-all duration-300">
+      <div className="bg-ndfm-surface border border-white/8 rounded-2xl overflow-hidden hover:border-ndfm-gold/40 transition-[border-color] duration-300">
         {/* Collapsed header — always visible */}
         <button
           onClick={() => setExpanded(!expanded)}
@@ -42,7 +42,9 @@ export default function SermonExpandableCard({ s, idx, isAdmin, onUpdated, compa
             <img
               src={getThumb(s, idx)}
               alt={s.title}
-              className="w-full h-full object-cover transition-transform duration-500"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover"
               style={expanded ? {} : undefined}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />

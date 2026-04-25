@@ -36,7 +36,7 @@ const FOUNDERS = [
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/54f6c87b6_MomPhoto13.jpg",
     bio: "Apóstol Claribel Mojica es cofundadora y co-apóstol de Nación de Fe. Predica y ministra activamente en servicios, conferencias y eventos especiales, llevando la visión de establecer el Diseño del Padre, la Paternidad, el Reino y el Gobierno.",
     link: "/ap-claribel-mojica",
-    imagePositionY: 15,
+    imagePositionY: 10,
   },
 ];
 
@@ -54,7 +54,7 @@ const MICHIGAN_LEADERS = [
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f0c03e8d5_ApDamarisProfilephoto16.jpg",
     bio: "Apóstol Damaris Soria es cofundadora de la Red Apostólica UCDH y de la UCDH University – Campus Michigan. Reconocida como 'madre de la casa' por su amor, enseñanza y ejemplo vivo en la formación espiritual de familias y líderes.",
     link: "/ap-damaris-soria",
-    imagePositionY: 15,
+    imagePositionY: 10,
   },
 ];
 
@@ -86,7 +86,7 @@ export default function RedUCDH() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
           <img src={heroImage} alt="" className="w-full h-full object-cover"
-            style={{ objectPosition: `${heroData?.image_position_x ?? 50}% ${heroData?.image_position_y ?? 35}%`, transform: (heroData?.image_scale ?? 100) !== 100 ? `scale(${heroData.image_scale / 100})` : undefined, transformOrigin: `${heroData?.image_position_x ?? 50}% ${heroData?.image_position_y ?? 35}%` }} />
+            style={{ objectPosition: `${heroData?.image_position_x ?? 50}% ${heroData?.image_position_y ?? 35}%`, transform: (heroData?.image_scale ?? 100) !== 100 ? `scale(${heroData.image_scale / 100})` : undefined, transformOrigin: `${heroData?.image_position_x ?? 50}% ${heroData?.image_position_y ?? 35}%`, backgroundColor: '#171411' }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/80 via-[#0A0806]/50 to-ndfm-dark" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(209,171,92,0.06),transparent_70%)]" />
           {/* Logo removed — non-transparent image */}
@@ -157,7 +157,7 @@ export default function RedUCDH() {
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {FOUNDERS.map((f, i) => (
-              <UcdhLeaderCard key={f.name} {...f} color={i === 0 ? "purple" : "rose"} delay={i * 0.15} onNavigate={() => { navigate(f.link); window.scrollTo(0, 0); }} />
+              <UcdhLeaderCard key={f.name} {...f} color={i === 0 ? "purple" : "rose"} delay={i * 0.15} onNavigate={() => { navigate(f.link); window.scrollTo(0, 0); }} isAdmin={isAdmin} cardId={`ucdh-leader-${f.name.replace(/\s+/g, '-').toLowerCase()}`} />
             ))}
           </div>
         </div>
@@ -174,7 +174,7 @@ export default function RedUCDH() {
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {MICHIGAN_LEADERS.map((f, i) => (
-              <UcdhLeaderCard key={f.name} {...f} color={i === 0 ? "sky" : "teal"} delay={i * 0.15} onNavigate={() => { navigate(f.link); window.scrollTo(0, 0); }} />
+              <UcdhLeaderCard key={f.name} {...f} color={i === 0 ? "sky" : "teal"} delay={i * 0.15} onNavigate={() => { navigate(f.link); window.scrollTo(0, 0); }} isAdmin={isAdmin} cardId={`ucdh-mi-leader-${f.name.replace(/\s+/g, '-').toLowerCase()}`} />
             ))}
           </div>
         </div>

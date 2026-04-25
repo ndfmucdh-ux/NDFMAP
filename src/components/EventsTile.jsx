@@ -99,12 +99,12 @@ export default function EventsTile() {
               <div
                 key={i}
                 onClick={go}
-                className="w-[220px] md:w-[280px] shrink-0 bg-white/[0.025] backdrop-blur-sm border border-white/[0.05] rounded-[1.25rem] overflow-hidden cursor-pointer hover:border-ndfm-gold/20 hover:shadow-[0_12px_48px_rgba(0,0,0,0.14),0_4px_16px_rgba(209,171,92,0.05)] transition-all duration-600 group/card"
+                className="w-[220px] md:w-[280px] shrink-0 bg-white/[0.025] border border-white/[0.05] rounded-[1.25rem] overflow-hidden cursor-pointer hover:border-ndfm-gold/20 transition-[border-color] duration-300 group/card"
               >
                 <div className="relative h-[90px] md:h-[110px]">
                   <img
                     src={ev.image_url || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80"}
-                    alt="" className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500" loading="lazy" decoding="async"
+                    alt="" className="w-full h-full object-cover" loading="lazy" decoding="async" style={{ backgroundColor: '#171411' }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                   <div className="absolute top-2 left-2 bg-gradient-to-br from-ndfm-gold to-amber-500 backdrop-blur-sm rounded-lg px-2 py-1 text-center min-w-[34px] shadow-gold">

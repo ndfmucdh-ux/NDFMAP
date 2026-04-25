@@ -31,7 +31,7 @@ const FCD_FOUNDERS = [
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/54f6c87b6_MomPhoto13.jpg",
     bio: "Apóstol Claribel Mojica es cofundadora y co-apóstol de Nación de Fe. Predica y ministra activamente, llevando la visión de establecer el Diseño del Padre, la Paternidad, el Reino y el Gobierno.",
     link: "/ap-claribel-mojica",
-    imagePositionY: 15,
+    imagePositionY: 10,
   },
 ];
 
@@ -62,7 +62,7 @@ export default function RedFCD() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
           <img src={heroImage} alt="" className="w-full h-full object-cover"
-            style={{ objectPosition: `${heroData?.image_position_x ?? 50}% ${heroData?.image_position_y ?? 25}%`, transform: (heroData?.image_scale ?? 100) !== 100 ? `scale(${heroData.image_scale / 100})` : undefined, transformOrigin: `${heroData?.image_position_x ?? 50}% ${heroData?.image_position_y ?? 25}%` }} />
+            style={{ objectPosition: `${heroData?.image_position_x ?? 50}% ${heroData?.image_position_y ?? 25}%`, transform: (heroData?.image_scale ?? 100) !== 100 ? `scale(${heroData.image_scale / 100})` : undefined, transformOrigin: `${heroData?.image_position_x ?? 50}% ${heroData?.image_position_y ?? 25}%`, backgroundColor: '#171411' }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/70 via-[#0A0806]/40 to-ndfm-dark" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(124,58,237,0.08),transparent_70%)]" />
         </div>
@@ -124,7 +124,7 @@ export default function RedFCD() {
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {FCD_FOUNDERS.map((f, i) => (
-              <UcdhLeaderCard key={f.name} {...f} color={i === 0 ? "purple" : "rose"} delay={i * 0.15} onNavigate={() => { navigate(f.link); window.scrollTo(0, 0); }} />
+              <UcdhLeaderCard key={f.name} {...f} color={i === 0 ? "purple" : "rose"} delay={i * 0.15} onNavigate={() => { navigate(f.link); window.scrollTo(0, 0); }} isAdmin={isAdmin} cardId={`fcd-leader-${f.name.replace(/\s+/g, '-').toLowerCase()}`} />
             ))}
           </div>
         </div>
