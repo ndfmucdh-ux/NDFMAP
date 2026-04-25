@@ -85,7 +85,8 @@ export default function RedUCDH() {
       {/* ═══ HERO ═══ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroImage} alt="" className="w-full h-full object-cover object-top sm:object-[center_35%]" />
+          <img src={heroImage} alt="" className="w-full h-full object-cover"
+            style={{ objectPosition: `${heroData?.image_position_x ?? 50}% ${heroData?.image_position_y ?? 35}%`, transform: (heroData?.image_scale ?? 100) !== 100 ? `scale(${heroData.image_scale / 100})` : undefined, transformOrigin: `${heroData?.image_position_x ?? 50}% ${heroData?.image_position_y ?? 35}%` }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/80 via-[#0A0806]/50 to-ndfm-dark" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(209,171,92,0.06),transparent_70%)]" />
           {/* Logo removed — non-transparent image */}

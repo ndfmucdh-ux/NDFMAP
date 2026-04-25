@@ -14,12 +14,6 @@ export default function PageHero({ pageId, icon, tag, title, subtitle, image, mo
       <Nav />
       <MobileHeader title={mobileTitle || title} />
       <div className="relative overflow-hidden">
-        {/* Background — CSS scale-in, no JS animation */}
-        <div className="absolute inset-0 animate-[heroScaleIn_1.5s_ease-out_both]">
-          <img src={image} alt="" loading="eager" decoding="async" className="w-full h-full object-cover opacity-20" />
-          <div className="absolute inset-0 bg-gradient-to-b from-ndfm-dark/60 via-ndfm-dark/80 to-ndfm-dark" />
-        </div>
-
         {/* Ambient gradient orbs — pure CSS, no JS animation loops */}
         <div className="absolute top-20 -left-20 w-[400px] h-[400px] rounded-full bg-ndfm-gold/[0.04] blur-[100px] hidden lg:block" />
         <div className="absolute bottom-0 -right-20 w-[300px] h-[300px] rounded-full bg-amber-500/[0.03] blur-[80px] hidden lg:block" />

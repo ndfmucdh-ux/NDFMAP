@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
-import { Mail, Globe, Phone } from "lucide-react";
+import { Mail, Globe } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export default function FcdContactSection() {
+  const navigate = useNavigate();
   return (
     <section className="py-20 px-4 md:px-6 bg-ndfm-deeper">
       <div className="max-w-[800px] mx-auto text-center">
@@ -15,10 +17,10 @@ export default function FcdContactSection() {
         </motion.div>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="https://www.naciondefe.com" target="_blank" rel="noopener noreferrer"
+          <button onClick={() => { navigate('/multi-site-fcd'); window.scrollTo(0,0); }}
             className="flex items-center justify-center gap-2 bg-purple-500/15 border border-purple-500/25 hover:bg-purple-500/25 text-purple-300 font-sans font-bold text-[13px] px-8 py-3.5 rounded-xl transition-all">
-            <Globe size={16} /> Sitio Web Oficial
-          </a>
+            <Globe size={16} /> Hub Multi-Site FCD
+          </button>
           <a href="mailto:info@naciondefe.com"
             className="flex items-center justify-center gap-2 bg-purple-500 hover:bg-purple-400 text-white font-sans font-bold text-[13px] px-8 py-3.5 rounded-xl transition-all shadow-lg shadow-purple-500/20">
             <Mail size={16} /> Contactar

@@ -86,7 +86,7 @@ const LEVELS = [
 
 export default function ClasesDiscipulado() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = ['admin', 'super_admin', 'master_admin'].includes(user?.role);
   const [expandedId, setExpandedId] = useState(null);
   const [filterLevel, setFilterLevel] = useState("Todos");
   const [dbClasses, setDbClasses] = useState([]);
@@ -216,7 +216,7 @@ export default function ClasesDiscipulado() {
           {filtered.map((cls) => (
             <div key={cls.id} className="relative group/card">
               {isAdmin && (
-                <div className="absolute top-4 right-16 z-20 flex gap-2 opacity-0 group-hover/card:opacity-100 transition-opacity">
+                <div className="absolute top-4 right-16 z-20 flex gap-2 lg:opacity-0 lg:group-hover/card:opacity-100 transition-opacity">
                   <button onClick={() => { setEditingClass(cls); setShowForm(true); }} className="p-2 bg-white/80 rounded-full text-black hover:bg-white shadow-lg"><Edit size={14}/></button>
                   {cls.dbId && <button onClick={() => handleDelete(cls.dbId)} className="p-2 bg-red-500/80 rounded-full text-white hover:bg-red-500 shadow-lg"><Trash2 size={14}/></button>}
                 </div>

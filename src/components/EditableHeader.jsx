@@ -70,7 +70,7 @@ export default function EditableHeader({
     <>
       <div className="absolute inset-0">
         <img src={data.image_url} alt="" className="w-full h-full object-cover opacity-40 mix-blend-luminosity"
-          style={{ objectPosition: `${data.image_position_x}% ${data.image_position_y}%`, transform: data.image_scale > 100 ? `scale(${data.image_scale / 100})` : undefined, transformOrigin: `${data.image_position_x}% ${data.image_position_y}%` }} />
+          style={{ objectPosition: `${data.image_position_x}% ${data.image_position_y}%`, transform: data.image_scale !== 100 ? `scale(${data.image_scale / 100})` : undefined, transformOrigin: `${data.image_position_x}% ${data.image_position_y}%` }} />
         <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/80 to-ndfm-dark" />
       </div>
       
@@ -107,7 +107,6 @@ export default function EditableHeader({
             <div className="space-y-4 max-h-[70vh] overflow-y-auto custom-scrollbar pr-2">
               <div>
                 <label className="block text-[11px] font-sans text-white/50 uppercase tracking-wider mb-2">Imagen de Fondo</label>
-                {form.image_url && <img src={form.image_url} className="w-full h-32 object-cover rounded-xl mb-3 border border-white/10" />}
                 <label className="flex items-center justify-center gap-2 w-full bg-black/40 border border-white/20 rounded-xl py-3 cursor-pointer hover:bg-white/5 transition-colors">
                   {saving ? <div className="w-4 h-4 border-2 border-ndfm-gold border-t-transparent rounded-full animate-spin"/> : <><Upload size={16} className="text-ndfm-gold"/> <span className="font-sans text-[13px] font-bold text-white">Subir Nueva Imagen</span></>}
                   <input type="file" className="hidden" accept="image/*" onChange={async (e) => {

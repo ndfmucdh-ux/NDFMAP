@@ -38,6 +38,19 @@ const MEMBER_CATEGORIES = [
     ]
   },
   {
+    title: "Redes Apostólicas",
+    icon: Church,
+    items: [
+      { label: "Red Ap. FCD", icon: Church, href: "/red-fcd" },
+      { label: "Mensajes FCD", icon: Mic, href: "/sermones-fcd" },
+      { label: "Multi-Site FCD", icon: Map, href: "/multi-site-fcd" },
+      { label: "Red Ap. UCDH", icon: Church, href: "/red-ucdh" },
+      { label: "Mensajes UCDH", icon: Mic, href: "/sermones-ucdh" },
+      { label: "Multi-Site UCDH", icon: Map, href: "/multi-site-ucdh" },
+      { label: "Apóstoles", icon: Users, href: "/apostoles" },
+    ]
+  },
+  {
     title: "Comunidad",
     icon: Users,
     items: [

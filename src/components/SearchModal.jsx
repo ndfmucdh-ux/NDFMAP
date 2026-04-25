@@ -7,8 +7,8 @@ const QUICK_LINKS = [
   { label: "Devocionales", href: "/devocionales", icon: Flame, color: "text-orange-400" },
   { label: "Calendario", href: "/calendario", icon: Calendar, color: "text-cyan-400" },
   { label: "Oración", href: "/oracion", icon: Heart, color: "text-rose-400" },
-  { label: "Chat", href: "/chat", icon: MessageCircle, color: "text-emerald-400" },
-  { label: "Biblia", href: "/biblia", icon: BookOpen, color: "text-sky-400" },
+  { label: "Red FCD", href: "/red-fcd", icon: Users, color: "text-purple-400" },
+  { label: "Red UCDH", href: "/red-ucdh", icon: Users, color: "text-amber-400" },
   { label: "En Vivo", href: "/transmision", icon: Video, color: "text-red-400" },
 ];
 

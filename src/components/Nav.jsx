@@ -68,9 +68,12 @@ const navLinks = [
   { type: "pill", label: "Red Ap. FCD", href: "/red-fcd", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png", sub: [
     { label: "Hub Red FCD", href: "/red-fcd" },
     { label: "Mensajes FCD", href: "/sermones-fcd" },
+    { label: "Multi-Site FCD", href: "/multi-site-fcd" },
   ]},
   { type: "pill", label: "Red Ap. UCDH", href: "/red-ucdh", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png", sub: [
+    { label: "Hub Red UCDH", href: "/red-ucdh" },
     { label: "Mensajes UCDH", href: "/sermones-ucdh" },
+    { label: "Multi-Site UCDH", href: "/multi-site-ucdh" },
   ]},
   { type: "section", label: "Media" },
   { label: "Galería", href: "/galeria" },

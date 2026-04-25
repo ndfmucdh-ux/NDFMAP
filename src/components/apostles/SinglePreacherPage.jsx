@@ -97,8 +97,8 @@ export default function SinglePreacherPage({
       {/* ═══ HERO + INTEGRATED BIO ═══ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroImg} alt="" className={`w-full h-full ${heroScale < 80 ? 'object-contain' : 'object-cover'}`}
-            style={{ objectPosition: `${heroPosX}% ${heroPosY}%`, transform: heroScale !== 100 && heroScale >= 80 ? `scale(${heroScale / 100})` : undefined, transformOrigin: `${heroPosX}% ${heroPosY}%`, backgroundColor: '#0A0806' }} />
+          <img src={heroImg} alt="" className="w-full h-full object-cover"
+            style={{ objectPosition: `${heroPosX}% ${heroPosY}%`, transform: heroScale !== 100 ? `scale(${heroScale / 100})` : undefined, transformOrigin: `${heroPosX}% ${heroPosY}%`, backgroundColor: '#0A0806' }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/20 via-transparent to-ndfm-dark" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/50 to-transparent" />
         </div>
