@@ -2,10 +2,10 @@ import { motion } from "framer-motion";
 import { Crown, Heart, Globe, BookOpen } from "lucide-react";
 
 const PILLARS = [
-  { icon: Crown, label: "Paternidad Espiritual", desc: "Formar hijos maduros en el diseño del Padre, viviendo bajo cobertura apostólica y gobierno profético." },
-  { icon: Heart, label: "Diseño de Hijos", desc: "Restaurar la identidad de hijo en cada creyente, entendiendo su posición y herencia en el Reino." },
-  { icon: Globe, label: "Cobertura Global", desc: "138 iglesias en 15 países unidos bajo una misma visión apostólica de transformación." },
-  { icon: BookOpen, label: "Enseñanza del Reino", desc: "Palabra revelada que establece gobierno, cultura del Reino y manifestación del poder de Dios." },
+  { icon: Crown, label: "Diseño", desc: "Restaurar el diseño original del Padre en cada creyente — levantar hijos con identidad que manifiesten el Reino de Dios en la tierra." },
+  { icon: Heart, label: "Paternidad", desc: "Erradicar la orfandad espiritual formando hijos maduros que vivan bajo cobertura apostólica y relación padre-hijo." },
+  { icon: Globe, label: "Reino", desc: "Establecer la cultura, gobierno y manifestación del poder de Dios a través de 138 iglesias en 15 países." },
+  { icon: BookOpen, label: "Gobierno", desc: "Palabra revelada que establece estructura apostólica, orden profético y autoridad delegada en cada esfera." },
 ];
 
 export default function FcdMissionSection() {

@@ -14,6 +14,7 @@ import FcdCampusSection from "../components/fcd/FcdCampusSection";
 import FcdContactSection from "../components/fcd/FcdContactSection";
 import AdminHeroEditor from "../components/admin/AdminHeroEditor";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import BookShowcase from "../components/books/BookShowcase";
 
 const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png";
 
@@ -129,6 +130,9 @@ export default function DirectorioFCD() {
           </div>
         </div>
       </section>
+
+      {/* ═══ BOOKS ═══ */}
+      <BookShowcase accent="purple" />
 
       {/* ═══ CAMPUSES ═══ */}
       <FcdCampusSection />

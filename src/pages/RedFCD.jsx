@@ -14,6 +14,7 @@ import FcdMissionSection from "../components/fcd/FcdMissionSection";
 import FcdStatsBar from "../components/fcd/FcdStatsBar";
 import FcdCampusSection from "../components/fcd/FcdCampusSection";
 import FcdContactSection from "../components/fcd/FcdContactSection";
+import BookShowcase from "../components/books/BookShowcase";
 
 const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png";
 
@@ -129,6 +130,11 @@ export default function RedFCD() {
           </div>
         </div>
       </section>
+
+      {/* ═══ BOOKS ═══ */}
+      <div className="bg-ndfm-dark">
+        <BookShowcase accent="purple" />
+      </div>
 
       {/* ═══ CAMPUSES ═══ */}
       <FcdCampusSection />

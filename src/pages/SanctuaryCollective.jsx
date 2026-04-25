@@ -14,6 +14,7 @@ import ProductQuickView from "../components/store/ProductQuickView";
 import StoreCollections from "../components/store/StoreCollections";
 import StoreImpactBar from "../components/store/StoreImpactBar";
 import { toast } from "sonner";
+import BookShowcase from "../components/books/BookShowcase";
 
 const CATEGORIES = [
   { key: "all", label: "Todos" },
@@ -113,6 +114,11 @@ export default function SanctuaryCollective() {
           </div>
         </section>
       )}
+
+      {/* ═══ BOOKS ═══ */}
+      <div className="bg-ndfm-deeper">
+        <BookShowcase accent="gold" />
+      </div>
 
       {/* ═══ SHOP ALL ═══ */}
       <section ref={shopRef} className="py-20 px-4 md:px-6">

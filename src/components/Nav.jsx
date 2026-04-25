@@ -69,6 +69,7 @@ const navLinks = [
     { label: "Hub Red FCD", href: "/red-fcd" },
     { label: "Directorio FCD", href: "/directorio-fcd" },
     { label: "Mensajes FCD", href: "/sermones-fcd" },
+    { label: "Tienda FCD", href: "/tienda-fcd" },
     { label: "Multi-Site FCD", href: "/multi-site-fcd" },
   ]},
   { type: "pill", label: "Red Ap. UCDH", href: "/red-ucdh", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png", sub: [
