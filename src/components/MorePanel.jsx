@@ -1,6 +1,6 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
-import { X, Search, BookOpen, Play, Calendar, Heart, MessageSquare, Download, Bell, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Users, Home, Map, Share2, Headphones, Bot, BarChart3, ShoppingBag, User, Settings, Shield, Baby, Music, Tv, Footprints } from "lucide-react";
+import { X, Search, BookOpen, Play, Calendar, Heart, MessageSquare, Download, Bell, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Users, Home, Map, Share2, Headphones, Bot, BarChart3, ShoppingBag, User, Settings, Shield, Baby, Music, Tv, Footprints, ScanLine } from "lucide-react";
 import AnimatedIcon from "./AnimatedIcon";
 
 const LEADER_ROLES = ["super_admin", "master_admin", "admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
@@ -110,6 +110,7 @@ const LEADER_CATEGORIES = [
     leaderOnly: true,
     items: [
       { label: "Dashboard", icon: BarChart3, href: "/leaders-dashboard" },
+      { label: "Lumina", icon: Zap, href: "/lumina" },
       { label: "Hub Líderes", icon: Shield, href: "/leaders-hub" },
       { label: "Tareas", icon: ClipboardList, href: "/tareas" },
       { label: "Personas CRM", icon: Users, href: "/people-crm" },

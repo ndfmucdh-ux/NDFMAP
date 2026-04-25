@@ -85,6 +85,7 @@ const SUB_IMAGES = {
   "/tareas": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=60",
   "/people-crm": "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=60",
   "/asistente-ia": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&q=60",
+  "/lumina": "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60",
 };
 
 const TILES = [
@@ -221,6 +222,7 @@ const TILES = [
   { label: "Celebración Semanal", href: "/service-planner", icon: ClipboardList, leaderOnly: true,
     image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
     items: [
+      { label: "✦ Lumina Command", href: "/lumina" },
       { label: "Planificador", href: "/service-planner" },
       { label: "A/V Team", href: "/av-team" },
       { label: "Production Team", href: "/production-team" },

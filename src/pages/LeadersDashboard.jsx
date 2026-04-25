@@ -8,7 +8,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { motion } from "framer-motion";
 import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Area, AreaChart } from "recharts";
-import { TrendingUp, Users, Calendar, Heart, DollarSign, BookOpen, Activity, Flame, Target, ChevronRight, Loader2, MapPin, ClipboardList, MessageSquare, Music, Tv, Footprints, Settings, FileText, Shield, Baby, BarChart3 as BarChart3Icon, Share2 } from "lucide-react";
+import { TrendingUp, Users, Calendar, Heart, DollarSign, BookOpen, Activity, Flame, Target, ChevronRight, Loader2, MapPin, ClipboardList, MessageSquare, Music, Tv, Footprints, Settings, FileText, Shield, Baby, BarChart3 as BarChart3Icon, Share2, Zap } from "lucide-react";
 import { useTenant } from "@/context/TenantContext";
 import MobileHeader from "../components/MobileHeader";
 
@@ -135,6 +135,7 @@ export default function LeadersDashboard() {
           <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 gap-2">
             {[
               { label: "Hub Líderes", href: "/leaders-hub", icon: Shield, color: "text-amber-400 bg-amber-500/10 border-amber-500/15" },
+              { label: "Lumina", href: "/lumina", icon: Zap, color: "text-ndfm-gold bg-ndfm-gold/10 border-ndfm-gold/15" },
               { label: "Tareas", href: "/tareas", icon: ClipboardList, color: "text-sky-400 bg-sky-500/10 border-sky-500/15" },
               { label: "Personas", href: "/people-crm", icon: Users, color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/15" },
               { label: "Pastoral", href: "/chat-pastoral", icon: MessageSquare, color: "text-rose-400 bg-rose-500/10 border-rose-500/15" },

@@ -97,6 +97,7 @@ const navLinks = [
   leaderOnly: true,
   items: [
   { label: "Dashboard", href: "/leaders-dashboard", leaderOnly: true },
+  { label: "✦ Lumina Command", href: "/lumina", leaderOnly: true },
   { label: "Hub de Líderes", href: "/leaders-hub", leaderOnly: true },
   { label: "Tareas", href: "/tareas", leaderOnly: true },
   { label: "Personas CRM", href: "/people-crm", leaderOnly: true },
