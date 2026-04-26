@@ -42,7 +42,7 @@ export default function DailyBibleQuiz() {
   const generateQuestion = async () => {
     setGenerating(true);
     const res = await base44.integrations.Core.InvokeLLM({
-      prompt: `Genera UNA pregunta de trivia bíblica en español. Nivel: intermedio. Temática variada (Fe, Gracia, Profecías, Historia, Parábolas, Proverbios).\n\nDevuelve JSON:`,
+      prompt: `Genera UNA pregunta de trivia bíblica en español. Nivel: intermedio. Temática variada (Fe, Gracia, Profecías, Historia, Parábolas, Proverbios). Debes incluir: question (string), options (array de 4 strings), correct_index (número 0-3), theme (string), verse_ref (string).`,
       response_json_schema: {
         type: "object",
         properties: {
@@ -51,12 +51,17 @@ export default function DailyBibleQuiz() {
           correct_index: { type: "number" },
           theme: { type: "string" },
           verse_ref: { type: "string" }
-        }
+        },
+        required: ["question", "options", "correct_index"]
       }
     });
+    if (!res.question || !res.options) {
+      setGenerating(false);
+      return;
+    }
     const q = await base44.entities.DailyBibleQuestion.create({
       question: res.question, options: res.options, correct_index: res.correct_index,
-      theme: res.theme, verse_ref: res.verse_ref, date: today, xp_reward: 50
+      theme: res.theme || "", verse_ref: res.verse_ref || "", date: today, xp_reward: 50
     });
     setQuestion(q);
     setGenerating(false);
