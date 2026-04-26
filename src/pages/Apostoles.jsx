@@ -58,7 +58,7 @@ export default function Apostoles() {
         )}
 
         <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-0 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: '60dvh' }}>
-          <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
+          <div className="max-w-[800px] mx-auto mb-6">
             <BackButton fallback="/predicadores" />
           </div>
 
