@@ -1,0 +1,9 @@
+{
+  "name": "Naci\u00f3n de Fe Michigan",
+  "site": {
+    "installCommand": "npm install",
+    "buildCommand": "npm run build",
+    "serveCommand": "npm run dev",
+    "outputDirectory": "./dist"
+  }
+}
