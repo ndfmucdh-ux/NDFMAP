@@ -12,59 +12,46 @@ export default function Hero() {
 
   return (
     <section id="inicio" className="relative overflow-hidden">
-      {/* === MOBILE HERO — Static, elegant, compact === */}
-      <div className="lg:hidden relative flex flex-col items-center justify-center px-6" style={{ height: '48vh' }}>
-        {/* Background — fixed size, no resize on scroll */}
+      {/* === MOBILE HERO — Compact === */}
+      <div className="lg:hidden relative flex flex-col items-center justify-center px-6" style={{ height: '32vh', minHeight: '200px' }}>
         <div className="absolute inset-0 overflow-hidden">
           <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" fetchpriority="high" decoding="async" style={{ transform: 'translateZ(0)' }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0908]/50 via-[#0F0D0B]/35 to-[#171411]" />
         </div>
         <SacredRibbons />
 
-        {/* Content */}
         <div className="relative z-10 text-center w-full max-w-[400px]">
-          {/* Logo mark */}
-          <div className="mb-4">
+          <div className="mb-2">
             <img
               src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
               alt="NDFM"
-              className="w-14 h-14 rounded-full mx-auto shadow-[0_0_40px_rgba(209,171,92,0.3)] border-2 border-ndfm-gold/40"
+              className="w-11 h-11 rounded-full mx-auto shadow-[0_0_30px_rgba(209,171,92,0.3)] border-2 border-ndfm-gold/40"
             />
           </div>
 
-          {/* Title */}
-          <h1 className="font-serif font-black text-white tracking-tight leading-[0.95]" style={{ fontSize: "clamp(34px,9vw,46px)" }}>
+          <h1 className="font-serif font-black text-white tracking-tight leading-[0.95]" style={{ fontSize: "clamp(26px,7vw,36px)" }}>
             Nación de Fe
           </h1>
-          <h2 className="font-serif font-black text-ndfm-gold tracking-tight leading-[0.95] mt-1.5" style={{ fontSize: "clamp(18px,4.5vw,24px)" }}>
+          <h2 className="font-serif font-black text-ndfm-gold tracking-tight leading-[0.95] mt-1" style={{ fontSize: "clamp(14px,3.5vw,20px)" }}>
             {campusName}
           </h2>
 
-          {/* Gold divider */}
-          <div className="flex items-center justify-center gap-3 my-3">
-            <div className="w-6 h-px bg-ndfm-gold/40" />
-            <div className="w-1.5 h-1.5 rounded-full bg-ndfm-gold" />
-            <div className="w-6 h-px bg-ndfm-gold/40" />
-          </div>
-
-          {/* Subtitle */}
-          <p className="font-sans text-[10px] font-bold tracking-[4px] text-white/50 uppercase">
+          <p className="font-sans text-[9px] font-bold tracking-[3px] text-white/40 uppercase mt-2">
             Red Apostólica UCDH
           </p>
 
-          {/* CTA Buttons */}
-          <div className="flex gap-3 justify-center mt-6">
+          <div className="flex gap-3 justify-center mt-4">
             <button
               onClick={() => { navigate("/calendario"); window.scrollTo({ top: 0 }); }}
-              className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light active:scale-[0.97] transition-all flex items-center gap-2"
+              className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[11px] px-5 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light active:scale-[0.97] transition-all flex items-center gap-1.5"
             >
-              <Calendar size={14} /> Eventos
+              <Calendar size={13} /> Eventos
             </button>
             <button
               onClick={() => { navigate("/transmision"); window.scrollTo({ top: 0 }); }}
-              className="border border-ndfm-gold/40 text-ndfm-gold font-sans font-semibold text-[12px] px-6 py-3 rounded-full hover:bg-ndfm-gold/10 active:scale-[0.97] transition-all flex items-center gap-2"
+              className="border border-ndfm-gold/40 text-ndfm-gold font-sans font-semibold text-[11px] px-5 py-2.5 rounded-full hover:bg-ndfm-gold/10 active:scale-[0.97] transition-all flex items-center gap-1.5"
             >
-              <Play size={14} /> En Vivo
+              <Play size={13} /> En Vivo
             </button>
           </div>
         </div>

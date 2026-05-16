@@ -122,7 +122,7 @@ export default function Donaciones() {
                     <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b97d02512_uuid873CAAE0-C908-4CAA-8513-11EA4C50DBF9code001library1type1mode1loctruecaptrue.jpeg" alt="Mercantile Bank" className="w-[80%] h-[80%] object-contain" />
                   </motion.a>
                   <motion.a whileHover={{ scale: 1.03, y: -4 }} whileTap={{ scale: 0.98 }}
-                    href="https://give.tithe.ly/my-church" target="_blank" rel="noopener noreferrer"
+                    href="https://tithe.ly/give_new/www/#/tithely/give-one-time/2818973" target="_blank" rel="noopener noreferrer"
                     className="relative h-28 bg-[#2A303C] rounded-3xl overflow-hidden flex items-center justify-center group border border-ndfm-gold/10 shadow-lg hover:shadow-[0_12px_40px_rgba(209,171,92,0.15)] transition-shadow">
                     <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/95b7dfee1_Image5.jpg" alt="Tithe.ly" className="w-full h-full object-cover" />
                   </motion.a>
