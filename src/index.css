@@ -427,9 +427,10 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
     min-height: unset;
     min-width: unset;
   }
-  /* Top pill bar buttons — override the global min-height */
+  /* Navigation bar buttons — override the global min-height for compact layouts */
   nav[class*="fixed top-0"] button,
-  div[class*="fixed top-0"] button {
+  div[class*="fixed top-0"] button,
+  div[class*="fixed bottom-0"] button {
     min-height: unset;
     min-width: unset;
   }

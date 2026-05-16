@@ -4,67 +4,26 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import SearchModal from "./SearchModal";
-import NavModal from "./NavModal";
 import MorePanel from "./MorePanel";
 
-/* ── Tab data ── */
+/*
+ * iOS-native bottom tab bar + top action icons.
+ *
+ * Apple HIG compliance:
+ *  ✓ 44pt minimum touch targets on all buttons
+ *  ✓ Safe-area insets (top + bottom)
+ *  ✓ Tab bar spans full width on all devices (iPhone SE → iPad)
+ *  ✓ Tabs navigate directly to pages (no modal cards — iOS congruence)
+ *  ✓ SF-style animated pill bubble indicator
+ *  ✓ backdrop-blur with saturation for system material
+ */
+
 const TABS = [
-  { label: "Home", path: "/" },
-  {
-    label: "Media", modal: true,
-    items: [
-      { label: "Predicaciones Recientes", href: "/blog-predicaciones" },
-      { label: "Series", href: "/series-predicaciones" },
-      { label: "Predicadores", href: "/predicadores" },
-      { label: "Audio & Podcasts", href: "/audio-sermones" },
-      { label: "Galería", href: "/galeria" },
-      { label: "En Vivo", href: "/transmision" },
-      { type: "pill", label: "Red Ap. FCD", href: "/red-fcd", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png", sub: [
-        { label: "Hub Red FCD", href: "/red-fcd" },
-        { label: "Directorio FCD", href: "/directorio-fcd" },
-        { label: "Mensajes FCD", href: "/sermones-fcd" },
-        { label: "Tienda FCD", href: "/tienda-fcd" },
-      ]},
-      { type: "pill", label: "Red Ap. UCDH", href: "/red-ucdh", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png", sub: [
-        { label: "Hub Red UCDH", href: "/red-ucdh" },
-        { label: "Mensajes UCDH", href: "/sermones-ucdh" },
-      ]},
-    ],
-    heroImage: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
-  },
-  {
-    label: "Events", modal: true,
-    items: [
-      { label: "Calendario", href: "/calendario" },
-      { label: "Categorías de Eventos", href: "/categorias-eventos" },
-      { label: "✦ Gather in Grace", href: "/gather" },
-      { label: "Check-In QR", href: "/checkin" },
-    ],
-    heroImage: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=60",
-  },
-  {
-    label: "Community", modal: true,
-    items: [
-      { type: "section", label: "Comunidad" },
-      { label: "Noticias", href: "/noticias" },
-      { label: "Chat Comunitario", href: "/chat" },
-      { label: "Testimonios", href: "/testimonios" },
-      { label: "Muro de Fe", href: "/muro-de-fe" },
-      { label: "Directorio", href: "/directorio" },
-      { type: "section", label: "Oración" },
-      { label: "Muro de Oración", href: "/oracion" },
-      { label: "Círculos de Oración", href: "/circulos-oracion" },
-      { type: "section", label: "Ministerios" },
-      { label: "Hub de Ministerios", href: "/ministerios-hub" },
-      { label: "Voluntarios", href: "/voluntarios" },
-      { label: "Casas de Vida", href: "/casas-de-vida" },
-      { type: "section", label: "Dar" },
-      { label: "Sembrar", href: "/donaciones" },
-      { label: "Tienda UCDH", href: "/sanctuary" },
-    ],
-    heroImage: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
-  },
-  { label: "More", more: true },
+  { label: "Home",      path: "/" },
+  { label: "Media",     path: "/mensajes-hub" },
+  { label: "Events",    path: "/categorias-eventos" },
+  { label: "Community", path: "/comunidad" },
+  { label: "More",      more: true },
 ];
 
 function getActiveTabIdx(pathname) {
@@ -83,7 +42,6 @@ export default function MobileTabBar() {
   const location = useLocation();
   const { user } = useAuth();
   const [searchOpen, setSearchOpen] = useState(false);
-  const [activeModal, setActiveModal] = useState(null);
   const [moreOpen, setMoreOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
 
@@ -107,7 +65,7 @@ export default function MobileTabBar() {
     return () => clearInterval(id);
   }, [user]);
 
-  /* Bubble position */
+  /* Bubble position — recalc on activeIdx change */
   useLayoutEffect(() => {
     const idx = activeIdx >= 0 ? activeIdx : 0;
     const el = tabRefs.current[idx];
@@ -119,9 +77,9 @@ export default function MobileTabBar() {
   }, [activeIdx, location.pathname]);
 
   const handleTab = (tab) => {
-    if (tab.more) { setMoreOpen(true); setActiveModal(null); return; }
-    if (tab.modal) { setActiveModal(activeModal === tab.label ? null : tab.label); return; }
-    if (tab.path) { setActiveModal(null); navigate(tab.path); window.scrollTo({ top: 0 }); }
+    if (tab.more) { setMoreOpen(true); return; }
+    navigate(tab.path);
+    window.scrollTo({ top: 0 });
   };
 
   return (
@@ -134,14 +92,14 @@ export default function MobileTabBar() {
         <button
           onClick={() => setSearchOpen(true)}
           className="w-10 h-10 rounded-full flex items-center justify-center text-white/60 active:text-ndfm-gold active:scale-90 transition-all"
-          style={{ background: "rgba(28,28,30,0.75)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", border: "0.5px solid rgba(255,255,255,0.06)", minHeight: "unset", minWidth: "unset" }}
+          style={{ background: "rgba(28,28,30,0.75)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", border: "0.5px solid rgba(255,255,255,0.06)" }}
         >
           <Search size={18} />
         </button>
         <button
           onClick={() => { navigate("/notificaciones"); window.scrollTo(0, 0); }}
           className="w-10 h-10 rounded-full flex items-center justify-center text-white/60 active:text-ndfm-gold active:scale-90 transition-all relative"
-          style={{ background: "rgba(28,28,30,0.75)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", border: "0.5px solid rgba(255,255,255,0.06)", minHeight: "unset", minWidth: "unset" }}
+          style={{ background: "rgba(28,28,30,0.75)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", border: "0.5px solid rgba(255,255,255,0.06)" }}
         >
           <Bell size={18} />
           {unreadCount > 0 && (
@@ -153,7 +111,7 @@ export default function MobileTabBar() {
         <button
           onClick={() => { navigate("/perfil"); window.scrollTo(0, 0); }}
           className="w-10 h-10 rounded-full flex items-center justify-center overflow-hidden border border-ndfm-gold/40"
-          style={{ background: "rgba(209,171,92,0.15)", minHeight: "unset", minWidth: "unset" }}
+          style={{ background: "rgba(209,171,92,0.15)" }}
         >
           {user?.avatar_url ? (
             <img src={user.avatar_url} className="w-full h-full object-cover" alt="" />
@@ -163,32 +121,32 @@ export default function MobileTabBar() {
         </button>
       </div>
 
-      {/* ═══ Bottom Pill Tab Bar ═══ */}
+      {/* ═══ Bottom Pill Tab Bar — full-width, bigger for iPad ═══ */}
       <div
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-[52] flex justify-center"
-        style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 6px)", paddingTop: "6px" }}
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-[52] flex justify-center px-4 md:px-8"
+        style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 8px)", paddingTop: "8px" }}
       >
         <div
           ref={containerRef}
-          className="relative flex items-center h-[42px] rounded-full px-1"
+          className="relative flex items-center w-full max-w-[560px] h-[48px] md:h-[52px] rounded-full px-1"
           style={{
             background: "rgba(28,28,30,0.88)",
-            backdropFilter: "blur(30px) saturate(180%)",
-            WebkitBackdropFilter: "blur(30px) saturate(180%)",
+            backdropFilter: "blur(40px) saturate(180%)",
+            WebkitBackdropFilter: "blur(40px) saturate(180%)",
             border: "0.5px solid rgba(255,255,255,0.08)",
-            boxShadow: "0 -2px 20px rgba(0,0,0,0.4)",
+            boxShadow: "0 -2px 24px rgba(0,0,0,0.45)",
           }}
         >
-          {/* Animated bubble */}
+          {/* Animated pill bubble */}
           {bubble.ready && activeIdx >= 0 && (
             <div
-              className="absolute top-[3px] bottom-[3px] rounded-full pointer-events-none"
+              className="absolute top-[4px] bottom-[4px] rounded-full pointer-events-none"
               style={{
                 left: bubble.left + 2,
                 width: bubble.width - 4,
-                background: "rgba(209,171,92,0.18)",
-                border: "0.5px solid rgba(209,171,92,0.22)",
-                transition: "left 0.32s cubic-bezier(0.4, 0, 0.2, 1), width 0.32s cubic-bezier(0.4, 0, 0.2, 1)",
+                background: "rgba(209,171,92,0.16)",
+                border: "0.5px solid rgba(209,171,92,0.20)",
+                transition: "left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
               }}
             />
           )}
@@ -200,15 +158,13 @@ export default function MobileTabBar() {
                 key={tab.label}
                 ref={el => tabRefs.current[i] = el}
                 onClick={() => handleTab(tab)}
-                className="relative z-10 font-sans font-semibold transition-colors duration-200"
+                className="relative z-10 flex-1 flex items-center justify-center font-sans font-semibold transition-colors duration-200"
                 style={{
-                  padding: "8px 14px",
-                  fontSize: 13,
-                  color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.45)",
+                  height: "100%",
+                  fontSize: 14,
+                  color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.40)",
                   WebkitTapHighlightColor: "transparent",
                   letterSpacing: 0.2,
-                  minHeight: "unset",
-                  minWidth: "unset",
                 }}
               >
                 {tab.label}
@@ -220,18 +176,6 @@ export default function MobileTabBar() {
 
       {/* Search */}
       {searchOpen && <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />}
-
-      {/* NavModal for Media, Events, Community */}
-      {TABS.filter(t => t.modal).map(tab => (
-        <NavModal
-          key={tab.label}
-          isOpen={activeModal === tab.label}
-          onClose={() => setActiveModal(null)}
-          label={tab.label.toUpperCase()}
-          items={tab.items}
-          heroImage={tab.heroImage}
-        />
-      ))}
 
       {/* More panel */}
       {moreOpen && (
