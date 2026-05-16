@@ -258,8 +258,8 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
 
     // Dismiss if fast swipe OR dragged far enough
     if (velocity > VELOCITY_THRESHOLD || totalDiff > DISTANCE_THRESHOLD) {
-      setDragY(window.innerHeight);
-      setTimeout(onClose, 200);
+      setDragY(DISTANCE_THRESHOLD + 1); // triggers dismiss state
+      setTimeout(onClose, 220);
     } else {
       // Snap back with spring
       setDragY(0);
@@ -289,9 +289,9 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
     sheetScale = Math.max(0.92, 1 - dragY / 3000);
     transition = "none";
   } else if (isDismissing || dragY > DISTANCE_THRESHOLD) {
-    sheetY = window.innerHeight;
+    sheetY = 120;
     sheetOpacity = 0;
-    sheetScale = 0.9;
+    sheetScale = 0.88;
     transition = DISMISS_SPRING;
   } else if (isOpen_ && dragY === 0) {
     sheetY = 0;
@@ -299,10 +299,10 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
     sheetScale = 1;
     transition = SPRING;
   } else {
-    // entering
-    sheetY = 60;
+    // entering — iOS pageSheet scale-up presentation
+    sheetY = 30;
     sheetOpacity = 0;
-    sheetScale = 0.92;
+    sheetScale = 0.88;
     transition = SPRING;
   }
 
@@ -324,13 +324,10 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
         }}
       />
 
-      {/* ── Sheet Container ── */}
+      {/* ── Sheet Container — centered like iOS .pageSheet ── */}
       <div
-        className="fixed z-[101] inset-0 flex items-end justify-center"
+        className="fixed z-[101] inset-0 flex items-center justify-center px-4"
         onClick={onClose}
-        style={{
-          paddingBottom: "env(safe-area-inset-bottom)",
-        }}
       >
         <div
           className="w-full max-w-[520px] flex flex-col overflow-hidden"
@@ -339,14 +336,14 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
           style={{
-            maxHeight: "min(88vh, 720px)",
-            borderRadius: "24px 24px 0 0",
+            maxHeight: "min(82vh, 700px)",
+            borderRadius: 28,
             background: "linear-gradient(180deg, rgba(32,28,24,0.97) 0%, rgba(18,16,14,0.98) 100%)",
-            boxShadow: "0 -8px 60px rgba(0,0,0,0.6), 0 0 0 0.5px rgba(209,171,92,0.1), inset 0 1px 0 rgba(255,255,255,0.04)",
+            boxShadow: "0 24px 80px rgba(0,0,0,0.7), 0 0 0 0.5px rgba(209,171,92,0.12), inset 0 1px 0 rgba(255,255,255,0.04)",
             backdropFilter: "blur(40px) saturate(200%)",
             WebkitBackdropFilter: "blur(40px) saturate(200%)",
             transform: `translateY(${sheetY}px) scale(${sheetScale})`,
-            transformOrigin: "bottom center",
+            transformOrigin: "center center",
             opacity: sheetOpacity,
             transition,
             willChange: "transform, opacity",
