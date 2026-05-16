@@ -1,62 +1,63 @@
-import { useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { ChevronRight } from "lucide-react";
-import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
+import { ChevronRight, ChevronLeft } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
-/* ── Centered modal card — pops into center with organic spring ── */
+/* ── Centered modal card with sub-modal stack ── */
 
 export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
   const navigate = useNavigate();
   const location = useLocation();
   const scrollRef = useRef(null);
-  const dragY = useMotionValue(0);
-  const backdropOpacity = useTransform(dragY, [0, 250], [1, 0.15]);
+  const [subModal, setSubModal] = useState(null); // { label, items, image }
 
   const go = useCallback((href) => {
     onClose();
+    setSubModal(null);
     setTimeout(() => {
       navigate(href);
       window.scrollTo({ top: 0 });
-    }, 180);
+    }, 120);
   }, [onClose, navigate]);
+
+  /* Reset sub-modal on close */
+  useEffect(() => {
+    if (!isOpen) setSubModal(null);
+  }, [isOpen]);
 
   /* Escape key */
   useEffect(() => {
     if (!isOpen) return;
-    const handler = (e) => { if (e.key === "Escape") onClose(); };
+    const handler = (e) => {
+      if (e.key === "Escape") {
+        if (subModal) setSubModal(null);
+        else onClose();
+      }
+    };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, subModal]);
 
-  /* Scroll lock — position:fixed for iOS */
+  /* Prevent body scroll without position:fixed (avoids freeze) */
   useEffect(() => {
     if (!isOpen) return;
-    const scrollY = window.scrollY;
     const body = document.body;
-    const html = document.documentElement;
-    body.style.position = "fixed";
-    body.style.top = `-${scrollY}px`;
-    body.style.left = "0";
-    body.style.right = "0";
     body.style.overflow = "hidden";
-    html.style.overflow = "hidden";
+    body.style.touchAction = "none";
     return () => {
-      body.style.position = "";
-      body.style.top = "";
-      body.style.left = "";
-      body.style.right = "";
       body.style.overflow = "";
-      html.style.overflow = "";
-      window.scrollTo(0, scrollY);
+      body.style.touchAction = "";
     };
   }, [isOpen]);
 
-  /* Swipe-down-to-dismiss */
-  const handleDragEnd = (_, info) => {
-    if (info.velocity.y > 200 || info.offset.y > 80) {
-      onClose();
+  /* Handle item click — if item has sub-items, open sub-modal; otherwise navigate */
+  const handleItemClick = useCallback((item) => {
+    if (item.sub && item.sub.length > 0) {
+      setSubModal({ label: item.label, items: item.sub, image: item.image });
+    } else {
+      go(item.href);
     }
-  };
+  }, [go]);
 
   return (
     <AnimatePresence>
@@ -68,35 +69,23 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
-            style={{ opacity: backdropOpacity }}
+            transition={{ duration: 0.22 }}
             className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm"
-            onClick={onClose}
+            onClick={() => { if (subModal) setSubModal(null); else onClose(); }}
           />
 
-          {/* Centered Card */}
+          {/* Main Card */}
           <motion.div
             key="modal-card"
-            initial={{ opacity: 0, scale: 0.88, y: 40 }}
+            initial={{ opacity: 0, scale: 0.92, y: 30 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.92, y: 30 }}
-            transition={{
-              type: "spring",
-              damping: 25,
-              stiffness: 300,
-              mass: 0.8,
-            }}
-            drag="y"
-            dragConstraints={{ top: 0, bottom: 0 }}
-            dragElastic={{ top: 0.04, bottom: 0.45 }}
-            dragMomentum={false}
-            onDragEnd={handleDragEnd}
-            style={{ y: dragY }}
+            exit={{ opacity: 0, scale: 0.94, y: 20 }}
+            transition={{ type: "spring", damping: 28, stiffness: 340, mass: 0.7 }}
             onClick={(e) => e.stopPropagation()}
-            className="fixed z-[101] left-3 right-3 lg:left-1/2 lg:w-[460px] lg:-translate-x-1/2 top-[6vh] bottom-[calc(60px+env(safe-area-inset-bottom)+1rem)] lg:top-[8vh] lg:bottom-[8vh] bg-[#1A1816] rounded-[1.5rem] shadow-[0_24px_80px_rgba(0,0,0,0.7)] border border-[rgba(209,171,92,0.12)] overflow-hidden flex flex-col"
+            className="fixed z-[101] left-3 right-3 lg:left-1/2 lg:w-[460px] lg:-translate-x-1/2 top-[4vh] bottom-[calc(70px+env(safe-area-inset-bottom))] lg:top-[8vh] lg:bottom-[8vh] bg-[#1A1816] rounded-[1.5rem] shadow-[0_24px_80px_rgba(0,0,0,0.7)] border border-[rgba(209,171,92,0.12)] overflow-hidden flex flex-col"
           >
             {/* Drag handle */}
-            <div className="flex justify-center pt-2.5 pb-1 shrink-0 cursor-grab active:cursor-grabbing touch-none">
+            <div className="flex justify-center pt-2.5 pb-1 shrink-0">
               <div className="w-10 h-[4.5px] rounded-full bg-white/20" />
             </div>
 
@@ -116,6 +105,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
               <button
                 onClick={onClose}
                 className="font-sans text-[13px] font-bold text-ndfm-gold hover:text-ndfm-gold-light active:scale-90 transition-all px-2 py-1"
+                style={{ minHeight: "unset", minWidth: "unset" }}
               >
                 Cerrar
               </button>
@@ -132,7 +122,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.08, duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+                  transition={{ delay: 0.06, duration: 0.3 }}
                   className="relative rounded-2xl overflow-hidden"
                 >
                   <img
@@ -150,15 +140,15 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
                 </motion.div>
               )}
 
-              {/* Items — staggered entrance */}
+              {/* Items */}
               {items.map((item, i) => {
                 if (item.type === "section") {
                   return (
                     <motion.div
                       key={`sec-${item.label}`}
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.1 + i * 0.025, duration: 0.3 }}
+                      transition={{ delay: 0.06 + i * 0.02, duration: 0.25 }}
                       className="px-1 pt-2.5 pb-0.5"
                     >
                       <p className="font-sans text-[9px] font-bold text-ndfm-gold/40 uppercase tracking-[2.5px]">{item.label}</p>
@@ -166,7 +156,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
                   );
                 }
                 if (item.type === "pill") {
-                  return <PillCard key={item.label} item={item} go={go} index={i} />;
+                  return <PillCard key={item.label} item={item} onItemClick={handleItemClick} index={i} />;
                 }
                 const active = location.pathname === (item.href || "").split("?")[0];
                 return <NavItemCard key={`${item.label}-${item.href}`} item={item} active={active} index={i} go={go} />;
@@ -175,6 +165,74 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
               <div className="h-[env(safe-area-inset-bottom)]" />
             </div>
           </motion.div>
+
+          {/* ═══ Sub-Modal overlay ═══ */}
+          <AnimatePresence>
+            {subModal && (
+              <motion.div
+                key="sub-modal"
+                initial={{ opacity: 0, x: 60, scale: 0.95 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: 40, scale: 0.97 }}
+                transition={{ type: "spring", damping: 28, stiffness: 340, mass: 0.7 }}
+                onClick={(e) => e.stopPropagation()}
+                className="fixed z-[102] left-5 right-5 lg:left-1/2 lg:w-[420px] lg:-translate-x-1/2 top-[8vh] bottom-[calc(80px+env(safe-area-inset-bottom))] lg:top-[12vh] lg:bottom-[12vh] bg-[#1E1C19] rounded-[1.5rem] shadow-[0_24px_80px_rgba(0,0,0,0.8)] border border-[rgba(209,171,92,0.15)] overflow-hidden flex flex-col"
+              >
+                {/* Sub-modal header */}
+                <div className="flex items-center gap-2 px-4 pt-3 pb-2 shrink-0">
+                  <button
+                    onClick={() => setSubModal(null)}
+                    className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center active:scale-90 transition-transform"
+                    style={{ minHeight: "unset", minWidth: "unset" }}
+                  >
+                    <ChevronLeft size={16} className="text-ndfm-gold" />
+                  </button>
+                  <p className="font-sans text-[12px] font-bold text-white/80 tracking-wide flex-1">{subModal.label}</p>
+                  <button
+                    onClick={() => { setSubModal(null); onClose(); }}
+                    className="font-sans text-[12px] font-bold text-ndfm-gold px-2 py-1"
+                    style={{ minHeight: "unset", minWidth: "unset" }}
+                  >
+                    Cerrar
+                  </button>
+                </div>
+
+                {/* Sub-modal hero */}
+                {subModal.image && (
+                  <div className="relative mx-3 rounded-xl overflow-hidden mb-2">
+                    <img src={subModal.image} alt="" className="w-full h-[80px] object-cover" style={{ filter: "brightness(0.3)" }} />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1E1C19] to-transparent" />
+                  </div>
+                )}
+
+                {/* Sub-modal items */}
+                <div className="flex-1 overflow-y-auto overscroll-contain px-3 pb-4 space-y-2" style={{ WebkitOverflowScrolling: "touch" }}>
+                  {subModal.items.map((sub, si) => {
+                    const active = location.pathname === (sub.href || "").split("?")[0];
+                    return (
+                      <motion.button
+                        key={sub.label}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: si * 0.04, duration: 0.25 }}
+                        onClick={() => go(sub.href)}
+                        className={`w-full text-left rounded-xl px-4 py-3 flex items-center gap-3 active:scale-[0.97] transition-transform ${
+                          active ? "bg-ndfm-gold/[0.08] ring-1 ring-ndfm-gold/30" : "bg-white/[0.03] border border-white/[0.06]"
+                        }`}
+                        style={{ WebkitTapHighlightColor: "transparent" }}
+                      >
+                        {sub.image && (
+                          <img src={sub.image} alt="" className="w-10 h-10 rounded-lg object-cover" style={{ filter: "brightness(0.5)" }} />
+                        )}
+                        <p className={`font-sans font-bold text-[13px] flex-1 ${active ? "text-ndfm-gold" : "text-white"}`}>{sub.label}</p>
+                        <ChevronRight size={14} className={active ? "text-ndfm-gold" : "text-white/20"} />
+                      </motion.button>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </>
       )}
     </AnimatePresence>
@@ -187,9 +245,9 @@ function NavItemCard({ item, active, index, go }) {
 
   return (
     <motion.button
-      initial={{ opacity: 0, y: 12, scale: 0.97 }}
+      initial={{ opacity: 0, y: 10, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ delay: 0.06 + index * 0.03, duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+      transition={{ delay: 0.04 + index * 0.025, duration: 0.25 }}
       onClick={() => go(item.href)}
       className={`w-full text-left rounded-2xl overflow-hidden active:scale-[0.97] transition-transform duration-100 ${
         active
@@ -214,17 +272,16 @@ function NavItemCard({ item, active, index, go }) {
   );
 }
 
-/* ── Pill card (network hubs) ── */
-function PillCard({ item, go, index }) {
+/* ── Pill card (network hubs) — now opens sub-modal instead of navigating ── */
+function PillCard({ item, onItemClick, index }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12, scale: 0.97 }}
+      initial={{ opacity: 0, y: 10, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ delay: 0.06 + index * 0.03, duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className="space-y-1.5"
+      transition={{ delay: 0.04 + index * 0.025, duration: 0.25 }}
     >
       <button
-        onClick={() => go(item.href)}
+        onClick={() => onItemClick(item)}
         className="w-full rounded-2xl overflow-hidden bg-white/[0.03] border border-white/[0.06] active:scale-[0.97] transition-transform duration-100"
         style={{ WebkitTapHighlightColor: "transparent" }}
       >
@@ -237,28 +294,11 @@ function PillCard({ item, go, index }) {
         <div className="px-4 py-2.5 flex items-center gap-3">
           <div className="flex-1 text-left">
             <p className="font-sans font-bold text-[13px] text-ndfm-gold leading-snug">{item.label}</p>
-            <p className="font-sans text-[9px] text-white/25">Ver hub completo</p>
+            <p className="font-sans text-[9px] text-white/25">{item.sub?.length || 0} opciones</p>
           </div>
           <ChevronRight size={14} className="text-ndfm-gold/30" />
         </div>
       </button>
-      {item.sub && (
-        <div className="grid grid-cols-2 gap-1.5">
-          {item.sub.map((s, si) => (
-            <motion.button
-              key={s.label}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.12 + (index + si) * 0.025, duration: 0.25 }}
-              onClick={() => go(s.href)}
-              className="text-left px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.04] font-sans text-[11px] text-white/50 hover:text-ndfm-gold active:bg-ndfm-gold/[0.06] active:scale-[0.97] transition-all duration-100"
-              style={{ WebkitTapHighlightColor: "transparent" }}
-            >
-              {s.label}
-            </motion.button>
-          ))}
-        </div>
-      )}
     </motion.div>
   );
 }
@@ -268,7 +308,7 @@ function getHeroTitle(label) {
   const m = {
     "CRECER": "Crece en tu fe", "CONECTAR": "Conecta con otros", "VIVIR": "Vive tu fe",
     "YO": "Tu espacio personal", "LÍDERES": "Centro de Liderazgo",
-    "Ministerios": "Descubre tu llamado", "Media": "Mensajes y Media",
+    "Ministerios": "Descubre tu llamado", "Media": "Mensajes y Media", "MEDIA": "Mensajes y Media",
     "Notas": "Tus Notas Espirituales", "Sembrar": "Generosidad que Transforma",
     "Datos Compartidos": "Recursos del Equipo", "Tareas": "Gestión de Tareas",
     "Devocional": "Tu Devocional Diario", "Inicio": "Bienvenido a NDFM",
@@ -276,6 +316,7 @@ function getHeroTitle(label) {
     "Planes de Lectura": "Lectura Guiada", "Próximos Eventos": "No te pierdas nada",
     "Discipulados": "Crece cada día", "Próximos Pasos": "Tu camino en NDFM",
     "Chat": "Conversa y comparte", "Comunidad": "Nuestra comunidad",
+    "EVENTS": "Próximos Eventos", "COMMUNITY": "Nuestra Comunidad",
     "Celebración Semanal": "Planifica la celebración", "La Biblia": "La Palabra de Dios",
     "Oración": "Conecta en oración", "Planea Tu Visita": "Bienvenido",
   };
@@ -294,6 +335,8 @@ function getHeroSubtitle(label) {
     "Planes de Lectura": "Planes guiados", "Próximos Eventos": "Escuelas, fellowship y más",
     "Discipulados": "Devocionales, rutas y retos", "Próximos Pasos": "Onboarding y mentoría",
     "Chat": "Chat, testimonios y fe", "Comunidad": "Oración, noticias y directorio",
+    "MEDIA": "Predicaciones, series y podcasts", "EVENTS": "Escuelas, fellowship y más",
+    "COMMUNITY": "Oración, noticias y directorio",
     "Celebración Semanal": "Servicio, A/V y producción", "La Biblia": "Explora por libros",
     "Oración": "Muro, círculos y peticiones", "Planea Tu Visita": "Tour virtual y guía",
     "Ministerios": "Cada persona tiene un propósito", "Media": "Predicaciones, series y podcasts",
