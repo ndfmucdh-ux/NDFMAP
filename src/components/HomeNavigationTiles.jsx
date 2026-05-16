@@ -315,10 +315,11 @@ export default function HomeNavigationTiles() {
       return tile;
     });
 
-  // Build modal items from tile.items
+  // Build modal items from tile.items — preserve image if present
   const modalItems = modalTile?.items?.map(sub => ({
     label: sub.label,
     href: sub.href,
+    ...(sub.image ? { image: sub.image } : {}),
   })) || null;
 
   return (
