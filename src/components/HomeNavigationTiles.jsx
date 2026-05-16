@@ -173,12 +173,12 @@ function TileItem({ tile, onOpenModal, onNavigate }) {
   return (
     <button
       onClick={() => hasItems ? onOpenModal(tile) : onNavigate(tile.href)}
-      className="w-full relative overflow-hidden rounded-full h-[72px] lg:h-[66px] active:scale-[0.97]"
+      className="w-full relative overflow-hidden rounded-2xl h-[82px] lg:h-[74px] active:scale-[0.98]"
       style={{
         WebkitTapHighlightColor: 'transparent',
-        transition: 'transform 0.12s ease',
-        border: '1.5px solid rgba(209,171,92,0.45)',
-        boxShadow: '0 0 10px rgba(209,171,92,0.06)',
+        transition: 'transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)',
+        border: '1px solid rgba(209,171,92,0.25)',
+        boxShadow: '0 2px 16px rgba(0,0,0,0.25), 0 0 0 0.5px rgba(209,171,92,0.08)',
       }}
     >
       <img
@@ -190,22 +190,27 @@ function TileItem({ tile, onOpenModal, onNavigate }) {
       />
       <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
 
-      <div className="relative z-10 flex items-center h-full px-5 gap-3">
+      <div className="relative z-10 flex items-center h-full px-5 gap-4">
         {TileIcon && (
           <AnimatedIcon
             icon={TileIcon}
-            size={18}
-            containerSize="w-9 h-9"
+            size={20}
+            containerSize="w-10 h-10"
             gradient="gold"
             animate={true}
           />
         )}
 
-        <span className="font-sans font-semibold text-white text-[15px] tracking-wide flex-1 text-left">
-          {tile.label}
-        </span>
+        <div className="flex-1 min-w-0">
+          <span className="font-sans font-bold text-white text-[16px] tracking-wide block truncate">
+            {tile.label}
+          </span>
+          <span className="font-sans text-[11px] text-white/30 tracking-wide block mt-0.5">
+            {tile.items ? `${tile.items.length} secciones` : "Abrir"}
+          </span>
+        </div>
 
-        <ChevronRight size={15} className="text-ndfm-gold/40 shrink-0" />
+        <ChevronRight size={16} className="text-ndfm-gold/30 shrink-0" />
       </div>
     </button>
   );
@@ -256,8 +261,8 @@ function HalfPill({ pill, onNavigate, devocionalTitle, onOpenModal }) {
     <div className="flex-1 min-w-0">
       <button
         onClick={() => hasItems ? onOpenModal(pill) : onNavigate(pill.href)}
-        className="w-full relative overflow-hidden rounded-full h-[62px] active:scale-[0.97]"
-        style={{ WebkitTapHighlightColor: 'transparent', transition: 'transform 0.12s ease', border: '1.5px solid rgba(209,171,92,0.45)', boxShadow: '0 0 8px rgba(209,171,92,0.05)' }}
+        className="w-full relative overflow-hidden rounded-2xl h-[72px] active:scale-[0.98]"
+        style={{ WebkitTapHighlightColor: 'transparent', transition: 'transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)', border: '1px solid rgba(209,171,92,0.25)', boxShadow: '0 2px 12px rgba(0,0,0,0.2)' }}
       >
         <img src={pill.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.28)' }} loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
