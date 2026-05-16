@@ -1,37 +1,33 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useMotionValue, useTransform, useAnimation } from "framer-motion";
 
-/* ── Smooth spring animations ── */
+/* ── iOS-style sheet: slides up from bottom, swipe-down to dismiss ── */
 const backdrop = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.25 } },
-  exit: { opacity: 0, transition: { duration: 0.2 } },
+  visible: { opacity: 1, transition: { duration: 0.2 } },
+  exit: { opacity: 0, transition: { duration: 0.18 } },
 };
 
-const card = {
-  hidden: { opacity: 0, scale: 0.92, y: 60 },
+const sheet = {
+  hidden: { y: "100%" },
   visible: {
-    opacity: 1,
-    scale: 1,
     y: 0,
-    transition: { type: "spring", damping: 26, stiffness: 280, mass: 0.8 },
+    transition: { type: "spring", damping: 32, stiffness: 380, mass: 0.8 },
   },
   exit: {
-    opacity: 0,
-    scale: 0.95,
-    y: 40,
-    transition: { duration: 0.2, ease: "easeIn" },
+    y: "100%",
+    transition: { duration: 0.25, ease: [0.32, 0, 0.67, 0] },
   },
 };
 
 const itemVariant = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 14 },
   visible: (i) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: 0.08 + i * 0.04, duration: 0.3, ease: [0.25, 0.1, 0.25, 1] },
+    transition: { delay: 0.06 + i * 0.03, duration: 0.25, ease: [0.25, 0.1, 0.25, 1] },
   }),
 };
 
@@ -39,12 +35,15 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
   const navigate = useNavigate();
   const location = useLocation();
   const scrollRef = useRef(null);
+  const dragY = useMotionValue(0);
+  const sheetControls = useAnimation();
+  const backdropOpacity = useTransform(dragY, [0, 300], [1, 0.2]);
 
-  const go = (href) => {
+  const go = useCallback((href) => {
     onClose();
     navigate(href);
     window.scrollTo({ top: 0 });
-  };
+  }, [onClose, navigate]);
 
   /* Escape key */
   useEffect(() => {
@@ -54,20 +53,18 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
     return () => window.removeEventListener("keydown", handler);
   }, [isOpen, onClose]);
 
-  /* Bulletproof scroll lock — prevents background scroll on iOS & Android */
+  /* Bulletproof scroll lock — position:fixed pattern for iOS */
   useEffect(() => {
     if (!isOpen) return;
     const scrollY = window.scrollY;
     const body = document.body;
     const html = document.documentElement;
-    
     body.style.position = "fixed";
     body.style.top = `-${scrollY}px`;
     body.style.left = "0";
     body.style.right = "0";
     body.style.overflow = "hidden";
     html.style.overflow = "hidden";
-    
     return () => {
       body.style.position = "";
       body.style.top = "";
@@ -79,8 +76,23 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
     };
   }, [isOpen]);
 
+  /* Swipe-down handler */
+  const handleDragEnd = (_, info) => {
+    if (info.velocity.y > 300 || info.offset.y > 120) {
+      sheetControls.start({ y: "100%", transition: { duration: 0.25, ease: [0.32, 0, 0.67, 0] } }).then(onClose);
+    } else {
+      sheetControls.start({ y: 0, transition: { type: "spring", damping: 32, stiffness: 380 } });
+    }
+  };
+
+  /* Only allow drag when scrolled to top */
+  const handleDrag = (_, info) => {
+    const scrollTop = scrollRef.current?.scrollTop || 0;
+    if (scrollTop > 2 && info.offset.y < 0) return;
+  };
+
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence>
       {isOpen && items && (
         <motion.div
           key="nav-modal-backdrop"
@@ -88,46 +100,58 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
           initial="hidden"
           animate="visible"
           exit="exit"
-          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md"
+          style={{ opacity: backdropOpacity }}
+          className="fixed inset-0 z-[100] bg-black/70"
           onClick={onClose}
         >
           <motion.div
-            key="nav-modal-card"
-            variants={card}
+            key="nav-modal-sheet"
+            variants={sheet}
             initial="hidden"
-            animate="visible"
+            animate={sheetControls}
             exit="exit"
+            drag="y"
+            dragConstraints={{ top: 0 }}
+            dragElastic={{ top: 0.02, bottom: 0.6 }}
+            onDrag={handleDrag}
+            onDragEnd={handleDragEnd}
+            style={{ y: dragY }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[500px] max-h-[82dvh] bg-[#1C1917] border border-[rgba(209,171,92,0.18)] rounded-[1.75rem] shadow-[0_32px_100px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col"
+            className="absolute bottom-0 left-0 right-0 max-h-[88dvh] bg-[#1C1917] border-t border-x border-[rgba(209,171,92,0.18)] rounded-t-[1.75rem] shadow-[0_-16px_60px_rgba(0,0,0,0.6)] overflow-hidden flex flex-col"
           >
-            {/* ── Header ── */}
-            <div className="flex items-center justify-between px-5 py-3 shrink-0 border-b border-white/[0.06]">
-              <img
-                src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
-                alt="NDFM"
-                className="h-7 w-7 rounded-full object-cover"
-              />
-              <div className="flex items-center gap-3">
-                <div className="text-right">
-                  <p className="font-sans text-[11px] font-black tracking-[2px] text-white/80 uppercase leading-none">{label}</p>
-                  <p className="font-sans text-[9px] text-white/30 tracking-wider">Michigan</p>
-                </div>
-                <button
-                  onClick={onClose}
-                  className="font-sans text-[13px] font-bold text-ndfm-gold hover:text-ndfm-gold-light active:scale-95 transition-all px-1"
-                >
-                  Cerrar
-                </button>
-              </div>
+            {/* ── iOS drag handle ── */}
+            <div className="flex justify-center pt-2.5 pb-1 shrink-0 cursor-grab active:cursor-grabbing">
+              <div className="w-9 h-[5px] rounded-full bg-white/20" />
             </div>
 
-            {/* ── Scrollable ── */}
+            {/* ── Header ── */}
+            <div className="flex items-center justify-between px-5 pb-2.5 shrink-0">
+              <div className="flex items-center gap-2.5">
+                <img
+                  src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
+                  alt="NDFM"
+                  className="h-7 w-7 rounded-full object-cover"
+                />
+                <div>
+                  <p className="font-sans text-[12px] font-black tracking-[2px] text-white/80 uppercase leading-none">{label}</p>
+                  <p className="font-sans text-[9px] text-white/30 tracking-wider">Michigan</p>
+                </div>
+              </div>
+              <button
+                onClick={onClose}
+                className="font-sans text-[13px] font-bold text-ndfm-gold hover:text-ndfm-gold-light active:scale-95 transition-all px-1"
+              >
+                Cerrar
+              </button>
+            </div>
+
+            {/* ── Scrollable content ── */}
             <div
               ref={scrollRef}
-              className="flex-1 overflow-y-auto overscroll-contain px-3.5 py-3 space-y-2.5"
+              className="flex-1 overflow-y-auto overscroll-contain px-3.5 pb-3 space-y-2"
               style={{ WebkitOverflowScrolling: "touch" }}
             >
-              {/* Hero */}
+              {/* Hero banner */}
               {heroImage && (
                 <motion.div
                   variants={itemVariant}
@@ -139,13 +163,13 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
                   <img
                     src={heroImage}
                     alt=""
-                    className="w-full h-[130px] sm:h-[150px] object-cover"
+                    className="w-full h-[120px] sm:h-[140px] object-cover"
                     style={{ filter: "brightness(0.35) saturate(0.85)" }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1C1917] via-transparent to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-4">
                     <p className="font-sans text-[9px] font-bold text-ndfm-gold/60 uppercase tracking-[2px] mb-0.5">{label}</p>
-                    <p className="font-serif font-black text-white text-[18px] leading-tight">{getHeroTitle(label)}</p>
+                    <p className="font-serif font-black text-white text-[17px] leading-tight">{getHeroTitle(label)}</p>
                     <p className="font-sans text-[11px] text-white/45 mt-0.5">{getHeroSubtitle(label)}</p>
                   </div>
                 </motion.div>
@@ -163,11 +187,10 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
                 if (item.type === "pill") {
                   return <PillCard key={item.label} item={item} go={go} index={i + 1} />;
                 }
-                const active = location.pathname === item.href || location.pathname + location.search === item.href;
-                return <NavItemCard key={item.label} item={item} active={active} index={i + 1} go={go} />;
+                const active = location.pathname === item.href;
+                return <NavItemCard key={item.label + item.href} item={item} active={active} index={i + 1} go={go} />;
               })}
 
-              {/* Safe-area spacer */}
               <div className="h-[env(safe-area-inset-bottom)]" />
             </div>
           </motion.div>
@@ -177,7 +200,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
   );
 }
 
-/* ── Rich card item ── */
+/* ── Card item ── */
 function NavItemCard({ item, active, index, go }) {
   const image = item.image || getDefaultImage(item.href);
 
@@ -196,7 +219,7 @@ function NavItemCard({ item, active, index, go }) {
       style={{ WebkitTapHighlightColor: "transparent" }}
     >
       {image && (
-        <div className="relative h-[80px] overflow-hidden">
+        <div className="relative h-[72px] overflow-hidden">
           <img src={image} alt="" className="w-full h-full object-cover" style={{ filter: "brightness(0.4) saturate(0.8)" }} loading="lazy" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#1C1917] via-transparent to-transparent opacity-90" />
         </div>
@@ -206,7 +229,6 @@ function NavItemCard({ item, active, index, go }) {
           <p className={`font-sans font-bold text-[14px] leading-snug truncate ${active ? "text-ndfm-gold" : "text-white"}`}>
             {item.label}
           </p>
-          {item.description && <p className="font-sans text-[10px] text-white/35 mt-0.5 truncate">{item.description}</p>}
         </div>
         <ChevronRight size={15} className={active ? "text-ndfm-gold" : "text-white/20"} />
       </div>
@@ -224,7 +246,7 @@ function PillCard({ item, go, index }) {
         style={{ WebkitTapHighlightColor: "transparent" }}
       >
         {item.image && (
-          <div className="relative h-[80px] overflow-hidden">
+          <div className="relative h-[72px] overflow-hidden">
             <img src={item.image} alt="" className="w-full h-full object-cover object-top" style={{ filter: "brightness(0.35) saturate(0.8)" }} loading="lazy" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#1C1917] via-transparent to-transparent opacity-90" />
           </div>
@@ -261,13 +283,9 @@ function getHeroTitle(label) {
     "CRECER": "Crece en tu fe", "CONECTAR": "Conecta con otros", "VIVIR": "Vive tu fe",
     "YO": "Tu espacio personal", "LÍDERES": "Centro de Liderazgo",
     "Ministerios": "Descubre tu llamado", "Media": "Mensajes y Media",
-    "Comunidad": "Nuestra Comunidad", "Discipulados": "Crece en tu fe",
-    "Próximos Eventos": "No te pierdas nada", "Chat": "Conversa y comparte",
-    "Próximos Pasos": "Tu camino en NDFM", "Red Apostólica FCD": "Red Ap. FCD",
-    "Red Apostólica UCDH": "Red Ap. UCDH", "Planes de Lectura": "Lectura diaria",
-    "Inicio": "Descubre NDFM", "Celebración Semanal": "Planifica la celebración",
-    "La Biblia": "La Palabra de Dios", "Oración": "Conecta en oración",
-    "Planea Tu Visita": "Bienvenido a NDFM",
+    "Notas": "Tus Notas Espirituales", "Sembrar": "Generosidad que Transforma",
+    "Datos Compartidos": "Recursos del Equipo", "Tareas": "Gestión de Tareas",
+    "Devocional": "Tu Devocional Diario",
   };
   return m[label] || label;
 }
@@ -276,15 +294,10 @@ function getHeroSubtitle(label) {
   const m = {
     "CRECER": "Devocionales, clases y más", "CONECTAR": "Comunidad, oración y ministerios",
     "VIVIR": "Eventos, mensajes y media", "YO": "Perfil, notificaciones y ajustes",
-    "LÍDERES": "Dashboard, reportes y herramientas", "Ministerios": "Cada persona tiene un propósito único",
-    "Media": "Predicaciones, series y podcasts", "Comunidad": "Oración, noticias y directorio",
-    "Discipulados": "Devocionales, rutas y retos", "Próximos Eventos": "Escuelas, fellowship y más",
-    "Chat": "Chat, testimonios y fe", "Próximos Pasos": "Onboarding, mentoría y conexión",
-    "Red Apostólica FCD": "El Diseño de Hijos del Padre", "Red Apostólica UCDH": "Una Casa de Hijos",
-    "Planes de Lectura": "Planes guiados para tu crecimiento", "Inicio": "Virtual Tour y equipo",
-    "Celebración Semanal": "Servicio, A/V y producción",
-    "La Biblia": "Explora por libros", "Oración": "Muro, círculos y peticiones",
-    "Planea Tu Visita": "Tour virtual y guía de visita",
+    "LÍDERES": "Dashboard, reportes y herramientas",
+    "Notas": "Captura lo que Dios te habla", "Sembrar": "Diezmos, ofrendas y proyectos",
+    "Datos Compartidos": "Archivos y datos compartidos", "Tareas": "Organiza tu servicio",
+    "Devocional": "Reflexión diaria en la Palabra",
   };
   return m[label] || "";
 }
@@ -345,6 +358,8 @@ function getDefaultImage(href) {
     "/mis-descargas": "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=400&q=60",
     "/chat-pastoral": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=400&q=60",
     "/testimonios-multimedia": "https://images.unsplash.com/photo-1475137979732-b349acb6b7e3?w=400&q=60",
+    "/shared-data": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60",
+    "/tareas": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=60",
     "/red-fcd": "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png",
     "/directorio-fcd": "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png",
     "/apostoles": "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/8e86d93ee_Papaphoto12.jpg",
@@ -355,14 +370,16 @@ function getDefaultImage(href) {
     "/casa-dashboard": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=60",
     "/panel-voluntarios": "https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=400&q=60",
     "/checkin": "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=400&q=60",
-    "/sermon-assistant": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&q=60",
+    "/sanctuary": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=60",
+    "/tienda-fcd": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=60",
+    "/gather": "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60",
+    "/lumina": "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60",
+    "/leaders-dashboard": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=60",
+    "/leaders-hub": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60",
     "/service-planner": "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60",
     "/av-team": "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=400&q=60",
     "/production-team": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&q=60",
     "/floor-managers": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400&q=60",
-    "/lumina": "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60",
-    "/leaders-dashboard": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=60",
-    "/leaders-hub": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60",
     "/tareas": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=60",
     "/people-crm": "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=60",
     "/admin/centro": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=60",
@@ -370,20 +387,11 @@ function getDefaultImage(href) {
     "/guarderia": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400&q=60",
     "/campus": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60",
     "/mis-envios": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=60",
-    "/peticiones": "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=400&q=60",
-    "/categorias-eventos": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=60",
-    "/registro-eventos": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=400&q=60",
-    "/asistencia": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=60",
-    "/mensajes-hub": "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60",
-    "/shared-data": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60",
-    "/asistente-ia": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&q=60",
     "/sermones-ucdh": "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png",
     "/sermones-fcd": "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png",
     "/multi-site-ucdh": "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png",
     "/multi-site-fcd": "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png",
-    "/sanctuary": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=60",
-    "/tienda-fcd": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=60",
-    "/gather": "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60",
+    "/categorias-eventos": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=60",
   };
   const base = href.split("?")[0];
   return map[base] || map[href] || "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=400&q=60";

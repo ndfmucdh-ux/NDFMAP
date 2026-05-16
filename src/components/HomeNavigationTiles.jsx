@@ -106,9 +106,18 @@ const TILES = [
   },
   { label: "Notas", href: "/notas", icon: StickyNote,
     image: "https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&q=60",
+    items: [
+      { label: "Notas Espirituales", href: "/notas" },
+    ],
   },
   { label: "Sembrar", href: "/donaciones", icon: DollarSign,
     image: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800&q=60",
+    items: [
+      { label: "Diezmos y Ofrendas", href: "/donaciones" },
+      { label: "Tienda UCDH", href: "/sanctuary" },
+      { label: "Tienda FCD", href: "/tienda-fcd" },
+      { label: "Mis Envíos", href: "/mis-envios" },
+    ],
   },
   { label: "Chat", href: "/chat", icon: MessageCircle,
     image: "https://images.unsplash.com/photo-1516321165247-4aa89a48be28?w=800&q=60",
@@ -135,9 +144,15 @@ const TILES = [
   },
   { label: "Datos Compartidos", href: "/shared-data", icon: Share2,
     image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=60",
+    items: [
+      { label: "Datos Compartidos", href: "/shared-data" },
+    ],
   },
   { label: "Tareas", href: "/tareas", icon: ListChecks,
     image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&q=60",
+    items: [
+      { label: "Mis Tareas", href: "/tareas" },
+    ],
   },
 
   { label: "Celebración Semanal", href: "/service-planner", icon: ClipboardList, leaderOnly: true,
@@ -224,7 +239,13 @@ const HALF_PILL_PAIRS = [
         { label: "Peticiones", href: "/peticiones", image: "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=400&q=60" },
       ],
     },
-    { label: "Devocional", href: "/devocionales", icon: BookOpen, image: "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=600&q=80", showDevocional: true },
+    { label: "Devocional", href: "/devocionales", icon: BookOpen, image: "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=600&q=80", showDevocional: true,
+      items: [
+        { label: "Devocionales", href: "/devocionales" },
+        { label: "Biblia Interactiva", href: "/biblia" },
+        { label: "Planes de Lectura", href: "/planes-lectura" },
+      ],
+    },
   ],
 ];
 
