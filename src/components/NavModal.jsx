@@ -218,7 +218,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
 
   return (
     <>
-      {/* Backdrop — only closes on click, does NOT capture touch scroll */}
+      {/* Backdrop — click to close */}
       <div
         className="fixed inset-0 z-[100]"
         onClick={onClose}
@@ -228,14 +228,14 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
           WebkitBackdropFilter: "blur(20px) saturate(180%)",
           opacity: visible ? 1 : 0,
           transition: "opacity 0.3s ease",
-          touchAction: "none",
         }}
       />
 
-      {/* Centered Card */}
+      {/* Centered Card wrapper — passes clicks through to backdrop */}
       <div
         ref={cardRef}
-        className="fixed z-[101] inset-0 flex items-center justify-center pointer-events-none px-4 md:px-0"
+        className="fixed z-[101] inset-0 flex items-center justify-center px-4 md:px-0"
+        onClick={onClose}
         style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <div
