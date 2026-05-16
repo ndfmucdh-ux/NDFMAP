@@ -4,13 +4,93 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import SearchModal from "./SearchModal";
+import NavModal from "./NavModal";
+
+/* Tab labels map to the nav link labels defined in Nav.jsx */
+const MODAL_ITEMS = {
+  "Crecer": {
+    label: "CRECER",
+    items: [
+      { label: "Devocionales", href: "/devocionales" },
+      { label: "Biblia Interactiva", href: "/biblia" },
+      { label: "Planes de Lectura", href: "/planes-lectura" },
+      { label: "Clases de Discipulado", href: "/clases-discipulado" },
+      { label: "Rutas de Aprendizaje", href: "/rutas" },
+      { label: "Retos Espirituales", href: "/retos" },
+      { label: "Mentoría", href: "/mentoria" },
+      { label: "Universidad: Dimensiones", href: "/universidad" },
+      { label: "Notas Espirituales", href: "/notas" },
+    ],
+  },
+  "Conectar": {
+    label: "CONECTAR",
+    items: [
+      { type: "section", label: "Comunidad" },
+      { label: "Noticias", href: "/noticias" },
+      { label: "Chat Comunitario", href: "/chat" },
+      { label: "Testimonios", href: "/testimonios" },
+      { label: "Muro de Fe", href: "/muro-de-fe" },
+      { label: "Directorio", href: "/directorio" },
+      { type: "section", label: "Oración" },
+      { label: "Muro de Oración", href: "/oracion" },
+      { label: "Círculos de Oración", href: "/circulos-oracion" },
+      { type: "section", label: "Ministerios" },
+      { label: "Hub de Ministerios", href: "/ministerios-hub" },
+      { label: "Voluntarios", href: "/voluntarios" },
+      { label: "Casas de Vida", href: "/casas-de-vida" },
+      { type: "section", label: "Dar" },
+      { label: "Sembrar", href: "/donaciones" },
+      { label: "Tienda UCDH", href: "/sanctuary" },
+    ],
+  },
+  "Vivir": {
+    label: "VIVIR",
+    items: [
+      { type: "section", label: "Eventos" },
+      { label: "Calendario", href: "/calendario" },
+      { label: "Categorías de Eventos", href: "/categorias-eventos" },
+      { label: "✦ Gather in Grace", href: "/gather" },
+      { type: "section", label: "Mensajes" },
+      { label: "Blog de Predicaciones", href: "/blog-predicaciones" },
+      { label: "Series", href: "/series-predicaciones" },
+      { label: "Audio & Podcasts", href: "/audio-sermones" },
+      { label: "Predicadores", href: "/predicadores" },
+      { type: "pill", label: "Red Ap. FCD", href: "/red-fcd", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png", sub: [
+        { label: "Hub Red FCD", href: "/red-fcd" },
+        { label: "Directorio FCD", href: "/directorio-fcd" },
+        { label: "Mensajes FCD", href: "/sermones-fcd" },
+        { label: "Tienda FCD", href: "/tienda-fcd" },
+        { label: "Multi-Site FCD", href: "/multi-site-fcd" },
+      ]},
+      { type: "pill", label: "Red Ap. UCDH", href: "/red-ucdh", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png", sub: [
+        { label: "Hub Red UCDH", href: "/red-ucdh" },
+        { label: "Mensajes UCDH", href: "/sermones-ucdh" },
+        { label: "Multi-Site UCDH", href: "/multi-site-ucdh" },
+      ]},
+      { type: "section", label: "Media" },
+      { label: "Galería", href: "/galeria" },
+      { label: "En Vivo", href: "/transmision" },
+    ],
+  },
+  "Yo": {
+    label: "YO",
+    items: [
+      { label: "Mi Perfil", href: "/perfil" },
+      { label: "Mis Envíos", href: "/mis-envios" },
+      { label: "Notificaciones", href: "/notificaciones" },
+      { label: "Encuestas", href: "/encuestas" },
+      { label: "Formularios", href: "/formularios" },
+      { label: "Novedades", href: "/changelog" },
+    ],
+  },
+};
 
 const TABS = [
   { label: "Inicio", path: "/", icon: Home, color: "text-amber-400", glow: "bg-amber-400/10" },
-  { label: "Crecer", path: "/devocionales", icon: BookOpen, color: "text-sky-400", glow: "bg-sky-400/10" },
-  { label: "Conectar", path: "/comunidad", icon: Heart, color: "text-emerald-400", glow: "bg-emerald-400/10" },
-  { label: "Vivir", path: "/calendario", icon: CalendarDays, color: "text-violet-400", glow: "bg-violet-400/10" },
-  { label: "Yo", path: "/perfil", icon: User, color: "text-rose-400", glow: "bg-rose-400/10" },
+  { label: "Crecer", path: "/devocionales", icon: BookOpen, color: "text-sky-400", glow: "bg-sky-400/10", hasModal: true },
+  { label: "Conectar", path: "/comunidad", icon: Heart, color: "text-emerald-400", glow: "bg-emerald-400/10", hasModal: true },
+  { label: "Vivir", path: "/calendario", icon: CalendarDays, color: "text-violet-400", glow: "bg-violet-400/10", hasModal: true },
+  { label: "Yo", path: "/perfil", icon: User, color: "text-rose-400", glow: "bg-rose-400/10", hasModal: true },
 ];
 
 export default function MobileTabBar() {
@@ -18,6 +98,7 @@ export default function MobileTabBar() {
   const location = useLocation();
   const { user } = useAuth();
   const [searchOpen, setSearchOpen] = useState(false);
+  const [activeModal, setActiveModal] = useState(null);
   const [unreadCount, setUnreadCount] = useState(0);
   const tabRefs = useRef([]);
   const [bubbleLeft, setBubbleLeft] = useState(0);
@@ -143,8 +224,12 @@ export default function MobileTabBar() {
               key={tab.label}
               ref={el => tabRefs.current[i] = el}
               onClick={() => {
-                navigate(tab.path);
-                window.scrollTo({ top: 0 });
+                if (tab.hasModal && MODAL_ITEMS[tab.label]) {
+                  setActiveModal(activeModal === tab.label ? null : tab.label);
+                } else {
+                  navigate(tab.path);
+                  window.scrollTo({ top: 0 });
+                }
               }}
               className="flex flex-col items-center justify-center flex-1 pb-1 relative"
               style={{ WebkitTapHighlightColor: 'transparent' }}
@@ -178,6 +263,17 @@ export default function MobileTabBar() {
       </nav>
 
       {searchOpen && <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />}
+
+      {/* Mobile NavModal sheets */}
+      {Object.entries(MODAL_ITEMS).map(([key, config]) => (
+        <NavModal
+          key={key}
+          isOpen={activeModal === key}
+          onClose={() => setActiveModal(null)}
+          label={config.label}
+          items={config.items}
+        />
+      ))}
     </>
   );
 }
