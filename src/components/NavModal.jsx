@@ -173,14 +173,15 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
           {/* ═══ Main Card — vertically centered ═══ */}
           <motion.div
             key="modal-card"
-            initial={{ opacity: 0, scale: 0.92, y: 30 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ type: "spring", damping: 28, stiffness: 350, mass: 0.7 }}
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ type: "spring", damping: 30, stiffness: 400, mass: 0.6 }}
             onClick={(e) => e.stopPropagation()}
-            className="fixed z-[101] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-24px)] md:w-[580px] lg:w-[540px] overflow-hidden flex flex-col"
+            className="fixed z-[101] inset-0 m-auto w-[calc(100vw-32px)] max-w-[540px] overflow-hidden flex flex-col"
             style={{
-              maxHeight: "min(88vh, 720px)",
+              height: "fit-content",
+              maxHeight: "min(85vh, 680px)",
               borderRadius: 24,
               background: "linear-gradient(180deg, #1E1B18 0%, #151311 100%)",
               boxShadow: "0 0 0 1px rgba(209,171,92,0.15), 0 32px 100px rgba(0,0,0,0.8), 0 0 60px rgba(209,171,92,0.06)",
@@ -276,14 +277,15 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
 
                 <motion.div
                   key="sub-modal"
-                  initial={{ opacity: 0, scale: 0.92, y: 24 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95, y: 16 }}
-                  transition={{ type: "spring", damping: 28, stiffness: 380, mass: 0.6 }}
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ type: "spring", damping: 30, stiffness: 400, mass: 0.6 }}
                   onClick={(e) => e.stopPropagation()}
-                  className="fixed z-[103] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-40px)] md:w-[520px] lg:w-[480px] overflow-hidden flex flex-col"
+                  className="fixed z-[103] inset-0 m-auto w-[calc(100vw-48px)] max-w-[480px] overflow-hidden flex flex-col"
                   style={{
-                    maxHeight: "min(80vh, 600px)",
+                    height: "fit-content",
+                    maxHeight: "min(75vh, 560px)",
                     borderRadius: 22,
                     background: "linear-gradient(180deg, #211E1A 0%, #171512 100%)",
                     boxShadow: "0 0 0 1px rgba(209,171,92,0.2), 0 32px 80px rgba(0,0,0,0.85), 0 0 40px rgba(209,171,92,0.08)",

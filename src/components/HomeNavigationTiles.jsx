@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronRight, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Home, Users, Church, ClipboardList, MapPin, Share2, Flame, ListChecks, Bot } from "lucide-react";
-import UcdhWatermark from "./UcdhWatermark";
 import AnimatedIcon from "./AnimatedIcon";
 import NavModal from "./NavModal";
 import { useAuth } from "@/lib/AuthContext";
@@ -174,11 +173,12 @@ function TileItem({ tile, onOpenModal, onNavigate }) {
   return (
     <button
       onClick={() => hasItems ? onOpenModal(tile) : onNavigate(tile.href)}
-      className="w-full relative overflow-hidden rounded-full h-[100px] lg:h-[80px] active:scale-[0.98]"
+      className="w-full relative overflow-hidden rounded-full h-[56px] lg:h-[52px] active:scale-[0.97]"
       style={{
         WebkitTapHighlightColor: 'transparent',
-        transition: 'transform 0.1s ease',
-        border: '1px solid rgba(209,171,92,0.25)',
+        transition: 'transform 0.12s ease',
+        border: '1.5px solid rgba(209,171,92,0.45)',
+        boxShadow: '0 0 10px rgba(209,171,92,0.06)',
       }}
     >
       <img
@@ -190,23 +190,22 @@ function TileItem({ tile, onOpenModal, onNavigate }) {
       />
       <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
 
-      <div className="relative z-10 flex items-center h-full px-5 gap-3.5">
+      <div className="relative z-10 flex items-center h-full px-4 gap-3">
         {TileIcon && (
           <AnimatedIcon
             icon={TileIcon}
-            size={20}
-            containerSize="w-10 h-10"
+            size={16}
+            containerSize="w-7 h-7"
             gradient="gold"
             animate={true}
           />
         )}
 
-        <span className="font-sans font-semibold text-white text-[17px] tracking-wide flex-1 text-left">
+        <span className="font-sans font-semibold text-white text-[14px] tracking-wide flex-1 text-left">
           {tile.label}
         </span>
-        <UcdhWatermark className="absolute bottom-1 right-14 w-8 h-8" />
 
-        <ChevronRight size={16} className="text-white/40 shrink-0" />
+        <ChevronRight size={14} className="text-ndfm-gold/40 shrink-0" />
       </div>
     </button>
   );
@@ -257,21 +256,21 @@ function HalfPill({ pill, onNavigate, devocionalTitle, onOpenModal }) {
     <div className="flex-1 min-w-0">
       <button
         onClick={() => hasItems ? onOpenModal(pill) : onNavigate(pill.href)}
-        className="w-full relative overflow-hidden rounded-full h-[72px] active:scale-[0.98]"
-        style={{ WebkitTapHighlightColor: 'transparent', transition: 'transform 0.1s ease', border: '1px solid rgba(209,171,92,0.25)' }}
+        className="w-full relative overflow-hidden rounded-full h-[48px] active:scale-[0.97]"
+        style={{ WebkitTapHighlightColor: 'transparent', transition: 'transform 0.12s ease', border: '1.5px solid rgba(209,171,92,0.45)', boxShadow: '0 0 8px rgba(209,171,92,0.05)' }}
       >
         <img src={pill.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.28)' }} loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
-        <div className="relative z-10 flex items-center h-full px-4 gap-2.5">
+        <div className="relative z-10 flex items-center h-full px-3.5 gap-2">
           <AnimatedIcon
             icon={Icon}
-            size={16}
-            containerSize="w-8 h-8"
+            size={14}
+            containerSize="w-6 h-6"
             gradient="gold"
             animate={true}
           />
           <div className="flex-1 text-left min-w-0">
-            <span className="font-sans font-semibold text-white text-[13px] tracking-wide block truncate">{pill.label}</span>
+            <span className="font-sans font-semibold text-white text-[12px] tracking-wide block truncate">{pill.label}</span>
             {pill.showDevocional && devocionalTitle && (
               <span className="font-sans text-[9px] text-ndfm-gold/70 truncate block">{devocionalTitle}</span>
             )}
@@ -325,7 +324,7 @@ export default function HomeNavigationTiles() {
   return (
     <section className="py-5 px-4 lg:px-20 max-w-[1200px] mx-auto">
       
-      <div className="space-y-3">
+      <div className="space-y-2">
         {visibleTiles.map(tile => (
           <TileItem
             key={tile.href}
