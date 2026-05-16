@@ -3,11 +3,11 @@ import { useNavigate, useLocation } from "react-router-dom";
 import NavModalCard from "./NavModalCard";
 
 /*
- * NavModal — iOS-style bottom sheet with:
- *  • Spring-physics swipe-to-dismiss (handle + full sheet)
- *  • Velocity-based fast dismiss
+ * NavModal — iOS-style centered sheet with:
+ *  • Spring-physics rAF dismiss (velocity-boosted)
+ *  • Proper max-w-md centering via left-1/2 translate
+ *  • overscroll-behavior: contain + iOS body scroll lock
  *  • Frosted-glass backdrop + sheet
- *  • Scale + opacity entrance like UIKit sheet presentation
  */
 
 /* ── Hero images per category ── */
@@ -129,46 +129,99 @@ const ITEM_META = {
 
 const FALLBACK_IMG = "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60";
 
-/* Spring physics: CSS transition that mimics UIKit's default spring */
-const SPRING = "transform 0.52s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.32s ease";
-const DISMISS_SPRING = "transform 0.3s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.22s ease";
+/* ── Spring physics constants ── */
+const SPRING_STIFFNESS = 0.09;
+const SPRING_DAMPING = 0.92;
+const VELOCITY_THRESHOLD = 0.65; // px/ms
+const DISTANCE_THRESHOLD = 160;  // px
 
-/* Velocity threshold — pixels/ms for fast swipe */
-const VELOCITY_THRESHOLD = 0.5;
-/* Distance threshold for slow drag dismiss */
-const DISTANCE_THRESHOLD = 120;
+/* CSS spring for open animation */
+const OPEN_SPRING = "transform 0.48s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease";
 
 export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
   const navigate = useNavigate();
   const location = useLocation();
   const savedScrollY = useRef(0);
   const scrollRef = useRef(null);
+  const sheetRef = useRef(null);
+  const animFrame = useRef(null);
 
   const [mounted, setMounted] = useState(false);
   const [phase, setPhase] = useState("idle"); // idle | entering | open | dismissing
-  const [dragY, setDragY] = useState(0);
 
-  /* Touch tracking refs */
-  const touchState = useRef({
+  /* Spring physics state — kept in ref for rAF performance */
+  const spring = useRef({
+    position: 0,      // current translateY
+    velocity: 0,      // spring velocity
+    target: 0,        // target position
+    scale: 1,
+    opacity: 1,
+  });
+
+  /* Touch tracking ref */
+  const touch = useRef({
     startY: 0,
-    startTime: 0,
     lastY: 0,
     lastTime: 0,
     active: false,
-    fromHandle: false,
+    velocity: 0,
   });
 
-  /* ── Lifecycle: mount → enter → open, close → dismiss → unmount ── */
+  /* ── Apply transform directly to DOM for 60fps ── */
+  const applyTransform = useCallback((y, scale, opacity) => {
+    const el = sheetRef.current;
+    if (!el) return;
+    el.style.transform = `translateY(${y}px) scale(${scale})`;
+    el.style.opacity = opacity;
+  }, []);
+
+  /* ── rAF spring animation loop ── */
+  const runSpring = useCallback(() => {
+    const s = spring.current;
+    const diff = s.target - s.position;
+    s.velocity += diff * SPRING_STIFFNESS;
+    s.velocity *= SPRING_DAMPING;
+    s.position += s.velocity;
+
+    // Derive scale & opacity from position
+    const progress = Math.min(1, Math.max(0, s.position / 400));
+    s.scale = 1 - progress * 0.12; // 1 → 0.88
+    s.opacity = 1 - progress * 1.2; // fades out
+    if (s.opacity < 0) s.opacity = 0;
+
+    applyTransform(s.position, s.scale, s.opacity);
+
+    if (Math.abs(diff) > 0.5 || Math.abs(s.velocity) > 0.4) {
+      animFrame.current = requestAnimationFrame(runSpring);
+    } else {
+      // Settled
+      s.position = s.target;
+      applyTransform(s.target, s.target === 0 ? 1 : s.scale, s.target === 0 ? 1 : s.opacity);
+
+      // If settled at dismiss target, actually close
+      if (s.target > 200) {
+        onClose();
+      }
+    }
+  }, [applyTransform, onClose]);
+
+  /* ── Lifecycle ── */
   useEffect(() => {
     if (isOpen) {
       setMounted(true);
-      setDragY(0);
       setPhase("entering");
-      // Double rAF for paint then animate
+      // Reset spring
+      const s = spring.current;
+      s.position = 0;
+      s.velocity = 0;
+      s.target = 0;
+      s.scale = 1;
+      s.opacity = 1;
+      cancelAnimationFrame(animFrame.current);
       requestAnimationFrame(() => requestAnimationFrame(() => setPhase("open")));
     } else if (phase !== "idle") {
       setPhase("dismissing");
-      const t = setTimeout(() => { setPhase("idle"); setMounted(false); }, 380);
+      const t = setTimeout(() => { setPhase("idle"); setMounted(false); }, 420);
       return () => clearTimeout(t);
     }
   }, [isOpen]);
@@ -181,7 +234,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
     return () => window.removeEventListener("keydown", h);
   }, [isOpen, onClose]);
 
-  /* iOS body scroll lock */
+  /* ── iOS body scroll lock — position:fixed pattern ── */
   useEffect(() => {
     if (!isOpen) return;
     savedScrollY.current = window.scrollY;
@@ -201,70 +254,86 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
     };
   }, [isOpen]);
 
-  /* ── Touch handlers for swipe-to-dismiss ── */
+  /* ── Touch handlers ── */
   const onTouchStart = useCallback((e) => {
     const scrollEl = scrollRef.current;
     const isHandle = e.target.closest("[data-drag-handle]");
-    // Allow swipe from handle always, or from scroll area only when scrolled to top
-    if (!isHandle && scrollEl && scrollEl.scrollTop > 2) return;
+    // Only start drag from handle, or from scroll area when scrolled to top
+    if (!isHandle && scrollEl && scrollEl.scrollTop > 5) return;
 
-    const t = e.touches[0];
-    touchState.current = {
-      startY: t.clientY,
-      startTime: Date.now(),
-      lastY: t.clientY,
+    cancelAnimationFrame(animFrame.current);
+
+    const y = e.touches[0].clientY;
+    touch.current = {
+      startY: y,
+      lastY: y,
       lastTime: Date.now(),
       active: true,
-      fromHandle: !!isHandle,
+      velocity: 0,
     };
+
+    // Remove CSS transition for direct tracking
+    if (sheetRef.current) sheetRef.current.style.transition = "none";
   }, []);
 
   const onTouchMove = useCallback((e) => {
-    const ts = touchState.current;
-    if (!ts.active) return;
+    const t = touch.current;
+    if (!t.active) return;
+
     const y = e.touches[0].clientY;
-    const diff = y - ts.startY;
+    const diff = y - t.startY;
 
     // Only allow downward drag
     if (diff < 0) {
-      ts.active = false;
-      setDragY(0);
+      t.active = false;
+      applyTransform(0, 1, 1);
       return;
     }
 
-    // Prevent scroll while dragging sheet
+    // Prevent background scroll while dragging sheet
     e.preventDefault();
 
-    // Track for velocity calc
-    ts.lastY = y;
-    ts.lastTime = Date.now();
+    // Velocity calculation
+    const now = Date.now();
+    const dt = now - t.lastTime || 16;
+    t.velocity = (y - t.lastY) / dt;
+    t.lastY = y;
+    t.lastTime = now;
 
-    // Rubber-band effect: diminishing returns past threshold
+    // Apply with rubber-band dampening past threshold
     const dampened = diff < DISTANCE_THRESHOLD
       ? diff
       : DISTANCE_THRESHOLD + (diff - DISTANCE_THRESHOLD) * 0.35;
 
-    setDragY(dampened);
-  }, []);
+    const progress = dampened / 400;
+    const scale = Math.max(0.88, 1 - progress * 0.12);
+    const opacity = Math.max(0.15, 1 - progress);
+
+    spring.current.position = dampened;
+    applyTransform(dampened, scale, opacity);
+  }, [applyTransform]);
 
   const onTouchEnd = useCallback(() => {
-    const ts = touchState.current;
-    if (!ts.active) { setDragY(0); return; }
-    ts.active = false;
+    const t = touch.current;
+    if (!t.active) return;
+    t.active = false;
 
-    const totalDiff = ts.lastY - ts.startY;
-    const elapsed = Math.max(1, ts.lastTime - ts.startTime);
-    const velocity = totalDiff / elapsed; // px/ms
+    const totalDiff = t.lastY - t.startY;
+    const s = spring.current;
 
-    // Dismiss if fast swipe OR dragged far enough
-    if (velocity > VELOCITY_THRESHOLD || totalDiff > DISTANCE_THRESHOLD) {
-      setDragY(DISTANCE_THRESHOLD + 1); // triggers dismiss state
-      setTimeout(onClose, 220);
+    // Decide: dismiss or snap back
+    if (t.velocity > VELOCITY_THRESHOLD || totalDiff > DISTANCE_THRESHOLD) {
+      // Dismiss with velocity boost
+      s.target = window.innerHeight * 0.9;
+      s.velocity = Math.max(t.velocity * 20, 8);
     } else {
-      // Snap back with spring
-      setDragY(0);
+      // Snap back
+      s.target = 0;
+      s.velocity = t.velocity * -12;
     }
-  }, [onClose]);
+
+    runSpring();
+  }, [runSpring]);
 
   const handleNavigate = (href) => {
     onClose();
@@ -275,39 +344,28 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
 
   const filteredItems = items ? items.filter(i => i.type !== "section") : [];
   const hero = heroImage || HERO_IMAGES[label] || FALLBACK_IMG;
-
-  const isActive = touchState.current.active;
   const isOpen_ = phase === "open";
   const isDismissing = phase === "dismissing";
+  const isEntering = phase === "entering";
 
-  /* Sheet transform */
-  let sheetY, sheetOpacity, sheetScale, transition;
-  if (isActive && dragY > 0) {
-    // Dragging — no transition, direct tracking
-    sheetY = dragY;
-    sheetOpacity = Math.max(0.15, 1 - dragY / 500);
-    sheetScale = Math.max(0.92, 1 - dragY / 3000);
-    transition = "none";
-  } else if (isDismissing || dragY > DISTANCE_THRESHOLD) {
-    sheetY = 120;
-    sheetOpacity = 0;
-    sheetScale = 0.88;
-    transition = DISMISS_SPRING;
-  } else if (isOpen_ && dragY === 0) {
-    sheetY = 0;
-    sheetOpacity = 1;
-    sheetScale = 1;
-    transition = SPRING;
-  } else {
-    // entering — iOS pageSheet scale-up presentation
-    sheetY = 30;
-    sheetOpacity = 0;
-    sheetScale = 0.88;
-    transition = SPRING;
+  /* Backdrop opacity */
+  const backdropOpacity = isOpen_ ? 1 : 0;
+
+  /* Sheet initial style (entering state handled by CSS, then rAF takes over) */
+  const sheetStyle = {};
+  if (isEntering) {
+    sheetStyle.transform = "translateY(40px) scale(0.88)";
+    sheetStyle.opacity = 0;
+    sheetStyle.transition = "none";
+  } else if (isOpen_) {
+    sheetStyle.transform = "translateY(0px) scale(1)";
+    sheetStyle.opacity = 1;
+    sheetStyle.transition = OPEN_SPRING;
+  } else if (isDismissing) {
+    sheetStyle.transform = "translateY(100px) scale(0.88)";
+    sheetStyle.opacity = 0;
+    sheetStyle.transition = "transform 0.35s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.25s ease";
   }
-
-  /* Backdrop opacity tracks sheet */
-  const backdropOpacity = isOpen_ ? Math.max(0, 1 - dragY / 400) : isDismissing ? 0 : 0;
 
   return (
     <>
@@ -320,33 +378,35 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
           backdropFilter: "blur(24px) saturate(180%)",
           WebkitBackdropFilter: "blur(24px) saturate(180%)",
           opacity: backdropOpacity,
-          transition: isActive ? "none" : "opacity 0.35s ease",
+          transition: "opacity 0.35s ease",
+          pointerEvents: isOpen_ ? "auto" : isDismissing ? "none" : "none",
         }}
       />
 
-      {/* ── Sheet Container — centered like iOS .pageSheet ── */}
+      {/* ── Sheet wrapper — centered with inset-x-0 + mx-auto ── */}
       <div
-        className="fixed z-[101] inset-0 flex items-center justify-center px-4"
+        className="fixed z-[101] inset-0 flex items-center justify-center"
         onClick={onClose}
+        style={{ pointerEvents: isOpen_ ? "auto" : isDismissing ? "none" : "none" }}
       >
         <div
-          className="w-full max-w-[520px] flex flex-col overflow-hidden"
+          ref={sheetRef}
+          className="w-full max-w-md mx-4 flex flex-col overflow-hidden"
           onClick={(e) => e.stopPropagation()}
           onTouchStart={onTouchStart}
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
           style={{
-            maxHeight: "min(82vh, 700px)",
+            maxHeight: "min(85vh, 720px)",
             borderRadius: 28,
             background: "linear-gradient(180deg, rgba(32,28,24,0.97) 0%, rgba(18,16,14,0.98) 100%)",
             boxShadow: "0 24px 80px rgba(0,0,0,0.7), 0 0 0 0.5px rgba(209,171,92,0.12), inset 0 1px 0 rgba(255,255,255,0.04)",
             backdropFilter: "blur(40px) saturate(200%)",
             WebkitBackdropFilter: "blur(40px) saturate(200%)",
-            transform: `translateY(${sheetY}px) scale(${sheetScale})`,
             transformOrigin: "center center",
-            opacity: sheetOpacity,
-            transition,
             willChange: "transform, opacity",
+            touchAction: "none",
+            ...sheetStyle,
           }}
         >
           {/* ── Drag Handle ── */}
@@ -380,7 +440,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
                 </h2>
               </div>
 
-              {/* Close button — top right */}
+              {/* Close button */}
               <button
                 onClick={onClose}
                 className="absolute top-2.5 right-2.5 font-sans text-[13px] font-semibold text-ndfm-gold/90 active:opacity-50 transition-opacity bg-black/30 backdrop-blur-md rounded-full px-3.5 py-1.5"
@@ -391,7 +451,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
             </div>
           </div>
 
-          {/* ── Scrollable Items ── */}
+          {/* ── Scrollable Items — overscroll contained ── */}
           <div
             ref={scrollRef}
             className="flex-1 overflow-y-auto px-3 pb-8 mt-2"
@@ -399,6 +459,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
               WebkitOverflowScrolling: "touch",
               overscrollBehavior: "contain",
               touchAction: "pan-y",
+              scrollbarWidth: "none",
             }}
           >
             <div className="space-y-1.5">
