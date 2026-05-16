@@ -3,9 +3,11 @@ import { useNavigate, useLocation } from "react-router-dom";
 import NavModalCard from "./NavModalCard";
 
 /*
- * NavModal — Centered floating card with hero header.
- * Drag handle at top for iOS-native swipe-down-to-dismiss.
- * Card is always centered (never stuck to bottom).
+ * NavModal — iOS-style bottom sheet with:
+ *  • Spring-physics swipe-to-dismiss (handle + full sheet)
+ *  • Velocity-based fast dismiss
+ *  • Frosted-glass backdrop + sheet
+ *  • Scale + opacity entrance like UIKit sheet presentation
  */
 
 /* ── Hero images per category ── */
@@ -37,7 +39,7 @@ const HERO_IMAGES = {
   "LÍDERES": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=60",
 };
 
-/* ── Per-item metadata with semantic images ── */
+/* ── Per-item metadata ── */
 const ITEM_META = {
   "/virtual-tour": { sub: "Conoce nuestras instalaciones", tag: "Experiencia", img: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=400&q=60" },
   "/equipo-ministerial": { sub: "Pastores y líderes", tag: "Liderazgo", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
@@ -125,34 +127,53 @@ const ITEM_META = {
   "/changelog": { sub: "Novedades de la app", tag: "Changelog", img: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=60" },
 };
 
-/* Fallback image for items not in ITEM_META */
 const FALLBACK_IMG = "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60";
+
+/* Spring physics: CSS transition that mimics UIKit's default spring */
+const SPRING = "transform 0.52s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.32s ease";
+const DISMISS_SPRING = "transform 0.3s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.22s ease";
+
+/* Velocity threshold — pixels/ms for fast swipe */
+const VELOCITY_THRESHOLD = 0.5;
+/* Distance threshold for slow drag dismiss */
+const DISTANCE_THRESHOLD = 120;
 
 export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
   const navigate = useNavigate();
   const location = useLocation();
   const savedScrollY = useRef(0);
-  const [visible, setVisible] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  /* Swipe-to-dismiss — only from the drag handle zone */
   const scrollRef = useRef(null);
-  const dragStartY = useRef(0);
-  const [dragOffset, setDragOffset] = useState(0);
-  const dragging = useRef(false);
 
+  const [mounted, setMounted] = useState(false);
+  const [phase, setPhase] = useState("idle"); // idle | entering | open | dismissing
+  const [dragY, setDragY] = useState(0);
+
+  /* Touch tracking refs */
+  const touchState = useRef({
+    startY: 0,
+    startTime: 0,
+    lastY: 0,
+    lastTime: 0,
+    active: false,
+    fromHandle: false,
+  });
+
+  /* ── Lifecycle: mount → enter → open, close → dismiss → unmount ── */
   useEffect(() => {
     if (isOpen) {
       setMounted(true);
-      setDragOffset(0);
-      requestAnimationFrame(() => requestAnimationFrame(() => setVisible(true)));
-    } else {
-      setVisible(false);
-      const t = setTimeout(() => setMounted(false), 340);
+      setDragY(0);
+      setPhase("entering");
+      // Double rAF for paint then animate
+      requestAnimationFrame(() => requestAnimationFrame(() => setPhase("open")));
+    } else if (phase !== "idle") {
+      setPhase("dismissing");
+      const t = setTimeout(() => { setPhase("idle"); setMounted(false); }, 380);
       return () => clearTimeout(t);
     }
   }, [isOpen]);
 
+  /* Escape key */
   useEffect(() => {
     if (!isOpen) return;
     const h = (e) => { if (e.key === "Escape") onClose(); };
@@ -160,7 +181,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
     return () => window.removeEventListener("keydown", h);
   }, [isOpen, onClose]);
 
-  /* iOS scroll lock */
+  /* iOS body scroll lock */
   useEffect(() => {
     if (!isOpen) return;
     savedScrollY.current = window.scrollY;
@@ -180,161 +201,228 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
     };
   }, [isOpen]);
 
-  /* Drag handle touch handlers — isolated from scroll area */
-  const handleDragStart = useCallback((e) => {
-    dragStartY.current = e.touches[0].clientY;
-    dragging.current = true;
+  /* ── Touch handlers for swipe-to-dismiss ── */
+  const onTouchStart = useCallback((e) => {
+    const scrollEl = scrollRef.current;
+    const isHandle = e.target.closest("[data-drag-handle]");
+    // Allow swipe from handle always, or from scroll area only when scrolled to top
+    if (!isHandle && scrollEl && scrollEl.scrollTop > 2) return;
+
+    const t = e.touches[0];
+    touchState.current = {
+      startY: t.clientY,
+      startTime: Date.now(),
+      lastY: t.clientY,
+      lastTime: Date.now(),
+      active: true,
+      fromHandle: !!isHandle,
+    };
   }, []);
 
-  const handleDragMove = useCallback((e) => {
-    if (!dragging.current) return;
-    const diff = e.touches[0].clientY - dragStartY.current;
-    if (diff < 0) return; // only downward
-    e.preventDefault();
-    setDragOffset(diff);
-  }, []);
+  const onTouchMove = useCallback((e) => {
+    const ts = touchState.current;
+    if (!ts.active) return;
+    const y = e.touches[0].clientY;
+    const diff = y - ts.startY;
 
-  const handleDragEnd = useCallback(() => {
-    if (!dragging.current) return;
-    dragging.current = false;
-    if (dragOffset > 80) {
-      setDragOffset(500);
-      setTimeout(onClose, 180);
-    } else {
-      setDragOffset(0);
+    // Only allow downward drag
+    if (diff < 0) {
+      ts.active = false;
+      setDragY(0);
+      return;
     }
-  }, [dragOffset, onClose]);
+
+    // Prevent scroll while dragging sheet
+    e.preventDefault();
+
+    // Track for velocity calc
+    ts.lastY = y;
+    ts.lastTime = Date.now();
+
+    // Rubber-band effect: diminishing returns past threshold
+    const dampened = diff < DISTANCE_THRESHOLD
+      ? diff
+      : DISTANCE_THRESHOLD + (diff - DISTANCE_THRESHOLD) * 0.35;
+
+    setDragY(dampened);
+  }, []);
+
+  const onTouchEnd = useCallback(() => {
+    const ts = touchState.current;
+    if (!ts.active) { setDragY(0); return; }
+    ts.active = false;
+
+    const totalDiff = ts.lastY - ts.startY;
+    const elapsed = Math.max(1, ts.lastTime - ts.startTime);
+    const velocity = totalDiff / elapsed; // px/ms
+
+    // Dismiss if fast swipe OR dragged far enough
+    if (velocity > VELOCITY_THRESHOLD || totalDiff > DISTANCE_THRESHOLD) {
+      setDragY(window.innerHeight);
+      setTimeout(onClose, 200);
+    } else {
+      // Snap back with spring
+      setDragY(0);
+    }
+  }, [onClose]);
 
   const handleNavigate = (href) => {
     onClose();
-    setTimeout(() => { navigate(href); window.scrollTo({ top: 0 }); }, 150);
+    setTimeout(() => { navigate(href); window.scrollTo({ top: 0 }); }, 180);
   };
 
   if (!mounted) return null;
 
   const filteredItems = items ? items.filter(i => i.type !== "section") : [];
-  const hero = heroImage || HERO_IMAGES[label] || "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60";
+  const hero = heroImage || HERO_IMAGES[label] || FALLBACK_IMG;
 
-  const yOffset = visible ? dragOffset : 50;
-  const opacity = visible ? Math.max(0.2, 1 - dragOffset / 400) : 0;
-  const scale = visible ? Math.max(0.9, 1 - dragOffset / 2500) : 0.94;
+  const isActive = touchState.current.active;
+  const isOpen_ = phase === "open";
+  const isDismissing = phase === "dismissing";
+
+  /* Sheet transform */
+  let sheetY, sheetOpacity, sheetScale, transition;
+  if (isActive && dragY > 0) {
+    // Dragging — no transition, direct tracking
+    sheetY = dragY;
+    sheetOpacity = Math.max(0.15, 1 - dragY / 500);
+    sheetScale = Math.max(0.92, 1 - dragY / 3000);
+    transition = "none";
+  } else if (isDismissing || dragY > DISTANCE_THRESHOLD) {
+    sheetY = window.innerHeight;
+    sheetOpacity = 0;
+    sheetScale = 0.9;
+    transition = DISMISS_SPRING;
+  } else if (isOpen_ && dragY === 0) {
+    sheetY = 0;
+    sheetOpacity = 1;
+    sheetScale = 1;
+    transition = SPRING;
+  } else {
+    // entering
+    sheetY = 60;
+    sheetOpacity = 0;
+    sheetScale = 0.92;
+    transition = SPRING;
+  }
+
+  /* Backdrop opacity tracks sheet */
+  const backdropOpacity = isOpen_ ? Math.max(0, 1 - dragY / 400) : isDismissing ? 0 : 0;
 
   return (
     <>
-      {/* Backdrop */}
+      {/* ── Frosted Backdrop ── */}
       <div
         className="fixed inset-0 z-[100]"
         onClick={onClose}
         style={{
-          background: "rgba(0,0,0,0.72)",
-          backdropFilter: "blur(20px) saturate(180%)",
-          WebkitBackdropFilter: "blur(20px) saturate(180%)",
-          opacity: visible ? 1 : 0,
-          transition: "opacity 0.3s ease",
+          background: "rgba(0,0,0,0.65)",
+          backdropFilter: "blur(24px) saturate(180%)",
+          WebkitBackdropFilter: "blur(24px) saturate(180%)",
+          opacity: backdropOpacity,
+          transition: isActive ? "none" : "opacity 0.35s ease",
         }}
       />
 
-      {/* Card — always vertically + horizontally centered */}
+      {/* ── Sheet Container ── */}
       <div
-        className="fixed z-[101] inset-0 flex items-center justify-center px-4"
+        className="fixed z-[101] inset-0 flex items-end justify-center"
         onClick={onClose}
+        style={{
+          paddingBottom: "env(safe-area-inset-bottom)",
+        }}
       >
         <div
-          className="w-full max-w-[520px] rounded-3xl overflow-hidden flex flex-col"
+          className="w-full max-w-[520px] flex flex-col overflow-hidden"
           onClick={(e) => e.stopPropagation()}
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
           style={{
-            maxHeight: "min(80vh, 680px)",
-            background: "linear-gradient(180deg, #1E1B18 0%, #141210 100%)",
-            boxShadow: "0 24px 80px rgba(0,0,0,0.7), 0 0 0 0.5px rgba(209,171,92,0.12)",
-            transform: `translateY(${yOffset}px) scale(${scale})`,
-            opacity,
-            transition: dragging.current
-              ? "none"
-              : "transform 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.28s ease-out",
+            maxHeight: "min(88vh, 720px)",
+            borderRadius: "24px 24px 0 0",
+            background: "linear-gradient(180deg, rgba(32,28,24,0.97) 0%, rgba(18,16,14,0.98) 100%)",
+            boxShadow: "0 -8px 60px rgba(0,0,0,0.6), 0 0 0 0.5px rgba(209,171,92,0.1), inset 0 1px 0 rgba(255,255,255,0.04)",
+            backdropFilter: "blur(40px) saturate(200%)",
+            WebkitBackdropFilter: "blur(40px) saturate(200%)",
+            transform: `translateY(${sheetY}px) scale(${sheetScale})`,
+            transformOrigin: "bottom center",
+            opacity: sheetOpacity,
+            transition,
+            willChange: "transform, opacity",
           }}
         >
-          {/* ── Drag Handle Zone ── swipe here to dismiss */}
+          {/* ── Drag Handle ── */}
           <div
-            className="shrink-0 relative"
-            onTouchStart={handleDragStart}
-            onTouchMove={handleDragMove}
-            onTouchEnd={handleDragEnd}
+            data-drag-handle="true"
+            className="shrink-0 flex justify-center pt-3 pb-1 cursor-grab active:cursor-grabbing"
             style={{ touchAction: "none" }}
           >
-            {/* Visible grab bar */}
-            <div className="absolute top-0 left-0 right-0 z-20 flex justify-center pt-2.5">
-              <div className="w-10 h-[5px] rounded-full bg-white/20" />
-            </div>
+            <div className="w-10 h-[5px] rounded-full bg-white/25" />
+          </div>
 
-            {/* Hero image */}
-            <div className="h-[130px] w-full overflow-hidden relative">
+          {/* ── Hero Header ── */}
+          <div className="shrink-0 relative mx-3 rounded-2xl overflow-hidden" data-drag-handle="true" style={{ touchAction: "none" }}>
+            <div className="h-[120px] w-full overflow-hidden relative">
               <img
                 src={hero}
                 alt=""
                 className="w-full h-full object-cover"
-                style={{ filter: "brightness(0.45)" }}
+                style={{ filter: "brightness(0.4) saturate(1.2)" }}
                 loading="eager"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-[#1E1B18]" />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-[rgba(32,28,24,0.95)]" />
 
-              {/* Label overlay */}
-              <div className="absolute bottom-0 left-0 right-0 px-5 pb-3">
-                <span className="font-sans text-[9px] font-bold tracking-[2.5px] text-ndfm-gold/80 uppercase">
-                  {label}
+              {/* Label */}
+              <div className="absolute bottom-0 left-0 right-0 px-4 pb-3">
+                <span className="font-sans text-[8px] font-bold tracking-[3px] text-ndfm-gold/70 uppercase">
+                  Explorar
                 </span>
-                <h2 className="font-serif font-bold text-[18px] text-white leading-tight mt-0.5">
+                <h2 className="font-serif font-bold text-[19px] text-white leading-tight mt-0.5">
                   {label}
                 </h2>
               </div>
-            </div>
 
-            {/* Logo + close — on top of hero */}
-            <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-4 pt-7">
-              <div className="w-8 h-8 rounded-lg overflow-hidden ring-1 ring-white/20 shrink-0">
-                <img
-                  src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
-                  alt="NDFM" className="w-full h-full object-cover"
-                />
-              </div>
+              {/* Close button — top right */}
               <button
                 onClick={onClose}
-                className="font-sans text-[14px] font-semibold text-ndfm-gold active:opacity-60 transition-opacity"
-                style={{ minHeight: 44, minWidth: 44, display: "flex", alignItems: "center", justifyContent: "center" }}
+                className="absolute top-2.5 right-2.5 font-sans text-[13px] font-semibold text-ndfm-gold/90 active:opacity-50 transition-opacity bg-black/30 backdrop-blur-md rounded-full px-3.5 py-1.5"
+                style={{ WebkitBackdropFilter: "blur(12px)", minHeight: 36, minWidth: 36 }}
               >
                 Cerrar
               </button>
             </div>
           </div>
 
-          {/* ── Scrollable list ── independent from drag handle */}
+          {/* ── Scrollable Items ── */}
           <div
             ref={scrollRef}
-            className="flex-1 overflow-y-auto px-3 pb-6"
+            className="flex-1 overflow-y-auto px-3 pb-8 mt-2"
             style={{
               WebkitOverflowScrolling: "touch",
               overscrollBehavior: "contain",
               touchAction: "pan-y",
             }}
           >
-            <div className="space-y-1.5 pt-2">
+            <div className="space-y-1.5">
               {filteredItems.map((item, idx) => {
                 const baseHref = (item.href || "").split("?")[0];
-                const meta = ITEM_META[baseHref] || {};
-                const isActive = location.pathname === baseHref;
-                // Ensure every item has an image
-                const itemWithImg = { ...meta };
-                if (!itemWithImg.img) itemWithImg.img = item.image || FALLBACK_IMG;
-                if (!itemWithImg.sub) itemWithImg.sub = "";
-                if (!itemWithImg.tag) itemWithImg.tag = "";
+                const rawMeta = ITEM_META[baseHref] || {};
+                const meta = {
+                  img: rawMeta.img || item.image || FALLBACK_IMG,
+                  sub: rawMeta.sub || "",
+                  tag: rawMeta.tag || "",
+                };
+                const active = location.pathname === baseHref;
 
                 return (
                   <NavModalCard
                     key={`${item.label}-${item.href}-${idx}`}
                     item={item}
-                    meta={itemWithImg}
-                    isActive={isActive}
+                    meta={meta}
+                    isActive={active}
                     index={idx}
-                    visible={visible}
+                    visible={isOpen_}
                     onNavigate={handleNavigate}
                   />
                 );
