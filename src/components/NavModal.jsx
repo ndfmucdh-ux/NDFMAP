@@ -375,14 +375,14 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
 
   return (
     <>
-      {/* ── Frosted Backdrop ── */}
+      {/* ── iOS-style Frosted Backdrop — blurs actual page content ── */}
       <div
         className="fixed inset-0 z-[100]"
         onClick={onClose}
         style={{
-          background: "rgba(0,0,0,0.65)",
-          backdropFilter: "blur(24px) saturate(180%)",
-          WebkitBackdropFilter: "blur(24px) saturate(180%)",
+          background: "rgba(18,16,14,0.35)",
+          backdropFilter: "blur(40px) saturate(200%) brightness(0.7)",
+          WebkitBackdropFilter: "blur(40px) saturate(200%) brightness(0.7)",
           opacity: backdropOpacity,
           transition: "opacity 0.22s ease",
           pointerEvents: isOpen_ ? "auto" : isDismissing ? "none" : "none",
@@ -405,7 +405,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
           style={{
             maxHeight: "min(85vh, 720px)",
             borderRadius: 28,
-            background: "linear-gradient(180deg, rgba(32,28,24,0.97) 0%, rgba(18,16,14,0.98) 100%)",
+            background: "linear-gradient(180deg, rgba(32,28,24,0.92) 0%, rgba(18,16,14,0.95) 100%)",
             boxShadow: "0 24px 80px rgba(0,0,0,0.7), 0 0 0 0.5px rgba(209,171,92,0.12), inset 0 1px 0 rgba(255,255,255,0.04)",
             backdropFilter: "blur(40px) saturate(200%)",
             WebkitBackdropFilter: "blur(40px) saturate(200%)",
@@ -473,7 +473,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
                 const baseHref = (item.href || "").split("?")[0];
                 const rawMeta = ITEM_META[baseHref] || {};
                 const meta = {
-                  img: rawMeta.img || item.image || FALLBACK_IMG,
+                  img: rawMeta.img || item.image || hero || FALLBACK_IMG,
                   sub: rawMeta.sub || "",
                   tag: rawMeta.tag || "",
                 };

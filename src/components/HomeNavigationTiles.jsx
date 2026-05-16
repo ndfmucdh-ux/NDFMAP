@@ -173,7 +173,7 @@ function TileItem({ tile, onOpenModal, onNavigate }) {
   return (
     <button
       onClick={() => hasItems ? onOpenModal(tile) : onNavigate(tile.href)}
-      className="w-full relative overflow-hidden rounded-2xl h-[82px] lg:h-[74px] active:scale-[0.98]"
+      className="w-full relative overflow-hidden rounded-2xl h-[86px] lg:h-[78px] active:scale-[0.98]"
       style={{
         WebkitTapHighlightColor: 'transparent',
         transition: 'transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)',
@@ -327,9 +327,9 @@ export default function HomeNavigationTiles() {
   })) || null;
 
   return (
-    <section className="py-5 px-4 lg:px-20 max-w-[1200px] mx-auto">
+    <section className="py-5 px-2.5 lg:px-20 max-w-[1200px] mx-auto">
       
-      <div className="space-y-2.5">
+      <div className="space-y-2">
         {visibleTiles.map(tile => (
           <TileItem
             key={tile.href}
@@ -341,7 +341,7 @@ export default function HomeNavigationTiles() {
 
         {/* Half-width pill pairs at the bottom */}
         {HALF_PILL_PAIRS.map((pair, i) => (
-          <div key={`half-${i}`} className="flex gap-3 items-start">
+          <div key={`half-${i}`} className="flex gap-2 items-start">
             {pair.map(pill => (
               <HalfPill
                 key={pill.label}
