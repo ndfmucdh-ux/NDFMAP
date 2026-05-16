@@ -175,53 +175,57 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
     el.style.opacity = opacity;
   }, []);
 
-  /* ── rAF spring animation loop ── */
-  const runSpring = useCallback(() => {
+  /* ── rAF spring animation loop (snap-back only) ── */
+  const runSnapBack = useCallback(() => {
     const s = spring.current;
-    const diff = s.target - s.position;
+    const diff = 0 - s.position; // always snapping back to 0
     s.velocity += diff * SPRING_STIFFNESS;
     s.velocity *= SPRING_DAMPING;
     s.position += s.velocity;
 
-    // Derive scale & opacity from position
     const progress = Math.min(1, Math.max(0, s.position / 400));
-    s.scale = 1 - progress * 0.12; // 1 → 0.88
-    s.opacity = 1 - progress * 1.2; // fades out
-    if (s.opacity < 0) s.opacity = 0;
+    s.scale = 1 - progress * 0.12;
+    s.opacity = Math.max(0, 1 - progress * 1.2);
 
     applyTransform(s.position, s.scale, s.opacity);
 
     if (Math.abs(diff) > 0.5 || Math.abs(s.velocity) > 0.4) {
-      animFrame.current = requestAnimationFrame(runSpring);
+      animFrame.current = requestAnimationFrame(runSnapBack);
     } else {
-      // Settled
-      s.position = s.target;
-      applyTransform(s.target, s.target === 0 ? 1 : s.scale, s.target === 0 ? 1 : s.opacity);
-
-      // If settled at dismiss target, actually close
-      if (s.target > 200) {
-        onClose();
-      }
+      s.position = 0;
+      applyTransform(0, 1, 1);
     }
-  }, [applyTransform, onClose]);
+  }, [applyTransform]);
+
+  /* ── Fast CSS dismiss (no spring — predictable 250ms) ── */
+  const dismissSheet = useCallback(() => {
+    cancelAnimationFrame(animFrame.current);
+    const el = sheetRef.current;
+    if (el) {
+      el.style.transition = "transform 0.25s cubic-bezier(0.4, 0, 1, 1), opacity 0.18s ease";
+      el.style.transform = "translateY(80px) scale(0.92)";
+      el.style.opacity = "0";
+    }
+    // Tell parent to close after CSS transition completes
+    setTimeout(onClose, 200);
+  }, [onClose]);
 
   /* ── Lifecycle ── */
   useEffect(() => {
     if (isOpen) {
       setMounted(true);
       setPhase("entering");
-      // Reset spring
       const s = spring.current;
       s.position = 0;
       s.velocity = 0;
-      s.target = 0;
       s.scale = 1;
       s.opacity = 1;
       cancelAnimationFrame(animFrame.current);
       requestAnimationFrame(() => requestAnimationFrame(() => setPhase("open")));
     } else if (phase !== "idle") {
       setPhase("dismissing");
-      const t = setTimeout(() => { setPhase("idle"); setMounted(false); }, 420);
+      // Short timer — CSS dismiss is 250ms, unmount right after
+      const t = setTimeout(() => { setPhase("idle"); setMounted(false); }, 280);
       return () => clearTimeout(t);
     }
   }, [isOpen]);
@@ -319,26 +323,26 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
     t.active = false;
 
     const totalDiff = t.lastY - t.startY;
-    const s = spring.current;
 
-    // Decide: dismiss or snap back
     if (t.velocity > VELOCITY_THRESHOLD || totalDiff > DISTANCE_THRESHOLD) {
-      // Dismiss with velocity boost
-      s.target = window.innerHeight * 0.9;
-      s.velocity = Math.max(t.velocity * 20, 8);
+      // Dismiss — fast CSS transition, no spring
+      dismissSheet();
     } else {
-      // Snap back
-      s.target = 0;
-      s.velocity = t.velocity * -12;
+      // Snap back with spring physics
+      spring.current.velocity = t.velocity * -12;
+      runSnapBack();
     }
+  }, [dismissSheet, runSnapBack]);
 
-    runSpring();
-  }, [runSpring]);
-
-  const handleNavigate = (href) => {
+  const handleNavigate = useCallback((href) => {
+    // Instant close — no dismiss animation, page transition IS the feedback
+    cancelAnimationFrame(animFrame.current);
+    setPhase("idle");
+    setMounted(false);
     onClose();
-    setTimeout(() => { navigate(href); window.scrollTo({ top: 0 }); }, 180);
-  };
+    navigate(href);
+    window.scrollTo({ top: 0 });
+  }, [onClose, navigate]);
 
   if (!mounted) return null;
 
@@ -362,9 +366,11 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
     sheetStyle.opacity = 1;
     sheetStyle.transition = OPEN_SPRING;
   } else if (isDismissing) {
-    sheetStyle.transform = "translateY(100px) scale(0.88)";
+    // CSS dismiss already applied imperatively via dismissSheet()
+    // This is a fallback for backdrop-click / Escape / close-button dismiss
+    sheetStyle.transform = "translateY(80px) scale(0.92)";
     sheetStyle.opacity = 0;
-    sheetStyle.transition = "transform 0.35s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.25s ease";
+    sheetStyle.transition = "transform 0.25s cubic-bezier(0.4, 0, 1, 1), opacity 0.18s ease";
   }
 
   return (
@@ -378,7 +384,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
           backdropFilter: "blur(24px) saturate(180%)",
           WebkitBackdropFilter: "blur(24px) saturate(180%)",
           opacity: backdropOpacity,
-          transition: "opacity 0.35s ease",
+          transition: "opacity 0.22s ease",
           pointerEvents: isOpen_ ? "auto" : isDismissing ? "none" : "none",
         }}
       />
