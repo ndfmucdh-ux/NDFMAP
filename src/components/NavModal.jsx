@@ -38,16 +38,12 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
     return () => window.removeEventListener("keydown", handler);
   }, [isOpen, onClose, subModal]);
 
-  /* Prevent body scroll without position:fixed (avoids freeze) */
+  /* Prevent body scroll — lightweight approach, no position:fixed */
   useEffect(() => {
     if (!isOpen) return;
-    const body = document.body;
-    body.style.overflow = "hidden";
-    body.style.touchAction = "none";
-    return () => {
-      body.style.overflow = "";
-      body.style.touchAction = "";
-    };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
   }, [isOpen]);
 
   /* Handle item click — if item has sub-items, open sub-modal; otherwise navigate */
