@@ -427,9 +427,11 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
     min-height: unset;
     min-width: unset;
   }
-  /* Tab bar buttons are already correct size — override the global rule */
-  nav[class*="fixed bottom-0"] button {
-    min-height: 52px;
+  /* Top pill bar buttons — override the global min-height */
+  nav[class*="fixed top-0"] button,
+  div[class*="fixed top-0"] button {
+    min-height: unset;
+    min-width: unset;
   }
 
   /* ═══ iOS Momentum Scroll — native feel for scrollable containers ═══ */

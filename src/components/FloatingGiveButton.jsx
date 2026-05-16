@@ -22,7 +22,7 @@ export default function FloatingGiveButton() {
   if (hidden || dismissed) return null;
 
   return (
-    <div className="fixed bottom-24 left-4 lg:bottom-8 lg:left-8 z-[55] flex flex-col items-start gap-2 animate-[fadeIn_0.3s_ease-out]">
+    <div className="fixed bottom-6 left-4 lg:bottom-8 lg:left-8 z-[55] flex flex-col items-start gap-2 animate-[fadeIn_0.3s_ease-out]">
       <button onClick={() => setDismissed(true)} className="w-6 h-6 bg-black/60 rounded-full flex items-center justify-center text-white/40 hover:text-white transition-colors">
         <X size={12} />
       </button>
