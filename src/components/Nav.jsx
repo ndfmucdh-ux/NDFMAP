@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Menu, X, Search, Bell, User, Globe } from "lucide-react";
 import SearchModal from "./SearchModal";
+import NavModal from "./NavModal";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import { useTenant } from "@/context/TenantContext";
@@ -125,8 +126,9 @@ export default function Nav() {
   const campusLabel = currentCampus?.name ? `UCDH ${currentCampus.name}` : "UCDH";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState(null);
+  const [activeModal, setActiveModal] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
 
   // Cmd+K / Ctrl+K global keyboard shortcut for search
@@ -171,7 +173,7 @@ export default function Nav() {
 
   const scrollTo = (href) => {
     setMobileOpen(false);
-    setActiveDropdown(null);
+    setActiveModal(null);
     if (href === '/') {
       navigate('/');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -224,113 +226,58 @@ export default function Nav() {
           </div>
         </button>
 
-        {/* Desktop links */}
+        {/* Desktop links — click opens elegant modal card */}
         <ul className="hidden lg:flex items-center gap-1 list-none">
           {navLinks.filter(link => !link.leaderOnly || LEADER_ROLES.includes(user?.role) || SUPER_EMAILS.includes(user?.email)).map((link) =>
-          <li
-            key={link.label}
-            className="relative"
-            onMouseEnter={() => link.items && setActiveDropdown(link.label)}
-            onMouseLeave={() => setActiveDropdown(null)}>
-            
+          <li key={link.label}>
               <button
-              onClick={() => link.items ? setActiveDropdown(activeDropdown === link.label ? null : link.label) : scrollTo(link.href)}
+              onClick={() => link.items ? setActiveModal(activeModal === link.label ? null : link.label) : scrollTo(link.href)}
               className={`font-sans text-[12px] font-medium px-3 py-2 transition-colors duration-200 relative group ${
                 isLinkActive(link) ? "text-ndfm-gold" : "text-white/80 hover:text-ndfm-gold"
               }`}>
-              
                 {link.label}
                 <span className={`absolute bottom-1 left-3 h-px bg-ndfm-gold transition-all duration-300 ${
                   isLinkActive(link) ? "w-[calc(100%-24px)]" : "w-0 group-hover:w-[calc(100%-24px)]"
                 }`} />
               </button>
-
-              {link.items && activeDropdown === link.label &&
-            <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-72 z-50 animate-[fadeIn_0.15s_ease-out]">
-              <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl shadow-2xl py-3 backdrop-blur-xl">
-                  {link.items.filter(item => !item.leaderOnly || LEADER_ROLES.includes(user?.role) || SUPER_EMAILS.includes(user?.email)).map((item) =>
-              item.type === "section" ? (
-                <div key={item.label} className="px-4 pt-3 pb-1 first:pt-1">
-                  <p className="font-sans text-[9px] font-bold text-ndfm-gold/50 uppercase tracking-[2px]">{item.label}</p>
-                </div>
-              ) : item.type === "pill" ? (
-                <div key={item.label} className="px-3 py-1.5">
-                  <button onClick={() => scrollTo(item.href)} className="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-[rgba(209,171,92,0.1)] transition-all group/pill">
-                    <img src={item.image} alt={item.label} className="w-11 h-11 rounded-lg object-cover object-top border border-ndfm-gold/30 shadow-md shrink-0" />
-                    <div className="text-left">
-                      <span className="font-sans text-[13px] font-bold text-ndfm-gold group-hover/pill:text-ndfm-gold-light transition-colors">{item.label}</span>
-                      <span className="block font-sans text-[10px] text-white/35">Ver hub →</span>
-                    </div>
-                  </button>
-                  {item.sub && item.sub.map(s => (
-                    <button key={s.label} onClick={() => scrollTo(s.href)} className="w-full text-left pl-[60px] pr-4 py-1.5 font-sans text-[12px] text-white/50 hover:text-ndfm-gold hover:bg-[rgba(209,171,92,0.05)] transition-all flex items-center gap-2">
-                      <span className="w-1 h-1 rounded-full bg-ndfm-gold/30" />
-                      {s.label}
-                    </button>
-                  ))}
-                </div>
-              ) : (
-              <button
-                key={item.label}
-                onClick={() => scrollTo(item.href)}
-                className={`w-full text-left px-4 py-2.5 font-sans text-[13px] transition-all duration-150 flex items-center gap-2 ${
-                  location.pathname === item.href
-                    ? "text-ndfm-gold bg-ndfm-gold/8 font-bold"
-                    : "text-white/70 hover:text-ndfm-gold hover:bg-[rgba(209,171,92,0.08)]"
-                }`}>
-                
-                      <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === item.href ? "bg-ndfm-gold" : "bg-ndfm-gold/30"}`} />
-                      {item.label}
-                    </button>
-              ))}
-              </div>
-            </div>
-            }
             </li>
           )}
         </ul>
 
         {/* Right */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <div className="relative group hidden lg:block">
-            <button className="p-2 text-white/70 hover:text-ndfm-gold transition-colors flex items-center gap-1">
+          <div className="relative hidden lg:block">
+            <button onClick={() => setLangOpen(!langOpen)} className="p-2 text-white/70 hover:text-ndfm-gold transition-colors flex items-center gap-1">
               <Globe size={18} />
             </button>
-            <div className="absolute top-full right-0 mt-0 pt-2 w-36 bg-transparent hidden group-hover:block hover:block z-50">
-              <div className="bg-ndfm-surface border border-white/10 rounded-xl shadow-2xl py-2">
-               {['es|🇪🇸 Español', 'en|🇺🇸 English', 'pt|🇧🇷 Português', 'fr|🇫🇷 Français', 'ht|🇭🇹 Kreyòl'].map(lang => {
-                 const [code, name] = lang.split('|');
-                 return (
-                   <button key={code} onClick={() => {
-                     // Clear stale cookies
-                     document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-                     document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + window.location.hostname + ';';
-                     if (code === 'es') {
-                       document.cookie = 'googtrans=; path=/;';
-                       document.cookie = 'googtrans=; path=/; domain=.' + window.location.hostname + ';';
-                       window.location.reload();
-                       return;
-                     }
-                     // Set cookie for target language
-                     document.cookie = 'googtrans=/es/' + code + '; path=/;';
-                     document.cookie = 'googtrans=/es/' + code + '; path=/; domain=.' + window.location.hostname + ';';
-                     // Try using existing dropdown first
-                     const select = document.querySelector('.goog-te-combo');
-                     if (select) {
-                       select.value = code;
-                       select.dispatchEvent(new Event('change'));
-                     } else {
-                       // Reload to trigger translate with cookie
-                       window.location.reload();
-                     }
-                   }} className="w-full text-left px-4 py-2.5 text-[12px] text-white/70 hover:bg-white/5 hover:text-ndfm-gold transition-colors">
-                     {name}
-                   </button>
-                 );
-               })}
-               <div id="google_translate_element" className="hidden" />
+            {langOpen && (
+              <div className="fixed inset-0 z-[100]" onClick={() => setLangOpen(false)}>
+                <div className="absolute" style={{ top: 64, right: 120 }} onClick={e => e.stopPropagation()}>
+                  <div className="bg-ndfm-surface/95 backdrop-blur-2xl border border-[rgba(209,171,92,0.25)] rounded-2xl shadow-[0_16px_48px_rgba(0,0,0,0.5)] py-2 w-44 animate-fade-up">
+                    <p className="font-sans text-[9px] font-bold text-ndfm-gold/50 uppercase tracking-[2px] px-4 py-2">Idioma</p>
+                    {['es|🇪🇸 Español', 'en|🇺🇸 English', 'pt|🇧🇷 Português', 'fr|🇫🇷 Français', 'ht|🇭🇹 Kreyòl'].map(lang => {
+                      const [code, name] = lang.split('|');
+                      return (
+                        <button key={code} onClick={() => {
+                          setLangOpen(false);
+                          document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                          document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + window.location.hostname + ';';
+                          if (code === 'es') { window.location.reload(); return; }
+                          document.cookie = 'googtrans=/es/' + code + '; path=/;';
+                          document.cookie = 'googtrans=/es/' + code + '; path=/; domain=.' + window.location.hostname + ';';
+                          const select = document.querySelector('.goog-te-combo');
+                          if (select) { select.value = code; select.dispatchEvent(new Event('change')); }
+                          else window.location.reload();
+                        }} className="w-full text-left px-4 py-2.5 text-[13px] text-white/70 hover:bg-[rgba(209,171,92,0.08)] hover:text-ndfm-gold transition-all rounded-lg mx-1" style={{ width: 'calc(100% - 8px)' }}>
+                          {name}
+                        </button>
+                      );
+                    })}
+                    <div id="google_translate_element" className="hidden" />
+                  </div>
+                </div>
               </div>
-            </div>
+            )}
           </div>
           <button 
             onClick={() => navigate('/notificaciones')}
@@ -368,7 +315,16 @@ export default function Nav() {
 
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
 
-
+      {/* Nav Modal — replaces hover dropdowns */}
+      {navLinks.filter(link => link.items).map(link => (
+        <NavModal
+          key={link.label}
+          isOpen={activeModal === link.label}
+          onClose={() => setActiveModal(null)}
+          label={link.label}
+          items={link.items.filter(item => !item.leaderOnly || LEADER_ROLES.includes(user?.role) || SUPER_EMAILS.includes(user?.email))}
+        />
+      ))}
 
       <MobileTabBar />
     </>);

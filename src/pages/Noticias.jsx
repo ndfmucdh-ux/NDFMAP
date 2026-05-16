@@ -105,7 +105,7 @@ export default function Noticias() {
             
             {/* Featured Article */}
             {featured && (
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl overflow-hidden group hover:border-ndfm-gold/50 transition-[border-color,box-shadow] duration-300 hover:shadow-2xl cursor-pointer grid lg:grid-cols-2 items-center">
+              <motion.div initial={{ opacity: 0, y: 28, scale: 0.98 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }} className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl overflow-hidden group hover:border-ndfm-gold/50 transition-all duration-500 hover:shadow-[0_20px_60px_rgba(209,171,92,0.15)] cursor-pointer grid lg:grid-cols-2 items-center">
                 {isAdmin && (
                   <div className="absolute top-4 right-4 z-20 flex gap-2">
                     <button onClick={(e) => handleEdit(e, featured)} className="p-2.5 bg-white/80 rounded-full text-black hover:bg-white transition-colors shadow-lg"><Edit size={14}/></button>
@@ -141,7 +141,7 @@ export default function Noticias() {
             {rest.length > 0 && (
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {rest.map((n, i) => (
-                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }} key={n.id} className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl overflow-hidden group hover:border-[rgba(209,171,92,0.4)] transition-[border-color] duration-300 cursor-pointer shadow-lg flex flex-col">
+                  <motion.div initial={{ opacity: 0, y: 28, scale: 0.97 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, margin: "-40px" }} transition={{ delay: i * 0.06, duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }} key={n.id} className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl overflow-hidden group hover:border-[rgba(209,171,92,0.4)] transition-all duration-500 cursor-pointer shadow-lg hover:shadow-[0_16px_48px_rgba(209,171,92,0.12)] hover:-translate-y-1 flex flex-col">
                     {isAdmin && (
                       <div className="absolute top-3 right-3 z-10 flex gap-2 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                         <button onClick={(e) => handleEdit(e, n)} className="p-2 bg-white/90 rounded-full text-black hover:bg-white shadow"><Edit size={12}/></button>
