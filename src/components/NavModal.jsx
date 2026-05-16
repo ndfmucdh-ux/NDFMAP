@@ -3,8 +3,9 @@ import { useNavigate, useLocation } from "react-router-dom";
 import NavModalCard from "./NavModalCard";
 
 /*
- * NavModal — Centered floating card (not bottom sheet).
- * Hero image header, iOS swipe-down-to-dismiss, proper touch isolation.
+ * NavModal — Centered floating card with hero header.
+ * Drag handle at top for iOS-native swipe-down-to-dismiss.
+ * Card is always centered (never stuck to bottom).
  */
 
 /* ── Hero images per category ── */
@@ -29,7 +30,6 @@ const HERO_IMAGES = {
   "Planea Tu Visita": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
   "Oración": "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=800&q=60",
   "Devocional": "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=800&q=60",
-  // Nav desktop labels
   "CRECER": "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
   "CONECTAR": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
   "VIVIR": "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
@@ -37,7 +37,7 @@ const HERO_IMAGES = {
   "LÍDERES": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=60",
 };
 
-/* ── Per-item metadata ── */
+/* ── Per-item metadata with semantic images ── */
 const ITEM_META = {
   "/virtual-tour": { sub: "Conoce nuestras instalaciones", tag: "Experiencia", img: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=400&q=60" },
   "/equipo-ministerial": { sub: "Pastores y líderes", tag: "Liderazgo", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
@@ -54,7 +54,7 @@ const ITEM_META = {
   "/series-predicaciones": { sub: "Series por tema", tag: "Series", img: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60" },
   "/predicadores": { sub: "Perfiles y mensajes", tag: "Predicadores", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
   "/audio-sermones": { sub: "Apple Podcasts · Spotify", tag: "Podcast", img: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60" },
-  "/galeria": { sub: "Fotos y videos de servicios", tag: "Galería", img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&q=60" },
+  "/galeria": { sub: "Fotos y videos", tag: "Galería", img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&q=60" },
   "/transmision": { sub: "En vivo cada domingo", tag: "En Vivo", img: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60" },
   "/categorias-eventos": { sub: "Escuelas, fellowship y más", tag: "Eventos", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=60" },
   "/calendario": { sub: "Todos los eventos", tag: "Calendario", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=60" },
@@ -113,7 +113,20 @@ const ITEM_META = {
   "/multi-site-ucdh": { sub: "Campus UCDH global", tag: "Multi-Site", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
   "/gather": { sub: "Encuentro especial", tag: "Fellowship", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
   "/universidad": { sub: "Escuela Dimensiones", tag: "Universidad", img: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=60" },
+  "/leaders-dashboard": { sub: "Panel de líderes", tag: "Dashboard", img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60" },
+  "/leaders-hub": { sub: "Hub de líderes", tag: "Líderes", img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60" },
+  "/people-crm": { sub: "Gestión de personas", tag: "CRM", img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60" },
+  "/admin/centro": { sub: "Panel administrativo", tag: "Admin", img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60" },
+  "/admin/reportes": { sub: "Reportes y estadísticas", tag: "Reportes", img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60" },
+  "/guarderia": { sub: "Gestión de guardería", tag: "Nursery", img: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400&q=60" },
+  "/campus": { sub: "Multi-campus", tag: "Campus", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
+  "/perfil": { sub: "Tu perfil NDFM", tag: "Perfil", img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=60" },
+  "/notificaciones": { sub: "Tus notificaciones", tag: "Alertas", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
+  "/changelog": { sub: "Novedades de la app", tag: "Changelog", img: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=60" },
 };
+
+/* Fallback image for items not in ITEM_META */
+const FALLBACK_IMG = "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60";
 
 export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
   const navigate = useNavigate();
@@ -122,15 +135,12 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
   const [visible, setVisible] = useState(false);
   const [mounted, setMounted] = useState(false);
 
-  /* Swipe-to-dismiss state */
-  const cardRef = useRef(null);
+  /* Swipe-to-dismiss — only from the drag handle zone */
   const scrollRef = useRef(null);
   const dragStartY = useRef(0);
-  const dragCurrentY = useRef(0);
-  const isDragging = useRef(false);
   const [dragOffset, setDragOffset] = useState(0);
+  const dragging = useRef(false);
 
-  /* Mount/unmount */
   useEffect(() => {
     if (isOpen) {
       setMounted(true);
@@ -143,7 +153,6 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
     }
   }, [isOpen]);
 
-  /* Escape key */
   useEffect(() => {
     if (!isOpen) return;
     const h = (e) => { if (e.key === "Escape") onClose(); };
@@ -155,52 +164,46 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
   useEffect(() => {
     if (!isOpen) return;
     savedScrollY.current = window.scrollY;
-    const body = document.body;
-    body.style.position = "fixed";
-    body.style.top = `-${savedScrollY.current}px`;
-    body.style.left = "0";
-    body.style.right = "0";
-    body.style.overflow = "hidden";
+    const b = document.body;
+    b.style.position = "fixed";
+    b.style.top = `-${savedScrollY.current}px`;
+    b.style.left = "0";
+    b.style.right = "0";
+    b.style.overflow = "hidden";
     return () => {
-      body.style.position = "";
-      body.style.top = "";
-      body.style.left = "";
-      body.style.right = "";
-      body.style.overflow = "";
+      b.style.position = "";
+      b.style.top = "";
+      b.style.left = "";
+      b.style.right = "";
+      b.style.overflow = "";
       window.scrollTo(0, savedScrollY.current);
     };
   }, [isOpen]);
 
-  /* Swipe-down gesture handlers */
-  const onTouchStart = useCallback((e) => {
-    // Only allow swipe when scrolled to top
-    const scroll = scrollRef.current;
-    if (scroll && scroll.scrollTop > 5) return;
+  /* Drag handle touch handlers — isolated from scroll area */
+  const handleDragStart = useCallback((e) => {
     dragStartY.current = e.touches[0].clientY;
-    dragCurrentY.current = e.touches[0].clientY;
-    isDragging.current = true;
+    dragging.current = true;
   }, []);
 
-  const onTouchMove = useCallback((e) => {
-    if (!isDragging.current) return;
-    const y = e.touches[0].clientY;
-    const diff = y - dragStartY.current;
-    if (diff < 0) { isDragging.current = false; setDragOffset(0); return; }
-    dragCurrentY.current = y;
+  const handleDragMove = useCallback((e) => {
+    if (!dragging.current) return;
+    const diff = e.touches[0].clientY - dragStartY.current;
+    if (diff < 0) return; // only downward
+    e.preventDefault();
     setDragOffset(diff);
   }, []);
 
-  const onTouchEnd = useCallback(() => {
-    if (!isDragging.current) { setDragOffset(0); return; }
-    isDragging.current = false;
-    const diff = dragCurrentY.current - dragStartY.current;
-    if (diff > 80) {
-      setDragOffset(400);
-      setTimeout(onClose, 150);
+  const handleDragEnd = useCallback(() => {
+    if (!dragging.current) return;
+    dragging.current = false;
+    if (dragOffset > 80) {
+      setDragOffset(500);
+      setTimeout(onClose, 180);
     } else {
       setDragOffset(0);
     }
-  }, [onClose]);
+  }, [dragOffset, onClose]);
 
   const handleNavigate = (href) => {
     onClose();
@@ -212,13 +215,13 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
   const filteredItems = items ? items.filter(i => i.type !== "section") : [];
   const hero = heroImage || HERO_IMAGES[label] || "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60";
 
-  const cardTranslate = visible ? dragOffset : 40;
-  const cardOpacity = visible ? Math.max(0.3, 1 - dragOffset / 400) : 0;
-  const cardScale = visible ? Math.max(0.92, 1 - dragOffset / 2000) : 0.95;
+  const yOffset = visible ? dragOffset : 50;
+  const opacity = visible ? Math.max(0.2, 1 - dragOffset / 400) : 0;
+  const scale = visible ? Math.max(0.9, 1 - dragOffset / 2500) : 0.94;
 
   return (
     <>
-      {/* Backdrop — click to close */}
+      {/* Backdrop */}
       <div
         className="fixed inset-0 z-[100]"
         onClick={onClose}
@@ -231,56 +234,62 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
         }}
       />
 
-      {/* Centered Card wrapper — passes clicks through to backdrop */}
+      {/* Card — always vertically + horizontally centered */}
       <div
-        ref={cardRef}
-        className="fixed z-[101] inset-0 flex items-center justify-center px-4 md:px-0"
+        className="fixed z-[101] inset-0 flex items-center justify-center px-4"
         onClick={onClose}
-        style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <div
-          className="pointer-events-auto w-full max-w-[520px] rounded-3xl overflow-hidden flex flex-col"
+          className="w-full max-w-[520px] rounded-3xl overflow-hidden flex flex-col"
           onClick={(e) => e.stopPropagation()}
-          onTouchStart={onTouchStart}
-          onTouchMove={onTouchMove}
-          onTouchEnd={onTouchEnd}
           style={{
-            maxHeight: "min(82vh, 680px)",
+            maxHeight: "min(80vh, 680px)",
             background: "linear-gradient(180deg, #1E1B18 0%, #141210 100%)",
             boxShadow: "0 24px 80px rgba(0,0,0,0.7), 0 0 0 0.5px rgba(209,171,92,0.12)",
-            transform: `translateY(${cardTranslate}px) scale(${cardScale})`,
-            opacity: cardOpacity,
-            transition: isDragging.current
+            transform: `translateY(${yOffset}px) scale(${scale})`,
+            opacity,
+            transition: dragging.current
               ? "none"
               : "transform 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.28s ease-out",
           }}
         >
-          {/* Header with hero image */}
-          <div className="shrink-0 relative">
+          {/* ── Drag Handle Zone ── swipe here to dismiss */}
+          <div
+            className="shrink-0 relative"
+            onTouchStart={handleDragStart}
+            onTouchMove={handleDragMove}
+            onTouchEnd={handleDragEnd}
+            style={{ touchAction: "none" }}
+          >
+            {/* Visible grab bar */}
+            <div className="absolute top-0 left-0 right-0 z-20 flex justify-center pt-2.5">
+              <div className="w-10 h-[5px] rounded-full bg-white/20" />
+            </div>
+
             {/* Hero image */}
-            <div className="h-[140px] w-full overflow-hidden relative">
+            <div className="h-[130px] w-full overflow-hidden relative">
               <img
                 src={hero}
                 alt=""
                 className="w-full h-full object-cover"
-                style={{ filter: "brightness(0.5)" }}
+                style={{ filter: "brightness(0.45)" }}
                 loading="eager"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-[#1E1B18]" />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-[#1E1B18]" />
 
-              {/* Overlay: label + tag */}
+              {/* Label overlay */}
               <div className="absolute bottom-0 left-0 right-0 px-5 pb-3">
                 <span className="font-sans text-[9px] font-bold tracking-[2.5px] text-ndfm-gold/80 uppercase">
                   {label}
                 </span>
-                <h2 className="font-serif font-bold text-[20px] text-white leading-tight mt-0.5">
+                <h2 className="font-serif font-bold text-[18px] text-white leading-tight mt-0.5">
                   {label}
                 </h2>
               </div>
             </div>
 
-            {/* Title bar — sits on top of hero */}
-            <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-4 pt-3">
+            {/* Logo + close — on top of hero */}
+            <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-4 pt-7">
               <div className="w-8 h-8 rounded-lg overflow-hidden ring-1 ring-white/20 shrink-0">
                 <img
                   src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
@@ -289,7 +298,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
               </div>
               <button
                 onClick={onClose}
-                className="font-sans text-[14px] font-semibold text-ndfm-gold active:opacity-60 transition-opacity px-2 py-1"
+                className="font-sans text-[14px] font-semibold text-ndfm-gold active:opacity-60 transition-opacity"
                 style={{ minHeight: 44, minWidth: 44, display: "flex", alignItems: "center", justifyContent: "center" }}
               >
                 Cerrar
@@ -297,7 +306,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
             </div>
           </div>
 
-          {/* Scrollable list */}
+          {/* ── Scrollable list ── independent from drag handle */}
           <div
             ref={scrollRef}
             className="flex-1 overflow-y-auto px-3 pb-6"
@@ -312,12 +321,17 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
                 const baseHref = (item.href || "").split("?")[0];
                 const meta = ITEM_META[baseHref] || {};
                 const isActive = location.pathname === baseHref;
+                // Ensure every item has an image
+                const itemWithImg = { ...meta };
+                if (!itemWithImg.img) itemWithImg.img = item.image || FALLBACK_IMG;
+                if (!itemWithImg.sub) itemWithImg.sub = "";
+                if (!itemWithImg.tag) itemWithImg.tag = "";
 
                 return (
                   <NavModalCard
-                    key={`${item.label}-${item.href}`}
+                    key={`${item.label}-${item.href}-${idx}`}
                     item={item}
-                    meta={meta}
+                    meta={itemWithImg}
                     isActive={isActive}
                     index={idx}
                     visible={visible}
