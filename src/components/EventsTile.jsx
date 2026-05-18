@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
-import { Calendar, ChevronRight, Clock, MapPin } from "lucide-react";
+import { Calendar, ChevronRight, Clock, MapPin, UserPlus } from "lucide-react";
 import UcdhWatermark from "./UcdhWatermark";
+import QuickEventRegister from "./home/QuickEventRegister";
 import { parseISO } from "date-fns";
 
 const ES_MONTHS = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
@@ -13,6 +14,7 @@ export default function EventsTile() {
   const [paused, setPaused] = useState(false);
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
+  const [rsvpEvent, setRsvpEvent] = useState(null);
 
   useEffect(() => {
     base44.entities.Evento.list("-date", 200).then(data => {
@@ -98,10 +100,13 @@ export default function EventsTile() {
             return (
               <div
                 key={i}
-                onClick={go}
-                className="w-[220px] md:w-[280px] shrink-0 bg-white/[0.025] border border-white/[0.05] rounded-[1.25rem] overflow-hidden cursor-pointer hover:border-ndfm-gold/20 transition-[border-color] duration-300 group/card"
+                className="w-[220px] md:w-[280px] shrink-0 bg-white/[0.025] border border-white/[0.05] rounded-[1.25rem] overflow-hidden cursor-pointer hover:border-ndfm-gold/20 transition-[border-color] duration-300 group/card relative"
               >
-                <div className="relative h-[90px] md:h-[110px]">
+                {/* RSVP overlay */}
+                {rsvpEvent === ev.id && (
+                  <QuickEventRegister event={ev} onClose={() => setRsvpEvent(null)} />
+                )}
+                <div onClick={go} className="relative h-[90px] md:h-[110px]">
                   <img
                     src={ev.image_url || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80"}
                     alt="" className="w-full h-full object-cover" loading="lazy" decoding="async" style={{ backgroundColor: '#171411' }}
@@ -115,9 +120,15 @@ export default function EventsTile() {
                     <h4 className="font-sans font-bold text-white text-[12px] leading-tight line-clamp-2 group-hover/card:text-ndfm-gold-light transition-colors duration-300">{ev.title}</h4>
                   </div>
                 </div>
-                <div className="px-4 py-3.5 space-y-1.5">
+                <div className="px-4 py-3 space-y-1.5">
                   {ev.time && <span className="flex items-center gap-1 font-sans text-[10px] text-ndfm-gold/60"><Clock size={9} />{ev.time}</span>}
                   {ev.location && <span className="flex items-center gap-1 font-sans text-[10px] text-white/35 truncate"><MapPin size={9} />{ev.location}</span>}
+                  <button
+                    onClick={(e) => { e.stopPropagation(); setPaused(true); setRsvpEvent(ev.id); }}
+                    className="w-full mt-1 flex items-center justify-center gap-1.5 py-2 rounded-lg bg-ndfm-gold/10 border border-ndfm-gold/20 text-ndfm-gold font-sans font-bold text-[10px] hover:bg-ndfm-gold/20 transition-all"
+                  >
+                    <UserPlus size={11} /> Confirmar Asistencia
+                  </button>
                 </div>
               </div>
             );

@@ -21,6 +21,8 @@ const ALL_SECTIONS = [
   { id: "scripture", label: "Escritura Diaria" },
   { id: "giving", label: "Donaciones" },
   { id: "testimonials", label: "Testimonios" },
+  { id: "smart_search", label: "🔍 Buscador Inteligente" },
+  { id: "campus_map", label: "🗺️ Mapa de Campus" },
 ];
 
 const DEFAULT_ORDER = ALL_SECTIONS.map(s => s.id);

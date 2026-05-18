@@ -24,6 +24,8 @@ import HeroSlider from "../components/HeroSlider";
 import HomeSectionWrapper from "../components/HomeSectionWrapper";
 import AiInsightsPanel from "../components/insights/AiInsightsPanel";
 import LeaderDashboard from "../components/dashboard/LeaderDashboard";
+import SmartSearchBar from "../components/home/SmartSearchBar";
+import CampusMapSection from "../components/home/CampusMapSection";
 // BibleVisitTile and PrayerDevotionalTile are now embedded as half-pills inside HomeNavigationTiles
 import { BookOpen, Edit3 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -86,9 +88,11 @@ const SECTION_MAP = {
   quienes: QuienesSomosSection,
   ai_insights: AiInsightsPanel,
   leader_dashboard: LeaderDashboard,
+  smart_search: SmartSearchBar,
+  campus_map: CampusMapSection,
 };
 
-const DEFAULT_ORDER = ["fusion_events","navtiles","ai_insights","slider","giving","livestream","bible_quiz","testimonials","scripture"];
+const DEFAULT_ORDER = ["fusion_events","navtiles","ai_insights","slider","giving","livestream","bible_quiz","testimonials","scripture","smart_search","campus_map"];
 
 export default function Home() {
   const { user } = useAuth();
