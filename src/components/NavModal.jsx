@@ -41,6 +41,7 @@ const HERO_IMAGES = {
 
 /* ── Per-item metadata ── */
 const ITEM_META = {
+  "/transmision": { sub: "En vivo cada domingo", tag: "En Vivo", img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&q=60" },
   "/virtual-tour": { sub: "Conoce nuestras instalaciones", tag: "Experiencia", img: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=400&q=60" },
   "/equipo-ministerial": { sub: "Pastores y líderes", tag: "Liderazgo", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
   "/directorio-talentos": { sub: "Dones y talentos", tag: "Comunidad", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
@@ -115,6 +116,13 @@ const ITEM_META = {
   "/multi-site-ucdh": { sub: "Campus UCDH global", tag: "Multi-Site", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
   "/gather": { sub: "Encuentro especial", tag: "Fellowship", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
   "/universidad": { sub: "Escuela Dimensiones", tag: "Universidad", img: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=60" },
+  "/asistente-ia": { sub: "IA pastoral", tag: "Asistente", img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&q=60" },
+  "/guarderia": { sub: "Gestión de guardería", tag: "Nursery", img: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400&q=60" },
+  "/admin/analisis": { sub: "Análisis avanzado", tag: "Analítica", img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=60" },
+  "/admin/pastoral": { sub: "Cuidado pastoral", tag: "Pastoral", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
+  "/admin/planificador": { sub: "Planifica eventos", tag: "Planificador", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=60" },
+  "/admin/crecimiento": { sub: "Métricas de crecimiento", tag: "Crecimiento", img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=60" },
+  "/admin/tienda": { sub: "Admin de tienda", tag: "Tienda", img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=60" },
   "/leaders-dashboard": { sub: "Panel de líderes", tag: "Dashboard", img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60" },
   "/leaders-hub": { sub: "Hub de líderes", tag: "Líderes", img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60" },
   "/people-crm": { sub: "Gestión de personas", tag: "CRM", img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60" },
@@ -410,8 +418,8 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
           style={{
             maxHeight: "min(85vh, 720px)",
             borderRadius: 28,
-            background: "linear-gradient(180deg, rgba(32,28,24,0.92) 0%, rgba(18,16,14,0.95) 100%)",
-            boxShadow: "0 24px 80px rgba(0,0,0,0.7), 0 0 0 0.5px rgba(209,171,92,0.12), inset 0 1px 0 rgba(255,255,255,0.04)",
+            background: "linear-gradient(180deg, rgba(42,38,32,0.96) 0%, rgba(28,25,20,0.97) 100%)",
+            boxShadow: "0 24px 80px rgba(0,0,0,0.7), 0 0 0 0.5px rgba(209,171,92,0.18), inset 0 1px 0 rgba(255,255,255,0.06)",
             backdropFilter: "blur(40px) saturate(200%)",
             WebkitBackdropFilter: "blur(40px) saturate(200%)",
             transformOrigin: "center center",
@@ -436,12 +444,12 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
                 src={hero}
                 alt=""
                 className="w-full h-full object-cover"
-                style={{ filter: "brightness(0.35) saturate(1.3)", animation: "heroScaleIn 0.8s ease-out both" }}
+                style={{ filter: "brightness(0.55) saturate(1.2)", animation: "heroScaleIn 0.8s ease-out both" }}
                 loading="eager"
               />
               {/* Rich gradient overlay */}
               <div className="absolute inset-0" style={{
-                background: "linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 30%, rgba(32,28,24,0.6) 70%, rgba(32,28,24,0.98) 100%)"
+                background: "linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0) 30%, rgba(42,38,32,0.5) 70%, rgba(42,38,32,0.95) 100%)"
               }} />
 
               {/* Label — elevated with gold accent line */}

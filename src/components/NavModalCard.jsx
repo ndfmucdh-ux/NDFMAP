@@ -20,8 +20,8 @@ export default function NavModalCard({ item, meta, isActive, index, visible, onN
         WebkitTapHighlightColor: "transparent",
         minHeight: 64,
         padding: "10px 14px",
-        background: isActive ? "rgba(209,171,92,0.08)" : "rgba(255,255,255,0.025)",
-        border: isActive ? "1px solid rgba(209,171,92,0.25)" : "1px solid rgba(255,255,255,0.04)",
+        background: isActive ? "rgba(209,171,92,0.12)" : "rgba(255,255,255,0.06)",
+        border: isActive ? "1px solid rgba(209,171,92,0.3)" : "1px solid rgba(255,255,255,0.08)",
         opacity: visible ? 1 : 0,
         transform: visible ? "translateY(0)" : "translateY(10px)",
         transition: `opacity 0.25s ease ${delay}ms, transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1) ${delay}ms`,
@@ -30,7 +30,7 @@ export default function NavModalCard({ item, meta, isActive, index, visible, onN
       {/* Thumbnail */}
       {img && (
         <div className="w-12 h-12 rounded-xl overflow-hidden shrink-0 ring-1 ring-white/8">
-          <img src={img} alt="" className="w-full h-full object-cover" loading="lazy" style={{ filter: "brightness(0.6) saturate(1.1)" }} />
+          <img src={img} alt="" className="w-full h-full object-cover" loading="lazy" style={{ filter: "brightness(0.85) saturate(1.15)" }} />
         </div>
       )}
 
@@ -48,12 +48,12 @@ export default function NavModalCard({ item, meta, isActive, index, visible, onN
           {item.label}
         </p>
         {sub && (
-          <p className="font-sans text-[11px] text-white/30 mt-px truncate">{sub}</p>
+          <p className="font-sans text-[11px] text-white/45 mt-px truncate">{sub}</p>
         )}
       </div>
 
       {/* Chevron */}
-      <ChevronRight size={14} className={isActive ? "text-ndfm-gold/50" : "text-white/15"} />
+      <ChevronRight size={14} className={isActive ? "text-ndfm-gold/60" : "text-white/25"} />
     </button>
   );
 }
