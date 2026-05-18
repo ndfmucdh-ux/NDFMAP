@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import { CalendarCheck, Shield, QrCode, CheckCircle, Clock, MapPin, Trophy, Zap, Search, Star, Brain, Loader2 } from "lucide-react";
+import { CalendarCheck, Shield, QrCode, CheckCircle, Clock, MapPin, Trophy, Zap, Search, Star, Brain, Loader2, BarChart3 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import QRScanner from "../components/QRScanner";
 import { motion, AnimatePresence } from "framer-motion";
 import TeamAttendancePanel from "../components/attendance/TeamAttendancePanel";
@@ -26,6 +27,7 @@ export default function Asistencia() {
   const [generatingQR, setGeneratingQR] = useState(null);
   const [eventQR, setEventQR] = useState(null);
   const isLeader = ['admin', 'pastor', 'lider'].includes(user?.role);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (user) {
@@ -45,12 +47,18 @@ export default function Asistencia() {
     // Real-time daily check: only allow one check-in per event per day
     if (asistencia.find(a => a.event_name === evento.title && a.date === today)) return;
     setSaving(true);
+    const title = (evento.title || "").toLowerCase();
+    let category = "evento";
+    if (title.includes("clase") || title.includes("discipulado") || title.includes("escuela") || title.includes("dimensiones")) category = "clase";
+    else if (title.includes("fellowship") || title.includes("gather") || title.includes("meet")) category = "fellowship";
+    else if (title.includes("servicio") || title.includes("celebraci")) category = "servicio";
     const nueva = await base44.entities.Asistencia.create({
       user_name: user.full_name,
       user_email: user.email,
       event_name: evento.title,
       date: today,
-      status: "presente"
+      status: "presente",
+      category,
     });
     setAsistencia([nueva, ...asistencia]);
     try { await base44.auth.updateMe({ points: (user.points || 0) + 20 }); } catch(e) {}
@@ -128,7 +136,10 @@ export default function Asistencia() {
           {[
             { id: "registrar", label: "Registrar Asistencia", icon: CalendarCheck },
             { id: "historial", label: "Mi Historial", icon: Clock },
-            ...(isLeader ? [{ id: "equipos", label: "IA Equipos", icon: Brain }] : []),
+            ...(isLeader ? [
+              { id: "equipos", label: "IA Equipos", icon: Brain },
+              { id: "dashboard", label: "Dashboard", icon: BarChart3 },
+            ] : []),
           ].map(t => (
             <button key={t.id} onClick={() => setTab(t.id)} className={`flex items-center gap-2 font-sans text-[12px] font-bold px-5 py-2.5 rounded-full border transition-all ${tab === t.id ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "text-white/50 border-white/15 hover:border-white/30"}`}>
               <t.icon size={14} /> {t.label}
@@ -237,6 +248,18 @@ export default function Asistencia() {
         )}
 
         {tab === "equipos" && isLeader && <TeamAttendancePanel />}
+
+        {tab === "dashboard" && isLeader && (
+          <div className="text-center py-8">
+            <button
+              onClick={() => { navigate("/asistencia-dashboard"); window.scrollTo(0, 0); }}
+              className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all"
+            >
+              <BarChart3 size={16} className="inline mr-2" />
+              Abrir Dashboard Completo
+            </button>
+          </div>
+        )}
 
         {tab === "historial" && (
           <div>

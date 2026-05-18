@@ -120,6 +120,7 @@ const LeadersDashboard = lazy(() => import('./pages/LeadersDashboard'));
 const Lumina = lazy(() => import('./pages/Lumina'));
 const ThankYou = lazy(() => import('./pages/ThankYou'));
 const MisEnvios = lazy(() => import('./pages/MisEnvios'));
+const AsistenciaDashboard = lazy(() => import('./pages/AsistenciaDashboard'));
 
 /* Minimal spinner for lazy-loaded page chunks */
 function PageLoader() {
@@ -299,6 +300,7 @@ const AuthenticatedApp = () => {
       <Route path="/lumina" element={<Lumina />} />
       <Route path="/thank-you" element={<ThankYou />} />
       <Route path="/mis-envios" element={<MisEnvios />} />
+      <Route path="/asistencia-dashboard" element={<AsistenciaDashboard />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
         </Suspense>

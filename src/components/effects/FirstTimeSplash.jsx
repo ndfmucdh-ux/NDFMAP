@@ -40,9 +40,9 @@ export default function FirstTimeSplash() {
         transition: "opacity 0.5s ease-out",
       }}
     >
-      {/* Logo — minimal, no glow effects */}
+      {/* Logo — bigger, prominent */}
       <div
-        className="mb-6"
+        className="mb-5"
         style={{
           opacity: 0,
           transform: "scale(0.85)",
@@ -52,12 +52,13 @@ export default function FirstTimeSplash() {
         <img
           src={LOGO_URL}
           alt="NDFM"
-          className="w-20 h-20 md:w-24 md:h-24 object-cover rounded-2xl"
+          className="w-28 h-28 md:w-36 md:h-36 object-cover rounded-3xl"
         />
       </div>
 
       {/* Brand */}
       <div
+        className="flex flex-col items-center"
         style={{
           opacity: 0,
           animation: "splashReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards",
@@ -66,7 +67,7 @@ export default function FirstTimeSplash() {
         <h1
           className="font-serif font-black text-center tracking-[0.3em] uppercase"
           style={{
-            fontSize: "clamp(18px, 4.5vw, 24px)",
+            fontSize: "clamp(20px, 5vw, 28px)",
             color: "#D1AB5C",
           }}
         >
@@ -77,6 +78,12 @@ export default function FirstTimeSplash() {
           style={{ color: "rgba(209,171,92,0.35)" }}
         >
           Nación de Fe Michigan
+        </p>
+        <p
+          className="text-center font-sans text-[8px] font-bold tracking-[2.5px] uppercase mt-1"
+          style={{ color: "rgba(209,171,92,0.22)" }}
+        >
+          Red Apostólica UCDH
         </p>
       </div>
 

@@ -26,13 +26,19 @@ export default function QuickEventRegister({ event, onClose }) {
       evento: event.title,
       personas,
     });
-    // Also log in Asistencia for tracking
+    // Also log in Asistencia for tracking — auto-detect category
+    const title = (event.title || "").toLowerCase();
+    let category = "evento";
+    if (title.includes("clase") || title.includes("discipulado") || title.includes("escuela") || title.includes("dimensiones")) category = "clase";
+    else if (title.includes("fellowship") || title.includes("gather") || title.includes("meet")) category = "fellowship";
+    else if (title.includes("servicio") || title.includes("celebraci")) category = "servicio";
     await base44.entities.Asistencia.create({
       user_email: user.email,
       user_name: user.full_name || user.email,
       event_name: event.title,
       date: event.date || new Date().toISOString().split("T")[0],
       status: "presente",
+      category,
       campus_id: event.campus_id || "",
     });
     setSaving(false);
