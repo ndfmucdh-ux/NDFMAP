@@ -45,19 +45,7 @@ import BibleImmersiveMode from "../components/bible/BibleImmersiveMode";
 import PrayerJournal from "../components/bible/PrayerJournal";
 import BibleKeys from "../components/bible/BibleKeys";
 
-const VERSIONS = [
-  { id: "RV1960", name: "Reina Valera 1960 (RV1960)", lang: "es" },
-  { id: "NVI", name: "Nueva Versión Int. (NVI)", lang: "es" },
-
-  { id: "LBLA", name: "Biblia de las Américas", lang: "es" },
-  { id: "PDT", name: "Palabra de Dios para Todos", lang: "es" },
-  { id: "KJV", name: "King James Version (KJV)", lang: "en" },
-  { id: "AMP", name: "Amplified Bible (AMP)", lang: "en" },
-  { id: "NIV", name: "New International Version (NIV)", lang: "en" },
-  { id: "ESV", name: "English Standard Version", lang: "en" },
-  { id: "NASB", name: "New American Standard", lang: "en" },
-  { id: "NLT", name: "New Living Translation", lang: "en" },
-];
+import { READING_VERSIONS as VERSIONS } from "@/lib/bibleVersions";
 
 const BOOKS = [
   { id: 1, name: "Génesis", chapters: 50 },
@@ -419,47 +407,44 @@ export default function BibliaPage() {
                   }}
                 />
 
-                {/* BTX4 External Link */}
-                <a href="https://btx4-juan.sociedadbiblicaiberoamericana.net/?standalone=1" target="_blank" rel="noopener noreferrer" className={`flex items-center justify-between w-full p-4 rounded-3xl border ${isDark ? 'bg-gradient-to-r from-ndfm-gold/20 to-transparent border-ndfm-gold/30' : 'bg-gradient-to-r from-[#F5E0AD]/50 to-white border-[#D1AB5C]/30'} hover:scale-[1.02] transition-transform mb-6`}>
+                {/* BTX3 Quick Switch */}
+                <button onClick={() => { setVersion("BTX3"); setVerses([]); }} className={`flex items-center justify-between w-full p-4 rounded-3xl border ${isDark ? 'bg-gradient-to-r from-ndfm-gold/20 to-transparent border-ndfm-gold/30' : 'bg-gradient-to-r from-[#F5E0AD]/50 to-white border-[#D1AB5C]/30'} hover:scale-[1.02] transition-transform mb-6`}>
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-ndfm-gold text-ndfm-dark flex items-center justify-center font-serif font-black shadow-gold shrink-0">B</div>
                     <div className="text-left">
-                      <p className={`font-serif font-bold text-[15px] ${isDark ? 'text-white' : 'text-[#2E2A25]'}`}>Biblia Textual (BTX4)</p>
-                      <p className={`font-sans text-[11px] ${isDark ? 'text-white/50' : 'text-gray-500'}`}>Versión de Estudio Avanzada</p>
+                      <p className={`font-serif font-bold text-[15px] ${isDark ? 'text-white' : 'text-[#2E2A25]'}`}>Biblia Textual (BTX3)</p>
+                      <p className={`font-sans text-[11px] ${isDark ? 'text-white/50' : 'text-gray-500'}`}>{version === "BTX3" ? "✓ Versión activa" : "Leer vía Bolls.life"}</p>
                     </div>
                   </div>
                   <ArrowRight size={18} className="text-ndfm-gold" />
-                </a>
+                </button>
 
                 {/* Version Selector */}
                 <div className={`rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border transition-colors ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-sky-500/15 shadow-[0_0_20px_rgba(14,165,233,0.05)]' : 'bg-white border-[#E0D6C2]/30'}`}>
                   <label className="font-sans text-[11px] font-bold text-[#A6801C] uppercase tracking-wider mb-3 block">Traducción</label>
+                  {/* Spanish */}
+                  <p className={`font-sans text-[9px] uppercase tracking-widest font-bold mb-1.5 ${isDark ? 'text-white/30' : 'text-gray-400'}`}>Español</p>
+                  <div className="flex flex-wrap gap-1.5 mb-3">
+                    {VERSIONS.filter(v => v.lang === "es").map(v => (
+                      <button key={v.id} onClick={() => { setVersion(v.id); setVerses([]); }}
+                        className={`px-2.5 py-1.5 rounded-xl font-sans text-[10px] font-bold transition-all border bg-gradient-to-r from-ndfm-gold/20 to-amber-500/10 border-ndfm-gold/30 ${
+                          version === v.id ? 'text-ndfm-gold shadow-md ring-1 ring-ndfm-gold/20' : 'text-ndfm-gold opacity-50 hover:opacity-100'
+                        }`}>
+                        {v.id}
+                      </button>
+                    ))}
+                  </div>
+                  {/* English */}
+                  <p className={`font-sans text-[9px] uppercase tracking-widest font-bold mb-1.5 ${isDark ? 'text-white/30' : 'text-gray-400'}`}>English</p>
                   <div className="flex flex-wrap gap-1.5">
-                    {(() => {
-                      const VER_COLORS = [
-                        { bg: "from-ndfm-gold/20 to-amber-500/10", border: "border-ndfm-gold/30", text: "text-ndfm-gold" },
-                        { bg: "from-sky-500/20 to-blue-500/10", border: "border-sky-400/30", text: "text-sky-400" },
-                        { bg: "from-violet-500/20 to-purple-500/10", border: "border-violet-400/30", text: "text-violet-400" },
-                        { bg: "from-emerald-500/20 to-teal-500/10", border: "border-emerald-400/30", text: "text-emerald-400" },
-                        { bg: "from-rose-500/20 to-pink-500/10", border: "border-rose-400/30", text: "text-rose-400" },
-                        { bg: "from-amber-500/20 to-yellow-500/10", border: "border-amber-400/30", text: "text-amber-400" },
-                        { bg: "from-indigo-500/20 to-blue-500/10", border: "border-indigo-400/30", text: "text-indigo-400" },
-                        { bg: "from-teal-500/20 to-cyan-500/10", border: "border-teal-400/30", text: "text-teal-400" },
-                        { bg: "from-fuchsia-500/20 to-pink-500/10", border: "border-fuchsia-400/30", text: "text-fuchsia-400" },
-                        { bg: "from-orange-500/20 to-red-500/10", border: "border-orange-400/30", text: "text-orange-400" },
-                      ];
-                      return VERSIONS.map((v, i) => {
-                        const vc = VER_COLORS[i % VER_COLORS.length];
-                        return (
-                          <button key={v.id} onClick={() => { setVersion(v.id); setVerses([]); }}
-                            className={`px-3 py-2 rounded-xl font-sans text-[10px] font-bold transition-all border bg-gradient-to-r ${vc.bg} ${vc.border} ${
-                              version === v.id ? `${vc.text} shadow-md ring-1 ring-current/20` : `${vc.text} opacity-50 hover:opacity-100`
-                            }`}>
-                            {v.id}
-                          </button>
-                        );
-                      });
-                    })()}
+                    {VERSIONS.filter(v => v.lang === "en").map(v => (
+                      <button key={v.id} onClick={() => { setVersion(v.id); setVerses([]); }}
+                        className={`px-2.5 py-1.5 rounded-xl font-sans text-[10px] font-bold transition-all border bg-gradient-to-r from-sky-500/20 to-blue-500/10 border-sky-400/30 ${
+                          version === v.id ? 'text-sky-400 shadow-md ring-1 ring-sky-400/20' : 'text-sky-400 opacity-50 hover:opacity-100'
+                        }`}>
+                        {v.id}
+                      </button>
+                    ))}
                   </div>
                 </div>
 

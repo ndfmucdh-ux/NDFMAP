@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { Download, CheckCircle2, Loader2, WifiOff, Trash2, DownloadCloud, X } from "lucide-react";
 
 const ALL_BOOKS = [
@@ -90,6 +90,13 @@ export default function OfflineDownload({ version, isDark, bgCard }) {
     ALL_BOOKS.forEach(b => { map[b.id] = isBookDownloaded(version, b.id); });
     return map;
   });
+
+  // Refresh downloaded state when version changes
+  useEffect(() => {
+    const map = {};
+    ALL_BOOKS.forEach(b => { map[b.id] = isBookDownloaded(version, b.id); });
+    setDownloaded(map);
+  }, [version]);
   const [queue, setQueue] = useState([]);
   const [search, setSearch] = useState("");
   const activeRef = useRef(0);

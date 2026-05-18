@@ -1,16 +1,9 @@
 import { useState, useEffect } from "react";
 import { X, Loader2, ArrowLeftRight } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import { COMPARE_VERSIONS, BOOK_USFM } from "@/lib/bibleVersions";
 
-const VERSIONS = [
-  { id: "RV1960", name: "RV1960" },
-  { id: "NVI", name: "NVI" },
-  { id: "LBLA", name: "LBLA" },
-  { id: "PDT", name: "PDT" },
-  { id: "KJV", name: "KJV" },
-  { id: "NIV", name: "NIV" },
-  { id: "ESV", name: "ESV" },
-  { id: "NLT", name: "NLT" },
-];
+const VERSIONS = COMPARE_VERSIONS.map(v => ({ id: v.id, name: v.id.startsWith("yv_") ? v.name : v.id, source: v.source, yvId: v.yvId }));
 
 export default function VersionCompare({ bookId, chapter, verseNum, bookName, onClose }) {
   const [versions, setVersions] = useState(["RV1960", "NVI"]);
@@ -19,6 +12,22 @@ export default function VersionCompare({ bookId, chapter, verseNum, bookName, on
 
   const fetchVerse = async (ver) => {
     try {
+      const versionConfig = VERSIONS.find(v => v.id === ver);
+      
+      // YouVersion source — use backend proxy
+      if (versionConfig?.source === "youversion") {
+        const usfm = BOOK_USFM[bookId];
+        if (!usfm) return "Libro no disponible";
+        const passageId = `${usfm}.${chapter}.${verseNum}`;
+        const res = await base44.functions.invoke("youversionBible", {
+          action: "getPassage",
+          versionId: versionConfig.yvId,
+          passageId,
+        });
+        return res.data?.content || "No disponible";
+      }
+      
+      // Bolls.life source
       const res = await fetch(`https://bolls.life/get-text/${ver}/${bookId}/${chapter}/`);
       if (res.ok) {
         const data = await res.json();
@@ -67,17 +76,36 @@ export default function VersionCompare({ bookId, chapter, verseNum, bookName, on
         </div>
 
         {/* Version Selector */}
-        <div className="px-6 py-4 flex flex-wrap gap-2 border-b border-white/5">
-          {VERSIONS.map(v => {
-            const active = versions.includes(v.id);
-            return (
-              <button key={v.id} onClick={() => active ? removeVersion(v.id) : addVersion(v.id)}
-                className={`px-3 py-1.5 rounded-lg font-sans text-[11px] font-bold transition-all ${active ? 'bg-ndfm-gold text-ndfm-dark' : 'bg-white/5 text-white/50 hover:bg-white/10'}`}>
-                {v.name}
-              </button>
-            );
-          })}
-          <span className="font-sans text-[10px] text-white/30 self-center ml-2">Máx. 4</span>
+        <div className="px-6 py-4 border-b border-white/5 space-y-3 max-h-[220px] overflow-y-auto">
+          <div>
+            <p className="font-sans text-[9px] text-ndfm-gold/60 uppercase tracking-widest font-bold mb-1.5">Bolls.life</p>
+            <div className="flex flex-wrap gap-1.5">
+              {VERSIONS.filter(v => v.source === "bolls").map(v => {
+                const active = versions.includes(v.id);
+                return (
+                  <button key={v.id} onClick={() => active ? removeVersion(v.id) : addVersion(v.id)}
+                    className={`px-2.5 py-1 rounded-lg font-sans text-[10px] font-bold transition-all ${active ? 'bg-ndfm-gold text-ndfm-dark' : 'bg-white/5 text-white/50 hover:bg-white/10'}`}>
+                    {v.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <div>
+            <p className="font-sans text-[9px] text-violet-400/60 uppercase tracking-widest font-bold mb-1.5">YouVersion</p>
+            <div className="flex flex-wrap gap-1.5">
+              {VERSIONS.filter(v => v.source === "youversion").map(v => {
+                const active = versions.includes(v.id);
+                return (
+                  <button key={v.id} onClick={() => active ? removeVersion(v.id) : addVersion(v.id)}
+                    className={`px-2.5 py-1 rounded-lg font-sans text-[10px] font-bold transition-all ${active ? 'bg-violet-500 text-white' : 'bg-white/5 text-white/50 hover:bg-white/10'}`}>
+                    {v.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <span className="font-sans text-[10px] text-white/30 block">Máx. 4 versiones simultáneas</span>
         </div>
 
         {/* Comparison */}
@@ -85,12 +113,19 @@ export default function VersionCompare({ bookId, chapter, verseNum, bookName, on
           {loading ? (
             <div className="flex items-center justify-center py-16"><Loader2 className="animate-spin text-ndfm-gold" size={28} /></div>
           ) : (
-            versions.map(v => (
-              <div key={v} className="bg-black/20 border border-white/8 rounded-2xl p-5">
-                <span className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-wider block mb-2">{v}</span>
-                <p className="font-serif text-[16px] text-white/85 leading-relaxed">{texts[v] || "Cargando..."}</p>
-              </div>
-            ))
+            versions.map(v => {
+              const vc = VERSIONS.find(x => x.id === v);
+              const isYV = vc?.source === "youversion";
+              return (
+                <div key={v} className="bg-black/20 border border-white/8 rounded-2xl p-5">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-wider">{vc?.name || v}</span>
+                    {isYV && <span className="font-sans text-[8px] font-bold text-violet-400 bg-violet-500/15 px-1.5 py-0.5 rounded">YouVersion</span>}
+                  </div>
+                  <p className="font-serif text-[16px] text-white/85 leading-relaxed">{texts[v] || "Cargando..."}</p>
+                </div>
+              );
+            })
           )}
         </div>
       </div>
