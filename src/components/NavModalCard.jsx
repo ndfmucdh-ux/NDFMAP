@@ -30,7 +30,7 @@ export default function NavModalCard({ item, meta, isActive, index, visible, onN
       {/* Thumbnail */}
       {img && (
         <div className="w-12 h-12 rounded-xl overflow-hidden shrink-0 ring-1 ring-white/8">
-          <img src={img} alt="" className="w-full h-full object-cover" loading="lazy" style={{ filter: "brightness(0.85) saturate(1.15)" }} />
+          <img src={img} alt="" className="w-full h-full object-cover" loading="lazy" style={{ filter: "brightness(0.95) saturate(1.15)" }} />
         </div>
       )}
 

@@ -40,6 +40,7 @@ import IntercessorSquads from "../components/profile/IntercessorSquads";
 import NewsletterSignup from "../components/newsletter/NewsletterSignup";
 import MembershipHistory from "../components/profile/MembershipHistory";
 import ExploreModal from "../components/profile/ExploreModal";
+import SpiritualJourney from "../components/profile/SpiritualJourney";
 import { motion } from "framer-motion";
 
 export default function PerfilPage() {
@@ -378,6 +379,9 @@ export default function PerfilPage() {
 
               {/* Celestial Rewards */}
               <CelestialRewards user={user} />
+
+              {/* Mi Camino Espiritual — Devocionales, Eventos, Voluntariado */}
+              <SpiritualJourney user={user} />
 
               {/* Activity Timeline — Personal History */}
               <ActivityTimeline />
