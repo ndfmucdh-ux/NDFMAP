@@ -42,6 +42,7 @@ const navLinks = [
   { label: "Testimonios", href: "/testimonios" },
   { label: "Muro de Fe", href: "/muro-de-fe" },
   { label: "Directorio", href: "/directorio" },
+  { label: "Miembros", href: "/miembros" },
   { type: "section", label: "Oración" },
   { label: "Muro de Oración", href: "/oracion" },
   { label: "Círculos de Oración", href: "/circulos-oracion" },

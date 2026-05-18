@@ -26,7 +26,7 @@ module.exports = {
   			'ndfm-dark': '#171411',
   			'ndfm-deeper': '#0F0D0B',
   			'ndfm-charcoal': '#2E2A25',
-  			'ndfm-surface': '#211F1A',
+  			'ndfm-surface': '#28251E',
   			'ndfm-gold': '#D1AB5C',
   			'ndfm-gold-light': '#F5E0AD',
   			'ndfm-gold-deep': '#A6801C',

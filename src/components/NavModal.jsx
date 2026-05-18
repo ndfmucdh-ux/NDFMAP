@@ -98,6 +98,7 @@ const ITEM_META = {
   "/peticiones": { sub: "Peticiones de oración", tag: "Peticiones", img: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=400&q=60" },
   "/noticias": { sub: "Anuncios", tag: "Noticias", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
   "/directorio": { sub: "Directorio de miembros", tag: "Directorio", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
+  "/miembros": { sub: "Todos los miembros NDFM", tag: "Miembros", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
   "/encuestas": { sub: "Tu voz importa", tag: "Encuestas", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
   "/formularios": { sub: "Inscripción", tag: "Formularios", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
   "/chat-pastoral": { sub: "Comunicación privada", tag: "Pastoral", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },

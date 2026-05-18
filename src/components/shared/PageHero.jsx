@@ -15,8 +15,8 @@ export default function PageHero({ pageId, icon, tag, title, subtitle, image, mo
       <MobileHeader title={mobileTitle || title} />
       <div className="relative overflow-hidden">
         {/* Ambient gradient orbs — pure CSS, no JS animation loops */}
-        <div className="absolute top-20 -left-20 w-[400px] h-[400px] rounded-full bg-ndfm-gold/[0.04] blur-[100px] hidden lg:block" />
-        <div className="absolute bottom-0 -right-20 w-[300px] h-[300px] rounded-full bg-amber-500/[0.03] blur-[80px] hidden lg:block" />
+        <div className="absolute top-20 -left-20 w-[400px] h-[400px] rounded-full bg-ndfm-gold/[0.06] blur-[100px] hidden lg:block" />
+        <div className="absolute bottom-0 -right-20 w-[300px] h-[300px] rounded-full bg-amber-500/[0.05] blur-[80px] hidden lg:block" />
 
         <div className="relative z-10 py-28 pt-36 px-6 text-center">
           <div className="max-w-[680px] mx-auto hidden lg:block mb-4">
