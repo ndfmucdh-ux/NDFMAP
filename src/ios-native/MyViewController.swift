@@ -15,5 +15,22 @@ class MyViewController: CAPBridgeViewController {
         
         // Also set the view background for the absolute last layer
         view.backgroundColor = bgColor
+        
+        // Request push notification permissions on launch
+        registerForPushNotifications()
+    }
+    
+    // MARK: - Push Notifications
+    private func registerForPushNotifications() {
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { granted, error in
+            if granted {
+                DispatchQueue.main.async {
+                    UIApplication.shared.registerForRemoteNotifications()
+                }
+            }
+            if let error = error {
+                print("NDFM Push Notification Error: \(error.localizedDescription)")
+            }
+        }
     }
 }

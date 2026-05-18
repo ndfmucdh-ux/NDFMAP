@@ -10,5 +10,17 @@
   },
   "android": {
     "backgroundColor": "#171411"
+  },
+  "plugins": {
+    "Camera": {
+      "presentationStyle": "fullscreen"
+    },
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    },
+    "Haptics": {},
+    "BiometricAuth": {
+      "reason": "Autenticación segura para tu cuenta NDFM"
+    }
   }
 }
