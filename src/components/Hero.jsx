@@ -11,64 +11,47 @@ export default function Hero() {
 
   return (
     <section id="inicio" className="relative overflow-hidden">
-      {/* === MOBILE HERO — Compact === */}
-      <div className="lg:hidden relative flex flex-col items-center justify-center px-6" style={{ height: '32vh', minHeight: '200px' }}>
+      {/* === MOBILE HERO — Ultra-Compact === */}
+      <div className="lg:hidden relative flex flex-col items-center justify-end px-6 pb-5" style={{ height: '26vh', minHeight: '170px' }}>
         <div className="absolute inset-0 overflow-hidden">
           <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" fetchpriority="high" decoding="async" style={{ transform: 'translateZ(0)' }} />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0908]/50 via-[#0F0D0B]/35 to-[#171411]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0908]/40 via-[#0F0D0B]/50 to-[#171411]" />
         </div>
 
         <div className="relative z-10 text-center w-full max-w-[400px]">
-          <div className="mb-2">
-            <img
-              src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
-              alt="NDFM"
-              className="w-11 h-11 rounded-full mx-auto shadow-[0_0_30px_rgba(209,171,92,0.3)] border-2 border-ndfm-gold/40"
-            />
-          </div>
-
-          <h1 className="font-sans font-black text-white tracking-[-0.02em] leading-[0.92]" style={{ fontSize: "clamp(28px,7.5vw,38px)", letterSpacing: "-0.5px" }}>
+          <h1 className="font-sans font-black text-white tracking-[-0.03em] leading-[0.88]" style={{ fontSize: "clamp(34px,9vw,48px)", letterSpacing: "-1px" }}>
             Nación de Fe
           </h1>
-          <h2 className="font-sans font-bold text-ndfm-gold tracking-wide leading-[1] mt-1.5" style={{ fontSize: "clamp(13px,3.5vw,18px)" }}>
+          <h2 className="font-sans font-bold text-ndfm-gold tracking-wide leading-[1] mt-1" style={{ fontSize: "clamp(14px,3.8vw,20px)" }}>
             {campusName}
           </h2>
 
-          <p className="font-sans text-[9px] font-bold tracking-[3px] text-white/40 uppercase mt-2">
-            Red Apostólica UCDH
-          </p>
-
-          <div className="flex gap-3 justify-center mt-4">
+          <div className="flex gap-2.5 justify-center mt-3">
             <button
               onClick={() => { navigate("/calendario"); window.scrollTo({ top: 0 }); }}
-              className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[11px] px-5 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light active:scale-[0.97] transition-all flex items-center gap-1.5"
+              className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[11px] px-5 py-2 rounded-full shadow-gold hover:bg-ndfm-gold-light active:scale-[0.97] transition-all flex items-center gap-1.5"
             >
-              <Calendar size={13} /> Eventos
+              <Calendar size={12} /> Eventos
             </button>
             <button
               onClick={() => { navigate("/transmision"); window.scrollTo({ top: 0 }); }}
-              className="border border-ndfm-gold/40 text-ndfm-gold font-sans font-semibold text-[11px] px-5 py-2.5 rounded-full hover:bg-ndfm-gold/10 active:scale-[0.97] transition-all flex items-center gap-1.5"
+              className="border border-ndfm-gold/40 text-ndfm-gold font-sans font-semibold text-[11px] px-5 py-2 rounded-full hover:bg-ndfm-gold/10 active:scale-[0.97] transition-all flex items-center gap-1.5"
             >
-              <Play size={13} /> En Vivo
+              <Play size={12} /> En Vivo
             </button>
           </div>
         </div>
       </div>
 
       {/* === DESKTOP HERO — Full immersive === */}
-      <div className="hidden lg:flex relative h-[85vh] min-h-[600px] items-center justify-center">
+      <div className="hidden lg:flex relative h-[75vh] min-h-[500px] items-center justify-center">
         <div className="absolute inset-0">
           <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" fetchpriority="high" decoding="async" />
           <div className="absolute inset-0 bg-gradient-to-b from-[rgba(15,13,11,0.5)] via-[rgba(15,13,11,0.25)] to-[rgba(15,13,11,0.9)]" />
         </div>
 
         <div className="relative z-10 text-center px-6 max-w-[800px] mx-auto">
-          <img
-            src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
-            alt="NDFM"
-            className="w-20 h-20 rounded-full mx-auto mb-6 shadow-[0_0_60px_rgba(209,171,92,0.35)] border-2 border-ndfm-gold/40"
-          />
-          <h1 className="font-sans font-black text-white mb-2 tracking-[-0.02em]" style={{ fontSize: "clamp(48px,7vw,88px)", lineHeight: 0.92 }}>
+          <h1 className="font-sans font-black text-white mb-2 tracking-[-0.03em]" style={{ fontSize: "clamp(56px,8vw,100px)", lineHeight: 0.90 }}>
             Nación de Fe
           </h1>
           <h2 className="font-sans font-bold text-ndfm-gold tracking-wide" style={{ fontSize: "clamp(28px,4vw,48px)", lineHeight: 0.95 }}>

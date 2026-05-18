@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
-import { X, Search, BookOpen, Play, Calendar, Heart, MessageSquare, Download, Bell, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Users, Home, Map, Share2, Headphones, Bot, BarChart3, ShoppingBag, User, Settings, Shield, Baby, Music, Tv, Footprints, ChevronRight } from "lucide-react";
+import { X, Search, BookOpen, Play, Calendar, Heart, MessageSquare, Download, Bell, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Users, Home, Map, Share2, Headphones, Bot, BarChart3, ShoppingBag, User, Settings, Shield, Baby, Music, Tv, Footprints } from "lucide-react";
 
 const LEADER_ROLES = ["super_admin", "master_admin", "admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
 
@@ -136,10 +136,7 @@ export default function ExploreModal({ onClose }) {
   const allCats = isLeader ? [...MEMBER_CATEGORIES, ...LEADER_CATEGORIES] : MEMBER_CATEGORIES;
 
   const filteredCats = search.length >= 2
-    ? allCats.map(c => ({
-        ...c,
-        items: c.items.filter(i => i.label.toLowerCase().includes(search.toLowerCase()))
-      })).filter(c => c.items.length > 0)
+    ? allCats.map(c => ({ ...c, items: c.items.filter(i => i.label.toLowerCase().includes(search.toLowerCase())) })).filter(c => c.items.length > 0)
     : allCats;
 
   const go = (href) => {
@@ -161,8 +158,6 @@ export default function ExploreModal({ onClose }) {
               <X size={18} />
             </button>
           </div>
-
-          {/* Search */}
           <div className="relative">
             <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/25" />
             <input
@@ -180,7 +175,6 @@ export default function ExploreModal({ onClose }) {
             {filteredCats.map(cat => {
               const CatIcon = cat.icon;
               const c = COLOR_MAP[cat.color] || COLOR_MAP.amber;
-
               return (
                 <div key={cat.title}>
                   <div className="flex items-center gap-2 mb-2.5 px-1">
@@ -194,7 +188,6 @@ export default function ExploreModal({ onClose }) {
                       <span className="text-[8px] bg-ndfm-gold/15 text-ndfm-gold px-1.5 py-0.5 rounded-full font-bold font-sans">Líder</span>
                     )}
                   </div>
-
                   <div className="grid grid-cols-3 gap-1.5">
                     {cat.items.map(item => {
                       const Icon = item.icon;

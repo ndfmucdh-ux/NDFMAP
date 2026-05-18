@@ -4,36 +4,27 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import SearchModal from "./SearchModal";
-import MorePanel from "./MorePanel";
 
 /*
  * iOS-native bottom tab bar + top action icons.
- *
- * Apple HIG compliance:
- *  ✓ 44pt minimum touch targets on all buttons
- *  ✓ Safe-area insets (top + bottom)
- *  ✓ Tab bar spans full width on all devices (iPhone SE → iPad)
- *  ✓ Tabs navigate directly to pages (no modal cards — iOS congruence)
- *  ✓ SF-style animated pill bubble indicator
- *  ✓ backdrop-blur with saturation for system material
+ * Tabs: Home, Media, Community, Profile
  */
 
 const TABS = [
   { label: "Home",      path: "/" },
   { label: "Media",     path: "/mensajes-hub" },
-  { label: "Events",    path: "/categorias-eventos" },
   { label: "Community", path: "/comunidad" },
-  { label: "More",      more: true },
+  { label: "Profile",   path: "/perfil" },
 ];
 
 function getActiveTabIdx(pathname) {
   if (pathname === "/") return 0;
   const media = ["/blog-predicaciones","/series-predicaciones","/predicadores","/audio-sermones","/galeria","/transmision","/red-fcd","/directorio-fcd","/sermones-fcd","/tienda-fcd","/red-ucdh","/sermones-ucdh","/multi-site-ucdh","/multi-site-fcd","/sermon","/mensajes-hub"];
   if (media.some(r => pathname.startsWith(r))) return 1;
-  const events = ["/calendario","/categorias-eventos","/gather","/checkin","/checkin-event","/registro-eventos"];
-  if (events.some(r => pathname.startsWith(r))) return 2;
-  const community = ["/noticias","/chat","/testimonios","/muro-de-fe","/directorio","/oracion","/circulos-oracion","/ministerios-hub","/voluntarios","/casas-de-vida","/donaciones","/sanctuary","/comunidad","/canal-oracion","/peticiones"];
-  if (community.some(r => pathname.startsWith(r))) return 3;
+  const community = ["/noticias","/chat","/testimonios","/muro-de-fe","/directorio","/oracion","/circulos-oracion","/ministerios-hub","/voluntarios","/casas-de-vida","/donaciones","/sanctuary","/comunidad","/canal-oracion","/peticiones","/calendario","/categorias-eventos","/gather","/checkin","/checkin-event","/registro-eventos"];
+  if (community.some(r => pathname.startsWith(r))) return 2;
+  const profile = ["/perfil","/notas","/mis-descargas","/suscripciones","/mis-envios","/notificaciones"];
+  if (profile.some(r => pathname.startsWith(r))) return 3;
   return -1;
 }
 
@@ -42,7 +33,6 @@ export default function MobileTabBar() {
   const location = useLocation();
   const { user } = useAuth();
   const [searchOpen, setSearchOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
 
   const containerRef = useRef(null);
@@ -77,7 +67,6 @@ export default function MobileTabBar() {
   }, [activeIdx, location.pathname]);
 
   const handleTab = (tab) => {
-    if (tab.more) { setMoreOpen(true); return; }
     navigate(tab.path);
     window.scrollTo({ top: 0 });
   };
@@ -121,7 +110,7 @@ export default function MobileTabBar() {
         </button>
       </div>
 
-      {/* ═══ Bottom Pill Tab Bar — full-width, bigger for iPad ═══ */}
+      {/* ═══ Bottom Pill Tab Bar ═══ */}
       <div
         className="lg:hidden fixed bottom-0 left-0 right-0 z-[52] flex justify-center px-4 md:px-8"
         style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 8px)", paddingTop: "8px" }}
@@ -176,14 +165,6 @@ export default function MobileTabBar() {
 
       {/* Search */}
       {searchOpen && <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />}
-
-      {/* More panel */}
-      {moreOpen && (
-        <MorePanel
-          onClose={() => setMoreOpen(false)}
-          onOpenSearch={() => setSearchOpen(true)}
-        />
-      )}
     </>
   );
 }
