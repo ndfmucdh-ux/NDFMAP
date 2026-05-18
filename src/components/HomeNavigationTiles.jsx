@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronRight, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Home, Users, Church, ClipboardList, MapPin, Share2, Flame, ListChecks, Bot } from "lucide-react";
+import { ChevronRight, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Users, Church, ClipboardList, MapPin, Share2, Flame, ListChecks, Radio } from "lucide-react";
 import AnimatedIcon from "./AnimatedIcon";
 import NavModal from "./NavModal";
 import { useAuth } from "@/lib/AuthContext";
@@ -9,12 +9,11 @@ import { base44 } from "@/api/base44Client";
 const LEADER_ROLES = ["admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
 
 const TILES = [
-  { label: "Inicio", href: "/virtual-tour", icon: Home,
-    image: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=800&q=60",
+  { label: "En Vivo", href: "/transmision", icon: Radio,
+    image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&q=60",
     items: [
-      { label: "Virtual Tour", href: "/virtual-tour" },
-      { label: "Equipo Apostólico", href: "/equipo-ministerial", image: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
-      { label: "Directorio de Talentos", href: "/directorio-talentos" },
+      { label: "Transmisión En Vivo", href: "/transmision" },
+      { label: "YouTube", href: "https://www.youtube.com/@naciondefe" },
     ],
   },
   { label: "Red Apostólica FCD", href: "/red-fcd", icon: Church,

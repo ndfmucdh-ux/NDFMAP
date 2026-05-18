@@ -3,10 +3,7 @@ import Hero from "../components/Hero";
 import PlanVisitSection from "../components/PlanVisitSection";
 import StepsSection from "../components/StepsSection";
 import MinistryGrid from "../components/MinistryGrid";
-import LivestreamSection from "../components/LivestreamSection";
 import ScriptureSection from "../components/ScriptureSection";
-import GivingSection from "../components/GivingSection";
-import TestimonialsSection from "../components/TestimonialsSection";
 import PrayerConnect from "../components/PrayerConnect";
 import QuienesSomosSection from "../components/QuienesSomosSection";
 import Footer from "../components/Footer";
@@ -20,7 +17,7 @@ import FusionEventsBanner from "../components/fusion/FusionEventsBanner";
 import EventsTile from "../components/EventsTile";
 import SermonsTile from "../components/SermonsTile";
 import DevotionalTile from "../components/DevotionalTile";
-import HeroSlider from "../components/HeroSlider";
+// HeroSlider removed
 import HomeSectionWrapper from "../components/HomeSectionWrapper";
 import AiInsightsPanel from "../components/insights/AiInsightsPanel";
 import LeaderDashboard from "../components/dashboard/LeaderDashboard";
@@ -70,7 +67,6 @@ const SECTION_MAP = {
   battlepass: BattlePassCrown,
   fusion_events: FusionEventsBanner,
   bible_quiz: () => <section className="py-3 lg:py-6 px-4 lg:px-20 max-w-[1200px] mx-auto"><DailyBibleQuiz /></section>,
-  slider: HeroSlider,
   bible: BibleTile,
   devotional: DevotionalTile,
   plans: PlanesHighlightTile,
@@ -80,10 +76,7 @@ const SECTION_MAP = {
   events: EventsTile,
   steps: StepsSection,
   ministry: MinistryGrid,
-  livestream: LivestreamSection,
   scripture: ScriptureSection,
-  giving: GivingSection,
-  testimonials: TestimonialsSection,
   prayer: PrayerConnect,
   quienes: QuienesSomosSection,
   ai_insights: AiInsightsPanel,
@@ -92,7 +85,7 @@ const SECTION_MAP = {
   campus_map: CampusMapSection,
 };
 
-const DEFAULT_ORDER = ["fusion_events","navtiles","ai_insights","slider","giving","livestream","bible_quiz","testimonials","scripture","smart_search","campus_map"];
+const DEFAULT_ORDER = ["fusion_events","navtiles","ai_insights","bible_quiz","scripture","smart_search","campus_map"];
 
 export default function Home() {
   const { user } = useAuth();

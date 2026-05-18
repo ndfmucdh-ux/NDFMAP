@@ -4,7 +4,6 @@ import { base44 } from "@/api/base44Client";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 
 const ALL_SECTIONS = [
-  { id: "slider", label: "Carrusel Destacado" },
   { id: "quienes", label: "Quiénes Somos" },
   { id: "bible", label: "Biblia Interactiva" },
   { id: "devotional", label: "Devocional del Día" },
@@ -17,12 +16,13 @@ const ALL_SECTIONS = [
   { id: "events", label: "Próximos Eventos" },
   { id: "steps", label: "Pasos de Fe" },
   { id: "ministry", label: "Ministerios" },
-  { id: "livestream", label: "En Vivo" },
   { id: "scripture", label: "Escritura Diaria" },
-  { id: "giving", label: "Donaciones" },
-  { id: "testimonials", label: "Testimonios" },
   { id: "smart_search", label: "🔍 Buscador Inteligente" },
   { id: "campus_map", label: "🗺️ Mapa de Campus" },
+  { id: "battlepass", label: "🏆 Battle Pass" },
+  { id: "fusion_events", label: "🔥 Fusion Events" },
+  { id: "bible_quiz", label: "📖 Quiz Bíblico" },
+  { id: "leader_dashboard", label: "📊 Dashboard Líderes" },
 ];
 
 const DEFAULT_ORDER = ALL_SECTIONS.map(s => s.id);
