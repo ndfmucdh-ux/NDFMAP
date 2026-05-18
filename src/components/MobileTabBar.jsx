@@ -4,6 +4,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import SearchModal from "./SearchModal";
+import { nativeHaptics } from "@/lib/native";
 
 /*
  * iOS-native bottom tab bar + top action icons.
@@ -67,6 +68,7 @@ export default function MobileTabBar() {
   }, [activeIdx, location.pathname]);
 
   const handleTab = (tab) => {
+    nativeHaptics.impact('Light');
     navigate(tab.path);
     window.scrollTo({ top: 0 });
   };

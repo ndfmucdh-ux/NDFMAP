@@ -3,6 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { CheckCircle2, UserPlus, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
+import { nativeHaptics } from "@/lib/native";
 
 /**
  * QuickEventRegister — Inline modal for quick RSVP on event cards.
@@ -43,6 +44,7 @@ export default function QuickEventRegister({ event, onClose }) {
     });
     setSaving(false);
     setDone(true);
+    nativeHaptics.notification('Success');
     toast.success("¡Registrado exitosamente!");
     setTimeout(() => onClose?.(), 1800);
   };

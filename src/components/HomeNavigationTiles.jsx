@@ -5,6 +5,7 @@ import AnimatedIcon from "./AnimatedIcon";
 import NavModal from "./NavModal";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
+import { nativeHaptics } from "@/lib/native";
 
 const LEADER_ROLES = ["admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
 
@@ -300,12 +301,14 @@ export default function HomeNavigationTiles() {
   }, []);
 
   const handleNavigate = (href) => {
+    nativeHaptics.impact('Light');
     setModalTile(null);
     navigate(href);
     window.scrollTo({ top: 0 });
   };
 
   const handleOpenModal = (tile) => {
+    nativeHaptics.impact('Light');
     setModalTile(tile);
   };
 

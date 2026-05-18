@@ -3,6 +3,7 @@ import { base44 } from '@/api/base44Client';
 import { appParams } from '@/lib/app-params';
 import { getEffectiveRole } from '@/lib/roles';
 import { createAxiosClient } from '@base44/sdk/dist/utils/axios-client';
+import { nativeBiometrics } from '@/lib/native';
 
 const AuthContext = createContext();
 
@@ -116,6 +117,19 @@ export const AuthProvider = ({ children }) => {
       const effectiveRole = getEffectiveRole(currentUser);
       if (effectiveRole !== currentUser.role) {
         currentUser.role = effectiveRole;
+      }
+      // Biometric gate — prompt on native devices if user enabled it
+      const bioPref = localStorage.getItem(`bio_enabled_${currentUser.email}`);
+      if (bioPref === 'true') {
+        const bioAvail = await nativeBiometrics.isAvailable();
+        if (bioAvail) {
+          const verified = await nativeBiometrics.verify('Verifica tu identidad para ingresar a NDFM');
+          if (!verified) {
+            setIsLoadingAuth(false);
+            setIsAuthenticated(false);
+            return; // deny access until verified
+          }
+        }
       }
       setUser(currentUser);
       setIsAuthenticated(true);

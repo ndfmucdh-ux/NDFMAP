@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import NavModalCard from "./NavModalCard";
+import { nativeHaptics } from "@/lib/native";
 
 /*
  * NavModal — iOS-style centered sheet with:
@@ -46,12 +47,12 @@ const ITEM_META = {
   "/equipo-ministerial": { sub: "Pastores y líderes", tag: "Liderazgo", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
   "/directorio-talentos": { sub: "Dones y talentos", tag: "Comunidad", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
   "/red-fcd": { sub: "Fuente de Cielos Abiertos", tag: "Red FCD", img: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png" },
-  "/directorio-fcd": { sub: "Campus y líderes FCD", tag: "Directorio", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
-  "/apostoles": { sub: "Fundador de FCD", tag: "Apóstol", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
-  "/ap-claribel-mojica": { sub: "Co-fundadora de FCD", tag: "Apóstol", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
+  "/directorio-fcd": { sub: "Campus y líderes FCD", tag: "Directorio", img: "https://images.unsplash.com/photo-1577495508048-b635879837f1?w=400&q=60" },
+  "/apostoles": { sub: "Fundador de FCD", tag: "Apóstol", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=60" },
+  "/ap-claribel-mojica": { sub: "Co-fundadora de FCD", tag: "Apóstol", img: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&q=60" },
   "/red-ucdh": { sub: "Una Casa de Hijos", tag: "Red UCDH", img: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png" },
-  "/ap-danny-soria": { sub: "Fundador de UCDH", tag: "Apóstol", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
-  "/ap-damaris-soria": { sub: "Co-fundadora de UCDH", tag: "Apóstol", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
+  "/ap-danny-soria": { sub: "Fundador de UCDH", tag: "Apóstol", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=60" },
+  "/ap-damaris-soria": { sub: "Co-fundadora de UCDH", tag: "Apóstol", img: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&q=60" },
   "/planes-lectura": { sub: "Lee la Biblia con propósito", tag: "Biblia", img: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=400&q=60" },
   "/blog-predicaciones": { sub: "Resúmenes IA, video y audio", tag: "Sermones", img: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60" },
   "/series-predicaciones": { sub: "Series por tema", tag: "Series", img: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60" },
@@ -64,25 +65,25 @@ const ITEM_META = {
   "/checkin": { sub: "Registro QR", tag: "Check-In", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=60" },
   "/superkids": { sub: "Ministerio para niños", tag: "SuperKids", img: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400&q=60" },
   "/youthverse": { sub: "Generación radical", tag: "Jóvenes", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
-  "/hijas-del-rey": { sub: "Mujeres de fe", tag: "Mujeres", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
-  "/hijos-del-rey": { sub: "Carácter y liderazgo", tag: "Hombres", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
-  "/matrimonios": { sub: "Herramientas para parejas", tag: "Matrimonios", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
+  "/hijas-del-rey": { sub: "Mujeres de fe", tag: "Mujeres", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
+  "/hijos-del-rey": { sub: "Carácter y liderazgo", tag: "Hombres", img: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=60" },
+  "/matrimonios": { sub: "Herramientas para parejas", tag: "Matrimonios", img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400&q=60" },
   "/casas-de-vida": { sub: "Grupos en hogares", tag: "Casas", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
   "/casa-dashboard": { sub: "Panel para líderes", tag: "Dashboard", img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60" },
   "/voluntarios": { sub: "Sirve en NDFM", tag: "Voluntarios", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
   "/panel-voluntarios": { sub: "Admin de turnos", tag: "Admin", img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60" },
-  "/devocionales": { sub: "Reflexión diaria", tag: "Devocional", img: "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=400&q=60" },
+  "/devocionales": { sub: "Reflexión diaria", tag: "Devocional", img: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=60" },
   "/rutas": { sub: "Aprendizaje paso a paso", tag: "Rutas", img: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=60" },
   "/retos": { sub: "Desafíos semanales", tag: "Retos", img: "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=400&q=60" },
   "/clases-discipulado": { sub: "Lecciones interactivas", tag: "Clases", img: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=60" },
   "/biblioteca": { sub: "Videos, PDFs y recursos", tag: "Biblioteca", img: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=60" },
   "/mis-descargas": { sub: "Contenido offline", tag: "Offline", img: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=60" },
-  "/primeros-pasos-hub": { sub: "Todo para nuevos", tag: "Bienvenida", img: "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=400&q=60" },
-  "/onboarding": { sub: "Proceso de bienvenida", tag: "Inicio", img: "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=400&q=60" },
+  "/primeros-pasos-hub": { sub: "Todo para nuevos", tag: "Bienvenida", img: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=400&q=60" },
+  "/onboarding": { sub: "Proceso de bienvenida", tag: "Inicio", img: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=60" },
   "/nuevos-creyentes": { sub: "Tu camino con Cristo", tag: "Fe", img: "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=400&q=60" },
-  "/visita": { sub: "Planea tu primera visita", tag: "Visita", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
-  "/mentoria": { sub: "Mentoría 1-a-1", tag: "Mentoría", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
-  "/ministerio-mentores": { sub: "Mentores especializados", tag: "Mentores", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
+  "/visita": { sub: "Planea tu primera visita", tag: "Visita", img: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=400&q=60" },
+  "/mentoria": { sub: "Mentoría 1-a-1", tag: "Mentoría", img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=60" },
+  "/ministerio-mentores": { sub: "Mentores especializados", tag: "Mentores", img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&q=60" },
   "/notas": { sub: "Lo que Dios te habla", tag: "Notas", img: "https://images.unsplash.com/photo-1517842645767-c639042777db?w=400&q=60" },
   "/donaciones": { sub: "Diezmos y ofrendas", tag: "Dar", img: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=400&q=60" },
   "/sanctuary": { sub: "Fe que se viste", tag: "Tienda", img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=60" },
@@ -101,7 +102,7 @@ const ITEM_META = {
   "/miembros": { sub: "Todos los miembros NDFM", tag: "Miembros", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
   "/encuestas": { sub: "Tu voz importa", tag: "Encuestas", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
   "/formularios": { sub: "Inscripción", tag: "Formularios", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
-  "/chat-pastoral": { sub: "Comunicación privada", tag: "Pastoral", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
+  "/chat-pastoral": { sub: "Comunicación privada", tag: "Pastoral", img: "https://images.unsplash.com/photo-1516321165247-4aa89a48be28?w=400&q=60" },
   "/testimonios-multimedia": { sub: "Video testimonios", tag: "Video", img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&q=60" },
   "/shared-data": { sub: "Recursos del equipo", tag: "Datos", img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60" },
   "/tareas": { sub: "Pendientes", tag: "Tareas", img: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=60" },
@@ -120,7 +121,7 @@ const ITEM_META = {
   "/asistente-ia": { sub: "IA pastoral", tag: "Asistente", img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&q=60" },
   "/guarderia": { sub: "Gestión de guardería", tag: "Nursery", img: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400&q=60" },
   "/admin/analisis": { sub: "Análisis avanzado", tag: "Analítica", img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=60" },
-  "/admin/pastoral": { sub: "Cuidado pastoral", tag: "Pastoral", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
+  "/admin/pastoral": { sub: "Cuidado pastoral", tag: "Pastoral", img: "https://images.unsplash.com/photo-1516321165247-4aa89a48be28?w=400&q=60" },
   "/admin/planificador": { sub: "Planifica eventos", tag: "Planificador", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=60" },
   "/admin/crecimiento": { sub: "Métricas de crecimiento", tag: "Crecimiento", img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=60" },
   "/admin/tienda": { sub: "Admin de tienda", tag: "Tienda", img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=60" },
@@ -349,6 +350,8 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
   }, [dismissSheet, runSnapBack]);
 
   const handleNavigate = useCallback((href) => {
+    // Haptic tap feedback on navigation
+    nativeHaptics.impact('Light');
     // Instant close — no dismiss animation, page transition IS the feedback
     cancelAnimationFrame(animFrame.current);
     setPhase("idle");

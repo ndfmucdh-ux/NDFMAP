@@ -1,6 +1,50 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { Settings, Bell, BellRing, Globe, Shield, Eye, Lock, Smartphone } from "lucide-react";
+import { Settings, Bell, BellRing, Globe, Shield, Eye, Lock, Smartphone, Fingerprint } from "lucide-react";
+import { nativeBiometrics } from "@/lib/native";
+
+function BiometricToggle({ user }) {
+  const [bioAvailable, setBioAvailable] = useState(false);
+  const [bioEnabled, setBioEnabled] = useState(false);
+
+  useEffect(() => {
+    if (!user) return;
+    nativeBiometrics.isAvailable().then(setBioAvailable);
+    setBioEnabled(localStorage.getItem(`bio_enabled_${user.email}`) === 'true');
+  }, [user]);
+
+  const handleToggle = async () => {
+    if (!bioEnabled) {
+      const verified = await nativeBiometrics.verify('Activa Face ID / Touch ID para NDFM');
+      if (!verified) return;
+      localStorage.setItem(`bio_enabled_${user.email}`, 'true');
+      setBioEnabled(true);
+    } else {
+      localStorage.removeItem(`bio_enabled_${user.email}`);
+      setBioEnabled(false);
+    }
+  };
+
+  if (!bioAvailable) return null;
+
+  return (
+    <div className="bg-gradient-to-br from-[#1E1920] to-[#1C1916] border border-cyan-500/15 rounded-[2rem] p-6 lg:p-8 shadow-[0_0_25px_rgba(6,182,212,0.06)]">
+      <h3 className="font-serif font-bold text-white text-[18px] mb-4 flex items-center gap-2">
+        <Fingerprint size={18} className="text-cyan-400" /> Seguridad Biométrica
+      </h3>
+      <div className="flex items-center justify-between bg-white/[0.03] border border-white/[0.06] p-4 rounded-2xl">
+        <div>
+          <p className="font-sans text-[13px] text-white/70">Face ID / Touch ID</p>
+          <p className="font-sans text-[10px] text-white/30">Ingreso seguro con biometría</p>
+        </div>
+        <button onClick={handleToggle}
+          className={`w-11 h-6 rounded-full relative transition-all ${bioEnabled ? 'bg-gradient-to-r from-cyan-500 to-teal-500 shadow-[0_0_10px_rgba(6,182,212,0.3)]' : 'bg-white/10'}`}>
+          <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${bioEnabled ? 'translate-x-5' : 'translate-x-0'}`} />
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export default function ProfileSettings({ user, onTogglePref }) {
   const NOTIFICATION_PREFS = [
@@ -64,6 +108,9 @@ export default function ProfileSettings({ user, onTogglePref }) {
           ))}
         </div>
       </div>
+
+      {/* Biometric Auth */}
+      <BiometricToggle user={user} />
 
       {/* Language */}
       <div className="bg-gradient-to-br from-[#1E1920] to-[#1C1916] border border-sky-500/15 rounded-[2rem] p-6 lg:p-8 shadow-[0_0_25px_rgba(14,165,233,0.06)]">
