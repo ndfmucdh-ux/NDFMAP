@@ -327,7 +327,7 @@ export default function HomeNavigationTiles() {
   })) || null;
 
   return (
-    <section className="py-5 px-2.5 lg:px-20 max-w-[1200px] mx-auto">
+    <section className="py-5 px-2 lg:px-20 max-w-[1200px] mx-auto">
       
       <div className="space-y-2">
         {visibleTiles.map(tile => (

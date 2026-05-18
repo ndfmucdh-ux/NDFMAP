@@ -129,11 +129,11 @@ const ITEM_META = {
 
 const FALLBACK_IMG = "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60";
 
-/* ── Spring physics constants ── */
-const SPRING_STIFFNESS = 0.09;
-const SPRING_DAMPING = 0.92;
-const VELOCITY_THRESHOLD = 0.65; // px/ms
-const DISTANCE_THRESHOLD = 160;  // px
+/* ── Spring physics constants — tuned for buttery-smooth iOS feel ── */
+const SPRING_STIFFNESS = 0.065;
+const SPRING_DAMPING = 0.88;
+const VELOCITY_THRESHOLD = 0.45; // px/ms — lower = easier to flick-dismiss
+const DISTANCE_THRESHOLD = 120;  // px — lower = less drag needed to dismiss
 
 /* CSS spring for open animation */
 const OPEN_SPRING = "transform 0.48s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease";
@@ -175,26 +175,28 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
     el.style.opacity = opacity;
   }, []);
 
-  /* ── rAF spring animation loop (snap-back only) ── */
+  /* ── rAF spring animation loop (snap-back only) — critically-damped for zero bounce ── */
   const runSnapBack = useCallback(() => {
     const s = spring.current;
-    const diff = 0 - s.position; // always snapping back to 0
+    const diff = 0 - s.position;
     s.velocity += diff * SPRING_STIFFNESS;
     s.velocity *= SPRING_DAMPING;
     s.position += s.velocity;
 
+    // Clamp tiny oscillations to zero early — prevents micro-jitter
+    if (Math.abs(s.position) < 0.3 && Math.abs(s.velocity) < 0.2) {
+      s.position = 0;
+      s.velocity = 0;
+      applyTransform(0, 1, 1);
+      return; // stop loop cleanly
+    }
+
     const progress = Math.min(1, Math.max(0, s.position / 400));
-    s.scale = 1 - progress * 0.12;
-    s.opacity = Math.max(0, 1 - progress * 1.2);
+    s.scale = 1 - progress * 0.08;
+    s.opacity = Math.max(0, 1 - progress * 0.9);
 
     applyTransform(s.position, s.scale, s.opacity);
-
-    if (Math.abs(diff) > 0.5 || Math.abs(s.velocity) > 0.4) {
-      animFrame.current = requestAnimationFrame(runSnapBack);
-    } else {
-      s.position = 0;
-      applyTransform(0, 1, 1);
-    }
+    animFrame.current = requestAnimationFrame(runSnapBack);
   }, [applyTransform]);
 
   /* ── Fast CSS dismiss (no spring — predictable 250ms) ── */
@@ -258,25 +260,28 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
     };
   }, [isOpen]);
 
-  /* ── Touch handlers ── */
+  /* ── Touch handlers — handle always responds, even mid-animation ── */
   const onTouchStart = useCallback((e) => {
     const scrollEl = scrollRef.current;
     const isHandle = e.target.closest("[data-drag-handle]");
-    // Only start drag from handle, or from scroll area when scrolled to top
-    if (!isHandle && scrollEl && scrollEl.scrollTop > 5) return;
+    // Handle ALWAYS responds; scroll area only when at top
+    if (!isHandle && scrollEl && scrollEl.scrollTop > 2) return;
 
+    // Cancel any running animation immediately — user takes control
     cancelAnimationFrame(animFrame.current);
 
     const y = e.touches[0].clientY;
+    // Seed position from current spring state so grab feels continuous
+    const currentPos = spring.current.position;
     touch.current = {
-      startY: y,
+      startY: y - currentPos, // offset by current position for seamless grab
       lastY: y,
       lastTime: Date.now(),
       active: true,
       velocity: 0,
     };
 
-    // Remove CSS transition for direct tracking
+    // Kill all CSS transitions instantly for 1:1 finger tracking
     if (sheetRef.current) sheetRef.current.style.transition = "none";
   }, []);
 
@@ -304,14 +309,14 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
     t.lastY = y;
     t.lastTime = now;
 
-    // Apply with rubber-band dampening past threshold
+    // Smooth rubber-band with logarithmic dampening past threshold
     const dampened = diff < DISTANCE_THRESHOLD
       ? diff
-      : DISTANCE_THRESHOLD + (diff - DISTANCE_THRESHOLD) * 0.35;
+      : DISTANCE_THRESHOLD + (diff - DISTANCE_THRESHOLD) * 0.3;
 
-    const progress = dampened / 400;
-    const scale = Math.max(0.88, 1 - progress * 0.12);
-    const opacity = Math.max(0.15, 1 - progress);
+    const progress = Math.min(1, dampened / 350);
+    const scale = Math.max(0.9, 1 - progress * 0.08);
+    const opacity = Math.max(0.2, 1 - progress * 0.85);
 
     spring.current.position = dampened;
     applyTransform(dampened, scale, opacity);
@@ -328,8 +333,8 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
       // Dismiss — fast CSS transition, no spring
       dismissSheet();
     } else {
-      // Snap back with spring physics
-      spring.current.velocity = t.velocity * -12;
+      // Snap back with spring physics — seed velocity from finger for natural feel
+      spring.current.velocity = Math.max(t.velocity * -8, -15);
       runSnapBack();
     }
   }, [dismissSheet, runSnapBack]);
@@ -397,7 +402,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
       >
         <div
           ref={sheetRef}
-          className="w-full max-w-md mx-4 flex flex-col overflow-hidden"
+          className="w-full max-w-[440px] mx-3 flex flex-col overflow-hidden"
           onClick={(e) => e.stopPropagation()}
           onTouchStart={onTouchStart}
           onTouchMove={onTouchMove}
@@ -424,24 +429,30 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
             <div className="w-10 h-[5px] rounded-full bg-white/25" />
           </div>
 
-          {/* ── Hero Header ── */}
-          <div className="shrink-0 relative mx-3 rounded-2xl overflow-hidden" data-drag-handle="true" style={{ touchAction: "none" }}>
-            <div className="h-[120px] w-full overflow-hidden relative">
+          {/* ── Impactful Hero Header — edge-to-edge inside sheet ── */}
+          <div className="shrink-0 relative mx-2 rounded-2xl overflow-hidden" data-drag-handle="true" style={{ touchAction: "none" }}>
+            <div className="h-[140px] w-full overflow-hidden relative">
               <img
                 src={hero}
                 alt=""
                 className="w-full h-full object-cover"
-                style={{ filter: "brightness(0.4) saturate(1.2)" }}
+                style={{ filter: "brightness(0.35) saturate(1.3)", animation: "heroScaleIn 0.8s ease-out both" }}
                 loading="eager"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-[rgba(32,28,24,0.95)]" />
+              {/* Rich gradient overlay */}
+              <div className="absolute inset-0" style={{
+                background: "linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 30%, rgba(32,28,24,0.6) 70%, rgba(32,28,24,0.98) 100%)"
+              }} />
 
-              {/* Label */}
-              <div className="absolute bottom-0 left-0 right-0 px-4 pb-3">
-                <span className="font-sans text-[8px] font-bold tracking-[3px] text-ndfm-gold/70 uppercase">
-                  Explorar
-                </span>
-                <h2 className="font-serif font-bold text-[19px] text-white leading-tight mt-0.5">
+              {/* Label — elevated with gold accent line */}
+              <div className="absolute bottom-0 left-0 right-0 px-5 pb-3.5">
+                <div className="flex items-center gap-2 mb-1">
+                  <div className="w-5 h-px bg-ndfm-gold/50" />
+                  <span className="font-sans text-[8px] font-bold tracking-[3px] text-ndfm-gold/80 uppercase">
+                    Explorar
+                  </span>
+                </div>
+                <h2 className="font-serif font-bold text-[22px] text-white leading-tight">
                   {label}
                 </h2>
               </div>
@@ -449,7 +460,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
               {/* Close button */}
               <button
                 onClick={onClose}
-                className="absolute top-2.5 right-2.5 font-sans text-[13px] font-semibold text-ndfm-gold/90 active:opacity-50 transition-opacity bg-black/30 backdrop-blur-md rounded-full px-3.5 py-1.5"
+                className="absolute top-3 right-3 font-sans text-[13px] font-semibold text-ndfm-gold/90 active:opacity-50 transition-opacity bg-black/30 backdrop-blur-md rounded-full px-3.5 py-1.5"
                 style={{ WebkitBackdropFilter: "blur(12px)", minHeight: 36, minWidth: 36 }}
               >
                 Cerrar
@@ -460,7 +471,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
           {/* ── Scrollable Items — overscroll contained ── */}
           <div
             ref={scrollRef}
-            className="flex-1 overflow-y-auto px-3 pb-8 mt-2"
+            className="flex-1 overflow-y-auto px-2 pb-8 mt-2"
             style={{
               WebkitOverflowScrolling: "touch",
               overscrollBehavior: "contain",

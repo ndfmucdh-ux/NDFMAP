@@ -15,11 +15,11 @@ export default function NavModalCard({ item, meta, isActive, index, visible, onN
   return (
     <button
       onClick={() => onNavigate(item.href)}
-      className="w-full text-left rounded-2xl flex items-center gap-3 active:scale-[0.98] cursor-pointer overflow-hidden"
+      className="w-full text-left rounded-2xl flex items-center gap-3.5 active:scale-[0.98] cursor-pointer overflow-hidden"
       style={{
         WebkitTapHighlightColor: "transparent",
-        minHeight: 60,
-        padding: "8px 12px",
+        minHeight: 64,
+        padding: "10px 14px",
         background: isActive ? "rgba(209,171,92,0.08)" : "rgba(255,255,255,0.025)",
         border: isActive ? "1px solid rgba(209,171,92,0.25)" : "1px solid rgba(255,255,255,0.04)",
         opacity: visible ? 1 : 0,
@@ -29,8 +29,8 @@ export default function NavModalCard({ item, meta, isActive, index, visible, onN
     >
       {/* Thumbnail */}
       {img && (
-        <div className="w-11 h-11 rounded-xl overflow-hidden shrink-0 ring-1 ring-white/5">
-          <img src={img} alt="" className="w-full h-full object-cover" loading="lazy" style={{ filter: "brightness(0.65)" }} />
+        <div className="w-12 h-12 rounded-xl overflow-hidden shrink-0 ring-1 ring-white/8">
+          <img src={img} alt="" className="w-full h-full object-cover" loading="lazy" style={{ filter: "brightness(0.6) saturate(1.1)" }} />
         </div>
       )}
 
