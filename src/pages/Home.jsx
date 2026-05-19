@@ -13,14 +13,14 @@ import HomeNavigationTiles from "../components/HomeNavigationTiles";
 import PlanesHighlightTile from "../components/PlanesHighlightTile";
 import HomeEditMode from "../components/HomeEditMode";
 import BattlePassCrown from "../components/BattlePassCrown";
-import DailyBibleQuiz from "../components/gamification/DailyBibleQuiz";
+// DailyBibleQuiz moved to BibliaPage
 import FusionEventsBanner from "../components/fusion/FusionEventsBanner";
 import EventsTile from "../components/EventsTile";
 import SermonsTile from "../components/SermonsTile";
 import DevotionalTile from "../components/DevotionalTile";
 // HeroSlider removed
 import HomeSectionWrapper from "../components/HomeSectionWrapper";
-import AiInsightsPanel from "../components/insights/AiInsightsPanel";
+// AiInsightsPanel moved to PerfilPage
 import LeaderDashboard from "../components/dashboard/LeaderDashboard";
 import SmartSearchBar from "../components/home/SmartSearchBar";
 import CampusMapSection from "../components/home/CampusMapSection";
@@ -67,7 +67,7 @@ function BibleTile() {
 const SECTION_MAP = {
   battlepass: BattlePassCrown,
   fusion_events: FusionEventsBanner,
-  bible_quiz: () => <section className="py-3 lg:py-6 px-4 lg:px-20 max-w-[1200px] mx-auto"><DailyBibleQuiz /></section>,
+  bible_quiz: null,
   bible: BibleTile,
   devotional: DevotionalTile,
   plans: PlanesHighlightTile,
@@ -80,13 +80,13 @@ const SECTION_MAP = {
   scripture: ScriptureSection,
   prayer: PrayerConnect,
   quienes: QuienesSomosSection,
-  ai_insights: AiInsightsPanel,
+  ai_insights: null,
   leader_dashboard: LeaderDashboard,
   smart_search: SmartSearchBar,
   campus_map: CampusMapSection,
 };
 
-const DEFAULT_ORDER = ["fusion_events","navtiles","ai_insights","bible_quiz","scripture","smart_search","campus_map"];
+const DEFAULT_ORDER = ["fusion_events","navtiles","scripture","smart_search","campus_map"];
 
 export default function Home() {
   const { user } = useAuth();
@@ -160,7 +160,7 @@ export default function Home() {
       <div className="home-sections">
         {sectionOrder.map((id, idx) => {
           const Component = SECTION_MAP[id];
-          if (!Component) return null;
+          if (!Component || Component === null) return null;
           return (
             <HomeSectionWrapper
               key={id}

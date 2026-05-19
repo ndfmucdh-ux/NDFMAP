@@ -63,7 +63,7 @@ export default function AnimatedIcon({
       className={`${containerSize} ${rounded} bg-gradient-to-br ${gradientClass} flex items-center justify-center shrink-0 relative ${border ? `border ${borderClass}` : ''} ${className}`}
       style={animate ? { animation: 'iconFloat 3s ease-in-out infinite' } : undefined}
     >
-      <Icon size={size} className={`relative z-10 ${resolvedIconColor}`} strokeWidth={1.8} />
+      <Icon size={size} className={`relative z-10 ${resolvedIconColor} block`} strokeWidth={1.8} />
     </div>
   );
 }

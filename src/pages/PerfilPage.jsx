@@ -41,6 +41,7 @@ import NewsletterSignup from "../components/newsletter/NewsletterSignup";
 import MembershipHistory from "../components/profile/MembershipHistory";
 import ExploreModal from "../components/profile/ExploreModal";
 import SpiritualJourney from "../components/profile/SpiritualJourney";
+import AiInsightsPanel from "../components/insights/AiInsightsPanel";
 import { motion } from "framer-motion";
 
 export default function PerfilPage() {
@@ -355,6 +356,9 @@ export default function PerfilPage() {
               
               {/* Leader Command Center — Gaming Style */}
               {isLeader && <LeaderCommandPanel user={user} />}
+
+              {/* AI Personalized Suggestions */}
+              <AiInsightsPanel />
 
               {/* Daily Missions — Quest System */}
               <DailyMissionsCard />

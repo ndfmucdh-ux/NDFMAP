@@ -12,7 +12,7 @@ const ALL_SECTIONS = [
   { id: "plans", label: "Planes de Lectura" },
   { id: "navtiles", label: "Navegación Rápida" },
   { id: "sermons", label: "Predicaciones Recientes" },
-  { id: "ai_insights", label: "✨ Sugerencias IA" },
+
   { id: "events", label: "Próximos Eventos" },
   { id: "steps", label: "Pasos de Fe" },
   { id: "ministry", label: "Ministerios" },
@@ -21,7 +21,7 @@ const ALL_SECTIONS = [
   { id: "campus_map", label: "🗺️ Mapa de Campus" },
   { id: "battlepass", label: "🏆 Battle Pass" },
   { id: "fusion_events", label: "🔥 Fusion Events" },
-  { id: "bible_quiz", label: "📖 Quiz Bíblico" },
+
   { id: "leader_dashboard", label: "📊 Dashboard Líderes" },
 ];
 

@@ -45,6 +45,7 @@ import BibleImmersiveMode from "../components/bible/BibleImmersiveMode";
 import PrayerJournal from "../components/bible/PrayerJournal";
 import BibleKeys from "../components/bible/BibleKeys";
 import BibleVersionModal from "../components/bible/BibleVersionModal";
+import DailyBibleQuiz from "../components/gamification/DailyBibleQuiz";
 
 import { READING_VERSIONS as VERSIONS } from "@/lib/bibleVersions";
 
@@ -581,6 +582,9 @@ export default function BibliaPage() {
 
             {/* Reading Timer */}
             <BibleReadingTimer isDark={isDark} bgCard={bgCard} />
+
+            {/* Daily Bible Quiz */}
+            <DailyBibleQuiz />
 
             {/* Daily Challenges */}
             <BibleDailyChallenges isDark={isDark} bgCard={bgCard} />
