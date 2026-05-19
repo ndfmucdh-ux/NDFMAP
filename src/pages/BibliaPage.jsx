@@ -22,9 +22,7 @@ import BibleReadingStreak from "../components/bible/BibleReadingStreak";
 import BibleLifeTopics from "../components/bible/BibleLifeTopics";
 import BibleGuidedPrayer from "../components/bible/BibleGuidedPrayer";
 import BibleDailyChallenges from "../components/bible/BibleDailyChallenges";
-import BibleFloatingCTA from "../components/bible/BibleFloatingCTA";
 import BibleVerseExplainer from "../components/bible/BibleVerseExplainer";
-import BibleVerseReactions from "../components/bible/BibleVerseReactions";
 import BibleContinueReading, { saveLastRead } from "../components/bible/BibleContinueReading";
 import BibleSearch from "../components/bible/BibleSearch";
 import BibleChapterSummary from "../components/bible/BibleChapterSummary";
@@ -668,7 +666,7 @@ export default function BibliaPage() {
                   <p className="font-serif text-[18px]">No se pudo cargar este capítulo. Intenta con otra versión o verifica tu conexión.</p>
                 </div>
               ) : (
-                <div id="bible-reading-area" className="max-w-[800px] mx-auto space-y-2">
+                <div id="bible-reading-area" className="max-w-[800px] mx-auto space-y-0">
                   {verses.map((v) => {
                     const id = `${version}-${book.id}-${chapter}-${v.verse}`;
                     const hlColor = highlighted[id];
@@ -696,7 +694,7 @@ export default function BibliaPage() {
                       layout
                       key={v.verse}
                       ref={el => verseRefs.current[v.verse] = el}
-                      className={`relative rounded-xl p-3 md:px-5 transition-all duration-300 border ${currentStyle} select-none`}
+                      className={`relative rounded-lg py-1.5 px-3 md:px-5 transition-all duration-300 border ${currentStyle} select-none`}
                     >
                         <div className="flex gap-3 md:gap-4 items-start">
                           <span className={`font-sans font-bold text-[12px] pt-[3px] md:pt-1 w-5 md:w-6 text-right shrink-0 ${isHigh ? '' : 'text-[#A09B92]'}`}>
@@ -707,34 +705,20 @@ export default function BibliaPage() {
                               {v.text}
                             </p>
                             
-                            {/* Verse Reactions */}
-                            <BibleVerseReactions verseKey={id} isDark={isDark} />
-
-                            {/* In-line Mini Notes display */}
+                            {/* Note indicator dot — notes are managed via toolbar */}
                             {noteCount > 0 && (
-                              <div className="mt-3 flex gap-2 flex-wrap">
-                                {personalNotes.filter(n => n.book_id === book.id && n.chapter === chapter && n.verse === v.verse).map((n, i) => (
-                                  <div key={i} className="group/note relative">
-                                    <button className={`p-1.5 rounded-full ${isDark ? 'bg-yellow-900/30 text-yellow-500' : 'bg-yellow-100 text-yellow-600'} hover:bg-yellow-500 hover:text-white transition-colors cursor-pointer`}>
-                                      <MessageSquare size={14} />
-                                    </button>
-                                    <div className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-[250px] p-3 rounded-xl opacity-0 invisible group-hover/note:opacity-100 group-hover/note:visible transition-all z-50 ${isDark ? 'bg-[#2A261F] border border-[#D1AB5C]/30 text-white/90 shadow-xl' : 'bg-white border border-gray-200 text-gray-800 shadow-lg'}`}>
-                                      <p className="text-[13px] font-sans leading-relaxed whitespace-pre-wrap">{n.text}</p>
-                                      <div className="absolute top-full left-1/2 -translate-x-1/2 border-8 border-transparent" style={{ borderTopColor: isDark ? '#2A261F' : '#ffffff' }}></div>
-                                    </div>
-                                  </div>
-                                ))}
-                              </div>
+                              <span className={`inline-block mt-1 w-1.5 h-1.5 rounded-full ${isDark ? 'bg-yellow-500/60' : 'bg-yellow-500/50'}`} title={`${noteCount} nota(s)`} />
                             )}
                           </div>
                         </div>
 
-                        {/* Tap-to-open verse action button */}
+                        {/* Tap-to-open verse action button — subtle, appears on right edge */}
                         <button
                           onClick={(e) => { e.stopPropagation(); setActiveVerseMenu(isMenuOpen ? null : v.verse); setShowCopyMenu(null); }}
-                          className={`absolute right-2 top-2 w-7 h-7 rounded-full flex items-center justify-center transition-all z-10 ${isMenuOpen ? 'bg-ndfm-gold text-ndfm-dark rotate-45' : isDark ? 'bg-white/5 text-white/25 active:bg-white/15' : 'bg-black/5 text-black/25 active:bg-black/10'}`}
+                          className={`absolute right-1 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full flex items-center justify-center transition-all z-10 ${isMenuOpen ? 'bg-ndfm-gold text-ndfm-dark rotate-45 w-6 h-6' : isDark ? 'text-white/15 active:text-white/40' : 'text-black/15 active:text-black/30'}`}
+                          style={{ minHeight: 'unset', minWidth: 'unset' }}
                         >
-                          <Plus size={14} strokeWidth={2.5} />
+                          <Plus size={10} strokeWidth={2} />
                         </button>
 
                         {/* Verse actions toolbar — only visible on explicit tap */}
@@ -1002,10 +986,6 @@ export default function BibliaPage() {
         </div>
       )}
       
-      <BibleFloatingCTA onClick={() => {
-        const el = document.getElementById("bible-reading-area");
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }} />
       <InsightTriggerButton contextType="bible_reading" contextData={`${book.name} ${chapter}`} />
     </div>
   );

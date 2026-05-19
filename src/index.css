@@ -464,9 +464,9 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
     scroll-behavior: auto;
   }
 
-  /* Bottom padding for taller tab bar (64px + safe area) */
-  .pb-\[calc\(80px\+env\(safe-area-inset-bottom\)\)\] {
-    padding-bottom: calc(90px + env(safe-area-inset-bottom)) !important;
+  /* Global bottom padding — ensures content clears the fixed tab bar on mobile */
+  .min-h-screen {
+    padding-bottom: calc(70px + env(safe-area-inset-bottom));
   }
 
   /* ═══ Backdrop-filter perf — limit blur radius on low-end devices ═══ */

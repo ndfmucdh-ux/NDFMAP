@@ -30,10 +30,11 @@ export default function InsightTriggerButton({ contextType, contextData }) {
 
   return (
     <>
-      {/* Floating button */}
+      {/* Floating button — sits directly above the main ChatWidget FAB (bottom-right) */}
       <button
         onClick={handleTap}
-        className="fixed bottom-[calc(env(safe-area-inset-bottom)+80px)] left-4 z-[100] w-12 h-12 rounded-full overflow-hidden flex items-center justify-center shadow-[0_4px_20px_rgba(209,171,92,0.4)] hover:scale-105 active:scale-95 transition-transform bg-black border border-ndfm-gold/30 lg:bottom-6 lg:left-6 lg:w-14 lg:h-14"
+        className="fixed z-[91] w-14 h-14 rounded-full overflow-hidden flex items-center justify-center shadow-[0_4px_20px_rgba(209,171,92,0.4)] hover:scale-105 active:scale-95 transition-transform bg-black border border-ndfm-gold/30 lg:bottom-[88px] lg:right-6"
+        style={{ bottom: 'calc(env(safe-area-inset-bottom) + 160px)', right: 24 }}
         aria-label="Sugerencias IA"
       >
         {loading ? (
@@ -45,7 +46,7 @@ export default function InsightTriggerButton({ contextType, contextData }) {
 
       {/* Panel */}
       {open && (
-        <div className="fixed bottom-[calc(140px+env(safe-area-inset-bottom))] lg:bottom-24 left-4 lg:left-6 z-[99] w-[calc(100vw-32px)] max-w-[360px]">
+        <div className="fixed z-[99] w-[calc(100vw-32px)] max-w-[360px] lg:bottom-[160px] lg:right-6" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 230px)', right: 24 }}>
           <div className="bg-[rgba(15,13,11,0.97)] backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-2xl">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">

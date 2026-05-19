@@ -107,7 +107,7 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-ndfm-dark overflow-x-hidden">
+    <div className="bg-ndfm-dark overflow-x-hidden min-h-screen">
       <Nav />
       <Hero />
       <LiveAlertBanner />
