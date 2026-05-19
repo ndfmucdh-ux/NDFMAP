@@ -80,7 +80,7 @@ export default function MobileTabBar() {
       {/* ═══ Top action icons ═══ */}
       <div
         className="lg:hidden fixed top-0 right-0 z-[52] flex items-center gap-2 pr-3"
-        style={{ paddingTop: "calc(env(safe-area-inset-top) + 8px)" }}
+        style={{ paddingTop: "calc(env(safe-area-inset-top) + 6px)" }}
       >
         <button
           onClick={() => setSearchOpen(true)}
@@ -103,7 +103,7 @@ export default function MobileTabBar() {
         </button>
         <button
           onClick={() => { navigate("/perfil"); window.scrollTo(0, 0); }}
-          className="w-10 h-10 rounded-full flex items-center justify-center overflow-hidden border border-ndfm-gold/40"
+          className="w-9 h-9 rounded-full flex items-center justify-center overflow-hidden border border-ndfm-gold/40 shrink-0"
           style={{ background: "rgba(209,171,92,0.15)" }}
         >
           {user?.avatar_url ? (

@@ -1,45 +1,27 @@
-import { useNavigate } from "react-router-dom";
-import { Play, Calendar } from "lucide-react";
 import { useTenant } from "@/context/TenantContext";
 
 const HERO_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/3ae4a295e_Avivamiento1.jpg";
 
 export default function Hero() {
-  const navigate = useNavigate();
   const { currentCampus } = useTenant();
   const campusName = currentCampus?.name || "Michigan";
 
   return (
     <section id="inicio" className="relative overflow-hidden">
-      {/* === MOBILE HERO — Ultra-Compact === */}
-      <div className="lg:hidden relative flex flex-col items-center justify-end px-6 pb-4" style={{ height: '20vh', minHeight: '140px' }}>
+      {/* === MOBILE HERO — Compact, no buttons === */}
+      <div className="lg:hidden relative flex flex-col items-center justify-end px-6 pb-5" style={{ height: '22vh', minHeight: '155px', paddingTop: 'calc(env(safe-area-inset-top) + 52px)' }}>
         <div className="absolute inset-0 overflow-hidden">
           <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" fetchpriority="high" decoding="async" style={{ transform: 'translateZ(0)', filter: 'brightness(0.8) saturate(1.4)' }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0908]/30 via-[#0F0D0B]/40 to-[#171411]" />
         </div>
 
         <div className="relative z-10 text-center w-full max-w-[400px]">
-          <h1 className="tracking-[-0.02em] leading-[0.88]" style={{ fontSize: "clamp(30px,8vw,44px)", letterSpacing: "-0.5px", fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, background: "linear-gradient(135deg, #e8e8ec 0%, #c0c0c8 25%, #f0f0f4 50%, #a8a8b4 75%, #d8d8e0 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+          <h1 className="tracking-[-0.02em] leading-[0.88]" style={{ fontSize: "clamp(38px,10vw,52px)", letterSpacing: "-0.5px", fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, background: "linear-gradient(135deg, #e8e8ec 0%, #c0c0c8 25%, #f0f0f4 50%, #a8a8b4 75%, #d8d8e0 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
             Nación de Fe
           </h1>
-          <h2 className="font-sans font-bold text-ndfm-gold tracking-wide leading-[1] mt-0.5" style={{ fontSize: "clamp(13px,3.5vw,18px)" }}>
+          <h2 className="font-sans font-bold text-ndfm-gold tracking-wide leading-[1] mt-1" style={{ fontSize: "clamp(14px,3.8vw,20px)" }}>
             {campusName}
           </h2>
-
-          <div className="flex gap-2.5 justify-center mt-2.5">
-            <button
-              onClick={() => { navigate("/calendario"); window.scrollTo({ top: 0 }); }}
-              className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[11px] px-5 py-2 rounded-full shadow-gold hover:bg-ndfm-gold-light active:scale-[0.97] transition-all flex items-center gap-1.5"
-            >
-              <Calendar size={12} /> Eventos
-            </button>
-            <button
-              onClick={() => { navigate("/transmision"); window.scrollTo({ top: 0 }); }}
-              className="border border-ndfm-gold/40 text-ndfm-gold font-sans font-semibold text-[11px] px-5 py-2 rounded-full hover:bg-ndfm-gold/10 active:scale-[0.97] transition-all flex items-center gap-1.5"
-            >
-              <Play size={12} /> En Vivo
-            </button>
-          </div>
         </div>
       </div>
 
@@ -71,20 +53,7 @@ export default function Hero() {
             Casa Apostólica de Avivamiento — Discipulando naciones desde {campusName}.
           </p>
 
-          <div className="flex gap-4 justify-center">
-            <button
-              onClick={() => { navigate("/calendario"); window.scrollTo({ top: 0 }); }}
-              className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-4 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all"
-            >
-              Próximos Eventos →
-            </button>
-            <button
-              onClick={() => { navigate("/transmision"); window.scrollTo({ top: 0 }); }}
-              className="border border-ndfm-gold/50 text-ndfm-gold font-sans font-semibold text-[14px] px-8 py-4 rounded-full hover:bg-ndfm-gold/10 transition-all"
-            >
-              Ver En Vivo
-            </button>
-          </div>
+          {/* Buttons removed — live system handles streaming announcements */}
         </div>
 
         {/* Scroll cue */}

@@ -42,6 +42,23 @@
       "default": "borrador",
       "title": "Estado"
     },
+    "is_live": {
+      "type": "boolean",
+      "default": false,
+      "title": "\u00bfEn Vivo Ahora?"
+    },
+    "live_start_time": {
+      "type": "string",
+      "title": "Hora Inicio En Vivo (HH:MM, ET)"
+    },
+    "live_end_time": {
+      "type": "string",
+      "title": "Hora Fin En Vivo (HH:MM, ET)"
+    },
+    "live_stream_url": {
+      "type": "string",
+      "title": "URL de Transmisi\u00f3n (YouTube, etc.)"
+    },
     "preacher_name": {
       "type": "string",
       "title": "Predicador/Maestro"
