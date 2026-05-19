@@ -172,7 +172,17 @@ export default function BibliaPage() {
   const [showCopyMenu, setShowCopyMenu] = useState(null);
   const [copyEndVerse, setCopyEndVerse] = useState(null);
 
+  // Active verse toolbar (tap-to-open, replaces hover)
+  const [activeVerseMenu, setActiveVerseMenu] = useState(null);
+
   const verseRefs = useRef({});
+
+  // Dismiss verse toolbar on scroll
+  useEffect(() => {
+    const onScroll = () => { if (activeVerseMenu) setActiveVerseMenu(null); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [activeVerseMenu]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -691,16 +701,17 @@ export default function BibliaPage() {
                     
                     const currentStyle = isHigh ? colorStyles[hlColor] : `${verseHover} border-transparent ${textMain}`;
                     
+                    const isMenuOpen = activeVerseMenu === v.verse || showCopyMenu === v.verse;
                     return (
-                      <motion.div 
-                        layout
-                        key={v.verse}
-                        ref={el => verseRefs.current[v.verse] = el}
-                        className={`relative group rounded-xl p-3 md:px-5 transition-all duration-300 border ${currentStyle} select-none`}
-                        onTouchStart={() => handleTouchStart(v)}
-                        onTouchEnd={handleTouchEnd}
-                        onTouchMove={handleTouchEnd}
-                      >
+                    <motion.div 
+                      layout
+                      key={v.verse}
+                      ref={el => verseRefs.current[v.verse] = el}
+                      className={`relative rounded-xl p-3 md:px-5 transition-all duration-300 border ${currentStyle} select-none`}
+                      onTouchStart={() => handleTouchStart(v)}
+                      onTouchEnd={handleTouchEnd}
+                      onTouchMove={handleTouchEnd}
+                    >
                         <div className="flex gap-3 md:gap-4 items-start">
                           <span className={`font-sans font-bold text-[12px] pt-[3px] md:pt-1 w-5 md:w-6 text-right shrink-0 ${isHigh ? '' : 'text-[#A09B92]'}`}>
                             {v.verse}
@@ -732,63 +743,70 @@ export default function BibliaPage() {
                           </div>
                         </div>
 
-                        {/* Interactive Floating Menu — compact 2-row grid on mobile */}
-                        <div className={`absolute right-2 md:right-4 top-1 md:top-2 transition-opacity ${isDark ? 'bg-[#211F1A] border-[#D1AB5C]/30' : 'bg-white border-[#E0D6C2]'} shadow-lg rounded-2xl px-1.5 py-1.5 border ${showCopyMenu === v.verse ? 'opacity-100 z-50' : 'opacity-0 group-hover:opacity-100 focus-within:opacity-100 hover:opacity-100 z-10'}`}>
-                          <div className="grid grid-cols-5 gap-0.5">
-                            {/* Row 1: Core actions */}
-                            <button onClick={() => saveHighlight(id, "yellow")} className="p-2 rounded-lg text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold" title="Resaltar">
-                              <Highlighter size={15} />
-                            </button>
-                            <button onClick={() => toggleSaveVerse(v)} className={`p-2 rounded-lg ${isSaved ? 'text-ndfm-gold' : 'text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold'}`} title="Guardar">
-                              <Bookmark size={15} className={isSaved ? "fill-current" : ""} />
-                            </button>
-                            <button onClick={() => setNoteForm(noteForm?.verse === v.verse ? null : {verse: v.verse, text: ''})} className={`p-2 rounded-lg text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold ${noteForm?.verse === v.verse ? 'bg-ndfm-gold/20 text-ndfm-gold' : ''}`} title="Nota">
-                              <MessageSquare size={15} />
-                            </button>
-                            <button onClick={() => setCompareVerse({ verseNum: v.verse })} className="p-2 rounded-lg text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold" title="Comparar">
-                              <ArrowLeftRight size={15} />
-                            </button>
-                            <button onClick={() => setExplainVerse({ verseNum: v.verse, text: v.text })} className="p-2 rounded-lg text-[#A09B92] hover:bg-purple-500/10 hover:text-purple-400" title="Explicar">
-                              <Info size={15} />
-                            </button>
-                            {/* Row 2: Secondary actions */}
-                            <button onClick={() => setCrossRefVerse({ verseNum: v.verse, text: v.text })} className="p-2 rounded-lg text-[#A09B92] hover:bg-cyan-500/10 hover:text-cyan-400" title="Referencias">
-                              <Link2 size={15} />
-                            </button>
-                            <button onClick={() => setWordStudyVerse({ verseNum: v.verse, text: v.text })} className="p-2 rounded-lg text-[#A09B92] hover:bg-violet-500/10 hover:text-violet-400" title="Estudio">
-                              <Languages size={15} />
-                            </button>
-                            <button onClick={() => setImageVerse({ verseNum: v.verse, text: v.text })} className="p-2 rounded-lg text-[#A09B92] hover:bg-fuchsia-500/10 hover:text-fuchsia-400" title="Imagen">
-                              <Image size={15} />
-                            </button>
-                            <button onClick={() => setShowCopyMenu(showCopyMenu === v.verse ? null : v.verse)} className="p-2 rounded-lg text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold" title="Compartir">
-                              <Share2 size={15} />
-                            </button>
-                            {/* Color picks inline */}
-                            <div className="flex items-center justify-center gap-0.5 p-1">
-                              <button onClick={() => saveHighlight(id, "pink")} className="w-3.5 h-3.5 rounded-full bg-pink-300" />
-                              <button onClick={() => saveHighlight(id, "green")} className="w-3.5 h-3.5 rounded-full bg-green-300" />
-                              <button onClick={() => saveHighlight(id, "blue")} className="w-3.5 h-3.5 rounded-full bg-blue-300" />
-                            </div>
-                          </div>
-                          {showCopyMenu === v.verse && (
-                            <div className={`mt-1.5 pt-1.5 border-t ${isDark ? 'border-white/10' : 'border-gray-100'} min-w-[200px]`}>
-                              <button onClick={() => handleShareModal(v, v.verse)} className={`w-full text-left px-3 py-2 text-[13px] font-sans rounded-lg ${isDark ? 'text-white/80 hover:bg-white/10' : 'text-gray-700 hover:bg-gray-50'}`}>
-                                Versículo {v.verse}
+                        {/* Tap-to-open verse action button */}
+                        <button
+                          onClick={(e) => { e.stopPropagation(); setActiveVerseMenu(isMenuOpen ? null : v.verse); setShowCopyMenu(null); }}
+                          className={`absolute right-2 top-2 w-7 h-7 rounded-full flex items-center justify-center transition-all z-10 ${isMenuOpen ? 'bg-ndfm-gold text-ndfm-dark rotate-45' : isDark ? 'bg-white/5 text-white/25 active:bg-white/15' : 'bg-black/5 text-black/25 active:bg-black/10'}`}
+                        >
+                          <Plus size={14} strokeWidth={2.5} />
+                        </button>
+
+                        {/* Verse actions toolbar — only visible on explicit tap */}
+                        {isMenuOpen && (
+                          <div className={`mt-3 transition-all ${isDark ? 'bg-[#211F1A] border-[#D1AB5C]/30' : 'bg-white border-[#E0D6C2]'} shadow-lg rounded-2xl px-1.5 py-1.5 border`}>
+                            <div className="grid grid-cols-5 gap-0.5">
+                              <button onClick={() => saveHighlight(id, "yellow")} className="p-2 rounded-lg text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold" title="Resaltar">
+                                <Highlighter size={15} />
                               </button>
-                              <div className="flex gap-2 mt-1.5">
-                                <select value={copyEndVerse || ''} onChange={e => setCopyEndVerse(e.target.value)}
-                                  className={`flex-1 px-2 py-1.5 text-[12px] border rounded-lg ${isDark ? 'bg-black/50 border-white/20 text-white' : 'bg-white border-gray-200'}`}>
-                                  <option value="">Hasta v...</option>
-                                  {verses.filter(vv => parseInt(vv.verse) >= parseInt(v.verse)).map(vv => (
-                                    <option key={vv.verse} value={vv.verse} className={isDark ? 'bg-[#1C1916]' : ''}>v.{vv.verse}</option>
-                                  ))}
-                                </select>
-                                <button onClick={() => handleShareModal(v, copyEndVerse)} disabled={!copyEndVerse} className="bg-ndfm-gold text-ndfm-dark px-3 py-1.5 rounded-lg font-bold text-[11px] disabled:opacity-50">OK</button>
+                              <button onClick={() => toggleSaveVerse(v)} className={`p-2 rounded-lg ${isSaved ? 'text-ndfm-gold' : 'text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold'}`} title="Guardar">
+                                <Bookmark size={15} className={isSaved ? "fill-current" : ""} />
+                              </button>
+                              <button onClick={() => { setNoteForm(noteForm?.verse === v.verse ? null : {verse: v.verse, text: ''}); setActiveVerseMenu(null); }} className={`p-2 rounded-lg text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold ${noteForm?.verse === v.verse ? 'bg-ndfm-gold/20 text-ndfm-gold' : ''}`} title="Nota">
+                                <MessageSquare size={15} />
+                              </button>
+                              <button onClick={() => { setCompareVerse({ verseNum: v.verse }); setActiveVerseMenu(null); }} className="p-2 rounded-lg text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold" title="Comparar">
+                                <ArrowLeftRight size={15} />
+                              </button>
+                              <button onClick={() => { setExplainVerse({ verseNum: v.verse, text: v.text }); setActiveVerseMenu(null); }} className="p-2 rounded-lg text-[#A09B92] hover:bg-purple-500/10 hover:text-purple-400" title="Explicar">
+                                <Info size={15} />
+                              </button>
+                              <button onClick={() => { setCrossRefVerse({ verseNum: v.verse, text: v.text }); setActiveVerseMenu(null); }} className="p-2 rounded-lg text-[#A09B92] hover:bg-cyan-500/10 hover:text-cyan-400" title="Referencias">
+                                <Link2 size={15} />
+                              </button>
+                              <button onClick={() => { setWordStudyVerse({ verseNum: v.verse, text: v.text }); setActiveVerseMenu(null); }} className="p-2 rounded-lg text-[#A09B92] hover:bg-violet-500/10 hover:text-violet-400" title="Estudio">
+                                <Languages size={15} />
+                              </button>
+                              <button onClick={() => { setImageVerse({ verseNum: v.verse, text: v.text }); setActiveVerseMenu(null); }} className="p-2 rounded-lg text-[#A09B92] hover:bg-fuchsia-500/10 hover:text-fuchsia-400" title="Imagen">
+                                <Image size={15} />
+                              </button>
+                              <button onClick={() => setShowCopyMenu(showCopyMenu === v.verse ? null : v.verse)} className="p-2 rounded-lg text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold" title="Compartir">
+                                <Share2 size={15} />
+                              </button>
+                              <div className="flex items-center justify-center gap-0.5 p-1">
+                                <button onClick={() => saveHighlight(id, "pink")} className="w-3.5 h-3.5 rounded-full bg-pink-300 border border-pink-400" />
+                                <button onClick={() => saveHighlight(id, "green")} className="w-3.5 h-3.5 rounded-full bg-green-300 border border-green-400" />
+                                <button onClick={() => saveHighlight(id, "blue")} className="w-3.5 h-3.5 rounded-full bg-blue-300 border border-blue-400" />
                               </div>
                             </div>
-                          )}
-                        </div>
+                            {showCopyMenu === v.verse && (
+                              <div className={`mt-1.5 pt-1.5 border-t ${isDark ? 'border-white/10' : 'border-gray-100'} min-w-[200px]`}>
+                                <button onClick={() => handleShareModal(v, v.verse)} className={`w-full text-left px-3 py-2 text-[13px] font-sans rounded-lg ${isDark ? 'text-white/80 hover:bg-white/10' : 'text-gray-700 hover:bg-gray-50'}`}>
+                                  Versículo {v.verse}
+                                </button>
+                                <div className="flex gap-2 mt-1.5">
+                                  <select value={copyEndVerse || ''} onChange={e => setCopyEndVerse(e.target.value)}
+                                    className={`flex-1 px-2 py-1.5 text-[12px] border rounded-lg ${isDark ? 'bg-black/50 border-white/20 text-white' : 'bg-white border-gray-200'}`}>
+                                    <option value="">Hasta v...</option>
+                                    {verses.filter(vv => parseInt(vv.verse) >= parseInt(v.verse)).map(vv => (
+                                      <option key={vv.verse} value={vv.verse} className={isDark ? 'bg-[#1C1916]' : ''}>v.{vv.verse}</option>
+                                    ))}
+                                  </select>
+                                  <button onClick={() => handleShareModal(v, copyEndVerse)} disabled={!copyEndVerse} className="bg-ndfm-gold text-ndfm-dark px-3 py-1.5 rounded-lg font-bold text-[11px] disabled:opacity-50">OK</button>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        )}
                         
                         {/* Note Input Inline */}
                         <AnimatePresence>

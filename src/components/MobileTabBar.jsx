@@ -114,19 +114,17 @@ export default function MobileTabBar() {
         </button>
       </div>
 
-      {/* ═══ Bottom Tab Bar — Native iOS flush to edge ═══ */}
+      {/* ═══ Bottom Tab Bar — Native iOS flush to absolute edge ═══ */}
       <div
-        ref={containerRef}
         className="lg:hidden fixed bottom-0 left-0 right-0 z-[52]"
         style={{
-          paddingBottom: "env(safe-area-inset-bottom)",
-          background: "rgba(18,16,13,0.97)",
+          background: "rgba(18,16,13,0.98)",
           backdropFilter: "blur(50px) saturate(180%)",
           WebkitBackdropFilter: "blur(50px) saturate(180%)",
           borderTop: "0.5px solid rgba(255,255,255,0.08)",
         }}
       >
-        <div className="relative flex items-center w-full" style={{ height: 50 }}>
+        <div ref={containerRef} className="relative flex items-center w-full" style={{ height: 50 }}>
           {/* Active indicator line */}
           {indicator.ready && activeIdx >= 0 && (
             <div
@@ -180,6 +178,8 @@ export default function MobileTabBar() {
             );
           })}
         </div>
+        {/* Safe area fill — same background extends below the tabs */}
+        <div style={{ height: "env(safe-area-inset-bottom)" }} />
       </div>
 
       {/* Search */}

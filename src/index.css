@@ -116,7 +116,7 @@ main, [class*="min-h-screen"] {
   background-color: #171411;
 }
 /* Ensure fixed elements don't jank during iOS rubber-banding */
-.fixed {
+.fixed:not([class*="bottom-0"]) {
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
