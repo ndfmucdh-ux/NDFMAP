@@ -51,7 +51,7 @@ const SECTION_MAP = {
   smart_search: null,
 };
 
-const DEFAULT_ORDER = ["fusion_events","navtiles","scripture"];
+const DEFAULT_ORDER = ["fusion_events","navtiles"];
 
 export default function Home() {
   const { user } = useAuth();

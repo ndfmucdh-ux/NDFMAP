@@ -177,6 +177,13 @@ const TILES = [
     ],
   },
 
+  // ── Palabra para esta temporada ──
+  { label: "Jeremías 29:11", href: null, icon: BookOpen, isScripture: true,
+    image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
+    subtitle: "Palabra para esta temporada",
+    items: null,
+  },
+
   // ── Leader Only ──
   { label: "Celebración Semanal", href: "/service-planner", icon: ClipboardList, leaderOnly: true,
     image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
@@ -192,6 +199,28 @@ const TILES = [
 
 function TileItem({ tile, onOpenModal, onNavigate }) {
   const hasItems = tile.items && tile.items.length > 0;
+
+  // Scripture display-only pill
+  if (tile.isScripture) {
+    return (
+      <div
+        className="w-full relative overflow-hidden rounded-2xl h-[82px] lg:h-[80px]"
+        style={{
+          border: '1px solid rgba(209,171,92,0.30)',
+          boxShadow: '0 4px 20px rgba(209,171,92,0.12), 0 2px 8px rgba(0,0,0,0.3)',
+        }}
+      >
+        <img src={tile.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.30) saturate(1.4)' }} loading="lazy" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
+        <div className="relative z-10 flex items-center justify-center h-full px-5 text-center">
+          <div>
+            <span className="font-serif font-black text-ndfm-gold text-[20px] tracking-wide block">{tile.label}</span>
+            <span className="font-sans text-[10px] text-white/30 tracking-[2px] uppercase block mt-0.5">{tile.subtitle}</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <button
