@@ -185,6 +185,11 @@ body { top: 0 !important; }
   to   { transform: scale(1); }
 }
 
+/* Global hero image vibrancy — apply via class or inline */
+.hero-img-vibrant {
+  filter: brightness(0.8) saturate(1.4);
+}
+
 /* Scroll reveal */
 .fade-up {
   opacity: 0;

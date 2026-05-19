@@ -14,8 +14,8 @@ export default function Hero() {
       {/* === MOBILE HERO — Ultra-Compact === */}
       <div className="lg:hidden relative flex flex-col items-center justify-end px-6 pb-5" style={{ height: '26vh', minHeight: '170px' }}>
         <div className="absolute inset-0 overflow-hidden">
-          <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" fetchpriority="high" decoding="async" style={{ transform: 'translateZ(0)' }} />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0908]/40 via-[#0F0D0B]/50 to-[#171411]" />
+          <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" fetchpriority="high" decoding="async" style={{ transform: 'translateZ(0)', filter: 'brightness(0.8) saturate(1.4)' }} />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0908]/30 via-[#0F0D0B]/40 to-[#171411]" />
         </div>
 
         <div className="relative z-10 text-center w-full max-w-[400px]">
@@ -46,8 +46,8 @@ export default function Hero() {
       {/* === DESKTOP HERO — Full immersive === */}
       <div className="hidden lg:flex relative h-[75vh] min-h-[500px] items-center justify-center">
         <div className="absolute inset-0">
-          <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" fetchpriority="high" decoding="async" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(15,13,11,0.5)] via-[rgba(15,13,11,0.25)] to-[rgba(15,13,11,0.9)]" />
+          <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" fetchpriority="high" decoding="async" style={{ filter: 'brightness(0.8) saturate(1.4)' }} />
+          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(15,13,11,0.4)] via-[rgba(15,13,11,0.2)] to-[rgba(15,13,11,0.85)]" />
         </div>
 
         <div className="relative z-10 text-center px-6 max-w-[800px] mx-auto">

@@ -448,7 +448,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
                 src={hero}
                 alt=""
                 className="w-full h-full object-cover"
-                style={{ filter: "brightness(0.7) saturate(1.2)", animation: "heroScaleIn 0.8s ease-out both" }}
+                style={{ filter: "brightness(0.8) saturate(1.4)", animation: "heroScaleIn 0.8s ease-out both" }}
                 loading="eager"
               />
               {/* Rich gradient overlay */}

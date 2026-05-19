@@ -7,7 +7,7 @@ export default function LivestreamSection() {
   return (
     <section className="py-4 lg:py-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
       <div className="relative rounded-2xl lg:rounded-[2rem] overflow-hidden border border-[rgba(209,171,92,0.25)] shadow-xl group">
-        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1400&q=80" alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1400&q=80" alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" style={{ filter: "brightness(0.8) saturate(1.4)" }} />
         <div className="absolute inset-0 bg-gradient-to-r from-[#171411]/95 via-[#171411]/80 to-[#171411]/50" />
 
         <div className="relative z-10 p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center gap-5">

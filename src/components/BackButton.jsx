@@ -1,16 +1,28 @@
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { nativeHaptics } from "@/lib/native";
 
+/**
+ * Back button that mirrors iOS swipe-back behavior:
+ * - If there's real history, go back (navigate(-1))
+ * - Otherwise fall back to a safe route
+ *
+ * We track our own "has prior page" flag because window.history.length
+ * is unreliable in PWAs and WKWebView — it can include external pages.
+ */
 export default function BackButton({ fallback = "/" }) {
   const navigate = useNavigate();
-  const location = useLocation();
-  
+
   const handleBack = (e) => {
     e.preventDefault();
-    if (window.history.length > 2) {
+    nativeHaptics.impact('Light');
+
+    // sessionStorage counter is incremented on every forward navigation by ScrollToTop
+    const navDepth = parseInt(sessionStorage.getItem("__nav_depth") || "0", 10);
+    if (navDepth > 1) {
       navigate(-1);
     } else {
-      navigate(fallback);
+      navigate(fallback, { replace: true });
     }
   };
 

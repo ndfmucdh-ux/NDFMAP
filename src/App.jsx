@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
-import { useState, useEffect, Suspense, lazy } from 'react';
+import { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { TenantProvider } from '@/context/TenantContext';
@@ -132,15 +132,35 @@ function PageLoader() {
   );
 }
 
-/* Scroll to top + fade-in on every route change */
+/* Scroll to top on every route change + track navigation depth for iOS back-swipe */
 function ScrollToTop() {
   const { pathname } = useLocation();
+  const prevPath = useRef(pathname);
+
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
     window.scrollTo(0, 0);
+
+    // Track in-app navigation depth so BackButton knows whether history.back() is safe
+    if (pathname !== prevPath.current) {
+      const depth = parseInt(sessionStorage.getItem("__nav_depth") || "0", 10);
+      sessionStorage.setItem("__nav_depth", String(depth + 1));
+      prevPath.current = pathname;
+    }
   }, [pathname]);
+
+  // Detect browser-initiated back/forward (popstate) — decrement depth
+  useEffect(() => {
+    const onPop = () => {
+      const depth = parseInt(sessionStorage.getItem("__nav_depth") || "0", 10);
+      sessionStorage.setItem("__nav_depth", String(Math.max(0, depth - 1)));
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
   return null;
 }
 

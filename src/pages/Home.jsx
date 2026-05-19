@@ -42,7 +42,7 @@ function BibleTile() {
       >
         {/* Full background image */}
         <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1200&q=80" alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1200&q=80" alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" style={{ filter: "brightness(0.8) saturate(1.4)" }} />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/90 via-[#0A0806]/75 to-[#0A0806]/50" />
         </div>
         <div className="relative z-10 p-5 md:p-7">

@@ -64,6 +64,11 @@ export default function MobileTabBar() {
 
   const handleTab = (tab) => {
     nativeHaptics.impact('Light');
+    // If already on this tab's root path, just scroll to top
+    if (location.pathname === tab.path) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     navigate(tab.path);
     window.scrollTo({ top: 0 });
   };
