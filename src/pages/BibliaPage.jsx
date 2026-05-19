@@ -305,17 +305,6 @@ export default function BibliaPage() {
     setCopyEndVerse(null);
   };
 
-  const pressTimer = useRef(null);
-  const handleTouchStart = (v) => {
-    pressTimer.current = setTimeout(() => {
-      handleShareModal(v, v.verse);
-      if (window.navigator && window.navigator.vibrate) window.navigator.vibrate(50);
-    }, 600);
-  };
-  const handleTouchEnd = () => {
-    if (pressTimer.current) clearTimeout(pressTimer.current);
-  };
-
   useEffect(() => {
     const fetchChapter = async () => {
       setLoading(true);
@@ -708,9 +697,6 @@ export default function BibliaPage() {
                       key={v.verse}
                       ref={el => verseRefs.current[v.verse] = el}
                       className={`relative rounded-xl p-3 md:px-5 transition-all duration-300 border ${currentStyle} select-none`}
-                      onTouchStart={() => handleTouchStart(v)}
-                      onTouchEnd={handleTouchEnd}
-                      onTouchMove={handleTouchEnd}
                     >
                         <div className="flex gap-3 md:gap-4 items-start">
                           <span className={`font-sans font-bold text-[12px] pt-[3px] md:pt-1 w-5 md:w-6 text-right shrink-0 ${isHigh ? '' : 'text-[#A09B92]'}`}>

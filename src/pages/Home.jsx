@@ -23,52 +23,18 @@ import HomeSectionWrapper from "../components/HomeSectionWrapper";
 // AiInsightsPanel moved to PerfilPage
 import LeaderDashboard from "../components/dashboard/LeaderDashboard";
 // SmartSearchBar moved to ClasesDiscipulado
-import CampusMapPill from "../components/home/CampusMapPill";
-// BibleVisitTile and PrayerDevotionalTile are now embedded as half-pills inside HomeNavigationTiles
-import { BookOpen, Edit3 } from "lucide-react";
+// CampusMapPill moved into HomeNavigationTiles as "Encuéntranos en Michigan" tile
+import { Edit3 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 
-function BibleTile() {
-  const navigate = useNavigate();
-  return (
-    <section className="py-3 lg:py-8 px-4 lg:px-20 max-w-[1200px] mx-auto">
-      <div
-        onClick={() => { navigate('/biblia'); window.scrollTo(0,0); }}
-        className="relative border border-[rgba(209,171,92,0.3)] rounded-2xl lg:rounded-[2rem] overflow-hidden shadow-xl cursor-pointer group"
-      >
-        {/* Full background image */}
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1200&q=80" alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" style={{ filter: "brightness(0.8) saturate(1.4)" }} />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/90 via-[#0A0806]/75 to-[#0A0806]/50" />
-        </div>
-        <div className="relative z-10 p-5 md:p-7">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="bg-ndfm-gold/90 text-ndfm-dark font-sans font-bold text-[9px] uppercase tracking-wider px-2.5 py-1 rounded-full">
-              REVELACIÓN DIARIA
-            </span>
-          </div>
-          <h3 className="font-serif font-bold text-white text-[17px] md:text-[20px] leading-tight mb-1.5 group-hover:text-ndfm-gold transition-colors">La Biblia Interactiva</h3>
-          <p className="font-serif text-white/65 text-[12px] leading-relaxed line-clamp-2 mb-3 max-w-[400px]">
-            Sumérgete en la Palabra, resalta lo que el Padre te habla y gana Puntos de Fe.
-          </p>
-          <button className="flex items-center gap-1.5 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[11px] px-4 py-2 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-            <BookOpen size={13} /> Explorar la Palabra
-          </button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 const SECTION_MAP = {
   battlepass: BattlePassCrown,
   fusion_events: FusionEventsBanner,
   bible_quiz: null,
-  bible: BibleTile,
   devotional: DevotionalTile,
   plans: PlanesHighlightTile,
   navtiles: HomeNavigationTiles,
@@ -83,10 +49,9 @@ const SECTION_MAP = {
   ai_insights: null,
   leader_dashboard: LeaderDashboard,
   smart_search: null,
-  campus_map: CampusMapPill,
 };
 
-const DEFAULT_ORDER = ["fusion_events","navtiles","scripture","campus_map"];
+const DEFAULT_ORDER = ["fusion_events","navtiles","scripture"];
 
 export default function Home() {
   const { user } = useAuth();

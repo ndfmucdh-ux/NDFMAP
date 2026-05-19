@@ -1,9 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronRight, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Users, Church, ClipboardList, MapPin, Share2, Flame, ListChecks, Radio } from "lucide-react";
+import { ChevronRight, Play, Calendar, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Users, Church, ClipboardList, MapPin, Share2, ListChecks, Radio } from "lucide-react";
 import NavModal from "./NavModal";
 import { useAuth } from "@/lib/AuthContext";
-import { base44 } from "@/api/base44Client";
 import { nativeHaptics } from "@/lib/native";
 
 const LEADER_ROLES = ["admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
@@ -84,6 +83,8 @@ const TILES = [
     image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
     items: [
       { label: "Devocionales", href: "/devocionales" },
+      { label: "Biblia Interactiva", href: "/biblia" },
+      { label: "Planes de Lectura", href: "/planes-lectura" },
       { label: "Rutas de Aprendizaje", href: "/rutas" },
       { label: "Retos Espirituales", href: "/retos" },
       { label: "Discipulado", href: "/clases-discipulado" },
@@ -97,7 +98,8 @@ const TILES = [
       { label: "Primeros Pasos Hub", href: "/primeros-pasos-hub" },
       { label: "Onboarding", href: "/onboarding" },
       { label: "Nuevos Creyentes", href: "/nuevos-creyentes" },
-      { label: "Visita NDFM", href: "/visita" },
+      { label: "Planea Tu Visita", href: "/visita" },
+      { label: "Virtual Tour", href: "/virtual-tour" },
       { label: "Mentoría", href: "/mentoria" },
       { label: "Mentoría Personal", href: "/ministerio-mentores" },
     ],
@@ -129,9 +131,10 @@ const TILES = [
   { label: "Comunidad", href: "/comunidad", icon: Users,
     image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
     items: [
-      { label: "Canal de Oración", href: "/canal-oracion" },
       { label: "Muro de Oración", href: "/oracion" },
+      { label: "Canal de Oración", href: "/canal-oracion" },
       { label: "Círculos de Oración", href: "/circulos-oracion" },
+      { label: "Peticiones de Oración", href: "/peticiones" },
       { label: "Noticias", href: "/noticias" },
       { label: "Directorio", href: "/directorio" },
       { label: "Encuestas", href: "/encuestas" },
@@ -150,6 +153,24 @@ const TILES = [
     image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&q=60",
     items: [
       { label: "Mis Tareas", href: "/tareas" },
+    ],
+  },
+
+  { label: "La Biblia", href: "/biblia", icon: BookOpen,
+    image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
+    items: [
+      { label: "Biblia Interactiva", href: "/biblia" },
+      { label: "Génesis", href: "/biblia?book=1&chapter=1" },
+      { label: "Salmos", href: "/biblia?book=19&chapter=1" },
+      { label: "Proverbios", href: "/biblia?book=20&chapter=1" },
+      { label: "Juan", href: "/biblia?book=43&chapter=1" },
+    ],
+  },
+  { label: "Encuéntranos en Michigan", href: "/campus", icon: MapPin,
+    image: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=800&q=60",
+    items: [
+      { label: "Mapa y Ubicaciones", href: "/campus" },
+      { label: "Virtual Tour", href: "/virtual-tour" },
     ],
   },
 
@@ -204,81 +225,16 @@ function TileItem({ tile, onOpenModal, onNavigate }) {
   );
 }
 
-/* Half-width pill pairs at the bottom of the pill list */
-const HALF_PILL_PAIRS = [
-  [
-    { label: "La Biblia", href: "/biblia", icon: BookOpen, image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=600&q=80",
-      items: [
-        { label: "Génesis", href: "/biblia", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&q=60" },
-        { label: "Salmos", href: "/biblia", image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=400&q=60" },
-        { label: "Proverbios", href: "/biblia", image: "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=400&q=60" },
-        { label: "Juan", href: "/biblia", image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=60" },
-      ],
-    },
-    { label: "Planea Tu Visita", href: "/onboarding", icon: MapPin, image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80",
-      items: [
-        { label: "Guía de Visita", href: "/onboarding", image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=60" },
-        { label: "Virtual Tour", href: "/virtual-tour", image: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=400&q=60" },
-      ],
-    },
-  ],
-  [
-    { label: "Oración", href: "/oracion", icon: Heart, image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=600&q=80",
-      items: [
-        { label: "Muro de Oración", href: "/oracion", image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=400&q=60" },
-        { label: "Canal de Oración", href: "/canal-oracion", image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=60" },
-        { label: "Círculos", href: "/circulos-oracion", image: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
-        { label: "Peticiones", href: "/peticiones", image: "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=400&q=60" },
-      ],
-    },
-    { label: "Devocional", href: "/devocionales", icon: BookOpen, image: "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=600&q=80", showDevocional: true,
-      items: [
-        { label: "Devocionales", href: "/devocionales" },
-        { label: "Biblia Interactiva", href: "/biblia" },
-        { label: "Planes de Lectura", href: "/planes-lectura" },
-      ],
-    },
-  ],
-];
+/* Half-pill pairs removed — Bible is now a full tile, Visita merged into Próximos Pasos, 
+   Devocional merged into Discípulados, Oración merged into Comunidad */
 
-function HalfPill({ pill, onNavigate, devocionalTitle, onOpenModal }) {
-  const hasItems = pill.items && pill.items.length > 0;
-
-  return (
-    <div className="flex-1 min-w-0">
-      <button
-        onClick={() => hasItems ? onOpenModal(pill) : onNavigate(pill.href)}
-        className="w-full relative overflow-hidden rounded-2xl h-[82px] active:scale-[0.98]"
-        style={{ WebkitTapHighlightColor: 'transparent', transition: 'transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)', border: '1px solid rgba(209,171,92,0.25)', boxShadow: '0 2px 12px rgba(0,0,0,0.2)' }}
-      >
-        <img src={pill.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.28)' }} loading="lazy" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
-        <div className="relative z-10 flex items-center h-full px-4 gap-2.5">
-          <div className="flex-1 text-left min-w-0">
-            <span className="font-sans font-bold text-white text-[15px] tracking-wide block truncate">{pill.label}</span>
-            {pill.showDevocional && devocionalTitle && (
-              <span className="font-sans text-[9px] text-ndfm-gold/70 truncate block">{devocionalTitle}</span>
-            )}
-          </div>
-          <ChevronRight size={14} className="text-white/40 shrink-0" />
-        </div>
-      </button>
-    </div>
-  );
-}
+/* HalfPill removed — all navigation items are now full-width tiles */
 
 export default function HomeNavigationTiles() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const [modalTile, setModalTile] = useState(null);
-  const [devocionalTitle, setDevocionalTitle] = useState("");
   const userRole = user?.role || "user";
-
-  useEffect(() => {
-    base44.entities.Devocional.filter({ published: true }, "-created_date", 1)
-      .then(res => { if (res.length > 0) setDevocionalTitle(res[0].title); })
-      .catch(() => {});
-  }, []);
 
   const handleNavigate = (href) => {
     nativeHaptics.impact('Light');
@@ -321,20 +277,7 @@ export default function HomeNavigationTiles() {
           />
         ))}
 
-        {/* Half-width pill pairs at the bottom */}
-        {HALF_PILL_PAIRS.map((pair, i) => (
-          <div key={`half-${i}`} className="flex gap-2 items-start">
-            {pair.map(pill => (
-              <HalfPill
-                key={pill.label}
-                pill={pill}
-                onNavigate={handleNavigate}
-                devocionalTitle={devocionalTitle}
-                onOpenModal={handleOpenModal}
-              />
-            ))}
-          </div>
-        ))}
+        {/* Half-pill pairs removed */}
       </div>
 
       {/* Shared NavModal for all tiles */}

@@ -1,6 +1,6 @@
 export default function ScriptureSection() {
   return (
-    <section className="py-8 lg:py-16 px-4 lg:px-20">
+    <section className="py-8 pb-32 lg:py-16 lg:pb-16 px-4 lg:px-20">
       <div className="max-w-[800px] mx-auto text-center">
         <div className="flex items-center justify-center gap-3 mb-8">
           <div className="w-10 h-px bg-ndfm-gold/30" />
