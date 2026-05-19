@@ -1,4 +1,3 @@
-import Footer from "../components/Footer";
 import PageHero from "../components/shared/PageHero";
 import AnimatedSection from "../components/shared/AnimatedSection";
 import GlassCard from "../components/shared/GlassCard";
@@ -85,7 +84,6 @@ export default function Voluntarios() {
           />
           <MinistryBadges ministryType="youth" />
         </div>
-      <Footer />
     </div>
   );
 }

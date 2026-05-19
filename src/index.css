@@ -110,6 +110,21 @@ body { top: 0 !important; }
 /* Quick page fade-in to mask reload flash */
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
+/* ═══ iOS Gesture-Safe Navigation ═══ */
+/* Prevent iOS swipe-back from creating white flash behind pages */
+main, [class*="min-h-screen"] {
+  background-color: #171411;
+}
+/* Ensure fixed elements don't jank during iOS rubber-banding */
+.fixed {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+/* Prevent text selection on interactive elements during swipe gestures */
+[role="button"], button, a {
+  -webkit-touch-callout: none;
+}
+
 /* ═══ Sacred Ribbon Marquee (horizontal ticker bands) ═══ */
 /* Metallic gold brand text overlay */
 .sacred-brand-text {

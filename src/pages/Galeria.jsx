@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import Footer from "../components/Footer";
 import PageHero from "../components/shared/PageHero";
 import AlbumCard from "../components/gallery/AlbumCard";
 import PhotoGrid from "../components/gallery/PhotoGrid";
@@ -284,7 +283,6 @@ export default function Galeria() {
         />
       )}
 
-      <Footer />
     </div>
   );
 }

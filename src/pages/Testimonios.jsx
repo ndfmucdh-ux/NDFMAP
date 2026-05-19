@@ -9,7 +9,6 @@ import PageHero from "../components/shared/PageHero";
 import AnimatedSection from "../components/shared/AnimatedSection";
 import GlassCard from "../components/shared/GlassCard";
 import StatsRow from "../components/shared/StatsRow";
-import Footer from "../components/Footer";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function Testimonios() {
@@ -147,7 +146,6 @@ export default function Testimonios() {
           ))}
         </div>
       </div>
-      <Footer />
     </div>
   );
 }

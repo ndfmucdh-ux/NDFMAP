@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import Nav from "../components/Nav";
-import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { Home, MapPin, Users, Calendar, ChevronRight, Plus, Shield, Eye } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -188,7 +187,6 @@ export default function CasasDeVida() {
           </div>
         </div>
       )}
-      <Footer />
     </div>
   );
 }

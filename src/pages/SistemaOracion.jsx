@@ -1,4 +1,3 @@
-import Footer from "../components/Footer";
 import PageHero from "../components/shared/PageHero";
 import { useState, useEffect, useMemo } from "react";
 import { Send, Heart, Flame, BookOpen, HandHeart, Sparkles } from "lucide-react";
@@ -211,7 +210,6 @@ export default function SistemaOracion() {
       <AiReflectionModal aiReflection={aiReflection} onClose={() => setAiReflection(null)}
         onRegenerate={() => handleAiPrayer({ id: aiReflection.peticionId, texto: aiReflection.peticionTexto, categoria: 'General', created_by: aiReflection.peticionUser })}
         onSend={handleSendAiReflection} />
-      <Footer />
     </div>
   );
 }

@@ -1,5 +1,4 @@
 import Nav from "../components/Nav";
-import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import { useState, useEffect } from "react";
@@ -302,7 +301,6 @@ export default function Noticias() {
           </div>
         </div>
       )}
-      <Footer />
     </div>
   );
 }

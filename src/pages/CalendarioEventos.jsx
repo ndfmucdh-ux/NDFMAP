@@ -1,4 +1,3 @@
-import Footer from "../components/Footer";
 import PageHero from "../components/shared/PageHero";
 import { useState, useEffect, useMemo } from "react";
 import { Plus, Calendar, Search, Sparkles, Star, Clock, MapPin, Edit, Trash2 } from "lucide-react";
@@ -237,7 +236,6 @@ export default function CalendarioEventos() {
       </div>
 
       {showAiCreator && <AiEventCreator onCreated={(ev) => { setEntityEvents(prev => [ev, ...prev]); setShowAiCreator(false); toast.success("¡Evento creado con IA!"); }} onClose={() => setShowAiCreator(false)} />}
-      <Footer />
     </div>
   );
 }

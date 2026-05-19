@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import Nav from "../components/Nav";
-import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { Link } from "react-router-dom";
 import { Home, Heart, Star, Users, Video, MessageCircle, ArrowRight, X, Save, Upload, Plus, Trash2, Calendar, Send, BookOpen, Flame, Trophy } from "lucide-react";
@@ -216,7 +215,6 @@ export default function ComunidadHub() {
         </div>
       )}
 
-      <Footer />
     </div>
   );
 }
