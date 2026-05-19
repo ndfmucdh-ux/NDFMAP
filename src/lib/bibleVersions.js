@@ -9,12 +9,12 @@
 
 // ── Bolls.life translations (used for main reading + offline) ──
 export const BOLLS_VERSIONS = [
-  // Spanish (verified on Bolls.life)
+  // Spanish — verified on Bolls.life API
   { id: "RV1960", name: "Reina Valera 1960", lang: "es", source: "bolls" },
   { id: "NVI",    name: "Nueva Versión Internacional", lang: "es", source: "bolls" },
-  { id: "LBLA",   name: "Biblia de las Américas", lang: "es", source: "bolls" },
+  { id: "LBLA",   name: "La Biblia de las Américas", lang: "es", source: "bolls" },
   { id: "PDT",    name: "Palabra de Dios para Todos", lang: "es", source: "bolls" },
-  { id: "BTX3",   name: "Biblia Textual 3ra Ed.", lang: "es", source: "bolls" },
+  { id: "BTX3",   name: "Biblia Textual 3ra Edición", lang: "es", source: "bolls" },
   // English (verified on Bolls.life)
   { id: "KJV",    name: "King James Version", lang: "en", source: "bolls" },
   { id: "AMP",    name: "Amplified Bible", lang: "en", source: "bolls" },
@@ -36,13 +36,21 @@ export const BOLLS_VERSIONS = [
 
 // ── YouVersion translations (for verse compare feature) ──
 export const YOUVERSION_VERSIONS = [
-  // Spanish
-  { id: "yv_128",  yvId: 128,  name: "NTV", lang: "es", source: "youversion" },
-  { id: "yv_103",  yvId: 103,  name: "NBLA", lang: "es", source: "youversion" },
-  { id: "yv_89",   yvId: 89,   name: "LBLA (YV)", lang: "es", source: "youversion" },
+  // Spanish — popular YouVersion Bible versions
+  { id: "yv_128",  yvId: 128,  name: "Nueva Traducción Viviente (NTV)", lang: "es", source: "youversion" },
+  { id: "yv_103",  yvId: 103,  name: "Nueva Biblia de las Américas (NBLA)", lang: "es", source: "youversion" },
+  { id: "yv_89",   yvId: 89,   name: "La Biblia de las Américas (LBLA)", lang: "es", source: "youversion" },
+  { id: "yv_149",  yvId: 149,  name: "Reina Valera Contemporánea (RVC)", lang: "es", source: "youversion" },
+  { id: "yv_176",  yvId: 176,  name: "Biblia Reina Valera 1995 (RVR95)", lang: "es", source: "youversion" },
+  { id: "yv_61",   yvId: 61,   name: "Reina Valera 1960 (RVR60 YV)", lang: "es", source: "youversion" },
+  { id: "yv_116",  yvId: 116,  name: "Nueva Versión Internacional (NVI YV)", lang: "es", source: "youversion" },
+  { id: "yv_202",  yvId: 202,  name: "Dios Habla Hoy (DHH)", lang: "es", source: "youversion" },
+  { id: "yv_218",  yvId: 218,  name: "Traducción en Lenguaje Actual (TLA)", lang: "es", source: "youversion" },
+  { id: "yv_105",  yvId: 105,  name: "Palabra de Dios para Todos (PDT YV)", lang: "es", source: "youversion" },
+  { id: "yv_474",  yvId: 474,  name: "Biblia La Palabra (BLP)", lang: "es", source: "youversion" },
   // English
-  { id: "yv_111",  yvId: 111,  name: "NIV (YV)", lang: "en", source: "youversion" },
-  { id: "yv_3034", yvId: 3034, name: "BSB (YV)", lang: "en", source: "youversion" },
+  { id: "yv_111",  yvId: 111,  name: "New International Version (NIV YV)", lang: "en", source: "youversion" },
+  { id: "yv_3034", yvId: 3034, name: "Berean Standard Bible (BSB YV)", lang: "en", source: "youversion" },
 ];
 
 // ── Combined list for display ──

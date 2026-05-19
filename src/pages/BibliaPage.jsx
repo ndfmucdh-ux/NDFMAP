@@ -44,6 +44,7 @@ import BibleVerseMemorizer from "../components/bible/BibleVerseMemorizer";
 import BibleImmersiveMode from "../components/bible/BibleImmersiveMode";
 import PrayerJournal from "../components/bible/PrayerJournal";
 import BibleKeys from "../components/bible/BibleKeys";
+import BibleVersionModal from "../components/bible/BibleVersionModal";
 
 import { READING_VERSIONS as VERSIONS } from "@/lib/bibleVersions";
 
@@ -139,6 +140,7 @@ export default function BibliaPage() {
   const [showBooks, setShowBooks] = useState(false);
   const [showChapters, setShowChapters] = useState(false);
   const [showVersesSelector, setShowVersesSelector] = useState(false);
+  const [showVersionModal, setShowVersionModal] = useState(false);
   
   const [highlighted, setHighlighted] = useState({});
   const [savedVerses, setSavedVerses] = useState([]); // List of bookmarked verses
@@ -396,59 +398,7 @@ export default function BibliaPage() {
 
             {activeSidebarTab === "read" && (
               <>
-                {/* Bible Search */}
-                <BibleSearch
-                  version={version}
-                  isDark={isDark}
-                  bgCard={bgCard}
-                  onNavigate={(bId, ch) => {
-                    const foundBook = BOOKS.find(b => b.id === bId);
-                    if (foundBook) { setBook(foundBook); setChapter(ch); setVerses([]); }
-                  }}
-                />
-
-                {/* BTX3 Quick Switch */}
-                <button onClick={() => { setVersion("BTX3"); setVerses([]); }} className={`flex items-center justify-between w-full p-4 rounded-3xl border ${isDark ? 'bg-gradient-to-r from-ndfm-gold/20 to-transparent border-ndfm-gold/30' : 'bg-gradient-to-r from-[#F5E0AD]/50 to-white border-[#D1AB5C]/30'} hover:scale-[1.02] transition-transform mb-6`}>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-ndfm-gold text-ndfm-dark flex items-center justify-center font-serif font-black shadow-gold shrink-0">B</div>
-                    <div className="text-left">
-                      <p className={`font-serif font-bold text-[15px] ${isDark ? 'text-white' : 'text-[#2E2A25]'}`}>Biblia Textual (BTX3)</p>
-                      <p className={`font-sans text-[11px] ${isDark ? 'text-white/50' : 'text-gray-500'}`}>{version === "BTX3" ? "✓ Versión activa" : "Leer vía Bolls.life"}</p>
-                    </div>
-                  </div>
-                  <ArrowRight size={18} className="text-ndfm-gold" />
-                </button>
-
-                {/* Version Selector */}
-                <div className={`rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border transition-colors ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-sky-500/15 shadow-[0_0_20px_rgba(14,165,233,0.05)]' : 'bg-white border-[#E0D6C2]/30'}`}>
-                  <label className="font-sans text-[11px] font-bold text-[#A6801C] uppercase tracking-wider mb-3 block">Traducción</label>
-                  {/* Spanish */}
-                  <p className={`font-sans text-[9px] uppercase tracking-widest font-bold mb-1.5 ${isDark ? 'text-white/30' : 'text-gray-400'}`}>Español</p>
-                  <div className="flex flex-wrap gap-1.5 mb-3">
-                    {VERSIONS.filter(v => v.lang === "es").map(v => (
-                      <button key={v.id} onClick={() => { setVersion(v.id); setVerses([]); }}
-                        className={`px-2.5 py-1.5 rounded-xl font-sans text-[10px] font-bold transition-all border bg-gradient-to-r from-ndfm-gold/20 to-amber-500/10 border-ndfm-gold/30 ${
-                          version === v.id ? 'text-ndfm-gold shadow-md ring-1 ring-ndfm-gold/20' : 'text-ndfm-gold opacity-50 hover:opacity-100'
-                        }`}>
-                        {v.id}
-                      </button>
-                    ))}
-                  </div>
-                  {/* English */}
-                  <p className={`font-sans text-[9px] uppercase tracking-widest font-bold mb-1.5 ${isDark ? 'text-white/30' : 'text-gray-400'}`}>English</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {VERSIONS.filter(v => v.lang === "en").map(v => (
-                      <button key={v.id} onClick={() => { setVersion(v.id); setVerses([]); }}
-                        className={`px-2.5 py-1.5 rounded-xl font-sans text-[10px] font-bold transition-all border bg-gradient-to-r from-sky-500/20 to-blue-500/10 border-sky-400/30 ${
-                          version === v.id ? 'text-sky-400 shadow-md ring-1 ring-sky-400/20' : 'text-sky-400 opacity-50 hover:opacity-100'
-                        }`}>
-                        {v.id}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Navigation (Book/Chapter/Verse) */}
+                {/* ═══ 1. Navigation (Book/Chapter) — FIRST ═══ */}
                 <div className={`rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border transition-colors relative z-10 ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-violet-500/15 shadow-[0_0_20px_rgba(139,92,246,0.06)]' : 'bg-white border-violet-200/40 shadow-lg'}`}>
                   <label className="font-sans text-[11px] font-bold text-violet-400 uppercase tracking-wider mb-3 block">Navegación</label>
                   
@@ -540,8 +490,37 @@ export default function BibliaPage() {
                       </motion.div>
                     )}
                   </AnimatePresence>
-
                 </div>
+
+                {/* ═══ 2. Version Selector — Button opens modal ═══ */}
+                <button
+                  onClick={() => setShowVersionModal(true)}
+                  className={`w-full flex items-center justify-between p-4 rounded-3xl border transition-all hover:scale-[1.02] ${isDark ? 'bg-gradient-to-r from-ndfm-gold/15 to-transparent border-ndfm-gold/25' : 'bg-gradient-to-r from-[#F5E0AD]/40 to-white border-[#D1AB5C]/25'}`}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-ndfm-gold text-ndfm-dark flex items-center justify-center font-sans font-black text-[11px] shadow-gold shrink-0">
+                      {version.slice(0, 3)}
+                    </div>
+                    <div className="text-left">
+                      <p className={`font-serif font-bold text-[14px] ${isDark ? 'text-white' : 'text-[#2E2A25]'}`}>
+                        {VERSIONS.find(v => v.id === version)?.name || version}
+                      </p>
+                      <p className={`font-sans text-[10px] ${isDark ? 'text-white/40' : 'text-gray-400'}`}>Toca para cambiar traducción</p>
+                    </div>
+                  </div>
+                  <ChevronRight size={18} className="text-ndfm-gold/50" />
+                </button>
+
+                {/* ═══ 3. Bible Search ═══ */}
+                <BibleSearch
+                  version={version}
+                  isDark={isDark}
+                  bgCard={bgCard}
+                  onNavigate={(bId, ch) => {
+                    const foundBook = BOOKS.find(b => b.id === bId);
+                    if (foundBook) { setBook(foundBook); setChapter(ch); setVerses([]); }
+                  }}
+                />
               </>
             )}
 
@@ -639,24 +618,7 @@ export default function BibliaPage() {
               }}
             />
 
-            {/* Hero Verse Carousel */}
-            <BibleHeroVerse />
-
-            {/* Reading Streak Stats */}
-            <BibleReadingStreak isDark={isDark} bgCard={bgCard} />
-
-            {/* Reading Progress */}
-            <BibleReadingProgress isDark={isDark} bgCard={bgCard} />
-
-            {/* How are you feeling today? */}
-            <BibleMoodSelector isDark={isDark} bgCard={bgCard} />
-
-            {/* AI Growth Dashboard */}
-            <BibleGrowthDashboard isDark={isDark} bgCard={bgCard} />
-
-            {/* Bible for Real Life — Youth Topics */}
-            <BibleLifeTopics isDark={isDark} bgCard={bgCard} />
-
+            {/* ═══ THE BIBLE TEXT — immediately after continue reading ═══ */}
             <div className={`rounded-[2.5rem] p-6 md:p-14 shadow-2xl border min-h-[70vh] transition-colors relative ${isDark ? 'bg-gradient-to-br from-[#1E1920] via-[#1C1916] to-[#171411] border-ndfm-gold/15 shadow-[0_0_40px_rgba(209,171,92,0.06)]' : 'bg-white border-[#E0D6C2]/30 shadow-lg'}`}>
               
               <div className="text-center mb-10">
@@ -846,6 +808,16 @@ export default function BibliaPage() {
                 </div>
               )}
 
+              {/* ═══ Discovery widgets — moved below reading for organic flow ═══ */}
+              <div className="mt-10 space-y-6">
+                <BibleHeroVerse />
+                <BibleReadingStreak isDark={isDark} bgCard={bgCard} />
+                <BibleReadingProgress isDark={isDark} bgCard={bgCard} />
+                <BibleMoodSelector isDark={isDark} bgCard={bgCard} />
+                <BibleGrowthDashboard isDark={isDark} bgCard={bgCard} />
+                <BibleLifeTopics isDark={isDark} bgCard={bgCard} />
+              </div>
+
               {/* Quiz — Step 9 */}
               <BibleQuiz bookName={book.name} chapter={chapter} isDark={isDark} bgCard={bgCard} />
 
@@ -971,6 +943,13 @@ export default function BibliaPage() {
           />
         )}
       </AnimatePresence>
+
+      <BibleVersionModal
+        isOpen={showVersionModal}
+        onClose={() => setShowVersionModal(false)}
+        currentVersion={version}
+        onSelect={(v) => { setVersion(v); setVerses([]); }}
+      />
 
       {compareVerse && (
         <VersionCompare

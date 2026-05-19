@@ -444,6 +444,11 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
     scroll-behavior: auto;
   }
 
+  /* Bottom padding for taller tab bar (64px + safe area) */
+  .pb-\[calc\(80px\+env\(safe-area-inset-bottom\)\)\] {
+    padding-bottom: calc(90px + env(safe-area-inset-bottom)) !important;
+  }
+
   /* ═══ Backdrop-filter perf — limit blur radius on low-end devices ═══ */
   .backdrop-blur-xl {
     -webkit-backdrop-filter: blur(20px) saturate(180%) !important;

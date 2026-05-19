@@ -1,5 +1,6 @@
 import Nav from "../components/Nav";
 import Hero from "../components/Hero";
+import LiveAlertBanner from "../components/home/LiveAlertBanner";
 import PlanVisitSection from "../components/PlanVisitSection";
 import StepsSection from "../components/StepsSection";
 import MinistryGrid from "../components/MinistryGrid";
@@ -144,7 +145,7 @@ export default function Home() {
     <div className="bg-ndfm-dark overflow-x-hidden">
       <Nav />
       <Hero />
-
+      <LiveAlertBanner />
 
       {/* Edit Button */}
       {user && (

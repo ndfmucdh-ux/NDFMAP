@@ -1,17 +1,25 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Maximize2, X, ChevronLeft, ChevronRight, Moon } from "lucide-react";
+import { Maximize2, X, ChevronLeft, ChevronRight, Moon, BookOpen } from "lucide-react";
 
 export default function BibleImmersiveMode({ verses, bookName, chapter, totalChapters, onChapterChange, isDark }) {
   const [active, setActive] = useState(false);
   const scrollRef = useRef(null);
   const [scrollPct, setScrollPct] = useState(0);
+  const [showNav, setShowNav] = useState(false);
 
   useEffect(() => {
     if (!active) return;
     document.body.style.overflow = "hidden";
     return () => { document.body.style.overflow = ""; };
   }, [active]);
+
+  // Navigate chapters without leaving immersive mode
+  const goChapter = useCallback((ch) => {
+    onChapterChange(ch);
+    setScrollPct(0);
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [onChapterChange]);
 
   const handleScroll = () => {
     const el = scrollRef.current;
@@ -51,11 +59,14 @@ export default function BibleImmersiveMode({ verses, bookName, chapter, totalCha
           />
         </div>
 
-        {/* Minimal header — appears on hover/tap */}
+        {/* Minimal header */}
         <div className="flex items-center justify-between px-6 py-3 shrink-0">
           <div className="flex items-center gap-3">
             <Moon size={14} className="text-ndfm-gold/50" />
-            <span className="font-serif text-[13px] text-white/40 italic">{bookName} {chapter}</span>
+            <button onClick={() => setShowNav(!showNav)} className="font-serif text-[13px] text-white/40 italic hover:text-white/60 transition-colors flex items-center gap-1.5">
+              {bookName} {chapter}
+              <BookOpen size={12} className="text-ndfm-gold/40" />
+            </button>
           </div>
           <div className="flex items-center gap-3">
             <span className="font-sans text-[10px] font-bold text-white/25">{scrollPct}%</span>
@@ -64,6 +75,28 @@ export default function BibleImmersiveMode({ verses, bookName, chapter, totalCha
             </button>
           </div>
         </div>
+
+        {/* Quick chapter selector overlay */}
+        {showNav && (
+          <div className="shrink-0 px-6 pb-4 animate-[fadeIn_0.15s_ease-out]">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-4 max-h-[180px] overflow-y-auto" style={{ WebkitOverflowScrolling: "touch" }}>
+              <p className="font-sans text-[9px] font-bold text-ndfm-gold/50 uppercase tracking-[2px] mb-2">Capítulo</p>
+              <div className="grid grid-cols-8 gap-1.5">
+                {Array.from({ length: totalChapters }).map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => { goChapter(i + 1); setShowNav(false); }}
+                    className={`aspect-square flex items-center justify-center rounded-lg font-sans font-bold text-[12px] transition-colors ${
+                      chapter === i + 1 ? "bg-ndfm-gold text-ndfm-dark" : "bg-white/5 text-white/50 hover:bg-white/10 hover:text-white"
+                    }`}
+                  >
+                    {i + 1}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Reading area */}
         <div
@@ -93,24 +126,24 @@ export default function BibleImmersiveMode({ verses, bookName, chapter, totalCha
           </div>
         </div>
 
-        {/* Bottom navigation */}
-        <div className="shrink-0 flex items-center justify-between px-6 py-4 border-t border-white/5">
+        {/* Bottom navigation — stays in immersive mode */}
+        <div className="shrink-0 flex items-center justify-between px-6 py-4 border-t border-white/5" style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 16px)" }}>
           <button
             disabled={chapter <= 1}
-            onClick={() => { onChapterChange(chapter - 1); setScrollPct(0); if (scrollRef.current) scrollRef.current.scrollTop = 0; }}
+            onClick={() => goChapter(chapter - 1)}
             className="flex items-center gap-2 font-sans text-[12px] font-bold text-white/30 hover:text-ndfm-gold disabled:opacity-20 transition-colors"
           >
             <ChevronLeft size={16} /> Anterior
           </button>
-          <div className="flex items-center gap-2">
+          <button onClick={() => setShowNav(!showNav)} className="flex items-center gap-2">
             <div className="w-24 h-1 rounded-full bg-white/5 overflow-hidden">
               <div className="h-full bg-ndfm-gold/40 rounded-full" style={{ width: `${Math.round((chapter / totalChapters) * 100)}%` }} />
             </div>
             <span className="font-sans text-[9px] text-white/20">{chapter}/{totalChapters}</span>
-          </div>
+          </button>
           <button
             disabled={chapter >= totalChapters}
-            onClick={() => { onChapterChange(chapter + 1); setScrollPct(0); if (scrollRef.current) scrollRef.current.scrollTop = 0; }}
+            onClick={() => goChapter(chapter + 1)}
             className="flex items-center gap-2 font-sans text-[12px] font-bold text-white/30 hover:text-ndfm-gold disabled:opacity-20 transition-colors"
           >
             Siguiente <ChevronRight size={16} />
