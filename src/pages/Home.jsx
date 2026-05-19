@@ -7,7 +7,7 @@ import MinistryGrid from "../components/MinistryGrid";
 import ScriptureSection from "../components/ScriptureSection";
 import PrayerConnect from "../components/PrayerConnect";
 import QuienesSomosSection from "../components/QuienesSomosSection";
-import Footer from "../components/Footer";
+
 
 import HomeNavigationTiles from "../components/HomeNavigationTiles";
 import PlanesHighlightTile from "../components/PlanesHighlightTile";
@@ -180,8 +180,6 @@ export default function Home() {
       </div>
 
       {editMode && <HomeEditMode sections={sectionOrder} onSave={handleSaveSections} onClose={() => setEditMode(false)} />}
-
-      <Footer />
     </div>
   );
 }

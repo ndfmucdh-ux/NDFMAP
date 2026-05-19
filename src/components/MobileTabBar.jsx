@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
-import { Home, Tv, Users, User, Bell, Search } from "lucide-react";
+import { Home, Tv, Users, User, Bell, Search, BookOpen } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
@@ -7,20 +7,23 @@ import SearchModal from "./SearchModal";
 import { nativeHaptics } from "@/lib/native";
 
 const TABS = [
-  { label: "Inicio",    path: "/",            icon: Home },
-  { label: "Media",     path: "/mensajes-hub", icon: Tv },
-  { label: "Comunidad", path: "/comunidad",    icon: Users },
-  { label: "Perfil",    path: "/perfil",       icon: User },
+  { label: "Inicio",    path: "/",              icon: Home },
+  { label: "Biblia",    path: "/biblia",         icon: BookOpen },
+  { label: "Media",     path: "/mensajes-hub",   icon: Tv },
+  { label: "Comunidad", path: "/comunidad",      icon: Users },
+  { label: "Perfil",    path: "/perfil",         icon: User },
 ];
 
 function getActiveTabIdx(pathname) {
   if (pathname === "/") return 0;
+  const bible = ["/biblia","/planes-lectura","/devocionales"];
+  if (bible.some(r => pathname.startsWith(r))) return 1;
   const media = ["/blog-predicaciones","/series-predicaciones","/predicadores","/audio-sermones","/galeria","/transmision","/red-fcd","/directorio-fcd","/sermones-fcd","/tienda-fcd","/red-ucdh","/sermones-ucdh","/multi-site-ucdh","/multi-site-fcd","/sermon","/mensajes-hub"];
-  if (media.some(r => pathname.startsWith(r))) return 1;
+  if (media.some(r => pathname.startsWith(r))) return 2;
   const community = ["/noticias","/chat","/testimonios","/muro-de-fe","/directorio","/oracion","/circulos-oracion","/ministerios-hub","/voluntarios","/casas-de-vida","/donaciones","/sanctuary","/comunidad","/canal-oracion","/peticiones","/calendario","/categorias-eventos","/gather","/checkin","/checkin-event","/registro-eventos"];
-  if (community.some(r => pathname.startsWith(r))) return 2;
+  if (community.some(r => pathname.startsWith(r))) return 3;
   const profile = ["/perfil","/notas","/mis-descargas","/suscripciones","/mis-envios","/notificaciones"];
-  if (profile.some(r => pathname.startsWith(r))) return 3;
+  if (profile.some(r => pathname.startsWith(r))) return 4;
   return -1;
 }
 
@@ -64,7 +67,6 @@ export default function MobileTabBar() {
 
   const handleTab = (tab) => {
     nativeHaptics.impact('Light');
-    // If already on this tab's root path, just scroll to top
     if (location.pathname === tab.path) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -112,50 +114,36 @@ export default function MobileTabBar() {
         </button>
       </div>
 
-      {/* ═══ Bottom Tab Bar — Premium, bigger, with icons ═══ */}
+      {/* ═══ Bottom Tab Bar — Elegant, flush to bottom ═══ */}
       <div
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-[52] flex justify-center px-3"
-        style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 6px)", paddingTop: "6px" }}
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-[52]"
+        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <div
           ref={containerRef}
-          className="relative flex items-center w-full max-w-[480px] rounded-[22px] px-1.5"
+          className="relative flex items-center w-full"
           style={{
-            height: 64,
-            background: "linear-gradient(180deg, rgba(32,30,26,0.95) 0%, rgba(22,20,17,0.98) 100%)",
+            height: 72,
+            background: "linear-gradient(180deg, rgba(26,23,19,0.96) 0%, rgba(18,16,13,0.99) 100%)",
             backdropFilter: "blur(48px) saturate(200%)",
             WebkitBackdropFilter: "blur(48px) saturate(200%)",
-            border: "0.5px solid rgba(209,171,92,0.12)",
-            boxShadow: "0 -4px 40px rgba(0,0,0,0.5), 0 0 0 0.5px rgba(209,171,92,0.08), inset 0 1px 0 rgba(255,255,255,0.03)",
+            borderTop: "0.5px solid rgba(209,171,92,0.10)",
+            boxShadow: "0 -8px 40px rgba(0,0,0,0.55)",
           }}
         >
           {/* Animated glow indicator */}
           {indicator.ready && activeIdx >= 0 && (
             <>
-              {/* Background pill */}
-              <div
-                className="absolute rounded-2xl pointer-events-none"
-                style={{
-                  left: indicator.left + 4,
-                  width: indicator.width - 8,
-                  top: 6,
-                  bottom: 6,
-                  background: "rgba(209,171,92,0.10)",
-                  border: "0.5px solid rgba(209,171,92,0.15)",
-                  transition: "left 0.35s cubic-bezier(0.4, 0, 0.1, 1), width 0.35s cubic-bezier(0.4, 0, 0.1, 1)",
-                }}
-              />
-              {/* Glow dot at top center of active tab */}
               <div
                 className="absolute pointer-events-none"
                 style={{
-                  left: indicator.left + indicator.width / 2 - 10,
-                  width: 20,
-                  top: 2,
-                  height: 3,
-                  borderRadius: 4,
-                  background: "rgba(209,171,92,0.6)",
-                  boxShadow: "0 0 12px 4px rgba(209,171,92,0.25)",
+                  left: indicator.left + indicator.width / 2 - 14,
+                  width: 28,
+                  top: 0,
+                  height: 2.5,
+                  borderRadius: "0 0 6px 6px",
+                  background: "rgba(209,171,92,0.8)",
+                  boxShadow: "0 2px 16px 4px rgba(209,171,92,0.3)",
                   transition: "left 0.35s cubic-bezier(0.4, 0, 0.1, 1)",
                 }}
               />
@@ -174,25 +162,23 @@ export default function MobileTabBar() {
                 style={{
                   height: "100%",
                   WebkitTapHighlightColor: "transparent",
-                  transform: isActive ? "scale(1)" : "scale(1)",
                 }}
               >
                 <Icon
-                  size={isActive ? 22 : 20}
-                  strokeWidth={isActive ? 2.5 : 1.8}
+                  size={isActive ? 24 : 21}
+                  strokeWidth={isActive ? 2.4 : 1.6}
                   className="transition-all duration-300"
                   style={{
-                    color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.30)",
-                    filter: isActive ? "drop-shadow(0 0 6px rgba(209,171,92,0.4))" : "none",
+                    color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.28)",
+                    filter: isActive ? "drop-shadow(0 0 8px rgba(209,171,92,0.5))" : "none",
                   }}
                 />
                 <span
-                  className="font-sans font-bold transition-all duration-300"
+                  className="font-sans font-semibold transition-all duration-300"
                   style={{
                     fontSize: isActive ? 10 : 9,
-                    color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.25)",
-                    letterSpacing: isActive ? 0.5 : 0.2,
-                    opacity: isActive ? 1 : 0.8,
+                    color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.22)",
+                    letterSpacing: 0.3,
                   }}
                 >
                   {tab.label}

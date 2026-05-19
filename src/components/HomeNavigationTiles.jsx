@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronRight, Play, Calendar, Heart, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Users, Church, ClipboardList, MapPin, Share2, Flame, ListChecks, Radio } from "lucide-react";
-import AnimatedIcon from "./AnimatedIcon";
 import NavModal from "./NavModal";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
@@ -168,12 +167,11 @@ const TILES = [
 
 function TileItem({ tile, onOpenModal, onNavigate }) {
   const hasItems = tile.items && tile.items.length > 0;
-  const TileIcon = tile.icon;
 
   return (
     <button
       onClick={() => hasItems ? onOpenModal(tile) : onNavigate(tile.href)}
-      className="w-full relative overflow-hidden rounded-2xl h-[86px] lg:h-[78px] active:scale-[0.98]"
+      className="w-full relative overflow-hidden rounded-2xl h-[96px] lg:h-[88px] active:scale-[0.98]"
       style={{
         WebkitTapHighlightColor: 'transparent',
         transition: 'transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)',
@@ -191,18 +189,8 @@ function TileItem({ tile, onOpenModal, onNavigate }) {
       <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
 
       <div className="relative z-10 flex items-center h-full px-5 gap-4">
-        {TileIcon && (
-          <AnimatedIcon
-            icon={TileIcon}
-            size={20}
-            containerSize="w-10 h-10"
-            gradient="gold"
-            animate={true}
-          />
-        )}
-
         <div className="flex-1 min-w-0">
-          <span className="font-sans font-bold text-white text-[16px] tracking-wide block truncate">
+          <span className="font-sans font-bold text-white text-[17px] tracking-wide block truncate">
             {tile.label}
           </span>
           <span className="font-sans text-[11px] text-white/30 tracking-wide block mt-0.5">
@@ -254,28 +242,20 @@ const HALF_PILL_PAIRS = [
 ];
 
 function HalfPill({ pill, onNavigate, devocionalTitle, onOpenModal }) {
-  const Icon = pill.icon;
   const hasItems = pill.items && pill.items.length > 0;
 
   return (
     <div className="flex-1 min-w-0">
       <button
         onClick={() => hasItems ? onOpenModal(pill) : onNavigate(pill.href)}
-        className="w-full relative overflow-hidden rounded-2xl h-[72px] active:scale-[0.98]"
+        className="w-full relative overflow-hidden rounded-2xl h-[82px] active:scale-[0.98]"
         style={{ WebkitTapHighlightColor: 'transparent', transition: 'transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)', border: '1px solid rgba(209,171,92,0.25)', boxShadow: '0 2px 12px rgba(0,0,0,0.2)' }}
       >
         <img src={pill.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.28)' }} loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
         <div className="relative z-10 flex items-center h-full px-4 gap-2.5">
-          <AnimatedIcon
-            icon={Icon}
-            size={16}
-            containerSize="w-7 h-7"
-            gradient="gold"
-            animate={true}
-          />
           <div className="flex-1 text-left min-w-0">
-            <span className="font-sans font-semibold text-white text-[13px] tracking-wide block truncate">{pill.label}</span>
+            <span className="font-sans font-bold text-white text-[15px] tracking-wide block truncate">{pill.label}</span>
             {pill.showDevocional && devocionalTitle && (
               <span className="font-sans text-[9px] text-ndfm-gold/70 truncate block">{devocionalTitle}</span>
             )}
