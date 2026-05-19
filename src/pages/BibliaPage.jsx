@@ -360,9 +360,14 @@ export default function BibliaPage() {
     <div className={`${bgMain} min-h-screen font-serif ${textMain} transition-colors duration-500`}>
       <Nav />
       
-      {/* Hero Header — compact on mobile */}
+      {/* Hero Header — compact on mobile with small photo */}
       <MobileHeader title="Biblia Interactiva" />
       <div className="relative bg-ndfm-deeper py-10 pt-20 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
+        {/* Small hero photo — visible on mobile */}
+        <div className="absolute inset-0 lg:hidden">
+          <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60" alt="" className="w-full h-full object-cover" style={{ filter: "brightness(0.25) saturate(1.2)" }} />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-ndfm-deeper/80 to-ndfm-deeper" />
+        </div>
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
         </div>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronRight, Play, Calendar, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Users, Church, ClipboardList, MapPin, Share2, ListChecks, Radio } from "lucide-react";
+import { ChevronRight, Play, Calendar, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Users, Church, ClipboardList, MapPin, ListChecks, Radio } from "lucide-react";
 import NavModal from "./NavModal";
 import { useAuth } from "@/lib/AuthContext";
 import { nativeHaptics } from "@/lib/native";
@@ -168,13 +168,6 @@ const TILES = [
       { label: "Mis Envíos", href: "/mis-envios" },
     ],
   },
-  { label: "Datos Compartidos", href: "/shared-data", icon: Share2,
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=60",
-    items: [
-      { label: "Datos Compartidos", href: "/shared-data" },
-    ],
-  },
-
   // ── En Vivo (bottom) ──
   { label: "En Vivo", href: "/transmision", icon: Radio,
     image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&q=60",
@@ -203,22 +196,22 @@ function TileItem({ tile, onOpenModal, onNavigate }) {
   return (
     <button
       onClick={() => hasItems ? onOpenModal(tile) : onNavigate(tile.href)}
-      className="w-full relative overflow-hidden rounded-2xl h-[96px] lg:h-[88px] active:scale-[0.98]"
+      className="w-full relative overflow-hidden rounded-2xl h-[82px] lg:h-[80px] active:scale-[0.98]"
       style={{
         WebkitTapHighlightColor: 'transparent',
         transition: 'transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)',
-        border: '1px solid rgba(209,171,92,0.25)',
-        boxShadow: '0 2px 16px rgba(0,0,0,0.25), 0 0 0 0.5px rgba(209,171,92,0.08)',
+        border: '1px solid rgba(209,171,92,0.30)',
+        boxShadow: '0 4px 20px rgba(209,171,92,0.12), 0 2px 8px rgba(0,0,0,0.3)',
       }}
     >
       <img
         src={tile.image}
         alt=""
         className="absolute inset-0 w-full h-full object-cover"
-        style={{ filter: 'brightness(0.28)' }}
+        style={{ filter: 'brightness(0.40) saturate(1.4)' }}
         loading="lazy"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-transparent" />
 
       <div className="relative z-10 flex items-center h-full px-5 gap-4">
         <div className="flex-1 min-w-0">
@@ -276,9 +269,9 @@ export default function HomeNavigationTiles() {
   })) || null;
 
   return (
-    <section className="py-5 px-2 lg:px-20 max-w-[1200px] mx-auto">
+    <section className="py-4 px-3 lg:px-20 max-w-[1200px] mx-auto">
       
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         {visibleTiles.map(tile => (
           <TileItem
             key={tile.href}

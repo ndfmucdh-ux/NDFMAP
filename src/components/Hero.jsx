@@ -12,21 +12,21 @@ export default function Hero() {
   return (
     <section id="inicio" className="relative overflow-hidden">
       {/* === MOBILE HERO — Ultra-Compact === */}
-      <div className="lg:hidden relative flex flex-col items-center justify-end px-6 pb-5" style={{ height: '26vh', minHeight: '170px' }}>
+      <div className="lg:hidden relative flex flex-col items-center justify-end px-6 pb-4" style={{ height: '20vh', minHeight: '140px' }}>
         <div className="absolute inset-0 overflow-hidden">
           <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" fetchpriority="high" decoding="async" style={{ transform: 'translateZ(0)', filter: 'brightness(0.8) saturate(1.4)' }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0908]/30 via-[#0F0D0B]/40 to-[#171411]" />
         </div>
 
         <div className="relative z-10 text-center w-full max-w-[400px]">
-          <h1 className="font-sans font-black text-white tracking-[-0.03em] leading-[0.88]" style={{ fontSize: "clamp(34px,9vw,48px)", letterSpacing: "-1px" }}>
+          <h1 className="tracking-[-0.02em] leading-[0.88]" style={{ fontSize: "clamp(30px,8vw,44px)", letterSpacing: "-0.5px", fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, background: "linear-gradient(135deg, #e8e8ec 0%, #c0c0c8 25%, #f0f0f4 50%, #a8a8b4 75%, #d8d8e0 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
             Nación de Fe
           </h1>
-          <h2 className="font-sans font-bold text-ndfm-gold tracking-wide leading-[1] mt-1" style={{ fontSize: "clamp(14px,3.8vw,20px)" }}>
+          <h2 className="font-sans font-bold text-ndfm-gold tracking-wide leading-[1] mt-0.5" style={{ fontSize: "clamp(13px,3.5vw,18px)" }}>
             {campusName}
           </h2>
 
-          <div className="flex gap-2.5 justify-center mt-3">
+          <div className="flex gap-2.5 justify-center mt-2.5">
             <button
               onClick={() => { navigate("/calendario"); window.scrollTo({ top: 0 }); }}
               className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[11px] px-5 py-2 rounded-full shadow-gold hover:bg-ndfm-gold-light active:scale-[0.97] transition-all flex items-center gap-1.5"
@@ -51,7 +51,7 @@ export default function Hero() {
         </div>
 
         <div className="relative z-10 text-center px-6 max-w-[800px] mx-auto">
-          <h1 className="font-sans font-black text-white mb-2 tracking-[-0.03em]" style={{ fontSize: "clamp(56px,8vw,100px)", lineHeight: 0.90 }}>
+          <h1 className="mb-2 tracking-[-0.02em]" style={{ fontSize: "clamp(56px,8vw,100px)", lineHeight: 0.90, fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, background: "linear-gradient(135deg, #e8e8ec 0%, #c0c0c8 25%, #f0f0f4 50%, #a8a8b4 75%, #d8d8e0 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
             Nación de Fe
           </h1>
           <h2 className="font-sans font-bold text-ndfm-gold tracking-wide" style={{ fontSize: "clamp(28px,4vw,48px)", lineHeight: 0.95 }}>
