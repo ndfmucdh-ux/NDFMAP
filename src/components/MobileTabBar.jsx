@@ -114,40 +114,33 @@ export default function MobileTabBar() {
         </button>
       </div>
 
-      {/* ═══ Bottom Tab Bar — Elegant, flush to bottom ═══ */}
+      {/* ═══ Bottom Tab Bar — Native iOS flush to edge ═══ */}
       <div
+        ref={containerRef}
         className="lg:hidden fixed bottom-0 left-0 right-0 z-[52]"
-        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+        style={{
+          paddingBottom: "env(safe-area-inset-bottom)",
+          background: "rgba(18,16,13,0.97)",
+          backdropFilter: "blur(50px) saturate(180%)",
+          WebkitBackdropFilter: "blur(50px) saturate(180%)",
+          borderTop: "0.5px solid rgba(255,255,255,0.08)",
+        }}
       >
-        <div
-          ref={containerRef}
-          className="relative flex items-center w-full"
-          style={{
-            height: 72,
-            background: "linear-gradient(180deg, rgba(26,23,19,0.96) 0%, rgba(18,16,13,0.99) 100%)",
-            backdropFilter: "blur(48px) saturate(200%)",
-            WebkitBackdropFilter: "blur(48px) saturate(200%)",
-            borderTop: "0.5px solid rgba(209,171,92,0.10)",
-            boxShadow: "0 -8px 40px rgba(0,0,0,0.55)",
-          }}
-        >
-          {/* Animated glow indicator */}
+        <div className="relative flex items-center w-full" style={{ height: 50 }}>
+          {/* Active indicator line */}
           {indicator.ready && activeIdx >= 0 && (
-            <>
-              <div
-                className="absolute pointer-events-none"
-                style={{
-                  left: indicator.left + indicator.width / 2 - 14,
-                  width: 28,
-                  top: 0,
-                  height: 2.5,
-                  borderRadius: "0 0 6px 6px",
-                  background: "rgba(209,171,92,0.8)",
-                  boxShadow: "0 2px 16px 4px rgba(209,171,92,0.3)",
-                  transition: "left 0.35s cubic-bezier(0.4, 0, 0.1, 1)",
-                }}
-              />
-            </>
+            <div
+              className="absolute pointer-events-none"
+              style={{
+                left: indicator.left + indicator.width / 2 - 16,
+                width: 32,
+                top: 0,
+                height: 2,
+                borderRadius: "0 0 4px 4px",
+                background: "#D1AB5C",
+                transition: "left 0.3s cubic-bezier(0.4, 0, 0.1, 1)",
+              }}
+            />
           )}
 
           {TABS.map((tab, i) => {
@@ -158,27 +151,27 @@ export default function MobileTabBar() {
                 key={tab.label}
                 ref={el => tabRefs.current[i] = el}
                 onClick={() => handleTab(tab)}
-                className="relative z-10 flex-1 flex flex-col items-center justify-center gap-1 transition-all duration-200"
+                className="relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5"
                 style={{
                   height: "100%",
                   WebkitTapHighlightColor: "transparent",
                 }}
               >
                 <Icon
-                  size={isActive ? 24 : 21}
-                  strokeWidth={isActive ? 2.4 : 1.6}
-                  className="transition-all duration-300"
+                  size={isActive ? 22 : 20}
+                  strokeWidth={isActive ? 2.2 : 1.5}
+                  className="transition-all duration-200"
                   style={{
-                    color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.28)",
-                    filter: isActive ? "drop-shadow(0 0 8px rgba(209,171,92,0.5))" : "none",
+                    color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.35)",
                   }}
                 />
                 <span
-                  className="font-sans font-semibold transition-all duration-300"
+                  className="font-sans transition-all duration-200"
                   style={{
-                    fontSize: isActive ? 10 : 9,
-                    color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.22)",
-                    letterSpacing: 0.3,
+                    fontSize: 10,
+                    fontWeight: isActive ? 600 : 500,
+                    color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.30)",
+                    letterSpacing: 0.2,
                   }}
                 >
                   {tab.label}
