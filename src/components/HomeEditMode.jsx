@@ -17,7 +17,7 @@ const ALL_SECTIONS = [
   { id: "steps", label: "Pasos de Fe" },
   { id: "ministry", label: "Ministerios" },
   { id: "scripture", label: "Escritura Diaria" },
-  { id: "smart_search", label: "🔍 Buscador Inteligente" },
+
   { id: "campus_map", label: "🗺️ Mapa de Campus" },
   { id: "battlepass", label: "🏆 Battle Pass" },
   { id: "fusion_events", label: "🔥 Fusion Events" },

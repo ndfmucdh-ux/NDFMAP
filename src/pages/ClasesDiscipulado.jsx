@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Nav from "../components/Nav";
-import Footer from "../components/Footer";
+
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
@@ -8,11 +8,13 @@ import { BookOpen, Plus, Edit, Trash2, HelpCircle } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import ClaseCard from "../components/ClaseCard";
+import ClaseModal from "../components/ClaseModal";
 import AdminClaseForm from "../components/AdminClaseForm";
 import ClaseProgressBar from "../components/discipulado/ClaseProgressBar";
 import ClaseSearchBar from "../components/discipulado/ClaseSearchBar";
 import QALeaderDashboard from "../components/discipulado/QALeaderDashboard";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import SmartSearchBar from "../components/home/SmartSearchBar";
 
 const HARDCODED_CLASSES = [
   {
@@ -169,6 +171,7 @@ export default function ClasesDiscipulado() {
       </div>
 
       <div className="pt-8 px-4 md:px-6 lg:px-20 max-w-[880px] mx-auto">
+        <SmartSearchBar />
         <MinistryDailyQuest
           ministryId="discipulado"
           questTitle="Clase del Día"
@@ -223,8 +226,8 @@ export default function ClasesDiscipulado() {
               )}
               <ClaseCard
                 cls={cls}
-                isOpen={expandedId === cls.id}
-                onToggle={() => setExpandedId(expandedId === cls.id ? null : cls.id)}
+                isOpen={false}
+                onToggle={() => setExpandedId(cls.id)}
                 isCompleted={completedIds.has(String(cls.dbId || cls.id))}
                 onToggleComplete={() => handleToggleComplete(cls.dbId || cls.id)}
                 user={user}
@@ -232,6 +235,19 @@ export default function ClasesDiscipulado() {
             </div>
           ))}
         </div>
+
+        {expandedId && (() => {
+          const cls = filtered.find(c => c.id === expandedId);
+          return cls ? (
+            <ClaseModal
+              cls={cls}
+              onClose={() => setExpandedId(null)}
+              isCompleted={completedIds.has(String(cls.dbId || cls.id))}
+              onToggleComplete={() => handleToggleComplete(cls.dbId || cls.id)}
+              user={user}
+            />
+          ) : null;
+        })()}
       </div>
 
       {showForm && (
@@ -244,7 +260,6 @@ export default function ClasesDiscipulado() {
 
       {showQADashboard && <QALeaderDashboard isOpen={showQADashboard} onClose={() => setShowQADashboard(false)} />}
 
-      <Footer />
     </div>
   );
 }

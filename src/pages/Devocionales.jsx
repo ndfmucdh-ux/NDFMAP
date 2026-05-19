@@ -1,5 +1,5 @@
 import Nav from "../components/Nav";
-import Footer from "../components/Footer";
+
 import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
@@ -12,6 +12,7 @@ import MobileHeader from "../components/MobileHeader";
 import AiImageGenerator from "../components/AiImageGenerator";
 import DevocionalCard from "../components/DevocionalCard";
 import DevocionalExpandedContent from "../components/DevocionalExpandedContent";
+import DevocionalModal from "../components/DevocionalModal";
 import CategoryTileEditor from "../components/admin/CategoryTileEditor";
 import InsightTriggerButton from "../components/insights/InsightTriggerButton";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
@@ -343,12 +344,11 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
             return (
               <div className="space-y-6">
                 {filteredDevos.map(d => (
-                  <DevocionalCard key={d.id} d={d} isOpen={expandedId === d.id}
-                    onToggle={() => setExpandedId(expandedId === d.id ? null : d.id)}
-                    isAdmin={isAdmin} onEdit={handleEdit} onDelete={handleDelete}>
-                    <DevocionalExpandedContent d={d} setQrData={setQrData} />
-                  </DevocionalCard>
+                  <DevocionalCard key={d.id} d={d} isOpen={false}
+                    onToggle={() => setExpandedId(d.id)}
+                    isAdmin={isAdmin} onEdit={handleEdit} onDelete={handleDelete} />
                 ))}
+                {expandedId && <DevocionalModal d={filteredDevos.find(x => x.id === expandedId)} onClose={() => setExpandedId(null)} setQrData={setQrData} />}
               </div>
             );
           }
@@ -406,12 +406,11 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
           return (
             <div className="space-y-6">
               {catDevos.map(d => (
-                <DevocionalCard key={d.id} d={d} isOpen={expandedId === d.id}
-                  onToggle={() => setExpandedId(expandedId === d.id ? null : d.id)}
-                  isAdmin={isAdmin} onEdit={handleEdit} onDelete={handleDelete}>
-                  <DevocionalExpandedContent d={d} setQrData={setQrData} />
-                </DevocionalCard>
+                <DevocionalCard key={d.id} d={d} isOpen={false}
+                  onToggle={() => setExpandedId(d.id)}
+                  isAdmin={isAdmin} onEdit={handleEdit} onDelete={handleDelete} />
               ))}
+              {expandedId && <DevocionalModal d={catDevos.find(x => x.id === expandedId)} onClose={() => setExpandedId(null)} setQrData={setQrData} />}
             </div>
           );
         })()}
@@ -514,7 +513,6 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
       )}
 
       <InsightTriggerButton contextType="devotional_reading" contextData={expandedId ? devocionales.find(d => d.id === expandedId)?.title : "browsing"} />
-      <Footer />
     </div>
   );
 }

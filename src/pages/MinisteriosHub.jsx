@@ -1,15 +1,13 @@
 import Nav from "../components/Nav";
-import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Plus, X, Heart, Shield, Users, Edit, Trash2, ArrowRight } from "lucide-react";
+import { Plus, X, Heart, Users, Edit, Trash2 } from "lucide-react";
 import AiImageGenerator from "../components/AiImageGenerator";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import MinistryTile from "../components/ministry/MinistryTile";
 
 export default function MinisteriosHub() {
   const { user } = useAuth();
@@ -92,63 +90,27 @@ export default function MinisteriosHub() {
         </div>
       </div>
 
-      <div className="py-20 px-6 lg:px-20 relative z-20 -mt-10">
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {/* Static Mentor Ministry Card */}
-          <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }}>
-            <Link to="/ministerio-mentores" className="relative flex flex-col h-full bg-ndfm-surface border border-[rgba(209,171,92,0.4)] rounded-[2rem] overflow-hidden group hover:shadow-[0_20px_50px_rgba(209,171,92,0.15)] transition-all duration-500">
-              {isAdmin && (
-                <div className="absolute top-4 right-4 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <span className="w-8 h-8 rounded-full bg-white/60 flex items-center justify-center text-ndfm-dark text-[10px] font-bold" title="Tarjeta estática">✦</span>
-                </div>
-              )}
-              <div className="relative h-[220px] overflow-hidden shrink-0">
-                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=700&q=80" alt="Mentoría" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-[rgba(15,13,11,0.4)] to-[rgba(15,13,11,0.2)]" />
-                <div className="absolute bottom-5 left-6 w-14 h-14 rounded-2xl bg-ndfm-gold border border-ndfm-gold/30 flex items-center justify-center shadow-lg shadow-gold">
-                  <Heart size={24} className="text-ndfm-dark" />
-                </div>
-              </div>
-              <div className="p-8 flex flex-col flex-1">
-                <span className="font-sans font-bold text-ndfm-gold text-[10px] uppercase tracking-wider mb-2 block">NUEVO MINISTERIO</span>
-                <h3 className="font-serif font-bold text-white text-[22px] mb-3 group-hover:text-ndfm-gold transition-colors">Ministerio de Mentores</h3>
-                <p className="font-sans text-white/60 text-[14px] leading-relaxed mb-6 flex-1">Acompañamiento personal para nuevos creyentes y líderes. Conéctate uno a uno.</p>
-                <div className="flex items-center gap-2 font-sans text-[13px] font-bold text-ndfm-gold mt-auto group-hover:translate-x-2 transition-transform">
-                  Ver Mentores <ArrowRight size={14} />
-                </div>
-              </div>
-            </Link>
-          </motion.div>
+      <div className="py-12 px-4 lg:px-20 relative z-20 -mt-10">
+        <div className="max-w-[1200px] mx-auto grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5">
+          {/* Static Mentor Ministry */}
+          <MinistryTile
+            name="Ministerio de Mentores"
+            description="Acompañamiento personal para nuevos creyentes y líderes. Conéctate uno a uno con un mentor espiritual."
+            image="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=700&q=80"
+            href="/ministerio-mentores"
+          />
 
-          {ministerios.map((m, i) => (
-            <motion.div key={m.id || i} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 + (i * 0.1) }}>
-              <Link to={m.href} className="relative flex flex-col h-full bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-[2rem] overflow-hidden group hover:border-[rgba(209,171,92,0.4)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)] transition-all duration-500">
-                {isAdmin && (
-                  <div className="absolute top-4 right-4 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button onClick={(e) => handleEdit(e, m)} className="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-ndfm-dark hover:bg-white transition-colors">
-                      <Edit size={14} />
-                    </button>
-                    <button onClick={(e) => handleDelete(e, m.id)} className="w-8 h-8 rounded-full bg-red-500/80 flex items-center justify-center text-white hover:bg-red-500 transition-colors">
-                      <Trash2 size={14} />
-                    </button>
-                  </div>
-                )}
-                <div className="relative h-[220px] overflow-hidden shrink-0">
-                  <img src={m.image_url || "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=80"} alt={m.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-[rgba(15,13,11,0.4)] to-[rgba(15,13,11,0.2)]" />
-                  <div className="absolute bottom-5 left-6 w-14 h-14 rounded-2xl bg-ndfm-gold/20 backdrop-blur-md border border-ndfm-gold/30 flex items-center justify-center group-hover:bg-ndfm-gold transition-colors shadow-lg">
-                    <Users size={24} className="text-ndfm-gold group-hover:text-ndfm-dark transition-colors" />
-                  </div>
-                </div>
-                <div className="p-8 flex flex-col flex-1">
-                  <h3 className="font-serif font-bold text-white text-[22px] mb-3 group-hover:text-ndfm-gold transition-colors">{m.name}</h3>
-                  <p className="font-sans text-white/50 text-[14px] leading-relaxed mb-6 flex-1">{m.description || m.desc}</p>
-                  <div className="flex items-center gap-2 font-sans text-[13px] font-bold text-ndfm-gold mt-auto group-hover:translate-x-2 transition-transform">
-                    Conocer más →
-                  </div>
-                </div>
-              </Link>
-            </motion.div>
+          {ministerios.map((m) => (
+            <MinistryTile
+              key={m.id}
+              name={m.name}
+              description={m.description || m.desc}
+              image={m.image_url}
+              href={m.href}
+              isAdmin={isAdmin}
+              onEdit={(e) => handleEdit(e, m)}
+              onDelete={(e) => handleDelete(e, m.id)}
+            />
           ))}
         </div>
       </div>
@@ -188,7 +150,6 @@ export default function MinisteriosHub() {
           </div>
         </div>
       )}
-      <Footer />
     </div>
   );
 }

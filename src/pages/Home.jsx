@@ -22,8 +22,8 @@ import DevotionalTile from "../components/DevotionalTile";
 import HomeSectionWrapper from "../components/HomeSectionWrapper";
 // AiInsightsPanel moved to PerfilPage
 import LeaderDashboard from "../components/dashboard/LeaderDashboard";
-import SmartSearchBar from "../components/home/SmartSearchBar";
-import CampusMapSection from "../components/home/CampusMapSection";
+// SmartSearchBar moved to ClasesDiscipulado
+import CampusMapPill from "../components/home/CampusMapPill";
 // BibleVisitTile and PrayerDevotionalTile are now embedded as half-pills inside HomeNavigationTiles
 import { BookOpen, Edit3 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -82,11 +82,11 @@ const SECTION_MAP = {
   quienes: QuienesSomosSection,
   ai_insights: null,
   leader_dashboard: LeaderDashboard,
-  smart_search: SmartSearchBar,
-  campus_map: CampusMapSection,
+  smart_search: null,
+  campus_map: CampusMapPill,
 };
 
-const DEFAULT_ORDER = ["fusion_events","navtiles","scripture","smart_search","campus_map"];
+const DEFAULT_ORDER = ["fusion_events","navtiles","scripture","campus_map"];
 
 export default function Home() {
   const { user } = useAuth();
