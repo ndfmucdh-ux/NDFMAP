@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
-import { X, Search, BookOpen, Play, Calendar, Heart, MessageSquare, Download, Bell, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Users, Home, Map, Share2, Headphones, Bot, BarChart3, ShoppingBag, User, Settings, Shield, Baby, Music, Tv, Footprints } from "lucide-react";
+import { X, Search, BookOpen, Play, Calendar, Heart, MessageSquare, Download, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Users, Home, Map, Share2, Headphones, Bot, BarChart3, ShoppingBag, Settings, Shield, Baby, Music, Tv, Footprints } from "lucide-react";
 
 const LEADER_ROLES = ["super_admin", "master_admin", "admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
 
 const MEMBER_CATEGORIES = [
   {
-    title: "Mi Fe", icon: BookOpen, color: "amber",
+    title: "Mi Fe",
+    icon: BookOpen,
+    thumbnail: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=60",
     items: [
       { label: "Biblia", icon: BookOpen, href: "/biblia" },
       { label: "Devocionales", icon: BookOpen, href: "/devocionales" },
@@ -19,7 +21,9 @@ const MEMBER_CATEGORIES = [
     ]
   },
   {
-    title: "Mensajes & Media", icon: Mic, color: "sky",
+    title: "Mensajes & Media",
+    icon: Mic,
+    thumbnail: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60",
     items: [
       { label: "Mensajes", icon: Mic, href: "/mensajes-hub" },
       { label: "Predicaciones", icon: Play, href: "/blog-predicaciones" },
@@ -29,7 +33,9 @@ const MEMBER_CATEGORIES = [
     ]
   },
   {
-    title: "Redes Apostólicas", icon: Church, color: "violet",
+    title: "Redes Apostólicas",
+    icon: Church,
+    thumbnail: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png",
     items: [
       { label: "Red FCD", icon: Church, href: "/red-fcd" },
       { label: "Directorio FCD", icon: Users, href: "/directorio-fcd" },
@@ -38,7 +44,9 @@ const MEMBER_CATEGORIES = [
     ]
   },
   {
-    title: "Comunidad", icon: Users, color: "emerald",
+    title: "Comunidad",
+    icon: Users,
+    thumbnail: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60",
     items: [
       { label: "Noticias", icon: FileText, href: "/noticias" },
       { label: "Chat", icon: MessageSquare, href: "/chat" },
@@ -49,7 +57,9 @@ const MEMBER_CATEGORIES = [
     ]
   },
   {
-    title: "Ministerios", icon: Church, color: "rose",
+    title: "Ministerios",
+    icon: Church,
+    thumbnail: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400&q=60",
     items: [
       { label: "Ministerios", icon: Church, href: "/ministerios-hub" },
       { label: "Voluntarios", icon: HandHeart, href: "/voluntarios" },
@@ -59,7 +69,9 @@ const MEMBER_CATEGORIES = [
     ]
   },
   {
-    title: "Herramientas", icon: ClipboardList, color: "indigo",
+    title: "Herramientas",
+    icon: ClipboardList,
+    thumbnail: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&q=60",
     items: [
       { label: "Eventos", icon: Calendar, href: "/categorias-eventos" },
       { label: "Calendario", icon: Calendar, href: "/calendario" },
@@ -73,7 +85,9 @@ const MEMBER_CATEGORIES = [
     ]
   },
   {
-    title: "Dar & Tienda", icon: HandHeart, color: "amber",
+    title: "Dar & Tienda",
+    icon: HandHeart,
+    thumbnail: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=400&q=60",
     items: [
       { label: "Sembrar", icon: HandHeart, href: "/donaciones" },
       { label: "Tienda UCDH", icon: ShoppingBag, href: "/sanctuary" },
@@ -84,7 +98,10 @@ const MEMBER_CATEGORIES = [
 
 const LEADER_CATEGORIES = [
   {
-    title: "Liderazgo", icon: Shield, color: "amber", leaderOnly: true,
+    title: "Liderazgo",
+    icon: Shield,
+    thumbnail: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=60",
+    leaderOnly: true,
     items: [
       { label: "Dashboard", icon: BarChart3, href: "/leaders-dashboard" },
       { label: "Lumina", icon: Zap, href: "/lumina" },
@@ -97,7 +114,10 @@ const LEADER_CATEGORIES = [
     ]
   },
   {
-    title: "Celebración", icon: Music, color: "violet", leaderOnly: true,
+    title: "Celebración",
+    icon: Music,
+    thumbnail: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&q=60",
+    leaderOnly: true,
     items: [
       { label: "Planificador", icon: Music, href: "/service-planner" },
       { label: "A/V Team", icon: Tv, href: "/av-team" },
@@ -106,7 +126,10 @@ const LEADER_CATEGORIES = [
     ]
   },
   {
-    title: "Administración", icon: Settings, color: "rose", leaderOnly: true,
+    title: "Administración",
+    icon: Settings,
+    thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=60",
+    leaderOnly: true,
     items: [
       { label: "Centro Admin", icon: Settings, href: "/admin/centro" },
       { label: "Reportes", icon: BarChart3, href: "/admin/reportes" },
@@ -116,15 +139,6 @@ const LEADER_CATEGORIES = [
     ]
   },
 ];
-
-const COLOR_MAP = {
-  amber: { bg: "rgba(234,179,8,0.06)", border: "rgba(234,179,8,0.12)", text: "rgb(234,179,8)", iconBg: "rgba(234,179,8,0.12)" },
-  sky: { bg: "rgba(14,165,233,0.06)", border: "rgba(14,165,233,0.12)", text: "rgb(56,189,248)", iconBg: "rgba(14,165,233,0.12)" },
-  violet: { bg: "rgba(139,92,246,0.06)", border: "rgba(139,92,246,0.12)", text: "rgb(167,139,250)", iconBg: "rgba(139,92,246,0.12)" },
-  emerald: { bg: "rgba(16,185,129,0.06)", border: "rgba(16,185,129,0.12)", text: "rgb(52,211,153)", iconBg: "rgba(16,185,129,0.12)" },
-  rose: { bg: "rgba(244,63,94,0.06)", border: "rgba(244,63,94,0.12)", text: "rgb(251,113,133)", iconBg: "rgba(244,63,94,0.12)" },
-  indigo: { bg: "rgba(99,102,241,0.06)", border: "rgba(99,102,241,0.12)", text: "rgb(129,140,248)", iconBg: "rgba(99,102,241,0.12)" },
-};
 
 export default function ExploreModal({ onClose }) {
   const navigate = useNavigate();
@@ -153,7 +167,10 @@ export default function ExploreModal({ onClose }) {
         {/* Header */}
         <div className="shrink-0 px-5 pt-4 pb-3" style={{ paddingTop: "calc(env(safe-area-inset-top) + 16px)" }}>
           <div className="flex items-center justify-between mb-3">
-            <h2 className="font-serif font-black text-white text-[24px]">Explorar</h2>
+            <div>
+              <h2 className="font-serif font-black text-white text-[22px]">Explorar NDFM</h2>
+              <p className="font-sans text-[11px] text-white/30">Tu iglesia, al alcance de tu mano</p>
+            </div>
             <button onClick={onClose} className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white/60 active:text-white">
               <X size={18} />
             </button>
@@ -174,21 +191,36 @@ export default function ExploreModal({ onClose }) {
           <div className="space-y-5 pt-2">
             {filteredCats.map(cat => {
               const CatIcon = cat.icon;
-              const c = COLOR_MAP[cat.color] || COLOR_MAP.amber;
               return (
-                <div key={cat.title}>
-                  <div className="flex items-center gap-2 mb-2.5 px-1">
-                    <div className="w-6 h-6 rounded-lg flex items-center justify-center" style={{ background: c.iconBg }}>
-                      <CatIcon size={12} style={{ color: c.text }} />
+                <div key={cat.title} className="rounded-2xl overflow-hidden border border-white/[0.08] bg-white/[0.02]">
+                  {/* Category header with thumbnail */}
+                  <div className="relative h-[72px] overflow-hidden">
+                    <img
+                      src={cat.thumbnail}
+                      alt=""
+                      className="absolute inset-0 w-full h-full object-cover"
+                      style={{ filter: "brightness(0.35) saturate(1.3)" }}
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent" />
+                    <div className="relative z-10 flex items-center h-full px-4 gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-ndfm-gold/20 backdrop-blur-sm border border-ndfm-gold/25 flex items-center justify-center">
+                        <CatIcon size={16} className="text-ndfm-gold" />
+                      </div>
+                      <div>
+                        <span className="font-sans text-[13px] font-bold text-white">
+                          {cat.title}
+                        </span>
+                        {cat.leaderOnly && (
+                          <span className="ml-2 text-[8px] bg-ndfm-gold/20 text-ndfm-gold px-1.5 py-0.5 rounded-full font-bold font-sans">Líder</span>
+                        )}
+                        <p className="font-sans text-[9px] text-white/35">{cat.items.length} secciones</p>
+                      </div>
                     </div>
-                    <span className="font-sans text-[10px] font-bold tracking-[2px] uppercase" style={{ color: c.text }}>
-                      {cat.title}
-                    </span>
-                    {cat.leaderOnly && (
-                      <span className="text-[8px] bg-ndfm-gold/15 text-ndfm-gold px-1.5 py-0.5 rounded-full font-bold font-sans">Líder</span>
-                    )}
                   </div>
-                  <div className="grid grid-cols-3 gap-1.5">
+
+                  {/* Items grid */}
+                  <div className="grid grid-cols-3 gap-px bg-white/[0.04] p-2">
                     {cat.items.map(item => {
                       const Icon = item.icon;
                       const active = location.pathname === item.href;
@@ -196,16 +228,24 @@ export default function ExploreModal({ onClose }) {
                         <button
                           key={item.href + item.label}
                           onClick={() => go(item.href)}
-                          className="flex flex-col items-center gap-1 py-3 px-1 rounded-xl transition-all active:scale-95"
+                          className="flex flex-col items-center gap-1.5 py-3 px-1 rounded-xl transition-all active:scale-95"
                           style={{
-                            background: active ? "rgba(209,171,92,0.1)" : c.bg,
-                            border: `1px solid ${active ? "rgba(209,171,92,0.25)" : c.border}`,
+                            background: active ? "rgba(209,171,92,0.12)" : "transparent",
                           }}
                         >
-                          <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: active ? "rgba(209,171,92,0.15)" : "rgba(255,255,255,0.04)" }}>
-                            <Icon size={15} style={{ color: active ? "#D1AB5C" : c.text }} />
+                          <div
+                            className="w-10 h-10 rounded-xl flex items-center justify-center"
+                            style={{
+                              background: active ? "rgba(209,171,92,0.2)" : "rgba(255,255,255,0.05)",
+                              border: active ? "1px solid rgba(209,171,92,0.3)" : "1px solid rgba(255,255,255,0.06)",
+                            }}
+                          >
+                            <Icon size={17} style={{ color: active ? "#D1AB5C" : "rgba(255,255,255,0.5)" }} />
                           </div>
-                          <span className="font-sans text-[10px] font-semibold text-center leading-tight" style={{ color: active ? "#D1AB5C" : "rgba(255,255,255,0.55)" }}>
+                          <span
+                            className="font-sans text-[10px] font-semibold text-center leading-tight"
+                            style={{ color: active ? "#D1AB5C" : "rgba(255,255,255,0.55)" }}
+                          >
                             {item.label}
                           </span>
                         </button>

@@ -179,24 +179,7 @@ export default function PerfilPage() {
       </div>
       <MobileHeader title="Mi Perfil" />
 
-      {/* Explore NDFM Button */}
-      <div className="lg:hidden px-4 pt-2 pb-1 max-w-[1200px] mx-auto">
-        <button
-          onClick={() => setShowExplore(true)}
-          className="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-gradient-to-r from-ndfm-gold/10 to-amber-500/5 border border-ndfm-gold/20 active:scale-[0.98] transition-transform"
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-ndfm-gold/15 flex items-center justify-center">
-              <Zap size={16} className="text-ndfm-gold" />
-            </div>
-            <div className="text-left">
-              <p className="font-sans font-bold text-white text-[14px]">Explorar NDFM</p>
-              <p className="font-sans text-[10px] text-white/35">Todas las secciones y herramientas</p>
-            </div>
-          </div>
-          <Settings size={16} className="text-ndfm-gold/50" />
-        </button>
-      </div>
+      {/* Explore NDFM Button — moved to after EventCheckinQR in left sidebar */}
 
       <div className="py-8 lg:py-16 px-4 lg:px-20 max-w-[1200px] mx-auto pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-16 overflow-x-hidden">
         {!user ? (
@@ -312,6 +295,23 @@ export default function PerfilPage() {
                   </div>
 
                   <EventCheckinQR user={user} />
+
+                  {/* Explore NDFM Button */}
+                  <button
+                    onClick={() => setShowExplore(true)}
+                    className="lg:hidden w-full mt-4 flex items-center justify-between px-5 py-3.5 rounded-2xl bg-gradient-to-r from-ndfm-gold/10 to-amber-500/5 border border-ndfm-gold/20 active:scale-[0.98] transition-transform"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-ndfm-gold/15 flex items-center justify-center">
+                        <Zap size={16} className="text-ndfm-gold" />
+                      </div>
+                      <div className="text-left">
+                        <p className="font-sans font-bold text-white text-[14px]">Explorar NDFM</p>
+                        <p className="font-sans text-[10px] text-white/35">Todas las secciones y herramientas</p>
+                      </div>
+                    </div>
+                    <Settings size={16} className="text-ndfm-gold/50" />
+                  </button>
 
                   {/* Quick link to Mis Envíos */}
                   <button onClick={() => navigate("/mis-envios")} className="w-full mt-4 flex items-center justify-center gap-2 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-ndfm-gold/25 rounded-xl py-3 font-sans text-[12px] font-bold text-white/60 hover:text-ndfm-gold transition-all">
