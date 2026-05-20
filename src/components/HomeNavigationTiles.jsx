@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import NavModal from "./NavModal";
-import MobileTabSheet from "./MobileTabSheet";
 import { useAuth } from "@/lib/AuthContext";
 import { nativeHaptics } from "@/lib/native";
 
@@ -57,14 +56,38 @@ const TILES = [
     ],
   },
 
-  // ── Crecer (opens bottom sheet) ──
-  { label: "Crecer", href: null, isSheet: "crecer",
+  // ── Crecer ──
+  { label: "Crecer", href: "/devocionales",
     image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
+    items: [
+      { label: "Devocionales", href: "/devocionales" },
+      { label: "Biblia Interactiva", href: "/biblia" },
+      { label: "Planes de Lectura", href: "/planes-lectura" },
+      { label: "Clases de Discipulado", href: "/clases-discipulado" },
+      { label: "Rutas de Aprendizaje", href: "/rutas" },
+      { label: "Retos Espirituales", href: "/retos" },
+      { label: "Mentoría", href: "/mentoria" },
+      { label: "Universidad: Dimensiones", href: "/universidad" },
+      { label: "Notas Espirituales", href: "/notas" },
+    ],
   },
 
-  // ── Conectar (opens bottom sheet) ──
-  { label: "Conectar", href: null, isSheet: "conectar",
+  // ── Conectar ──
+  { label: "Conectar", href: "/comunidad",
     image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
+    items: [
+      { label: "Muro de Oración", href: "/oracion" },
+      { label: "Canal de Oración", href: "/canal-oracion" },
+      { label: "Noticias", href: "/noticias" },
+      { label: "Chat Comunitario", href: "/chat" },
+      { label: "Testimonios", href: "/testimonios" },
+      { label: "Directorio", href: "/directorio" },
+      { label: "Hub de Ministerios", href: "/ministerios-hub" },
+      { label: "Voluntarios", href: "/voluntarios" },
+      { label: "Calendario", href: "/calendario" },
+      { label: "Categorías de Eventos", href: "/categorias-eventos" },
+      { label: "Sembrar", href: "/donaciones" },
+    ],
   },
 
   // ── Comunidad ──
@@ -152,7 +175,7 @@ const TILES = [
   },
 ];
 
-function TileItem({ tile, onOpenModal, onNavigate, onOpenSheet }) {
+function TileItem({ tile, onOpenModal, onNavigate }) {
   const hasItems = tile.items && tile.items.length > 0;
 
   if (tile.isScripture) {
@@ -174,7 +197,6 @@ function TileItem({ tile, onOpenModal, onNavigate, onOpenSheet }) {
   }
 
   const handleClick = () => {
-    if (tile.isSheet) { onOpenSheet(tile.isSheet); return; }
     if (hasItems) { onOpenModal(tile); return; }
     onNavigate(tile.href);
   };
@@ -204,7 +226,7 @@ export default function HomeNavigationTiles() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const [modalTile, setModalTile] = useState(null);
-  const [sheetType, setSheetType] = useState(null);
+
   const userRole = user?.role || "user";
 
   const handleNavigate = (href) => {
@@ -219,10 +241,7 @@ export default function HomeNavigationTiles() {
     setModalTile(tile);
   };
 
-  const handleOpenSheet = (type) => {
-    nativeHaptics.impact('Light');
-    setSheetType(type);
-  };
+
 
   const visibleTiles = TILES
     .filter(tile => !tile.leaderOnly || LEADER_ROLES.includes(userRole))
@@ -248,7 +267,6 @@ export default function HomeNavigationTiles() {
             tile={tile}
             onOpenModal={handleOpenModal}
             onNavigate={handleNavigate}
-            onOpenSheet={handleOpenSheet}
           />
         ))}
       </div>
@@ -261,7 +279,7 @@ export default function HomeNavigationTiles() {
         heroImage={modalTile?.image}
       />
 
-      {sheetType && <MobileTabSheet type={sheetType} onClose={() => setSheetType(null)} />}
+
     </section>
   );
 }
