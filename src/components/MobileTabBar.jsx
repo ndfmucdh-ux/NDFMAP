@@ -156,8 +156,8 @@ export default function MobileTabBar() {
                 }}
               >
                 <Icon
-                  size={isActive ? 26 : 23}
-                  strokeWidth={isActive ? 2 : 1.4}
+                  size={isActive ? 28 : 25}
+                  strokeWidth={isActive ? 1.8 : 1.3}
                   className="transition-all duration-200"
                   style={{
                     color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.35)",

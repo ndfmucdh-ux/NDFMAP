@@ -53,6 +53,10 @@ const TILES = [
       { label: "Formularios", href: "/formularios" },
       { label: "Chat Pastoral", href: "/chat-pastoral" },
       { label: "Testimonios Multimedia", href: "/testimonios-multimedia" },
+      { label: "Chat Comunitario", href: "/chat" },
+      { label: "Muro de Fe", href: "/muro-de-fe" },
+      { label: "Testimonios", href: "/testimonios" },
+      { label: "Suscripciones", href: "/suscripciones" },
     ],
   },
   { label: "Ministerios", href: "/ministerios-hub", icon: Church,
@@ -82,15 +86,7 @@ const TILES = [
       { label: "En Vivo", href: "/transmision" },
     ],
   },
-  { label: "Chat", href: "/chat", icon: MessageCircle,
-    image: "https://images.unsplash.com/photo-1516321165247-4aa89a48be28?w=800&q=60",
-    items: [
-      { label: "Chat Comunitario", href: "/chat" },
-      { label: "Muro de Fe", href: "/muro-de-fe" },
-      { label: "Testimonios", href: "/testimonios" },
-      { label: "Suscripciones", href: "/suscripciones" },
-    ],
-  },
+  /* Chat items merged into Comunidad */
 
   // ── Crecimiento Espiritual ──
   { label: "La Biblia", href: "/biblia", icon: BookOpen,
@@ -103,15 +99,7 @@ const TILES = [
       { label: "Juan", href: "/biblia?book=43&chapter=1" },
     ],
   },
-  { label: "Planes de Lectura", href: "/planes-lectura", icon: BookOpen,
-    image: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=800&q=60",
-    items: [
-      { label: "Todos los Planes", href: "/planes-lectura" },
-      { label: "7 Días de Oración", href: "/planes-lectura" },
-      { label: "Fe Inquebrantable", href: "/planes-lectura" },
-      { label: "Identidad en Cristo", href: "/planes-lectura" },
-    ],
-  },
+  /* Planes de Lectura merged into Discipulados */
   { label: "Discipulados", href: "/devocionales", icon: BookOpen,
     image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
     items: [
@@ -123,17 +111,15 @@ const TILES = [
       { label: "Discipulado", href: "/clases-discipulado" },
       { label: "Biblioteca Multimedia", href: "/biblioteca" },
       { label: "Mis Descargas", href: "/mis-descargas" },
+      { label: "7 Días de Oración", href: "/planes-lectura" },
+      { label: "Fe Inquebrantable", href: "/planes-lectura" },
+      { label: "Identidad en Cristo", href: "/planes-lectura" },
     ],
   },
-  { label: "Tareas", href: "/tareas", icon: ListChecks,
+  { label: "Tareas & Notas", href: "/tareas", icon: ListChecks,
     image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&q=60",
     items: [
       { label: "Mis Tareas", href: "/tareas" },
-    ],
-  },
-  { label: "Notas", href: "/notas", icon: StickyNote,
-    image: "https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&q=60",
-    items: [
       { label: "Notas Espirituales", href: "/notas" },
     ],
   },
@@ -297,7 +283,7 @@ export default function HomeNavigationTiles() {
   })) || null;
 
   return (
-    <section className="pt-4 pb-1 px-3 lg:px-20 max-w-[1200px] mx-auto">
+    <section className="pt-4 pb-0 px-3 lg:px-20 max-w-[1200px] mx-auto">
       
       <div className="space-y-1.5">
         {visibleTiles.map(tile => (
