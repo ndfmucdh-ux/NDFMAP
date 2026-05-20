@@ -645,8 +645,16 @@ export default function BibliaPage() {
             <div className={`rounded-2xl md:rounded-[2.5rem] p-4 md:p-14 shadow-2xl border min-h-[70vh] transition-colors relative ${isDark ? 'bg-gradient-to-br from-[#1E1920] via-[#1C1916] to-[#171411] border-ndfm-gold/15 shadow-[0_0_40px_rgba(209,171,92,0.06)]' : 'bg-white border-[#E0D6C2]/30 shadow-lg'}`}>
               
               <div className="text-center mb-6 md:mb-10">
-                <h2 className="font-serif font-black text-[28px] md:text-[56px] leading-none mb-3 md:mb-4">{book.name} {chapter}</h2>
-                <div className="w-12 md:w-16 h-1 bg-[#D1AB5C] mx-auto rounded-full" />
+                <div className="flex items-center justify-center gap-3 md:gap-4">
+                  <button disabled={chapter === 1 || loading} onClick={() => { setChapter(c => Math.max(1, c - 1)); setVerses([]); }} className={`w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center transition-all ${isDark ? 'bg-white/5 hover:bg-white/10 text-white/40' : 'bg-black/5 hover:bg-black/10 text-black/30'} disabled:opacity-20`} style={{minHeight:'unset',minWidth:'unset'}}>
+                    <ChevronRight size={18} className="rotate-180" />
+                  </button>
+                  <h2 className="font-serif font-black text-[28px] md:text-[56px] leading-none">{book.name} <span className="text-ndfm-gold">{chapter}</span></h2>
+                  <button disabled={chapter === book.chapters || loading} onClick={() => { setChapter(c => Math.min(book.chapters, c + 1)); setVerses([]); }} className={`w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center transition-all ${isDark ? 'bg-white/5 hover:bg-white/10 text-white/40' : 'bg-black/5 hover:bg-black/10 text-black/30'} disabled:opacity-20`} style={{minHeight:'unset',minWidth:'unset'}}>
+                    <ChevronRight size={18} />
+                  </button>
+                </div>
+                <div className="w-12 md:w-16 h-1 bg-[#D1AB5C] mx-auto rounded-full mt-3" />
               </div>
 
               {/* Audio Player + AI Chapter Summary + Immersive Mode */}
@@ -684,11 +692,19 @@ export default function BibliaPage() {
                       pink: 'bg-pink-900/30 border-pink-500/30 text-pink-100',
                       green: 'bg-green-900/30 border-green-500/30 text-green-100',
                       blue: 'bg-blue-900/30 border-blue-500/30 text-blue-100',
+                      purple: 'bg-purple-900/30 border-purple-500/30 text-purple-100',
+                      orange: 'bg-orange-900/30 border-orange-500/30 text-orange-100',
+                      red: 'bg-red-900/30 border-red-500/30 text-red-100',
+                      teal: 'bg-teal-900/30 border-teal-500/30 text-teal-100',
                     } : {
                       yellow: 'bg-[#FEF9E6] border-[#F5E0AD] text-[#5C4A26]',
                       pink: 'bg-pink-50 border-pink-200 text-pink-900',
                       green: 'bg-green-50 border-green-200 text-green-900',
                       blue: 'bg-blue-50 border-blue-200 text-blue-900',
+                      purple: 'bg-purple-50 border-purple-200 text-purple-900',
+                      orange: 'bg-orange-50 border-orange-200 text-orange-900',
+                      red: 'bg-red-50 border-red-200 text-red-900',
+                      teal: 'bg-teal-50 border-teal-200 text-teal-900',
                     };
                     
                     const currentStyle = isHigh ? colorStyles[hlColor] : `${verseHover} border-transparent ${textMain}`;
@@ -728,8 +744,8 @@ export default function BibliaPage() {
 
                         {/* Verse actions toolbar — only visible on explicit tap */}
                         {isMenuOpen && (
-                          <div className={`mt-3 transition-all ${isDark ? 'bg-[#211F1A] border-[#D1AB5C]/30' : 'bg-white border-[#E0D6C2]'} shadow-lg rounded-2xl px-1.5 py-1.5 border`}>
-                            <div className="grid grid-cols-5 gap-0.5">
+                          <div className={`mt-2 transition-all ${isDark ? 'bg-[#211F1A]/95 border-[#D1AB5C]/25' : 'bg-white/95 border-[#E0D6C2]'} shadow-xl rounded-xl px-1 py-1 border backdrop-blur-xl`}>
+                           <div className="grid grid-cols-5 gap-px">
                               <button onClick={() => saveHighlight(id, "yellow")} className="p-2 rounded-lg text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold" title="Resaltar">
                                 <Highlighter size={15} />
                               </button>
@@ -757,10 +773,10 @@ export default function BibliaPage() {
                               <button onClick={() => setShowCopyMenu(showCopyMenu === v.verse ? null : v.verse)} className="p-2 rounded-lg text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold" title="Compartir">
                                 <Share2 size={15} />
                               </button>
-                              <div className="flex items-center justify-center gap-0.5 p-1">
-                                <button onClick={() => saveHighlight(id, "pink")} className="w-3.5 h-3.5 rounded-full bg-pink-300 border border-pink-400" />
-                                <button onClick={() => saveHighlight(id, "green")} className="w-3.5 h-3.5 rounded-full bg-green-300 border border-green-400" />
-                                <button onClick={() => saveHighlight(id, "blue")} className="w-3.5 h-3.5 rounded-full bg-blue-300 border border-blue-400" />
+                              <div className="flex items-center justify-center gap-1 p-1">
+                                {[{c:"yellow",bg:"bg-yellow-400",b:"border-yellow-500"},{c:"pink",bg:"bg-pink-400",b:"border-pink-500"},{c:"green",bg:"bg-green-400",b:"border-green-500"},{c:"blue",bg:"bg-blue-400",b:"border-blue-500"},{c:"purple",bg:"bg-purple-400",b:"border-purple-500"},{c:"orange",bg:"bg-orange-400",b:"border-orange-500"},{c:"red",bg:"bg-red-400",b:"border-red-500"},{c:"teal",bg:"bg-teal-400",b:"border-teal-500"}].map(({c,bg,b}) => (
+                                  <button key={c} onClick={() => saveHighlight(id, c)} className={`w-2 h-2 rounded-full ${bg} border ${b} ${hlColor === c ? 'ring-1 ring-offset-1 ring-ndfm-gold ring-offset-ndfm-dark' : ''}`} style={{minHeight:'unset',minWidth:'unset'}} />
+                                ))}
                               </div>
                             </div>
                             {showCopyMenu === v.verse && (

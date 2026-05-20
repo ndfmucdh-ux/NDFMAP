@@ -59,6 +59,20 @@ export default function Home() {
   const [editMode, setEditMode] = useState(false);
   const [sectionOrder, setSectionOrder] = useState(DEFAULT_ORDER);
 
+  // Prevent swipe-back from Home — Home is root, no back navigation
+  useEffect(() => {
+    if (window.location.pathname === '/') {
+      window.history.replaceState(null, '', '/');
+      const onPop = (e) => {
+        if (window.location.pathname === '/') {
+          window.history.pushState(null, '', '/');
+        }
+      };
+      window.addEventListener('popstate', onPop);
+      return () => window.removeEventListener('popstate', onPop);
+    }
+  }, []);
+
   // First-time user redirect to Virtual Tour (user already comes from AuthContext — no extra .me() call)
   useEffect(() => {
     if (user) {
