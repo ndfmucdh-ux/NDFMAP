@@ -400,8 +400,9 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
   /* Reduce vertical gaps between Home page sections on mobile */
   .home-sections > section,
   .home-sections > div {
-    padding-top: 0.5rem !important;
+    padding-top: 0.25rem !important;
     padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
   }
   
   /* Performance: Restrict transition-all to compositor-friendly properties only
@@ -461,9 +462,10 @@ html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
     scroll-behavior: auto;
   }
 
-  /* Global bottom padding — ensures content clears the fixed tab bar on mobile */
-  .min-h-screen {
-    padding-bottom: calc(55px + env(safe-area-inset-bottom));
+  /* Global bottom padding — ensures content clears the fixed tab bar on mobile.
+     Pages that manage their own spacer div should add .no-global-pad to opt out. */
+  .min-h-screen:not(.no-global-pad) {
+    padding-bottom: calc(54px + env(safe-area-inset-bottom));
   }
 
   /* ═══ Backdrop-filter perf — limit blur radius on low-end devices ═══ */

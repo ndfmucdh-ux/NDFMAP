@@ -107,7 +107,7 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-ndfm-dark overflow-x-hidden min-h-screen" style={{ paddingBottom: 0 }}>
+    <div className="bg-ndfm-dark overflow-x-hidden min-h-screen no-global-pad">
       <Nav />
       <Hero />
       <LiveAlertBanner />
@@ -136,8 +136,8 @@ export default function Home() {
         })}
       </div>
 
-      {/* Spacer to clear fixed tab bar */}
-      <div className="lg:hidden" style={{ height: 'calc(58px + env(safe-area-inset-bottom))' }} />
+      {/* Minimal spacer to clear fixed tab bar — no extra gap */}
+      <div className="lg:hidden" style={{ height: 'calc(54px + env(safe-area-inset-bottom))' }} />
       {editMode && <HomeEditMode sections={sectionOrder} onSave={handleSaveSections} onClose={() => setEditMode(false)} />}
     </div>
   );
