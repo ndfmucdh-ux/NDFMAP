@@ -4,6 +4,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import SearchModal from "./SearchModal";
+import MobileTabSheet from "./MobileTabSheet";
 import { nativeHaptics } from "@/lib/native";
 
 const TABS = [
@@ -33,6 +34,7 @@ export default function MobileTabBar() {
   const { user } = useAuth();
   const [searchOpen, setSearchOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [sheetType, setSheetType] = useState(null);
 
   const containerRef = useRef(null);
   const tabRefs = useRef([]);
@@ -67,6 +69,9 @@ export default function MobileTabBar() {
 
   const handleTab = (tab) => {
     nativeHaptics.impact('Light');
+    // Crecer and Conectar open a bottom sheet instead of navigating
+    if (tab.label === "Crecer") { setSheetType("crecer"); return; }
+    if (tab.label === "Conectar") { setSheetType("conectar"); return; }
     if (location.pathname === tab.path) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -185,6 +190,9 @@ export default function MobileTabBar() {
 
       {/* Search */}
       {searchOpen && <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />}
+
+      {/* Tab Sheets */}
+      {sheetType && <MobileTabSheet type={sheetType} onClose={() => setSheetType(null)} />}
     </>
   );
 }
