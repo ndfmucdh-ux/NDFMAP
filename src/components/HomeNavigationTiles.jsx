@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronRight, Play, Calendar, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Users, Church, ClipboardList, MapPin, ListChecks, Radio } from "lucide-react";
+import { ChevronRight, Play, Calendar, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Users, Church, ClipboardList, MapPin, ListChecks, Radio, Sprout, Heart } from "lucide-react";
 import NavModal from "./NavModal";
+import MobileTabSheet from "./MobileTabSheet";
 import { useAuth } from "@/lib/AuthContext";
 import { nativeHaptics } from "@/lib/native";
 
@@ -103,56 +104,11 @@ const TILES = [
   },
   /* Chat items merged into Comunidad */
 
-  // ── Crecimiento Espiritual ──
-  { label: "La Biblia", href: "/biblia", icon: BookOpen,
-    image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
-    items: [
-      { label: "Biblia Interactiva", href: "/biblia" },
-      { label: "Génesis", href: "/biblia?book=1&chapter=1" },
-      { label: "Salmos", href: "/biblia?book=19&chapter=1" },
-      { label: "Proverbios", href: "/biblia?book=20&chapter=1" },
-      { label: "Juan", href: "/biblia?book=43&chapter=1" },
-    ],
-  },
-  /* Planes de Lectura merged into Discipulados */
-  { label: "Discipulados", href: "/devocionales", icon: BookOpen,
-    image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
-    items: [
-      { label: "Devocionales", href: "/devocionales" },
-      { label: "Biblia Interactiva", href: "/biblia" },
-      { label: "Planes de Lectura", href: "/planes-lectura" },
-      { label: "Rutas de Aprendizaje", href: "/rutas" },
-      { label: "Retos Espirituales", href: "/retos" },
-      { label: "Discipulado", href: "/clases-discipulado" },
-      { label: "Biblioteca Multimedia", href: "/biblioteca" },
-      { label: "Mis Descargas", href: "/mis-descargas" },
-      { label: "7 Días de Oración", href: "/planes-lectura" },
-      { label: "Fe Inquebrantable", href: "/planes-lectura" },
-      { label: "Identidad en Cristo", href: "/planes-lectura" },
-    ],
-  },
-  { label: "Tareas & Notas", href: "/tareas", icon: ListChecks,
-    image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&q=60",
-    items: [
-      { label: "Mis Tareas", href: "/tareas" },
-      { label: "Notas Espirituales", href: "/notas" },
-    ],
-  },
+  // La Biblia, Discipulados, Tareas & Notas merged into Crecer pill
 
-  // ── Eventos, Ubicación, Dar ──
-  { label: "Próximos Eventos", href: "/categorias-eventos", icon: Calendar,
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=60",
-    items: [
-      { label: "Escuelas de Ministerios", href: "/categorias-eventos?cat=escuelas_ministerios" },
-      { label: "Eventos Especiales", href: "/categorias-eventos?cat=eventos_especiales" },
-      { label: "Escuela Matrimonios", href: "/categorias-eventos?cat=escuela_matrimonios" },
-      { label: "Escuela Dimensiones", href: "/categorias-eventos?cat=escuela_dimensiones" },
-      { label: "Fellowship", href: "/categorias-eventos?cat=fellowship" },
-      { label: "Meet The Ministries", href: "/categorias-eventos?cat=meet_ministries" },
-      { label: "Calendario", href: "/calendario" },
-      { label: "Check-In QR", href: "/checkin" },
-    ],
-  },
+
+
+  // Próximos Eventos, Sembrar merged into Conectar pill
   { label: "Encuéntranos en Michigan", href: "/campus", icon: MapPin,
     image: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=800&q=60",
     items: [
@@ -160,15 +116,7 @@ const TILES = [
       { label: "Virtual Tour", href: "/virtual-tour" },
     ],
   },
-  { label: "Sembrar", href: "/donaciones", icon: DollarSign,
-    image: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800&q=60",
-    items: [
-      { label: "Diezmos, Semillas, Primicias", href: "/donaciones" },
-      { label: "Tienda UCDH", href: "/sanctuary" },
-      { label: "Tienda FCD", href: "/tienda-fcd" },
-      { label: "Mis Envíos", href: "/mis-envios" },
-    ],
-  },
+
   // ── En Vivo (bottom) ──
   { label: "En Vivo", href: "/transmision", icon: Radio,
     image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&q=60",
@@ -267,6 +215,7 @@ export default function HomeNavigationTiles() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const [modalTile, setModalTile] = useState(null);
+  const [sheetType, setSheetType] = useState(null);
   const userRole = user?.role || "user";
 
   const handleNavigate = (href) => {
@@ -300,6 +249,40 @@ export default function HomeNavigationTiles() {
   return (
     <section className="pt-4 px-3 lg:px-20 max-w-[1200px] mx-auto" style={{ paddingBottom: 0, marginBottom: 0 }}>
       
+      {/* Crecer & Conectar quick-access pills */}
+      <div className="flex gap-2 mb-2">
+        <button
+          onClick={() => setSheetType("crecer")}
+          className="flex-1 relative overflow-hidden rounded-2xl h-[68px] active:scale-[0.98]"
+          style={{ border: '1px solid rgba(209,171,92,0.30)', boxShadow: '0 4px 20px rgba(209,171,92,0.12), 0 2px 8px rgba(0,0,0,0.3)', WebkitTapHighlightColor: 'transparent', transition: 'transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)' }}
+        >
+          <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=600&q=60" alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.35) saturate(1.4)' }} loading="lazy" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
+          <div className="relative z-10 flex items-center justify-center h-full gap-2.5 px-4">
+            <Sprout size={20} className="text-ndfm-gold" />
+            <div className="text-left">
+              <span className="font-sans font-bold text-white text-[16px] block leading-tight">Crecer</span>
+              <span className="font-sans text-[10px] text-white/40">Biblia · Devocional · Clases</span>
+            </div>
+          </div>
+        </button>
+        <button
+          onClick={() => setSheetType("conectar")}
+          className="flex-1 relative overflow-hidden rounded-2xl h-[68px] active:scale-[0.98]"
+          style={{ border: '1px solid rgba(209,171,92,0.30)', boxShadow: '0 4px 20px rgba(209,171,92,0.12), 0 2px 8px rgba(0,0,0,0.3)', WebkitTapHighlightColor: 'transparent', transition: 'transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)' }}
+        >
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=60" alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.35) saturate(1.4)' }} loading="lazy" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
+          <div className="relative z-10 flex items-center justify-center h-full gap-2.5 px-4">
+            <Heart size={20} className="text-ndfm-gold" />
+            <div className="text-left">
+              <span className="font-sans font-bold text-white text-[16px] block leading-tight">Conectar</span>
+              <span className="font-sans text-[10px] text-white/40">Oración · Eventos · Dar</span>
+            </div>
+          </div>
+        </button>
+      </div>
+
       <div className="space-y-1.5">
         {visibleTiles.map(tile => (
           <TileItem
@@ -321,6 +304,9 @@ export default function HomeNavigationTiles() {
         items={modalItems}
         heroImage={modalTile?.image}
       />
+
+      {/* Bottom sheet for Crecer / Conectar */}
+      {sheetType && <MobileTabSheet type={sheetType} onClose={() => setSheetType(null)} />}
     </section>
   );
 }
