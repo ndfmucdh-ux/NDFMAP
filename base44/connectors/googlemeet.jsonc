@@ -1,0 +1,8 @@
+{
+  "type": "googlemeet",
+  "scopes": [
+    "https://www.googleapis.com/auth/calendar.events",
+    "https://www.googleapis.com/auth/userinfo.email",
+    "email"
+  ]
+}
