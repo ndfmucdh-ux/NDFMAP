@@ -74,16 +74,9 @@ export default function EditableHeader({
         <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/40 via-[#1A1714]/55 to-ndfm-dark" />
       </div>
       
-      {isAdmin && (
-        <button 
-          onClick={() => { setForm(data); setEditing(true); }}
-          className="absolute top-24 right-4 md:right-8 z-30 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full text-white font-sans text-[12px] font-bold flex items-center gap-2 transition-colors"
-        >
-          <Edit2 size={14} /> Editar Encabezado
-        </button>
-      )}
+      {/* Admin edit: double-click anywhere on the header area to open editor */}
 
-      <div className="relative z-10 max-w-[800px] mx-auto mt-2 lg:mt-8">
+      <div className="relative z-10 max-w-[800px] mx-auto mt-2 lg:mt-8" onDoubleClick={() => { if (isAdmin) { setForm(data); setEditing(true); } }}>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           {data.tag && (
             <span className="inline-flex items-center justify-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-1.5 lg:py-2 rounded-full mb-3 lg:mb-5 shadow-lg backdrop-blur">

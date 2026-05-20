@@ -124,7 +124,7 @@ export default function MobileTabBar() {
           borderTop: "0.5px solid rgba(255,255,255,0.08)",
         }}
       >
-        <div ref={containerRef} className="relative flex items-center w-full" style={{ height: 50 }}>
+        <div ref={containerRef} className="relative flex items-center w-full" style={{ height: 54 }}>
           {/* Active indicator line */}
           {indicator.ready && activeIdx >= 0 && (
             <div
@@ -156,8 +156,8 @@ export default function MobileTabBar() {
                 }}
               >
                 <Icon
-                  size={isActive ? 22 : 20}
-                  strokeWidth={isActive ? 2.2 : 1.5}
+                  size={isActive ? 26 : 23}
+                  strokeWidth={isActive ? 2 : 1.4}
                   className="transition-all duration-200"
                   style={{
                     color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.35)",
@@ -166,10 +166,11 @@ export default function MobileTabBar() {
                 <span
                   className="font-sans transition-all duration-200"
                   style={{
-                    fontSize: 10,
+                    fontSize: 9,
                     fontWeight: isActive ? 600 : 500,
                     color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.30)",
                     letterSpacing: 0.2,
+                    marginTop: 1,
                   }}
                 >
                   {tab.label}

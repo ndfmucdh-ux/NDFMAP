@@ -105,7 +105,7 @@ export default function ChatWidget() {
   };
 
   return (
-    <div className="fixed right-6 z-[90] flex flex-col items-end lg:bottom-6" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 80px)', right: 24 }}>
+    <div className="fixed right-6 z-[90] flex flex-col items-end lg:bottom-6" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 70px)', right: 16 }}>
       {isOpen && (
         <div className="w-[350px] max-w-[calc(100vw-48px)] h-[500px] max-h-[70vh] bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-2xl mb-4 flex flex-col shadow-2xl overflow-hidden animate-fade-up">
           <div className="bg-ndfm-dark p-4 border-b border-white/10 flex items-center justify-between">
