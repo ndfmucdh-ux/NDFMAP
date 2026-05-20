@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronRight, Play, Calendar, BookOpen, StickyNote, Sparkles, DollarSign, MessageCircle, Users, Church, ClipboardList, MapPin, ListChecks, Radio, Sprout, Heart } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import NavModal from "./NavModal";
 import MobileTabSheet from "./MobileTabSheet";
 import { useAuth } from "@/lib/AuthContext";
@@ -9,8 +9,8 @@ import { nativeHaptics } from "@/lib/native";
 const LEADER_ROLES = ["admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
 
 const TILES = [
-  // ── Redes Apostólicas (first) ──
-  { label: "Red Apostólica UCDH", href: "/red-ucdh", icon: Church,
+  // ── Redes Apostólicas ──
+  { label: "Red Apostólica UCDH", href: "/red-ucdh",
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png",
     items: [
       { label: "Directorio UCDH", href: "/red-ucdh" },
@@ -33,7 +33,7 @@ const TILES = [
       { label: "🔒 Multi-Campus", href: "/campus", leaderOnly: true },
     ],
   },
-  { label: "Red Apostólica FCD", href: "/red-fcd", icon: Church,
+  { label: "Red Apostólica FCD", href: "/red-fcd",
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png",
     items: [
       { label: "Hub Ap. FCD", href: "/red-fcd" },
@@ -43,8 +43,8 @@ const TILES = [
     ],
   },
 
-  // ── Próximos Pasos, Comunidad, Ministerios ──
-  { label: "Próximos Pasos", href: "/primeros-pasos-hub", icon: Sparkles,
+  // ── Próximos Pasos ──
+  { label: "Próximos Pasos", href: "/primeros-pasos-hub",
     image: "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=800&q=60",
     items: [
       { label: "Primeros Pasos Hub", href: "/primeros-pasos-hub" },
@@ -56,7 +56,19 @@ const TILES = [
       { label: "Mentoría Personal", href: "/ministerio-mentores" },
     ],
   },
-  { label: "Comunidad", href: "/comunidad", icon: Users,
+
+  // ── Crecer (opens bottom sheet) ──
+  { label: "Crecer", href: null, isSheet: "crecer",
+    image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
+  },
+
+  // ── Conectar (opens bottom sheet) ──
+  { label: "Conectar", href: null, isSheet: "conectar",
+    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
+  },
+
+  // ── Comunidad ──
+  { label: "Comunidad", href: "/comunidad",
     image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
     items: [
       { label: "Muro de Oración", href: "/oracion" },
@@ -75,7 +87,7 @@ const TILES = [
       { label: "Suscripciones", href: "/suscripciones" },
     ],
   },
-  { label: "Ministerios", href: "/ministerios-hub", icon: Church,
+  { label: "Ministerios", href: "/ministerios-hub",
     image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
     items: [
       { label: "SuperKids", href: "/superkids" },
@@ -90,8 +102,8 @@ const TILES = [
     ],
   },
 
-  // ── Media & Chat ──
-  { label: "Media", href: "/mensajes-hub", icon: Play,
+  // ── Media ──
+  { label: "Media", href: "/mensajes-hub",
     image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
     items: [
       { label: "Predicaciones Recientes", href: "/blog-predicaciones" },
@@ -102,14 +114,9 @@ const TILES = [
       { label: "En Vivo", href: "/transmision" },
     ],
   },
-  /* Chat items merged into Comunidad */
 
-  // La Biblia, Discipulados, Tareas & Notas merged into Crecer pill
-
-
-
-  // Próximos Eventos, Sembrar merged into Conectar pill
-  { label: "Encuéntranos en Michigan", href: "/campus", icon: MapPin,
+  // ── Location ──
+  { label: "Encuéntranos en Michigan", href: "/campus",
     image: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=800&q=60",
     items: [
       { label: "Mapa y Ubicaciones", href: "/campus" },
@@ -117,8 +124,8 @@ const TILES = [
     ],
   },
 
-  // ── En Vivo (bottom) ──
-  { label: "En Vivo", href: "/transmision", icon: Radio,
+  // ── En Vivo ──
+  { label: "En Vivo", href: "/transmision",
     image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&q=60",
     items: [
       { label: "Transmisión En Vivo", href: "/transmision" },
@@ -126,15 +133,14 @@ const TILES = [
     ],
   },
 
-  // ── Palabra para esta temporada ──
-  { label: "Jeremías 29:11", href: null, icon: BookOpen, isScripture: true,
+  // ── Scripture ──
+  { label: "Jeremías 29:11", href: null, isScripture: true,
     image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
     subtitle: "Palabra para esta temporada",
-    items: null,
   },
 
   // ── Leader Only ──
-  { label: "Celebración Semanal", href: "/service-planner", icon: ClipboardList, leaderOnly: true,
+  { label: "Celebración Semanal", href: "/service-planner", leaderOnly: true,
     image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
     items: [
       { label: "Lumina Command", href: "/lumina" },
@@ -146,18 +152,14 @@ const TILES = [
   },
 ];
 
-function TileItem({ tile, onOpenModal, onNavigate }) {
+function TileItem({ tile, onOpenModal, onNavigate, onOpenSheet }) {
   const hasItems = tile.items && tile.items.length > 0;
 
-  // Scripture display-only pill
   if (tile.isScripture) {
     return (
       <div
         className="w-full relative overflow-hidden rounded-2xl h-[82px] lg:h-[80px]"
-        style={{
-          border: '1px solid rgba(209,171,92,0.30)',
-          boxShadow: '0 4px 20px rgba(209,171,92,0.12), 0 2px 8px rgba(0,0,0,0.3)',
-        }}
+        style={{ border: '1px solid rgba(209,171,92,0.30)', boxShadow: '0 4px 20px rgba(209,171,92,0.12), 0 2px 8px rgba(0,0,0,0.3)' }}
       >
         <img src={tile.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.30) saturate(1.4)' }} loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
@@ -171,9 +173,15 @@ function TileItem({ tile, onOpenModal, onNavigate }) {
     );
   }
 
+  const handleClick = () => {
+    if (tile.isSheet) { onOpenSheet(tile.isSheet); return; }
+    if (hasItems) { onOpenModal(tile); return; }
+    onNavigate(tile.href);
+  };
+
   return (
     <button
-      onClick={() => hasItems ? onOpenModal(tile) : onNavigate(tile.href)}
+      onClick={handleClick}
       className="w-full relative overflow-hidden rounded-2xl h-[82px] lg:h-[80px] active:scale-[0.98]"
       style={{
         WebkitTapHighlightColor: 'transparent',
@@ -182,34 +190,15 @@ function TileItem({ tile, onOpenModal, onNavigate }) {
         boxShadow: '0 4px 20px rgba(209,171,92,0.12), 0 2px 8px rgba(0,0,0,0.3)',
       }}
     >
-      <img
-        src={tile.image}
-        alt=""
-        className="absolute inset-0 w-full h-full object-cover"
-        style={{ filter: 'brightness(0.40) saturate(1.4)' }}
-        loading="lazy"
-      />
+      <img src={tile.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.40) saturate(1.4)' }} loading="lazy" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-transparent" />
-
       <div className="relative z-10 flex items-center justify-center h-full px-5">
-        <div className="text-center">
-          <span className="font-sans font-bold text-white text-[17px] tracking-wide block">
-            {tile.label}
-          </span>
-          <span className="font-sans text-[11px] text-white/30 tracking-wide block mt-0.5">
-            {tile.items ? `${tile.items.length} secciones` : "Abrir"}
-          </span>
-        </div>
+        <span className="font-sans font-bold text-white text-[17px] tracking-wide">{tile.label}</span>
         <ChevronRight size={16} className="text-ndfm-gold/30 shrink-0 absolute right-5" />
       </div>
     </button>
   );
 }
-
-/* Half-pill pairs removed — Bible is now a full tile, Visita merged into Próximos Pasos, 
-   Devocional merged into Discípulados, Oración merged into Comunidad */
-
-/* HalfPill removed — all navigation items are now full-width tiles */
 
 export default function HomeNavigationTiles() {
   const navigate = useNavigate();
@@ -230,6 +219,11 @@ export default function HomeNavigationTiles() {
     setModalTile(tile);
   };
 
+  const handleOpenSheet = (type) => {
+    nativeHaptics.impact('Light');
+    setSheetType(type);
+  };
+
   const visibleTiles = TILES
     .filter(tile => !tile.leaderOnly || LEADER_ROLES.includes(userRole))
     .map(tile => {
@@ -239,7 +233,6 @@ export default function HomeNavigationTiles() {
       return tile;
     });
 
-  // Build modal items from tile.items — preserve image if present
   const modalItems = modalTile?.items?.map(sub => ({
     label: sub.label,
     href: sub.href,
@@ -248,55 +241,18 @@ export default function HomeNavigationTiles() {
 
   return (
     <section className="pt-4 px-3 lg:px-20 max-w-[1200px] mx-auto" style={{ paddingBottom: 0, marginBottom: 0 }}>
-      
-      {/* Crecer & Conectar quick-access pills */}
-      <div className="flex gap-2 mb-2">
-        <button
-          onClick={() => setSheetType("crecer")}
-          className="flex-1 relative overflow-hidden rounded-2xl h-[68px] active:scale-[0.98]"
-          style={{ border: '1px solid rgba(209,171,92,0.30)', boxShadow: '0 4px 20px rgba(209,171,92,0.12), 0 2px 8px rgba(0,0,0,0.3)', WebkitTapHighlightColor: 'transparent', transition: 'transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)' }}
-        >
-          <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=600&q=60" alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.35) saturate(1.4)' }} loading="lazy" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
-          <div className="relative z-10 flex items-center justify-center h-full gap-2.5 px-4">
-            <Sprout size={20} className="text-ndfm-gold" />
-            <div className="text-left">
-              <span className="font-sans font-bold text-white text-[16px] block leading-tight">Crecer</span>
-              <span className="font-sans text-[10px] text-white/40">Biblia · Devocional · Clases</span>
-            </div>
-          </div>
-        </button>
-        <button
-          onClick={() => setSheetType("conectar")}
-          className="flex-1 relative overflow-hidden rounded-2xl h-[68px] active:scale-[0.98]"
-          style={{ border: '1px solid rgba(209,171,92,0.30)', boxShadow: '0 4px 20px rgba(209,171,92,0.12), 0 2px 8px rgba(0,0,0,0.3)', WebkitTapHighlightColor: 'transparent', transition: 'transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)' }}
-        >
-          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=60" alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.35) saturate(1.4)' }} loading="lazy" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
-          <div className="relative z-10 flex items-center justify-center h-full gap-2.5 px-4">
-            <Heart size={20} className="text-ndfm-gold" />
-            <div className="text-left">
-              <span className="font-sans font-bold text-white text-[16px] block leading-tight">Conectar</span>
-              <span className="font-sans text-[10px] text-white/40">Oración · Eventos · Dar</span>
-            </div>
-          </div>
-        </button>
-      </div>
-
       <div className="space-y-1.5">
         {visibleTiles.map(tile => (
           <TileItem
-            key={tile.href}
+            key={tile.label}
             tile={tile}
             onOpenModal={handleOpenModal}
             onNavigate={handleNavigate}
+            onOpenSheet={handleOpenSheet}
           />
         ))}
-
-        {/* Half-pill pairs removed */}
       </div>
 
-      {/* Shared NavModal for all tiles */}
       <NavModal
         isOpen={!!modalTile}
         onClose={() => setModalTile(null)}
@@ -305,7 +261,6 @@ export default function HomeNavigationTiles() {
         heroImage={modalTile?.image}
       />
 
-      {/* Bottom sheet for Crecer / Conectar */}
       {sheetType && <MobileTabSheet type={sheetType} onClose={() => setSheetType(null)} />}
     </section>
   );
