@@ -24,7 +24,7 @@ import HomeSectionWrapper from "../components/HomeSectionWrapper";
 import LeaderDashboard from "../components/dashboard/LeaderDashboard";
 // SmartSearchBar moved to ClasesDiscipulado
 // CampusMapPill moved into HomeNavigationTiles as "Encuéntranos en Michigan" tile
-import { Edit3 } from "lucide-react";
+// Edit3 removed — edit mode triggered by double-tap
 import { useNavigate } from "react-router-dom";
 
 import { useState, useEffect } from "react";
@@ -107,22 +107,14 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-ndfm-dark overflow-x-hidden min-h-screen">
+    <div className="bg-ndfm-dark overflow-x-hidden min-h-screen" style={{ paddingBottom: 0 }}>
       <Nav />
       <Hero />
       <LiveAlertBanner />
 
-      {/* Edit Button */}
-      {user && (
-        <div className="flex justify-center -mb-2 mt-4">
-          <button onClick={() => setEditMode(true)}
-            className="flex items-center gap-2 px-5 py-2 rounded-full bg-white/5 border border-white/10 hover:border-ndfm-gold/40 text-white/50 hover:text-ndfm-gold font-sans text-[11px] font-bold transition-all">
-            <Edit3 size={13} /> Personalizar Inicio
-          </button>
-        </div>
-      )}
+      {/* Edit mode — triggered by double-tap on home sections area */}
 
-      <div className="home-sections">
+      <div className="home-sections" onDoubleClick={() => { if (user) setEditMode(true); }}>
         {sectionOrder.map((id, idx) => {
           const Component = SECTION_MAP[id];
           if (!Component || Component === null) return null;
@@ -144,6 +136,8 @@ export default function Home() {
         })}
       </div>
 
+      {/* Spacer to clear fixed tab bar */}
+      <div className="lg:hidden" style={{ height: 'calc(58px + env(safe-area-inset-bottom))' }} />
       {editMode && <HomeEditMode sections={sectionOrder} onSave={handleSaveSections} onClose={() => setEditMode(false)} />}
     </div>
   );

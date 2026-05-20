@@ -22,7 +22,7 @@ export default function FloatingGiveButton() {
   return (
     <div
       className="fixed z-[91] flex flex-col items-end lg:bottom-[88px] lg:right-6"
-      style={{ bottom: 'calc(env(safe-area-inset-bottom) + 140px)', right: 16 }}
+      style={{ bottom: 'calc(env(safe-area-inset-bottom) + 130px)', right: 16 }}
     >
       <button
         onClick={handleDismiss}
