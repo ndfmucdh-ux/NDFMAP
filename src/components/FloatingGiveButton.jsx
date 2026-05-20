@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { X, HandCoins } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
+import useDraggableFloat from "@/hooks/useDraggableFloat";
 
 const HIDE_ON = ["/donaciones", "/sanctuary", "/admin"];
 const DISMISS_KEY = "ndfm_give_dismissed";
@@ -9,6 +10,7 @@ export default function FloatingGiveButton() {
   const location = useLocation();
   const navigate = useNavigate();
   const [dismissed, setDismissed] = useState(() => sessionStorage.getItem(DISMISS_KEY) === "1");
+  const { ref, style, handlers, wasDragged } = useDraggableFloat("ndfm_give_pos", { right: 16, bottom: 130 });
 
   const handleDismiss = (e) => {
     e.stopPropagation();
@@ -20,10 +22,7 @@ export default function FloatingGiveButton() {
   if (hidden || dismissed) return null;
 
   return (
-    <div
-      className="fixed z-[91] flex flex-col items-end lg:bottom-[88px] lg:right-6"
-      style={{ bottom: 'calc(env(safe-area-inset-bottom) + 130px)', right: 16 }}
-    >
+    <div ref={ref} className="z-[91] flex flex-col items-end" style={style} {...handlers}>
       <button
         onClick={handleDismiss}
         className="mb-1 w-5 h-5 bg-black/60 rounded-full flex items-center justify-center text-white/30 hover:text-white transition-colors"
@@ -32,7 +31,7 @@ export default function FloatingGiveButton() {
         <X size={10} />
       </button>
       <button
-        onClick={() => { navigate("/donaciones"); window.scrollTo(0, 0); }}
+        onClick={() => { if (!wasDragged()) { navigate("/donaciones"); window.scrollTo(0, 0); } }}
         className="w-14 h-14 rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(209,171,92,0.4)] hover:scale-105 active:scale-95 transition-transform bg-gradient-to-br from-ndfm-gold to-amber-600 border border-ndfm-gold/50"
         aria-label="Sembrar"
       >

@@ -136,8 +136,8 @@ export default function Home() {
         })}
       </div>
 
-      {/* Minimal spacer to clear fixed tab bar — no extra gap */}
-      <div className="lg:hidden" style={{ height: 'calc(54px + env(safe-area-inset-bottom))' }} />
+      {/* Minimal spacer — just clears tab bar */}
+      <div className="lg:hidden h-[6px]" />
       {editMode && <HomeEditMode sections={sectionOrder} onSave={handleSaveSections} onClose={() => setEditMode(false)} />}
     </div>
   );

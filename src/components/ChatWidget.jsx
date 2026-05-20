@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { MessageCircle, X, Send, Loader2, Mic } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import ReactMarkdown from 'react-markdown';
+import useDraggableFloat from '@/hooks/useDraggableFloat';
 
 const STORAGE_KEY = 'ndfm_chat_conv_id';
 
@@ -104,8 +105,10 @@ export default function ChatWidget() {
     initChat();
   };
 
+  const { ref: dragRef, style: dragStyle, handlers: dragHandlers, wasDragged } = useDraggableFloat("ndfm_chat_pos", { right: 16, bottom: 70 });
+
   return (
-    <div className="fixed right-6 z-[90] flex flex-col items-end lg:bottom-6" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 62px)', right: 16 }}>
+    <div ref={dragRef} className="z-[90] flex flex-col items-end" style={dragStyle} {...dragHandlers}>
       {isOpen && (
         <div className="w-[350px] max-w-[calc(100vw-48px)] h-[500px] max-h-[70vh] bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-2xl mb-4 flex flex-col shadow-2xl overflow-hidden animate-fade-up">
           <div className="bg-ndfm-dark p-4 border-b border-white/10 flex items-center justify-between">
@@ -184,7 +187,7 @@ export default function ChatWidget() {
       )}
       
       <button 
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => { if (!wasDragged()) setIsOpen(!isOpen); }}
         className={`w-14 h-14 rounded-full overflow-hidden flex items-center justify-center shadow-[0_4px_20px_rgba(209,171,92,0.4)] transition-transform hover:scale-105 ${isOpen ? 'bg-ndfm-dark text-white border border-white/10' : 'bg-black border border-ndfm-gold/30'}`}
       >
         {isOpen ? <X size={24} /> : <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/e6dc854fc_IMG_1323.JPG" alt="Ap Dan" className="w-full h-full object-cover" />}
