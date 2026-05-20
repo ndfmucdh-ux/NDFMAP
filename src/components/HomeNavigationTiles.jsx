@@ -242,17 +242,16 @@ function TileItem({ tile, onOpenModal, onNavigate }) {
       />
       <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-transparent" />
 
-      <div className="relative z-10 flex items-center h-full px-5 gap-4">
-        <div className="flex-1 min-w-0">
-          <span className="font-sans font-bold text-white text-[17px] tracking-wide block truncate">
+      <div className="relative z-10 flex items-center justify-center h-full px-5">
+        <div className="text-center">
+          <span className="font-sans font-bold text-white text-[17px] tracking-wide block">
             {tile.label}
           </span>
           <span className="font-sans text-[11px] text-white/30 tracking-wide block mt-0.5">
             {tile.items ? `${tile.items.length} secciones` : "Abrir"}
           </span>
         </div>
-
-        <ChevronRight size={16} className="text-ndfm-gold/30 shrink-0" />
+        <ChevronRight size={16} className="text-ndfm-gold/30 shrink-0 absolute right-5" />
       </div>
     </button>
   );
