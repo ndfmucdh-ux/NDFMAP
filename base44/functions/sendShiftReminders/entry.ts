@@ -29,6 +29,24 @@ Deno.serve(async (req) => {
         read: false,
         user_email: turno.voluntario_email
       });
+
+      // Also send email reminder
+      try {
+        await base44.asServiceRole.integrations.Core.SendEmail({
+          to: turno.voluntario_email,
+          subject: `⛪ Recordatorio: Turno de servicio mañana — ${turno.area}`,
+          body: `<div style="font-family:Georgia,serif;max-width:600px;margin:auto;padding:24px;background:#171411;color:#fff;border-radius:16px;border:1px solid rgba(209,171,92,0.3)">
+            <h1 style="color:#D1AB5C;font-size:22px;margin-bottom:8px">Recordatorio de Servicio</h1>
+            <p style="color:rgba(255,255,255,0.7);font-size:15px;line-height:1.8">
+              ¡Hola! Te recordamos que <strong>mañana ${turno.date}</strong> a las <strong>${turno.time}</strong> tienes tu turno de servicio en el área de <strong>${turno.area}</strong>.
+            </p>
+            <p style="color:rgba(255,255,255,0.5);font-size:13px;margin-top:16px">¡Gracias por tu corazón dispuesto! — Nación de Fe Michigan</p>
+          </div>`
+        });
+      } catch (emailErr) {
+        console.error('Email send failed for', turno.voluntario_email, emailErr.message);
+      }
+
       notificacionesEnviadas++;
     }
 

@@ -132,9 +132,9 @@ export default function Galeria() {
         )}
       </PageHero>
 
-      {/* Stats bar */}
+      {/* Stats bar + Album Filter */}
       <div className="max-w-[1400px] mx-auto px-4 lg:px-10 pt-6">
-        <div className="flex flex-wrap gap-3 mb-6">
+        <div className="flex flex-wrap items-center gap-3 mb-6">
           <div className="flex items-center gap-2.5 bg-white/[0.04] border border-white/[0.06] rounded-xl px-4 py-2.5">
             <ImageIcon size={14} className="text-ndfm-gold" />
             <span className="font-sans text-[12px] text-white/60"><strong className="text-white">{photos.length}</strong> archivos</span>
@@ -143,6 +143,18 @@ export default function Galeria() {
             <Layers size={14} className="text-ndfm-gold" />
             <span className="font-sans text-[12px] text-white/60"><strong className="text-white">{albumNames.length}</strong> álbumes</span>
           </div>
+          {view === 'albums' && albumNames.length > 6 && (
+            <div className="flex-1 overflow-x-auto">
+              <div className="flex gap-1.5">
+                {albumNames.map(name => (
+                  <button key={name} onClick={() => { setActiveAlbum(name); setView('photos'); }}
+                    className="whitespace-nowrap px-3 py-1.5 rounded-full font-sans text-[11px] font-bold bg-white/5 border border-white/8 text-white/50 hover:text-ndfm-gold hover:border-ndfm-gold/30 transition-all shrink-0">
+                    {name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
 

@@ -44,6 +44,7 @@ import PrayerJournal from "../components/bible/PrayerJournal";
 import BibleKeys from "../components/bible/BibleKeys";
 import BibleVersionModal from "../components/bible/BibleVersionModal";
 import DailyBibleQuiz from "../components/gamification/DailyBibleQuiz";
+import BibleScrollingVerseIndicator from "../components/bible/BibleScrollingVerseIndicator";
 
 import { READING_VERSIONS as VERSIONS } from "@/lib/bibleVersions";
 
@@ -667,6 +668,9 @@ export default function BibliaPage() {
                   <BibleChapterSummary bookName={book.name} chapter={chapter} verses={verses} isDark={isDark} />
                 </div>
               )}
+
+              {/* Real-time scrolling verse indicator */}
+              {!loading && verses.length > 0 && <BibleScrollingVerseIndicator verses={verses} verseRefs={verseRefs} isDark={isDark} />}
 
               {loading ? (
                 <div className="flex flex-col items-center justify-center py-20 text-[#A6801C]">

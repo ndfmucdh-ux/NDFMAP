@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
-import { Home, Tv, Users, User, Bell, Search, BookOpen } from "lucide-react";
+import { Home, Tv, Users, User, Bell, Search, BookOpen, Sprout, Heart } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
@@ -8,16 +8,16 @@ import { nativeHaptics } from "@/lib/native";
 
 const TABS = [
   { label: "Inicio",    path: "/",              icon: Home },
-  { label: "Biblia",    path: "/biblia",         icon: BookOpen },
+  { label: "Crecer",    path: "/devocionales",   icon: Sprout },
   { label: "Media",     path: "/mensajes-hub",   icon: Tv },
-  { label: "Comunidad", path: "/comunidad",      icon: Users },
+  { label: "Conectar",  path: "/comunidad",      icon: Heart },
   { label: "Perfil",    path: "/perfil",         icon: User },
 ];
 
 function getActiveTabIdx(pathname) {
   if (pathname === "/") return 0;
-  const bible = ["/biblia","/planes-lectura","/devocionales"];
-  if (bible.some(r => pathname.startsWith(r))) return 1;
+  const growth = ["/biblia","/planes-lectura","/devocionales","/clases-discipulado","/rutas","/retos","/mentoria","/universidad","/notas","/biblioteca","/mis-descargas"];
+  if (growth.some(r => pathname.startsWith(r))) return 1;
   const media = ["/blog-predicaciones","/series-predicaciones","/predicadores","/audio-sermones","/galeria","/transmision","/red-fcd","/directorio-fcd","/sermones-fcd","/tienda-fcd","/red-ucdh","/sermones-ucdh","/multi-site-ucdh","/multi-site-fcd","/sermon","/mensajes-hub"];
   if (media.some(r => pathname.startsWith(r))) return 2;
   const community = ["/noticias","/chat","/testimonios","/muro-de-fe","/directorio","/oracion","/circulos-oracion","/ministerios-hub","/voluntarios","/casas-de-vida","/donaciones","/sanctuary","/comunidad","/canal-oracion","/peticiones","/calendario","/categorias-eventos","/gather","/checkin","/checkin-event","/registro-eventos"];

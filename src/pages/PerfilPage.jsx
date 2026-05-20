@@ -42,6 +42,7 @@ import MembershipHistory from "../components/profile/MembershipHistory";
 import ExploreModal from "../components/profile/ExploreModal";
 import SpiritualJourney from "../components/profile/SpiritualJourney";
 import AiInsightsPanel from "../components/insights/AiInsightsPanel";
+import VolunteerShiftsCard from "../components/profile/VolunteerShiftsCard";
 import { motion } from "framer-motion";
 
 export default function PerfilPage() {
@@ -325,6 +326,9 @@ export default function PerfilPage() {
 
               {/* Streak Flame — visual streak tracker */}
               <StreakFlameWidget streak={user?.streak || 0} />
+
+              {/* Volunteer Shifts */}
+              <VolunteerShiftsCard />
 
               {/* Family */}
               <div className="bg-gradient-to-br from-[#1E1920] to-[#1C1916] border border-fuchsia-500/15 rounded-[2rem] p-5 shadow-[0_0_25px_rgba(217,70,239,0.06)]">
