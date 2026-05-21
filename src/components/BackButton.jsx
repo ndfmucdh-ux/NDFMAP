@@ -17,12 +17,11 @@ export default function BackButton({ fallback = "/" }) {
     e.preventDefault();
     nativeHaptics.impact('Light');
 
-    // sessionStorage counter is incremented on every forward navigation by ScrollToTop
-    const navDepth = parseInt(sessionStorage.getItem("__nav_depth") || "0", 10);
-    if (navDepth > 1) {
+    // Use browser history directly — same mechanism as iOS swipe-back.
+    if (window.history.length > 1) {
       navigate(-1);
     } else {
-      navigate(fallback, { replace: true });
+      navigate(fallback);
     }
   };
 

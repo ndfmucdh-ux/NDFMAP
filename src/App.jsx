@@ -135,34 +135,17 @@ function PageLoader() {
   );
 }
 
-/* Scroll to top on every route change + track navigation depth for iOS back-swipe */
+/* Scroll to top on every route change. iOS swipe-back uses native browser history,
+   so we do NOT track our own depth counter (it was corrupting back navigation). */
 function ScrollToTop() {
   const { pathname } = useLocation();
-  const prevPath = useRef(pathname);
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
     window.scrollTo(0, 0);
-
-    // Track in-app navigation depth so BackButton knows whether history.back() is safe
-    if (pathname !== prevPath.current) {
-      const depth = parseInt(sessionStorage.getItem("__nav_depth") || "0", 10);
-      sessionStorage.setItem("__nav_depth", String(depth + 1));
-      prevPath.current = pathname;
-    }
   }, [pathname]);
-
-  // Detect browser-initiated back/forward (popstate) — decrement depth
-  useEffect(() => {
-    const onPop = () => {
-      const depth = parseInt(sessionStorage.getItem("__nav_depth") || "0", 10);
-      sessionStorage.setItem("__nav_depth", String(Math.max(0, depth - 1)));
-    };
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
-  }, []);
 
   return null;
 }
