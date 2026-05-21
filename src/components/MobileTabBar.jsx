@@ -74,8 +74,10 @@ export default function MobileTabBar() {
     // Save current scroll before navigating
     if (activeIdx >= 0) scrollPositions.current[activeIdx] = window.scrollY;
     const targetIdx = TABS.indexOf(tab);
-    // Push a new history entry so iOS swipe-back works between tabs
-    navigate(tab.path);
+    // Replace history when switching tabs — prevents swipe-back from walking through
+    // every tab the user visited (which caused landing on /red-ucdh, etc).
+    // Sub-page navigation still pushes history normally.
+    navigate(tab.path, { replace: true });
     // Restore scroll for target tab (next frame so DOM has rendered)
     const saved = scrollPositions.current[targetIdx];
     if (saved > 0) {
