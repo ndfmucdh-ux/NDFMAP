@@ -67,14 +67,15 @@ export default function MobileTabBar() {
     nativeHaptics.impact('Light');
     const isActiveTab = TABS.indexOf(tab) === activeIdx;
     if (isActiveTab) {
-      navigate(tab.path, { replace: true });
-      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      // Re-tapping active tab: scroll to top, do not push history
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     // Save current scroll before navigating
     if (activeIdx >= 0) scrollPositions.current[activeIdx] = window.scrollY;
     const targetIdx = TABS.indexOf(tab);
-    navigate(tab.path, { replace: true });
+    // Push a new history entry so iOS swipe-back works between tabs
+    navigate(tab.path);
     // Restore scroll for target tab (next frame so DOM has rendered)
     const saved = scrollPositions.current[targetIdx];
     if (saved > 0) {

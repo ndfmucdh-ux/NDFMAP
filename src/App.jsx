@@ -17,6 +17,7 @@ import FirstTimeSplash from './components/effects/FirstTimeSplash';
 import Breadcrumbs from './components/Breadcrumbs';
 import InstallPrompt from './components/InstallPrompt';
 import MobileTabBar from './components/MobileTabBar';
+import MobileBackChevron from './components/MobileBackChevron';
 
 // ═══ Lazy-loaded pages — only downloaded when the route is visited ═══
 const Home = lazy(() => import('./pages/Home'));
@@ -326,6 +327,7 @@ const AuthenticatedApp = () => {
         <PersistentAudioBar />
         <FloatingGiveButton />
         <InstallPrompt />
+        <MobileBackChevron />
         <MobileTabBar />
       </div>
       </AudioPlayerProvider>
