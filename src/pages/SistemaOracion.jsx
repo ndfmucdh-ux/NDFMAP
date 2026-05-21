@@ -7,6 +7,8 @@ import { useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 import PullToRefresh from "../components/PullToRefresh";
 import RealTimePrayerWidget from "@/components/oracion/RealTimePrayerWidget";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
@@ -17,7 +19,7 @@ const CATEGORIAS = ["Sanidad", "Familia", "Trabajo", "Fe", "Finanzas", "Otros"];
 
 export default function SistemaOracion() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const [peticiones, setPeticiones] = useState([]);
   const [form, setForm] = useState({ nombre: "", categoria: "Sanidad", texto: "", anonimo: false, privacy: "publica" });
   const [sending, setSending] = useState(false);
@@ -84,7 +86,7 @@ export default function SistemaOracion() {
         }
       });
       setAiReflection({ ...result, peticionId: p.id, peticionUser: p.created_by, peticionTexto: p.texto });
-    } catch { alert("Error generando reflexión. Intenta de nuevo."); }
+    } catch { toast.error("Error generando reflexión. Intenta de nuevo."); }
     setAiGeneratingId(null);
   };
 
@@ -96,13 +98,13 @@ export default function SistemaOracion() {
         message: `📖 ${aiReflection.versiculo}\n\n${aiReflection.reflexion}\n\n🙏 ${aiReflection.oracion}`,
         type: "sistema", date: new Date().toISOString(), read: false, user_email: aiReflection.peticionUser
       });
-      alert("Reflexión bíblica enviada exitosamente al usuario.");
+      toast.success("Reflexión bíblica enviada exitosamente.");
       setAiReflection(null);
-    } catch { alert("Error enviando la reflexión."); }
+    } catch { toast.error("Error enviando la reflexión."); }
   };
 
   const handleNotifyPastoral = async (p) => {
-    if (!p.created_by) return alert("Esta petición fue creada sin cuenta registrada.");
+    if (!p.created_by) { toast.error("Esta petición fue creada sin cuenta registrada."); return; }
     setNotifyingId(p.id);
     try {
       await base44.entities.Notificacion.create({
@@ -110,8 +112,8 @@ export default function SistemaOracion() {
         message: `El equipo pastoral de NDFM está intercediendo por tu petición: "${p.texto.substring(0, 50)}..."`,
         type: "sistema", date: new Date().toISOString(), read: false, user_email: p.created_by
       });
-      alert("Notificación de oración enviada exitosamente al usuario.");
-    } catch { alert("Error enviando la notificación."); }
+      toast.success("Notificación de oración enviada.");
+    } catch { toast.error("Error enviando la notificación."); }
     setNotifyingId(null);
   };
 

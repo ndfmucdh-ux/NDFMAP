@@ -6,6 +6,7 @@ import { Newspaper, ChevronRight, Edit, Trash2, Plus, X, Globe, Zap, Image as Im
 import AiImageGenerator from "../components/AiImageGenerator";
 import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import PullToRefresh from "../components/PullToRefresh";
 import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
@@ -14,7 +15,7 @@ import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function Noticias() {
   const { user } = useAuth();
-  const isAdmin = ['admin', 'super_admin', 'master_admin'].includes(user?.role);
+  const isAdmin = isAdminRole(user);
   const [noticias, setNoticias] = useState([]);
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({ title: "", category: "General", excerpt: "", content: "", date: "", image_url: "" });

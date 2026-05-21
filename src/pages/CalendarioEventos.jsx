@@ -4,6 +4,7 @@ import { Plus, Calendar, Search, Sparkles, Star, Clock, MapPin, Edit, Trash2 } f
 import { base44 } from "@/api/base44Client";
 import { format, parseISO, addMonths, compareAsc } from "date-fns";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import AiEventCreator from "../components/admin/AiEventCreator";
 import GoogleCalendarFeed from "../components/calendar/GoogleCalendarFeed";
 import EventCheckinQR from "../components/calendar/EventCheckinQR";
@@ -30,7 +31,7 @@ const EMPTY_FORM = { title: "", description: "", date: "", time: "", location: "
 
 export default function CalendarioEventos() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const [view, setView] = useState("tiles");
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [entityEvents, setEntityEvents] = useState([]);
@@ -81,7 +82,7 @@ export default function CalendarioEventos() {
   }, [allEvents]);
 
   useEffect(() => {
-    base44.entities.Evento.list("-date", 2500).then(setEntityEvents).catch(() => {});
+    base44.entities.Evento.list("-date", 200).then(setEntityEvents).catch(() => {});
     base44.functions.invoke("fetchBreezeCalendar", {}).then(res => {
       if (res.data?.events) {
         setBreezeEvents(res.data.events.map((e, i) => ({ ...e, id: `breeze_${i}`, image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80" })));

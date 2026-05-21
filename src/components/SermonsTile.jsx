@@ -11,13 +11,7 @@ export default function SermonsTile() {
 
   useEffect(() => {
     base44.entities.Sermon.list("-date", 4).then(data => {
-      if (data.length > 0) setSermons(data.slice(0, 4));
-      else setSermons([
-        { id: "s1", title: "Diseño y Propósito del Padre", speaker: "Pastor Principal", series: "Identidad en el Reino", date: "30 Mar", duration: "52 min", thumbnail: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&q=80" },
-        { id: "s2", title: "El Hijo que Gobierna", speaker: "Pastor Principal", series: "Gobierno del Reino", date: "23 Mar", duration: "48 min", thumbnail: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" },
-        { id: "s3", title: "Paternidad Espiritual", speaker: "Pastor Principal", series: "Paternidad", date: "16 Mar", duration: "55 min", thumbnail: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80" },
-        { id: "s4", title: "La Fe que Vence", speaker: "Pastor Principal", series: "Fe", date: "9 Mar", duration: "45 min", thumbnail: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=400&q=80" },
-      ]);
+      setSermons(data.slice(0, 4));
     }).catch(() => {});
   }, []);
 

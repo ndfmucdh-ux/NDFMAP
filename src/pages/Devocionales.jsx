@@ -5,6 +5,8 @@ import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { BookOpen, Plus, X, Wand2, Bell, Search, Edit2, Save } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import EditableHeader from "../components/EditableHeader";
@@ -19,7 +21,7 @@ import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function Devocionales() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const [devocionales, setDevocionales] = useState([]);
   const [expandedId, setExpandedId] = useState(null);
   
@@ -65,7 +67,7 @@ export default function Devocionales() {
 
   const handleSubscribe = async () => {
     if (!user) {
-      alert("Debes iniciar sesión para suscribirte.");
+      toast.error("Debes iniciar sesión para suscribirte.");
       base44.auth.redirectToLogin(window.location.href);
       return;
     }
@@ -90,10 +92,10 @@ export default function Devocionales() {
         });
       }
       
-      alert(!suscrito ? "¡Te has suscrito exitosamente! Recibirás los nuevos devocionales." : "Suscripción cancelada.");
+      toast.success(!suscrito ? "¡Te has suscrito exitosamente!" : "Suscripción cancelada.");
     } catch (e) {
       console.error(e);
-      alert("Error al procesar la suscripción.");
+      toast.error("Error al procesar la suscripción.");
     }
     setSuscribing(false);
   };
@@ -186,11 +188,11 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
     }
     
     if (successCount > 0) {
-      alert(`Se procesaron y publicaron ${successCount} devocionales con éxito.`);
+      toast.success(`Se procesaron y publicaron ${successCount} devocionales con éxito.`);
       loadData();
       setShowForm(false);
     } else {
-      alert("Hubo un error procesando los archivos.");
+      toast.error("Hubo un error procesando los archivos.");
     }
     setExtracting(false);
     if (e.target) e.target.value = '';

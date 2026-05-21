@@ -6,10 +6,11 @@ import GalleryLightbox from "../components/gallery/GalleryLightbox";
 import { X, Upload, Wand2, Layers, CheckSquare, MoveRight, ArrowLeft, Trash2, Play, Image as ImageIcon, Filter } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 
 export default function Galeria() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin' || user?.role === 'master_admin';
+  const isAdmin = isAdminRole(user);
   const [lightboxItem, setLightboxItem] = useState(null);
   const [photos, setPhotos] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -28,7 +29,7 @@ export default function Galeria() {
   const [generating, setGenerating] = useState(false);
 
   const loadData = async () => {
-    const res = await base44.entities.GaleriaMedia.list('-created_date', 500);
+    const res = await base44.entities.GaleriaMedia.list('-created_date', 200);
     setPhotos(res);
     setLoading(false);
   };

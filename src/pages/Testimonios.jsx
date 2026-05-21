@@ -3,6 +3,7 @@ import { Send, Star, Video, Check, Trash2, Sparkles, Quote, Filter } from "lucid
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import PageHero from "../components/shared/PageHero";
@@ -13,7 +14,7 @@ import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function Testimonios() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const [form, setForm] = useState({ nombre: "", categoria: "General", texto: "" });
   const [testimonios, setTestimonios] = useState([]);
   const [sent, setSent] = useState(false);

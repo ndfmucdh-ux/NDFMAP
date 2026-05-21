@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Heart, FileText, Download, DollarSign, Calendar, Lock, ArrowRight, ShieldCheck, CreditCard, HandHeart, Target, Sparkles } from "lucide-react";
 import DonacionesAnalytics from "../components/admin/DonacionesAnalytics";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
 import { motion } from "framer-motion";
+import { toast } from "sonner";
 import PageHero from "../components/shared/PageHero";
 import AnimatedSection from "../components/shared/AnimatedSection";
 import GlassCard from "../components/shared/GlassCard";
@@ -41,23 +42,24 @@ export default function Donaciones() {
       a.href = url; a.download = `comprobante_siembra_${donacionId}.pdf`;
       document.body.appendChild(a); a.click();
       window.URL.revokeObjectURL(url); document.body.removeChild(a);
-    } catch(e) { alert("Error descargando el comprobante."); }
+    } catch(e) { toast.error("Error descargando el comprobante."); }
     setDownloadingId(null);
   };
 
-  const handleSimulateDonation = async (proyecto) => {
-    if (!user) return alert("Inicia sesión para sembrar");
-    const amt = prompt("Ingresa el monto a sembrar (Simulación de pasarela de pago):");
-    if (!amt || isNaN(amt)) return;
-    const amountNum = parseFloat(amt);
+  const [simAmount, setSimAmount] = useState("");
+  const [simProject, setSimProject] = useState(null);
+
+  const handleSimulateDonation = async () => {
+    const amountNum = parseFloat(simAmount);
+    if (!amountNum || isNaN(amountNum)) return;
     const newDonation = await base44.entities.Donacion.create({
       user_name: user.full_name || "Usuario", user_email: user.email, amount: amountNum,
-      date: new Date().toISOString(), project_id: proyecto?.id || null, project_name: proyecto?.name || null, status: "completada"
+      date: new Date().toISOString(), project_id: simProject?.id || null, project_name: simProject?.name || null, status: "completada"
     });
-    if (proyecto) await base44.entities.ProyectoFinanciero.update(proyecto.id, { raised_amount: (proyecto.raised_amount || 0) + amountNum });
+    if (simProject) await base44.entities.ProyectoFinanciero.update(simProject.id, { raised_amount: (simProject.raised_amount || 0) + amountNum });
     setDonaciones([newDonation, ...donaciones]);
-    alert("¡Siembra procesada con éxito! Gracias por tu generosidad.");
-    window.location.reload();
+    setSimAmount(""); setSimProject(null);
+    toast.success("¡Siembra procesada con éxito! Gracias por tu generosidad.");
   };
 
   const totalDonado = donaciones.reduce((acc, curr) => acc + curr.amount, 0);
@@ -92,7 +94,7 @@ export default function Donaciones() {
                   </h2>
                   <p className="font-sans text-[13px] text-white/50 mb-6">Gracias a tus aportes regulares, estamos sosteniendo ministerios, orfanatos y misiones alrededor del mundo.</p>
                   {donaciones.length > 0 && (
-                    <button onClick={() => alert("Generando reporte anual...")} className="bg-white/5 hover:bg-white/10 border border-white/10 text-white font-sans font-bold text-[13px] px-6 py-3 rounded-full flex items-center gap-2 transition-all hover:border-ndfm-gold/20">
+                  <button onClick={() => toast.info("Función de reporte anual próximamente.")} className="bg-white/5 hover:bg-white/10 border border-white/10 text-white font-sans font-bold text-[13px] px-6 py-3 rounded-full flex items-center gap-2 transition-all hover:border-ndfm-gold/20">
                       <Download size={16} className="text-ndfm-gold" /> Reporte Anual de Impuestos
                     </button>
                   )}
@@ -187,7 +189,7 @@ export default function Donaciones() {
                               <motion.div initial={{ width: 0 }} whileInView={{ width: `${percent}%` }} viewport={{ once: true }} transition={{ duration: 1.2, ease: "easeOut" }}
                                 className="absolute top-0 left-0 bottom-0 bg-gradient-to-r from-ndfm-gold/60 to-ndfm-gold rounded-full" />
                             </div>
-                            <button onClick={() => handleSimulateDonation(p)} className="text-[11px] font-sans font-bold bg-ndfm-gold/10 text-ndfm-gold hover:bg-ndfm-gold hover:text-ndfm-dark px-5 py-2.5 rounded-full transition-all border border-ndfm-gold/20 flex items-center gap-1 hover:scale-[1.03] active:scale-[0.97]">
+                            <button onClick={() => { if (!user) { toast.error("Inicia sesión para sembrar"); return; } setSimProject(p); }} className="text-[11px] font-sans font-bold bg-ndfm-gold/10 text-ndfm-gold hover:bg-ndfm-gold hover:text-ndfm-dark px-5 py-2.5 rounded-full transition-all border border-ndfm-gold/20 flex items-center gap-1 hover:scale-[1.03] active:scale-[0.97]">
                               Sembrar <ArrowRight size={12} />
                             </button>
                           </div>
@@ -247,6 +249,21 @@ export default function Donaciones() {
             </AnimatedSection>
           </div>
         </div>
+
+        {/* Simulate Donation Modal */}
+        {simProject && (
+          <div className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setSimProject(null)}>
+            <div className="bg-ndfm-surface border border-ndfm-gold/30 rounded-3xl p-6 max-w-[400px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>
+              <h3 className="font-serif font-bold text-white text-[20px] mb-2">Sembrar en {simProject.name}</h3>
+              <p className="font-sans text-[12px] text-white/40 mb-6">Simulación de pasarela de pago</p>
+              <input type="number" value={simAmount} onChange={e => setSimAmount(e.target.value)} placeholder="Monto a sembrar (USD)" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[14px] focus:border-ndfm-gold outline-none mb-4" />
+              <div className="flex gap-3">
+                <button onClick={() => setSimProject(null)} className="flex-1 py-3 rounded-xl bg-white/5 text-white/60 font-sans font-bold text-[13px] border border-white/10">Cancelar</button>
+                <button onClick={handleSimulateDonation} disabled={!simAmount || isNaN(simAmount)} className="flex-1 py-3 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold disabled:opacity-40">Sembrar</button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Closing verse */}
         <AnimatedSection delay={0.2} className="mt-20 text-center max-w-[600px] mx-auto border-t border-white/8 pt-16">

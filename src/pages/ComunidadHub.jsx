@@ -11,6 +11,7 @@ import AiImageGenerator from "../components/AiImageGenerator";
 import RealTimePrayerWidget from "@/components/oracion/RealTimePrayerWidget";
 import { motion } from "framer-motion";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import { base44 } from "@/api/base44Client";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
@@ -27,7 +28,7 @@ const ICON_MAP = { MessageCircle, Home, Heart, Star, Video, Users };
 
 export default function ComunidadHub() {
   const { user } = useAuth();
-  const isAdmin = user?.role === "admin";
+  const isAdmin = isAdminRole(user);
   const [sections, setSections] = useState(DEFAULT_SECTIONS);
   const [editIdx, setEditIdx] = useState(null);
   const [form, setForm] = useState({});

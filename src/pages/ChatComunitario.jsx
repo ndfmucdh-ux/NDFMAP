@@ -3,6 +3,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import { base44 } from "@/api/base44Client";
 import { Send, MessageCircle, Smile, User, Trash2, Paperclip, Search, Pin, ArrowDown, X } from "lucide-react";
 import { format } from "date-fns";
@@ -32,7 +33,7 @@ const ONLINE_USERS = [
 
 export default function ChatComunitario() {
   const { user } = useAuth();
-  const isAdmin = user?.role === "admin";
+  const isAdmin = isAdminRole(user);
   const [activeChannel, setActiveChannel] = useState(null);
   const [messages, setMessages] = useState([]);
   const [inputText, setInputText] = useState("");

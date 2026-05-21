@@ -11,6 +11,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import EditableHeader from "../components/EditableHeader";
 import InsightTriggerButton from "../components/insights/InsightTriggerButton";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
@@ -140,10 +141,10 @@ export default function BlogPredicaciones() {
         <div className="relative z-10 max-w-[680px] mx-auto mt-6">
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <button onClick={() => {
-                if (!user) { alert("Inicia sesión para recibir notificaciones."); return; }
+                if (!user) { toast.error("Inicia sesión para recibir notificaciones."); return; }
                 if ('Notification' in window) {
                   Notification.requestPermission().then(p => {
-                    if (p === 'granted') { base44.auth.updateMe({ push_enabled: true }); alert("Notificaciones Push activadas para nuevos mensajes."); }
+                    if (p === 'granted') { base44.auth.updateMe({ push_enabled: true }); toast.success("Notificaciones Push activadas."); }
                   });
                 }
               }} className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-sans font-bold text-[13px] px-6 py-2.5 rounded-full transition-all w-full sm:w-auto">
@@ -390,7 +391,7 @@ export default function BlogPredicaciones() {
               <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData.url)}`} alt="QR" className="w-[180px] h-[180px] object-contain" />
             </div>
             <div className="flex flex-col gap-3">
-              <button onClick={() => { navigator.clipboard.writeText(qrData.url); alert("Enlace copiado al portapapeles"); }} className="w-full bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/30 hover:bg-ndfm-gold hover:text-ndfm-dark font-sans font-bold text-[13px] py-2.5 rounded-full transition-all">
+              <button onClick={() => { navigator.clipboard.writeText(qrData.url); toast.success("Enlace copiado"); }} className="w-full bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/30 hover:bg-ndfm-gold hover:text-ndfm-dark font-sans font-bold text-[13px] py-2.5 rounded-full transition-all">
                 Copiar Enlace
               </button>
               <button onClick={() => setQrData(null)} className="w-full text-white/40 hover:text-white font-sans text-[12px] py-2 transition-colors">

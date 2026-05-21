@@ -7,11 +7,12 @@ import MobileHeader from "../components/MobileHeader";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import MinistryTile from "../components/ministry/MinistryTile";
 
 export default function MinisteriosHub() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const [ministerios, setMinisterios] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
