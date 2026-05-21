@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { toast } from "sonner";
 import Footer from "../components/Footer";
 import PageHero from "../components/shared/PageHero";
 import AnimatedSection from "../components/shared/AnimatedSection";
@@ -83,7 +84,7 @@ export default function SharedData() {
       a.click();
       URL.revokeObjectURL(url);
     } catch (e) {
-      alert("Error exportando: " + (e.message || "Intenta de nuevo"));
+      toast.error("Error exportando: " + (e.message || "Intenta de nuevo"));
     }
     setExporting(null);
   };

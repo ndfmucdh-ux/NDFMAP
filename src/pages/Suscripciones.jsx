@@ -3,6 +3,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
+import { toast } from "sonner";
 import { DollarSign, CheckCircle, Shield, Star, Zap, Info } from "lucide-react";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
@@ -62,7 +63,7 @@ export default function Suscripciones() {
       setSuccess(true);
       setSelectedPlan(null);
     } catch(e) {
-      alert("Error al enviar la solicitud.");
+      toast.error("Error al enviar la solicitud.");
     }
     setSubmitting(false);
   };
@@ -147,10 +148,10 @@ export default function Suscripciones() {
                 <button 
                   onClick={() => {
                     if (plan.price === 0) {
-                      alert("Ya tienes el plan básico activado.");
+                      toast("Ya tienes el plan básico activado.");
                     } else {
                       if (!user) {
-                         alert("Debes iniciar sesión primero.");
+                         toast.error("Debes iniciar sesión primero.");
                          base44.auth.redirectToLogin(window.location.href);
                          return;
                       }

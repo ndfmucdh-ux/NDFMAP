@@ -6,11 +6,13 @@ import { Play, Plus, X, Trash2, Heart, MessageCircle, Send, CheckCircle, Video, 
 import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function TestimoniosMultimedia() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const [videos, setVideos] = useState([]);
   const [comments, setComments] = useState([]);
   const [showForm, setShowForm] = useState(false);
@@ -50,8 +52,8 @@ export default function TestimoniosMultimedia() {
       setShowForm(false);
       setFormData({ title: "", persona: "", duracion: "", video_url: "", thumbnail: "", category: "General" });
       loadData();
-      if(!isAdmin) alert("Tu testimonio fue enviado y será publicado tras la revisión del equipo pastoral.");
-    } catch(e) { alert("Error guardando testimonio"); }
+      if(!isAdmin) toast.success("Tu testimonio fue enviado y será publicado tras la revisión del equipo pastoral.");
+    } catch(e) { toast.error("Error guardando testimonio"); }
     setSaving(false);
   };
 
@@ -67,7 +69,7 @@ export default function TestimoniosMultimedia() {
   };
 
   const handleLike = async (video) => {
-    if(!user) return alert("Debes iniciar sesión para dar me gusta.");
+    if(!user) { toast.error("Debes iniciar sesión para dar me gusta."); return; }
     await base44.entities.TestimonioVideo.update(video.id, { likes: (video.likes || 0) + 1 });
     loadData();
   };
@@ -85,7 +87,7 @@ export default function TestimoniosMultimedia() {
       });
       setCommentText("");
       loadData();
-    } catch(e) { alert("Error al comentar."); }
+    } catch(e) { toast.error("Error al comentar."); }
     setCommenting(false);
   };
 
@@ -104,7 +106,7 @@ export default function TestimoniosMultimedia() {
             <p className="font-serif text-white/65 text-[17px] leading-relaxed">Historias de impacto, milagros y transformación. Sube tu historia en video, imagen o audio.</p>
             
             <button onClick={() => {
-              if(!user) return alert("Inicia sesión para compartir tu testimonio.");
+              if(!user) { toast.error("Inicia sesión para compartir tu testimonio."); return; }
               setShowForm(true);
             }} className="mt-8 flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-3.5 rounded-full shadow-gold hover:bg-ndfm-gold-light mx-auto transition-all">
               <Video size={16} /> Compartir Mi Testimonio
@@ -201,7 +203,7 @@ export default function TestimoniosMultimedia() {
                     try {
                       const { file_url } = await base44.integrations.Core.UploadFile({ file });
                       setFormData({...formData, thumbnail: file_url});
-                    } catch (err) { alert("Error subiendo foto"); }
+                    } catch (err) { toast.error("Error subiendo foto"); }
                     setSaving(false);
                  }} className="w-full text-[12px] text-white/70 file:mr-3 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:bg-ndfm-gold/20 file:text-ndfm-gold hover:file:bg-ndfm-gold/30 cursor-pointer" />
               </div>

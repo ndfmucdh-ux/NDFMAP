@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import { motion } from "framer-motion";
 import { Plus, Users } from "lucide-react";
 import Nav from "../components/Nav";
@@ -16,7 +17,7 @@ const TEAMS_ORDER = ["Equipo Apostólico", "Pastores", "Líderes de Ministerio",
 
 export default function EquipoMinisterial() {
   const { user } = useAuth();
-  const isAdmin = user?.role === "admin";
+  const isAdmin = isAdminRole(user);
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [editMember, setEditMember] = useState(null);

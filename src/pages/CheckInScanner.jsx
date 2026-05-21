@@ -4,6 +4,7 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { toast } from "sonner";
 import { QrCode, Shield, CheckCircle2, UserCheck, UserX, AlertTriangle, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import EditableHeader from "../components/EditableHeader";
@@ -80,7 +81,7 @@ export default function CheckInScanner() {
   }, []);
 
   const handleCheck = async (kid, isCheckingIn) => {
-    if (!user) return alert("Debes iniciar sesión para procesar un check-in.");
+    if (!user) { toast.error("Debes iniciar sesión para procesar un check-in."); return; }
     setProcessing(true);
     try {
       const today = new Date().toISOString().split('T')[0];
@@ -98,9 +99,9 @@ export default function CheckInScanner() {
       });
       
       setStatuses(prev => ({ ...prev, [kid.id]: statusStr }));
-      alert(`¡${kid.name} ha sido ${isCheckingIn ? 'registrado(a) en entrada' : 'registrado(a) en salida'} con éxito!`);
+      toast.success(`¡${kid.name} ha sido ${isCheckingIn ? 'registrado(a) en entrada' : 'registrado(a) en salida'} con éxito!`);
     } catch(e) {
-      alert("Hubo un error procesando el registro.");
+      toast.error("Hubo un error procesando el registro.");
     }
     setProcessing(false);
   };

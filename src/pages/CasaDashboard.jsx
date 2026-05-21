@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import Nav from "../components/Nav";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import { ArrowLeft, Users, Calendar, DollarSign, BarChart3, MessageCircle, StickyNote, AlertTriangle, BookOpen, GraduationCap } from "lucide-react";
 import CasaMembers from "../components/casas/CasaMembers";
 import CasaClasses from "../components/casas/CasaClasses";
@@ -33,7 +34,7 @@ export default function CasaDashboard() {
   const navigate = useNavigate();
   const params = new URLSearchParams(window.location.search);
   const casaId = params.get("id");
-  const isAdmin = user?.role === "admin";
+  const isAdmin = isAdminRole(user);
 
   const [casa, setCasa] = useState(null);
   const [tab, setTab] = useState("members");

@@ -9,6 +9,7 @@ import { base44 } from "@/api/base44Client";
 import { Sparkles, BookOpen, Music, Target, Presentation, Loader2, Copy, ChevronRight, FileText } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 
 const TABS = [
   { id: "topics", label: "Temas", icon: Sparkles, desc: "Sugiere temas basados en eventos actuales o temas bíblicos" },
@@ -49,7 +50,7 @@ export default function SermonAssistant({ embedded }) {
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(result);
-    alert("Contenido copiado al portapapeles");
+    toast.success("Contenido copiado al portapapeles");
   };
 
   if (!user || !isAdminRole(user)) {

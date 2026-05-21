@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import MobileHeader from "../components/MobileHeader";
@@ -15,7 +16,7 @@ import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function CanalOracion() {
   const { user } = useAuth();
-  const isAdmin = user?.role === "admin";
+  const isAdmin = isAdminRole(user);
   const [salas, setSalas] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeSala, setActiveSala] = useState(null);

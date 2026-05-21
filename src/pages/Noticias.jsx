@@ -9,6 +9,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
 import PullToRefresh from "../components/PullToRefresh";
 import { base44 } from "@/api/base44Client";
+import { toast } from "sonner";
 import { motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
@@ -240,7 +241,7 @@ export default function Noticias() {
                 <div className="flex items-center justify-between mb-1">
                   <label className="block font-sans text-[11px] text-white/50">Contenido Completo (Markdown)</label>
                   <button type="button" onClick={async () => {
-                    if (!formData.title) return alert("Escribe un título primero.");
+                    if (!formData.title) { toast.error("Escribe un título primero."); return; }
                     setAiLoading(true);
                     const res = await base44.integrations.Core.InvokeLLM({
                       prompt: `Escribe un artículo/noticia completo en español para la iglesia Nación de Fe Michigan sobre "${formData.title}" en formato Markdown. Usa ### para secciones, **negrita** para cosas importantes, > para citas, listas con -, emojis relevantes. El tono es pastoral, inspirador y profesional. 4-6 párrafos.`,
@@ -270,7 +271,7 @@ export default function Noticias() {
                         setFormData(f => ({ ...f, content: extracted.output.content || '', title: f.title || extracted.output.title || '' }));
                       }
                     } catch(err) {
-                      alert("Error procesando documento. Intenta un archivo más pequeño o diferente formato.");
+                      toast.error("Error procesando documento. Intenta otro formato.");
                     }
                     setSaving(false);
                   }} />

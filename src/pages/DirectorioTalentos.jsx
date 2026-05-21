@@ -7,6 +7,8 @@ import TalentCard from "../components/talent/TalentCard";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 import { Search, Zap, X, Send, Upload, Plus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import AiImageGenerator from "../components/AiImageGenerator";
@@ -30,7 +32,7 @@ const TALENT_OPTIONS = {
 
 export default function DirectorioTalentos() {
   const { user } = useAuth();
-  const isAdmin = user?.role === "admin";
+  const isAdmin = isAdminRole(user);
   const [talentos, setTalentos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -61,7 +63,7 @@ export default function DirectorioTalentos() {
       subject: `Solicitud de Equipo — ${user?.full_name || "Un miembro"} quiere conectar contigo`,
       body: `Hola ${contactModal.user_name},\n\n${user?.full_name || "Un miembro de NDFM"} te ha enviado un mensaje:\n\n"${contactMsg}"\n\nResponde a: ${user?.email || "N/A"}\n\n— Nación de Fe Michigan`
     });
-    alert("¡Mensaje enviado!");
+    toast.success("¡Mensaje enviado!");
     setContactModal(null); setContactMsg("");
     setSending(false);
   };

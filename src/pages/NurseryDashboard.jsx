@@ -5,6 +5,7 @@ import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
+import { isLeaderRole } from "@/lib/roles";
 import { base44 } from "@/api/base44Client";
 import { Baby, LogIn, ClipboardList, Users, UserPlus, Brain } from "lucide-react";
 import NurseryCheckinGrid from "../components/nursery/NurseryCheckinGrid";
@@ -24,7 +25,7 @@ const TABS = [
 
 export default function NurseryDashboard() {
   const { user } = useAuth();
-  const isAdmin = ["master_admin", "admin", "pastor", "lider"].includes(user?.role);
+  const isAdmin = isLeaderRole(user);
   const [tab, setTab] = useState("checkin");
   const [children, setChildren] = useState([]);
   const [logs, setLogs] = useState([]);
