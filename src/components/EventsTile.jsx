@@ -17,7 +17,7 @@ export default function EventsTile() {
   const [rsvpEvent, setRsvpEvent] = useState(null);
 
   useEffect(() => {
-    base44.entities.Evento.list("-date", 200).then(data => {
+    base44.entities.Evento.list("-date", 30).then(data => {
       const now = new Date();
       const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
       

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ChevronRight, Edit2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import SliderEditor from "./admin/SliderEditor";
 
 const DEFAULT_SLIDES = [
@@ -32,7 +33,7 @@ const DEFAULT_SLIDES = [
 export default function HeroSlider() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const isAdmin = user?.role === "admin";
+  const isAdmin = isAdminRole(user);
   const [slides, setSlides] = useState(DEFAULT_SLIDES);
   const [current, setCurrent] = useState(0);
   const [showEditor, setShowEditor] = useState(false);

@@ -9,6 +9,7 @@ import SermonLiveReactions from "../components/sermon/SermonLiveReactions";
 import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import { useNavigate } from "react-router-dom";
 import EditableHeader from "../components/EditableHeader";
 import InsightTriggerButton from "../components/insights/InsightTriggerButton";
@@ -27,7 +28,7 @@ const getSermonThumb = (s, i) => s.thumbnail || SERMON_FALLBACKS[i % SERMON_FALL
 export default function BlogPredicaciones() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const [sermons, setSermons] = useState([]);
   const [preachers, setPreachers] = useState([]);
   const [categories, setCategories] = useState(["Todos", "Identidad", "Reino", "Paternidad", "Comunidad"]);

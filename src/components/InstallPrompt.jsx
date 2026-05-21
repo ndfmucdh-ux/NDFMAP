@@ -49,7 +49,7 @@ export default function InstallPrompt() {
           transition={{ type: "spring", damping: 20, stiffness: 300 }}
           className="fixed bottom-20 lg:bottom-6 left-4 right-4 lg:left-auto lg:right-6 lg:w-[360px] z-[55] bg-ndfm-surface border border-ndfm-gold/25 rounded-2xl p-4 shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
         >
-          <button onClick={handleDismiss} className="absolute top-3 right-3 text-white/30 hover:text-white/60">
+          <button onClick={handleDismiss} aria-label="Cerrar" className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center text-white/40 hover:text-white/60 rounded-full" style={{ minHeight: 'unset', minWidth: 'unset' }}>
             <X size={16} />
           </button>
           <div className="flex items-center gap-3">

@@ -101,15 +101,7 @@ export default function FirstTimeSplash() {
         />
       </div>
 
-      <style dangerouslySetInnerHTML={{ __html: `
-        @keyframes splashReveal {
-          to { opacity: 1; transform: scale(1); }
-        }
-        @keyframes splashBar {
-          from { width: 0; }
-          to { width: 100%; }
-        }
-      ` }} />
+      {/* keyframes moved to index.css */}
     </div>
   );
 }

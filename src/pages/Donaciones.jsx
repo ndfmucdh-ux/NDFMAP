@@ -3,6 +3,7 @@ import { Heart, FileText, Download, DollarSign, Calendar, Lock, ArrowRight, Shie
 import DonacionesAnalytics from "../components/admin/DonacionesAnalytics";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import { motion } from "framer-motion";
 import PageHero from "../components/shared/PageHero";
 import AnimatedSection from "../components/shared/AnimatedSection";
@@ -77,7 +78,7 @@ export default function Donaciones() {
       </div>
 
       <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">
-        {user?.role === 'admin' && <div className="mb-12"><DonacionesAnalytics /></div>}
+        {isAdminRole(user) && <div className="mb-12"><DonacionesAnalytics /></div>}
 
         {/* Impact Banner */}
         {user && (

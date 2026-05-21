@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
-import { Home, Tv, Users, User, Bell, Search, BookOpen, Sprout, Heart } from "lucide-react";
+import { Home, Tv, User, Search, Bell, Sprout, Heart } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import useUnreadNotifications from "@/hooks/useUnreadNotifications";
@@ -159,7 +159,7 @@ export default function MobileTabBar() {
                   strokeWidth={isActive ? 1.8 : 1.3}
                   className="transition-all duration-200"
                   style={{
-                    color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.35)",
+                    color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.55)",
                   }}
                 />
                 <span
@@ -167,7 +167,7 @@ export default function MobileTabBar() {
                   style={{
                     fontSize: 9,
                     fontWeight: isActive ? 600 : 500,
-                    color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.30)",
+                    color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.50)",
                     letterSpacing: 0.2,
                     marginTop: 1,
                   }}

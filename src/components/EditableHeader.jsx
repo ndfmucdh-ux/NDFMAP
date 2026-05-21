@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/AuthContext';
 import { base44 } from '@/api/base44Client';
+import { isAdminRole } from '@/lib/roles';
 import { Edit2, Save, X, Upload } from 'lucide-react';
 import AiImageGenerator from './AiImageGenerator';
 import ImagePositionEditor from './admin/ImagePositionEditor';
@@ -15,7 +16,7 @@ export default function EditableHeader({
   icon: Icon
 }) {
   const { user } = useAuth();
-  const isAdmin = ['admin', 'super_admin', 'master_admin'].includes(user?.role);
+  const isAdmin = isAdminRole(user);
   const [data, setData] = useState({
     title: defaultTitle,
     subtitle: defaultSubtitle,
