@@ -153,6 +153,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage, her
   const scrollRef = useRef(null);
   const sheetRef = useRef(null);
   const animFrame = useRef(null);
+  const isNavigatingRef = useRef(false);
 
   const [mounted, setMounted] = useState(false);
   const [phase, setPhase] = useState("idle"); // idle | entering | open | dismissing
@@ -342,15 +343,17 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage, her
   }, [dismissSheet, runSnapBack]);
 
   const handleNavigate = useCallback((href) => {
-    if (!href) return;
+    if (!href || isNavigatingRef.current) return;
+    isNavigatingRef.current = true;
     nativeHaptics.impact('Light');
     cancelAnimationFrame(animFrame.current);
     setPhase("idle");
     setMounted(false);
     onClose();
-    navigate(href);
+    navigate(href, { replace: location.pathname === "/" });
     window.scrollTo({ top: 0 });
-  }, [onClose, navigate]);
+    setTimeout(() => { isNavigatingRef.current = false; }, 450);
+  }, [onClose, navigate, location.pathname]);
 
   if (!mounted) return null;
 
