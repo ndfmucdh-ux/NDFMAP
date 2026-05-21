@@ -9,7 +9,7 @@ import { useTenant } from "@/context/TenantContext";
 import { isLeaderRole } from "@/lib/roles";
 import useUnreadNotifications from "@/hooks/useUnreadNotifications";
 import navLinks from "@/data/navLinks";
-import MobileTabBar from "./MobileTabBar";
+
 
 
 
@@ -218,7 +218,6 @@ export default function Nav() {
         />
       ))}
 
-      <MobileTabBar />
     </>);
 
 }

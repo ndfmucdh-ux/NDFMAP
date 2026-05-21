@@ -4,7 +4,6 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import useUnreadNotifications from "@/hooks/useUnreadNotifications";
 import SearchModal from "./SearchModal";
-import MobileTabSheet from "./MobileTabSheet";
 import { nativeHaptics } from "@/lib/native";
 
 const TABS = [
@@ -34,7 +33,6 @@ export default function MobileTabBar() {
   const { user } = useAuth();
   const [searchOpen, setSearchOpen] = useState(false);
   const unreadCount = useUnreadNotifications(user);
-  const [sheetType, setSheetType] = useState(null);
 
   const containerRef = useRef(null);
   const tabRefs = useRef([]);
@@ -74,7 +72,7 @@ export default function MobileTabBar() {
     // Save current scroll before navigating
     if (activeIdx >= 0) scrollPositions.current[activeIdx] = window.scrollY;
     const targetIdx = TABS.indexOf(tab);
-    navigate(tab.path);
+    navigate(tab.path, { replace: true });
     // Restore scroll for target tab (next frame so DOM has rendered)
     const saved = scrollPositions.current[targetIdx];
     if (saved > 0) {
@@ -201,8 +199,6 @@ export default function MobileTabBar() {
       {/* Search */}
       {searchOpen && <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />}
 
-      {/* Tab Sheets */}
-      {sheetType && <MobileTabSheet type={sheetType} onClose={() => setSheetType(null)} />}
     </>
   );
 }
