@@ -18,6 +18,7 @@ import { useState, useEffect } from "react";
 import EventCheckinQR from "../components/profile/EventCheckinQR";
 import RoleRequestPanel from "../components/profile/RoleRequestPanel";
 import ProfileSettings from "../components/profile/ProfileSettings";
+import DeleteAccountSection from "../components/profile/DeleteAccountSection";
 import GrowthProgressBars from "../components/profile/GrowthProgressBars";
 import ProfileSocialBar from "../components/profile/ProfileSocialBar";
 import StudyInvitePanel from "../components/profile/StudyInvitePanel";
@@ -577,11 +578,13 @@ export default function PerfilPage() {
                 </div>
               )}
 
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
-                <button onClick={() => logout()} className="flex items-center gap-2 text-white/50 hover:text-white font-sans text-[13px] font-bold bg-white/5 px-8 py-3 rounded-full hover:bg-white/10 transition-colors w-full sm:w-auto">
-                  <LogOut size={15} /> Cerrar sesión segura
-                </button>
-
+              <div className="pt-8 space-y-5">
+                <DeleteAccountSection />
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                  <button onClick={() => logout()} className="flex items-center gap-2 text-white/50 hover:text-white font-sans text-[13px] font-bold bg-white/5 px-8 py-3 rounded-full hover:bg-white/10 transition-colors w-full sm:w-auto">
+                    <LogOut size={15} /> Cerrar sesión segura
+                  </button>
+                </div>
               </div>
 
             </motion.div>
