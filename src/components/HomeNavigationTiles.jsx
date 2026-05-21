@@ -11,6 +11,8 @@ const TILES = [
   // ── Redes Apostólicas ──
   { label: "Red Apostólica UCDH", href: "/red-ucdh",
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png",
+    imgPos: "center 15%",
+    imgBrightness: 0.65,
     items: [
       { label: "Directorio UCDH", href: "/red-ucdh" },
       { label: "Ap. Danny Soria", href: "/ap-danny-soria", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/e0c915473_IMG_1359.JPG" },
@@ -34,6 +36,8 @@ const TILES = [
   },
   { label: "Red Apostólica FCD", href: "/red-fcd",
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png",
+    imgPos: "center 15%",
+    imgBrightness: 0.65,
     items: [
       { label: "Hub Ap. FCD", href: "/red-fcd" },
       { label: "Directorio FCD", href: "/directorio-fcd" },
@@ -44,7 +48,8 @@ const TILES = [
 
   // ── Próximos Pasos ──
   { label: "Próximos Pasos", href: "/primeros-pasos-hub",
-    image: "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=800&q=60",
+    image: "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800&q=60",
+    imgPos: "center 40%",
     items: [
       { label: "Primeros Pasos Hub", href: "/primeros-pasos-hub" },
       { label: "Onboarding", href: "/onboarding" },
@@ -58,7 +63,8 @@ const TILES = [
 
   // ── Crecer ──
   { label: "Crecer", href: "/devocionales",
-    image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
+    image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=800&q=60",
+    imgPos: "center 50%",
     items: [
       { label: "Biblia Interactiva", href: "/biblia" },
       { label: "Devocionales", href: "/devocionales" },
@@ -75,6 +81,7 @@ const TILES = [
   // ── Conectar ──
   { label: "Conectar", href: "/comunidad",
     image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
+    imgPos: "center 35%",
     items: [
       { label: "Calendario", href: "/calendario" },
       { label: "Categorías de Eventos", href: "/categorias-eventos" },
@@ -92,7 +99,8 @@ const TILES = [
 
   // ── Comunidad ──
   { label: "Comunidad", href: "/comunidad",
-    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
+    image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=60",
+    imgPos: "center 40%",
     items: [
       { label: "Muro de Oración", href: "/oracion" },
       { label: "Canal de Oración", href: "/canal-oracion" },
@@ -111,7 +119,8 @@ const TILES = [
     ],
   },
   { label: "Ministerios", href: "/ministerios-hub",
-    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
+    image: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800&q=60",
+    imgPos: "center 30%",
     items: [
       { label: "SuperKids", href: "/superkids" },
       { label: "YouthVerse", href: "/youthverse" },
@@ -128,6 +137,7 @@ const TILES = [
   // ── Media ──
   { label: "Media", href: "/mensajes-hub",
     image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
+    imgPos: "center 60%",
     items: [
       { label: "Predicaciones Recientes", href: "/blog-predicaciones" },
       { label: "Series", href: "/series-predicaciones" },
@@ -141,6 +151,7 @@ const TILES = [
   // ── Location ──
   { label: "Encuéntranos en Michigan", href: "/campus",
     image: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=800&q=60",
+    imgPos: "center 50%",
     items: [
       { label: "Mapa y Ubicaciones", href: "/campus" },
       { label: "Virtual Tour", href: "/virtual-tour" },
@@ -150,6 +161,7 @@ const TILES = [
   // ── En Vivo ──
   { label: "En Vivo", href: "/transmision",
     image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&q=60",
+    imgPos: "center 45%",
     items: [
       { label: "Transmisión En Vivo", href: "/transmision" },
       { label: "YouTube", href: "https://www.youtube.com/@naciondefe" },
@@ -158,13 +170,15 @@ const TILES = [
 
   // ── Scripture ──
   { label: "Jeremías 29:11", href: null, isScripture: true,
-    image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
+    image: "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=800&q=60",
+    imgPos: "center 60%",
     subtitle: "Palabra para esta temporada",
   },
 
   // ── Leader Only ──
   { label: "Celebración Semanal", href: "/service-planner", leaderOnly: true,
-    image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
+    image: "https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=800&q=60",
+    imgPos: "center 40%",
     items: [
       { label: "Lumina Command", href: "/lumina" },
       { label: "Planificador", href: "/service-planner" },
@@ -184,7 +198,7 @@ function TileItem({ tile, onOpenModal, onNavigate }) {
         className="w-full relative overflow-hidden rounded-2xl h-[82px] lg:h-[80px]"
         style={{ border: '1px solid rgba(209,171,92,0.30)', boxShadow: '0 4px 20px rgba(209,171,92,0.12), 0 2px 8px rgba(0,0,0,0.3)' }}
       >
-        <img src={tile.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.30) saturate(1.4)' }} loading="lazy" />
+        <img src={tile.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.45) saturate(1.3)', objectPosition: tile.imgPos || 'center 30%' }} loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
         <div className="relative z-10 flex items-center justify-center h-full px-5 text-center">
           <div>
@@ -212,7 +226,7 @@ function TileItem({ tile, onOpenModal, onNavigate }) {
         boxShadow: '0 4px 20px rgba(209,171,92,0.12), 0 2px 8px rgba(0,0,0,0.3)',
       }}
     >
-      <img src={tile.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.40) saturate(1.4)' }} loading="lazy" />
+      <img src={tile.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: `brightness(${tile.imgBrightness || 0.50}) saturate(1.3)`, objectPosition: tile.imgPos || 'center 30%' }} loading="lazy" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-transparent" />
       <div className="relative z-10 flex items-center justify-center h-full px-5">
         <span className="font-sans font-bold text-white text-[17px] tracking-wide">{tile.label}</span>
@@ -277,6 +291,7 @@ export default function HomeNavigationTiles() {
         label={modalTile?.label || ""}
         items={modalItems}
         heroImage={modalTile?.image}
+        heroImagePos={modalTile?.imgPos}
       />
 
 

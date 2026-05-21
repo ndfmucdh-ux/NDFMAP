@@ -146,7 +146,7 @@ const DISTANCE_THRESHOLD = 120;  // px — lower = less drag needed to dismiss
 /* CSS spring for open animation */
 const OPEN_SPRING = "transform 0.48s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease";
 
-export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
+export default function NavModal({ isOpen, onClose, label, items, heroImage, heroImagePos }) {
   const navigate = useNavigate();
   const location = useLocation();
   const savedScrollY = useRef(0);
@@ -446,7 +446,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage }) {
                 src={hero}
                 alt=""
                 className="w-full h-full object-cover"
-                style={{ filter: "brightness(0.8) saturate(1.4)", animation: "heroScaleIn 0.8s ease-out both" }}
+                style={{ filter: "brightness(0.8) saturate(1.4)", animation: "heroScaleIn 0.8s ease-out both", objectPosition: heroImagePos || 'center 30%' }}
                 loading="eager"
               />
               {/* Rich gradient overlay */}
