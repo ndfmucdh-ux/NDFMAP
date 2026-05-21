@@ -5,6 +5,7 @@ import AnimatedSection from "../components/shared/AnimatedSection";
 import Footer from "../components/Footer";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import FormCard from "../components/forms/FormCard";
 import AiFormHelper from "../components/ai/AiFormHelper";
 import FormFillModal from "../components/forms/FormFillModal";
@@ -26,7 +27,7 @@ const CAT_IMAGES = {
 
 export default function Formularios() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const navigate = useNavigate();
   const [forms, setForms] = useState([]);
   const [myResponses, setMyResponses] = useState([]);

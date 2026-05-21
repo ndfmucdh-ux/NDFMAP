@@ -6,6 +6,7 @@ import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
 import { Users, Lock, Plus, MessageCircle, Heart, X, Send, UserPlus, Trash2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { toast } from "sonner";
 import { useAuth } from "@/lib/AuthContext";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
@@ -54,7 +55,7 @@ export default function CirculosOracion() {
       setShowForm(false);
       setForm({ name: "", description: "" });
       loadData();
-    } catch(e) { alert("Error al crear círculo."); }
+    } catch(e) { toast.error("Error al crear círculo."); }
   };
 
   const handleJoin = async (circulo) => {
@@ -198,7 +199,7 @@ export default function CirculosOracion() {
                             onClick={async () => {
                               const email = addMemberEmail.trim().toLowerCase();
                               if (!email || activeCircle.members.includes(email)) {
-                                alert(email ? "Este miembro ya está en el círculo." : "Ingresa un email.");
+                                toast.error(email ? "Este miembro ya está en el círculo." : "Ingresa un email.");
                                 return;
                               }
                               await base44.entities.CirculoOracion.update(activeCircle.id, {

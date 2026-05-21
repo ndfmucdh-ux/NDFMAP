@@ -5,13 +5,14 @@ import AnimatedSection from "../components/shared/AnimatedSection";
 import Footer from "../components/Footer";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import MuroPostCard from "../components/muro/MuroPostCard";
 import MuroNewPostModal from "../components/muro/MuroNewPostModal";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function MuroDeFe() {
   const { user } = useAuth();
-  const isAdmin = user?.role === "admin";
+  const isAdmin = isAdminRole(user);
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showNew, setShowNew] = useState(false);

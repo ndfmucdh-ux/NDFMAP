@@ -4,13 +4,14 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { Bell, CheckCircle2, Plus, Send, X, AlertCircle } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import { base44 } from "@/api/base44Client";
 import { motion, AnimatePresence } from "framer-motion";
 import PushSegmentForm from "../components/notificaciones/PushSegmentForm";
 
 export default function Notificaciones() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const [notificaciones, setNotificaciones] = useState([]);
   const [showAdminForm, setShowAdminForm] = useState(false);
   const [formData, setFormData] = useState({ title: "", message: "", type: "sistema" });

@@ -4,6 +4,8 @@ import BackButton from "../components/BackButton";
 import { useState, useEffect, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 import { MessageCircle, Send, X, ShieldAlert, Heart, CheckCircle2, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import AiPastoralChat from "../components/pastoral/AiPastoralChat";
@@ -11,7 +13,7 @@ import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function ChatPastoral() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const [conversaciones, setConversaciones] = useState([]);
   const [activeChat, setActiveChat] = useState(null);
   const [mensajes, setMensajes] = useState([]);
@@ -82,7 +84,7 @@ export default function ChatPastoral() {
       });
       if (isAdmin) loadConversations();
     } catch(e) {
-      alert("Error enviando mensaje");
+      toast.error("Error enviando mensaje");
     }
   };
 

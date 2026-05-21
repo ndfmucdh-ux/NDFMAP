@@ -5,6 +5,7 @@ import AnimatedSection from "../components/shared/AnimatedSection";
 import Footer from "../components/Footer";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import EncuestaCard from "../components/encuestas/EncuestaCard";
 import AiFormHelper from "../components/ai/AiFormHelper";
 import EncuestaFormModal from "../components/encuestas/EncuestaFormModal";
@@ -13,7 +14,7 @@ import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function Encuestas() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const navigate = useNavigate();
   const [encuestas, setEncuestas] = useState([]);
   const [respondidas, setRespondidas] = useState([]);

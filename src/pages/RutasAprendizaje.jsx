@@ -8,13 +8,15 @@ import { BookOpen, Video, Target, CheckCircle, ChevronRight, Lock, Map, PlayCirc
 import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 import { generateCertificate } from "@/utils/pdf";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import MinistryBadges from "../components/ministry/MinistryBadges";
 
 export default function RutasAprendizaje() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const [rutas, setRutas] = useState([]);
   const [progresos, setProgresos] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -47,7 +49,7 @@ export default function RutasAprendizaje() {
   useEffect(() => { loadData(); }, [user]);
 
   const handleCreateRuta = async () => {
-    if (!formRuta.title || formRuta.steps.length === 0) return alert("Añade título y al menos un paso.");
+    if (!formRuta.title || formRuta.steps.length === 0) { toast.error("Añade título y al menos un paso."); return; }
     try {
       if (editingId) {
         await base44.entities.RutaAprendizaje.update(editingId, formRuta);
@@ -58,7 +60,7 @@ export default function RutasAprendizaje() {
       setFormRuta({ title: "", description: "", image_url: "", steps: [] });
       setEditingId(null);
       loadData();
-    } catch(e) { alert("Error guardando ruta"); }
+    } catch(e) { toast.error("Error guardando ruta"); }
   };
 
   const handleEditRuta = (ruta) => {
@@ -79,7 +81,7 @@ export default function RutasAprendizaje() {
   };
 
   const handleEnroll = async (ruta) => {
-    if (!user) return alert("Inicia sesión para comenzar esta ruta.");
+    if (!user) { toast.error("Inicia sesión para comenzar esta ruta."); return; }
     try {
       const newProg = await base44.entities.RutaProgreso.create({
         user_email: user.email,
@@ -104,7 +106,7 @@ export default function RutasAprendizaje() {
       setProgresos(prev => prev.map(p => p.id === progress.id ? updatedProg : p));
       
       await base44.auth.updateMe({ points: (user.points || 0) + points });
-      alert(`¡Paso completado! Ganaste ${points} Puntos de Fe.`);
+      toast.success(`¡Paso completado! +${points} Puntos de Fe`);
     } catch(e) {}
   };
 

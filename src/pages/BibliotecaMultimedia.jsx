@@ -7,11 +7,13 @@ import Footer from "../components/Footer";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function BibliotecaMultimedia() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const [media, setMedia] = useState([]);
   const [progress, setProgress] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -81,7 +83,7 @@ export default function BibliotecaMultimedia() {
 
   const handleToggleFavorite = async (e, m) => {
     e.stopPropagation();
-    if (!user) return alert("Inicia sesión para guardar favoritos");
+    if (!user) { toast.error("Inicia sesión para guardar favoritos"); return; }
     const existing = progress.find(p => p.media_id === m.id);
     if (existing) {
       const up = await base44.entities.BibliotecaProgreso.update(existing.id, { is_favorite: !existing.is_favorite });
@@ -224,7 +226,7 @@ export default function BibliotecaMultimedia() {
                     <button onClick={(e) => handleToggleFavorite(e, m)} className="w-8 h-8 rounded-full bg-black/50 backdrop-blur border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors">
                       <Heart size={14} className={isFav ? "fill-ndfm-gold text-ndfm-gold" : "text-white"} />
                     </button>
-                    <button onClick={(e) => { e.stopPropagation(); const saved = JSON.parse(localStorage.getItem('ndfm_downloads') || '[]'); if (saved.find(s => s.id === m.id)) { alert('Ya está guardado'); return; } saved.push({ id: m.id, title: m.title, type: m.type, category: m.category, thumbnail: m.thumbnail, video_url: m.video_url, saved_date: new Date().toLocaleDateString() }); localStorage.setItem('ndfm_downloads', JSON.stringify(saved)); alert('Guardado para offline ✓'); }} className="w-8 h-8 rounded-full bg-black/50 backdrop-blur border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors">
+                    <button onClick={(e) => { e.stopPropagation(); const saved = JSON.parse(localStorage.getItem('ndfm_downloads') || '[]'); if (saved.find(s => s.id === m.id)) { toast('Ya está guardado'); return; } saved.push({ id: m.id, title: m.title, type: m.type, category: m.category, thumbnail: m.thumbnail, video_url: m.video_url, saved_date: new Date().toLocaleDateString() }); localStorage.setItem('ndfm_downloads', JSON.stringify(saved)); toast.success('Guardado para offline ✓'); }} className="w-8 h-8 rounded-full bg-black/50 backdrop-blur border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors">
                       <Download size={14} className="text-white" />
                     </button>
                   </div>

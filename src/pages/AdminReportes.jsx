@@ -3,6 +3,8 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
 import { Users, CalendarCheck, Heart, Shield, BarChart3, ArrowUpRight, Download } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, BarChart, Bar } from 'recharts';
@@ -29,13 +31,13 @@ export default function AdminReportes() {
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
     } catch(e) {
-      alert("Error al exportar reporte PDF");
+      toast.error("Error al exportar reporte PDF");
     }
     setExporting(false);
   };
 
   useEffect(() => {
-    if (['admin', 'master_admin'].includes(user?.role)) {
+    if (isAdminRole(user)) {
       Promise.all([
         base44.entities.User.list(),
         base44.entities.Asistencia.list(),
@@ -102,7 +104,7 @@ export default function AdminReportes() {
     }
   }, [user]);
 
-  if (!user || !['admin', 'master_admin'].includes(user.role)) {
+  if (!user || !isAdminRole(user)) {
     return (
       <div className="bg-ndfm-dark min-h-screen">
         <Nav />

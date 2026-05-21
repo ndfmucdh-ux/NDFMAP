@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import { isAdminRole } from "@/lib/roles";
 import { useAuth } from "@/lib/AuthContext";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
@@ -11,7 +12,7 @@ import CrecimientoStats from "../components/admin/CrecimientoStats";
 
 export default function AdminCrecimiento() {
   const { user } = useAuth();
-  const isAdmin = user?.role === "admin";
+  const isAdmin = isAdminRole(user);
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState({ members: [], attendance: [], planProgress: [], casas: [] });
 

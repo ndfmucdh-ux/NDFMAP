@@ -7,6 +7,8 @@ import EditableHeader from "../components/EditableHeader";
 import PlanDayView from "../components/PlanDayView";
 import { BookOpen, Users, Lock, Globe, Share, Trophy, Search, Star, Clock, ChevronUp, QrCode, Plus, Edit, Trash2, X, Save, Upload, Wand2 } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
 import READING_PLANS from "../data/readingPlans";
@@ -34,7 +36,7 @@ const CATEGORIES = ["Todos", ...Object.keys(CAT_COLORS)];
 
 export default function PlanesLectura() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const [expandedId, setExpandedId] = useState(null);
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [searchQuery, setSearchQuery] = useState("");
@@ -76,7 +78,7 @@ export default function PlanesLectura() {
       is_private: isPrivate, friends: []
     });
     setMyProgress([...myProgress, prog]);
-    alert(`¡Te uniste al plan "${plan.title}"!`);
+    toast.success(`¡Te uniste al plan "${plan.title}"!`);
   };
 
   const handleCompleteDay = async (plan, dayNum) => {
@@ -90,7 +92,7 @@ export default function PlanesLectura() {
     setMyProgress(myProgress.map(p => p.id === prog.id ? updated : p));
     if (isComplete) {
       if (user) { const me = await base44.auth.me(); await base44.auth.updateMe({ points: (me.points||0) + plan.points_reward }); }
-      alert(`🎉 ¡Completaste "${plan.title}"! +${plan.points_reward} Puntos de Fe`);
+      toast.success(`¡Completaste "${plan.title}"! +${plan.points_reward} Puntos de Fe`);
     }
   };
 
@@ -105,7 +107,7 @@ export default function PlanesLectura() {
       setShowAdmin(false);
       setAdminForm({});
       base44.entities.PlanLectura.list("-created_date", 100).then(setDbPlans);
-    } catch(e) { alert("Error guardando plan"); }
+    } catch(e) { toast.error("Error guardando plan"); }
     setSaving(false);
   };
 
@@ -335,7 +337,7 @@ export default function PlanesLectura() {
                         <button onClick={() => setQrData({ url: `${window.location.origin}/planes-lectura?id=${plan.id}`, title: plan.title })} className="p-2 bg-white/5 text-white/50 hover:text-ndfm-gold border border-white/10 rounded-full"><QrCode size={16} /></button>
                         <button onClick={() => {
                           if (navigator.share) navigator.share({ title: plan.title, url: `${window.location.origin}/planes-lectura?id=${plan.id}` }).catch(() => {});
-                          else { navigator.clipboard.writeText(`${window.location.origin}/planes-lectura?id=${plan.id}`); alert("Enlace copiado"); }
+                          else { navigator.clipboard.writeText(`${window.location.origin}/planes-lectura?id=${plan.id}`); toast.success("Enlace copiado"); }
                         }} className="p-2 bg-white/5 text-white/50 hover:text-ndfm-gold border border-white/10 rounded-full"><Share size={16} /></button>
                       </div>
                     </div>
@@ -453,7 +455,7 @@ Escribe todo en español.`,
                     }
                   });
                   if (res.content) setAdminForm({...adminForm, content: res.content, description: res.description || adminForm.description});
-                } catch(e) { alert("Error generando con IA"); }
+                } catch(e) { toast.error("Error generando con IA"); }
                 setSaving(false);
               }} disabled={saving || !adminForm.title} className="w-full py-3 rounded-xl bg-purple-500/20 border border-purple-500/30 text-purple-300 font-sans font-bold text-[13px] hover:bg-purple-500/30 disabled:opacity-40 flex items-center justify-center gap-2 transition-all">
                 {saving ? <div className="w-4 h-4 border-2 border-purple-300 border-t-transparent rounded-full animate-spin" /> : <><Wand2 size={15} /> Generar Contenido con IA</>}
@@ -470,7 +472,7 @@ Escribe todo en español.`,
                   await base44.entities.PlanLectura.create(rest);
                   setShowAdmin(false); setAdminForm({});
                   base44.entities.PlanLectura.list("-created_date", 100).then(setDbPlans);
-                } catch(e) { alert("Error creando plan"); }
+                } catch(e) { toast.error("Error creando plan"); }
                 setSaving(false);
               }} disabled={saving || !adminForm.title} className="w-full py-3.5 mt-2 rounded-xl bg-white/10 text-white border border-white/15 font-sans font-bold text-[14px] hover:bg-white/15 disabled:opacity-40 flex items-center justify-center gap-2">
                 {saving ? <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <><Plus size={16} /> Crear como Nuevo Plan</>}

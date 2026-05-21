@@ -6,6 +6,7 @@ import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import { motion, AnimatePresence } from "framer-motion";
 import { Flame, Trophy, Star, CheckCircle2, Lock, ChevronRight, Zap, Target, Calendar, Users, Sparkles, X, Plus, Award } from "lucide-react";
 import UcdhWatermark from "../components/UcdhWatermark";
@@ -22,7 +23,7 @@ const LEVELS = [
 
 export default function RetosEspirituales() {
   const { user } = useAuth();
-  const isAdmin = user?.role === "admin";
+  const isAdmin = isAdminRole(user);
   const [retos, setRetos] = useState([]);
   const [progresos, setProgresos] = useState([]);
   const [activeReto, setActiveReto] = useState(null);
