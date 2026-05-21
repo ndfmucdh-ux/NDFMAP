@@ -348,22 +348,19 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage, her
   }, [dismissSheet, runSnapBack]);
 
   const handleNavigate = useCallback((href) => {
+    if (!href) return; // guard against divider/undefined clicks
     nativeHaptics.impact('Light');
     cancelAnimationFrame(animFrame.current);
-    // Reset modal state fully before navigating — prevents stale-closure nav bugs
     setPhase("idle");
     setMounted(false);
     onClose();
-    // Defer navigation to next frame so modal state settles first
-    requestAnimationFrame(() => {
-      navigate(href);
-      window.scrollTo({ top: 0 });
-    });
+    navigate(href);
+    window.scrollTo({ top: 0 });
   }, [onClose, navigate]);
 
   if (!mounted) return null;
 
-  const filteredItems = items ? items.filter(i => i.type !== "section") : [];
+  const filteredItems = items ? items.filter(i => i.type !== "section" && i.type !== "divider" && i.href) : [];
   const hero = heroImage || HERO_IMAGES[label] || FALLBACK_IMG;
   const isOpen_ = phase === "open";
   const isDismissing = phase === "dismissing";

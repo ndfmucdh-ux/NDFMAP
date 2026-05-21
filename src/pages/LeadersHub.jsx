@@ -48,14 +48,16 @@ export default function LeadersHub() {
       </div>
 
       <div className="max-w-[1200px] mx-auto px-4 lg:px-20 py-8">
+        {/* Mobile Back */}
+        <div className="lg:hidden mb-4"><BackButton /></div>
         {/* Tabs */}
-        <div className="flex gap-2 mb-8">
+        <div className="flex gap-2 mb-8 overflow-x-auto pb-2 -mx-1 px-1">
           {TABS.map(t => {
             const Icon = t.icon;
             return (
               <button key={t.id} onClick={() => setTab(t.id)}
-                className={`flex items-center gap-2 px-6 py-3 rounded-full font-sans text-[13px] font-bold transition-all border ${
-                  tab === t.id ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold shadow-gold" : "bg-white/3 text-white/50 border-white/8 hover:border-white/20"
+                className={`flex items-center gap-2 px-5 py-3 rounded-full font-sans text-[13px] font-bold transition-all border whitespace-nowrap shrink-0 ${
+                  tab === t.id ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold shadow-gold" : "bg-white/[0.03] text-white/50 border-white/[0.08] hover:border-white/20"
                 }`}>
                 <Icon size={16} /> {t.label}
               </button>
