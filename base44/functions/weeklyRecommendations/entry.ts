@@ -55,7 +55,7 @@ Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const caller = await base44.auth.me();
-    if (caller?.role !== 'admin') {
+    if (!['admin', 'master_admin', 'super_admin'].includes(caller?.role)) {
       return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
     }
 

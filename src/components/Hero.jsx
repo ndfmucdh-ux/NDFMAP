@@ -7,7 +7,7 @@ export default function Hero() {
   const campusName = currentCampus?.name || "Michigan";
 
   return (
-    <section id="inicio" className="relative overflow-hidden">
+    <section id="inicio" aria-label="Hero principal" className="relative overflow-hidden">
       {/* === MOBILE HERO — Compact, no buttons === */}
       <div className="lg:hidden relative flex flex-col items-center justify-center px-6" style={{ height: '22vh', minHeight: '155px', paddingTop: 'calc(env(safe-area-inset-top) + 40px)', paddingBottom: 12 }}>
         <div className="absolute inset-0 overflow-hidden">

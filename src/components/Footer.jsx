@@ -35,7 +35,7 @@ export default function Footer() {
               <p className="font-sans text-white/30 text-[10px] tracking-wider">UCDH — Casa Apostólica de Avivamiento</p>
             </div>
           </div>
-          <nav className="flex flex-wrap gap-x-6 gap-y-3">
+          <nav aria-label="Enlaces del pie de página" className="flex flex-wrap gap-x-6 gap-y-3">
             {links.map(l => (
               <button key={l.label} onClick={() => { navigate(l.href); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="font-sans text-[12px] text-white/45 hover:text-ndfm-gold transition-colors">
                 {l.label}

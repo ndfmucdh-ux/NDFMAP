@@ -25,6 +25,7 @@ export default function FloatingGiveButton() {
     <div ref={ref} className="z-[91] flex flex-col items-end" style={style} {...handlers}>
       <button
         onClick={handleDismiss}
+        aria-label="Cerrar botón de ofrenda"
         className="mb-1 w-5 h-5 bg-black/60 rounded-full flex items-center justify-center text-white/30 hover:text-white transition-colors"
         style={{ minHeight: "unset", minWidth: "unset" }}
       >

@@ -94,8 +94,10 @@ export default function SearchModal({ isOpen, onClose }) {
     <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-start justify-center pt-20 px-6 backdrop-blur-sm" onClick={onClose}>
       <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl w-full max-w-[700px] overflow-hidden shadow-2xl animate-fade-up" onClick={e => e.stopPropagation()}>
         <div className="flex items-center px-6 py-4 border-b border-white/10">
-          <Search size={20} className="text-ndfm-gold flex-shrink-0" />
+          <label htmlFor="ndfm-search" className="sr-only">Buscar en la app</label>
+          <Search size={20} className="text-ndfm-gold flex-shrink-0" aria-hidden="true" />
           <input 
+            id="ndfm-search"
             autoFocus
             value={query}
             onChange={e => setQuery(e.target.value)}
@@ -105,7 +107,7 @@ export default function SearchModal({ isOpen, onClose }) {
           {searching ? (
             <div className="w-5 h-5 border-2 border-ndfm-gold border-t-transparent rounded-full animate-spin flex-shrink-0 mr-2" />
           ) : null}
-          <button onClick={onClose} className="text-white/40 hover:text-white flex-shrink-0"><X size={20} /></button>
+          <button onClick={onClose} aria-label="Cerrar búsqueda" className="text-white/40 hover:text-white flex-shrink-0"><X size={20} /></button>
         </div>
         
         {/* Quick links when no query */}

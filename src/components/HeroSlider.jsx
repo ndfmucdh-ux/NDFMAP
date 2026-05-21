@@ -47,7 +47,11 @@ export default function HeroSlider() {
 
   useEffect(() => {
     if (intervalRef.current) clearInterval(intervalRef.current);
-    intervalRef.current = setInterval(() => setCurrent(c => (c + 1) % slides.length), 5000);
+    // Respect prefers-reduced-motion — pause auto-advance
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+      intervalRef.current = setInterval(() => setCurrent(c => (c + 1) % slides.length), 5000);
+    }
     return () => clearInterval(intervalRef.current);
   }, [slides.length]);
 
@@ -100,7 +104,8 @@ export default function HeroSlider() {
           {slides.map((_, i) => (
             <button
               key={i}
-              onClick={() => { setCurrent(i); clearInterval(intervalRef.current); intervalRef.current = setInterval(() => setCurrent(c => (c + 1) % slides.length), 5000); }}
+              aria-label={`Slide ${i + 1} de ${slides.length}`}
+              onClick={() => { setCurrent(i); clearInterval(intervalRef.current); const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (!prefersReduced) { intervalRef.current = setInterval(() => setCurrent(c => (c + 1) % slides.length), 5000); } }}
               className={`transition-all duration-300 rounded-full ${i === current ? "w-5 h-1.5 bg-ndfm-gold" : "w-1.5 h-1.5 bg-white/25"}`}
             />
           ))}

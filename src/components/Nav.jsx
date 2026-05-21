@@ -206,6 +206,7 @@ export default function Nav() {
   return (
     <>
       <nav
+        aria-label="Navegación principal"
         className={`fixed top-0 left-0 right-0 z-50 hidden lg:flex items-center justify-between px-6 lg:px-16 transition-all duration-400 ${
           scrolled
             ? "bg-[rgba(23,20,17,0.92)] backdrop-blur-xl border-b border-[rgba(209,171,92,0.15)]"
@@ -248,7 +249,7 @@ export default function Nav() {
         {/* Right */}
         <div className="flex items-center gap-2 sm:gap-3">
           <div className="relative hidden lg:block">
-            <button onClick={() => setLangOpen(!langOpen)} className="p-2 text-white/70 hover:text-ndfm-gold transition-colors flex items-center gap-1">
+            <button onClick={() => setLangOpen(!langOpen)} aria-label="Cambiar idioma" className="p-2 text-white/70 hover:text-ndfm-gold transition-colors flex items-center gap-1">
               <Globe size={18} />
             </button>
             {langOpen && (
@@ -282,6 +283,7 @@ export default function Nav() {
           </div>
           <button 
             onClick={() => navigate('/notificaciones')}
+            aria-label={`Notificaciones${unreadCount > 0 ? ` (${unreadCount} sin leer)` : ''}`}
             className="p-2 text-white/70 hover:text-ndfm-gold transition-colors relative hidden lg:block"
           >
             <Bell size={18} />
@@ -293,6 +295,7 @@ export default function Nav() {
           </button>
           <button 
             onClick={() => setSearchOpen(true)}
+            aria-label="Buscar (⌘K)"
             className="p-2 text-white/70 hover:text-ndfm-gold transition-colors hidden lg:flex items-center gap-1.5"
           >
             <Search size={18} />
@@ -300,7 +303,7 @@ export default function Nav() {
           </button>
           {/* Theme toggle removed - uses device system theme */}
           {user ? (
-            <button onClick={() => { navigate('/perfil'); window.scrollTo(0,0); }} className="hidden lg:flex items-center justify-center w-9 h-9 rounded-full bg-ndfm-gold/20 border border-ndfm-gold/50 overflow-hidden hover:scale-105 transition-transform ml-2 shrink-0">
+            <button onClick={() => { navigate('/perfil'); window.scrollTo(0,0); }} aria-label="Mi perfil" className="hidden lg:flex items-center justify-center w-9 h-9 rounded-full bg-ndfm-gold/20 border border-ndfm-gold/50 overflow-hidden hover:scale-105 transition-transform ml-2 shrink-0">
               {user.avatar_url ? <img src={user.avatar_url} className="w-full h-full object-cover" alt="Perfil" /> : <User size={16} className="text-ndfm-gold" />}
             </button>
           ) : (

@@ -89,6 +89,7 @@ export default function MobileTabBar() {
       >
         <button
           onClick={() => setSearchOpen(true)}
+          aria-label="Buscar"
           className="w-10 h-10 rounded-full flex items-center justify-center text-white/60 active:text-ndfm-gold active:scale-90 transition-all"
           style={{ background: "rgba(28,28,30,0.75)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", border: "0.5px solid rgba(255,255,255,0.06)" }}
         >
@@ -96,6 +97,7 @@ export default function MobileTabBar() {
         </button>
         <button
           onClick={() => { navigate("/notificaciones"); window.scrollTo(0, 0); }}
+          aria-label={`Notificaciones${unreadCount > 0 ? ` (${unreadCount} sin leer)` : ''}`}
           className="w-10 h-10 rounded-full flex items-center justify-center text-white/60 active:text-ndfm-gold active:scale-90 transition-all relative"
           style={{ background: "rgba(28,28,30,0.75)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", border: "0.5px solid rgba(255,255,255,0.06)" }}
         >
@@ -108,6 +110,7 @@ export default function MobileTabBar() {
         </button>
         <button
           onClick={() => { navigate("/perfil"); window.scrollTo(0, 0); }}
+          aria-label="Mi perfil"
           className="w-9 h-9 rounded-full flex items-center justify-center overflow-hidden border border-ndfm-gold/40 shrink-0"
           style={{ background: "rgba(209,171,92,0.15)" }}
         >
@@ -129,7 +132,7 @@ export default function MobileTabBar() {
           borderTop: "0.5px solid rgba(255,255,255,0.08)",
         }}
       >
-        <div ref={containerRef} className="relative flex items-center w-full" style={{ height: 54 }}>
+        <div ref={containerRef} role="tablist" aria-label="Navegación principal" className="relative flex items-center w-full" style={{ height: 54 }}>
           {/* Active indicator line */}
           {indicator.ready && activeIdx >= 0 && (
             <div
@@ -153,6 +156,9 @@ export default function MobileTabBar() {
               <button
                 key={tab.label}
                 ref={el => tabRefs.current[i] = el}
+                role="tab"
+                aria-selected={isActive}
+                aria-label={tab.label}
                 onClick={() => handleTab(tab)}
                 className="relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5"
                 style={{

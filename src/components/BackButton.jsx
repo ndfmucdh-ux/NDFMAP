@@ -30,6 +30,7 @@ export default function BackButton({ fallback = "/" }) {
     <button
       type="button"
       onClick={handleBack}
+      aria-label="Volver a la página anterior"
       className="inline-flex items-center gap-2 font-sans text-[12px] font-semibold text-white/70 hover:text-ndfm-gold active:scale-95 transition-all duration-200"
     >
       <ArrowLeft size={14} />
