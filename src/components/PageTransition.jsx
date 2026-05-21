@@ -49,14 +49,12 @@ export default function PageTransition({ children }) {
   }
 
   const dir = directionRef.current;
+  // Text must NEVER appear faded — keep opacity at 1 always.
+  // Only translate horizontally for the iOS slide feel.
   const variants = {
-    initial: dir === 0
-      ? { opacity: 0 }
-      : { x: dir === 1 ? "100%" : "-25%", opacity: dir === 1 ? 1 : 0.6 },
-    animate: { x: 0, opacity: 1 },
-    exit: dir === 0
-      ? { opacity: 0 }
-      : { x: dir === 1 ? "-25%" : "100%", opacity: dir === 1 ? 0.6 : 1 },
+    initial: dir === 0 ? { x: 0 } : { x: dir === 1 ? "100%" : "-15%" },
+    animate: { x: 0 },
+    exit: dir === 0 ? { x: 0 } : { x: dir === 1 ? "-15%" : "100%" },
   };
 
   return (
@@ -67,9 +65,9 @@ export default function PageTransition({ children }) {
         animate="animate"
         exit="exit"
         variants={variants}
-        transition={{ duration: 0.32, ease: [0.32, 0.72, 0, 1] }}
+        transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
         style={{
-          willChange: "transform, opacity",
+          willChange: "transform",
           minHeight: "100vh",
           backgroundColor: "#171411",
         }}
