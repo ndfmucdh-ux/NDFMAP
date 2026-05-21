@@ -9,14 +9,19 @@
 /* ── Helpers ── */
 const isNative = () => typeof window !== 'undefined' && !!window.Capacitor?.isNativePlatform?.();
 
+/* Plugin cache — avoids repeated dynamic imports from esm.sh on every tap */
+const _pluginCache = {};
+
 async function getPlugin(name) {
   if (!isNative()) return null;
+  if (_pluginCache[name] !== undefined) return _pluginCache[name];
   try {
     const mod = await import(`https://esm.sh/@capacitor/${name.toLowerCase()}`);
-    return mod[name] || null;
+    _pluginCache[name] = mod[name] || null;
   } catch {
-    return null;
+    _pluginCache[name] = null;
   }
+  return _pluginCache[name];
 }
 
 /* ═══════════════════════════════════════════

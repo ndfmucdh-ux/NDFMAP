@@ -164,11 +164,8 @@ function ScrollToTop() {
   return null;
 }
 
-/* Auto fade wrapper — re-mounts on route change for a smooth transition */
-function PageFadeWrapper({ children }) {
-  const { pathname } = useLocation();
-  return <div key={pathname} className="animate-[fadeIn_0.2s_ease-out]">{children}</div>;
-}
+/* Page fade removed — was causing flash-of-blank on every route change.
+   Lazy pages + Suspense fallback provide smooth transitions without re-keying. */
 
 const AuthenticatedApp = () => {
   const { user, isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -214,7 +211,6 @@ const AuthenticatedApp = () => {
       <div className="w-full min-h-screen bg-ndfm-dark animate-[fadeIn_0.15s_ease-out]">
         <ScrollToTop />
         <Breadcrumbs />
-        <PageFadeWrapper>
         <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -326,7 +322,6 @@ const AuthenticatedApp = () => {
       <Route path="*" element={<PageNotFound />} />
         </Routes>
         </Suspense>
-        </PageFadeWrapper>
         <PersistentAudioBar />
         <FloatingGiveButton />
         <InstallPrompt />

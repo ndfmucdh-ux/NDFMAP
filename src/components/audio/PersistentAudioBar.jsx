@@ -1,6 +1,30 @@
+import { useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Pause, Square, FastForward, ChevronDown, ChevronUp, Volume2 } from "lucide-react";
 import { useAudioPlayer } from "@/context/AudioPlayerContext";
+
+/* Stable visualizer — heights computed once, not on every render */
+const BAR_HEIGHTS = [
+  [3, 10, 4, 12, 3],
+  [3, 8, 5, 11, 3],
+  [3, 12, 3, 9, 3],
+  [3, 9, 6, 10, 3],
+];
+
+function AudioVisualizer() {
+  return (
+    <div className="flex items-end gap-[2px] h-3">
+      {BAR_HEIGHTS.map((heights, i) => (
+        <motion.div
+          key={i}
+          className="w-[2px] bg-ndfm-gold rounded-full"
+          animate={{ height: heights }}
+          transition={{ duration: 0.8 + i * 0.1, repeat: Infinity, ease: "easeInOut" }}
+        />
+      ))}
+    </div>
+  );
+}
 
 export default function PersistentAudioBar() {
   const { currentSermon, playing, paused, rate, voiceName, minimized, togglePlayPause, stop, cycleRate, setMinimized } = useAudioPlayer();
@@ -29,18 +53,7 @@ export default function PersistentAudioBar() {
               <p className="font-sans text-[12px] font-bold text-white truncate">{currentSermon.title}</p>
               <div className="flex items-center gap-2">
                 <p className="font-sans text-[10px] text-ndfm-gold truncate">{currentSermon.speaker}</p>
-                {playing && !paused && (
-                  <div className="flex items-end gap-[2px] h-3">
-                    {[0, 1, 2, 3].map(i => (
-                      <motion.div
-                        key={i}
-                        className="w-[2px] bg-ndfm-gold rounded-full"
-                        animate={{ height: [3, 8 + Math.random() * 4, 4, 10 + Math.random() * 2, 3] }}
-                        transition={{ duration: 0.8 + i * 0.1, repeat: Infinity, ease: "easeInOut" }}
-                      />
-                    ))}
-                  </div>
-                )}
+                {playing && !paused && <AudioVisualizer />}
               </div>
             </div>
 
