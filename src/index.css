@@ -225,32 +225,8 @@ main, [class*="min-h-screen"] {
 
 /* No page transition wrapper needed — removed to fix iOS back-swipe flash */
 
-/* Light Theme Overrides - Safely targeting non-image text */
-html.light body { background-color: #FAF5EB; color: #2E2A25; }
-html.light body > div:not(.ignore-theme) .bg-ndfm-dark { background-color: #FAF5EB !important; }
-html.light body > div:not(.ignore-theme) .bg-ndfm-deeper { background-color: #F5F0E6 !important; }
-html.light body > div:not(.ignore-theme) .bg-ndfm-surface { background-color: #FFFFFF !important; border-color: rgba(209,171,92,0.3) !important; }
-
-html.light div:not(.relative) > .text-white, 
-html.light h1:not(.relative):not(.absolute), 
-html.light h2:not(.relative):not(.absolute), 
-html.light h3:not(.relative):not(.absolute),
-html.light p:not(.absolute) { 
-  color: #2E2A25; 
-}
-
-/* Exceptions for images and gradients */
-html.light .absolute .text-white,
-html.light .relative img ~ * .text-white,
-html.light .relative img ~ * { color: inherit !important; }
-
-html.light .text-white\/50 { color: rgba(46, 42, 37, 0.65); }
-html.light .text-white\/60 { color: rgba(46, 42, 37, 0.75); }
-html.light .text-white\/70 { color: rgba(46, 42, 37, 0.85); }
-
-html.light .bg-white\/5 { background-color: rgba(46, 42, 37, 0.05); }
-html.light .bg-white\/10 { background-color: rgba(46, 42, 37, 0.08); }
-html.light .border-white\/10 { border-color: rgba(46, 42, 37, 0.15); }
+/* App is locked to dark mode — light theme removed to prevent broken contrast. */
+html.light { color-scheme: dark !important; }
 
 /* Devocional expanded content — matches ClaseCard markdown styling for HTML content */
 .devocional-clase-content h3 {
