@@ -67,9 +67,10 @@ export default function PageTransition({ children }) {
         variants={variants}
         transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
         style={{
-          willChange: "transform",
           minHeight: "100vh",
           backgroundColor: "#171411",
+          WebkitFontSmoothing: "antialiased",
+          MozOsxFontSmoothing: "grayscale",
         }}
       >
         {children}
