@@ -22,7 +22,7 @@ export default function FloatingGiveButton() {
   if (hidden || dismissed) return null;
 
   return (
-    <div ref={ref} className="z-[91] flex flex-col items-end" style={style} {...handlers}>
+    <div ref={ref} className="hidden lg:flex z-[91] flex-col items-end" style={style} {...handlers}>
       <button
         onClick={handleDismiss}
         aria-label="Cerrar botón de ofrenda"

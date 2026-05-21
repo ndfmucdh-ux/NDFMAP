@@ -19,7 +19,10 @@ Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me();
-    if (!user || !['admin', 'master_admin', 'pastor'].includes(user.role)) {
+    const LEADER_ROLES = ['master_admin', 'super_admin', 'admin', 'pastor', 'lider'];
+    const SUPER_EMAILS = ['pastords@me.com', 'endofchaos77@gmail.com'];
+    const isLeader = user && (LEADER_ROLES.includes(user.role) || SUPER_EMAILS.includes(user.email));
+    if (!isLeader) {
       return Response.json({ error: 'Admin required' }, { status: 403 });
     }
 

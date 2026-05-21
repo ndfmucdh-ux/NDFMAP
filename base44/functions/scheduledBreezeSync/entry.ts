@@ -23,11 +23,14 @@ Deno.serve(async (req) => {
     }
 
     const base44 = createClientFromRequest(req);
-    // Security: Allow admin roles + scheduled automation
+    // Security: Allow leader roles + scheduled automation (unauthenticated cron)
+    const LEADER_ROLES = ['master_admin', 'super_admin', 'admin', 'pastor', 'lider'];
+    const SUPER_EMAILS = ['pastords@me.com', 'endofchaos77@gmail.com'];
     const isAuth = await base44.auth.isAuthenticated();
     if (isAuth) {
       const caller = await base44.auth.me();
-      if (!['admin', 'master_admin', 'super_admin'].includes(caller?.role)) {
+      const isLeader = caller && (LEADER_ROLES.includes(caller.role) || SUPER_EMAILS.includes(caller.email));
+      if (!isLeader) {
         return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
       }
     }
