@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
 import { CalendarCheck, Shield, QrCode, CheckCircle, Clock, MapPin, Trophy, Zap, Search, Star, Brain, Loader2, BarChart3 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -16,7 +18,7 @@ import Footer from "../components/Footer";
 
 export default function Asistencia() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const [eventos, setEventos] = useState([]);
   const [scanningEvent, setScanningEvent] = useState(null);
   const [asistencia, setAsistencia] = useState([]);
@@ -70,14 +72,14 @@ export default function Asistencia() {
   const handleScan = async (email) => {
     const currentEvent = scanningEvent;
     setScanningEvent(null);
-    if (!email || !email.includes('@')) { alert('Código QR inválido.'); return; }
+    if (!email || !email.includes('@')) { toast.error('Código QR inválido.'); return; }
     try {
       const users = await base44.entities.User.filter({ email });
       if (users.length > 0) {
         await base44.entities.Asistencia.create({ user_name: users[0].full_name, user_email: users[0].email, event_name: currentEvent.title, date: new Date().toISOString().split('T')[0], status: "presente" });
-        alert(`✅ Asistencia registrada para ${users[0].full_name}`);
-      } else { alert('Usuario no encontrado.'); }
-    } catch (e) { alert('Error al registrar asistencia.'); }
+        toast.success(`Asistencia registrada para ${users[0].full_name}`);
+      } else { toast.error('Usuario no encontrado.'); }
+    } catch (e) { toast.error('Error al registrar asistencia.'); }
   };
 
   const totalAsistencias = asistencia.length;

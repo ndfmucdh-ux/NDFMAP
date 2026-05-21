@@ -6,6 +6,8 @@ import { useNavigate } from "react-router-dom";
 import EditableHeader from "../components/EditableHeader";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 import UcdhWatermark from "../components/UcdhWatermark";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import MinistryBadges from "../components/ministry/MinistryBadges";
@@ -13,7 +15,7 @@ import MinistryBadges from "../components/ministry/MinistryBadges";
 export default function CasasDeVida() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const [casas, setCasas] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showCreate, setShowCreate] = useState(false);
@@ -52,7 +54,7 @@ export default function CasasDeVida() {
     setShowCreate(false);
     setForm({ name: "", day: "Jueves", time: "19:00", zone: "", address: "", description: "" });
     setSaving(false);
-    if (!isAdmin) alert("Tu solicitud para crear una Casa de Vida ha sido enviada. El Pastor aprobará tu grupo.");
+    if (!isAdmin) toast.success("Tu solicitud ha sido enviada. El Pastor aprobará tu grupo.");
   };
 
   const handleApprove = async (casa) => {

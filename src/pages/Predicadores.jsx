@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import { motion } from "framer-motion";
 import { Plus, Mic, X, Save, Upload, Trash2, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -189,7 +190,7 @@ function FounderCard({ name, role, image, delay = 0, onNavigate }) {
 export default function Predicadores() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const isAdmin = ["admin", "super_admin", "master_admin"].includes(user?.role);
+  const isAdmin = isAdminRole(user);
   const [preachers, setPreachers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [editPreacher, setEditPreacher] = useState(null);

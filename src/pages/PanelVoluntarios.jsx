@@ -3,6 +3,8 @@ import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole, isLeaderRole } from "@/lib/roles";
+import { toast } from "sonner";
 import { Calendar, Clock, ShieldAlert, CheckCircle, Plus, Users, Search, Zap, Send, Loader2 } from "lucide-react";
 import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
@@ -14,7 +16,7 @@ const AREAS = ["Ujieres", "Media", "Alabanza", "SuperKids", "Seguridad", "Cafete
 
 export default function PanelVoluntarios() {
   const { user } = useAuth();
-  const isLeader = user?.role === 'admin' || user?.role === 'leader';
+  const isLeader = isAdminRole(user) || isLeaderRole(user);
   const [turnos, setTurnos] = useState([]);
   const [disponibles, setDisponibles] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -77,9 +79,9 @@ export default function PanelVoluntarios() {
       setTeamMembers([...teamMembers, newMember]);
       setShowMemberForm(false);
       setMemberForm({ name: "", role: "", email: "", phone: "", image_url: "", team: selectedTeam });
-      alert('Miembro añadido y sincronizado con la base de datos.');
+      toast.success('Miembro añadido.');
     } catch(e) {
-      alert('Error añadiendo miembro.');
+      toast.error('Error añadiendo miembro.');
     }
   };
 
@@ -95,11 +97,11 @@ export default function PanelVoluntarios() {
     });
     setDisponibles(prev => prev.filter(t => t.id !== id));
     setTurnos(prev => [updated, ...prev]);
-    alert("¡Te has apuntado exitosamente a este turno!");
+    toast.success("¡Te has apuntado a este turno!");
   };
 
   const crearTurnosAdmin = async () => {
-    if(!formAdmin.date || !formAdmin.time || formAdmin.cantidad < 1) return alert("Rellena todos los campos.");
+    if(!formAdmin.date || !formAdmin.time || formAdmin.cantidad < 1) { toast.error("Rellena todos los campos."); return; }
     try {
       const promesas = Array.from({ length: formAdmin.cantidad }).map(() => 
         base44.entities.TurnoVoluntario.create({
@@ -111,11 +113,11 @@ export default function PanelVoluntarios() {
         })
       );
       await Promise.all(promesas);
-      alert(`${formAdmin.cantidad} turnos de ${formAdmin.area} creados exitosamente.`);
+      toast.success(`${formAdmin.cantidad} turnos creados.`);
       setFormAdmin({ area: "Ujieres", date: "", time: "", cantidad: 1 });
       loadData();
     } catch(e) {
-      alert("Error al publicar los turnos.");
+      toast.error("Error al publicar los turnos.");
     }
   };
 
@@ -127,7 +129,7 @@ export default function PanelVoluntarios() {
       setAutoResult(res.data);
       if (res.data.assigned > 0) loadData();
     } catch(e) {
-      alert("Error en auto-asignación: " + (e.message || "Error desconocido"));
+      toast.error("Error en auto-asignación.");
     }
     setAutoAssigning(false);
   };
@@ -267,7 +269,7 @@ export default function PanelVoluntarios() {
                             const updated = await base44.entities.TurnoVoluntario.update(turno.id, { status: "completado" });
                             setTurnos(prev => prev.map(t => t.id === turno.id ? updated : t));
                             await base44.auth.updateMe({ points: (user.points || 0) + 50 });
-                            alert("¡Servicio registrado! Has ganado 50 Puntos de Fe por servir en la congregación.");
+                            toast.success("¡Servicio registrado! +50 Puntos de Fe");
                           }}
                           className="flex items-center justify-center gap-2 bg-green-500/20 text-green-400 border border-green-500/30 font-sans font-bold text-[12px] px-6 py-2.5 rounded-full hover:bg-green-500 hover:text-white transition-all whitespace-nowrap"
                         >

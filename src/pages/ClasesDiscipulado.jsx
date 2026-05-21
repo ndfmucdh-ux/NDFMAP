@@ -6,6 +6,7 @@ import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
 import { BookOpen, Plus, Edit, Trash2, HelpCircle } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 import { base44 } from "@/api/base44Client";
 import ClaseCard from "../components/ClaseCard";
 import ClaseModal from "../components/ClaseModal";
@@ -88,7 +89,7 @@ const LEVELS = [
 
 export default function ClasesDiscipulado() {
   const { user } = useAuth();
-  const isAdmin = ['admin', 'super_admin', 'master_admin'].includes(user?.role);
+  const isAdmin = isAdminRole(user);
   const [expandedId, setExpandedId] = useState(null);
   const [filterLevel, setFilterLevel] = useState("Todos");
   const [dbClasses, setDbClasses] = useState([]);

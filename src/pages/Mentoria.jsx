@@ -7,6 +7,8 @@ import EditableHeader from "../components/EditableHeader";
 import { BookOpen, UserPlus, MessageCircle, Send, X, Shield, CheckSquare, Target, UserCheck, Users } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 import MentorDashboard from "../components/mentoria/MentorDashboard";
 import MentorMatchingPanel from "../components/mentoria/MentorMatchingPanel";
 import BookingPanel from "../components/mentoria/BookingPanel";
@@ -16,7 +18,7 @@ import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function Mentoria() {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminRole(user);
   const [solicitudes, setSolicitudes] = useState([]);
   const [mentors, setMentors] = useState([]);
   const [form, setForm] = useState({ area: "Crecimiento Espiritual", goals: "", mentor_email: "" });
@@ -101,7 +103,7 @@ export default function Mentoria() {
       setSessionData({ date: "", notes: "" });
       setShowSessionForm(false);
     } catch(e) {
-      alert("Error guardando la sesión.");
+      toast.error("Error guardando la sesión.");
     }
   };
 
@@ -117,7 +119,7 @@ export default function Mentoria() {
       });
       setMessages([...messages, newMsg]);
       setChatInput("");
-    } catch(e) { alert("Error enviando mensaje"); }
+    } catch(e) { toast.error("Error enviando mensaje"); }
   };
 
   const handleAiMatchAccepted = async (matchData) => {
@@ -141,11 +143,11 @@ export default function Mentoria() {
       });
       const me = await base44.auth.me();
       if (me) await base44.auth.updateMe({ points: (me.points || 0) + 50 });
-      alert("¡Match creado exitosamente! Tu proceso de mentoría ha comenzado. +50 Puntos de Fe");
+      toast.success("¡Match creado! Tu proceso de mentoría ha comenzado. +50 Puntos de Fe");
       setForm({ area: "Crecimiento Espiritual", goals: "", mentor_email: "" });
       setSelectedCategories([]);
       loadData();
-    } catch(e) { alert("Error al crear el proceso."); }
+    } catch(e) { toast.error("Error al crear el proceso."); }
     setRequesting(false);
   };
 
@@ -169,10 +171,10 @@ export default function Mentoria() {
         await base44.auth.updateMe({ points: (me.points || 0) + 50 }); // 50 pts por solicitar mentoria
       }
 
-      alert("Solicitud de mentoría enviada con éxito. ¡Ganaste 50 Puntos de Fe!");
+      toast.success("Solicitud de mentoría enviada. ¡+50 Puntos de Fe!");
       setForm({ area: "Crecimiento Espiritual", goals: "" });
       loadData();
-    } catch(e) { alert("Error al enviar solicitud."); }
+    } catch(e) { toast.error("Error al enviar solicitud."); }
     setRequesting(false);
   };
 
