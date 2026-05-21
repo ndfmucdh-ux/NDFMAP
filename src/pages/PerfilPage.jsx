@@ -4,6 +4,8 @@ import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import EditableHeader from "../components/EditableHeader";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole, isLeaderRole } from "@/lib/roles";
+import { toast } from "sonner";
 import { User, Mail, LogOut, Award, Star, Zap, Camera, Edit2, Users, Plus, X, Bookmark, BookOpen, MapPin, Calendar as CalendarIcon, Trash2, Download, Trophy, Settings, FileText, Share2 } from "lucide-react";
 import UserBadgesDisplay from "../components/UserBadgesDisplay";
 import GrowthRanking from "../components/GrowthRanking";
@@ -48,8 +50,8 @@ import { motion } from "framer-motion";
 export default function PerfilPage() {
   const navigate = useNavigate();
   const { user, logout, checkAppState } = useAuth();
-  const isAdmin = user?.role === 'admin' || user?.role === 'master_admin';
-  const isLeader = ['master_admin', 'admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care'].includes(user?.role);
+  const isAdmin = isAdminRole(user);
+  const isLeader = isLeaderRole(user);
   
   const [uploading, setUploading] = useState(false);
   const [editingName, setEditingName] = useState(false);
@@ -75,31 +77,32 @@ export default function PerfilPage() {
   const [showExplore, setShowExplore] = useState(false);
 
   useEffect(() => {
-    if (user) {
-      base44.entities.MiembroFamilia.filter({ adult_email: user.email }).then(setFamily).catch(() => {});
-      base44.entities.DevocionalFavorito.filter({ user_email: user.email }).then(setMisFavoritos).catch(() => {});
-      base44.entities.RegistroEvento.filter({ email: user.email }).then(setMisEventos).catch(() => {});
-      base44.entities.NotaBiblica.filter({ user_email: user.email }).then(setMisNotas).catch(() => {});
-      
-      base44.entities.TalentoUsuario.filter({ user_email: user.email }).then(data => {
-        if(data.length > 0) setMiTalento(data[0]);
-      }).catch(() => {});
-      
-      try {
-        const savedV = user.bible_saved ? JSON.parse(user.bible_saved) : [];
-        setMisVersos(savedV);
-      } catch(e) {}
-      
-      base44.entities.RutaAprendizaje.list().then(allRutas => {
-        base44.entities.RutaProgreso.filter({ user_email: user.email }).then(progresos => {
-          const completed = progresos.filter(p => {
-            const ruta = allRutas.find(r => r.id === p.ruta_id);
-            return ruta && p.completed_steps.length === ruta.steps.length;
-          }).map(p => allRutas.find(r => r.id === p.ruta_id));
-          setRutasCompletadas(completed);
-        });
-      });
-    }
+    if (!user) return;
+    // Parse saved verses synchronously (no API call)
+    try {
+      const savedV = user.bible_saved ? JSON.parse(user.bible_saved) : [];
+      setMisVersos(savedV);
+    } catch(e) {}
+
+    // Batch all entity calls into a single Promise.all to avoid rate limiting
+    Promise.all([
+      base44.entities.MiembroFamilia.filter({ adult_email: user.email }),
+      base44.entities.DevocionalFavorito.filter({ user_email: user.email }),
+      base44.entities.RegistroEvento.filter({ email: user.email }),
+      base44.entities.TalentoUsuario.filter({ user_email: user.email }),
+      base44.entities.RutaAprendizaje.list("-created_date", 50),
+      base44.entities.RutaProgreso.filter({ user_email: user.email }),
+    ]).then(([familyData, favData, evtData, talentoData, allRutas, progresos]) => {
+      setFamily(familyData);
+      setMisFavoritos(favData);
+      setMisEventos(evtData);
+      if (talentoData.length > 0) setMiTalento(talentoData[0]);
+      const completed = progresos.filter(p => {
+        const ruta = allRutas.find(r => r.id === p.ruta_id);
+        return ruta && p.completed_steps.length === ruta.steps.length;
+      }).map(p => allRutas.find(r => r.id === p.ruta_id)).filter(Boolean);
+      setRutasCompletadas(completed);
+    }).catch(() => {});
   }, [user]);
 
   const handleAddKid = async () => {
@@ -110,7 +113,7 @@ export default function PerfilPage() {
       setFamily([...family, newKid]);
       setShowAddKid(false);
       setKidForm({ name: "", allergies: "", avatar_url: "" });
-      alert("Miembro añadido exitosamente.");
+      toast.success("Miembro añadido exitosamente.");
     } catch(e) {}
     setSavingKid(false);
   };
@@ -157,7 +160,7 @@ export default function PerfilPage() {
         setMiTalento(nw);
       }
       setShowTalentoForm(false);
-      alert("Información guardada. ¡Gracias por querer servir!");
+      toast.success("Información guardada. ¡Gracias por querer servir!");
       try {
         await base44.functions.invoke("notifyInterestGroupLeaders", { talentoForm: payload });
       } catch(err) {}
@@ -284,7 +287,7 @@ export default function PerfilPage() {
                       following={false}
                       onShare={() => {
                         if (navigator.share) navigator.share({ title: `Perfil de ${user.full_name}`, url: window.location.href });
-                        else { navigator.clipboard.writeText(window.location.href); alert("¡Enlace copiado!"); }
+                        else { navigator.clipboard.writeText(window.location.href); toast.success("¡Enlace copiado!"); }
                       }}
                       isSelf={true}
                     />
@@ -581,9 +584,9 @@ export default function PerfilPage() {
                 <button onClick={() => {
                   if(confirm("¿Estás seguro de que deseas eliminar tu cuenta permanentemente? Esta acción es irreversible y perderás todos tus datos.")) {
                     base44.functions.invoke("deleteMyAccount", {}).then(() => {
-                      alert("Cuenta eliminada correctamente.");
+                      toast.success("Cuenta eliminada correctamente.");
                       logout();
-                    }).catch(() => alert("Error al eliminar la cuenta."));
+                    }).catch(() => toast.error("Error al eliminar la cuenta."));
                   }
                 }} className="flex items-center justify-center gap-2 text-red-400 hover:text-red-300 font-sans text-[13px] font-bold bg-red-500/10 px-8 py-3 rounded-full hover:bg-red-500/20 transition-colors w-full sm:w-auto mt-2 sm:mt-0">
                   <Trash2 size={15} /> Eliminar Cuenta

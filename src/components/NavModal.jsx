@@ -56,7 +56,7 @@ const ITEM_META = {
   "/planes-lectura": { sub: "Lee la Biblia con propósito", tag: "Biblia", img: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=400&q=60" },
   "/blog-predicaciones": { sub: "Resúmenes IA, video y audio", tag: "Sermones", img: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60" },
   "/series-predicaciones": { sub: "Series por tema", tag: "Series", img: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60" },
-  "/predicadores": { sub: "Perfiles y mensajes", tag: "Predicadores", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
+  "/predicadores": { sub: "Perfiles y mensajes", tag: "Predicadores", img: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/45f140b21_IMG_4099.jpg" },
   "/audio-sermones": { sub: "Apple Podcasts · Spotify", tag: "Podcast", img: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60" },
   "/galeria": { sub: "Fotos y videos", tag: "Galería", img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&q=60" },
   "/categorias-eventos": { sub: "Escuelas, fellowship y más", tag: "Eventos", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=60" },
@@ -348,15 +348,17 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage, her
   }, [dismissSheet, runSnapBack]);
 
   const handleNavigate = useCallback((href) => {
-    // Haptic tap feedback on navigation
     nativeHaptics.impact('Light');
-    // Instant close — no dismiss animation, page transition IS the feedback
     cancelAnimationFrame(animFrame.current);
+    // Reset modal state fully before navigating — prevents stale-closure nav bugs
     setPhase("idle");
     setMounted(false);
     onClose();
-    navigate(href);
-    window.scrollTo({ top: 0 });
+    // Defer navigation to next frame so modal state settles first
+    requestAnimationFrame(() => {
+      navigate(href);
+      window.scrollTo({ top: 0 });
+    });
   }, [onClose, navigate]);
 
   if (!mounted) return null;

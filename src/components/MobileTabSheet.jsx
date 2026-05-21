@@ -4,27 +4,27 @@ import { nativeHaptics } from "@/lib/native";
 
 const CRECER_ITEMS = [
   { tag: "BIBLIA", label: "Biblia Interactiva", sub: "Estudio profundo", href: "/biblia", image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=200&q=60" },
-  { tag: "DEVOCIONAL", label: "Devocionales", sub: "Reflexión diaria", href: "/devocionales", image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=200&q=60" },
-  { tag: "BIBLIA", label: "Planes de Lectura", sub: "Lee la Biblia con propósito", href: "/planes-lectura", image: "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=200&q=60" },
+  { tag: "DEVOCIONAL", label: "Devocionales", sub: "Reflexión diaria", href: "/devocionales", image: "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=200&q=60" },
+  { tag: "BIBLIA", label: "Planes de Lectura", sub: "Lee la Biblia con propósito", href: "/planes-lectura", image: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=200&q=60" },
   { tag: "CLASES", label: "Clases de Discipulado", sub: "Lecciones interactivas", href: "/clases-discipulado", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=200&q=60" },
-  { tag: "RUTAS", label: "Rutas de Aprendizaje", sub: "Aprendizaje paso a paso", href: "/rutas", image: "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=200&q=60" },
-  { tag: "RETOS", label: "Retos Espirituales", sub: "Desafíos semanales", href: "/retos", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&q=60" },
-  { tag: "MENTORÍA", label: "Mentoría", sub: "Mentoría 1-a-1", href: "/mentoria", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&q=60" },
-  { tag: "NOTAS", label: "Notas Espirituales", sub: "Lo que Dios te habla", href: "/notas", image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=200&q=60" },
-  { tag: "UNIVERSIDAD", label: "Universidad: Dimensiones", sub: "Escuela Dimensiones", href: "/universidad", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=200&q=60" },
+  { tag: "RUTAS", label: "Rutas de Aprendizaje", sub: "Aprendizaje paso a paso", href: "/rutas", image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=200&q=60" },
+  { tag: "RETOS", label: "Retos Espirituales", sub: "Desafíos semanales", href: "/retos", image: "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=200&q=60" },
+  { tag: "MENTORÍA", label: "Mentoría", sub: "Mentoría 1-a-1", href: "/mentoria", image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&q=60" },
+  { tag: "NOTAS", label: "Notas Espirituales", sub: "Lo que Dios te habla", href: "/notas", image: "https://images.unsplash.com/photo-1517842645767-c639042777db?w=200&q=60" },
+  { tag: "UNIVERSIDAD", label: "Universidad: Dimensiones", sub: "Escuela Dimensiones", href: "/universidad", image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=200&q=60" },
 ];
 
 const CONECTAR_ITEMS = [
   { tag: "EVENTOS", label: "Calendario", sub: "Próximos eventos", href: "/calendario", image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=200&q=60" },
-  { tag: "EVENTOS", label: "Categorías de Eventos", sub: "Explora por tipo", href: "/categorias-eventos", image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=200&q=60" },
-  { tag: "ORACIÓN", label: "Muro de Oración", sub: "Oremos juntos", href: "/oracion", image: "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=200&q=60" },
+  { tag: "EVENTOS", label: "Categorías de Eventos", sub: "Explora por tipo", href: "/categorias-eventos", image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=200&q=60" },
+  { tag: "ORACIÓN", label: "Muro de Oración", sub: "Oremos juntos", href: "/oracion", image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=200&q=60" },
   { tag: "ORACIÓN", label: "Canal de Oración", sub: "Tiempo real", href: "/canal-oracion", image: "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=200&q=60" },
-  { tag: "COMUNIDAD", label: "Noticias", sub: "Últimas novedades", href: "/noticias", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&q=60" },
-  { tag: "COMUNIDAD", label: "Chat Comunitario", sub: "Conversación abierta", href: "/chat", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&q=60" },
-  { tag: "COMUNIDAD", label: "Testimonios", sub: "Historias de fe", href: "/testimonios", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&q=60" },
-  { tag: "COMUNIDAD", label: "Directorio", sub: "Conecta con la familia", href: "/directorio", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&q=60" },
-  { tag: "MINISTERIOS", label: "Hub de Ministerios", sub: "Encuentra tu lugar", href: "/ministerios-hub", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&q=60" },
-  { tag: "MINISTERIOS", label: "Voluntarios", sub: "Sirve con pasión", href: "/voluntarios", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&q=60" },
+  { tag: "COMUNIDAD", label: "Noticias", sub: "Últimas novedades", href: "/noticias", image: "https://images.unsplash.com/photo-1504711434969-e33886168d9c?w=200&q=60" },
+  { tag: "COMUNIDAD", label: "Chat Comunitario", sub: "Conversación abierta", href: "/chat", image: "https://images.unsplash.com/photo-1516321165247-4aa89a48be28?w=200&q=60" },
+  { tag: "COMUNIDAD", label: "Testimonios", sub: "Historias de fe", href: "/testimonios", image: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=200&q=60" },
+  { tag: "COMUNIDAD", label: "Directorio", sub: "Conecta con la familia", href: "/directorio", image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=200&q=60" },
+  { tag: "MINISTERIOS", label: "Hub de Ministerios", sub: "Encuentra tu lugar", href: "/ministerios-hub", image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=200&q=60" },
+  { tag: "MINISTERIOS", label: "Voluntarios", sub: "Sirve con pasión", href: "/voluntarios", image: "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=200&q=60" },
   { tag: "DAR", label: "Sembrar", sub: "Diezmos y ofrendas", href: "/donaciones", image: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=200&q=60" },
 ];
 

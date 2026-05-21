@@ -73,7 +73,7 @@ export default function MobileTabBar() {
       {/* ═══ Top action icons ═══ */}
       <div
         className="lg:hidden fixed top-0 right-0 z-[52] flex items-center gap-2 pr-3"
-        style={{ paddingTop: "calc(env(safe-area-inset-top) + 6px)" }}
+        style={{ paddingTop: "calc(env(safe-area-inset-top) + 12px)" }}
       >
         <button
           onClick={() => setSearchOpen(true)}
