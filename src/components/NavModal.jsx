@@ -259,12 +259,15 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage, her
     b.style.right = "0";
     b.style.overflow = "hidden";
     return () => {
-      b.style.position = "";
-      b.style.top = "";
-      b.style.left = "";
-      b.style.right = "";
-      b.style.overflow = "";
-      window.scrollTo(0, savedScrollY.current);
+      // Only restore if body is still locked (handleNavigate may have already unlocked)
+      if (b.style.position === "fixed") {
+        b.style.position = "";
+        b.style.top = "";
+        b.style.left = "";
+        b.style.right = "";
+        b.style.overflow = "";
+        window.scrollTo(0, savedScrollY.current);
+      }
     };
   }, [isOpen]);
 
@@ -348,9 +351,19 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage, her
   }, [dismissSheet, runSnapBack]);
 
   const handleNavigate = useCallback((href) => {
-    if (!href) return; // guard against divider/undefined clicks
+    if (!href) return;
     nativeHaptics.impact('Light');
     cancelAnimationFrame(animFrame.current);
+
+    // Manually undo body scroll lock BEFORE navigation to prevent
+    // cleanup's window.scrollTo from firing during route change (causes iOS double-jump)
+    const b = document.body;
+    b.style.position = "";
+    b.style.top = "";
+    b.style.left = "";
+    b.style.right = "";
+    b.style.overflow = "";
+
     setPhase("idle");
     setMounted(false);
     onClose();
