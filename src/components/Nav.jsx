@@ -4,7 +4,7 @@ import { Menu, X, Search, Bell, User, Globe } from "lucide-react";
 import SearchModal from "./SearchModal";
 import NavModal from "./NavModal";
 import { useAuth } from "@/lib/AuthContext";
-import { base44 } from "@/api/base44Client";
+
 import { useTenant } from "@/context/TenantContext";
 import { isLeaderRole } from "@/lib/roles";
 import useUnreadNotifications from "@/hooks/useUnreadNotifications";
