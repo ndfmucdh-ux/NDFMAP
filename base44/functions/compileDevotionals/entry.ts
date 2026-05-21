@@ -1,9 +1,13 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    
+    const user = await base44.auth.me();
+    if (!user || !['admin', 'master_admin', 'super_admin'].includes(user.role)) {
+      return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+    }
+
     const devotionals = await base44.asServiceRole.entities.Devocional.list("-created_date", 20);
     if (devotionals.length === 0) return Response.json({ success: true, message: "No devocionales" });
 

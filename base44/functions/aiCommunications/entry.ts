@@ -84,6 +84,9 @@ Deno.serve(async (req) => {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me();
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    if (!['admin', 'master_admin', 'super_admin', 'pastor', 'lider'].includes(user.role)) {
+      return Response.json({ error: 'Forbidden: Leadership access required' }, { status: 403 });
+    }
 
     const { action, department, purpose, recipients, subject, customBody, language, ctaText, ctaUrl } = await req.json();
 

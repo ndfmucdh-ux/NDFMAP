@@ -23,6 +23,14 @@ Deno.serve(async (req) => {
     }
 
     const base44 = createClientFromRequest(req);
+    // Security: Allow admin roles + scheduled automation
+    const isAuth = await base44.auth.isAuthenticated();
+    if (isAuth) {
+      const caller = await base44.auth.me();
+      if (!['admin', 'master_admin', 'super_admin'].includes(caller?.role)) {
+        return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+      }
+    }
 
     // ═══ 1. SYNC PEOPLE ═══
     console.log('[ScheduledSync] Starting people sync...');
