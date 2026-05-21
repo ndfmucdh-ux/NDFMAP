@@ -3,15 +3,15 @@ import { useNavigate } from "react-router-dom";
 import { nativeHaptics } from "@/lib/native";
 
 const CRECER_ITEMS = [
-  { tag: "DEVOCIONAL", label: "Devocionales", sub: "Reflexión diaria", href: "/devocionales", image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=200&q=60" },
   { tag: "BIBLIA", label: "Biblia Interactiva", sub: "Estudio profundo", href: "/biblia", image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=200&q=60" },
+  { tag: "DEVOCIONAL", label: "Devocionales", sub: "Reflexión diaria", href: "/devocionales", image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=200&q=60" },
   { tag: "BIBLIA", label: "Planes de Lectura", sub: "Lee la Biblia con propósito", href: "/planes-lectura", image: "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=200&q=60" },
   { tag: "CLASES", label: "Clases de Discipulado", sub: "Lecciones interactivas", href: "/clases-discipulado", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=200&q=60" },
   { tag: "RUTAS", label: "Rutas de Aprendizaje", sub: "Aprendizaje paso a paso", href: "/rutas", image: "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=200&q=60" },
   { tag: "RETOS", label: "Retos Espirituales", sub: "Desafíos semanales", href: "/retos", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&q=60" },
   { tag: "MENTORÍA", label: "Mentoría", sub: "Mentoría 1-a-1", href: "/mentoria", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&q=60" },
-  { tag: "UNIVERSIDAD", label: "Universidad: Dimensiones", sub: "Escuela Dimensiones", href: "/universidad", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=200&q=60" },
   { tag: "NOTAS", label: "Notas Espirituales", sub: "Lo que Dios te habla", href: "/notas", image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=200&q=60" },
+  { tag: "UNIVERSIDAD", label: "Universidad: Dimensiones", sub: "Escuela Dimensiones", href: "/universidad", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=200&q=60" },
 ];
 
 const CONECTAR_ITEMS = [
