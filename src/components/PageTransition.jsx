@@ -69,8 +69,6 @@ export default function PageTransition({ children }) {
         style={{
           minHeight: "100vh",
           backgroundColor: "#171411",
-          WebkitFontSmoothing: "antialiased",
-          MozOsxFontSmoothing: "grayscale",
         }}
       >
         {children}
