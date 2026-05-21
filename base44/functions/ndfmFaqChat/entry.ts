@@ -68,31 +68,6 @@ INSTRUCCIONES:
       ? `${historyText}\nUsuario: ${message}`
       : message;
 
-    const response = await base44.integrations.Core.InvokeLLM({
-      prompt: fullPrompt,
-      response_json_schema: {
-        type: "object",
-        properties: {
-          reply: { type: "string", description: "The assistant reply in Spanish" },
-          suggested_links: {
-            type: "array",
-            items: {
-              type: "object",
-              properties: {
-                label: { type: "string" },
-                href: { type: "string" }
-              }
-            },
-            description: "Up to 3 relevant app links"
-          }
-        },
-        required: ["reply"]
-      },
-      model: "gemini_3_flash",
-      add_context_from_internet: false
-    });
-
-    // Inject system context via a second call with the system prompt
     const aiResponse = await base44.integrations.Core.InvokeLLM({
       prompt: `${systemPrompt}\n\n---\nConversación:\n${fullPrompt}\n\nResponde como el asistente de NDFM.`,
       response_json_schema: {

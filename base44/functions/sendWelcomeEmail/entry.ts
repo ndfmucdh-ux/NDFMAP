@@ -76,6 +76,15 @@ Deno.serve(async (req) => {
   }
 
   try {
+    // Security: Allow admin roles + scheduled automation
+    const isAuth = await base44.auth.isAuthenticated();
+    if (isAuth) {
+      const caller = await base44.auth.me();
+      if (!['admin', 'master_admin', 'super_admin'].includes(caller?.role)) {
+        return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+      }
+    }
+
     const users = await base44.asServiceRole.entities.User.list("-created_date", 10);
     const cutoff = new Date(Date.now() - 15 * 60 * 1000).toISOString();
     const newUsers = users.filter(u => u.created_date >= cutoff && u.email);

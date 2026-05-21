@@ -54,7 +54,11 @@ function buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl, bgIma
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    
+    const caller = await base44.auth.me();
+    if (caller?.role !== 'admin') {
+      return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+    }
+
     // Get all users
     const users = await base44.asServiceRole.entities.User.list('-created_date', 500);
     const allDevocionales = await base44.asServiceRole.entities.Devocional.filter({ published: true }, '-created_date', 20);
