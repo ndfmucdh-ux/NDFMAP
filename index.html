@@ -59,12 +59,6 @@
       .jfk-bubble { display: none !important; }
       iframe.goog-te-menu-frame { display: none !important; }
     </style>
-    <script>
-      if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js');
-        });
-      }
-    </script>
+    <!-- Service worker removed — was causing stale cache / dual-React issues -->
   </body>
 </html>

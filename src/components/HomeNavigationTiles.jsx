@@ -4,8 +4,7 @@ import { ChevronRight } from "lucide-react";
 import NavModal from "./NavModal";
 import { useAuth } from "@/lib/AuthContext";
 import { nativeHaptics } from "@/lib/native";
-
-const LEADER_ROLES = ["admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
+import { LEADER_ROLES } from "@/lib/roles";
 
 const TILES = [
   // ── Redes Apostólicas ──

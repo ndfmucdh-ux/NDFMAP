@@ -1,21 +1,18 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import * as jose from 'npm:jose@5.2.4';
 
-const WEBHOOK_PUBLIC_KEY = Deno.env.get("WIX_PAYMENTS_WEBHOOK_PUBLIC_KEY");
-
 Deno.serve(async (req) => {
   try {
-    // 1. Read the raw body (JWT string)
     const rawBody = await req.text();
     console.log("Webhook received, body length:", rawBody.length);
 
-    // 2. Fail closed if public key is missing
+    const WEBHOOK_PUBLIC_KEY = Deno.env.get("WIX_PAYMENTS_WEBHOOK_PUBLIC_KEY");
     if (!WEBHOOK_PUBLIC_KEY) {
       console.error("Missing WIX_PAYMENTS_WEBHOOK_PUBLIC_KEY — cannot verify webhook");
       return new Response("Missing public key", { status: 500 });
     }
 
-    // 3. Verify JWT signature (RS256)
+    // Verify JWT signature (RS256)
     const publicKey = await jose.importSPKI(WEBHOOK_PUBLIC_KEY, "RS256");
     const { payload: rawPayload } = await jose.jwtVerify(rawBody, publicKey, {
       algorithms: ["RS256"],
@@ -23,20 +20,16 @@ Deno.serve(async (req) => {
 
     console.log("JWT verified successfully");
 
-    // 4. Double-nested parse: rawPayload.data -> event -> event.data -> eventData
     const event = JSON.parse(rawPayload.data);
     const eventType = event.eventType;
     console.log("Event type:", eventType);
 
     const eventData = JSON.parse(event.data);
 
-    // 5. Initialize base44 SDK in service role (webhook has no user auth)
     const base44 = createClientFromRequest(req);
 
-    // 6. Route by event type
     if (eventType === "wix.ecom.v1.order_approved") {
       const order = eventData.actionEvent.body.order;
-
       const checkoutId = order.checkoutId;
       const totalAmount = order.priceSummary?.total?.amount || "0";
       const currency = order.currency || "USD";
@@ -44,7 +37,6 @@ Deno.serve(async (req) => {
       const billingContact = order.billingInfo?.contactDetails || {};
       const buyerName = [billingContact.firstName, billingContact.lastName].filter(Boolean).join(" ") || buyerEmail;
 
-      // Build items summary
       const lineItems = order.lineItems || [];
       const itemsSummary = lineItems.map(li => ({
         name: li.productName?.original || "Item",
@@ -52,23 +44,24 @@ Deno.serve(async (req) => {
         price: li.price?.amount || "0",
       }));
 
-      console.log("Order approved:", {
-        checkoutId,
-        buyerEmail,
-        buyerName,
-        total: totalAmount,
-        currency,
-        itemCount: lineItems.length,
-      });
+      console.log("Order approved:", { checkoutId, buyerEmail, buyerName, total: totalAmount, currency, itemCount: lineItems.length });
 
-      // Determine if this is a donation or store order based on item names
+      // ═══ IDEMPOTENCY CHECK — prevent duplicate processing on webhook retries ═══
+      const referenceKey = `wix-${checkoutId}`;
+      const existingDonations = await base44.asServiceRole.entities.Donacion.filter({ reference: referenceKey });
+      const existingOrders = await base44.asServiceRole.entities.StoreOrder.filter({ notes: `Checkout ID: ${checkoutId}` });
+
+      if (existingDonations.length > 0 || existingOrders.length > 0) {
+        console.log("Duplicate webhook — already processed checkoutId:", checkoutId);
+        return new Response("Already processed", { status: 200 });
+      }
+
       const isDonation = lineItems.some(li =>
         (li.productName?.original || "").toLowerCase().includes("siembra") ||
         (li.productName?.original || "").toLowerCase().includes("donaci")
       );
 
       if (isDonation) {
-        // Record as a Donacion
         try {
           await base44.asServiceRole.entities.Donacion.create({
             user_email: buyerEmail,
@@ -77,7 +70,7 @@ Deno.serve(async (req) => {
             date: new Date().toISOString().split("T")[0],
             type: "online",
             status: "completada",
-            reference: `wix-${checkoutId}`,
+            reference: referenceKey,
             notes: `Pago en línea — ${itemsSummary.map(i => i.name).join(", ")}`,
           });
           console.log("Donation recorded for:", buyerEmail);
@@ -85,7 +78,6 @@ Deno.serve(async (req) => {
           console.error("Error creating Donacion:", e.message);
         }
       } else {
-        // Record as a StoreOrder
         try {
           await base44.asServiceRole.entities.StoreOrder.create({
             user_email: buyerEmail,
@@ -119,12 +111,9 @@ Deno.serve(async (req) => {
       console.log("Unhandled event type:", eventType);
     }
 
-    // Always return 200 to acknowledge receipt
     return new Response("OK", { status: 200 });
   } catch (error) {
     console.error("Webhook handler error:", error.message, error.stack);
-    // Return 200 anyway to prevent retries on parse/logic errors
-    // Return 500 only for truly transient failures
     return new Response("Error", { status: 500 });
   }
 });

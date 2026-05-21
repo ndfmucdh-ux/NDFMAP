@@ -11,6 +11,7 @@ import PersistentAudioBar from '@/components/audio/PersistentAudioBar';
 import PendingApprovalScreen from '@/components/approval/PendingApprovalScreen';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ChatWidget from './components/ChatWidget';
+import { isSuperAdmin } from './lib/roles';
 import FloatingGiveButton from './components/FloatingGiveButton';
 import FirstTimeSplash from './components/effects/FirstTimeSplash';
 import Breadcrumbs from './components/Breadcrumbs';
@@ -200,8 +201,7 @@ const AuthenticatedApp = () => {
     }
   }
 
-  const SUPER_EMAILS = ["pastords@me.com", "endofchaos77@gmail.com"];
-  if (user && user.status === 'pending_approval' && !SUPER_EMAILS.includes(user.email)) {
+  if (user && user.status === 'pending_approval' && !isSuperAdmin(user)) {
     return <PendingApprovalScreen user={user} />;
   }
 

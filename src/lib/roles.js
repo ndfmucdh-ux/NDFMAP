@@ -4,6 +4,11 @@
 
 export const SUPER_ADMIN_EMAILS = ["pastords@me.com", "endofchaos77@gmail.com"];
 
+export const LEADER_ROLES = [
+  "super_admin", "master_admin", "admin", "pastor", "lider",
+  "worship_leader", "av_team", "production", "floor_manager"
+];
+
 /**
  * Returns the effective role for a user, treating SUPER_ADMIN_EMAILS as super_admin.
  */
@@ -26,4 +31,12 @@ export function isAdminRole(user) {
  */
 export function isSuperAdmin(user) {
   return getEffectiveRole(user) === "super_admin";
+}
+
+/**
+ * Checks if a user has any leadership-level role.
+ */
+export function isLeaderRole(user) {
+  const role = getEffectiveRole(user);
+  return LEADER_ROLES.includes(role);
 }

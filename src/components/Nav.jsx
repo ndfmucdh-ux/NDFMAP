@@ -6,11 +6,11 @@ import NavModal from "./NavModal";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import { useTenant } from "@/context/TenantContext";
+import { LEADER_ROLES, SUPER_ADMIN_EMAILS, isLeaderRole } from "@/lib/roles";
 import MobileTabBar from "./MobileTabBar";
 
 
-const LEADER_ROLES = ["master_admin","admin","pastor","lider","worship_leader","av_team","production","floor_manager"];
-const SUPER_EMAILS = ["pastords@me.com","endofchaos77@gmail.com"];
+// Roles & super-emails imported from lib/roles.js
 
 const navLinks = [
 {
@@ -230,7 +230,7 @@ export default function Nav() {
 
         {/* Desktop links — click opens elegant modal card */}
         <ul className="hidden lg:flex items-center gap-1 list-none">
-          {navLinks.filter(link => !link.leaderOnly || LEADER_ROLES.includes(user?.role) || SUPER_EMAILS.includes(user?.email)).map((link) =>
+          {navLinks.filter(link => !link.leaderOnly || isLeaderRole(user)).map((link) =>
           <li key={link.label}>
               <button
               onClick={() => link.items ? setActiveModal(activeModal === link.label ? null : link.label) : scrollTo(link.href)}
@@ -326,7 +326,7 @@ export default function Nav() {
           isOpen={activeModal === link.label}
           onClose={() => setActiveModal(null)}
           label={link.label}
-          items={link.items.filter(item => !item.leaderOnly || LEADER_ROLES.includes(user?.role) || SUPER_EMAILS.includes(user?.email))}
+          items={link.items.filter(item => !item.leaderOnly || isLeaderRole(user))}
         />
       ))}
 

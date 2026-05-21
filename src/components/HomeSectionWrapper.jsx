@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Settings, ExternalLink, EyeOff, ChevronUp, ChevronDown, LayoutGrid, Pencil } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
+import { isAdminRole } from "@/lib/roles";
 
 const SECTION_META = {
   slider:       { label: "Carrusel",           editHref: null },
@@ -31,7 +32,7 @@ const SECTION_META = {
 export default function HomeSectionWrapper({ id, children, onEditClick, onHide, onMoveUp, onMoveDown, isFirst, isLast, index = 0 }) {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const isAdmin = user?.role === "admin";
+  const isAdmin = isAdminRole(user);
   const [showMenu, setShowMenu] = useState(false);
   // First 3 sections render immediately (above-fold); rest lazy-load
   const [visible, setVisible] = useState(isFirst || index < 3);
