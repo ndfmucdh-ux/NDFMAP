@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { Settings, Bell, BellRing, Globe, Shield, Eye, Lock, Smartphone, Fingerprint } from "lucide-react";
 import { nativeBiometrics } from "@/lib/native";
+import DeleteAccountSection from "./DeleteAccountSection";
 
 function BiometricToggle({ user }) {
   const [bioAvailable, setBioAvailable] = useState(false);
@@ -111,6 +112,9 @@ export default function ProfileSettings({ user, onTogglePref }) {
 
       {/* Biometric Auth */}
       <BiometricToggle user={user} />
+
+      {/* Delete Account */}
+      <DeleteAccountSection />
 
       {/* Language */}
       <div className="bg-gradient-to-br from-[#1E1920] to-[#1C1916] border border-sky-500/15 rounded-[2rem] p-6 lg:p-8 shadow-[0_0_25px_rgba(14,165,233,0.06)]">

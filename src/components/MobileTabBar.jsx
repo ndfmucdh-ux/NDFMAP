@@ -39,6 +39,8 @@ export default function MobileTabBar() {
   const containerRef = useRef(null);
   const tabRefs = useRef([]);
   const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
+  const scrollPositions = useRef({});
+  const prevTabIdx = useRef(-1);
 
   const activeIdx = getActiveTabIdx(location.pathname);
 
@@ -55,6 +57,14 @@ export default function MobileTabBar() {
     setIndicator({ left: er.left - br.left, width: er.width, ready: true });
   }, [activeIdx, location.pathname]);
 
+  // Save scroll position when leaving a tab
+  useEffect(() => {
+    if (prevTabIdx.current >= 0 && prevTabIdx.current !== activeIdx) {
+      scrollPositions.current[prevTabIdx.current] = window.scrollY;
+    }
+    prevTabIdx.current = activeIdx;
+  }, [activeIdx]);
+
   const handleTab = (tab) => {
     nativeHaptics.impact('Light');
     // Crecer and Conectar open a bottom sheet instead of navigating
@@ -64,8 +74,17 @@ export default function MobileTabBar() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
+    // Save current scroll before navigating
+    if (activeIdx >= 0) scrollPositions.current[activeIdx] = window.scrollY;
+    const targetIdx = TABS.indexOf(tab);
     navigate(tab.path);
-    window.scrollTo({ top: 0 });
+    // Restore scroll for target tab (next frame so DOM has rendered)
+    const saved = scrollPositions.current[targetIdx];
+    if (saved > 0) {
+      requestAnimationFrame(() => window.scrollTo(0, saved));
+    } else {
+      window.scrollTo({ top: 0 });
+    }
   };
 
   return (
