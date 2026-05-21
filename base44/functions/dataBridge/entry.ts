@@ -7,6 +7,10 @@ Deno.serve(async (req) => {
   }
   try {
     const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me();
+    if (!user || !['admin', 'master_admin', 'super_admin'].includes(user.role)) {
+      return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+    }
     const body = await req.json().catch(() => ({}));
     const { entity, filter = {}, sort = '-created_date', limit = 1000 } = body;
     if (!entity) return Response.json({ error: 'entity name is required' }, { status: 400 });
