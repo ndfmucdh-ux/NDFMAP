@@ -248,26 +248,17 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage, her
     return () => window.removeEventListener("keydown", h);
   }, [isOpen, onClose]);
 
-  /* ── iOS body scroll lock — position:fixed pattern ── */
+  /* ── Scroll lock — simple overflow:hidden (no position:fixed = no iOS scroll-jump) ── */
   useEffect(() => {
     if (!isOpen) return;
-    savedScrollY.current = window.scrollY;
+    const html = document.documentElement;
     const b = document.body;
-    b.style.position = "fixed";
-    b.style.top = `-${savedScrollY.current}px`;
-    b.style.left = "0";
-    b.style.right = "0";
+    const prev = { htmlOv: html.style.overflow, bodyOv: b.style.overflow };
+    html.style.overflow = "hidden";
     b.style.overflow = "hidden";
     return () => {
-      // Only restore if body is still locked (handleNavigate may have already unlocked)
-      if (b.style.position === "fixed") {
-        b.style.position = "";
-        b.style.top = "";
-        b.style.left = "";
-        b.style.right = "";
-        b.style.overflow = "";
-        window.scrollTo(0, savedScrollY.current);
-      }
+      html.style.overflow = prev.htmlOv;
+      b.style.overflow = prev.bodyOv;
     };
   }, [isOpen]);
 
@@ -354,16 +345,6 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage, her
     if (!href) return;
     nativeHaptics.impact('Light');
     cancelAnimationFrame(animFrame.current);
-
-    // Manually undo body scroll lock BEFORE navigation to prevent
-    // cleanup's window.scrollTo from firing during route change (causes iOS double-jump)
-    const b = document.body;
-    b.style.position = "";
-    b.style.top = "";
-    b.style.left = "";
-    b.style.right = "";
-    b.style.overflow = "";
-
     setPhase("idle");
     setMounted(false);
     onClose();
