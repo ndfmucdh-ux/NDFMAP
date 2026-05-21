@@ -67,9 +67,6 @@ export default function MobileTabBar() {
 
   const handleTab = (tab) => {
     nativeHaptics.impact('Light');
-    // Crecer and Conectar open a bottom sheet instead of navigating
-    if (tab.label === "Crecer") { setSheetType("crecer"); return; }
-    if (tab.label === "Conectar") { setSheetType("conectar"); return; }
     if (location.pathname === tab.path) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
