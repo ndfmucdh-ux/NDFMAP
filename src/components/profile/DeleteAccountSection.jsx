@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Trash2, AlertTriangle } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { toast } from "@/components/ui/use-toast";
 
 export default function DeleteAccountSection() {
   const [showConfirm, setShowConfirm] = useState(false);
@@ -10,8 +11,14 @@ export default function DeleteAccountSection() {
   const handleDelete = async () => {
     if (confirmText !== "ELIMINAR") return;
     setDeleting(true);
-    await base44.functions.invoke("deleteMyAccount", {});
-    base44.auth.logout("/");
+    try {
+      await base44.auth.updateMe({ status: "deleted", deleted_at: new Date().toISOString() });
+      await base44.functions.invoke("deleteMyAccount", {});
+      await base44.auth.logout("/");
+    } catch (error) {
+      setDeleting(false);
+      toast({ title: "No se pudo eliminar la cuenta", description: "Intenta nuevamente o contacta a un administrador." });
+    }
   };
 
   return (

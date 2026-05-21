@@ -18,7 +18,9 @@
       }
       document.documentElement.style.setProperty('-webkit-overflow-scrolling', 'touch');
 
-      if(localStorage.getItem('ndfm-theme') === 'light') {
+      const savedTheme = localStorage.getItem('ndfm-theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      if (savedTheme === 'light' || (!savedTheme && prefersLight)) {
         document.documentElement.classList.add('light');
       }
     </script>

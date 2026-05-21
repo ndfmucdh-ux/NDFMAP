@@ -581,16 +581,7 @@ export default function PerfilPage() {
                 <button onClick={() => logout()} className="flex items-center gap-2 text-white/50 hover:text-white font-sans text-[13px] font-bold bg-white/5 px-8 py-3 rounded-full hover:bg-white/10 transition-colors w-full sm:w-auto">
                   <LogOut size={15} /> Cerrar sesión segura
                 </button>
-                <button onClick={() => {
-                  if(confirm("¿Estás seguro de que deseas eliminar tu cuenta permanentemente? Esta acción es irreversible y perderás todos tus datos.")) {
-                    base44.functions.invoke("deleteMyAccount", {}).then(() => {
-                      toast.success("Cuenta eliminada correctamente.");
-                      logout();
-                    }).catch(() => toast.error("Error al eliminar la cuenta."));
-                  }
-                }} className="flex items-center justify-center gap-2 text-red-400 hover:text-red-300 font-sans text-[13px] font-bold bg-red-500/10 px-8 py-3 rounded-full hover:bg-red-500/20 transition-colors w-full sm:w-auto mt-2 sm:mt-0">
-                  <Trash2 size={15} /> Eliminar Cuenta
-                </button>
+
               </div>
 
             </motion.div>
