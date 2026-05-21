@@ -63,21 +63,54 @@ export default function MobileTabBar() {
     prevTabIdx.current = activeIdx;
   }, [activeIdx]);
 
+  // Multi-stack navigation: each tab remembers its last sub-page (like native iOS).
+  // Tapping a tab returns to where you left off in that tab.
+  // Double-tap the active tab to pop to that tab's root.
+  const TAB_STACK_KEY = "__tab_stack";
+  const getTabStack = () => {
+    try { return JSON.parse(sessionStorage.getItem(TAB_STACK_KEY) || "{}"); }
+    catch { return {}; }
+  };
+  const saveTabStack = (stack) => {
+    try { sessionStorage.setItem(TAB_STACK_KEY, JSON.stringify(stack)); } catch {}
+  };
+
+  // Remember the current path under its tab whenever we visit a sub-page
+  useEffect(() => {
+    if (activeIdx < 0) return;
+    const stack = getTabStack();
+    stack[activeIdx] = location.pathname;
+    saveTabStack(stack);
+  }, [location.pathname, activeIdx]);
+
   const handleTab = (tab) => {
     nativeHaptics.impact('Light');
-    const isActiveTab = TABS.indexOf(tab) === activeIdx;
+    const targetIdx = TABS.indexOf(tab);
+    const isActiveTab = targetIdx === activeIdx;
+
     if (isActiveTab) {
-      // Re-tapping active tab: scroll to top, do not push history
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Re-tapping active tab: if on the tab's root, scroll to top.
+      // If on a sub-page, pop back to the tab root.
+      if (location.pathname === tab.path) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const stack = getTabStack();
+        delete stack[targetIdx];
+        saveTabStack(stack);
+        navigate(tab.path, { replace: true });
+      }
       return;
     }
+
     // Save current scroll before navigating
     if (activeIdx >= 0) scrollPositions.current[activeIdx] = window.scrollY;
-    const targetIdx = TABS.indexOf(tab);
-    // Replace history when switching tabs — prevents swipe-back from walking through
-    // every tab the user visited (which caused landing on /red-ucdh, etc).
-    // Sub-page navigation still pushes history normally.
-    navigate(tab.path, { replace: true });
+
+    // Restore this tab's last sub-page (multi-stack behavior). Replace history
+    // so swipe-back skips tab hops and goes to the actual previous page.
+    const stack = getTabStack();
+    const lastPath = stack[targetIdx] && stack[targetIdx] !== tab.path ? stack[targetIdx] : tab.path;
+    navigate(lastPath, { replace: true });
+
     // Restore scroll for target tab (next frame so DOM has rendered)
     const saved = scrollPositions.current[targetIdx];
     if (saved > 0) {

@@ -18,6 +18,8 @@ import Breadcrumbs from './components/Breadcrumbs';
 import InstallPrompt from './components/InstallPrompt';
 import MobileTabBar from './components/MobileTabBar';
 import MobileBackChevron from './components/MobileBackChevron';
+import PageTransition from './components/PageTransition';
+import GlobalPullToRefresh from './components/GlobalPullToRefresh';
 
 // ═══ Lazy-loaded pages — only downloaded when the route is visited ═══
 const Home = lazy(() => import('./pages/Home'));
@@ -196,7 +198,9 @@ const AuthenticatedApp = () => {
       <div className="w-full min-h-screen bg-ndfm-dark animate-[fadeIn_0.15s_ease-out]">
         <ScrollToTop />
         <Breadcrumbs />
+        <GlobalPullToRefresh />
         <Suspense fallback={<PageLoader />}>
+        <PageTransition>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/calendario" element={<CalendarioEventos />} />
@@ -306,6 +310,7 @@ const AuthenticatedApp = () => {
       <Route path="/miembros" element={<NuevosMiembros />} />
       <Route path="*" element={<PageNotFound />} />
         </Routes>
+        </PageTransition>
         </Suspense>
         <PersistentAudioBar />
         <FloatingGiveButton />
