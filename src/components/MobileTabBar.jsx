@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { Home, Tv, Users, User, Bell, Search, BookOpen, Sprout, Heart } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
-import { base44 } from "@/api/base44Client";
+import useUnreadNotifications from "@/hooks/useUnreadNotifications";
 import SearchModal from "./SearchModal";
 import MobileTabSheet from "./MobileTabSheet";
 import { nativeHaptics } from "@/lib/native";
@@ -33,7 +33,7 @@ export default function MobileTabBar() {
   const location = useLocation();
   const { user } = useAuth();
   const [searchOpen, setSearchOpen] = useState(false);
-  const [unreadCount, setUnreadCount] = useState(0);
+  const unreadCount = useUnreadNotifications(user);
   const [sheetType, setSheetType] = useState(null);
 
   const containerRef = useRef(null);
@@ -42,19 +42,7 @@ export default function MobileTabBar() {
 
   const activeIdx = getActiveTabIdx(location.pathname);
 
-  /* Notification count */
-  useEffect(() => {
-    if (!user) return;
-    const fn = () => {
-      base44.entities.Notificacion.list("-date", 30).then(res => {
-        const my = res.filter(n => !n.user_email || n.user_email === user.email);
-        setUnreadCount(my.filter(n => !n.read).length);
-      }).catch(() => {});
-    };
-    fn();
-    const id = setInterval(fn, 120000);
-    return () => clearInterval(id);
-  }, [user]);
+  // Notification count provided by shared useUnreadNotifications hook
 
   /* Indicator position */
   useLayoutEffect(() => {
