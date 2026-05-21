@@ -14,7 +14,7 @@ export default function EventTileCard({ ev, i, isAdmin, registering, registeredE
       onClick={() => onSelect(ev)}
       className="group bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-[1.75rem] overflow-hidden cursor-pointer hover:border-ndfm-gold/30 hover:shadow-[0_16px_56px_rgba(209,171,92,0.08)] transition-all duration-600 relative">
       <div className="relative h-[210px] overflow-hidden">
-        <img src={ev.image_url || ev.image || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-[1.2s] ease-out" />
+        <img src={ev.image_url || ev.image || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-[1.2s] ease-out" style={{ objectPosition: 'center 30%' }} />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0F0D0B] via-[#0F0D0B]/30 to-transparent" />
         <div className="absolute top-5 left-5 bg-white/95 backdrop-blur-xl rounded-2xl p-3.5 text-center shadow-[0_4px_20px_rgba(0,0,0,0.15)] min-w-[64px]">
           <p className="font-sans text-[9px] font-bold text-ndfm-gold-deep uppercase leading-none tracking-wider">{ES_MONTHS[d.getMonth()]?.slice(0,3)}</p>

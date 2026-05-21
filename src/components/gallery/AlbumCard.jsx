@@ -29,6 +29,7 @@ export default function AlbumCard({ name, photos, onClick, index }) {
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             alt={name}
             loading="lazy"
+            style={{ objectPosition: 'center 30%' }}
           />
         ) : (
           <div className="w-full h-full bg-ndfm-surface flex items-center justify-center">

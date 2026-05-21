@@ -21,7 +21,7 @@ export default function GraceEventCard({ event: ev, index, onSelect, onRegister,
       className="group bg-ndfm-surface border border-white/8 rounded-[1.5rem] overflow-hidden cursor-pointer hover:border-ndfm-gold/30 hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-all duration-500"
     >
       <div className="relative h-[200px] overflow-hidden">
-        <img src={ev.image_url || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+        <img src={ev.image_url || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" style={{ objectPosition: 'center 30%' }} />
         <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-transparent to-transparent" />
         {/* Date Badge */}
         <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md rounded-2xl p-2.5 text-center shadow-xl min-w-[50px]">
