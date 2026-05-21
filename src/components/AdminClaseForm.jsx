@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { X, Upload, Wand2, Loader2, Save } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import AiImageGenerator from "./AiImageGenerator";
+import SelectionSheet from "@/components/ui/SelectionSheet";
+import { toast } from "@/components/ui/use-toast";
 
 const LEVELS = ["Fundamentos", "Crecimiento", "Intermedio", "Avanzado"];
 
@@ -17,7 +19,7 @@ export default function AdminClaseForm({ initialData, onSave, onClose }) {
   const [generating, setGenerating] = useState(false);
 
   const handleAiGenerate = async () => {
-    if (!form.title.trim()) return alert("Escribe un título primero.");
+    if (!form.title.trim()) return toast({ title: "Título requerido", description: "Escribe un título primero." });
     setGenerating(true);
     try {
       const result = await base44.integrations.Core.InvokeLLM({
@@ -75,7 +77,7 @@ FORMATO EXACTO (usa Markdown):
       });
       setForm(prev => ({ ...prev, content: result }));
     } catch(e) {
-      alert("Error generando contenido. Intenta de nuevo.");
+      toast({ title: "Error generando contenido", description: "Intenta de nuevo." });
     }
     setGenerating(false);
   };
@@ -120,13 +122,13 @@ ${result.output.raw_text}`,
         setForm(prev => ({ ...prev, content: formatted }));
       }
     } catch(e) {
-      alert("Error procesando archivo.");
+      toast({ title: "Error procesando archivo", description: "Intenta subirlo nuevamente." });
     }
     setSaving(false);
   };
 
   const handleSave = () => {
-    if (!form.title || !form.content) return alert("Título y contenido son requeridos.");
+    if (!form.title || !form.content) return toast({ title: "Faltan datos", description: "Título y contenido son requeridos." });
     onSave(form);
   };
 
@@ -146,16 +148,20 @@ ${result.output.raw_text}`,
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block font-sans text-[11px] text-white/50 uppercase tracking-wider mb-2">Nivel</label>
-              <select value={form.level} onChange={e => setForm({...form, level: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
-                {LEVELS.map(l => <option key={l} value={l}>{l}</option>)}
-              </select>
+              <SelectionSheet
+                label="Nivel"
+                value={form.level}
+                onChange={(value) => setForm({...form, level: value})}
+                options={LEVELS.map(l => ({ value: l, label: l }))}
+              />
             </div>
             <div>
-              <label className="block font-sans text-[11px] text-white/50 uppercase tracking-wider mb-2">Icono</label>
-              <select value={form.icon} onChange={e => setForm({...form, icon: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
-                {["Sparkles","Star","Shield","Heart","Flame","Users","Zap","Cross","BookOpen"].map(i => <option key={i} value={i}>{i}</option>)}
-              </select>
+              <SelectionSheet
+                label="Icono"
+                value={form.icon}
+                onChange={(value) => setForm({...form, icon: value})}
+                options={["Sparkles","Star","Shield","Heart","Flame","Users","Zap","Cross","BookOpen"].map(i => ({ value: i, label: i }))}
+              />
             </div>
           </div>
 

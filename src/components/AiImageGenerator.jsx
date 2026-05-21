@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Wand2, Sparkles, X } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { toast } from "@/components/ui/use-toast";
 
 export default function AiImageGenerator({ onImageGenerated, contextHint = "" }) {
   const [open, setOpen] = useState(false);
@@ -19,7 +20,7 @@ export default function AiImageGenerator({ onImageGenerated, contextHint = "" })
       const { url } = await base44.integrations.Core.GenerateImage({ prompt: fullPrompt });
       setPreview(url);
     } catch (e) {
-      alert("Error generando imagen con IA. Intenta de nuevo.");
+      toast({ title: "Error generando imagen", description: "Intenta de nuevo." });
     }
     setGenerating(false);
   };

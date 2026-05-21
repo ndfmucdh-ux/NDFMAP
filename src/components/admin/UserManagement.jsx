@@ -3,6 +3,8 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { Search, User, Mail, Shield, Award, ChevronDown, UserPlus, MoreHorizontal, Ban, CheckCircle2, Clock } from "lucide-react";
 import MasterAdminActions from "./MasterAdminActions";
+import SelectionSheet from "@/components/ui/SelectionSheet";
+import { toast } from "@/components/ui/use-toast";
 import { SUPER_ADMIN_EMAILS, getEffectiveRole } from "@/lib/roles";
 
 export default function UserManagement({ users, onRefresh }) {
@@ -60,7 +62,7 @@ export default function UserManagement({ users, onRefresh }) {
   const handleInvite = async () => {
     if (!inviteEmail) return;
     await base44.users.inviteUser(inviteEmail, inviteRole);
-    alert(`Invitación enviada a ${inviteEmail}`);
+    toast({ title: "Invitación enviada", description: `Se envió una invitación a ${inviteEmail}.` });
     setInviteEmail("");
     setShowInvite(false);
   };
@@ -124,12 +126,16 @@ export default function UserManagement({ users, onRefresh }) {
             <input value={inviteEmail} onChange={e => setInviteEmail(e.target.value)} placeholder="email@ejemplo.com" className="w-full px-4 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none focus:border-ndfm-gold" />
           </div>
           <div>
-            <label className="block font-sans text-[11px] text-white/50 mb-1">Rol</label>
-            <select value={inviteRole} onChange={e => setInviteRole(e.target.value)} className="px-4 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px]">
-              <option value="user">Miembro</option>
-              <option value="leader">Líder</option>
-              <option value="admin">Admin</option>
-            </select>
+            <SelectionSheet
+              label="Rol"
+              value={inviteRole}
+              onChange={setInviteRole}
+              options={[
+                { value: "user", label: "Miembro" },
+                { value: "leader", label: "Líder" },
+                { value: "admin", label: "Admin" },
+              ]}
+            />
           </div>
           <button onClick={handleInvite} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-6 py-2.5 rounded-xl hover:bg-ndfm-gold-light">Enviar</button>
         </div>

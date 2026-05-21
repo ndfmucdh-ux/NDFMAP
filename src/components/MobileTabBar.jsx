@@ -65,8 +65,10 @@ export default function MobileTabBar() {
 
   const handleTab = (tab) => {
     nativeHaptics.impact('Light');
-    if (location.pathname === tab.path) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    const isActiveTab = TABS.indexOf(tab) === activeIdx;
+    if (isActiveTab) {
+      navigate(tab.path, { replace: true });
+      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
       return;
     }
     // Save current scroll before navigating

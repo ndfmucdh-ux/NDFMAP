@@ -2,6 +2,7 @@ import { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { X, Save, Upload, Wand2 } from "lucide-react";
 import AiImageGenerator from "../AiImageGenerator";
+import { toast } from "@/components/ui/use-toast";
 
 export default function CategoryTileEditor({ category, currentData, pageSettingId, onSave, onClose }) {
   const [form, setForm] = useState({
@@ -16,7 +17,7 @@ export default function CategoryTileEditor({ category, currentData, pageSettingI
     try {
       await onSave(category, form);
     } catch (e) {
-      alert("Error guardando");
+      toast({ title: "Error guardando", description: "Intenta nuevamente." });
     }
     setSaving(false);
     onClose();
