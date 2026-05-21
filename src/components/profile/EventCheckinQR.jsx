@@ -1,36 +1,74 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { QrCode, Check, Zap, Flame, Sparkles } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { motion, AnimatePresence } from "framer-motion";
 
+// Module-level cache to dedupe concurrent status calls across multiple mounts
+// of this component on the same page. Prevents hammering the eventCheckin
+// endpoint (which hits the per-function rate limit at 5+ rapid calls).
+let _statusCache = { ts: 0, promise: null, data: null };
+const STATUS_TTL = 30 * 1000; // 30s
+
+function fetchStatusOnce() {
+  const now = Date.now();
+  if (_statusCache.data && now - _statusCache.ts < STATUS_TTL) {
+    return Promise.resolve(_statusCache.data);
+  }
+  if (_statusCache.promise) return _statusCache.promise;
+  _statusCache.promise = base44.functions
+    .invoke("eventCheckin", { action: "status" })
+    .then(res => {
+      _statusCache.data = res.data;
+      _statusCache.ts = Date.now();
+      _statusCache.promise = null;
+      return res.data;
+    })
+    .catch(err => {
+      _statusCache.promise = null;
+      return null;
+    });
+  return _statusCache.promise;
+}
+
 export default function EventCheckinQR({ user }) {
-  const [status, setStatus] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [status, setStatus] = useState(_statusCache.data);
+  const [loading, setLoading] = useState(!_statusCache.data);
   const [checking, setChecking] = useState(false);
   const [result, setResult] = useState(null);
+  const mountedRef = useRef(true);
 
   useEffect(() => {
-    checkStatus();
-  }, []);
+    mountedRef.current = true;
+    if (!user?.email) { setLoading(false); return; }
+    fetchStatusOnce().then(data => {
+      if (!mountedRef.current) return;
+      setStatus(data);
+      setLoading(false);
+    });
+    return () => { mountedRef.current = false; };
+  }, [user?.email]);
 
-  const checkStatus = async () => {
-    setLoading(true);
-    const res = await base44.functions.invoke("eventCheckin", { action: "status" });
-    setStatus(res.data);
-    setLoading(false);
+  const refreshStatus = async () => {
+    _statusCache = { ts: 0, promise: null, data: null }; // bust cache
+    const data = await fetchStatusOnce();
+    if (mountedRef.current) setStatus(data);
   };
 
   const doCheckin = async () => {
     setChecking(true);
-    const res = await base44.functions.invoke("eventCheckin", { action: "checkin" });
-    setResult(res.data);
-    if (res.data.success || res.data.already_checked_in) {
-      checkStatus();
-    }
-    setChecking(false);
-    // Clear celebration after 5 seconds
-    if (res.data.success) {
-      setTimeout(() => setResult(null), 5000);
+    try {
+      const res = await base44.functions.invoke("eventCheckin", { action: "checkin" });
+      setResult(res.data);
+      if (res.data?.success || res.data?.already_checked_in) {
+        await refreshStatus();
+      }
+      if (res.data?.success) {
+        setTimeout(() => mountedRef.current && setResult(null), 5000);
+      }
+    } catch (err) {
+      setResult({ error: true, message: "No se pudo registrar ahora. Intenta de nuevo." });
+    } finally {
+      setChecking(false);
     }
   };
 
