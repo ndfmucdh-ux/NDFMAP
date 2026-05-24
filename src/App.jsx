@@ -20,6 +20,7 @@ import MobileTabBar from './components/MobileTabBar';
 import MobileBackChevron from './components/MobileBackChevron';
 import PageTransition from './components/PageTransition';
 import GlobalPullToRefresh from './components/GlobalPullToRefresh';
+import SwipeBackGuard from './components/SwipeBackGuard';
 
 // ═══ Lazy-loaded pages — only downloaded when the route is visited ═══
 const Home = lazy(() => import('./pages/Home'));
@@ -196,6 +197,7 @@ const AuthenticatedApp = () => {
       <TenantProvider>
       <AudioPlayerProvider>
       <div className="w-full min-h-screen bg-ndfm-dark animate-[fadeIn_0.15s_ease-out]">
+        <SwipeBackGuard />
         <ScrollToTop />
         <Breadcrumbs />
         <GlobalPullToRefresh />
