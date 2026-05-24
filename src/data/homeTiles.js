@@ -97,6 +97,19 @@ const HOME_TILES = [
     ],
   },
 
+  // ── Sembrar (Dar) ──
+  {
+    label: "Sembrar", href: "/donaciones",
+    image: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800&q=60",
+    imgPos: "center 50%",
+    items: [
+      { label: "Dar / Donaciones", href: "/donaciones" },
+      { label: "Tienda Sanctuary", href: "/sanctuary" },
+      { label: "Tienda FCD", href: "/tienda-fcd" },
+      { label: "Mis Envíos", href: "/mis-envios" },
+    ],
+  },
+
   // ── Comunidad ──
   {
     label: "Comunidad", href: "/comunidad",
