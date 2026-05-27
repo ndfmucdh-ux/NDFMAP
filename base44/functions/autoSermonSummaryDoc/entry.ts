@@ -5,6 +5,15 @@ Deno.serve(async (req) => {
     const body = await req.json();
     const base44 = createClientFromRequest(req);
 
+    // Only allow trigger invocations or admins
+    const isTrigger = !!body?.event?.type;
+    if (!isTrigger) {
+      const user = await base44.auth.me().catch(() => null);
+      if (!user || !['admin', 'master_admin', 'super_admin'].includes(user.role)) {
+        return Response.json({ error: 'Forbidden' }, { status: 403 });
+      }
+    }
+
     const sermon = body.data;
     if (!sermon || !sermon.title) {
       return Response.json({ status: 'skipped', reason: 'No sermon title' });

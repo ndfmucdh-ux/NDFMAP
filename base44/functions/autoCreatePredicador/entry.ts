@@ -4,8 +4,18 @@ Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const payload = await req.json();
+
+    // Only allow trigger invocations or admins
+    const isTrigger = !!payload?.event?.type;
+    if (!isTrigger) {
+      const user = await base44.auth.me().catch(() => null);
+      if (!user || !['admin', 'master_admin', 'super_admin'].includes(user.role)) {
+        return Response.json({ error: 'Forbidden' }, { status: 403 });
+      }
+    }
+
     const sermon = payload.data;
-    
+
     if (!sermon || !sermon.speaker) return Response.json({ success: true, message: "No speaker" });
     
     const predicadores = await base44.asServiceRole.entities.Predicador.filter({ name: sermon.speaker });

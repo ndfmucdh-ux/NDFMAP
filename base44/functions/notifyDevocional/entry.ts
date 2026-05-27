@@ -59,6 +59,16 @@ Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
         const body = await req.json();
+
+        // Only allow trigger invocations or admins
+        const isTrigger = !!body?.event?.type;
+        if (!isTrigger) {
+            const user = await base44.auth.me().catch(() => null);
+            if (!user || !['admin', 'master_admin', 'super_admin'].includes(user.role)) {
+                return Response.json({ error: 'Forbidden' }, { status: 403 });
+            }
+        }
+
         const devocional = body.data;
         if (!devocional || !devocional.published) return Response.json({ status: 'ignored' });
 

@@ -1,6 +1,9 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
-const PROTECTED_EMAILS = ["pastords@me.com", "endofchaos77@gmail.com"];
+const PROTECTED_EMAILS = (Deno.env.get("SUPER_ADMIN_EMAILS") || "")
+  .split(",")
+  .map(e => e.trim().toLowerCase())
+  .filter(Boolean);
 
 Deno.serve(async (req) => {
     try {
@@ -12,7 +15,7 @@ Deno.serve(async (req) => {
         }
 
         // Security: Prevent deletion of super admin accounts
-        if (PROTECTED_EMAILS.includes(user.email)) {
+        if (PROTECTED_EMAILS.includes((user.email || "").toLowerCase())) {
             return Response.json({ error: 'Protected accounts cannot be deleted' }, { status: 403 });
         }
 

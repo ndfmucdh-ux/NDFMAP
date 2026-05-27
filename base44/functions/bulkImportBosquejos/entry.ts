@@ -87,11 +87,16 @@ function parseSeriesFromFilename(filename) {
   return "";
 }
 
+const SUPER_ADMIN_EMAILS = (Deno.env.get("SUPER_ADMIN_EMAILS") || "")
+  .split(",").map(e => e.trim().toLowerCase()).filter(Boolean);
+
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me();
-    if (!user || (user.role !== 'admin' && !['pastords@me.com', 'endofchaos77@gmail.com'].includes(user.email))) {
+    const email = (user?.email || "").toLowerCase();
+    const isAdmin = user && ['admin', 'master_admin', 'super_admin'].includes(user.role);
+    if (!user || (!isAdmin && !SUPER_ADMIN_EMAILS.includes(email))) {
       return Response.json({ error: 'Admin required' }, { status: 403 });
     }
 

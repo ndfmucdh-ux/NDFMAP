@@ -57,6 +57,11 @@ function buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl, bgIma
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
+    // Require authentication — only authenticated users (typically the submitter
+    // via entity trigger, or admins) can fan out leader notifications.
+    const user = await base44.auth.me().catch(() => null);
+    if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+
     const { talentoForm } = await req.json();
 
     const html = buildNdfmEmail({

@@ -1,9 +1,26 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
+// Restrict CORS to known NDFM origins (prevents data leakage to arbitrary sites)
+const ALLOWED_ORIGINS = [
+  'https://naciondefe.com',
+  'https://www.naciondefe.com',
+  'https://naciondefemichigan.base44.app',
+];
+function corsHeadersFor(req) {
+  const origin = req.headers.get('Origin') || '';
+  const allow = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
+  return {
+    'Access-Control-Allow-Origin': allow,
+    'Vary': 'Origin',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+  };
+}
+
 Deno.serve(async (req) => {
-  // Handle CORS preflight
+  const cors = corsHeadersFor(req);
   if (req.method === 'OPTIONS') {
-    return new Response(null, { headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Authorization' } });
+    return new Response(null, { headers: cors });
   }
   try {
     const base44 = createClientFromRequest(req);
@@ -35,7 +52,7 @@ Deno.serve(async (req) => {
     const clean = all.map(({ id, created_date, updated_date, created_by, ...rest }) => rest);
 
     return new Response(JSON.stringify({ success: true, entity, count: clean.length, data: clean }), {
-      headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }
+      headers: { 'Content-Type': 'application/json', ...cors }
     });
   } catch (e) {
     return Response.json({ error: e.message }, { status: 500 });
