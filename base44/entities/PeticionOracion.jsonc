@@ -22,10 +22,75 @@
       "type": "number",
       "title": "Orando por ti",
       "default": 0
+    },
+    "privacy": {
+      "type": "string",
+      "enum": [
+        "publica",
+        "lideres",
+        "privada"
+      ],
+      "default": "publica",
+      "title": "Privacidad"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "activa",
+        "respondida"
+      ],
+      "default": "activa"
+    },
+    "assigned_intercessor": {
+      "type": "string",
+      "title": "Intercesor asignado (email)"
+    },
+    "praying_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "title": "Emails orando"
     }
   },
   "required": [
     "texto",
     "categoria"
-  ]
+  ],
+  "rls": {
+    "create": null,
+    "read": {
+      "$or": [
+        {
+          "data.privacy": "publica"
+        },
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
 }
