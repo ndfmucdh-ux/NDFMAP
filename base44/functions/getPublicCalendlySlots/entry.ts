@@ -3,6 +3,10 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
+    // Require authenticated app user — prevents anonymous abuse of the Calendly connector
+    const user = await base44.auth.me().catch(() => null);
+    if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+
     const { accessToken } = await base44.asServiceRole.connectors.getConnection('calendly');
 
     const userRes = await fetch('https://api.calendly.com/users/me', {

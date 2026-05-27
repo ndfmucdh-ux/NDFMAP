@@ -59,7 +59,16 @@ Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const { event, data } = await req.json();
-    
+
+    // Only allow trigger invocations or admins
+    const isTrigger = !!event?.type;
+    if (!isTrigger) {
+      const user = await base44.auth.me().catch(() => null);
+      if (!user || !['admin', 'master_admin', 'super_admin'].includes(user.role)) {
+        return Response.json({ error: 'Forbidden' }, { status: 403 });
+      }
+    }
+
     if (!data || !data.formulario_id) {
       return Response.json({ skipped: true, reason: "No form response data" });
     }
