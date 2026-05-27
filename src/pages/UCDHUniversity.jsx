@@ -2,7 +2,7 @@ import UniversityNav from "../components/university/UniversityNav";
 import UniversityHero from "../components/university/UniversityHero";
 import UniversityAbout from "../components/university/UniversityAbout";
 import UniversityTicker from "../components/university/UniversityTicker";
-import UniversityCourses from "../components/university/UniversityCourses.jsx";
+import UniversityCourses from "../components/university/UniversityCourses";
 import MoodleSyncPanel from "../components/university/MoodleSyncPanel";
 import UniversityBenefits from "../components/university/UniversityBenefits";
 import UniversityVision from "../components/university/UniversityVision";
