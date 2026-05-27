@@ -1,7 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
-const BREEZE_ICAL_URL = "https://ndfmucdh.breezechms.com/events/feed/MjY3Nzc5LzA%3D";
-
 function parseICalEvents(icalText) {
   const events = [];
   const blocks = icalText.split("BEGIN:VEVENT");
@@ -66,6 +64,11 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
     
+    const BREEZE_ICAL_URL = Deno.env.get("BREEZE_ICAL_URL");
+    if (!BREEZE_ICAL_URL) {
+      return Response.json({ error: 'BREEZE_ICAL_URL not configured' }, { status: 500 });
+    }
+
     const response = await fetch(BREEZE_ICAL_URL);
     if (!response.ok) {
       return Response.json({ error: 'Failed to fetch Breeze calendar', status: response.status }, { status: 500 });

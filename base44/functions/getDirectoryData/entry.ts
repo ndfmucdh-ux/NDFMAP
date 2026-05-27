@@ -9,6 +9,11 @@ Deno.serve(async (req) => {
             return Response.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
+        const ALLOWED_ROLES = ['admin', 'master_admin', 'super_admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care'];
+        if (!ALLOWED_ROLES.includes(user.role)) {
+            return Response.json({ error: 'Forbidden: Leadership role required' }, { status: 403 });
+        }
+
         // Using service role to get full directory data for all users safely
         const allUsers = await base44.asServiceRole.entities.User.list();
         

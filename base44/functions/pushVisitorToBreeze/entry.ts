@@ -18,8 +18,10 @@ async function breezeGet(path, params = {}) {
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    // This can be called from automations (service role) or by admin
-    const isAuth = await base44.auth.isAuthenticated();
+    const user = await base44.auth.me();
+    if (!user) {
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    }
 
     const { first_name, last_name, email, phone } = await req.json();
 
