@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
-const LOGO_URL = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
-const APP_URL = "https://naciondefe.com";
+const LOGO_URL = Deno.env.get("APP_LOGO_URL") || "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
+const APP_URL = Deno.env.get("APP_URL") || "https://naciondefe.com";
 
 const DEPT_IMAGES = {
   "Adoración": "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=1200&q=80",

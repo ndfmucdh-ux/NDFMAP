@@ -105,7 +105,10 @@ const DESTRUCTIVE_ACTIONS = new Set([
 ]);
 
 const LEADER_ROLES = ['master_admin', 'super_admin', 'admin', 'pastor', 'lider'];
-const SUPER_EMAILS = ['pastords@me.com', 'endofchaos77@gmail.com'];
+const SUPER_EMAILS = (Deno.env.get("SUPER_ADMIN_EMAILS") || "")
+  .split(",")
+  .map(e => e.trim().toLowerCase())
+  .filter(Boolean);
 
 Deno.serve(async (req) => {
   try {
@@ -124,7 +127,7 @@ Deno.serve(async (req) => {
 
     // Security: Destructive operations require leader role
     if (DESTRUCTIVE_ACTIONS.has(action)) {
-      const isLeader = LEADER_ROLES.includes(user.role) || SUPER_EMAILS.includes(user.email);
+      const isLeader = LEADER_ROLES.includes(user.role) || SUPER_EMAILS.includes((user.email || "").toLowerCase());
       if (!isLeader) {
         console.warn(`[BreezeAPI] BLOCKED: ${user.email} (role: ${user.role}) attempted destructive action: ${action}`);
         return Response.json({ error: 'Forbidden: Leader access required for this operation' }, { status: 403 });

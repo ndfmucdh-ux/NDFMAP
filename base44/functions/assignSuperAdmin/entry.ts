@@ -1,6 +1,9 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
-const SUPER_ADMIN_EMAILS = ["pastords@me.com", "endofchaos77@gmail.com"];
+const SUPER_ADMIN_EMAILS = (Deno.env.get("SUPER_ADMIN_EMAILS") || "")
+  .split(",")
+  .map(e => e.trim().toLowerCase())
+  .filter(Boolean);
 
 Deno.serve(async (req) => {
   try {
@@ -12,7 +15,7 @@ Deno.serve(async (req) => {
     }
 
     // Only super admin emails can run this
-    if (!SUPER_ADMIN_EMAILS.includes(user.email)) {
+    if (!SUPER_ADMIN_EMAILS.includes((user.email || "").toLowerCase())) {
       return Response.json({ error: 'Forbidden' }, { status: 403 });
     }
 
@@ -24,7 +27,7 @@ Deno.serve(async (req) => {
       const results = [];
       
       for (const u of allUsers) {
-        if (SUPER_ADMIN_EMAILS.includes(u.email)) {
+        if (SUPER_ADMIN_EMAILS.includes((u.email || "").toLowerCase())) {
           try {
             await base44.asServiceRole.entities.User.update(u.id, { 
               role: 'super_admin', 

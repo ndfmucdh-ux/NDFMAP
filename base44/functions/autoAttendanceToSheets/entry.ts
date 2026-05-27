@@ -5,6 +5,16 @@ Deno.serve(async (req) => {
     const body = await req.json();
     const base44 = createClientFromRequest(req);
 
+    // Only allow trigger invocations (entity automation payload includes `event`)
+    // or admin users. Block anonymous / regular-user direct invocations.
+    const isTriggerInvocation = !!body.event && !!body.event.type;
+    if (!isTriggerInvocation) {
+      const user = await base44.auth.me().catch(() => null);
+      if (!user || !['admin', 'master_admin', 'super_admin'].includes(user.role)) {
+        return Response.json({ error: 'Forbidden' }, { status: 403 });
+      }
+    }
+
     const attendance = body.data;
     if (!attendance || !attendance.user_email) {
       return Response.json({ status: 'skipped', reason: 'No attendance data' });
