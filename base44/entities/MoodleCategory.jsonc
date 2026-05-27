@@ -1,0 +1,46 @@
+{
+  "name": "MoodleCategory",
+  "type": "object",
+  "properties": {
+    "moodle_id": {
+      "type": "number",
+      "title": "Moodle Category ID"
+    },
+    "name": {
+      "type": "string",
+      "title": "Nombre"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
+    },
+    "parent_id": {
+      "type": "number",
+      "default": 0,
+      "title": "ID de Categor\u00eda Padre"
+    },
+    "course_count": {
+      "type": "number",
+      "default": 0,
+      "title": "Cantidad de Cursos"
+    },
+    "visible": {
+      "type": "boolean",
+      "default": true,
+      "title": "Visible"
+    },
+    "depth": {
+      "type": "number",
+      "default": 1,
+      "title": "Profundidad"
+    },
+    "last_synced": {
+      "type": "string",
+      "title": "\u00daltima sincronizaci\u00f3n (ISO)"
+    }
+  },
+  "required": [
+    "moodle_id",
+    "name"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "name": "MoodleCourse",
+  "type": "object",
+  "properties": {
+    "moodle_id": {
+      "type": "number",
+      "title": "Moodle Course ID"
+    },
+    "shortname": {
+      "type": "string",
+      "title": "Nombre Corto"
+    },
+    "fullname": {
+      "type": "string",
+      "title": "Nombre Completo"
+    },
+    "displayname": {
+      "type": "string",
+      "title": "Nombre para Mostrar"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Resumen / Descripci\u00f3n"
+    },
+    "category_id": {
+      "type": "number",
+      "title": "ID de Categor\u00eda"
+    },
+    "category_name": {
+      "type": "string",
+      "title": "Nombre de Categor\u00eda"
+    },
+    "language": {
+      "type": "string",
+      "title": "Idioma (ES/EN)"
+    },
+    "course_image": {
+      "type": "string",
+      "title": "URL Imagen del Curso"
+    },
+    "course_url": {
+      "type": "string",
+      "title": "URL del Curso en Moodle"
+    },
+    "start_date": {
+      "type": "string",
+      "title": "Fecha de Inicio (ISO)"
+    },
+    "end_date": {
+      "type": "string",
+      "title": "Fecha de Fin (ISO)"
+    },
+    "visible": {
+      "type": "boolean",
+      "default": true,
+      "title": "Visible en Moodle"
+    },
+    "format": {
+      "type": "string",
+      "title": "Formato (topics, weeks, etc.)"
+    },
+    "lessons_count": {
+      "type": "number",
+      "default": 0,
+      "title": "Cantidad de Lecciones/M\u00f3dulos"
+    },
+    "enrolled_count": {
+      "type": "number",
+      "default": 0,
+      "title": "Estudiantes Inscritos"
+    },
+    "completion_count": {
+      "type": "number",
+      "default": 0,
+      "title": "Estudiantes que Completaron"
+    },
+    "instructors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "moodle_user_id": {
+            "type": "number"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "profile_image": {
+            "type": "string"
+          }
+        }
+      },
+      "default": [],
+      "title": "Instructores / Maestros"
+    },
+    "last_synced": {
+      "type": "string",
+      "title": "\u00daltima sincronizaci\u00f3n (ISO)"
+    }
+  },
+  "required": [
+    "moodle_id",
+    "fullname"
+  ]
+}
