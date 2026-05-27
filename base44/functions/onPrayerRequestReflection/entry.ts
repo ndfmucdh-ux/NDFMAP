@@ -5,6 +5,15 @@ Deno.serve(async (req) => {
     const base44 = createClientFromRequest(req);
     const { data, event } = await req.json();
 
+    // Only allow trigger invocations or admins
+    const isTrigger = !!event?.type;
+    if (!isTrigger) {
+      const user = await base44.auth.me().catch(() => null);
+      if (!user || !['admin', 'master_admin', 'super_admin', 'pastor'].includes(user.role)) {
+        return Response.json({ error: 'Forbidden' }, { status: 403 });
+      }
+    }
+
     if (!data || !data.texto) {
       return Response.json({ success: false, message: "No prayer text" });
     }

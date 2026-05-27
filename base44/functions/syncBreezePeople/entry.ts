@@ -20,8 +20,10 @@ Deno.serve(async (req) => {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me();
     const LEADER_ROLES = ['master_admin', 'super_admin', 'admin', 'pastor', 'lider'];
-    const SUPER_EMAILS = ['pastords@me.com', 'endofchaos77@gmail.com'];
-    const isLeader = user && (LEADER_ROLES.includes(user.role) || SUPER_EMAILS.includes(user.email));
+    const SUPER_EMAILS = (Deno.env.get("SUPER_ADMIN_EMAILS") || "")
+      .split(",").map(e => e.trim().toLowerCase()).filter(Boolean);
+    const userEmail = (user?.email || "").toLowerCase();
+    const isLeader = user && (LEADER_ROLES.includes(user.role) || SUPER_EMAILS.includes(userEmail));
     if (!isLeader) {
       return Response.json({ error: 'Admin required' }, { status: 403 });
     }

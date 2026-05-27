@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
-const MASTER_EMAILS = ["pastords@me.com", "endofchaos77@gmail.com"];
+const MASTER_EMAILS = (Deno.env.get("SUPER_ADMIN_EMAILS") || "")
+  .split(",").map(e => e.trim().toLowerCase()).filter(Boolean);
 
 Deno.serve(async (req) => {
   try {
@@ -24,15 +25,16 @@ Deno.serve(async (req) => {
     const campus = campuses[0];
 
     // Security: Only allow switching to active campuses
+    const userEmail = (user.email || "").toLowerCase();
     if (campus.status !== 'active') {
-      const isMaster = ['master_admin', 'super_admin'].includes(user.role) || MASTER_EMAILS.includes(user.email);
+      const isMaster = ['master_admin', 'super_admin'].includes(user.role) || MASTER_EMAILS.includes(userEmail);
       if (!isMaster) {
         return Response.json({ error: 'Campus is not active' }, { status: 403 });
       }
     }
 
     // Security: Verify campus code if user is a regular user (not leader/admin)
-    const isLeader = ['master_admin', 'super_admin', 'admin', 'pastor', 'lider'].includes(user.role) || MASTER_EMAILS.includes(user.email);
+    const isLeader = ['master_admin', 'super_admin', 'admin', 'pastor', 'lider'].includes(user.role) || MASTER_EMAILS.includes(userEmail);
     if (!isLeader && !campus.code) {
       return Response.json({ error: 'Campus requires an access code' }, { status: 403 });
     }

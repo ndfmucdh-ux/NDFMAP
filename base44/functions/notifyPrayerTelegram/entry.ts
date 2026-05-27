@@ -6,6 +6,15 @@ Deno.serve(async (req) => {
     const body = await req.json();
     const { event, data } = body;
 
+    // Only allow trigger invocations or admins
+    const isTrigger = !!event?.type;
+    if (!isTrigger) {
+      const user = await base44.auth.me().catch(() => null);
+      if (!user || !['admin', 'master_admin', 'super_admin', 'pastor'].includes(user.role)) {
+        return Response.json({ error: 'Forbidden' }, { status: 403 });
+      }
+    }
+
     if (!data) {
       return Response.json({ error: 'No data' }, { status: 400 });
     }
