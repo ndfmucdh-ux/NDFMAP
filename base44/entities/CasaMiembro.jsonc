@@ -1,0 +1,94 @@
+{
+  "name": "CasaMiembro",
+  "type": "object",
+  "properties": {
+    "casa_id": {
+      "type": "string",
+      "title": "ID de la Casa"
+    },
+    "name": {
+      "type": "string",
+      "title": "Nombre Completo"
+    },
+    "email": {
+      "type": "string",
+      "title": "Email"
+    },
+    "phone": {
+      "type": "string",
+      "title": "Tel\u00e9fono"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "miembro",
+        "co-lider",
+        "visitante"
+      ],
+      "default": "miembro"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "activo",
+        "inactivo"
+      ],
+      "default": "activo"
+    },
+    "joined_date": {
+      "type": "string",
+      "title": "Fecha de Ingreso"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notas del L\u00edder"
+    }
+  },
+  "required": [
+    "casa_id",
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "data.casa_id": {
+        "$in": []
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.email": "{{user.email}}"
+        },
+        {
+          "data.casa_id": {
+            "$in": []
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.casa_id": {
+            "$in": []
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

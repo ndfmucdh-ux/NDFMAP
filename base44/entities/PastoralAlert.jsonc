@@ -112,6 +112,13 @@
         },
         {
           "data.assigned_to": "{{user.email}}"
+        },
+        {
+          "data.assigned_team": {
+            "$in": [
+              "{{user.email}}"
+            ]
+          }
         }
       ]
     },

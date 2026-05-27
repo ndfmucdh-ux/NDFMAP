@@ -59,7 +59,9 @@
     "categoria"
   ],
   "rls": {
-    "create": null,
+    "create": {
+      "data.privacy": "publica"
+    },
     "read": {
       "$or": [
         {
@@ -72,6 +74,9 @@
           "user_condition": {
             "role": "admin"
           }
+        },
+        {
+          "data.assigned_intercessor": "{{user.email}}"
         }
       ]
     },

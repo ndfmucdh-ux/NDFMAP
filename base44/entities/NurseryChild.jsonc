@@ -70,7 +70,9 @@
     "parent_name"
   ],
   "rls": {
-    "create": null,
+    "create": {
+      "data.parent_email": "{{user.email}}"
+    },
     "read": {
       "$or": [
         {
