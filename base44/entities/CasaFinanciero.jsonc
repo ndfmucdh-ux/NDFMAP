@@ -1,0 +1,66 @@
+{
+  "name": "CasaFinanciero",
+  "type": "object",
+  "properties": {
+    "casa_id": {
+      "type": "string",
+      "title": "ID de la Casa"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "ofrenda",
+        "diezmo",
+        "donacion",
+        "gasto",
+        "otro"
+      ],
+      "default": "ofrenda",
+      "title": "Tipo"
+    },
+    "amount": {
+      "type": "number",
+      "title": "Monto ($)"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
+    },
+    "recorded_by": {
+      "type": "string",
+      "title": "Registrado por"
+    }
+  },
+  "required": [
+    "casa_id",
+    "date",
+    "type",
+    "amount"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

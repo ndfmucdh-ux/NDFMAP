@@ -1,0 +1,96 @@
+{
+  "name": "CasaIncidente",
+  "type": "object",
+  "properties": {
+    "casa_id": {
+      "type": "string",
+      "title": "ID de la Casa"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha del Incidente"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "emergencia_medica",
+        "conflicto",
+        "dano_propiedad",
+        "seguridad",
+        "otro"
+      ],
+      "default": "otro",
+      "title": "Tipo"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "baja",
+        "media",
+        "alta",
+        "critica"
+      ],
+      "default": "baja",
+      "title": "Severidad"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n Detallada"
+    },
+    "persons_involved": {
+      "type": "string",
+      "title": "Personas Involucradas"
+    },
+    "action_taken": {
+      "type": "string",
+      "title": "Acci\u00f3n Tomada"
+    },
+    "follow_up_needed": {
+      "type": "boolean",
+      "default": false,
+      "title": "Requiere Seguimiento"
+    },
+    "reported_by": {
+      "type": "string",
+      "title": "Reportado por"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "abierto",
+        "en_proceso",
+        "cerrado"
+      ],
+      "default": "abierto"
+    }
+  },
+  "required": [
+    "casa_id",
+    "date",
+    "type",
+    "description",
+    "reported_by"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
