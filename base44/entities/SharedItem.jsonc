@@ -83,14 +83,21 @@
     "owner_email"
   ],
   "rls": {
-    "create": null,
+    "create": {
+      "created_by": "{{user.email}}"
+    },
     "read": {
       "$or": [
         {
           "data.owner_email": "{{user.email}}"
         },
         {
-          "data.shared_with.email": "{{user.email}}"
+          "data.shared_with": {
+            "$elemMatch": {
+              "email": "{{user.email}}",
+              "accepted": true
+            }
+          }
         },
         {
           "data.is_public": true
@@ -102,26 +109,7 @@
         }
       ]
     },
-    "update": {
-      "$or": [
-        {
-          "data.owner_email": "{{user.email}}"
-        },
-        {
-          "data.shared_with": {
-            "$elemMatch": {
-              "email": "{{user.email}}",
-              "role": "editor"
-            }
-          }
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      ]
-    },
+    "update": null,
     "delete": {
       "$or": [
         {

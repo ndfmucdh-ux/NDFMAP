@@ -67,5 +67,35 @@
   "required": [
     "name",
     "category"
-  ]
+  ],
+  "rls": {
+    "create": {
+      "data.leader_email": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "data.leader_email": "{{user.email}}"
+        },
+        {
+          "members.email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
 }
