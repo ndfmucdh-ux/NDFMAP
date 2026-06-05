@@ -51,28 +51,46 @@ export default function PageTransition({ children }) {
   const dir = directionRef.current;
   // Text must NEVER appear faded — keep opacity at 1 always.
   // Only translate horizontally for the iOS slide feel.
+  // The EXITING page is positioned absolute (via exit variant) so it overlaps
+  // the entering page instead of stacking below it in normal document flow.
+  // This is what prevents the "sections repeat as you scroll" duplication.
   const variants = {
-    initial: dir === 0 ? { x: 0 } : { x: dir === 1 ? "100%" : "-15%" },
-    animate: { x: 0 },
-    exit: dir === 0 ? { x: 0 } : { x: dir === 1 ? "-15%" : "100%" },
+    initial:
+      dir === 0
+        ? { x: 0, position: "relative" }
+        : { x: dir === 1 ? "100%" : "-15%", position: "relative" },
+    animate: { x: 0, position: "relative" },
+    exit:
+      dir === 0
+        ? { x: 0, position: "absolute", top: 0, left: 0, right: 0 }
+        : {
+            x: dir === 1 ? "-15%" : "100%",
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+          },
   };
 
   return (
-    <AnimatePresence mode="popLayout" initial={false}>
-      <motion.div
-        key={location.pathname}
-        initial="initial"
-        animate="animate"
-        exit="exit"
-        variants={variants}
-        transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
-        style={{
-          minHeight: "100vh",
-          backgroundColor: "#171411",
-        }}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <div style={{ position: "relative", minHeight: "100vh" }}>
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.div
+          key={location.pathname}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+          variants={variants}
+          transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
+          style={{
+            minHeight: "100vh",
+            backgroundColor: "#171411",
+            width: "100%",
+          }}
+        >
+          {children}
+        </motion.div>
+      </AnimatePresence>
+    </div>
   );
 }
