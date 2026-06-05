@@ -15,11 +15,19 @@ function Toggle({ checked, onChange, color = "emerald" }) {
     <button
       type="button"
       onClick={onChange}
-      className={`w-[44px] h-[26px] rounded-full relative shrink-0 transition-colors duration-200 ${checked ? onBg : "bg-white/15"}`}
+      style={{ width: 46, height: 28, minWidth: 46, minHeight: 28 }}
+      className={`rounded-full relative shrink-0 transition-colors duration-200 ${checked ? onBg : "bg-white/15"}`}
       aria-pressed={checked}
     >
       <span
-        className={`absolute top-[3px] left-[3px] w-5 h-5 rounded-full bg-white shadow transition-transform duration-200 ${checked ? "translate-x-[18px]" : "translate-x-0"}`}
+        style={{
+          width: 22,
+          height: 22,
+          top: 3,
+          left: 3,
+          transform: checked ? "translateX(18px)" : "translateX(0)",
+        }}
+        className="absolute rounded-full bg-white shadow transition-transform duration-200"
       />
     </button>
   );
