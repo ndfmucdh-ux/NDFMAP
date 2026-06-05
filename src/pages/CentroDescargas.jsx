@@ -98,14 +98,14 @@ export default function CentroDescargas() {
         />
       </div>
       <div className="py-12 px-6 lg:px-20 max-w-[1000px] mx-auto">
-        <div className="flex flex-col md:flex-row gap-4 mb-8">
-          <div className="relative flex-1">
+        <div className="flex flex-col gap-4 mb-8">
+          <div className="relative w-full">
             <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40" />
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar recursos..." className="w-full pl-10 pr-4 py-3 bg-ndfm-surface border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
           </div>
-          <div className="flex gap-2 overflow-x-auto pb-2 custom-scrollbar">
+          <div className="flex gap-2 overflow-x-auto pb-2 custom-scrollbar -mx-1 px-1">
             {categories.map(c => (
-              <button key={c} onClick={() => setCategory(c)} className={`whitespace-nowrap px-4 py-2 rounded-full font-sans text-[12px] border transition-colors ${category === c ? 'bg-ndfm-gold text-ndfm-dark border-ndfm-gold font-bold' : 'text-white/60 border-white/20 hover:border-white/40'}`}>
+              <button key={c} onClick={() => setCategory(c)} className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-full font-sans text-[12px] border transition-colors ${category === c ? 'bg-ndfm-gold text-ndfm-dark border-ndfm-gold font-bold' : 'text-white/60 border-white/20 hover:border-white/40'}`}>
                 {c}
               </button>
             ))}
