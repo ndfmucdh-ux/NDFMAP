@@ -1,0 +1,25 @@
+{
+  "name": "CasaChatMsg",
+  "type": "object",
+  "properties": {
+    "casa_id": {
+      "type": "string",
+      "title": "ID de la Casa"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "casa_id",
+    "user_email",
+    "user_name",
+    "text"
+  ]
+}

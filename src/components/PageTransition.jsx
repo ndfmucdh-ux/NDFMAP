@@ -58,7 +58,7 @@ export default function PageTransition({ children }) {
   };
 
   return (
-    <AnimatePresence mode="sync" initial={false}>
+    <AnimatePresence mode="popLayout" initial={false}>
       <motion.div
         key={location.pathname}
         initial="initial"

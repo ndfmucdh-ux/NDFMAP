@@ -8,17 +8,47 @@
     "user_name": {
       "type": "string"
     },
+    "avatar_url": {
+      "type": "string",
+      "title": "Foto"
+    },
+    "bio": {
+      "type": "string",
+      "title": "Biograf\u00eda"
+    },
     "talents": {
       "type": "array",
       "items": {
         "type": "string"
       }
     },
+    "talent_category": {
+      "type": "string",
+      "enum": [
+        "Musical",
+        "Media",
+        "A/V",
+        "Artes Creativas",
+        "Ense\u00f1anza",
+        "Tecnolog\u00eda",
+        "Log\u00edstica",
+        "Intercesi\u00f3n",
+        "Ni\u00f1os",
+        "J\u00f3venes",
+        "Cocina",
+        "Otro"
+      ],
+      "default": "Otro"
+    },
     "availability": {
       "type": "string"
     },
     "phone": {
       "type": "string"
+    },
+    "avatar_position_y": {
+      "type": "number",
+      "default": 30
     }
   },
   "required": [

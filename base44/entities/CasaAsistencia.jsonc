@@ -1,0 +1,40 @@
+{
+  "name": "CasaAsistencia",
+  "type": "object",
+  "properties": {
+    "casa_id": {
+      "type": "string",
+      "title": "ID de la Casa"
+    },
+    "clase_id": {
+      "type": "string",
+      "title": "ID de la Clase"
+    },
+    "clase_title": {
+      "type": "string",
+      "title": "T\u00edtulo de la Clase"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha"
+    },
+    "member_id": {
+      "type": "string",
+      "title": "ID del Miembro"
+    },
+    "member_name": {
+      "type": "string",
+      "title": "Nombre del Miembro"
+    },
+    "present": {
+      "type": "boolean",
+      "default": true,
+      "title": "Presente"
+    }
+  },
+  "required": [
+    "casa_id",
+    "date",
+    "member_name"
+  ]
+}

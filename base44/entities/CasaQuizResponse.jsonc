@@ -1,0 +1,52 @@
+{
+  "name": "CasaQuizResponse",
+  "type": "object",
+  "properties": {
+    "casa_id": {
+      "type": "string"
+    },
+    "clase_id": {
+      "type": "string",
+      "title": "ID de la Clase (h1, h2, etc.)"
+    },
+    "clase_title": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "score": {
+      "type": "number",
+      "title": "Puntuaci\u00f3n (0-100)"
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string"
+          },
+          "a": {
+            "type": "string"
+          },
+          "correct": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "completed_date": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "casa_id",
+    "clase_id",
+    "user_email",
+    "score"
+  ]
+}

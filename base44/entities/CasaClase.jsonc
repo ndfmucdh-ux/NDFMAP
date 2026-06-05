@@ -1,0 +1,48 @@
+{
+  "name": "CasaClase",
+  "type": "object",
+  "properties": {
+    "casa_id": {
+      "type": "string",
+      "title": "ID de la Casa"
+    },
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo de la Clase"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
+    },
+    "date": {
+      "type": "string",
+      "title": "Fecha (YYYY-MM-DD)"
+    },
+    "time": {
+      "type": "string",
+      "title": "Hora"
+    },
+    "topic": {
+      "type": "string",
+      "title": "Tema/Pasaje B\u00edblico"
+    },
+    "materials": {
+      "type": "string",
+      "title": "Materiales"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "programada",
+        "completada",
+        "cancelada"
+      ],
+      "default": "programada"
+    }
+  },
+  "required": [
+    "casa_id",
+    "title",
+    "date"
+  ]
+}

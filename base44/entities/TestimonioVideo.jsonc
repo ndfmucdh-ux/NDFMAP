@@ -3,24 +3,34 @@
   "type": "object",
   "properties": {
     "title": {
-      "type": "string",
-      "title": "T\u00edtulo"
+      "type": "string"
     },
     "persona": {
-      "type": "string",
-      "title": "Persona"
+      "type": "string"
     },
     "thumbnail": {
-      "type": "string",
-      "title": "URL de Imagen Miniatura"
+      "type": "string"
     },
     "video_url": {
-      "type": "string",
-      "title": "URL del Video"
+      "type": "string"
+    },
+    "audio_url": {
+      "type": "string"
     },
     "duracion": {
+      "type": "string"
+    },
+    "aprobado": {
+      "type": "boolean",
+      "default": false
+    },
+    "likes": {
+      "type": "number",
+      "default": 0
+    },
+    "category": {
       "type": "string",
-      "title": "Duraci\u00f3n (ej: 5 min)"
+      "default": "General"
     }
   },
   "required": [
