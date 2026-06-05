@@ -1,7 +1,54 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { Settings, Bell, BellRing, Globe, Shield, Eye, Lock, Smartphone, Fingerprint } from "lucide-react";
+import { BellRing, Globe, Lock, Smartphone, Fingerprint } from "lucide-react";
 import { nativeBiometrics } from "@/lib/native";
+
+/* Compact iOS-style toggle */
+function Toggle({ checked, onChange, color = "emerald" }) {
+  const onBg = {
+    emerald: "bg-emerald-500",
+    cyan: "bg-cyan-500",
+    violet: "bg-violet-500",
+    rose: "bg-rose-500",
+  }[color] || "bg-emerald-500";
+  return (
+    <button
+      type="button"
+      onClick={onChange}
+      className={`w-[44px] h-[26px] rounded-full relative shrink-0 transition-colors duration-200 ${checked ? onBg : "bg-white/15"}`}
+      aria-pressed={checked}
+    >
+      <span
+        className={`absolute top-[3px] left-[3px] w-5 h-5 rounded-full bg-white shadow transition-transform duration-200 ${checked ? "translate-x-[18px]" : "translate-x-0"}`}
+      />
+    </button>
+  );
+}
+
+/* Single setting row */
+function Row({ label, desc, checked, onChange, color }) {
+  return (
+    <div className="flex items-center justify-between gap-3 py-3 px-3.5 rounded-xl bg-white/[0.03] border border-white/[0.05]">
+      <div className="min-w-0">
+        <p className="font-sans text-[13px] font-medium text-white/85 truncate">{label}</p>
+        {desc && <p className="font-sans text-[11px] text-white/35 mt-0.5 truncate">{desc}</p>}
+      </div>
+      <Toggle checked={checked} onChange={onChange} color={color} />
+    </div>
+  );
+}
+
+/* Card shell — compact */
+function Card({ icon: Icon, iconColor, title, children }) {
+  return (
+    <div className="bg-[#1C1916] border border-white/[0.07] rounded-2xl p-4 lg:p-5">
+      <h3 className="font-sans font-bold text-white text-[14px] mb-3.5 flex items-center gap-2">
+        <Icon size={16} className={iconColor} /> {title}
+      </h3>
+      {children}
+    </div>
+  );
+}
 
 function BiometricToggle({ user }) {
   const [bioAvailable, setBioAvailable] = useState(false);
@@ -10,14 +57,14 @@ function BiometricToggle({ user }) {
   useEffect(() => {
     if (!user) return;
     nativeBiometrics.isAvailable().then(setBioAvailable);
-    setBioEnabled(localStorage.getItem(`bio_enabled_${user.email}`) === 'true');
+    setBioEnabled(localStorage.getItem(`bio_enabled_${user.email}`) === "true");
   }, [user]);
 
   const handleToggle = async () => {
     if (!bioEnabled) {
-      const verified = await nativeBiometrics.verify('Activa Face ID / Touch ID para NDFM');
+      const verified = await nativeBiometrics.verify("Activa Face ID / Touch ID para NDFM");
       if (!verified) return;
-      localStorage.setItem(`bio_enabled_${user.email}`, 'true');
+      localStorage.setItem(`bio_enabled_${user.email}`, "true");
       setBioEnabled(true);
     } else {
       localStorage.removeItem(`bio_enabled_${user.email}`);
@@ -28,90 +75,107 @@ function BiometricToggle({ user }) {
   if (!bioAvailable) return null;
 
   return (
-    <div className="bg-gradient-to-br from-[#1E1920] to-[#1C1916] border border-cyan-500/15 rounded-[2rem] p-6 lg:p-8 shadow-[0_0_25px_rgba(6,182,212,0.06)]">
-      <h3 className="font-serif font-bold text-white text-[18px] mb-4 flex items-center gap-2">
-        <Fingerprint size={18} className="text-cyan-400" /> Seguridad Biométrica
-      </h3>
-      <div className="flex items-center justify-between bg-white/[0.03] border border-white/[0.06] p-4 rounded-2xl">
-        <div>
-          <p className="font-sans text-[13px] text-white/70">Face ID / Touch ID</p>
-          <p className="font-sans text-[10px] text-white/30">Ingreso seguro con biometría</p>
-        </div>
-        <button onClick={handleToggle}
-          className={`w-11 h-6 rounded-full relative transition-all ${bioEnabled ? 'bg-gradient-to-r from-cyan-500 to-teal-500 shadow-[0_0_10px_rgba(6,182,212,0.3)]' : 'bg-white/10'}`}>
-          <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${bioEnabled ? 'translate-x-5' : 'translate-x-0'}`} />
-        </button>
-      </div>
-    </div>
+    <Card icon={Fingerprint} iconColor="text-cyan-400" title="Seguridad Biométrica">
+      <Row
+        label="Face ID / Touch ID"
+        desc="Ingreso seguro con biometría"
+        checked={bioEnabled}
+        onChange={handleToggle}
+        color="cyan"
+      />
+    </Card>
   );
 }
 
-export default function ProfileSettings({ user, onTogglePref }) {
-  const NOTIFICATION_PREFS = [
-    { id: "notif_eventos", label: "Nuevos Eventos y Retiros", icon: Bell },
-    { id: "notif_mensajes", label: "Mensajes y Predicaciones", icon: Bell },
-    { id: "notif_devocionales", label: "Devocionales Diarios", icon: Bell },
-    { id: "notif_noticias", label: "Noticias y Anuncios", icon: Bell },
-  ];
+const NOTIFICATION_PREFS = [
+  { id: "notif_eventos", label: "Nuevos Eventos y Retiros" },
+  { id: "notif_mensajes", label: "Mensajes y Predicaciones" },
+  { id: "notif_devocionales", label: "Devocionales Diarios" },
+  { id: "notif_noticias", label: "Noticias y Anuncios" },
+];
 
-  const PRIVACY_PREFS = [
-    { id: "privacy_directory", label: "Visible en directorio", desc: "Otros miembros pueden encontrarte" },
-    { id: "privacy_chat", label: "Permitir mensajes directos", desc: "Recibir mensajes de otros miembros" },
-  ];
+const PRIVACY_PREFS = [
+  { id: "privacy_directory", label: "Visible en directorio", desc: "Otros miembros pueden encontrarte" },
+  { id: "privacy_chat", label: "Permitir mensajes directos", desc: "Recibir mensajes de otros miembros" },
+];
 
-  const ToggleSwitch = ({ checked, onChange }) => (
-    <button onClick={onChange}
-      className={`w-11 h-6 rounded-full relative transition-all ${checked ? 'bg-gradient-to-r from-emerald-500 to-teal-500 shadow-[0_0_10px_rgba(16,185,129,0.3)]' : 'bg-white/10'}`}>
-      <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${checked ? 'translate-x-5' : 'translate-x-0'}`} />
-    </button>
-  );
+export default function ProfileSettings({ user }) {
+  // Local optimistic state so toggles respond instantly (the parent's user
+  // object isn't refreshed after updateMe, which made toggles look broken).
+  const [prefs, setPrefs] = useState({});
+  const [pushEnabled, setPushEnabled] = useState(false);
+
+  useEffect(() => {
+    if (!user) return;
+    const initial = {};
+    [...NOTIFICATION_PREFS, ...PRIVACY_PREFS].forEach((p) => {
+      initial[p.id] = user[p.id] ?? true;
+    });
+    setPrefs(initial);
+    setPushEnabled(!!user.push_enabled);
+  }, [user]);
+
+  const toggle = (id) => {
+    const next = !prefs[id];
+    setPrefs((p) => ({ ...p, [id]: next }));
+    base44.auth.updateMe({ [id]: next }).catch(() => {
+      // revert on failure
+      setPrefs((p) => ({ ...p, [id]: !next }));
+    });
+  };
+
+  const enablePush = () => {
+    if (!("Notification" in window)) return;
+    Notification.requestPermission().then((p) => {
+      if (p === "granted") {
+        setPushEnabled(true);
+        base44.auth.updateMe({ push_enabled: true });
+      }
+    });
+  };
 
   return (
-    <div className="space-y-6">
-      {/* Notification Settings */}
-      <div className="bg-gradient-to-br from-[#1E1920] to-[#1C1916] border border-violet-500/15 rounded-[2rem] p-6 lg:p-8 shadow-[0_0_25px_rgba(139,92,246,0.06)]">
-        <h3 className="font-serif font-bold text-white text-[18px] mb-6 flex items-center gap-2">
-          <BellRing size={18} className="text-violet-400" /> Notificaciones
-        </h3>
-        <div className="space-y-3">
-          {NOTIFICATION_PREFS.map(pref => (
-            <div key={pref.id} className="flex items-center justify-between bg-white/[0.03] border border-white/[0.06] p-4 rounded-2xl">
-              <span className="font-sans text-[13px] text-white/70">{pref.label}</span>
-              <ToggleSwitch checked={user?.[pref.id] ?? true} onChange={() => onTogglePref(pref.id)} />
-            </div>
+    <div className="space-y-4">
+      {/* Notifications */}
+      <Card icon={BellRing} iconColor="text-violet-400" title="Notificaciones">
+        <div className="space-y-2">
+          {NOTIFICATION_PREFS.map((pref) => (
+            <Row
+              key={pref.id}
+              label={pref.label}
+              checked={prefs[pref.id] ?? true}
+              onChange={() => toggle(pref.id)}
+              color="violet"
+            />
           ))}
         </div>
-        <div className="mt-5">
-          <button onClick={() => {
-            if ('Notification' in window) Notification.requestPermission().then(p => { if (p === 'granted') base44.auth.updateMe({ push_enabled: true }); });
-          }} className="flex items-center gap-2 w-full justify-center bg-white/[0.03] border border-white/[0.06] text-white font-sans text-[12px] font-bold px-6 py-3 rounded-2xl hover:bg-white/[0.06] transition-colors">
-            <Smartphone size={14} className={user?.push_enabled ? "text-green-400" : "text-white/40"} />
-            {user?.push_enabled ? "Push Activadas ✓" : "Activar Notificaciones Push"}
-          </button>
-        </div>
-      </div>
+        <button
+          onClick={enablePush}
+          className="mt-3.5 flex items-center gap-2 w-full justify-center bg-white/[0.04] border border-white/[0.07] text-white/80 font-sans text-[12px] font-bold px-5 py-2.5 rounded-xl hover:bg-white/[0.07] transition-colors"
+        >
+          <Smartphone size={14} className={pushEnabled ? "text-emerald-400" : "text-white/40"} />
+          {pushEnabled ? "Push Activadas ✓" : "Activar Notificaciones Push"}
+        </button>
+      </Card>
 
-      {/* Privacy Settings */}
-      <div className="bg-gradient-to-br from-[#1E1920] to-[#1C1916] border border-rose-500/15 rounded-[2rem] p-6 lg:p-8 shadow-[0_0_25px_rgba(244,63,94,0.06)]">
-        <h3 className="font-serif font-bold text-white text-[18px] mb-6 flex items-center gap-2">
-          <Lock size={18} className="text-rose-400" /> Privacidad
-        </h3>
-        <div className="space-y-3">
-          {PRIVACY_PREFS.map(pref => (
-            <div key={pref.id} className="flex items-center justify-between bg-white/[0.03] border border-white/[0.06] p-4 rounded-2xl">
-              <div>
-                <p className="font-sans text-[13px] text-white/70">{pref.label}</p>
-                <p className="font-sans text-[10px] text-white/30">{pref.desc}</p>
-              </div>
-              <ToggleSwitch checked={user?.[pref.id] ?? true} onChange={() => onTogglePref(pref.id)} />
-            </div>
+      {/* Privacy */}
+      <Card icon={Lock} iconColor="text-rose-400" title="Privacidad">
+        <div className="space-y-2">
+          {PRIVACY_PREFS.map((pref) => (
+            <Row
+              key={pref.id}
+              label={pref.label}
+              desc={pref.desc}
+              checked={prefs[pref.id] ?? true}
+              onChange={() => toggle(pref.id)}
+              color="rose"
+            />
           ))}
         </div>
-      </div>
+      </Card>
 
-      {/* Biometric Auth */}
+      {/* Biometric */}
       <BiometricToggle user={user} />
-
 
       {/* Language */}
       <LanguagePicker />
@@ -121,43 +185,40 @@ export default function ProfileSettings({ user, onTogglePref }) {
 
 function LanguagePicker() {
   const LANGS = [
-    { code: 'es', name: 'Español', flag: '🇪🇸' },
-    { code: 'en', name: 'English', flag: '🇺🇸' },
-    { code: 'pt', name: 'Português', flag: '🇧🇷' },
-    { code: 'fr', name: 'Français', flag: '🇫🇷' },
-    { code: 'ht', name: 'Kreyòl', flag: '🇭🇹' },
+    { code: "es", name: "Español", flag: "🇪🇸" },
+    { code: "en", name: "English", flag: "🇺🇸" },
+    { code: "pt", name: "Português", flag: "🇧🇷" },
+    { code: "fr", name: "Français", flag: "🇫🇷" },
+    { code: "ht", name: "Kreyòl", flag: "🇭🇹" },
   ];
 
   const getCurrent = () => {
     const m = document.cookie.match(/googtrans=\/[a-z]+\/([a-z]+)/);
-    return m ? m[1] : 'es';
+    return m ? m[1] : "es";
   };
   const [current, setCurrent] = useState(getCurrent());
 
   const pick = (code) => {
-    document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-    document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + window.location.hostname + ';';
-    if (code === 'es') { setCurrent('es'); window.location.reload(); return; }
-    document.cookie = 'googtrans=/es/' + code + '; path=/;';
-    document.cookie = 'googtrans=/es/' + code + '; path=/; domain=.' + window.location.hostname + ';';
+    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=." + window.location.hostname + ";";
+    if (code === "es") { setCurrent("es"); window.location.reload(); return; }
+    document.cookie = "googtrans=/es/" + code + "; path=/;";
+    document.cookie = "googtrans=/es/" + code + "; path=/; domain=." + window.location.hostname + ";";
     setCurrent(code);
     window.location.reload();
   };
 
   return (
-    <div className="bg-gradient-to-br from-[#1E1920] to-[#1C1916] border border-sky-500/15 rounded-[2rem] p-6 lg:p-8 shadow-[0_0_25px_rgba(14,165,233,0.06)]">
-      <h3 className="font-serif font-bold text-white text-[18px] mb-4 flex items-center gap-2">
-        <Globe size={18} className="text-sky-400" /> Idioma de la App
-      </h3>
-      <p className="font-sans text-[12px] text-white/40 mb-4">Selecciona el idioma de visualización. La página se recargará al cambiar.</p>
+    <Card icon={Globe} iconColor="text-sky-400" title="Idioma de la App">
+      <p className="font-sans text-[12px] text-white/40 mb-3 -mt-1">Selecciona el idioma. La página se recargará al cambiar.</p>
       <div className="grid grid-cols-1 gap-2">
-        {LANGS.map(l => {
+        {LANGS.map((l) => {
           const active = current === l.code;
           return (
             <button
               key={l.code}
               onClick={() => pick(l.code)}
-              className={`flex items-center justify-between p-4 rounded-2xl border transition-all ${active ? 'bg-sky-500/10 border-sky-400/40' : 'bg-white/[0.03] border-white/[0.06] hover:bg-white/[0.06]'}`}
+              className={`flex items-center justify-between py-3 px-3.5 rounded-xl border transition-all ${active ? "bg-sky-500/10 border-sky-400/40" : "bg-white/[0.03] border-white/[0.05] hover:bg-white/[0.06]"}`}
             >
               <span className="flex items-center gap-3 font-sans text-[13px] text-white/80">
                 <span className="text-[18px]">{l.flag}</span>
@@ -169,6 +230,6 @@ function LanguagePicker() {
         })}
       </div>
       <div id="google_translate_element" className="hidden" />
-    </div>
+    </Card>
   );
 }
