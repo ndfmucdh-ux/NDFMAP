@@ -9,6 +9,7 @@ import { useTenant } from "@/context/TenantContext";
 import { isLeaderRole } from "@/lib/roles";
 import useUnreadNotifications from "@/hooks/useUnreadNotifications";
 import navLinks from "@/data/navLinks";
+import LanguageToggle from "@/components/LanguageToggle";
 
 
 
@@ -145,25 +146,7 @@ export default function Nav() {
                 <div className="absolute" style={{ top: 64, right: 120 }} onClick={e => e.stopPropagation()}>
                   <div className="bg-ndfm-surface/95 backdrop-blur-2xl border border-[rgba(209,171,92,0.25)] rounded-2xl shadow-[0_16px_48px_rgba(0,0,0,0.5)] py-2 w-44 animate-fade-up">
                     <p className="font-sans text-[9px] font-bold text-ndfm-gold/50 uppercase tracking-[2px] px-4 py-2">Idioma</p>
-                    {['es|🇪🇸 Español', 'en|🇺🇸 English', 'pt|🇧🇷 Português', 'fr|🇫🇷 Français', 'ht|🇭🇹 Kreyòl'].map(lang => {
-                      const [code, name] = lang.split('|');
-                      return (
-                        <button key={code} onClick={() => {
-                          setLangOpen(false);
-                          document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-                          document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + window.location.hostname + ';';
-                          if (code === 'es') { window.location.reload(); return; }
-                          document.cookie = 'googtrans=/es/' + code + '; path=/;';
-                          document.cookie = 'googtrans=/es/' + code + '; path=/; domain=.' + window.location.hostname + ';';
-                          const select = document.querySelector('.goog-te-combo');
-                          if (select) { select.value = code; select.dispatchEvent(new Event('change')); }
-                          else window.location.reload();
-                        }} className="w-full text-left px-4 py-2.5 text-[13px] text-white/70 hover:bg-[rgba(209,171,92,0.08)] hover:text-ndfm-gold transition-all rounded-lg mx-1" style={{ width: 'calc(100% - 8px)' }}>
-                          {name}
-                        </button>
-                      );
-                    })}
-                    <div id="google_translate_element" className="hidden" />
+                    <LanguageToggle onPicked={() => setLangOpen(false)} />
                   </div>
                 </div>
               </div>

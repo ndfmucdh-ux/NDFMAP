@@ -1,0 +1,27 @@
+{
+  "name": "TranslationCache",
+  "type": "object",
+  "properties": {
+    "source_text": {
+      "type": "string",
+      "title": "Texto original (Espa\u00f1ol)"
+    },
+    "target_lang": {
+      "type": "string",
+      "enum": [
+        "en",
+        "pt"
+      ],
+      "title": "Idioma destino"
+    },
+    "translated_text": {
+      "type": "string",
+      "title": "Texto traducido"
+    }
+  },
+  "required": [
+    "source_text",
+    "target_lang",
+    "translated_text"
+  ]
+}

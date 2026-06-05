@@ -1,0 +1,92 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+
+/**
+ * Batch text translator powered by AI.
+ * Receives an array of Spanish strings + a target language ("en" | "pt")
+ * and returns an array of translations in the SAME order.
+ *
+ * Results are cached in the TranslationCache entity (service role) so the
+ * same string is never translated twice — keeping it fast and cheap.
+ */
+Deno.serve(async (req) => {
+  try {
+    const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me();
+    if (!user) {
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const { texts, target } = await req.json();
+
+    if (!Array.isArray(texts) || texts.length === 0) {
+      return Response.json({ translations: [] });
+    }
+    if (target !== 'en' && target !== 'pt') {
+      // Spanish is the source — nothing to translate
+      return Response.json({ translations: texts });
+    }
+
+    // De-duplicate while preserving lookup
+    const unique = [...new Set(texts.map((t) => (t || '').trim()).filter(Boolean))];
+
+    // 1) Look up cache for these strings
+    const cacheRows = await base44.asServiceRole.entities.TranslationCache.filter({
+      target_lang: target,
+      source_text: { $in: unique },
+    });
+    const cacheMap = {};
+    for (const row of cacheRows) cacheMap[row.source_text] = row.translated_text;
+
+    // 2) Find what still needs translating
+    const missing = unique.filter((t) => !(t in cacheMap));
+
+    if (missing.length > 0) {
+      const langName = target === 'en' ? 'English' : 'Brazilian Portuguese';
+
+      // Translate in chunks to keep prompts manageable
+      const CHUNK = 40;
+      for (let i = 0; i < missing.length; i += CHUNK) {
+        const slice = missing.slice(i, i + CHUNK);
+        const numbered = slice.map((t, idx) => `${idx + 1}. ${t}`).join('\n');
+
+        const res = await base44.asServiceRole.integrations.Core.InvokeLLM({
+          prompt:
+            `You are a professional UI translator for a church/faith mobile app. ` +
+            `Translate each numbered line from Spanish to ${langName}. ` +
+            `Keep it natural, concise, and appropriate for buttons/labels/headings. ` +
+            `Preserve emojis, numbers, names of people, and brand names (NDFM, UCDH, FCD) unchanged. ` +
+            `Do NOT add explanations. Return ONLY a JSON array of strings in the exact same order.\n\n${numbered}`,
+          response_json_schema: {
+            type: 'object',
+            properties: {
+              translations: { type: 'array', items: { type: 'string' } },
+            },
+          },
+        });
+
+        const out = res?.translations || [];
+        const rowsToCreate = [];
+        slice.forEach((src, idx) => {
+          const translated = out[idx] || src;
+          cacheMap[src] = translated;
+          rowsToCreate.push({ source_text: src, target_lang: target, translated_text: translated });
+        });
+        // Persist to cache (best-effort)
+        try {
+          await base44.asServiceRole.entities.TranslationCache.bulkCreate(rowsToCreate);
+        } catch (_) { /* ignore cache write errors */ }
+      }
+    }
+
+    // 3) Map back to original input order
+    const translations = texts.map((t) => {
+      const key = (t || '').trim();
+      return cacheMap[key] || t;
+    });
+
+    return Response.json({ translations });
+  } catch (error) {
+    console.error('translateBatch error:', error?.message || error);
+    return Response.json({ error: error.message }, { status: 500 });
+  }
+});

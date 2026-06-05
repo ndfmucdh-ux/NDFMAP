@@ -6,6 +6,7 @@ import { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { TenantProvider } from '@/context/TenantContext';
+import { LanguageProvider } from '@/context/LanguageContext';
 import { AudioPlayerProvider } from '@/context/AudioPlayerContext';
 import PersistentAudioBar from '@/components/audio/PersistentAudioBar';
 import PendingApprovalScreen from '@/components/approval/PendingApprovalScreen';
@@ -330,12 +331,14 @@ function App() {
   return (
     <AuthProvider>
       <QueryClientProvider client={queryClientInstance}>
-        <Router>
-          <FirstTimeSplash />
-          <AuthenticatedApp />
-          <ChatWidget />
-        </Router>
-        <Toaster />
+        <LanguageProvider>
+          <Router>
+            <FirstTimeSplash />
+            <AuthenticatedApp />
+            <ChatWidget />
+          </Router>
+          <Toaster />
+        </LanguageProvider>
       </QueryClientProvider>
     </AuthProvider>
   )

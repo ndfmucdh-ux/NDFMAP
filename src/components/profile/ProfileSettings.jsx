@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { BellRing, Globe, Lock, Smartphone, Fingerprint } from "lucide-react";
 import { nativeBiometrics } from "@/lib/native";
+import LanguageToggle from "@/components/LanguageToggle";
 
 /* Compact iOS-style toggle */
 function Toggle({ checked, onChange, color = "emerald" }) {
@@ -192,52 +193,10 @@ export default function ProfileSettings({ user }) {
 }
 
 function LanguagePicker() {
-  const LANGS = [
-    { code: "es", name: "Español", flag: "🇪🇸" },
-    { code: "en", name: "English", flag: "🇺🇸" },
-    { code: "pt", name: "Português", flag: "🇧🇷" },
-    { code: "fr", name: "Français", flag: "🇫🇷" },
-    { code: "ht", name: "Kreyòl", flag: "🇭🇹" },
-  ];
-
-  const getCurrent = () => {
-    const m = document.cookie.match(/googtrans=\/[a-z]+\/([a-z]+)/);
-    return m ? m[1] : "es";
-  };
-  const [current, setCurrent] = useState(getCurrent());
-
-  const pick = (code) => {
-    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=." + window.location.hostname + ";";
-    if (code === "es") { setCurrent("es"); window.location.reload(); return; }
-    document.cookie = "googtrans=/es/" + code + "; path=/;";
-    document.cookie = "googtrans=/es/" + code + "; path=/; domain=." + window.location.hostname + ";";
-    setCurrent(code);
-    window.location.reload();
-  };
-
   return (
     <Card icon={Globe} iconColor="text-sky-400" title="Idioma de la App">
-      <p className="font-sans text-[12px] text-white/40 mb-3 -mt-1">Selecciona el idioma. La página se recargará al cambiar.</p>
-      <div className="grid grid-cols-1 gap-2">
-        {LANGS.map((l) => {
-          const active = current === l.code;
-          return (
-            <button
-              key={l.code}
-              onClick={() => pick(l.code)}
-              className={`flex items-center justify-between py-3 px-3.5 rounded-xl border transition-all ${active ? "bg-sky-500/10 border-sky-400/40" : "bg-white/[0.03] border-white/[0.05] hover:bg-white/[0.06]"}`}
-            >
-              <span className="flex items-center gap-3 font-sans text-[13px] text-white/80">
-                <span className="text-[18px]">{l.flag}</span>
-                {l.name}
-              </span>
-              {active && <span className="font-sans text-[10px] font-bold text-sky-400 uppercase tracking-[2px]">Activo</span>}
-            </button>
-          );
-        })}
-      </div>
-      <div id="google_translate_element" className="hidden" />
+      <p className="font-sans text-[12px] text-white/40 mb-3 -mt-1">Selecciona el idioma. La traducción es automática e instantánea.</p>
+      <LanguageToggle variant="cards" />
     </Card>
   );
 }
