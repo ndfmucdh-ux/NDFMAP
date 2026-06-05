@@ -13,29 +13,41 @@ import { base44 } from "@/api/base44Client";
  * content, modals) using a debounced MutationObserver — so the whole app is
  * translated everywhere with zero per-page changes.
  *
- * The original Spanish is stored on each node (data-i18n-orig) so switching
- * back to Spanish restores instantly without any network call.
+ * The original Spanish is stored on each node (node.__i18nOrig) so switching
+ * back to Spanish — or between English/Portuguese — always re-translates from
+ * the original source instead of an already-translated string.
  */
 
-const LanguageContext = createContext({ lang: "es", setLang: () => {} });
+const LanguageContext = createContext({ lang: "es", setLang: () => {}, translating: false });
 export const useLanguage = () => useContext(LanguageContext);
 
 const STORAGE_KEY = "ndfm_lang";
 const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "CODE", "PRE", "TEXTAREA", "CANVAS"]);
 
-// In-memory cache: `${lang}::${text}` -> translated
+// In-memory cache: `${lang}::${origText}` -> translated
 const memCache = new Map();
 
 function getOrig(node) {
   return node.__i18nOrig != null ? node.__i18nOrig : node.nodeValue;
 }
 
+// Keep leading/trailing whitespace of the original text node
+function preserveSpacing(orig, translated) {
+  const lead = orig.match(/^\s*/)[0];
+  const trail = orig.match(/\s*$/)[0];
+  return lead + translated + trail;
+}
+
 export function LanguageProvider({ children }) {
   const [lang, setLangState] = useState(() => localStorage.getItem(STORAGE_KEY) || "es");
   const [translating, setTranslating] = useState(false);
+
   const observerRef = useRef(null);
   const debounceRef = useRef(null);
   const runningRef = useRef(false);
+  const rerunRef = useRef(false); // a mutation happened while translating -> run again after
+  const langRef = useRef(lang);
+  langRef.current = lang;
 
   const setLang = useCallback((next) => {
     localStorage.setItem(STORAGE_KEY, next);
@@ -63,6 +75,21 @@ export function LanguageProvider({ children }) {
     return nodes;
   }, []);
 
+  // Pause the observer while we mutate the DOM ourselves, then re-attach.
+  // This prevents the observer from reacting to our own text swaps (which
+  // previously caused an endless re-translation loop = slowness).
+  const withObserverPaused = useCallback((fn) => {
+    const obs = observerRef.current;
+    if (obs) obs.disconnect();
+    try {
+      fn();
+    } finally {
+      if (obs && langRef.current !== "es") {
+        obs.observe(document.body, { childList: true, subtree: true, characterData: false });
+      }
+    }
+  }, []);
+
   const restoreSpanish = useCallback(() => {
     const nodes = collectNodes();
     for (const node of nodes) {
@@ -71,98 +98,108 @@ export function LanguageProvider({ children }) {
   }, [collectNodes]);
 
   const translateDom = useCallback(async (target) => {
-    if (runningRef.current) return;
+    // If a run is already in progress, mark that another run is needed and bail.
+    // We do NOT drop the request — it runs as soon as the current one finishes.
+    if (runningRef.current) {
+      rerunRef.current = true;
+      return;
+    }
     runningRef.current = true;
+    setTranslating(true);
+
     try {
-      const nodes = collectNodes();
-      const pending = [];
-      const pendingNodes = [];
+      do {
+        rerunRef.current = false;
 
-      for (const node of nodes) {
-        const orig = getOrig(node);
-        if (node.__i18nOrig == null) node.__i18nOrig = node.nodeValue;
-        const key = `${target}::${orig.trim()}`;
-        if (memCache.has(key)) {
-          node.nodeValue = node.nodeValue.replace(orig.trim(), memCache.get(key));
-          if (memCache.get(key)) node.nodeValue = preserveSpacing(orig, memCache.get(key));
-        } else {
-          pending.push(orig.trim());
-          pendingNodes.push({ node, orig });
+        const nodes = collectNodes();
+        const pendingNodes = [];
+        const needFetch = [];
+
+        // First pass: stamp originals, apply anything we already have cached.
+        withObserverPaused(() => {
+          for (const node of nodes) {
+            if (node.__i18nOrig == null) node.__i18nOrig = node.nodeValue;
+            const orig = node.__i18nOrig;
+            const trimmed = orig.trim();
+            const key = `${target}::${trimmed}`;
+            if (memCache.has(key)) {
+              const t = memCache.get(key);
+              if (t) node.nodeValue = preserveSpacing(orig, t);
+            } else {
+              needFetch.push(trimmed);
+              pendingNodes.push({ node, orig, trimmed });
+            }
+          }
+        });
+
+        if (needFetch.length > 0) {
+          const uniqueTexts = [...new Set(needFetch)];
+          const res = await base44.functions.invoke("translateBatch", {
+            texts: uniqueTexts,
+            target,
+          });
+          const translations = res?.data?.translations || [];
+          uniqueTexts.forEach((t, i) => {
+            memCache.set(`${target}::${t}`, translations[i] || t);
+          });
+
+          // Bail if user switched language mid-flight.
+          if ((localStorage.getItem(STORAGE_KEY) || "es") !== target) break;
+
+          withObserverPaused(() => {
+            for (const { node, orig, trimmed } of pendingNodes) {
+              const translated = memCache.get(`${target}::${trimmed}`);
+              if (translated) node.nodeValue = preserveSpacing(orig, translated);
+            }
+          });
         }
-      }
 
-      if (pending.length === 0) return;
-
-      // Apply cached ones immediately (already done above). Now fetch missing.
-      const uniqueTexts = [...new Set(pending)];
-      const res = await base44.functions.invoke("translateBatch", {
-        texts: uniqueTexts,
-        target,
-      });
-      const translations = res?.data?.translations || [];
-      const map = {};
-      uniqueTexts.forEach((t, i) => {
-        map[t] = translations[i] || t;
-        memCache.set(`${target}::${t}`, map[t]);
-      });
-
-      // Re-check lang hasn't changed mid-flight
-      if ((localStorage.getItem(STORAGE_KEY) || "es") !== target) return;
-
-      for (const { node, orig } of pendingNodes) {
-        const translated = map[orig.trim()];
-        if (translated) node.nodeValue = preserveSpacing(orig, translated);
-      }
+        // If the target changed while we worked, stop looping.
+        if ((localStorage.getItem(STORAGE_KEY) || "es") !== target) break;
+      } while (rerunRef.current);
     } catch (e) {
       console.error("translateDom error", e);
     } finally {
       runningRef.current = false;
+      setTranslating(false);
     }
-  }, [collectNodes]);
-
-  // Keep leading/trailing whitespace of the original text node
-  function preserveSpacing(orig, translated) {
-    const lead = orig.match(/^\s*/)[0];
-    const trail = orig.match(/\s*$/)[0];
-    return lead + translated + trail;
-  }
+  }, [collectNodes, withObserverPaused]);
 
   const scheduleTranslate = useCallback((target) => {
     clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
       translateDom(target);
-    }, 350);
+    }, 300);
   }, [translateDom]);
 
   // React to language change
   useEffect(() => {
-    // Disconnect previous observer
     if (observerRef.current) {
       observerRef.current.disconnect();
       observerRef.current = null;
     }
 
     if (lang === "es") {
-      restoreSpanish();
+      withObserverPaused(() => restoreSpanish());
       setTranslating(false);
       return;
     }
 
-    setTranslating(true);
-    translateDom(lang).finally(() => setTranslating(false));
-
-    // Observe DOM mutations to translate newly added content
-    const observer = new MutationObserver(() => {
-      scheduleTranslate(lang);
-    });
-    observer.observe(document.body, { childList: true, subtree: true, characterData: false });
+    // Create the observer first so withObserverPaused can manage it.
+    const observer = new MutationObserver(() => scheduleTranslate(lang));
     observerRef.current = observer;
+
+    translateDom(lang).then(() => {
+      if (langRef.current === lang) {
+        observer.observe(document.body, { childList: true, subtree: true, characterData: false });
+      }
+    });
 
     return () => {
       observer.disconnect();
       clearTimeout(debounceRef.current);
     };
-  }, [lang, translateDom, restoreSpanish, scheduleTranslate]);
+  }, [lang, translateDom, restoreSpanish, scheduleTranslate, withObserverPaused]);
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, translating }}>
