@@ -17,7 +17,7 @@ const DEFAULT_SECTIONS = [
   { label: "Predicadores", desc: "Conoce a los líderes que comparten la Palabra.", href: "/predicadores", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80", icon: "Users" },
   { label: "Galería y Media", desc: "Fotos y contenido multimedia de NDFM.", href: "/galeria", image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80", icon: "Image" },
   { label: "Biblioteca Multimedia", desc: "Cursos, música y material en video interactivo.", href: "/biblioteca", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80", icon: "Video" },
-  { label: "Centro de Descargas", desc: "Recursos, guías y materiales de estudio.", href: "/descargas", image: "https://images.unsplash.com/photo-1511895426328-dc8714191011?w=700&q=80", icon: "Download" },
+  { label: "Centro de Descargas", desc: "Recursos, guías y materiales de estudio.", href: "/descargas", image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=700&q=80", icon: "Download" },
 ];
 
 const ICON_MAP = { Play, BookOpen, Users, Image, Video, Download };
