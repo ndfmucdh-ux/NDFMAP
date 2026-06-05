@@ -11,6 +11,11 @@ import { AudioPlayerProvider } from '@/context/AudioPlayerContext';
 import PersistentAudioBar from '@/components/audio/PersistentAudioBar';
 import PendingApprovalScreen from '@/components/approval/PendingApprovalScreen';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
+import ProtectedRoute from '@/components/ProtectedRoute';
+import Login from '@/pages/Login';
+import Register from '@/pages/Register';
+import ForgotPassword from '@/pages/ForgotPassword';
+import ResetPassword from '@/pages/ResetPassword';
 import ChatWidget from './components/ChatWidget';
 import { isSuperAdmin } from './lib/roles';
 import FloatingGiveButton from './components/FloatingGiveButton';
@@ -158,7 +163,7 @@ function ScrollToTop() {
    Lazy pages + Suspense fallback provide smooth transitions without re-keying. */
 
 const AuthenticatedApp = () => {
-  const { user, isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
+  const { user, isLoadingAuth, isLoadingPublicSettings, authError } = useAuth();
 
   const [showSpinner, setShowSpinner] = useState(false);
   useEffect(() => {
@@ -181,13 +186,8 @@ const AuthenticatedApp = () => {
     );
   }
 
-  if (authError) {
-    if (authError.type === 'user_not_registered') {
-      return <UserNotRegisteredError />;
-    } else if (authError.type === 'auth_required') {
-      navigateToLogin();
-      return null;
-    }
+  if (authError && authError.type === 'user_not_registered') {
+    return <UserNotRegisteredError />;
   }
 
   if (user && user.status === 'pending_approval' && !isSuperAdmin(user)) {
