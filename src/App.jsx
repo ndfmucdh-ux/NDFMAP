@@ -311,7 +311,6 @@ const AuthenticatedApp = () => {
       <Route path="/mis-envios" element={<MisEnvios />} />
       <Route path="/asistencia-dashboard" element={<AsistenciaDashboard />} />
       <Route path="/miembros" element={<NuevosMiembros />} />
-          </Route>
       <Route path="*" element={<PageNotFound />} />
         </Routes>
         </PageTransition>
