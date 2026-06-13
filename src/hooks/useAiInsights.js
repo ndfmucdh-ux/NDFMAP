@@ -41,11 +41,16 @@ export default function useAiInsights(userEmail) {
   }, []);
 
   const toggleSave = useCallback(async (id) => {
-    const insight = insights.find((i) => i.id === id);
-    if (!insight) return;
-    const updated = await base44.entities.AiInsight.update(id, { saved: !insight.saved });
+    // Read latest state via functional updater to avoid stale closures.
+    let target;
+    setInsights((prev) => {
+      target = prev.find((i) => i.id === id);
+      return prev;
+    });
+    if (!target) return;
+    const updated = await base44.entities.AiInsight.update(id, { saved: !target.saved });
     setInsights((prev) => prev.map((i) => (i.id === id ? updated : i)));
-  }, [insights]);
+  }, []);
 
   return { insights, loading, triggerInsights, markSeen, toggleSave };
 }
