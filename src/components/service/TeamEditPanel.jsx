@@ -2,6 +2,7 @@ import { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { Save, RefreshCw, X, Plus, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 
 const inputClass = "w-full bg-black/30 border border-white/10 rounded-xl px-4 py-2.5 text-[13px] text-white font-sans focus:border-ndfm-gold outline-none";
 const labelClass = "block text-[10px] font-sans text-white/40 uppercase tracking-wider mb-1.5";
@@ -37,15 +38,26 @@ export default function TeamEditPanel({ service, teamView, accentColor = "blue",
     updates.run_of_show = form.run_of_show;
     updates.last_edited_by = user?.full_name || user?.email || "Unknown";
     updates.last_edited_at = new Date().toISOString();
-    await base44.entities.ServicioSemanal.update(service.id, updates);
+    try {
+      await base44.entities.ServicioSemanal.update(service.id, updates);
+      toast.success("Cambios guardados.");
+      onSaved();
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudieron guardar los cambios. Intenta de nuevo.");
+    }
     setSaving(false);
-    onSaved();
   };
 
   const handleSync = async () => {
     setSyncing(true);
-    const fresh = await base44.entities.ServicioSemanal.filter({ id: service.id });
-    if (fresh.length > 0) setForm({ ...fresh[0] });
+    try {
+      const fresh = await base44.entities.ServicioSemanal.filter({ id: service.id });
+      if (fresh.length > 0) setForm({ ...fresh[0] });
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo sincronizar.");
+    }
     setSyncing(false);
   };
 

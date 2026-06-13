@@ -11,6 +11,7 @@ import TaskCard from "../components/tasks/TaskCard";
 import TaskKanbanBoard from "../components/tasks/TaskKanbanBoard";
 import TaskSubmitModal from "../components/tasks/TaskSubmitModal";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import { toast } from "sonner";
 
 const LEADER_ROLES = ["admin", "pastor", "lider", "worship_leader"];
 const PRIORITY_ORDER = { urgente: 0, alta: 1, media: 2, baja: 3 };
@@ -45,10 +46,16 @@ export default function TareasLiderazgo() {
   const handleStatusChange = async (taskId, newStatus) => {
     // Optimistic update for ultra-fluid feel
     setTasks(prev => prev.map(t => t.id === taskId ? { ...t, status: newStatus, ...(newStatus === "completada" ? { completed_at: new Date().toISOString() } : {}) } : t));
-    await base44.entities.EventoTarea.update(taskId, {
-      status: newStatus,
-      ...(newStatus === "completada" ? { completed_at: new Date().toISOString() } : {}),
-    });
+    try {
+      await base44.entities.EventoTarea.update(taskId, {
+        status: newStatus,
+        ...(newStatus === "completada" ? { completed_at: new Date().toISOString() } : {}),
+      });
+    } catch (e) {
+      console.error(e);
+      loadTasks(); // revert optimistic change from server truth
+      toast.error("No se pudo actualizar la tarea. Intenta de nuevo.");
+    }
   };
 
   const stats = {
