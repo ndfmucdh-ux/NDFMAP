@@ -30,7 +30,7 @@ const ROUTE_LABELS = {
   "/donaciones": "Sembrar",
   "/sanctuary": "Tienda",
   "/tienda-fcd": "Tienda FCD",
-  "/calendario": "Eventos",
+  "/calendario": "Vivir",
   "/categorias-eventos": "Categorías",
   "/gather": "Gather in Grace",
   "/registro-eventos": "Registro",

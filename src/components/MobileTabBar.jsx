@@ -9,7 +9,7 @@ import { nativeHaptics } from "@/lib/native";
 const TABS = [
   { label: "Inicio",    path: "/",              icon: Home },
   { label: "Crecer",    path: "/devocionales",   icon: Sprout },
-  { label: "Media",     path: "/mensajes-hub",   icon: Tv },
+  { label: "Vivir",     path: "/calendario",     icon: Tv },
   { label: "Conectar",  path: "/comunidad",      icon: Heart },
   { label: "Perfil",    path: "/perfil",         icon: User },
 ];
@@ -18,9 +18,10 @@ function getActiveTabIdx(pathname) {
   if (pathname === "/") return 0;
   const growth = ["/biblia","/planes-lectura","/devocionales","/clases-discipulado","/rutas","/retos","/mentoria","/universidad","/biblioteca"];
   if (growth.some(r => pathname.startsWith(r))) return 1;
-  const media = ["/blog-predicaciones","/series-predicaciones","/predicadores","/audio-sermones","/galeria","/transmision","/red-fcd","/directorio-fcd","/sermones-fcd","/tienda-fcd","/red-ucdh","/sermones-ucdh","/multi-site-ucdh","/multi-site-fcd","/sermon","/mensajes-hub"];
-  if (media.some(r => pathname.startsWith(r))) return 2;
-  const community = ["/noticias","/chat","/testimonios","/muro-de-fe","/directorio","/oracion","/circulos-oracion","/ministerios-hub","/voluntarios","/casas-de-vida","/donaciones","/sanctuary","/comunidad","/canal-oracion","/peticiones","/calendario","/categorias-eventos","/gather","/checkin","/checkin-event","/registro-eventos"];
+  // VIVIR pillar — events + media content (matches home "Vivir" tile + breadcrumbs)
+  const vivir = ["/calendario","/categorias-eventos","/gather","/checkin","/checkin-event","/registro-eventos","/blog-predicaciones","/series-predicaciones","/predicadores","/audio-sermones","/galeria","/transmision","/red-fcd","/directorio-fcd","/sermones-fcd","/tienda-fcd","/red-ucdh","/sermones-ucdh","/multi-site-ucdh","/multi-site-fcd","/sermon","/mensajes-hub"];
+  if (vivir.some(r => pathname.startsWith(r))) return 2;
+  const community = ["/noticias","/chat","/testimonios","/muro-de-fe","/directorio","/oracion","/circulos-oracion","/ministerios-hub","/voluntarios","/casas-de-vida","/donaciones","/sanctuary","/comunidad","/canal-oracion","/peticiones"];
   if (community.some(r => pathname.startsWith(r))) return 3;
   const profile = ["/perfil","/notas","/mis-descargas","/suscripciones","/mis-envios","/notificaciones","/changelog","/encuestas","/formularios"];
   if (profile.some(r => pathname.startsWith(r))) return 4;

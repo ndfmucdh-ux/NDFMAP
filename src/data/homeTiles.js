@@ -146,7 +146,6 @@ const HOME_TILES = [
       { label: "Predicadores", href: "/predicadores", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/45f140b21_IMG_4099.jpg" },
       { label: "Audio & Podcasts", href: "/audio-sermones" },
       { label: "Galería", href: "/galeria" },
-      { label: "En Vivo", href: "/transmision" },
     ],
   },
 
