@@ -74,9 +74,17 @@ Deno.serve(async (req) => {
     const events = await base44.asServiceRole.entities.Evento.filter({ date: tomorrowStr });
     let sentCount = 0;
 
+    // Pre-fetch all registrations once, group by event title (avoid N+1 in loop)
+    const allRegs = await base44.asServiceRole.entities.RegistroEvento.list('-created_date', 5000);
+    const regsByEvent = {};
+    for (const r of allRegs) {
+      if (!r.evento) continue;
+      (regsByEvent[r.evento] = regsByEvent[r.evento] || []).push(r);
+    }
+
     for (const ev of events) {
-      const registrations = await base44.asServiceRole.entities.RegistroEvento.filter({ evento: ev.title });
-      
+      const registrations = regsByEvent[ev.title] || [];
+
       for (const reg of registrations) {
         if (reg.email) {
           const html = buildNdfmEmail({

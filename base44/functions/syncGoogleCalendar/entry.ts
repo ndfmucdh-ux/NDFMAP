@@ -41,18 +41,23 @@ Deno.serve(async (req) => {
       pageData = await nextRes.json();
     }
 
+    // Pre-fetch existing events once (avoid N+1 query per Google event)
+    const existingEvents = await base44.asServiceRole.entities.Evento.list('-date', 5000);
+    const existingKeys = new Set(existingEvents.map(e => `${e.title}|${e.date}`));
+
+    let createdCount = 0;
     for (const gEvent of allItems) {
       if (gEvent.status === 'cancelled') continue;
-      
+
       const title = gEvent.summary || 'Evento sin título';
       const date = gEvent.start?.date || gEvent.start?.dateTime?.split('T')[0] || new Date().toISOString().split('T')[0];
       let time = '';
       if (gEvent.start?.dateTime) {
          time = new Date(gEvent.start.dateTime).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
       }
-      
-      const existingEvts = await base44.asServiceRole.entities.Evento.filter({ title, date });
-      if (existingEvts.length === 0) {
+
+      const key = `${title}|${date}`;
+      if (!existingKeys.has(key)) {
          await base44.asServiceRole.entities.Evento.create({
             title: title,
             date: date,
@@ -61,10 +66,12 @@ Deno.serve(async (req) => {
             description: gEvent.description || "",
             category: "General"
          });
+         existingKeys.add(key); // prevent dupes within the same batch
+         createdCount++;
       }
     }
-    
-    return Response.json({ status: 'ok', processed: allItems.length });
+
+    return Response.json({ status: 'ok', processed: allItems.length, created: createdCount });
   } catch (error) {
     console.error(error);
     return Response.json({ error: error.message }, { status: 500 });

@@ -13,10 +13,10 @@ Deno.serve(async (req) => {
         }
 
         const [users, asistencia, voluntarios, casas] = await Promise.all([
-            base44.asServiceRole.entities.User.list(),
-            base44.asServiceRole.entities.Asistencia.list(),
-            base44.asServiceRole.entities.TurnoVoluntario.list(),
-            base44.asServiceRole.entities.CasaDeVida.list()
+            base44.asServiceRole.entities.User.list('-created_date', 10000),
+            base44.asServiceRole.entities.Asistencia.list('-date', 10000),
+            base44.asServiceRole.entities.TurnoVoluntario.list('-created_date', 10000),
+            base44.asServiceRole.entities.CasaDeVida.list('-created_date', 1000)
         ]);
 
         const doc = new jsPDF();

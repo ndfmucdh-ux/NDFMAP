@@ -50,8 +50,9 @@ Deno.serve(async (req) => {
       const yesterdayStr = yesterday.toISOString().split('T')[0];
       
       let newStreak = 1;
-      if (lastCheckin === yesterdayStr) {
-        newStreak = currentStreak + 1;
+      if (lastCheckin === yesterdayStr || lastCheckin === today) {
+        // Same-day re-checkin must NOT reset or double-count the streak
+        newStreak = currentStreak + (lastCheckin === today ? 0 : 1);
       }
 
       // Points: 25 base + 5 per streak week

@@ -159,12 +159,11 @@ Responde en JSON.`,
 </td></tr></table>
 </body></html>`;
 
-    // 6. Get all subscribed users
-    const subs = await base44.asServiceRole.entities.SuscripcionDevocional.filter({ active: true });
-    const users = await base44.asServiceRole.entities.User.list();
+    // 6. Get all subscribed users (schema field is "activa"/"user_email", not "active"/"email")
+    const subs = await base44.asServiceRole.entities.SuscripcionDevocional.filter({ activa: true });
 
     // Combine: all subscribed emails + fallback to newsletter subscribers
-    const subscribedEmails = new Set(subs.map(s => s.email).filter(Boolean));
+    const subscribedEmails = new Set(subs.map(s => s.user_email).filter(Boolean));
     if (subscribedEmails.size === 0) {
       const newsletters = await base44.asServiceRole.entities.NewsletterSubscription.filter({ active: true });
       newsletters.forEach(n => { if (n.email) subscribedEmails.add(n.email); });

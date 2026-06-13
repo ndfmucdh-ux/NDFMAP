@@ -43,6 +43,9 @@ Deno.serve(async (req) => {
     });
 
     const result = await response.json();
+    if (!result.ok) {
+      console.error("Telegram send failed:", result.description);
+    }
 
     // Create notification for pastoral team
     await base44.asServiceRole.entities.Notificacion.create({

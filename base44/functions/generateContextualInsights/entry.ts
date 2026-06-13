@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
 Deno.serve(async (req) => {
+  try {
   const base44 = createClientFromRequest(req);
   const user = await base44.auth.me();
   if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
@@ -83,6 +84,15 @@ Cada insight debe tener: type, color_code, title (corto), content (1-2 oraciones
     }
   });
 
+  // Whitelist of valid internal routes — the LLM sometimes hallucinates
+  // junk like "/biblia},{" so we sanitize to a known-safe route or "".
+  const VALID_LINKS = ['/biblia', '/devocionales', '/rutas', '/oracion', '/blog-predicaciones', '/retos', '/notas'];
+  const cleanLink = (raw) => {
+    if (!raw || typeof raw !== 'string') return '';
+    const match = VALID_LINKS.find(v => raw.startsWith(v));
+    return match || '';
+  };
+
   // Store insights in the database
   const created = [];
   for (const insight of (result.insights || [])) {
@@ -94,7 +104,7 @@ Cada insight debe tener: type, color_code, title (corto), content (1-2 oraciones
       content: insight.content,
       reference: insight.reference || '',
       context_trigger: insight.context_trigger || context_type || 'home',
-      link_to: insight.link_to || '',
+      link_to: cleanLink(insight.link_to),
       relevance_score: insight.relevance_score || 50,
       seen: false,
       saved: false,
@@ -103,4 +113,8 @@ Cada insight debe tener: type, color_code, title (corto), content (1-2 oraciones
   }
 
   return Response.json({ insights: created, cached: false });
+  } catch (error) {
+    console.error('generateContextualInsights error:', error.message, error.stack);
+    return Response.json({ error: error.message }, { status: 500 });
+  }
 });

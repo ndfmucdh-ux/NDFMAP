@@ -1,9 +1,10 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
 Deno.serve(async (req) => {
+  try {
   const base44 = createClientFromRequest(req);
   const user = await base44.auth.me();
-  if (!user || user.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
+  if (!user || !['admin', 'master_admin', 'super_admin'].includes(user.role)) return Response.json({ error: 'Forbidden' }, { status: 403 });
 
   const { contentType, prompt, isSeries, seriesCount } = await req.json();
 
@@ -168,4 +169,8 @@ Genera:
   }
 
   return Response.json({ error: 'Invalid contentType' }, { status: 400 });
+  } catch (error) {
+    console.error('generateAiContent error:', error.message, error.stack);
+    return Response.json({ error: error.message }, { status: 500 });
+  }
 });
