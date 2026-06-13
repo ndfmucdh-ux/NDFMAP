@@ -16,6 +16,7 @@ import ClaseSearchBar from "../components/discipulado/ClaseSearchBar";
 import QALeaderDashboard from "../components/discipulado/QALeaderDashboard";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import SmartSearchBar from "../components/home/SmartSearchBar";
+import { toast } from "sonner";
 
 const HARDCODED_CLASSES = [
   {
@@ -124,34 +125,51 @@ export default function ClasesDiscipulado() {
   const handleToggleComplete = async (claseId) => {
     if (!user) return;
     const key = String(claseId);
-    if (completedIds.has(key)) {
-      const recs = await base44.entities.ClaseProgreso.filter({ user_email: user.email, clase_id: key });
-      if (recs.length > 0) await base44.entities.ClaseProgreso.delete(recs[0].id);
-      setCompletedIds(prev => { const n = new Set(prev); n.delete(key); return n; });
-    } else {
-      await base44.entities.ClaseProgreso.create({ user_email: user.email, clase_id: key, completed_date: new Date().toISOString() });
-      setCompletedIds(prev => new Set([...prev, key]));
+    try {
+      if (completedIds.has(key)) {
+        const recs = await base44.entities.ClaseProgreso.filter({ user_email: user.email, clase_id: key });
+        if (recs.length > 0) await base44.entities.ClaseProgreso.delete(recs[0].id);
+        setCompletedIds(prev => { const n = new Set(prev); n.delete(key); return n; });
+      } else {
+        await base44.entities.ClaseProgreso.create({ user_email: user.email, clase_id: key, completed_date: new Date().toISOString() });
+        setCompletedIds(prev => new Set([...prev, key]));
+      }
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo actualizar tu progreso. Intenta de nuevo.");
     }
   };
 
   const handleSave = async (formData) => {
     // dbId is set for DB classes; for hardcoded classes there's no dbId
     const realDbId = editingClass?.dbId || editingClass?.realDbId;
-    if (realDbId) {
-      await base44.entities.ClaseDiscipulado.update(realDbId, formData);
-    } else {
-      await base44.entities.ClaseDiscipulado.create({ ...formData, order: allClasses.length });
+    try {
+      if (realDbId) {
+        await base44.entities.ClaseDiscipulado.update(realDbId, formData);
+      } else {
+        await base44.entities.ClaseDiscipulado.create({ ...formData, order: allClasses.length });
+      }
+      const fresh = await base44.entities.ClaseDiscipulado.list("order", 200);
+      setDbClasses(fresh);
+      setShowForm(false);
+      setEditingClass(null);
+      toast.success("Clase guardada.");
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo guardar la clase. Intenta de nuevo.");
     }
-    const fresh = await base44.entities.ClaseDiscipulado.list("order", 200);
-    setDbClasses(fresh);
-    setShowForm(false);
-    setEditingClass(null);
   };
 
   const handleDelete = async (dbId) => {
     if (!confirm("¿Eliminar esta clase?")) return;
-    await base44.entities.ClaseDiscipulado.delete(dbId);
-    setDbClasses(prev => prev.filter(c => c.id !== dbId));
+    try {
+      await base44.entities.ClaseDiscipulado.delete(dbId);
+      setDbClasses(prev => prev.filter(c => c.id !== dbId));
+      toast.success("Clase eliminada.");
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo eliminar la clase.");
+    }
   };
 
   return (

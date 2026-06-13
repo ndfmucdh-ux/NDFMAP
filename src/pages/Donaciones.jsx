@@ -52,14 +52,19 @@ export default function Donaciones() {
   const handleSimulateDonation = async () => {
     const amountNum = parseFloat(simAmount);
     if (!amountNum || isNaN(amountNum)) return;
-    const newDonation = await base44.entities.Donacion.create({
-      user_name: user.full_name || "Usuario", user_email: user.email, amount: amountNum,
-      date: new Date().toISOString(), project_id: simProject?.id || null, project_name: simProject?.name || null, status: "completada"
-    });
-    if (simProject) await base44.entities.ProyectoFinanciero.update(simProject.id, { raised_amount: (simProject.raised_amount || 0) + amountNum });
-    setDonaciones([newDonation, ...donaciones]);
-    setSimAmount(""); setSimProject(null);
-    toast.success("¡Siembra procesada con éxito! Gracias por tu generosidad.");
+    try {
+      const newDonation = await base44.entities.Donacion.create({
+        user_name: user.full_name || "Usuario", user_email: user.email, amount: amountNum,
+        date: new Date().toISOString(), project_id: simProject?.id || null, project_name: simProject?.name || null, status: "completada"
+      });
+      if (simProject) await base44.entities.ProyectoFinanciero.update(simProject.id, { raised_amount: (simProject.raised_amount || 0) + amountNum });
+      setDonaciones([newDonation, ...donaciones]);
+      setSimAmount(""); setSimProject(null);
+      toast.success("¡Siembra procesada con éxito! Gracias por tu generosidad.");
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo procesar la siembra. Intenta de nuevo.");
+    }
   };
 
   const totalDonado = donaciones.reduce((acc, curr) => acc + curr.amount, 0);

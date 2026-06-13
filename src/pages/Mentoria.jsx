@@ -179,12 +179,18 @@ export default function Mentoria() {
   };
 
   const handleAccept = async (id) => {
-    await base44.entities.MentoriaSolicitud.update(id, {
-      status: "activa",
-      mentor_email: user.email,
-      mentor_name: user.full_name
-    });
-    loadData();
+    try {
+      await base44.entities.MentoriaSolicitud.update(id, {
+        status: "activa",
+        mentor_email: user.email,
+        mentor_name: user.full_name
+      });
+      loadData();
+      toast.success("Aceptaste el proceso de mentoría.");
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo aceptar la solicitud. Intenta de nuevo.");
+    }
   };
 
   if (!user) {

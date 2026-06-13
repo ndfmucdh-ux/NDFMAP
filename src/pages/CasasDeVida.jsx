@@ -43,23 +43,34 @@ export default function CasasDeVida() {
 
   const handleCreate = async () => {
     setSaving(true);
-    const c = await base44.entities.CasaDeVida.create({
-      ...form,
-      leader: user.full_name,
-      leader_email: user.email,
-      status: isAdmin ? "activa" : "pendiente",
-      members_count: 0,
-    });
-    setCasas([c, ...casas]);
-    setShowCreate(false);
-    setForm({ name: "", day: "Jueves", time: "19:00", zone: "", address: "", description: "" });
+    try {
+      const c = await base44.entities.CasaDeVida.create({
+        ...form,
+        leader: user.full_name,
+        leader_email: user.email,
+        status: isAdmin ? "activa" : "pendiente",
+        members_count: 0,
+      });
+      setCasas([c, ...casas]);
+      setShowCreate(false);
+      setForm({ name: "", day: "Jueves", time: "19:00", zone: "", address: "", description: "" });
+      toast.success(isAdmin ? "Casa creada." : "Tu solicitud ha sido enviada. El Pastor aprobará tu grupo.");
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo crear la casa. Intenta de nuevo.");
+    }
     setSaving(false);
-    if (!isAdmin) toast.success("Tu solicitud ha sido enviada. El Pastor aprobará tu grupo.");
   };
 
   const handleApprove = async (casa) => {
-    await base44.entities.CasaDeVida.update(casa.id, { status: "activa" });
-    loadData();
+    try {
+      await base44.entities.CasaDeVida.update(casa.id, { status: "activa" });
+      loadData();
+      toast.success("Casa aprobada.");
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo aprobar la casa. Intenta de nuevo.");
+    }
   };
 
   return (
