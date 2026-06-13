@@ -77,23 +77,26 @@ const HOME_TILES = [
     ],
   },
 
-  // ── Conectar ──
+  // ── Conectar (merged: comunidad + conexión, deduped) ──
   {
     label: "Conectar", href: "/comunidad",
     image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
     imgPos: "center 35%",
     items: [
-      { label: "Calendario", href: "/calendario" },
-      { label: "Categorías de Eventos", href: "/categorias-eventos" },
       { label: "Muro de Oración", href: "/oracion" },
       { label: "Canal de Oración", href: "/canal-oracion" },
+      { label: "Círculos de Oración", href: "/circulos-oracion" },
+      { label: "Peticiones de Oración", href: "/peticiones" },
       { label: "Noticias", href: "/noticias" },
       { label: "Directorio", href: "/directorio" },
       { label: "Chat Comunitario", href: "/chat" },
+      { label: "Chat Pastoral", href: "/chat-pastoral" },
       { label: "Testimonios", href: "/testimonios" },
+      { label: "Muro de Fe", href: "/muro-de-fe" },
+      { label: "Encuestas", href: "/encuestas" },
+      { label: "Formularios", href: "/formularios" },
       { label: "Hub de Ministerios", href: "/ministerios-hub" },
       { label: "Voluntarios", href: "/voluntarios" },
-      { label: "Sembrar", href: "/donaciones" },
     ],
   },
 
@@ -110,28 +113,7 @@ const HOME_TILES = [
     ],
   },
 
-  // ── Comunidad ──
-  {
-    label: "Comunidad", href: "/comunidad",
-    image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=60",
-    imgPos: "center 40%",
-    items: [
-      { label: "Muro de Oración", href: "/oracion" },
-      { label: "Canal de Oración", href: "/canal-oracion" },
-      { label: "Círculos de Oración", href: "/circulos-oracion" },
-      { label: "Peticiones de Oración", href: "/peticiones" },
-      { label: "Noticias", href: "/noticias" },
-      { label: "Directorio", href: "/directorio" },
-      { label: "Encuestas", href: "/encuestas" },
-      { label: "Formularios", href: "/formularios" },
-      { label: "Chat Pastoral", href: "/chat-pastoral" },
-      { label: "Testimonios Multimedia", href: "/testimonios-multimedia" },
-      { label: "Chat Comunitario", href: "/chat" },
-      { label: "Muro de Fe", href: "/muro-de-fe" },
-      { label: "Testimonios", href: "/testimonios" },
-      { label: "Suscripciones", href: "/suscripciones" },
-    ],
-  },
+  // ── Ministerios ──
   {
     label: "Ministerios", href: "/ministerios-hub",
     image: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800&q=60",
@@ -149,12 +131,16 @@ const HOME_TILES = [
     ],
   },
 
-  // ── Media ──
+  // ── Vivir (VIVIR pillar: eventos + media — matches tabs/breadcrumbs taxonomy) ──
   {
-    label: "Media", href: "/mensajes-hub",
+    label: "Vivir", href: "/calendario",
     image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
     imgPos: "center 60%",
     items: [
+      { label: "Calendario de Eventos", href: "/calendario" },
+      { label: "Categorías de Eventos", href: "/categorias-eventos" },
+      { label: "Registro de Eventos", href: "/registro-eventos" },
+      { type: "divider" },
       { label: "Predicaciones Recientes", href: "/blog-predicaciones" },
       { label: "Series", href: "/series-predicaciones" },
       { label: "Predicadores", href: "/predicadores", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/45f140b21_IMG_4099.jpg" },
