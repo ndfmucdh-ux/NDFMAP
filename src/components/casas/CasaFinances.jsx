@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { Plus, X, TrendingUp, TrendingDown, DollarSign } from "lucide-react";
+import { toast } from "sonner";
 
 export default function CasaFinances({ casa, user }) {
   const [records, setRecords] = useState([]);
@@ -18,11 +19,16 @@ export default function CasaFinances({ casa, user }) {
 
   const handleAdd = async () => {
     setSaving(true);
-    await base44.entities.CasaFinanciero.create({ ...form, amount: Number(form.amount), casa_id: casa.id, recorded_by: user.email });
-    setForm({ date: new Date().toISOString().split("T")[0], type: "ofrenda", amount: "", description: "" });
-    setShowAdd(false);
+    try {
+      await base44.entities.CasaFinanciero.create({ ...form, amount: Number(form.amount), casa_id: casa.id, recorded_by: user.email });
+      setForm({ date: new Date().toISOString().split("T")[0], type: "ofrenda", amount: "", description: "" });
+      setShowAdd(false);
+      load();
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo registrar el movimiento. Intenta de nuevo.");
+    }
     setSaving(false);
-    load();
   };
 
   const income = records.filter(r => r.type !== "gasto").reduce((s, r) => s + (r.amount || 0), 0);

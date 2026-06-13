@@ -2,6 +2,7 @@ import { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Brain, CheckCircle, XCircle, X, Trophy, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { toast } from "sonner";
 
 const QUIZ_DATA = {
   h1: [
@@ -72,18 +73,23 @@ export default function CasaQuizModal({ casa, user, claseRef, onClose, onComplet
 
   const handleSave = async () => {
     setSaving(true);
-    await base44.entities.CasaQuizResponse.create({
-      casa_id: casa.id,
-      clase_id: claseRef.id,
-      clase_title: claseRef.title,
-      user_email: user.email,
-      user_name: user.full_name || "Miembro",
-      score,
-      answers,
-      completed_date: new Date().toISOString(),
-    });
+    try {
+      await base44.entities.CasaQuizResponse.create({
+        casa_id: casa.id,
+        clase_id: claseRef.id,
+        clase_title: claseRef.title,
+        user_email: user.email,
+        user_name: user.full_name || "Miembro",
+        score,
+        answers,
+        completed_date: new Date().toISOString(),
+      });
+      onComplete();
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo guardar el resultado. Intenta de nuevo.");
+    }
     setSaving(false);
-    onComplete();
   };
 
   return (

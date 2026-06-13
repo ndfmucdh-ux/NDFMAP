@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { BookOpen, Plus, Check, Trophy, ChevronRight, Brain, X } from "lucide-react";
+import { toast } from "sonner";
 import CasaQuizModal from "./CasaQuizModal";
 
 const HARDCODED_CLASSES = [
@@ -47,18 +48,23 @@ export default function CasaDiscipulado({ casa, user }) {
 
   const handleScheduleClass = async (claseRef) => {
     setSaving(true);
-    await base44.entities.CasaClase.create({
-      casa_id: casa.id,
-      title: claseRef.title,
-      date: scheduleForm.date,
-      time: scheduleForm.time,
-      topic: `Discipulado: ${claseRef.level}`,
-      description: `Clase de discipulado: ${claseRef.title}`,
-    });
-    setShowSchedule(null);
-    setScheduleForm({ date: "", time: casa.time || "19:00" });
-    const fresh = await base44.entities.CasaClase.filter({ casa_id: casa.id }, "-date", 200);
-    setScheduledClasses(fresh);
+    try {
+      await base44.entities.CasaClase.create({
+        casa_id: casa.id,
+        title: claseRef.title,
+        date: scheduleForm.date,
+        time: scheduleForm.time,
+        topic: `Discipulado: ${claseRef.level}`,
+        description: `Clase de discipulado: ${claseRef.title}`,
+      });
+      setShowSchedule(null);
+      setScheduleForm({ date: "", time: casa.time || "19:00" });
+      const fresh = await base44.entities.CasaClase.filter({ casa_id: casa.id }, "-date", 200);
+      setScheduledClasses(fresh);
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo programar la clase. Intenta de nuevo.");
+    }
     setSaving(false);
   };
 

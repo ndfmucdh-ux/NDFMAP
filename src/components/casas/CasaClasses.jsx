@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { Plus, Check, X, Calendar } from "lucide-react";
+import { toast } from "sonner";
 
 export default function CasaClasses({ casa }) {
   const [classes, setClasses] = useState([]);
@@ -18,16 +19,26 @@ export default function CasaClasses({ casa }) {
 
   const handleAdd = async () => {
     setSaving(true);
-    await base44.entities.CasaClase.create({ ...form, casa_id: casa.id });
-    setForm({ title: "", date: "", time: casa.time || "19:00", topic: "", description: "", materials: "" });
-    setShowAdd(false);
+    try {
+      await base44.entities.CasaClase.create({ ...form, casa_id: casa.id });
+      setForm({ title: "", date: "", time: casa.time || "19:00", topic: "", description: "", materials: "" });
+      setShowAdd(false);
+      load();
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo programar la clase. Intenta de nuevo.");
+    }
     setSaving(false);
-    load();
   };
 
   const markComplete = async (c) => {
-    await base44.entities.CasaClase.update(c.id, { status: "completada" });
-    load();
+    try {
+      await base44.entities.CasaClase.update(c.id, { status: "completada" });
+      load();
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo marcar como completada.");
+    }
   };
 
   if (loading) return <div className="flex justify-center p-8"><div className="w-6 h-6 border-2 border-ndfm-gold border-t-transparent rounded-full animate-spin" /></div>;

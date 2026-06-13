@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { X, Save, Users, UserPlus, Heart, BookOpen, DollarSign, FileText, Plus, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 
 export default function ReporteSemanalModal({ casa, user, onClose, onSaved }) {
   const [form, setForm] = useState({
@@ -31,32 +32,37 @@ export default function ReporteSemanalModal({ casa, user, onClose, onSaved }) {
 
   const handleSave = async () => {
     setSaving(true);
-    await base44.entities.ReporteCasaVida.create({
-      ...form,
-      casa_id: casa.id,
-      casa_name: casa.name,
-      leader_email: user.email,
-      date: new Date().toISOString().split("T")[0],
-      attendance_count: form.attendees.length || form.attendance_count,
-    });
-
-    // Notify pastoral if there are prayer requests or new converts
-    if (form.prayer_requests || form.new_converts > 0) {
-      await base44.entities.Notificacion.create({
-        title: `📋 Reporte Semanal: ${casa.name}`,
-        message: `Asistencia: ${form.attendees.length || form.attendance_count} | Nuevos: ${form.new_converts} convertidos, ${form.new_visitors} visitantes${form.prayer_requests ? `\n🙏 Peticiones: ${form.prayer_requests.substring(0, 100)}` : ""}`,
-        type: "grupo",
-        date: new Date().toISOString(),
-        read: false,
-        user_email: "",
-        segment: "pastoral",
-        sent_by: user.email,
+    try {
+      await base44.entities.ReporteCasaVida.create({
+        ...form,
+        casa_id: casa.id,
+        casa_name: casa.name,
+        leader_email: user.email,
+        date: new Date().toISOString().split("T")[0],
+        attendance_count: form.attendees.length || form.attendance_count,
       });
-    }
 
+      // Notify pastoral if there are prayer requests or new converts
+      if (form.prayer_requests || form.new_converts > 0) {
+        await base44.entities.Notificacion.create({
+          title: `📋 Reporte Semanal: ${casa.name}`,
+          message: `Asistencia: ${form.attendees.length || form.attendance_count} | Nuevos: ${form.new_converts} convertidos, ${form.new_visitors} visitantes${form.prayer_requests ? `\n🙏 Peticiones: ${form.prayer_requests.substring(0, 100)}` : ""}`,
+          type: "grupo",
+          date: new Date().toISOString(),
+          read: false,
+          user_email: "",
+          segment: "pastoral",
+          sent_by: user.email,
+        });
+      }
+
+      setSaved(true);
+      setTimeout(() => { onSaved?.(); }, 1500);
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo enviar el reporte. Intenta de nuevo.");
+    }
     setSaving(false);
-    setSaved(true);
-    setTimeout(() => { onSaved?.(); }, 1500);
   };
 
   if (saved) {

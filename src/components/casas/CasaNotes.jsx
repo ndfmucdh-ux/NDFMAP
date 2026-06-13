@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { Plus, X, Trash2, StickyNote } from "lucide-react";
+import { toast } from "sonner";
 
 export default function CasaNotes({ casa, user }) {
   const [notes, setNotes] = useState([]);
@@ -19,17 +20,27 @@ export default function CasaNotes({ casa, user }) {
 
   const handleAdd = async () => {
     setSaving(true);
-    await base44.entities.CasaNota.create({ ...form, casa_id: casa.id, author_email: user.email, is_private: true });
-    setForm({ title: "", content: "" });
-    setShowAdd(false);
+    try {
+      await base44.entities.CasaNota.create({ ...form, casa_id: casa.id, author_email: user.email, is_private: true });
+      setForm({ title: "", content: "" });
+      setShowAdd(false);
+      load();
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo guardar la nota. Intenta de nuevo.");
+    }
     setSaving(false);
-    load();
   };
 
   const handleDelete = async (n) => {
     if (!confirm("¿Eliminar esta nota?")) return;
-    await base44.entities.CasaNota.delete(n.id);
-    load();
+    try {
+      await base44.entities.CasaNota.delete(n.id);
+      load();
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo eliminar la nota.");
+    }
   };
 
   if (loading) return <div className="flex justify-center p-8"><div className="w-6 h-6 border-2 border-ndfm-gold border-t-transparent rounded-full animate-spin" /></div>;

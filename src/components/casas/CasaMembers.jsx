@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { Plus, Trash2, UserCheck, X } from "lucide-react";
+import { toast } from "sonner";
 
 export default function CasaMembers({ casa }) {
   const [members, setMembers] = useState([]);
@@ -18,24 +19,39 @@ export default function CasaMembers({ casa }) {
 
   const handleAdd = async () => {
     setSaving(true);
-    await base44.entities.CasaMiembro.create({ ...form, casa_id: casa.id, joined_date: new Date().toISOString().split("T")[0] });
-    await base44.entities.CasaDeVida.update(casa.id, { members_count: members.length + 1 });
-    setForm({ name: "", email: "", phone: "", role: "miembro" });
-    setShowAdd(false);
+    try {
+      await base44.entities.CasaMiembro.create({ ...form, casa_id: casa.id, joined_date: new Date().toISOString().split("T")[0] });
+      await base44.entities.CasaDeVida.update(casa.id, { members_count: members.length + 1 });
+      setForm({ name: "", email: "", phone: "", role: "miembro" });
+      setShowAdd(false);
+      load();
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo agregar el miembro. Intenta de nuevo.");
+    }
     setSaving(false);
-    load();
   };
 
   const handleRemove = async (m) => {
     if (!confirm(`¿Eliminar a ${m.name}?`)) return;
-    await base44.entities.CasaMiembro.delete(m.id);
-    await base44.entities.CasaDeVida.update(casa.id, { members_count: Math.max(0, members.length - 1) });
-    load();
+    try {
+      await base44.entities.CasaMiembro.delete(m.id);
+      await base44.entities.CasaDeVida.update(casa.id, { members_count: Math.max(0, members.length - 1) });
+      load();
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo eliminar el miembro.");
+    }
   };
 
   const handleToggleStatus = async (m) => {
-    await base44.entities.CasaMiembro.update(m.id, { status: m.status === "activo" ? "inactivo" : "activo" });
-    load();
+    try {
+      await base44.entities.CasaMiembro.update(m.id, { status: m.status === "activo" ? "inactivo" : "activo" });
+      load();
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo actualizar el estado.");
+    }
   };
 
   if (loading) return <div className="flex justify-center p-8"><div className="w-6 h-6 border-2 border-ndfm-gold border-t-transparent rounded-full animate-spin" /></div>;

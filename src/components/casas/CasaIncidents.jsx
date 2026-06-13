@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { Plus, X, AlertTriangle } from "lucide-react";
+import { toast } from "sonner";
 
 const SEV_COLORS = { baja: "bg-blue-500/15 text-blue-400 border-blue-500/30", media: "bg-yellow-500/15 text-yellow-400 border-yellow-500/30", alta: "bg-orange-500/15 text-orange-400 border-orange-500/30", critica: "bg-red-500/15 text-red-400 border-red-500/30" };
 const TYPE_LABELS = { emergencia_medica: "Emergencia Médica", conflicto: "Conflicto", dano_propiedad: "Daño a Propiedad", seguridad: "Seguridad", otro: "Otro" };
@@ -22,16 +23,26 @@ export default function CasaIncidents({ casa, user }) {
 
   const handleAdd = async () => {
     setSaving(true);
-    await base44.entities.CasaIncidente.create({ ...form, casa_id: casa.id, reported_by: user.email });
-    setForm({ date: new Date().toISOString().split("T")[0], type: "otro", severity: "baja", description: "", persons_involved: "", action_taken: "", follow_up_needed: false });
-    setShowAdd(false);
+    try {
+      await base44.entities.CasaIncidente.create({ ...form, casa_id: casa.id, reported_by: user.email });
+      setForm({ date: new Date().toISOString().split("T")[0], type: "otro", severity: "baja", description: "", persons_involved: "", action_taken: "", follow_up_needed: false });
+      setShowAdd(false);
+      load();
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo enviar el reporte. Intenta de nuevo.");
+    }
     setSaving(false);
-    load();
   };
 
   const updateStatus = async (inc, status) => {
-    await base44.entities.CasaIncidente.update(inc.id, { status });
-    load();
+    try {
+      await base44.entities.CasaIncidente.update(inc.id, { status });
+      load();
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo actualizar el estado.");
+    }
   };
 
   if (loading) return <div className="flex justify-center p-8"><div className="w-6 h-6 border-2 border-ndfm-gold border-t-transparent rounded-full animate-spin" /></div>;

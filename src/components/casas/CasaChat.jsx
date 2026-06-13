@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { Send } from "lucide-react";
+import { toast } from "sonner";
 
 export default function CasaChat({ casa, user }) {
   const [messages, setMessages] = useState([]);
@@ -24,14 +25,20 @@ export default function CasaChat({ casa, user }) {
 
   const handleSend = async () => {
     if (!text.trim()) return;
+    const draft = text.trim();
     setSending(true);
-    await base44.entities.CasaChatMsg.create({
-      casa_id: casa.id,
-      user_email: user.email,
-      user_name: user.full_name || "Líder",
-      text: text.trim(),
-    });
-    setText("");
+    try {
+      await base44.entities.CasaChatMsg.create({
+        casa_id: casa.id,
+        user_email: user.email,
+        user_name: user.full_name || "Líder",
+        text: draft,
+      });
+      setText("");
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo enviar el mensaje. Intenta de nuevo.");
+    }
     setSending(false);
   };
 

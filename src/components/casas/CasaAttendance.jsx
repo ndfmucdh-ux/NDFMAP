@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { CheckCircle, XCircle, Save, Calendar } from "lucide-react";
+import { toast } from "sonner";
 
 export default function CasaAttendance({ casa }) {
   const [members, setMembers] = useState([]);
@@ -37,25 +38,30 @@ export default function CasaAttendance({ casa }) {
 
   const handleSave = async () => {
     setSaving(true);
-    // Delete old records for this class, then create new ones
-    const old = records.filter(r => r.clase_id === selectedClass.id);
-    await Promise.all(old.map(r => base44.entities.CasaAsistencia.delete(r.id)));
+    try {
+      // Delete old records for this class, then create new ones
+      const old = records.filter(r => r.clase_id === selectedClass.id);
+      await Promise.all(old.map(r => base44.entities.CasaAsistencia.delete(r.id)));
 
-    const newRecords = members.map(m => ({
-      casa_id: casa.id,
-      clase_id: selectedClass.id,
-      clase_title: selectedClass.title,
-      date: selectedClass.date,
-      member_id: m.id,
-      member_name: m.name,
-      present: !!attendance[m.id],
-    }));
-    await base44.entities.CasaAsistencia.bulkCreate(newRecords);
+      const newRecords = members.map(m => ({
+        casa_id: casa.id,
+        clase_id: selectedClass.id,
+        clase_title: selectedClass.title,
+        date: selectedClass.date,
+        member_id: m.id,
+        member_name: m.name,
+        present: !!attendance[m.id],
+      }));
+      await base44.entities.CasaAsistencia.bulkCreate(newRecords);
 
-    const refreshed = await base44.entities.CasaAsistencia.filter({ casa_id: casa.id }, "-date", 500);
-    setRecords(refreshed);
+      const refreshed = await base44.entities.CasaAsistencia.filter({ casa_id: casa.id }, "-date", 500);
+      setRecords(refreshed);
+      toast.success("Asistencia guardada.");
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo guardar la asistencia. Intenta de nuevo.");
+    }
     setSaving(false);
-    alert("Asistencia guardada.");
   };
 
   // Attendance stats per member
