@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 import MuroPostCard from "../components/muro/MuroPostCard";
 import MuroNewPostModal from "../components/muro/MuroNewPostModal";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
@@ -28,30 +29,48 @@ export default function MuroDeFe() {
   };
 
   const handlePost = async (data) => {
-    await base44.entities.Testimonio.create({
-      nombre: user?.full_name || "Anónimo",
-      user_email: user?.email || "",
-      texto: data.texto,
-      categoria: data.categoria,
-      image_url: data.image_url || "",
-      aprobado: isAdmin,
-      likes: 0,
-      liked_by: []
-    });
-    setShowNew(false);
-    loadData();
+    try {
+      await base44.entities.Testimonio.create({
+        nombre: user?.full_name || "Anónimo",
+        user_email: user?.email || "",
+        texto: data.texto,
+        categoria: data.categoria,
+        image_url: data.image_url || "",
+        aprobado: isAdmin,
+        likes: 0,
+        liked_by: []
+      });
+      setShowNew(false);
+      loadData();
+      toast.success("¡Publicado!");
+    } catch (e) {
+      console.error(e);
+      toast.error("Error al publicar. Intenta de nuevo.");
+    }
   };
 
   const handleLike = async (post) => {
     if (!user) { base44.auth.redirectToLogin(window.location.href); return; }
     const already = (post.liked_by || []).includes(user.email);
     const newLikedBy = already ? post.liked_by.filter(e => e !== user.email) : [...(post.liked_by || []), user.email];
-    await base44.entities.Testimonio.update(post.id, { likes: newLikedBy.length, liked_by: newLikedBy });
-    loadData();
+    try {
+      await base44.entities.Testimonio.update(post.id, { likes: newLikedBy.length, liked_by: newLikedBy });
+      loadData();
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo registrar tu reacción.");
+    }
   };
 
-  const handleApprove = async (id) => { await base44.entities.Testimonio.update(id, { aprobado: true }); loadData(); };
-  const handleDelete = async (id) => { if (confirm("¿Eliminar?")) { await base44.entities.Testimonio.delete(id); loadData(); } };
+  const handleApprove = async (id) => {
+    try { await base44.entities.Testimonio.update(id, { aprobado: true }); loadData(); toast.success("Publicación aprobada."); }
+    catch (e) { console.error(e); toast.error("No se pudo aprobar."); }
+  };
+  const handleDelete = async (id) => {
+    if (!confirm("¿Eliminar?")) return;
+    try { await base44.entities.Testimonio.delete(id); loadData(); toast.success("Publicación eliminada."); }
+    catch (e) { console.error(e); toast.error("No se pudo eliminar."); }
+  };
 
   const CATS = ["all", "Agradecimiento", "Sanidad", "Provisión", "Familia", "General"];
   const filtered = filter === "all" ? posts : posts.filter(p => p.categoria === filter);

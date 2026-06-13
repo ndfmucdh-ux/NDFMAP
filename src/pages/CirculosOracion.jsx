@@ -60,10 +60,13 @@ export default function CirculosOracion() {
 
   const handleJoin = async (circulo) => {
     if (circulo.members.includes(user.email)) return;
-    await base44.entities.CirculoOracion.update(circulo.id, {
-      members: [...circulo.members, user.email]
-    });
-    loadData();
+    try {
+      await base44.entities.CirculoOracion.update(circulo.id, {
+        members: [...circulo.members, user.email]
+      });
+      loadData();
+      toast.success("Te uniste al círculo.");
+    } catch (e) { console.error(e); toast.error("No se pudo unir. Intenta de nuevo."); }
   };
 
   const handleSend = async () => {
@@ -202,12 +205,15 @@ export default function CirculosOracion() {
                                 toast.error(email ? "Este miembro ya está en el círculo." : "Ingresa un email.");
                                 return;
                               }
-                              await base44.entities.CirculoOracion.update(activeCircle.id, {
-                                members: [...activeCircle.members, email]
-                              });
-                              setActiveCircle({ ...activeCircle, members: [...activeCircle.members, email] });
-                              setAddMemberEmail("");
-                              loadData();
+                              try {
+                                await base44.entities.CirculoOracion.update(activeCircle.id, {
+                                  members: [...activeCircle.members, email]
+                                });
+                                setActiveCircle({ ...activeCircle, members: [...activeCircle.members, email] });
+                                setAddMemberEmail("");
+                                loadData();
+                                toast.success("Miembro agregado.");
+                              } catch (e) { console.error(e); toast.error("No se pudo agregar el miembro."); }
                             }}
                             className="px-4 py-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] rounded-lg hover:bg-ndfm-gold-light transition-colors flex items-center gap-1.5"
                           >
@@ -230,9 +236,12 @@ export default function CirculosOracion() {
                              onClick={async () => {
                                if (!confirm(`¿Remover a ${m} del círculo?`)) return;
                                const updated = activeCircle.members.filter(x => x !== m);
-                               await base44.entities.CirculoOracion.update(activeCircle.id, { members: updated });
-                               setActiveCircle({ ...activeCircle, members: updated });
-                               loadData();
+                               try {
+                                 await base44.entities.CirculoOracion.update(activeCircle.id, { members: updated });
+                                 setActiveCircle({ ...activeCircle, members: updated });
+                                 loadData();
+                                 toast.success("Miembro removido.");
+                               } catch (e) { console.error(e); toast.error("No se pudo remover el miembro."); }
                              }}
                              className="p-1.5 text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-lg transition-colors"
                            >

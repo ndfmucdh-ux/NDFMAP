@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 import FormCard from "../components/forms/FormCard";
 import AiFormHelper from "../components/ai/AiFormHelper";
 import FormFillModal from "../components/forms/FormFillModal";
@@ -51,18 +52,23 @@ export default function Formularios() {
   };
 
   const handleSubmit = async (form, data) => {
-    await base44.entities.FormularioRespuesta.create({
-      formulario_id: form.id,
-      formulario_title: form.title,
-      user_email: user.email,
-      user_name: user.full_name || user.email,
-      data,
-      status: "recibida"
-    });
-    await base44.entities.Formulario.update(form.id, { responses_count: (form.responses_count || 0) + 1 });
-    setActiveForm(null);
-    setSuccessForm(form);
-    loadData();
+    try {
+      await base44.entities.FormularioRespuesta.create({
+        formulario_id: form.id,
+        formulario_title: form.title,
+        user_email: user.email,
+        user_name: user.full_name || user.email,
+        data,
+        status: "recibida"
+      });
+      await base44.entities.Formulario.update(form.id, { responses_count: (form.responses_count || 0) + 1 });
+      setActiveForm(null);
+      setSuccessForm(form);
+      loadData();
+    } catch (e) {
+      console.error(e);
+      toast.error("Error al enviar el formulario. Intenta de nuevo.");
+    }
   };
 
   const filtered = forms.filter(f => {

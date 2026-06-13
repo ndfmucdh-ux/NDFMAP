@@ -8,6 +8,7 @@ import { base44 } from "@/api/base44Client";
 import { Send, MessageCircle, Smile, User, Trash2, Paperclip, Search, Pin, ArrowDown, X } from "lucide-react";
 import { format } from "date-fns";
 import { AnimatePresence, motion } from "framer-motion";
+import { toast } from "sonner";
 
 const CANALES = [
   { id: "General", name: "NDFM General", desc: "Chat abierto para toda la comunidad", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg", pinned: true },
@@ -80,25 +81,37 @@ export default function ChatComunitario() {
     const text = inputText;
     setInputText("");
     setShowEmojiPicker(false);
-    await base44.entities.MensajeChat.create({
-      canal: activeChannel.id, user_email: user.email,
-      user_name: user.profile_name || user.full_name,
-      user_avatar: user.avatar_url || "", text, reactions: []
-    });
+    try {
+      await base44.entities.MensajeChat.create({
+        canal: activeChannel.id, user_email: user.email,
+        user_name: user.profile_name || user.full_name,
+        user_avatar: user.avatar_url || "", text, reactions: []
+      });
+    } catch (err) {
+      console.error(err);
+      setInputText(text); // restore so the message isn't lost
+      toast.error("No se pudo enviar el mensaje. Intenta de nuevo.");
+    }
   };
 
   const handleImageUpload = async (e) => {
     const file = e.target.files[0];
     if (!file || !user) return;
     setUploading(true);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
-    await base44.entities.MensajeChat.create({
-      canal: activeChannel.id, user_email: user.email,
-      user_name: user.profile_name || user.full_name,
-      user_avatar: user.avatar_url || "",
-      text: `📷 [Imagen](${file_url})`, reactions: []
-    });
+    try {
+      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      await base44.entities.MensajeChat.create({
+        canal: activeChannel.id, user_email: user.email,
+        user_name: user.profile_name || user.full_name,
+        user_avatar: user.avatar_url || "",
+        text: `📷 [Imagen](${file_url})`, reactions: []
+      });
+    } catch (err) {
+      console.error(err);
+      toast.error("No se pudo enviar la imagen. Intenta de nuevo.");
+    }
     setUploading(false);
+    if (e.target) e.target.value = '';
   };
 
   const handleReaction = async (msg, emoji) => {
@@ -108,13 +121,24 @@ export default function ChatComunitario() {
     if (idx >= 0) currentReactions.splice(idx, 1);
     else currentReactions.push({ emoji, user_email: user.email });
     setMessages(prev => prev.map(m => m.id === msg.id ? { ...m, reactions: currentReactions } : m));
-    await base44.entities.MensajeChat.update(msg.id, { reactions: currentReactions });
+    try {
+      await base44.entities.MensajeChat.update(msg.id, { reactions: currentReactions });
+    } catch (err) {
+      console.error(err);
+      loadMessages(); // revert optimistic update from server truth
+      toast.error("No se pudo registrar la reacción.");
+    }
   };
 
   const handleDelete = async (id) => {
     if (!confirm("¿Eliminar este mensaje?")) return;
-    await base44.entities.MensajeChat.delete(id);
-    setMessages(prev => prev.filter(m => m.id !== id));
+    try {
+      await base44.entities.MensajeChat.delete(id);
+      setMessages(prev => prev.filter(m => m.id !== id));
+    } catch (err) {
+      console.error(err);
+      toast.error("No se pudo eliminar el mensaje.");
+    }
   };
 
   const renderMessageContent = (text) => {
