@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { Shield, ShieldCheck, Users, Home, Heart, MessageSquare, Send, Clock, CheckCircle2, XCircle, ChevronRight } from "lucide-react";
+import { toast } from "sonner";
 
 const ROLES = [
   { id: "admin", label: "Administrador Completo", desc: "Acceso total al Centro de Comando, usuarios, reportes y configuración.", icon: Shield, color: "from-amber-500 to-orange-600" },
@@ -28,21 +29,29 @@ export default function RoleRequestPanel({ user }) {
   const handleSubmit = async () => {
     if (!selectedRole || !reason.trim()) return;
     setSending(true);
-    const res = await base44.functions.invoke("notifyRoleRequest", {
-      action: "create",
-      requestData: {
-        user_email: user.email,
-        user_name: user.profile_name || user.full_name,
-        requested_role: selectedRole,
-        reason: reason.trim(),
-        status: "pending"
+    try {
+      const res = await base44.functions.invoke("notifyRoleRequest", {
+        action: "create",
+        requestData: {
+          user_email: user.email,
+          user_name: user.profile_name || user.full_name,
+          requested_role: selectedRole,
+          reason: reason.trim(),
+          status: "pending"
+        }
+      });
+      if (res.data?.success) {
+        setRequests([res.data.roleRequest, ...requests]);
+        setShowForm(false);
+        setSelectedRole(null);
+        setReason("");
+        toast.success("Solicitud enviada.");
+      } else {
+        toast.error("No se pudo enviar la solicitud. Intenta de nuevo.");
       }
-    });
-    if (res.data?.success) {
-      setRequests([res.data.roleRequest, ...requests]);
-      setShowForm(false);
-      setSelectedRole(null);
-      setReason("");
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo enviar la solicitud. Intenta de nuevo.");
     }
     setSending(false);
   };

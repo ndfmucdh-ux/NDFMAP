@@ -3,6 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { Shield, Users, Plus, X, Send, ChevronRight, Trophy, MessageSquare, UserPlus, Flame } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { toast } from "sonner";
 
 const CATEGORY_CONFIG = {
   oracion: { emoji: "🙏", label: "Oración", color: "from-rose-500/20 to-pink-500/10" },
@@ -36,47 +37,74 @@ export default function IntercessorSquads() {
   const availableSquads = squads.filter(s => !s.members?.includes(user?.email) && s.leader_email !== user?.email);
 
   const handleJoin = async (squad) => {
-    const newMembers = [...(squad.members || []), user.email];
-    const updated = await base44.entities.IntercessorSquad.update(squad.id, { members: newMembers });
-    setSquads(prev => prev.map(s => s.id === squad.id ? updated : s));
+    try {
+      const newMembers = [...(squad.members || []), user.email];
+      const updated = await base44.entities.IntercessorSquad.update(squad.id, { members: newMembers });
+      setSquads(prev => prev.map(s => s.id === squad.id ? updated : s));
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo unir al grupo. Intenta de nuevo.");
+    }
   };
 
   const handleLeave = async (squad) => {
-    const newMembers = (squad.members || []).filter(m => m !== user.email);
-    const updated = await base44.entities.IntercessorSquad.update(squad.id, { members: newMembers });
-    setSquads(prev => prev.map(s => s.id === squad.id ? updated : s));
-    if (activeSquad?.id === squad.id) setActiveSquad(null);
+    try {
+      const newMembers = (squad.members || []).filter(m => m !== user.email);
+      const updated = await base44.entities.IntercessorSquad.update(squad.id, { members: newMembers });
+      setSquads(prev => prev.map(s => s.id === squad.id ? updated : s));
+      if (activeSquad?.id === squad.id) setActiveSquad(null);
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo salir del grupo.");
+    }
   };
 
   const handleCreate = async () => {
     if (!form.name) return;
-    const newSquad = await base44.entities.IntercessorSquad.create({
-      ...form,
-      leader_email: user.email,
-      leader_name: user.full_name,
-      members: [user.email],
-    });
-    setSquads(prev => [newSquad, ...prev]);
-    setShowCreate(false);
-    setForm({ name: "", description: "", category: "oracion" });
+    try {
+      const newSquad = await base44.entities.IntercessorSquad.create({
+        ...form,
+        leader_email: user.email,
+        leader_name: user.full_name,
+        members: [user.email],
+      });
+      setSquads(prev => [newSquad, ...prev]);
+      setShowCreate(false);
+      setForm({ name: "", description: "", category: "oracion" });
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo crear el grupo. Intenta de nuevo.");
+    }
   };
 
   const openChat = async (squad) => {
     setActiveSquad(squad);
-    const msgs = await base44.entities.SquadMessage.filter({ squad_id: squad.id }, "-created_date", 50);
-    setMessages(msgs.reverse());
+    try {
+      const msgs = await base44.entities.SquadMessage.filter({ squad_id: squad.id }, "-created_date", 50);
+      setMessages(msgs.reverse());
+    } catch (e) {
+      console.error(e);
+      setMessages([]);
+    }
   };
 
   const sendMessage = async () => {
     if (!msgText.trim() || !activeSquad) return;
-    const msg = await base44.entities.SquadMessage.create({
-      squad_id: activeSquad.id,
-      user_email: user.email,
-      user_name: user.profile_name || user.full_name,
-      text: msgText,
-    });
-    setMessages(prev => [...prev, msg]);
+    const draft = msgText;
     setMsgText("");
+    try {
+      const msg = await base44.entities.SquadMessage.create({
+        squad_id: activeSquad.id,
+        user_email: user.email,
+        user_name: user.profile_name || user.full_name,
+        text: draft,
+      });
+      setMessages(prev => [...prev, msg]);
+    } catch (e) {
+      console.error(e);
+      setMsgText(draft); // restore draft
+      toast.error("No se pudo enviar el mensaje.");
+    }
   };
 
   const memberCount = (s) => (s.members?.length || 0) + (s.leader_email && !s.members?.includes(s.leader_email) ? 1 : 0);

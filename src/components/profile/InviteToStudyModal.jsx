@@ -3,6 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { X, Send, Search, BookOpen, Users } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { toast } from "sonner";
 
 export default function InviteToStudyModal({ isOpen, onClose }) {
   const { user } = useAuth();
@@ -39,8 +40,8 @@ export default function InviteToStudyModal({ isOpen, onClose }) {
   const handleSend = async () => {
     if (!type || selected.length === 0) return;
     setSending(true);
-    for (const email of selected) {
-      await base44.entities.StudyInvite.create({
+    try {
+      await Promise.all(selected.map(email => base44.entities.StudyInvite.create({
         from_email: user.email,
         from_name: user.full_name,
         to_email: email,
@@ -48,11 +49,14 @@ export default function InviteToStudyModal({ isOpen, onClose }) {
         resource_title: title || undefined,
         message: message || undefined,
         status: "pendiente",
-      });
+      })));
+      setSent(true);
+      setTimeout(() => onClose(), 1500);
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudieron enviar las invitaciones. Intenta de nuevo.");
     }
     setSending(false);
-    setSent(true);
-    setTimeout(() => onClose(), 1500);
   };
 
   if (!isOpen) return null;

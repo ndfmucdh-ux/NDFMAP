@@ -4,6 +4,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { Send, BookOpen, Check, X, Clock, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 
 const TYPE_META = {
   devocional: { label: "Devocional", color: "text-emerald-400", bg: "bg-emerald-500/15", href: "/devocionales" },
@@ -29,8 +30,15 @@ export default function StudyInvitePanel() {
   }, [user]);
 
   const handleResponse = async (id, status) => {
-    await base44.entities.StudyInvite.update(id, { status });
-    setInvites(prev => prev.filter(i => i.id !== id));
+    const prev = invites;
+    setInvites(p => p.filter(i => i.id !== id));
+    try {
+      await base44.entities.StudyInvite.update(id, { status });
+    } catch (e) {
+      console.error(e);
+      setInvites(prev); // revert
+      toast.error("No se pudo responder la invitación.");
+    }
   };
 
   if (loading || invites.length === 0) return null;

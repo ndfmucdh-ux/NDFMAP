@@ -3,6 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { Globe, Trophy, BookOpen, Heart, Shield, Users, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { toast } from "sonner";
 
 const BIBLICAL_REACTIONS = ["🙏", "🔥", "✝️", "👑", "⚔️", "🕊️", "💪", "❤️"];
 
@@ -71,15 +72,20 @@ export default function CommunityWallFeed() {
 
   const handleReact = async (itemKey, emoji) => {
     if (!user) return;
-    const existing = (reactions[itemKey] || []).find(r => r.reactor_email === user.email && r.emoji === emoji);
-    if (existing) {
-      await base44.entities.CommunityReaction.delete(existing.id);
-      setReactions(prev => ({ ...prev, [itemKey]: (prev[itemKey] || []).filter(r => r.id !== existing.id) }));
-    } else {
-      const newR = await base44.entities.CommunityReaction.create({ item_key: itemKey, reactor_email: user.email, emoji });
-      setReactions(prev => ({ ...prev, [itemKey]: [...(prev[itemKey] || []), newR] }));
-    }
     setActiveReactionPicker(null);
+    const existing = (reactions[itemKey] || []).find(r => r.reactor_email === user.email && r.emoji === emoji);
+    try {
+      if (existing) {
+        await base44.entities.CommunityReaction.delete(existing.id);
+        setReactions(prev => ({ ...prev, [itemKey]: (prev[itemKey] || []).filter(r => r.id !== existing.id) }));
+      } else {
+        const newR = await base44.entities.CommunityReaction.create({ item_key: itemKey, reactor_email: user.email, emoji });
+        setReactions(prev => ({ ...prev, [itemKey]: [...(prev[itemKey] || []), newR] }));
+      }
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo registrar la reacción.");
+    }
   };
 
   const visible = showAll ? items : items.slice(0, 8);

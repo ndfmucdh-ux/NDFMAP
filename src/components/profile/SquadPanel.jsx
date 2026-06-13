@@ -4,6 +4,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { Users, UserPlus, Heart, MessageSquare, Flame, Trophy, ChevronRight, Send } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { toast } from "sonner";
 
 export default function SquadPanel() {
   const { user } = useAuth();
@@ -44,8 +45,13 @@ export default function SquadPanel() {
   const suggestions = allUsers.filter(u => !followingEmails.includes(u.email)).slice(0, 6);
 
   const handleFollow = async (email) => {
-    await base44.entities.UserFollow.create({ follower_email: user.email, following_email: email });
-    setFollowing(prev => [...prev, { follower_email: user.email, following_email: email }]);
+    try {
+      await base44.entities.UserFollow.create({ follower_email: user.email, following_email: email });
+      setFollowing(prev => [...prev, { follower_email: user.email, following_email: email }]);
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo seguir. Intenta de nuevo.");
+    }
   };
 
   const getUserName = (email) => allUsers.find(u => u.email === email)?.full_name || email.split("@")[0];
