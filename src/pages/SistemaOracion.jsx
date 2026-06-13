@@ -37,32 +37,47 @@ export default function SistemaOracion() {
   const handleSubmit = async () => {
     if (!form.texto) return;
     setSending(true);
-    const created = await base44.entities.PeticionOracion.create({ ...form, praying_count: 0 });
-    setPeticiones(prev => [created, ...prev]);
-    if (user) {
-      await base44.auth.updateMe({ points: (user.points || 0) + 10 }).catch(() => {});
+    try {
+      const created = await base44.entities.PeticionOracion.create({ ...form, praying_count: 0 });
+      setPeticiones(prev => [created, ...prev]);
+      if (user) {
+        await base44.auth.updateMe({ points: (user.points || 0) + 10 }).catch(() => {});
+      }
+      setForm({ nombre: "", categoria: "Sanidad", texto: "", anonimo: false, privacy: "publica" });
+      setSent(true);
+      setTimeout(() => setSent(false), 4000);
+    } catch (e) {
+      console.error(e);
+      toast.error("Error al enviar tu petición. Intenta de nuevo.");
     }
-    setForm({ nombre: "", categoria: "Sanidad", texto: "", anonimo: false, privacy: "publica" });
     setSending(false);
-    setSent(true);
-    setTimeout(() => setSent(false), 4000);
   };
 
   const handlePray = async (p) => {
-    const newBy = [...(p.praying_by || [])];
-    if (user?.email && !newBy.includes(user.email)) newBy.push(user.email);
-    const updated = await base44.entities.PeticionOracion.update(p.id, { praying_count: (p.praying_count || 0) + 1, praying_by: newBy });
-    setPeticiones(prev => prev.map(x => x.id === p.id ? updated : x));
-    confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 }, colors: ['#D1AB5C', '#ffffff'] });
-    if (p.created_by && p.created_by !== user?.email) {
-      base44.entities.Notificacion.create({ title: "Alguien está orando por ti", message: `${user?.full_name || "Un hermano(a)"} está intercediendo por tu petición.`, type: "sistema", date: new Date().toISOString(), user_email: p.created_by }).catch(() => {});
+    try {
+      const newBy = [...(p.praying_by || [])];
+      if (user?.email && !newBy.includes(user.email)) newBy.push(user.email);
+      const updated = await base44.entities.PeticionOracion.update(p.id, { praying_count: (p.praying_count || 0) + 1, praying_by: newBy });
+      setPeticiones(prev => prev.map(x => x.id === p.id ? updated : x));
+      confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 }, colors: ['#D1AB5C', '#ffffff'] });
+      if (p.created_by && p.created_by !== user?.email) {
+        base44.entities.Notificacion.create({ title: "Alguien está orando por ti", message: `${user?.full_name || "Un hermano(a)"} está intercediendo por tu petición.`, type: "sistema", date: new Date().toISOString(), user_email: p.created_by }).catch(() => {});
+      }
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo registrar tu oración. Intenta de nuevo.");
     }
   };
 
   const handleAnswered = async (p) => {
-    const updated = await base44.entities.PeticionOracion.update(p.id, { status: 'respondida' });
-    setPeticiones(prev => prev.map(x => x.id === p.id ? updated : x));
-    confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 }, colors: ['#4ade80', '#ffffff', '#D1AB5C'] });
+    try {
+      const updated = await base44.entities.PeticionOracion.update(p.id, { status: 'respondida' });
+      setPeticiones(prev => prev.map(x => x.id === p.id ? updated : x));
+      confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 }, colors: ['#4ade80', '#ffffff', '#D1AB5C'] });
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo marcar como respondida. Intenta de nuevo.");
+    }
   };
 
   const displayedPeticiones = useMemo(() => peticiones.filter(p => {

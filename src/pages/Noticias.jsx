@@ -41,7 +41,11 @@ export default function Noticias() {
       setShowForm(false);
       setFormData({ id: undefined, title: "", category: "General", excerpt: "", content: "", date: "", image_url: "" });
       loadData();
-    } catch(e) {}
+      toast.success(formData.id ? "Noticia actualizada." : "Noticia publicada.");
+    } catch(e) {
+      console.error(e);
+      toast.error("Error al guardar la noticia. Intenta de nuevo.");
+    }
     setSaving(false);
   };
 
@@ -54,8 +58,14 @@ export default function Noticias() {
   const handleDelete = async (e, id) => {
     e.stopPropagation();
     if (!confirm("¿Eliminar esta noticia?")) return;
-    await base44.entities.Noticia.delete(id);
-    loadData();
+    try {
+      await base44.entities.Noticia.delete(id);
+      loadData();
+      toast.success("Noticia eliminada.");
+    } catch(err) {
+      console.error(err);
+      toast.error("No se pudo eliminar. Intenta de nuevo.");
+    }
   };
 
   const featured = noticias.length > 0 ? noticias[0] : null;
@@ -288,7 +298,7 @@ export default function Noticias() {
                     try {
                       const { file_url } = await base44.integrations.Core.UploadFile({ file });
                       setFormData({...formData, image_url: file_url});
-                    } catch(err) {}
+                    } catch(err) { console.error(err); toast.error("Error al subir la imagen."); }
                     setSaving(false);
                   }} className="w-full text-[12px] text-white/70 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-[11px] file:font-sans file:font-bold file:bg-white/10 file:text-white hover:file:bg-white/20 cursor-pointer bg-black/40 border border-white/10 rounded-xl" />
                 </div>

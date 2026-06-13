@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
+import { toast } from "sonner";
 import PageHero from "../components/shared/PageHero";
 import AnimatedSection from "../components/shared/AnimatedSection";
 import GlassCard from "../components/shared/GlassCard";
@@ -31,18 +32,36 @@ export default function Testimonios() {
 
   const handleSubmit = async () => {
     if (!form.texto || !form.nombre) return;
-    await base44.entities.Testimonio.create({
-      nombre: form.nombre, categoria: form.categoria || "General", texto: form.texto, aprobado: isAdmin
-    });
-    setForm({ nombre: "", categoria: "General", texto: "" });
-    setSent(true);
-    confetti({ particleCount: 80, spread: 70, origin: { y: 0.7 }, colors: ['#D1AB5C', '#ffffff', '#4ade80'] });
-    setTimeout(() => setSent(false), 6000);
-    loadData();
+    try {
+      await base44.entities.Testimonio.create({
+        nombre: form.nombre, categoria: form.categoria || "General", texto: form.texto, aprobado: isAdmin
+      });
+      setForm({ nombre: "", categoria: "General", texto: "" });
+      setSent(true);
+      confetti({ particleCount: 80, spread: 70, origin: { y: 0.7 }, colors: ['#D1AB5C', '#ffffff', '#4ade80'] });
+      setTimeout(() => setSent(false), 6000);
+      loadData();
+    } catch (e) {
+      console.error(e);
+      toast.error("Error al enviar tu testimonio. Intenta de nuevo.");
+    }
   };
 
-  const handleApprove = async (id) => { await base44.entities.Testimonio.update(id, { aprobado: true }); loadData(); };
-  const handleDelete = async (id) => { if (!confirm("¿Eliminar este testimonio?")) return; await base44.entities.Testimonio.delete(id); loadData(); };
+  const handleApprove = async (id) => {
+    try {
+      await base44.entities.Testimonio.update(id, { aprobado: true });
+      loadData();
+      toast.success("Testimonio aprobado.");
+    } catch (e) { console.error(e); toast.error("No se pudo aprobar. Intenta de nuevo."); }
+  };
+  const handleDelete = async (id) => {
+    if (!confirm("¿Eliminar este testimonio?")) return;
+    try {
+      await base44.entities.Testimonio.delete(id);
+      loadData();
+      toast.success("Testimonio eliminado.");
+    } catch (e) { console.error(e); toast.error("No se pudo eliminar. Intenta de nuevo."); }
+  };
 
   const visibleTestimonios = testimonios.filter(t => t.aprobado || isAdmin);
   const CATS = ["all", "General", "Sanidad", "Provisión", "Familia"];

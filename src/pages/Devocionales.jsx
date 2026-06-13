@@ -233,15 +233,25 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
       setShowForm(false);
       setFormData({ id: undefined, title: "", subtitulo: "", dia: "", fecha: "", versiculo: "", reflexion: "", aplicacion: "", categoria: "General", published: true, image_url: "" });
       loadData();
-    } catch(e) {}
+      toast.success(formData.id ? "Devocional actualizado." : "Devocional creado.");
+    } catch(e) {
+      console.error(e);
+      toast.error("Error al guardar el devocional. Intenta de nuevo.");
+    }
     setSaving(false);
   };
 
   const handleDelete = async (id) => {
     if(!confirm("¿Eliminar este devocional?")) return;
-    await base44.entities.Devocional.delete(id);
-    if(expandedId === id) setExpandedId(null);
-    loadData();
+    try {
+      await base44.entities.Devocional.delete(id);
+      if(expandedId === id) setExpandedId(null);
+      loadData();
+      toast.success("Devocional eliminado.");
+    } catch(e) {
+      console.error(e);
+      toast.error("No se pudo eliminar. Intenta de nuevo.");
+    }
   };
 
   // Modules for ReactQuill
@@ -437,7 +447,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                 <label className="block font-sans text-[12px] text-white/50 mb-3">Portada del Devocional</label>
                 <input type="file" accept="image/*" onChange={async (e) => {
                   const file = e.target.files[0]; if (!file) return; setSaving(true);
-                  try { const { file_url } = await base44.integrations.Core.UploadFile({ file }); setFormData({...formData, image_url: file_url}); } catch(err) { alert("Error"); }
+                  try { const { file_url } = await base44.integrations.Core.UploadFile({ file }); setFormData({...formData, image_url: file_url}); } catch(err) { console.error(err); toast.error("Error al subir la imagen."); }
                   setSaving(false);
                 }} className="mx-auto block text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold cursor-pointer" />
                 {formData.image_url && <img src={formData.image_url} alt="" className="mt-4 h-32 rounded-xl object-cover mx-auto shadow-lg" />}
@@ -470,11 +480,17 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                 <button onClick={async () => {
                   if(!formData.title || !formData.reflexion) return;
                   setSaving(true);
-                  const { id, ...rest } = formData;
-                  await base44.entities.Devocional.create(rest);
-                  setShowForm(false);
-                  setFormData({ id: undefined, title: "", subtitulo: "", dia: "", fecha: "", versiculo: "", reflexion: "", aplicacion: "", categoria: "General", published: true, image_url: "" });
-                  loadData();
+                  try {
+                    const { id, ...rest } = formData;
+                    await base44.entities.Devocional.create(rest);
+                    setShowForm(false);
+                    setFormData({ id: undefined, title: "", subtitulo: "", dia: "", fecha: "", versiculo: "", reflexion: "", aplicacion: "", categoria: "General", published: true, image_url: "" });
+                    loadData();
+                    toast.success("Devocional creado.");
+                  } catch(e) {
+                    console.error(e);
+                    toast.error("Error al crear el devocional. Intenta de nuevo.");
+                  }
                   setSaving(false);
                 }} disabled={saving || !formData.title || !formData.reflexion} className={`w-full py-4 rounded-full font-sans font-bold text-[14px] disabled:opacity-40 flex items-center justify-center gap-2 ${formData.id ? "bg-white/10 text-white border border-white/15 hover:bg-white/15" : "bg-ndfm-gold text-ndfm-dark shadow-gold hover:bg-ndfm-gold-light"}`}>
                   {saving ? "Creando..." : <><Plus size={16} /> Crear Nuevo Devocional</>}

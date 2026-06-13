@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 import EncuestaCard from "../components/encuestas/EncuestaCard";
 import AiFormHelper from "../components/ai/AiFormHelper";
 import EncuestaFormModal from "../components/encuestas/EncuestaFormModal";
@@ -37,19 +38,25 @@ export default function Encuestas() {
   };
 
   const handleSubmit = async (encuesta, answers) => {
-    await base44.entities.RespuestaEncuesta.create({
-      encuesta_id: encuesta.id,
-      encuesta_title: encuesta.title,
-      user_email: user.email,
-      user_name: user.full_name || user.email,
-      answers,
-      date: new Date().toISOString()
-    });
-    await base44.entities.Encuesta.update(encuesta.id, {
-      responses_count: (encuesta.responses_count || 0) + 1
-    });
-    setActiveEncuesta(null);
-    loadData();
+    try {
+      await base44.entities.RespuestaEncuesta.create({
+        encuesta_id: encuesta.id,
+        encuesta_title: encuesta.title,
+        user_email: user.email,
+        user_name: user.full_name || user.email,
+        answers,
+        date: new Date().toISOString()
+      });
+      await base44.entities.Encuesta.update(encuesta.id, {
+        responses_count: (encuesta.responses_count || 0) + 1
+      });
+      setActiveEncuesta(null);
+      loadData();
+      toast.success("¡Gracias! Tu respuesta fue registrada.");
+    } catch (e) {
+      console.error(e);
+      toast.error("Error al enviar tu respuesta. Intenta de nuevo.");
+    }
   };
 
   const pendientes = encuestas.filter(e => !respondidas.includes(e.id));

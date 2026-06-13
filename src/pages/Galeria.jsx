@@ -7,6 +7,7 @@ import { X, Upload, Wand2, Layers, CheckSquare, MoveRight, ArrowLeft, Trash2, Pl
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 
 export default function Galeria() {
   const { user } = useAuth();
@@ -48,56 +49,80 @@ export default function Galeria() {
   const handleUpload = async () => {
     if (!selectedFiles || selectedFiles.length === 0) return;
     setUploading(true);
-    const uploadPromises = selectedFiles.map(async (file) => {
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
-      const media_type = file.type.startsWith('video/') ? 'video' : 'image';
-      return base44.entities.GaleriaMedia.create({
-        title: formData.title || file.name,
-        category: formData.category || 'Eventos Generales',
-        image_url: file_url,
-        media_type
+    try {
+      const uploadPromises = selectedFiles.map(async (file) => {
+        const { file_url } = await base44.integrations.Core.UploadFile({ file });
+        const media_type = file.type.startsWith('video/') ? 'video' : 'image';
+        return base44.entities.GaleriaMedia.create({
+          title: formData.title || file.name,
+          category: formData.category || 'Eventos Generales',
+          image_url: file_url,
+          media_type
+        });
       });
-    });
-    await Promise.all(uploadPromises);
-    setShowUploadForm(false);
-    setFormData({ title: '', category: 'Eventos Generales' });
-    setSelectedFiles([]);
-    loadData();
+      await Promise.all(uploadPromises);
+      setShowUploadForm(false);
+      setFormData({ title: '', category: 'Eventos Generales' });
+      setSelectedFiles([]);
+      loadData();
+      toast.success("Archivos subidos correctamente.");
+    } catch (e) {
+      console.error(e);
+      toast.error("Error al subir los archivos. Intenta de nuevo.");
+    }
     setUploading(false);
   };
 
   const handleGenerate = async () => {
     if (!prompt) return;
     setGenerating(true);
-    const { url } = await base44.integrations.Core.GenerateImage({ prompt });
-    await base44.entities.GaleriaMedia.create({
-      title: formData.title || "Imagen Generada",
-      category: formData.category || "Arte y Fe",
-      image_url: url
-    });
-    setShowGenerateForm(false);
-    setFormData({ title: '', category: 'Arte y Fe' });
-    setPrompt("");
-    loadData();
+    try {
+      const { url } = await base44.integrations.Core.GenerateImage({ prompt });
+      await base44.entities.GaleriaMedia.create({
+        title: formData.title || "Imagen Generada",
+        category: formData.category || "Arte y Fe",
+        image_url: url
+      });
+      setShowGenerateForm(false);
+      setFormData({ title: '', category: 'Arte y Fe' });
+      setPrompt("");
+      loadData();
+      toast.success("Imagen generada y guardada.");
+    } catch (e) {
+      console.error(e);
+      toast.error("Error al generar la imagen. Intenta de nuevo.");
+    }
     setGenerating(false);
   };
 
   const handleDeleteSelected = async () => {
     if (!confirm(`¿Eliminar ${selectedIds.size} fotos permanentemente?`)) return;
-    await Promise.all(Array.from(selectedIds).map(id => base44.entities.GaleriaMedia.delete(id)));
-    setSelectedIds(new Set());
-    setSelectionMode(false);
-    loadData();
+    try {
+      await Promise.all(Array.from(selectedIds).map(id => base44.entities.GaleriaMedia.delete(id)));
+      setSelectedIds(new Set());
+      setSelectionMode(false);
+      loadData();
+      toast.success("Fotos eliminadas.");
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudieron eliminar. Intenta de nuevo.");
+    }
   };
 
   const handleMoveSelected = async (newCategory) => {
     if (!newCategory.trim()) return;
-    await Promise.all(Array.from(selectedIds).map(id => base44.entities.GaleriaMedia.update(id, { category: newCategory })));
-    setSelectedIds(new Set());
-    setSelectionMode(false);
-    setShowMoveModal(false);
-    loadData();
-    if (activeAlbum) setActiveAlbum(newCategory);
+    try {
+      await Promise.all(Array.from(selectedIds).map(id => base44.entities.GaleriaMedia.update(id, { category: newCategory })));
+      setSelectedIds(new Set());
+      setSelectionMode(false);
+      setShowMoveModal(false);
+      loadData();
+      if (activeAlbum) setActiveAlbum(newCategory);
+      toast.success("Fotos movidas.");
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudieron mover. Intenta de nuevo.");
+    }
   };
 
   const toggleSelection = (id) => {
