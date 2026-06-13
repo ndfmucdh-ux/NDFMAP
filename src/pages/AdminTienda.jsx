@@ -57,22 +57,37 @@ export default function AdminTienda() {
   const handleDelete = async (p) => {
     if (!confirm(`¿Eliminar "${p.name}"?`)) return;
     setDeleting(p.id);
-    await base44.entities.StoreProduct.delete(p.id);
-    toast.success("Producto eliminado");
-    setProducts(prev => prev.filter(x => x.id !== p.id));
+    try {
+      await base44.entities.StoreProduct.delete(p.id);
+      setProducts(prev => prev.filter(x => x.id !== p.id));
+      toast.success("Producto eliminado");
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo eliminar el producto.");
+    }
     setDeleting(null);
   };
 
   const toggleStock = async (p) => {
-    const updated = await base44.entities.StoreProduct.update(p.id, { in_stock: !p.in_stock });
-    setProducts(prev => prev.map(x => x.id === p.id ? updated : x));
-    toast.success(updated.in_stock ? "En stock" : "Fuera de stock");
+    try {
+      const updated = await base44.entities.StoreProduct.update(p.id, { in_stock: !p.in_stock });
+      setProducts(prev => prev.map(x => x.id === p.id ? updated : x));
+      toast.success(updated.in_stock ? "En stock" : "Fuera de stock");
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo actualizar el stock.");
+    }
   };
 
   const toggleFeatured = async (p) => {
-    const updated = await base44.entities.StoreProduct.update(p.id, { featured: !p.featured });
-    setProducts(prev => prev.map(x => x.id === p.id ? updated : x));
-    toast.success(updated.featured ? "Destacado" : "No destacado");
+    try {
+      const updated = await base44.entities.StoreProduct.update(p.id, { featured: !p.featured });
+      setProducts(prev => prev.map(x => x.id === p.id ? updated : x));
+      toast.success(updated.featured ? "Destacado" : "No destacado");
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo actualizar.");
+    }
   };
 
   const handleSaved = (saved) => {

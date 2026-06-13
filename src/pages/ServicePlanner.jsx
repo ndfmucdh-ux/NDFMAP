@@ -12,6 +12,7 @@ import ServiceFormModal from "../components/service/ServiceFormModal";
 import ServiceDetailPanel from "../components/service/ServiceDetailPanel";
 import CCLIReport from "../components/service/CCLIReport";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import { toast } from "sonner";
 
 export default function ServicePlanner() {
   const { user } = useAuth();
@@ -42,11 +43,17 @@ export default function ServicePlanner() {
   const STATUS_COLORS = { borrador: "bg-white/20", planificado: "bg-blue-500", confirmado: "bg-green-500", completado: "bg-white/30", cancelado: "bg-red-500" };
 
   const handleSave = async (data) => {
-    if (editService) await base44.entities.ServicioSemanal.update(editService.id, data);
-    else await base44.entities.ServicioSemanal.create(data);
-    loadServices();
-    setShowForm(false);
-    setEditService(null);
+    try {
+      if (editService) await base44.entities.ServicioSemanal.update(editService.id, data);
+      else await base44.entities.ServicioSemanal.create(data);
+      loadServices();
+      setShowForm(false);
+      setEditService(null);
+      toast.success("Servicio guardado.");
+    } catch (e) {
+      console.error(e);
+      toast.error("No se pudo guardar el servicio. Intenta de nuevo.");
+    }
   };
 
   const upcoming = services.filter(s => s.date >= format(new Date(), "yyyy-MM-dd")).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 8);
