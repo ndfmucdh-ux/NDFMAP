@@ -75,9 +75,13 @@ function buildEmail({ userName, departments }) {
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const caller = await base44.auth.me();
-    if (caller?.role !== 'admin') {
-      return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+    // Security: Allow admin roles + scheduled automation (no user context)
+    const isAuth = await base44.auth.isAuthenticated();
+    if (isAuth) {
+      const caller = await base44.auth.me();
+      if (!['admin', 'master_admin', 'super_admin'].includes(caller?.role)) {
+        return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+      }
     }
 
     // Get all users
