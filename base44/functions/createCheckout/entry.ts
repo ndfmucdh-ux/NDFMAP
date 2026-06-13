@@ -66,11 +66,16 @@ Deno.serve(async (req) => {
     }
 
     const data = await response.json();
-    console.log("Checkout session created:", data.checkoutSession?.id);
+    const session = data.checkoutSession;
+    if (!session?.redirectUrl) {
+      console.error("Unexpected Wix response shape:", JSON.stringify(data));
+      return Response.json({ error: "Payment service returned an invalid session" }, { status: 502 });
+    }
+    console.log("Checkout session created:", session.id);
 
     return Response.json({
-      redirectUrl: data.checkoutSession.redirectUrl,
-      sessionId: data.checkoutSession.id,
+      redirectUrl: session.redirectUrl,
+      sessionId: session.id,
     });
   } catch (error) {
     console.error("createCheckout error:", error.message, error.stack);
