@@ -26,17 +26,27 @@ export default function MobileBackChevron() {
     <button
       onClick={handleBack}
       aria-label="Volver"
-      className="lg:hidden fixed top-0 left-0 z-[52] w-10 h-10 rounded-full flex items-center justify-center text-white/70 active:text-ndfm-gold active:scale-90 transition-all"
+      className="lg:hidden fixed top-0 left-0 z-[52] flex items-center justify-center active:scale-90 transition-transform"
       style={{
-        marginTop: "calc(env(safe-area-inset-top) + 12px)",
-        marginLeft: 12,
-        background: "rgba(28,28,30,0.75)",
-        backdropFilter: "blur(20px)",
-        WebkitBackdropFilter: "blur(20px)",
-        border: "0.5px solid rgba(255,255,255,0.06)",
+        marginTop: "calc(env(safe-area-inset-top) + 9px)",
+        marginLeft: 9,
+        width: 46,
+        height: 46,
+        WebkitTapHighlightColor: "transparent",
       }}
     >
-      <ChevronLeft size={20} />
+      {/* 46pt hit target (HIG ≥44pt); visible chip stays 40px */}
+      <span
+        className="w-10 h-10 rounded-full flex items-center justify-center text-white/70 active:text-ndfm-gold"
+        style={{
+          background: "rgba(28,28,30,0.75)",
+          backdropFilter: "blur(20px)",
+          WebkitBackdropFilter: "blur(20px)",
+          border: "0.5px solid rgba(255,255,255,0.06)",
+        }}
+      >
+        <ChevronLeft size={20} />
+      </span>
     </button>
   );
 }
