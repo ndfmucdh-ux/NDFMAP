@@ -1,0 +1,72 @@
+# Frontend Forensic Sweeps
+
+## Sweep 1 — Component Architecture
+- Root app shell now provides shared accessibility primitives to every page.
+- Reusable `PageState` standardizes loading, empty, and error states.
+- `AppErrorBoundary` catches page-level failures without blank screens.
+
+## Sweep 2 — Accessibility
+- `SkipLink` lets keyboard and screen-reader users jump directly to page content.
+- `RouteAnnouncer` announces route changes and updates document titles.
+- Root content is wrapped in a focusable `main` landmark.
+- Buttons now have stronger keyboard focus states and safer default behavior.
+
+## Sweep 3 — Production Readiness
+- Lazy-route loading uses an accessible status region.
+- Page crashes show a recoverable error state.
+- Global focus-visible styles are consistent across links, buttons, form controls, and custom interactive elements.
+
+## Sweep 4 — Responsive & Edge Cases
+- Shared states use responsive width, readable text wrapping, and mobile-friendly touch targets.
+- Route-level fallback prevents white screens from failed lazy chunks.
+
+## Props Design
+
+### `PageState`
+```jsx
+<PageState
+  state="loading | empty | error"
+  title="Optional title"
+  description="Helpful message"
+  actionLabel="Retry"
+  onAction={handleRetry}
+  className="optional classes"
+/>
+```
+
+## Usage Examples
+
+### Loading
+```jsx
+if (isLoading) return <PageState state="loading" title="Loading events…" />;
+```
+
+### Empty
+```jsx
+if (!items.length) {
+  return (
+    <PageState
+      state="empty"
+      title="No events yet"
+      description="Create the first event to start building your calendar."
+      actionLabel="Create Event"
+      onAction={() => setOpen(true)}
+    />
+  );
+}
+```
+
+### Error
+```jsx
+if (error) {
+  return (
+    <PageState
+      state="error"
+      title="Couldn’t load records"
+      description="Check your connection and try again."
+      actionLabel="Try Again"
+      onAction={refetch}
+    />
+  );
+}
+``

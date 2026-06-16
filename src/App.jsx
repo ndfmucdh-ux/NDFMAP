@@ -22,6 +22,9 @@ import MobileBackChevron from './components/MobileBackChevron';
 import PageTransition from './components/PageTransition';
 import GlobalPullToRefresh from './components/GlobalPullToRefresh';
 import SwipeBackGuard from './components/SwipeBackGuard';
+import SkipLink from '@/components/accessibility/SkipLink';
+import RouteAnnouncer from '@/components/accessibility/RouteAnnouncer';
+import RouteErrorBoundary from '@/components/shared/RouteErrorBoundary';
 
 // ═══ Lazy-loaded pages — only downloaded when the route is visited ═══
 const Home = lazy(() => import('./pages/Home'));
@@ -133,8 +136,9 @@ const NuevosMiembros = lazy(() => import('./pages/NuevosMiembros'));
 /* Minimal spinner for lazy-loaded page chunks */
 function PageLoader() {
   return (
-    <div className="fixed inset-0 bg-ndfm-dark flex items-center justify-center">
-      <div className="w-8 h-8 border-4 border-white/10 border-t-ndfm-gold rounded-full animate-spin" />
+    <div className="fixed inset-0 bg-ndfm-dark flex items-center justify-center" role="status" aria-live="polite" aria-label="Loading page">
+      <div className="w-8 h-8 border-4 border-white/10 border-t-ndfm-gold rounded-full animate-spin" aria-hidden="true" />
+      <span className="sr-only">Loading page…</span>
     </div>
   );
 }
@@ -193,10 +197,14 @@ const AuthenticatedApp = () => {
       <TenantProvider>
       <AudioPlayerProvider>
       <div className="w-full min-h-screen bg-ndfm-dark animate-[fadeIn_0.15s_ease-out]">
+        <SkipLink />
         <SwipeBackGuard />
         <ScrollToTop />
+        <RouteAnnouncer />
         <Breadcrumbs />
         <GlobalPullToRefresh />
+        <main id="main-content" tabIndex={-1} className="min-h-screen focus:outline-none">
+        <RouteErrorBoundary>
         <Suspense fallback={<PageLoader />}>
         <PageTransition>
         <Routes>
@@ -310,6 +318,8 @@ const AuthenticatedApp = () => {
         </Routes>
         </PageTransition>
         </Suspense>
+        </RouteErrorBoundary>
+        </main>
         <PersistentAudioBar />
         <FloatingGiveButton />
         <InstallPrompt />
