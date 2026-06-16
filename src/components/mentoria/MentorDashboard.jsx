@@ -45,7 +45,7 @@ export default function MentorDashboard({ user, solicitudes, onRefresh }) {
   };
 
   const handleAddSession = async (data) => {
-    const newSess = await base44.entities.MentoriaSesion.create({ solicitud_id: selectedMentee.id, ...data });
+    const newSess = await base44.entities.MentoriaSesion.create({ solicitud_id: selectedMentee.id, mentor_email: selectedMentee.mentor_email || user.email, mentee_email: selectedMentee.user_email || "", ...data });
     setSessions([newSess, ...sessions]);
   };
 

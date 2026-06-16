@@ -20,7 +20,7 @@ export default function CasaMembers({ casa }) {
   const handleAdd = async () => {
     setSaving(true);
     try {
-      await base44.entities.CasaMiembro.create({ ...form, casa_id: casa.id, joined_date: new Date().toISOString().split("T")[0] });
+      await base44.entities.CasaMiembro.create({ ...form, casa_id: casa.id, casa_leader_email: casa.leader_email || "", joined_date: new Date().toISOString().split("T")[0] });
       await base44.entities.CasaDeVida.update(casa.id, { members_count: members.length + 1 });
       setForm({ name: "", email: "", phone: "", role: "miembro" });
       setShowAdd(false);
