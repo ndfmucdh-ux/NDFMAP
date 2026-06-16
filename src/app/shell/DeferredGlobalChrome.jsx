@@ -31,13 +31,24 @@ function PersistentChrome() {
 }
 
 const scheduleIdle = (callback) => {
+  let cancelled = false;
+  const run = () => {
+    if (!cancelled) callback();
+  };
+
   if ('requestIdleCallback' in window) {
-    const id = window.requestIdleCallback(callback, { timeout: 1500 });
-    return () => window.cancelIdleCallback(id);
+    const id = window.requestIdleCallback(run, { timeout: 1500 });
+    return () => {
+      cancelled = true;
+      window.cancelIdleCallback(id);
+    };
   }
 
-  const id = window.setTimeout(callback, 500);
-  return () => window.clearTimeout(id);
+  const id = window.setTimeout(run, 500);
+  return () => {
+    cancelled = true;
+    window.clearTimeout(id);
+  };
 };
 
 export default function DeferredGlobalChrome({ placement = 'persistent' }) {

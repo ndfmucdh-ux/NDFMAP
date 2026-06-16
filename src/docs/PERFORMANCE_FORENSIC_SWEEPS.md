@@ -65,5 +65,12 @@
 - Batch DOM work instead of reacting synchronously to every mutation.
 - Keep performance diagnostics development-only and lazy-loaded so they are excluded from the production critical path.
 
-## Production outcome
-These changes apply globally across the app shell and all routed pages, improving speed, memory usage, scalability, and long-session performance without intentionally changing user-facing behavior.
+## Production debugging sweep
+**Root causes found and fixed:**
+- Route error boundaries only reset on path changes, so query-driven pages could remain stuck in an error state after the URL changed.
+- Scroll restoration ignored query changes, causing stale scroll positions on same-page routed views.
+- Toast listeners were re-subscribed on every toast state change, creating unnecessary render churn.
+- Deferred idle loaders could call state updates after unmount in edge navigation races.
+
+**Production outcome**
+These changes apply globally across the app shell and all routed pages, improving speed, memory usage, scalability, long-session performance, and route recovery without intentionally changing user-facing behavior.
