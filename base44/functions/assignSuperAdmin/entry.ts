@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 const SUPER_ADMIN_EMAILS = (Deno.env.get("SUPER_ADMIN_EMAILS") || "")
   .split(",")
@@ -59,8 +59,19 @@ Deno.serve(async (req) => {
     if (action === 'update_user') {
       const { userId, data } = body;
       if (!userId || !data) return Response.json({ error: 'userId and data required' }, { status: 400 });
-      
-      await base44.asServiceRole.entities.User.update(userId, data);
+
+      // SECURITY: only allow a known set of editable fields. Prevents writing
+      // unexpected/internal fields into the User record via this admin endpoint.
+      const ALLOWED_FIELDS = ['role', 'status', 'campus_id', 'full_name', 'phone', 'approved_by', 'approved_date'];
+      const sanitized = {};
+      for (const k of ALLOWED_FIELDS) {
+        if (k in data) sanitized[k] = data[k];
+      }
+      if (Object.keys(sanitized).length === 0) {
+        return Response.json({ error: 'No permitted fields to update' }, { status: 400 });
+      }
+
+      await base44.asServiceRole.entities.User.update(userId, sanitized);
       return Response.json({ success: true });
     }
 

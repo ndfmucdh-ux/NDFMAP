@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 const MASTER_EMAILS = (Deno.env.get("SUPER_ADMIN_EMAILS") || "")
   .split(",").map(e => e.trim().toLowerCase()).filter(Boolean);

@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 const WIX_API_KEY = Deno.env.get("WIX_PAYMENTS_API_KEY");
 const WIX_SITE_ID = Deno.env.get("WIX_PAYMENTS_SITE_ID");
