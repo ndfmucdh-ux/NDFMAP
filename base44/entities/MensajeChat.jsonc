@@ -3,19 +3,24 @@
   "type": "object",
   "properties": {
     "canal": {
-      "type": "string"
+      "type": "string",
+      "title": "Canal"
     },
     "user_email": {
-      "type": "string"
+      "type": "string",
+      "title": "Email"
     },
     "user_name": {
-      "type": "string"
+      "type": "string",
+      "title": "Nombre"
     },
     "user_avatar": {
-      "type": "string"
+      "type": "string",
+      "title": "Avatar"
     },
     "text": {
-      "type": "string"
+      "type": "string",
+      "title": "Mensaje"
     },
     "reactions": {
       "type": "array",
@@ -29,7 +34,9 @@
             "type": "string"
           }
         }
-      }
+      },
+      "default": [],
+      "title": "Reacciones"
     }
   },
   "required": [
@@ -37,5 +44,35 @@
     "user_email",
     "user_name",
     "text"
-  ]
+  ],
+  "rls": {
+    "create": {
+      "data.user_email": "{{user.email}}"
+    },
+    "read": {},
+    "update": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
 }

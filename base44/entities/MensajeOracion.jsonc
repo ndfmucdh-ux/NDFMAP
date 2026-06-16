@@ -27,7 +27,8 @@
         "praise",
         "system"
       ],
-      "default": "message"
+      "default": "message",
+      "title": "Tipo"
     },
     "is_private": {
       "type": "boolean",
@@ -39,5 +40,35 @@
     "sala_id",
     "user_email",
     "text"
-  ]
+  ],
+  "rls": {
+    "create": {
+      "data.user_email": "{{user.email}}"
+    },
+    "read": {},
+    "update": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
 }

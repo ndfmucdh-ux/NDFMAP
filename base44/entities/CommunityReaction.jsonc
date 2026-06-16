@@ -34,5 +34,26 @@
     "item_key",
     "reactor_email",
     "emoji"
-  ]
+  ],
+  "rls": {
+    "create": {
+      "data.reactor_email": "{{user.email}}"
+    },
+    "read": {},
+    "update": {
+      "data.reactor_email": "{{user.email}}"
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.reactor_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
 }

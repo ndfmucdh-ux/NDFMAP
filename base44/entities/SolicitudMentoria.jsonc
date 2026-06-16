@@ -3,25 +3,36 @@
   "type": "object",
   "properties": {
     "mentor_id": {
-      "type": "string"
+      "type": "string",
+      "title": "ID del mentor"
     },
     "mentor_name": {
-      "type": "string"
+      "type": "string",
+      "title": "Nombre del mentor"
+    },
+    "mentor_email": {
+      "type": "string",
+      "title": "Email del mentor"
     },
     "user_email": {
-      "type": "string"
+      "type": "string",
+      "title": "Email del solicitante"
     },
     "user_name": {
-      "type": "string"
+      "type": "string",
+      "title": "Nombre del solicitante"
     },
     "date": {
-      "type": "string"
+      "type": "string",
+      "title": "Fecha"
     },
     "time": {
-      "type": "string"
+      "type": "string",
+      "title": "Hora"
     },
     "notes": {
-      "type": "string"
+      "type": "string",
+      "title": "Notas"
     },
     "status": {
       "type": "string",
@@ -31,7 +42,8 @@
         "completada",
         "cancelada"
       ],
-      "default": "pendiente"
+      "default": "pendiente",
+      "title": "Estado"
     }
   },
   "required": [
@@ -39,5 +51,52 @@
     "user_email",
     "date",
     "time"
-  ]
+  ],
+  "rls": {
+    "create": {
+      "data.user_email": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "data.mentor_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "data.mentor_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
 }

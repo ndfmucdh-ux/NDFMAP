@@ -14,5 +14,26 @@
   "required": [
     "liker_email",
     "profile_email"
-  ]
+  ],
+  "rls": {
+    "create": {
+      "data.liker_email": "{{user.email}}"
+    },
+    "read": {},
+    "update": {
+      "data.liker_email": "{{user.email}}"
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.liker_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
 }

@@ -14,5 +14,26 @@
   "required": [
     "follower_email",
     "following_email"
-  ]
+  ],
+  "rls": {
+    "create": {
+      "data.follower_email": "{{user.email}}"
+    },
+    "read": {},
+    "update": {
+      "data.follower_email": "{{user.email}}"
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.follower_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
 }
