@@ -81,3 +81,30 @@ This reduces coupling between routing, auth, global layout, lazy loading, and pr
 - Easier route audits.
 - Easier provider/shell changes.
 - Same user-facing behavior.
+
+## Pass 5 — Full routed app coverage
+
+See `docs/FULL_APP_FORENSIC_PASS_5.md`.
+
+### Findings
+- The app had 100+ routed surfaces but no route coverage inventory.
+- Route drift and duplicate paths were hard to detect during growth.
+
+### Fixes / implementations
+- Added `app/routing/pageCoverage.js` as a full routed-page inventory.
+- Added `app/routing/RouteHealthCheck.jsx` for dev-only route diagnostics.
+- Wired diagnostics into the global shell without changing production behavior.
+
+## Phase B — Shared component/runtime readiness
+
+See `docs/FULL_APP_FORENSIC_PHASE_B.md`.
+
+### Findings
+- The app needed a forensic map for shared, UI, navigation, page, and backend domains.
+- Non-major rendered pages could still introduce accessibility regressions.
+
+### Fixes / implementations
+- Added `app/forensics/componentCoverage.js`.
+- Added `app/forensics/AccessibilityAutoRepair.jsx` for production-safe accessibility repairs.
+- Added `app/forensics/ProductionReadinessCheck.jsx`.
+- Wired global repairs plus dev diagnostics into the shell for every route.
