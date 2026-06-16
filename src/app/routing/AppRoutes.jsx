@@ -1,116 +1,14 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import PageNotFound from '@/lib/PageNotFound';
-import * as Pages from './lazyPages';
+import { routeDefinitions } from './routeDefinitions';
+import RouteRenderer from './RouteRenderer';
 
 export default function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Pages.Home />} />
-      <Route path="/calendario" element={<Pages.CalendarioEventos />} />
-      <Route path="/peticiones" element={<Pages.PeticionesOracion />} />
-      <Route path="/biblia" element={<Pages.BibliaPage />} />
-      <Route path="/devocionales" element={<Pages.Devocionales />} />
-      <Route path="/superkids" element={<Pages.SuperKids />} />
-      <Route path="/youthverse" element={<Pages.YouthVerse />} />
-      <Route path="/hijas-del-rey" element={<Pages.HijasDelRey />} />
-      <Route path="/hijos-del-rey" element={<Pages.HijosDelRey />} />
-      <Route path="/matrimonios" element={<Pages.MatrimoniosInfluencia />} />
-      <Route path="/voluntarios" element={<Pages.Voluntarios />} />
-      <Route path="/galeria" element={<Pages.Galeria />} />
-      <Route path="/testimonios" element={<Pages.Testimonios />} />
-      <Route path="/blog-predicaciones" element={<Pages.BlogPredicaciones />} />
-      <Route path="/series-predicaciones" element={<Pages.SeriesPredicaciones />} />
-      <Route path="/predicadores" element={<Pages.Predicadores />} />
-      <Route path="/oracion" element={<Pages.SistemaOracion />} />
-      <Route path="/casas-de-vida" element={<Pages.CasasDeVida />} />
-      <Route path="/onboarding" element={<Pages.Onboarding />} />
-      <Route path="/ministerios-hub" element={<Pages.MinisteriosHub />} />
-      <Route path="/mensajes-hub" element={<Pages.MensajesHub />} />
-      <Route path="/descargas" element={<Pages.CentroDescargas />} />
-      <Route path="/registro-eventos" element={<Pages.RegistroEventos />} />
-      <Route path="/checkin" element={<Pages.CheckInScanner />} />
-      <Route path="/muro-oracion" element={<Navigate to="/oracion" replace />} />
-      <Route path="/transmision" element={<Pages.SistemaTransmision />} />
-      <Route path="/testimonios-multimedia" element={<Pages.TestimoniosMultimedia />} />
-      <Route path="/notas" element={<Pages.NotasPage />} />
-      <Route path="/perfil" element={<Pages.PerfilPage />} />
-      <Route path="/comunidad" element={<Pages.ComunidadHub />} />
-      <Route path="/directorio" element={<Pages.DirectorioMiembros />} />
-      <Route path="/notificaciones" element={<Pages.Notificaciones />} />
-      <Route path="/asistencia" element={<Pages.Asistencia />} />
-      <Route path="/nuevos-creyentes" element={<Pages.NuevosCreyentes />} />
-      <Route path="/visita" element={<Pages.VisitaNDFM />} />
-      <Route path="/chat" element={<Pages.ChatComunitario />} />
-      <Route path="/chat-pastoral" element={<Pages.ChatPastoral />} />
-      <Route path="/noticias" element={<Pages.Noticias />} />
-      <Route path="/donaciones" element={<Pages.Donaciones />} />
-      <Route path="/panel-voluntarios" element={<Pages.PanelVoluntarios />} />
-      <Route path="/mentoria" element={<Pages.Mentoria />} />
-      <Route path="/circulos-oracion" element={<Pages.CirculosOracion />} />
-      <Route path="/admin/reportes" element={<Pages.AdminReportes />} />
-      <Route path="/admin/pastoral" element={<Pages.AdminPastoral />} />
-      <Route path="/admin/analisis" element={<Pages.AdminAnalisis />} />
-      <Route path="/admin/planificador" element={<Pages.PlanificadorEventos />} />
-      <Route path="/rutas" element={<Pages.RutasAprendizaje />} />
-      <Route path="/biblioteca" element={<Pages.BibliotecaMultimedia />} />
-      <Route path="/suscripciones" element={<Pages.Suscripciones />} />
-      <Route path="/primeros-pasos-hub" element={<Pages.PrimerosPasosHub />} />
-      <Route path="/ministerio-mentores" element={<Pages.MinisterioMentores />} />
-      <Route path="/clases-discipulado" element={<Pages.ClasesDiscipulado />} />
-      <Route path="/admin/centro" element={<Pages.AdminCentro />} />
-      <Route path="/planes-lectura" element={<Pages.PlanesLectura />} />
-      <Route path="/mis-descargas" element={<Pages.MisDescargas />} />
-      <Route path="/encuestas" element={<Pages.Encuestas />} />
-      <Route path="/formularios" element={<Pages.Formularios />} />
-      <Route path="/muro-de-fe" element={<Pages.MuroDeFe />} />
-      <Route path="/virtual-tour" element={<Pages.VirtualTour />} />
-      <Route path="/sermon-assistant" element={<Pages.SermonAssistant />} />
-      <Route path="/equipo-ministerial" element={<Pages.EquipoMinisterial />} />
-      <Route path="/directorio-talentos" element={<Pages.DirectorioTalentos />} />
-      <Route path="/admin/crecimiento" element={<Pages.AdminCrecimiento />} />
-      <Route path="/canal-oracion" element={<Pages.CanalOracion />} />
-      <Route path="/casa-dashboard" element={<Pages.CasaDashboard />} />
-      <Route path="/retos" element={<Pages.RetosEspirituales />} />
-      <Route path="/service-planner" element={<Pages.ServicePlanner />} />
-      <Route path="/av-team" element={<Pages.AVTeam />} />
-      <Route path="/production-team" element={<Pages.ProductionTeam />} />
-      <Route path="/floor-managers" element={<Pages.FloorManagers />} />
-      <Route path="/shared-data" element={<Pages.SharedData />} />
-      <Route path="/tareas" element={<Pages.TareasLiderazgo />} />
-      <Route path="/people-crm" element={<Pages.PeopleCRM />} />
-      <Route path="/categorias-eventos" element={<Pages.CategoriasEventos />} />
-      <Route path="/audio-sermones" element={<Pages.AudioSermones />} />
-      <Route path="/apostoles" element={<Pages.Apostoles />} />
-      <Route path="/ap-danny-soria" element={<Pages.ApDannySoria />} />
-      <Route path="/ap-damaris-soria" element={<Pages.ApDamarisSoria />} />
-      <Route path="/red-ucdh" element={<Pages.RedUCDH />} />
-      <Route path="/checkin-event" element={<Pages.CheckinEvent />} />
-      <Route path="/ap-claribel-mojica" element={<Pages.ApClaribelMojica />} />
-      <Route path="/asistente-ia" element={<Pages.AsistenteIA />} />
-      <Route path="/guarderia" element={<Pages.NurseryDashboard />} />
-      <Route path="/leaders-hub" element={<Pages.LeadersHub />} />
-      <Route path="/campus" element={<Pages.MultiCampus />} />
-      <Route path="/admin/campus-reportes" element={<Pages.CampusReportes />} />
-      <Route path="/universidad" element={<Pages.UCDHUniversity />} />
-      <Route path="/changelog" element={<Pages.Changelog />} />
-      <Route path="/sermon" element={<Pages.SermonDetail />} />
-      <Route path="/multi-site-ucdh" element={<Pages.MultiSiteUCDH />} />
-      <Route path="/multi-site-fcd" element={<Pages.MultiSiteFCD />} />
-      <Route path="/admin/bulk-regenerate" element={<Pages.BulkRegenerate />} />
-      <Route path="/red-fcd" element={<Pages.RedFCD />} />
-      <Route path="/directorio-fcd" element={<Pages.DirectorioFCD />} />
-      <Route path="/sanctuary" element={<Pages.SanctuaryCollective />} />
-      <Route path="/admin/tienda" element={<Pages.AdminTienda />} />
-      <Route path="/sermones-ucdh" element={<Pages.SermonesUCDH />} />
-      <Route path="/sermones-fcd" element={<Pages.SermonesFCD />} />
-      <Route path="/gather" element={<Pages.GatherInGrace />} />
-      <Route path="/tienda-fcd" element={<Pages.TiendaFCD />} />
-      <Route path="/leaders-dashboard" element={<Pages.LeadersDashboard />} />
-      <Route path="/lumina" element={<Pages.Lumina />} />
-      <Route path="/thank-you" element={<Pages.ThankYou />} />
-      <Route path="/mis-envios" element={<Pages.MisEnvios />} />
-      <Route path="/asistencia-dashboard" element={<Pages.AsistenciaDashboard />} />
-      <Route path="/miembros" element={<Pages.NuevosMiembros />} />
+      {routeDefinitions.map((route) => (
+        <Route key={route.path} path={route.path} element={<RouteRenderer route={route} />} />
+      ))}
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
