@@ -9,8 +9,8 @@ import RouteAnnouncer from '@/components/accessibility/RouteAnnouncer';
 import RouteErrorBoundary from '@/components/shared/RouteErrorBoundary';
 import ProductionGuard from '@/components/shared/ProductionGuard';
 import AppRoutes from '@/app/routing/AppRoutes';
-import AccessibilityAutoRepair from '@/app/forensics/AccessibilityAutoRepair';
 import DeferredGlobalChrome from './DeferredGlobalChrome';
+import DeferredAccessibilityAutoRepair from './DeferredAccessibilityAutoRepair';
 import PageLoader from './PageLoader';
 import ScrollToTop from './ScrollToTop';
 
@@ -28,7 +28,7 @@ export default function AppChrome() {
           <SwipeBackGuard />
           <ScrollToTop />
           <RouteAnnouncer />
-          <AccessibilityAutoRepair />
+          <DeferredAccessibilityAutoRepair />
           {DiagnosticsLayer && (
             <Suspense fallback={null}>
               <DiagnosticsLayer />

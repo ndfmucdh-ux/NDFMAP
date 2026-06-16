@@ -34,8 +34,8 @@ export default function HomeSectionWrapper({ id, children, onEditClick, onHide, 
   const navigate = useNavigate();
   const isAdmin = isAdminRole(user);
   const [showMenu, setShowMenu] = useState(false);
-  // First 3 sections render immediately (above-fold); rest lazy-load
-  const [visible, setVisible] = useState(isFirst || index < 3);
+  // Only the first content section renders immediately; the rest mount near viewport.
+  const [visible, setVisible] = useState(isFirst);
   const ref = useRef(null);
 
   // Lazy-render: only mount children when section scrolls near viewport
@@ -45,7 +45,7 @@ export default function HomeSectionWrapper({ id, children, onEditClick, onHide, 
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.disconnect(); } },
-      { rootMargin: "400px" } // pre-load 400px ahead for seamless scroll
+      { rootMargin: "300px" } // pre-load near viewport for seamless mobile scroll
     );
     observer.observe(el);
     return () => observer.disconnect();

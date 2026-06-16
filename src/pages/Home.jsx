@@ -1,36 +1,29 @@
+import { Suspense, useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import lazyWithRetry from "@/lib/lazyWithRetry";
 import Nav from "../components/Nav";
 import Hero from "../components/Hero";
-import LiveAlertBanner from "../components/home/LiveAlertBanner";
-import PlanVisitSection from "../components/PlanVisitSection";
-import StepsSection from "../components/StepsSection";
-import MinistryGrid from "../components/MinistryGrid";
-import ScriptureSection from "../components/ScriptureSection";
-import PrayerConnect from "../components/PrayerConnect";
-import QuienesSomosSection from "../components/QuienesSomosSection";
-
-
-import HomeNavigationTiles from "../components/HomeNavigationTiles";
-import PlanesHighlightTile from "../components/PlanesHighlightTile";
-import HomeEditMode from "../components/HomeEditMode";
-import BattlePassCrown from "../components/BattlePassCrown";
-// DailyBibleQuiz moved to BibliaPage
-import FusionEventsBanner from "../components/fusion/FusionEventsBanner";
-import EventsTile from "../components/EventsTile";
-import SermonsTile from "../components/SermonsTile";
-import DevotionalTile from "../components/DevotionalTile";
-// HeroSlider removed
 import HomeSectionWrapper from "../components/HomeSectionWrapper";
-// AiInsightsPanel moved to PerfilPage
-import LeaderDashboard from "../components/dashboard/LeaderDashboard";
-// SmartSearchBar moved to ClasesDiscipulado
-// CampusMapPill moved into HomeNavigationTiles as "Encuéntranos en Michigan" tile
-// Edit3 removed — edit mode triggered by double-tap
-import { useNavigate } from "react-router-dom";
-
-import { useState, useEffect } from "react";
+import HomeSectionFallback from "../components/home/HomeSectionFallback";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 
+const LiveAlertBanner = lazyWithRetry(() => import("../components/home/LiveAlertBanner"));
+const PlanVisitSection = lazyWithRetry(() => import("../components/PlanVisitSection"));
+const StepsSection = lazyWithRetry(() => import("../components/StepsSection"));
+const MinistryGrid = lazyWithRetry(() => import("../components/MinistryGrid"));
+const ScriptureSection = lazyWithRetry(() => import("../components/ScriptureSection"));
+const PrayerConnect = lazyWithRetry(() => import("../components/PrayerConnect"));
+const QuienesSomosSection = lazyWithRetry(() => import("../components/QuienesSomosSection"));
+const HomeNavigationTiles = lazyWithRetry(() => import("../components/HomeNavigationTiles"));
+const PlanesHighlightTile = lazyWithRetry(() => import("../components/PlanesHighlightTile"));
+const HomeEditMode = lazyWithRetry(() => import("../components/HomeEditMode"));
+const BattlePassCrown = lazyWithRetry(() => import("../components/BattlePassCrown"));
+const FusionEventsBanner = lazyWithRetry(() => import("../components/fusion/FusionEventsBanner"));
+const EventsTile = lazyWithRetry(() => import("../components/EventsTile"));
+const SermonsTile = lazyWithRetry(() => import("../components/SermonsTile"));
+const DevotionalTile = lazyWithRetry(() => import("../components/DevotionalTile"));
+const LeaderDashboard = lazyWithRetry(() => import("../components/dashboard/LeaderDashboard"));
 const SECTION_MAP = {
   battlepass: BattlePassCrown,
   fusion_events: FusionEventsBanner,
@@ -112,7 +105,9 @@ export default function Home() {
     <div className="bg-ndfm-dark overflow-x-hidden min-h-screen no-global-pad">
       <Nav />
       <Hero />
-      <LiveAlertBanner />
+      <Suspense fallback={null}>
+        <LiveAlertBanner />
+      </Suspense>
 
       {/* Edit mode — triggered by double-tap on home sections area */}
 
@@ -132,7 +127,9 @@ export default function Home() {
               onMoveUp={() => handleMoveUp(idx)}
               onMoveDown={() => handleMoveDown(idx)}
             >
-              <Component />
+              <Suspense fallback={<HomeSectionFallback />}>
+                <Component />
+              </Suspense>
             </HomeSectionWrapper>
           );
         })}
@@ -140,7 +137,11 @@ export default function Home() {
 
       {/* Minimal spacer — just clears tab bar */}
       <div className="lg:hidden h-[6px]" />
-      {editMode && <HomeEditMode sections={sectionOrder} onSave={handleSaveSections} onClose={() => setEditMode(false)} />}
+      {editMode && (
+        <Suspense fallback={null}>
+          <HomeEditMode sections={sectionOrder} onSave={handleSaveSections} onClose={() => setEditMode(false)} />
+        </Suspense>
+      )}
     </div>
   );
 }
