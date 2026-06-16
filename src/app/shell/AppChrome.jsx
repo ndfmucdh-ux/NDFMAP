@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import lazyWithRetry from '@/lib/lazyWithRetry';
 import { TenantProvider } from '@/context/TenantContext';
 import { AudioPlayerProvider } from '@/context/AudioPlayerContext';
 import PageTransition from '@/components/PageTransition';
@@ -9,10 +10,13 @@ import RouteErrorBoundary from '@/components/shared/RouteErrorBoundary';
 import ProductionGuard from '@/components/shared/ProductionGuard';
 import AppRoutes from '@/app/routing/AppRoutes';
 import AccessibilityAutoRepair from '@/app/forensics/AccessibilityAutoRepair';
-import DiagnosticsLayer from '@/app/forensics/DiagnosticsLayer';
 import DeferredGlobalChrome from './DeferredGlobalChrome';
 import PageLoader from './PageLoader';
 import ScrollToTop from './ScrollToTop';
+
+const DiagnosticsLayer = import.meta.env.DEV
+  ? lazyWithRetry(() => import('@/app/forensics/DiagnosticsLayer'))
+  : null;
 
 export default function AppChrome() {
   return (
@@ -25,7 +29,11 @@ export default function AppChrome() {
           <ScrollToTop />
           <RouteAnnouncer />
           <AccessibilityAutoRepair />
-          <DiagnosticsLayer />
+          {DiagnosticsLayer && (
+            <Suspense fallback={null}>
+              <DiagnosticsLayer />
+            </Suspense>
+          )}
           <DeferredGlobalChrome placement="route" />
           <main id="main-content" tabIndex={-1} className="min-h-screen focus:outline-none">
             <RouteErrorBoundary>

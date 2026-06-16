@@ -4,8 +4,8 @@
 **Finding:** Non-critical global widgets were imported eagerly into the app shell and root app, increasing initial JavaScript parsing before any route rendered.
 
 **Implemented fixes:**
-- Lazy-loaded `ChatWidget` in `App.jsx`.
-- Created `app/shell/DeferredGlobalChrome.jsx`.
+- Deferred `ChatWidget` through `app/shell/DeferredChatWidget.jsx` so it loads after initial page rendering.
+- Created `app/shell/DeferredGlobalChrome.jsx` with idle-time loading for non-critical global UI.
 - Deferred global widgets:
   - breadcrumbs
   - pull-to-refresh
@@ -63,7 +63,7 @@
 - Keep all routes lazy-loaded.
 - Reduce redundant refetches and cache memory retention.
 - Batch DOM work instead of reacting synchronously to every mutation.
-- Keep performance diagnostics development-only.
+- Keep performance diagnostics development-only and lazy-loaded so they are excluded from the production critical path.
 
 ## Production outcome
 These changes apply globally across the app shell and all routed pages, improving speed, memory usage, scalability, and long-session performance without intentionally changing user-facing behavior.
