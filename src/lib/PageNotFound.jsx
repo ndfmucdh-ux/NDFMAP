@@ -13,8 +13,8 @@ export default function PageNotFound() {
     <div className="min-h-screen bg-ndfm-dark px-6 py-24 text-white">
       <PageState
         state="empty"
-        title="Page Not Found"
-        description={`We couldn’t find “${requestedPage}”. The link may be outdated or the page may have moved.`}
+        title="Página no encontrada"
+        description={`No encontramos “${requestedPage}”. El enlace puede estar vencido o la página puede haberse movido.`}
         headingLevel={1}
         className="border-ndfm-gold/15 bg-ndfm-surface/60"
       >
@@ -24,7 +24,7 @@ export default function PageNotFound() {
             className="bg-ndfm-gold text-ndfm-dark hover:bg-ndfm-gold-light"
           >
             <Home className="h-4 w-4" aria-hidden="true" />
-            Go Home
+            Ir al inicio
           </Button>
           <Button
             variant="outline"
@@ -32,7 +32,7 @@ export default function PageNotFound() {
             className="border-white/15 bg-transparent text-white hover:bg-white/10"
           >
             <SearchX className="h-4 w-4" aria-hidden="true" />
-            Explore Community
+            Explorar comunidad
           </Button>
         </div>
       </PageState>

@@ -12,7 +12,7 @@ export default function RouteAnnouncer() {
     setMessage("");
 
     const announce = window.setTimeout(() => {
-      setMessage(`${title} page loaded`);
+      setMessage(`${title} cargada`);
       document.getElementById("main-content")?.focus({ preventScroll: true });
     }, 80);
 

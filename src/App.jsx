@@ -25,6 +25,7 @@ import SwipeBackGuard from './components/SwipeBackGuard';
 import SkipLink from '@/components/accessibility/SkipLink';
 import RouteAnnouncer from '@/components/accessibility/RouteAnnouncer';
 import RouteErrorBoundary from '@/components/shared/RouteErrorBoundary';
+import ProductionGuard from '@/components/shared/ProductionGuard';
 import lazyWithRetry from '@/lib/lazyWithRetry';
 
 // ═══ Lazy-loaded pages — only downloaded when the route is visited ═══
@@ -137,9 +138,9 @@ const NuevosMiembros = lazyWithRetry(() => import('./pages/NuevosMiembros'));
 /* Minimal spinner for lazy-loaded page chunks */
 function PageLoader() {
   return (
-    <div className="fixed inset-0 bg-ndfm-dark flex items-center justify-center" role="status" aria-live="polite" aria-label="Loading page">
-      <div className="w-8 h-8 border-4 border-white/10 border-t-ndfm-gold rounded-full animate-spin" aria-hidden="true" />
-      <span className="sr-only">Loading page…</span>
+    <div className="fixed inset-0 bg-ndfm-dark flex items-center justify-center" role="status" aria-live="polite" aria-label="Cargando página" aria-busy="true">
+      <div className="w-8 h-8 border-4 border-white/10 border-t-ndfm-gold rounded-full motion-safe:animate-spin motion-reduce:animate-none" aria-hidden="true" />
+      <span className="sr-only">Cargando página…</span>
     </div>
   );
 }
@@ -179,7 +180,7 @@ const AuthenticatedApp = () => {
       <div className="fixed inset-0 bg-ndfm-dark">
         {showSpinner && (
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-8 h-8 border-4 border-white/10 border-t-ndfm-gold rounded-full animate-spin" />
+            <div className="w-8 h-8 border-4 border-white/10 border-t-ndfm-gold rounded-full motion-safe:animate-spin motion-reduce:animate-none" role="status" aria-label="Cargando" />
           </div>
         )}
       </div>
@@ -199,6 +200,7 @@ const AuthenticatedApp = () => {
       <AudioPlayerProvider>
       <div className="w-full min-h-screen bg-ndfm-dark animate-[fadeIn_0.15s_ease-out]">
         <SkipLink />
+        <ProductionGuard />
         <SwipeBackGuard />
         <ScrollToTop />
         <RouteAnnouncer />

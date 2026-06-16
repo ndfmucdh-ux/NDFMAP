@@ -16,8 +16,17 @@
 - Lazy-route loading uses an accessible status region.
 - `lazyWithRetry` retries transient route chunk failures before showing the route error fallback.
 - Page crashes show a recoverable error state with refresh and home actions.
-- The 404 page is branded, accessible, and no longer depends on auth calls.
+- The 404 page is branded, accessible, localized, and no longer depends on auth calls.
 - Global focus-visible styles are consistent across links, buttons, form controls, and custom interactive elements.
+
+## Sweep 4 — Third Forensic Pass
+- Added `ProductionGuard` for global unhandled runtime error logging and an accessible offline status banner.
+- Hardened React Query defaults to avoid retrying expected 4xx errors while still retrying transient/server failures.
+- Disabled mutation retries to prevent accidental duplicate writes in forms, payments, check-ins, and admin actions.
+- Restored user zoom by removing `user-scalable=no` from the viewport meta tag.
+- Added production mobile metadata: theme color, dark color scheme, and telephone auto-detection control.
+- Fixed toast dismissal, automatic removal, and reduced toast queue/removal timings so notifications do not pile up in production.
+- Localized shared loading, empty, 404, route announcement, and crash fallback text.
 
 ## Sweep 4 — Responsive & Edge Cases
 - Shared states use responsive width, readable text wrapping, and mobile-friendly touch targets.

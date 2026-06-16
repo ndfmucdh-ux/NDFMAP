@@ -22,10 +22,10 @@ export default class AppErrorBoundary extends React.Component {
       return (
         <PageState
           state="error"
-          title="We couldn’t load this page"
-          description="Refresh the page, or return home if the problem continues."
+          title="No pudimos cargar esta página"
+          description="Actualiza la página o vuelve al inicio si el problema continúa."
           headingLevel={1}
-          actionLabel="Refresh Page"
+          actionLabel="Actualizar página"
           onAction={() => window.location.reload()}
         >
           <Button
@@ -34,7 +34,7 @@ export default class AppErrorBoundary extends React.Component {
             className="mt-3 border-white/15 bg-transparent text-white hover:bg-white/10"
           >
             <Home className="h-4 w-4" aria-hidden="true" />
-            Go Home
+            Ir al inicio
           </Button>
         </PageState>
       );

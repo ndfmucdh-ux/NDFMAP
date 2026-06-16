@@ -5,17 +5,17 @@ import { cn } from "@/lib/utils";
 const stateStyles = {
   loading: {
     icon: Loader2,
-    title: "Loading…",
+    title: "Cargando…",
     iconClass: "animate-spin text-ndfm-gold",
   },
   empty: {
     icon: Inbox,
-    title: "Nothing here yet",
+    title: "Aún no hay contenido",
     iconClass: "text-ndfm-gold",
   },
   error: {
     icon: AlertCircle,
-    title: "Something went wrong",
+    title: "Algo salió mal",
     iconClass: "text-red-300",
   },
 };
