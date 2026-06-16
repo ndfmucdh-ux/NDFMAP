@@ -41,6 +41,7 @@ export const productionReadinessChecklist = [
   'Every route has route-level error recovery.',
   'Every route has accessible loading behavior during lazy loading.',
   'Route definitions, titles, domains, and lazy page exports are validated in development.',
+  'Every routed page receives a development performance snapshot for DOM size, interactive density, images, and memory where available.',
   'Rendered pages are checked in development for duplicate IDs.',
   'Rendered buttons and links are checked in development for accessible names.',
   'Rendered images are checked in development for alt text or decorative intent.',

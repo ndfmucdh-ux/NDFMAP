@@ -10,10 +10,12 @@ export const queryClientInstance = new QueryClient({
 	defaultOptions: {
 		queries: {
 			refetchOnWindowFocus: false,
+			refetchOnMount: false,
 			retry: shouldRetry,
 			retryDelay: attempt => Math.min(1000 * 2 ** attempt, 8000),
-			staleTime: 2 * 60 * 1000,
-			gcTime: 10 * 60 * 1000,
+			staleTime: 5 * 60 * 1000,
+			gcTime: 5 * 60 * 1000,
+			structuralSharing: true,
 		},
 		mutations: {
 			retry: false,

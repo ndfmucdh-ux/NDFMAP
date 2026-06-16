@@ -1,14 +1,7 @@
 import { Suspense } from 'react';
 import { TenantProvider } from '@/context/TenantContext';
 import { AudioPlayerProvider } from '@/context/AudioPlayerContext';
-import PersistentAudioBar from '@/components/audio/PersistentAudioBar';
-import FloatingGiveButton from '@/components/FloatingGiveButton';
-import Breadcrumbs from '@/components/Breadcrumbs';
-import InstallPrompt from '@/components/InstallPrompt';
-import MobileTabBar from '@/components/MobileTabBar';
-import MobileBackChevron from '@/components/MobileBackChevron';
 import PageTransition from '@/components/PageTransition';
-import GlobalPullToRefresh from '@/components/GlobalPullToRefresh';
 import SwipeBackGuard from '@/components/SwipeBackGuard';
 import SkipLink from '@/components/accessibility/SkipLink';
 import RouteAnnouncer from '@/components/accessibility/RouteAnnouncer';
@@ -17,6 +10,7 @@ import ProductionGuard from '@/components/shared/ProductionGuard';
 import AppRoutes from '@/app/routing/AppRoutes';
 import AccessibilityAutoRepair from '@/app/forensics/AccessibilityAutoRepair';
 import DiagnosticsLayer from '@/app/forensics/DiagnosticsLayer';
+import DeferredGlobalChrome from './DeferredGlobalChrome';
 import PageLoader from './PageLoader';
 import ScrollToTop from './ScrollToTop';
 
@@ -32,8 +26,7 @@ export default function AppChrome() {
           <RouteAnnouncer />
           <AccessibilityAutoRepair />
           <DiagnosticsLayer />
-          <Breadcrumbs />
-          <GlobalPullToRefresh />
+          <DeferredGlobalChrome placement="route" />
           <main id="main-content" tabIndex={-1} className="min-h-screen focus:outline-none">
             <RouteErrorBoundary>
               <Suspense fallback={<PageLoader />}>
@@ -43,11 +36,7 @@ export default function AppChrome() {
               </Suspense>
             </RouteErrorBoundary>
           </main>
-          <PersistentAudioBar />
-          <FloatingGiveButton />
-          <InstallPrompt />
-          <MobileBackChevron />
-          <MobileTabBar />
+          <DeferredGlobalChrome />
         </div>
       </AudioPlayerProvider>
     </TenantProvider>

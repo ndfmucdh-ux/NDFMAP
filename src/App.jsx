@@ -1,13 +1,15 @@
+import { Suspense } from 'react';
 import { Toaster } from "@/components/ui/toaster";
 import { QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter as Router } from 'react-router-dom';
-import { AuthProvider, useAuth } from '@/lib/AuthContext';
+import { AuthProvider } from '@/lib/AuthContext';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { queryClientInstance } from '@/lib/query-client';
-import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import FirstTimeSplash from '@/components/effects/FirstTimeSplash';
-import ChatWidget from '@/components/ChatWidget';
 import AuthGate from '@/app/shell/AuthGate';
+import lazyWithRetry from '@/lib/lazyWithRetry';
+
+const ChatWidget = lazyWithRetry(() => import('@/components/ChatWidget'));
 
 function App() {
   return (
@@ -17,7 +19,9 @@ function App() {
           <Router>
             <FirstTimeSplash />
             <AuthGate />
-            <ChatWidget />
+            <Suspense fallback={null}>
+              <ChatWidget />
+            </Suspense>
           </Router>
           <Toaster />
         </LanguageProvider>

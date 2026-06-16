@@ -1,4 +1,5 @@
 import RouteHealthCheck from '@/app/routing/RouteHealthCheck';
+import PerformanceForensicSweep from './PerformanceForensicSweep';
 import ProductionReadinessCheck from './ProductionReadinessCheck';
 
 export default function DiagnosticsLayer() {
@@ -7,6 +8,7 @@ export default function DiagnosticsLayer() {
   return (
     <>
       <RouteHealthCheck />
+      <PerformanceForensicSweep />
       <ProductionReadinessCheck />
     </>
   );

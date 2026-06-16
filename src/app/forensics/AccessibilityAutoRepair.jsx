@@ -71,15 +71,27 @@ const runRepairs = () => {
   repairInteractiveElements();
 };
 
+const scheduleIdleWork = (callback) => {
+  if ('requestIdleCallback' in window) {
+    const idleId = window.requestIdleCallback(callback, { timeout: 500 });
+    return () => window.cancelIdleCallback(idleId);
+  }
+
+  const timeoutId = window.setTimeout(callback, 120);
+  return () => window.clearTimeout(timeoutId);
+};
+
 export default function AccessibilityAutoRepair() {
   const { pathname } = useLocation();
 
   useEffect(() => {
     const pendingRoots = new Set();
     let frame = null;
+    let cancelIdle = null;
 
     const flushRepairs = () => {
       frame = null;
+      cancelIdle = null;
 
       if (pendingRoots.size === 0) {
         runRepairs();
@@ -95,12 +107,14 @@ export default function AccessibilityAutoRepair() {
 
     const scheduleRepair = (root = document) => {
       pendingRoots.add(root);
-      if (frame === null) {
-        frame = window.requestAnimationFrame(flushRepairs);
+      if (frame === null && cancelIdle === null) {
+        cancelIdle = scheduleIdleWork(() => {
+          frame = window.requestAnimationFrame(flushRepairs);
+        });
       }
     };
 
-    scheduleRepair();
+    scheduleRepair(document.getElementById('main-content') || document);
 
     const observer = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
@@ -115,6 +129,7 @@ export default function AccessibilityAutoRepair() {
     observer.observe(document.body, { childList: true, subtree: true });
 
     return () => {
+      if (cancelIdle) cancelIdle();
       if (frame !== null) window.cancelAnimationFrame(frame);
       pendingRoots.clear();
       observer.disconnect();
