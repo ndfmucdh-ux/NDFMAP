@@ -1,44 +1,53 @@
 # Final Production Readiness Sweep
 
 ## Scope
-A final forensic pass was applied to the app shell, routing, diagnostics, accessibility repair layer, and production safety primitives.
+Final forensic sweep focused on production launch blockers, route safety, accessibility diagnostics, and Base44 Payments reliability.
 
-## Surgical fixes implemented
+## Implemented fixes
 
-### 1. Diagnostics separated from app chrome
-Created `app/forensics/DiagnosticsLayer.jsx` so development-only checks are no longer wired directly into `AppChrome.jsx`.
+### Routing architecture
+- Centralized route metadata in `app/routing/routeDefinitions.js`.
+- `AppRoutes.jsx` now only registers routes.
+- `RouteRenderer.jsx` now owns page/redirect rendering.
+- `pageCoverage.js` and `lib/routeMetadata.js` now derive from the route catalog instead of duplicating route data.
 
-Result:
-- App chrome remains focused on global UI composition.
-- Diagnostic responsibility lives in the forensics layer.
-- Production behavior remains unchanged because diagnostics still return `null` outside development.
+### Route health diagnostics
+- `RouteHealthCheck.jsx` now validates:
+  - duplicate route paths
+  - route definitions missing titles/domains
+  - route definitions pointing to missing lazy page exports
+- Diagnostics run in development only and do not affect production users.
 
-### 2. Route health validation strengthened
-Enhanced `app/routing/RouteHealthCheck.jsx` to validate:
-- Duplicate route paths
-- Route definitions pointing to missing lazy page exports
-- Redirects pointing to non-existent routes
-- Full routed-page coverage summary
+### Accessibility and production checks
+- Existing production shell keeps:
+  - skip link
+  - main landmark
+  - route announcements
+  - route error boundary
+  - accessible lazy-loading state
+  - offline production guard
+  - rendered-page accessibility diagnostics
+  - production-safe accessibility auto-repair
 
-Result:
-- Route regressions are easier to catch during development.
-- The route catalog remains the single source of truth.
+### Base44 Payments checkout
+- Removed login dependency from `createCheckout` so public checkout can work for unauthenticated visitors.
+- Removed pre-filled customer details so Base44 Payments checkout collects customer information directly.
+- Added stricter item validation and configuration checks.
+- Kept callback URLs aligned with existing routes:
+  - `/thank-you`
+  - `/donaciones`
+  - `/sanctuary`
 
-### 3. Accessibility auto-repair throttled
-Updated `app/forensics/AccessibilityAutoRepair.jsx` to batch MutationObserver repairs through `requestAnimationFrame`.
+### Base44 Payments webhook
+- Hardened order matching with `checkoutId || order.id`.
+- Persistence failures now fail the webhook request instead of being silently swallowed, allowing provider retries to recover failed writes.
+- Kept JWT verification fail-closed.
+- Re-registered the active webhook endpoint for `wix.ecom.v1.order_approved`.
 
-Result:
-- Lower DOM overhead on dynamic pages.
-- Same accessibility behavior is preserved.
-- Large pages with frequent DOM inserts are safer for production performance.
+## Verification
+- Tested `createCheckout` validation path with unauthenticated input.
+- Result: function returns validation error instead of unauthorized, confirming checkout is no longer blocked by login.
 
-### 4. Architecture preserved
-The clean architecture routing split remains intact:
-- `routeDefinitions.js` owns route data.
-- `AppRoutes.jsx` owns route registration.
-- `RouteRenderer.jsx` owns page/redirect rendering.
-- `routeMetadata.js` derives titles.
-- `pageCoverage.js` derives forensic inventory.
-
-## Production readiness outcome
-The app shell is now more modular, diagnostics are better isolated, route regressions are easier to detect, and global accessibility repair is safer for production performance without changing user-facing behavior.
+## Production notes
+- No user-facing navigation, page content, or design behavior was intentionally changed.
+- The changes are surgical and focused on launch safety.

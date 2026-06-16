@@ -1,6 +1,7 @@
 const sanitizeCheckoutItem = (item) => {
   const name = String(item?.name || '').trim().slice(0, 255);
-  const quantity = Math.max(1, Number.parseInt(item?.quantity || 1, 10));
+  const quantityNumber = Number.parseInt(item?.quantity || 1, 10);
+  const quantity = Number.isFinite(quantityNumber) ? Math.max(1, quantityNumber) : 1;
   const priceNumber = Number.parseFloat(item?.price);
 
   if (!name) throw new Error('Item name is required');
@@ -40,7 +41,12 @@ Deno.serve(async (req) => {
     }
 
     const origin = getRequestOrigin(req);
-    const checkoutItems = items.map(sanitizeCheckoutItem);
+    let checkoutItems;
+    try {
+      checkoutItems = items.map(sanitizeCheckoutItem);
+    } catch (validationError) {
+      return Response.json({ error: validationError.message }, { status: 400 });
+    }
 
     const body = {
       cart: {

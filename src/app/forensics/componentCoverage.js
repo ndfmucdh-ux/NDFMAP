@@ -40,10 +40,11 @@ export const productionReadinessChecklist = [
   'Every route remains behind the shared shell safety layer.',
   'Every route has route-level error recovery.',
   'Every route has accessible loading behavior during lazy loading.',
+  'Route definitions, titles, domains, and lazy page exports are validated in development.',
   'Rendered pages are checked in development for duplicate IDs.',
   'Rendered buttons and links are checked in development for accessible names.',
   'Rendered images are checked in development for alt text or decorative intent.',
-  'Route definitions are checked in development for duplicates, missing pages, and broken redirects.',
-  'Global accessibility repairs are batched to avoid excessive DOM work on dynamic pages.',
   'Main landmark and skip-link wiring remain present across the app.',
+  'Base44 Payments checkout works for public users and lets checkout collect customer details.',
+  'Base44 Payments webhook persistence fails loudly so provider retries can recover failed writes.',
 ];
