@@ -30,7 +30,11 @@ Deno.serve(async (req) => {
 
     if (eventType === "wix.ecom.v1.order_approved") {
       const order = eventData.actionEvent.body.order;
-      const checkoutId = order.checkoutId;
+      const checkoutId = order.checkoutId || order.id;
+      if (!checkoutId) {
+        console.error("Order approved webhook missing checkoutId/order.id");
+        return new Response("Invalid order payload", { status: 400 });
+      }
       const totalAmount = order.priceSummary?.total?.amount || "0";
       const currency = order.currency || "USD";
       const buyerEmail = order.buyerInfo?.email || "";
@@ -62,36 +66,28 @@ Deno.serve(async (req) => {
       );
 
       if (isDonation) {
-        try {
-          await base44.asServiceRole.entities.Donacion.create({
-            user_email: buyerEmail,
-            user_name: buyerName,
-            amount: parseFloat(totalAmount),
-            date: new Date().toISOString().split("T")[0],
-            type: "online",
-            status: "completada",
-            reference: referenceKey,
-            notes: `Pago en línea — ${itemsSummary.map(i => i.name).join(", ")}`,
-          });
-          console.log("Donation recorded for:", buyerEmail);
-        } catch (e) {
-          console.error("Error creating Donacion:", e.message);
-        }
+        await base44.asServiceRole.entities.Donacion.create({
+          user_email: buyerEmail,
+          user_name: buyerName,
+          amount: parseFloat(totalAmount),
+          date: new Date().toISOString().split("T")[0],
+          type: "online",
+          status: "completada",
+          reference: referenceKey,
+          notes: `Pago en línea — ${itemsSummary.map(i => i.name).join(", ")}`,
+        });
+        console.log("Donation recorded for:", buyerEmail);
       } else {
-        try {
-          await base44.asServiceRole.entities.StoreOrder.create({
-            user_email: buyerEmail,
-            user_name: buyerName,
-            items: JSON.stringify(itemsSummary),
-            subtotal: parseFloat(totalAmount),
-            total: parseFloat(totalAmount),
-            status: "paid",
-            notes: `Checkout ID: ${checkoutId}`,
-          });
-          console.log("Store order recorded for:", buyerEmail);
-        } catch (e) {
-          console.error("Error creating StoreOrder:", e.message);
-        }
+        await base44.asServiceRole.entities.StoreOrder.create({
+          user_email: buyerEmail,
+          user_name: buyerName,
+          items: JSON.stringify(itemsSummary),
+          subtotal: parseFloat(totalAmount),
+          total: parseFloat(totalAmount),
+          status: "paid",
+          notes: `Checkout ID: ${checkoutId}`,
+        });
+        console.log("Store order recorded for:", buyerEmail);
       }
 
       // Send confirmation email

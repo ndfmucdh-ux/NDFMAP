@@ -21,6 +21,7 @@ src/app/
     RouteHealthCheck.jsx  # Development-only route diagnostics
   forensics/
     AccessibilityAutoRepair.jsx
+    DiagnosticsLayer.jsx
     ProductionReadinessCheck.jsx
     componentCoverage.js
 ```
@@ -49,6 +50,7 @@ Consumers now have one responsibility:
 - `AppRoutes.jsx` renders routes from definitions.
 - `routeMetadata.js` derives document/page titles from definitions.
 - `pageCoverage.js` derives forensic coverage from definitions.
+- `DiagnosticsLayer.jsx` isolates development-only forensic checks from the app shell.
 - `RouteHealthCheck.jsx` validates route health in development only.
 
 ## Behavior

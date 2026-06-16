@@ -75,14 +75,38 @@ export default function AccessibilityAutoRepair() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(runRepairs);
+    const pendingRoots = new Set();
+    let frame = null;
+
+    const flushRepairs = () => {
+      frame = null;
+
+      if (pendingRoots.size === 0) {
+        runRepairs();
+        return;
+      }
+
+      pendingRoots.forEach((root) => {
+        repairImages(root);
+        repairInteractiveElements(root);
+      });
+      pendingRoots.clear();
+    };
+
+    const scheduleRepair = (root = document) => {
+      pendingRoots.add(root);
+      if (frame === null) {
+        frame = window.requestAnimationFrame(flushRepairs);
+      }
+    };
+
+    scheduleRepair();
 
     const observer = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
         mutation.addedNodes.forEach((node) => {
           if (node.nodeType === Node.ELEMENT_NODE) {
-            repairImages(node);
-            repairInteractiveElements(node);
+            scheduleRepair(node);
           }
         });
       }
@@ -91,7 +115,8 @@ export default function AccessibilityAutoRepair() {
     observer.observe(document.body, { childList: true, subtree: true });
 
     return () => {
-      window.cancelAnimationFrame(frame);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      pendingRoots.clear();
       observer.disconnect();
     };
   }, [pathname]);

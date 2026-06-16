@@ -15,9 +15,8 @@ import RouteAnnouncer from '@/components/accessibility/RouteAnnouncer';
 import RouteErrorBoundary from '@/components/shared/RouteErrorBoundary';
 import ProductionGuard from '@/components/shared/ProductionGuard';
 import AppRoutes from '@/app/routing/AppRoutes';
-import RouteHealthCheck from '@/app/routing/RouteHealthCheck';
 import AccessibilityAutoRepair from '@/app/forensics/AccessibilityAutoRepair';
-import ProductionReadinessCheck from '@/app/forensics/ProductionReadinessCheck';
+import DiagnosticsLayer from '@/app/forensics/DiagnosticsLayer';
 import PageLoader from './PageLoader';
 import ScrollToTop from './ScrollToTop';
 
@@ -31,9 +30,8 @@ export default function AppChrome() {
           <SwipeBackGuard />
           <ScrollToTop />
           <RouteAnnouncer />
-          <RouteHealthCheck />
           <AccessibilityAutoRepair />
-          <ProductionReadinessCheck />
+          <DiagnosticsLayer />
           <Breadcrumbs />
           <GlobalPullToRefresh />
           <main id="main-content" tabIndex={-1} className="min-h-screen focus:outline-none">

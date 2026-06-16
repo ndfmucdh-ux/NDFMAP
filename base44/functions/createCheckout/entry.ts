@@ -1,59 +1,67 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+const sanitizeCheckoutItem = (item) => {
+  const name = String(item?.name || '').trim().slice(0, 255);
+  const quantity = Math.max(1, Number.parseInt(item?.quantity || 1, 10));
+  const priceNumber = Number.parseFloat(item?.price);
 
-const WIX_API_KEY = Deno.env.get("WIX_PAYMENTS_API_KEY");
-const WIX_SITE_ID = Deno.env.get("WIX_PAYMENTS_SITE_ID");
+  if (!name) throw new Error('Item name is required');
+  if (!Number.isFinite(priceNumber) || priceNumber < 0) throw new Error('Item price must be a valid non-negative number');
+
+  return {
+    name,
+    quantity,
+    price: priceNumber.toFixed(2),
+  };
+};
+
+const getRequestOrigin = (req) => {
+  const origin = req.headers.get('Origin');
+  if (origin) return origin.replace(/\/$/, '');
+
+  const referer = req.headers.get('Referer');
+  if (referer) return new URL(referer).origin;
+
+  return 'https://app.base44.com';
+};
 
 Deno.serve(async (req) => {
   try {
-    const base44 = createClientFromRequest(req);
-    const user = await base44.auth.me();
-    if (!user) {
-      return Response.json({ error: "Unauthorized" }, { status: 401 });
+    const WIX_API_KEY = Deno.env.get('WIX_PAYMENTS_API_KEY');
+    const WIX_SITE_ID = Deno.env.get('WIX_PAYMENTS_SITE_ID');
+
+    if (!WIX_API_KEY || !WIX_SITE_ID) {
+      console.error('Missing Base44 Payments configuration');
+      return Response.json({ error: 'Payment service is not configured' }, { status: 500 });
     }
 
     const { items, type } = await req.json();
-    // items: [{ name, quantity, price }]
-    // type: "store" | "donation"
 
-    if (!items || !Array.isArray(items) || items.length === 0) {
-      return Response.json({ error: "No items provided" }, { status: 400 });
+    if (!Array.isArray(items) || items.length === 0 || items.length > 100) {
+      return Response.json({ error: 'Please provide between 1 and 100 checkout items' }, { status: 400 });
     }
 
-    // Build origin from request header (Deno req.url is not the real app URL)
-    const origin = req.headers.get("Origin") || req.headers.get("Referer")?.replace(/\/[^/]*$/, "") || "https://app.base44.com";
-
-    const thankYouPageUrl = `${origin}/thank-you`;
-    const postFlowUrl = type === "donation" ? `${origin}/donaciones` : `${origin}/sanctuary`;
+    const origin = getRequestOrigin(req);
+    const checkoutItems = items.map(sanitizeCheckoutItem);
 
     const body = {
       cart: {
-        items: items.map(item => ({
-          name: String(item.name).slice(0, 255),
-          quantity: Math.max(1, item.quantity || 1),
-          price: String(parseFloat(item.price).toFixed(2)),
-        })),
-        customerInfo: {
-          email: user.email,
-          firstName: (user.full_name?.split(" ")[0] || "").slice(0, 100),
-          lastName: (user.full_name?.split(" ").slice(1).join(" ") || "").slice(0, 100),
-        },
+        items: checkoutItems,
       },
       callbackUrls: {
-        thankYouPageUrl,
-        postFlowUrl,
+        thankYouPageUrl: `${origin}/thank-you`,
+        postFlowUrl: type === 'donation' ? `${origin}/donaciones` : `${origin}/sanctuary`,
       },
     };
 
-    console.log("Creating checkout session:", JSON.stringify(body));
+    console.log('Creating Base44 Payments checkout session:', JSON.stringify({ itemCount: checkoutItems.length, type }));
 
     const response = await fetch(
-      "https://www.wixapis.com/payments/platform/v1/checkout-sessions/construct",
+      'https://www.wixapis.com/payments/platform/v1/checkout-sessions/construct',
       {
-        method: "POST",
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
-          "Authorization": WIX_API_KEY,
-          "wix-site-id": WIX_SITE_ID,
+          'Content-Type': 'application/json',
+          'Authorization': WIX_API_KEY,
+          'wix-site-id': WIX_SITE_ID,
         },
         body: JSON.stringify(body),
       }
@@ -61,24 +69,26 @@ Deno.serve(async (req) => {
 
     if (!response.ok) {
       const errorText = await response.text();
-      console.error("Wix API error:", response.status, errorText);
-      return Response.json({ error: "Payment service error", details: errorText }, { status: response.status });
+      console.error('Base44 Payments API error:', response.status, errorText);
+      return Response.json({ error: 'Payment service error', details: errorText }, { status: response.status });
     }
 
     const data = await response.json();
     const session = data.checkoutSession;
+
     if (!session?.redirectUrl) {
-      console.error("Unexpected Wix response shape:", JSON.stringify(data));
-      return Response.json({ error: "Payment service returned an invalid session" }, { status: 502 });
+      console.error('Unexpected Base44 Payments response shape:', JSON.stringify(data));
+      return Response.json({ error: 'Payment service returned an invalid session' }, { status: 502 });
     }
-    console.log("Checkout session created:", session.id);
+
+    console.log('Base44 Payments checkout session created:', session.id);
 
     return Response.json({
       redirectUrl: session.redirectUrl,
       sessionId: session.id,
     });
   } catch (error) {
-    console.error("createCheckout error:", error.message, error.stack);
+    console.error('createCheckout error:', error.message, error.stack);
     return Response.json({ error: error.message }, { status: 500 });
   }
 });

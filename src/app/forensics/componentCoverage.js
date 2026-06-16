@@ -43,5 +43,7 @@ export const productionReadinessChecklist = [
   'Rendered pages are checked in development for duplicate IDs.',
   'Rendered buttons and links are checked in development for accessible names.',
   'Rendered images are checked in development for alt text or decorative intent.',
+  'Route definitions are checked in development for duplicates, missing pages, and broken redirects.',
+  'Global accessibility repairs are batched to avoid excessive DOM work on dynamic pages.',
   'Main landmark and skip-link wiring remain present across the app.',
 ];
