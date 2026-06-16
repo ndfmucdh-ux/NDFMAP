@@ -27,14 +27,18 @@ export default function PageState({
   actionLabel,
   onAction,
   className,
+  children,
+  headingLevel = 2,
 }) {
   const config = stateStyles[state] || stateStyles.empty;
   const Icon = config.icon;
+  const Heading = `h${Math.min(Math.max(Number(headingLevel) || 2, 1), 6)}`;
 
   return (
     <section
       role={state === "error" ? "alert" : "status"}
       aria-live={state === "loading" ? "polite" : undefined}
+      aria-busy={state === "loading"}
       className={cn(
         "mx-auto flex min-h-[260px] w-full max-w-xl flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/[0.03] p-8 text-center",
         className
@@ -43,9 +47,9 @@ export default function PageState({
       <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/[0.06]">
         <Icon className={cn("h-7 w-7", config.iconClass)} aria-hidden="true" />
       </div>
-      <h2 className="font-serif text-2xl font-bold text-white text-balance">
+      <Heading className="font-serif text-2xl font-bold text-white text-balance">
         {title || config.title}
-      </h2>
+      </Heading>
       {description && (
         <p className="mt-3 max-w-md font-sans text-sm leading-6 text-white/70 text-pretty">
           {description}
@@ -57,6 +61,7 @@ export default function PageState({
           {actionLabel}
         </Button>
       )}
+      {children}
     </section>
   );
 }

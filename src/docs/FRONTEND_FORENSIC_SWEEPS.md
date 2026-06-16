@@ -1,9 +1,10 @@
 # Frontend Forensic Sweeps
 
 ## Sweep 1 — Component Architecture
-- Root app shell now provides shared accessibility primitives to every page.
+- Root app shell now provides shared accessibility primitives to every registered route.
 - Reusable `PageState` standardizes loading, empty, and error states.
-- `AppErrorBoundary` catches page-level failures without blank screens.
+- `RouteErrorBoundary` resets per path and prevents one broken page from blanking the app.
+- `routeMetadata` centralizes route labels for page titles, announcements, and 404 copy.
 
 ## Sweep 2 — Accessibility
 - `SkipLink` lets keyboard and screen-reader users jump directly to page content.
@@ -13,7 +14,9 @@
 
 ## Sweep 3 — Production Readiness
 - Lazy-route loading uses an accessible status region.
-- Page crashes show a recoverable error state.
+- `lazyWithRetry` retries transient route chunk failures before showing the route error fallback.
+- Page crashes show a recoverable error state with refresh and home actions.
+- The 404 page is branded, accessible, and no longer depends on auth calls.
 - Global focus-visible styles are consistent across links, buttons, form controls, and custom interactive elements.
 
 ## Sweep 4 — Responsive & Edge Cases
@@ -30,8 +33,11 @@
   description="Helpful message"
   actionLabel="Retry"
   onAction={handleRetry}
+  headingLevel={2}
   className="optional classes"
-/>
+>
+  Optional secondary actions or custom content
+</PageState>
 ```
 
 ## Usage Examples
@@ -69,4 +75,3 @@ if (error) {
     />
   );
 }
-``
