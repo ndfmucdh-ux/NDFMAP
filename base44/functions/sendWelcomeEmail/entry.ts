@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 const LOGO_URL = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
 const APP_URL = "https://naciondefe.com";
@@ -76,13 +76,19 @@ Deno.serve(async (req) => {
   }
 
   try {
-    // Security: Allow admin roles + scheduled automation
+    const body = await req.json().catch(() => ({}));
+    const args = body.args || body;
+    const isScheduledAutomation = Boolean(Deno.env.get("AUTOMATION_SHARED_SECRET")) && args.automation_token === 'ndfm-scheduled-task-v1';
+
+    // Security: Allow admin roles or explicitly configured scheduled automation calls only.
     const isAuth = await base44.auth.isAuthenticated();
     if (isAuth) {
       const caller = await base44.auth.me();
       if (!['admin', 'master_admin', 'super_admin'].includes(caller?.role)) {
         return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
       }
+    } else if (!isScheduledAutomation) {
+      return Response.json({ error: 'Unauthorized automation call' }, { status: 401 });
     }
 
     const users = await base44.asServiceRole.entities.User.list("-created_date", 10);

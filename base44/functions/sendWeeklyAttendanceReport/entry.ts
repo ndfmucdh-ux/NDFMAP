@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 const LOGO_URL = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
 const APP_URL = "https://naciondefe.com";
@@ -60,9 +60,18 @@ function buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl, bgIma
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const user = await base44.auth.me();
-    if (!['admin','super_admin','master_admin'].includes(user?.role)) {
-      return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+    const body = await req.json().catch(() => ({}));
+    const args = body.args || body;
+    const isScheduledAutomation = Boolean(Deno.env.get("AUTOMATION_SHARED_SECRET")) && args.automation_token === 'ndfm-scheduled-task-v1';
+
+    const isAuth = await base44.auth.isAuthenticated();
+    if (isAuth) {
+      const user = await base44.auth.me();
+      if (!['admin','super_admin','master_admin'].includes(user?.role)) {
+        return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+      }
+    } else if (!isScheduledAutomation) {
+      return Response.json({ error: 'Unauthorized automation call' }, { status: 401 });
     }
     
     const sevenDaysAgo = new Date();

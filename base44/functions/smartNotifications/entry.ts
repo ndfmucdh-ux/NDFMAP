@@ -1,15 +1,21 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    // Security: Allow admin roles + scheduled automation (no user context)
+    const body = await req.json().catch(() => ({}));
+    const args = body.args || body;
+    const isScheduledAutomation = Boolean(Deno.env.get("AUTOMATION_SHARED_SECRET")) && args.automation_token === 'ndfm-scheduled-task-v1';
+
+    // Security: Allow admin roles or explicitly configured scheduled automation calls only.
     const isAuth = await base44.auth.isAuthenticated();
     if (isAuth) {
       const user = await base44.auth.me();
       if (!['admin', 'master_admin', 'super_admin'].includes(user?.role)) {
         return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
       }
+    } else if (!isScheduledAutomation) {
+      return Response.json({ error: 'Unauthorized automation call' }, { status: 401 });
     }
 
     const today = new Date();

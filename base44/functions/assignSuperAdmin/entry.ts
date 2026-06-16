@@ -46,10 +46,13 @@ Deno.serve(async (req) => {
     if (action === 'approve_user') {
       const { userId, assignRole } = body;
       if (!userId) return Response.json({ error: 'userId required' }, { status: 400 });
-      
+
+      const ALLOWED_ROLES = ['user', 'admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care', 'master_admin', 'super_admin'];
+      const safeRole = ALLOWED_ROLES.includes(assignRole) ? assignRole : 'user';
+
       await base44.asServiceRole.entities.User.update(userId, {
         status: 'active',
-        role: assignRole || 'user',
+        role: safeRole,
         approved_by: user.email,
         approved_date: new Date().toISOString()
       });
@@ -66,6 +69,14 @@ Deno.serve(async (req) => {
       const sanitized = {};
       for (const k of ALLOWED_FIELDS) {
         if (k in data) sanitized[k] = data[k];
+      }
+      const ALLOWED_ROLES = ['user', 'admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care', 'master_admin', 'super_admin'];
+      const ALLOWED_STATUSES = ['active', 'pending_approval', 'blocked'];
+      if ('role' in sanitized && !ALLOWED_ROLES.includes(sanitized.role)) {
+        return Response.json({ error: 'Invalid role' }, { status: 400 });
+      }
+      if ('status' in sanitized && !ALLOWED_STATUSES.includes(sanitized.status)) {
+        return Response.json({ error: 'Invalid status' }, { status: 400 });
       }
       if (Object.keys(sanitized).length === 0) {
         return Response.json({ error: 'No permitted fields to update' }, { status: 400 });
