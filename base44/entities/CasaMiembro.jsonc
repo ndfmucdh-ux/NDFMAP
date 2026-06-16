@@ -6,6 +6,10 @@
       "type": "string",
       "title": "ID de la Casa"
     },
+    "casa_leader_email": {
+      "type": "string",
+      "title": "Email del L\u00edder de la Casa"
+    },
     "name": {
       "type": "string",
       "title": "Nombre Completo"
@@ -50,9 +54,16 @@
   ],
   "rls": {
     "create": {
-      "data.casa_id": {
-        "$in": []
-      }
+      "$or": [
+        {
+          "data.casa_leader_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     },
     "read": {
       "$or": [
@@ -60,9 +71,7 @@
           "data.email": "{{user.email}}"
         },
         {
-          "data.casa_id": {
-            "$in": []
-          }
+          "data.casa_leader_email": "{{user.email}}"
         },
         {
           "user_condition": {
@@ -74,9 +83,7 @@
     "update": {
       "$or": [
         {
-          "data.casa_id": {
-            "$in": []
-          }
+          "data.casa_leader_email": "{{user.email}}"
         },
         {
           "user_condition": {
@@ -86,9 +93,16 @@
       ]
     },
     "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
+      "$or": [
+        {
+          "data.casa_leader_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     }
   }
 }
