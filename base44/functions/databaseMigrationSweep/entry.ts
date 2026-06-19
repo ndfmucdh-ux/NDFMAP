@@ -60,37 +60,68 @@ Deno.serve(async (req) => {
       scanned: {},
       relationship_backfills: [],
       consistency_warnings: [],
+      orphan_references: [],
       duplicate_keys: [],
     };
 
-    const [casas, casaAsistencias, solicitudesMentoria, mentoriaSesiones, eventos, registrosEvento, sermonFavorites, claseProgresos, planProgresos, bibliotecaProgresos] = await Promise.all([
+    const [casas, casaAsistencias, casaMiembros, casaClases, solicitudesMentoria, mentoriaSesiones, eventos, registrosEvento, sermonFavorites, sermons, claseProgresos, clasesDiscipulado, planProgresos, planesLectura, bibliotecaProgresos, bibliotecaMedia] = await Promise.all([
       base44.asServiceRole.entities.CasaDeVida.list('-created_date', limit),
       base44.asServiceRole.entities.CasaAsistencia.list('-created_date', limit),
+      base44.asServiceRole.entities.CasaMiembro.list('-created_date', limit),
+      base44.asServiceRole.entities.CasaClase.list('-created_date', limit),
       base44.asServiceRole.entities.SolicitudMentoria.list('-created_date', limit),
       base44.asServiceRole.entities.MentoriaSesion.list('-created_date', limit),
       base44.asServiceRole.entities.Evento.list('-date', limit),
       base44.asServiceRole.entities.RegistroEvento.list('-created_date', limit),
       base44.asServiceRole.entities.SermonFavorite.list('-created_date', limit),
+      base44.asServiceRole.entities.Sermon.list('-created_date', limit),
       base44.asServiceRole.entities.ClaseProgreso.list('-created_date', limit),
+      base44.asServiceRole.entities.ClaseDiscipulado.list('-created_date', limit),
       base44.asServiceRole.entities.PlanLecturaProgreso.list('-created_date', limit),
+      base44.asServiceRole.entities.PlanLectura.list('-created_date', limit),
       base44.asServiceRole.entities.BibliotecaProgreso.list('-created_date', limit),
+      base44.asServiceRole.entities.BibliotecaMedia.list('-created_date', limit),
     ]);
 
     report.scanned = {
       CasaDeVida: casas.length,
       CasaAsistencia: casaAsistencias.length,
+      CasaMiembro: casaMiembros.length,
+      CasaClase: casaClases.length,
       SolicitudMentoria: solicitudesMentoria.length,
       MentoriaSesion: mentoriaSesiones.length,
       Evento: eventos.length,
       RegistroEvento: registrosEvento.length,
       SermonFavorite: sermonFavorites.length,
+      Sermon: sermons.length,
       ClaseProgreso: claseProgresos.length,
+      ClaseDiscipulado: clasesDiscipulado.length,
       PlanLecturaProgreso: planProgresos.length,
+      PlanLectura: planesLectura.length,
       BibliotecaProgreso: bibliotecaProgresos.length,
+      BibliotecaMedia: bibliotecaMedia.length,
     };
 
     const casaById = new Map(casas.map((casa) => [casa.id, casa]));
+    const casaIds = new Set(casas.map((casa) => casa.id));
+    const casaMiembroIds = new Set(casaMiembros.map((member) => member.id));
+    const casaClaseIds = new Set(casaClases.map((clase) => clase.id));
+    const eventoIds = new Set(eventos.map((evento) => evento.id));
+    const sermonIds = new Set(sermons.map((sermon) => sermon.id));
+    const claseIds = new Set(clasesDiscipulado.map((clase) => clase.id));
+    const planIds = new Set(planesLectura.map((plan) => plan.id));
+    const mediaIds = new Set(bibliotecaMedia.map((media) => media.id));
     for (const record of casaAsistencias) {
+      if (record.casa_id && !casaIds.has(record.casa_id)) {
+        report.orphan_references.push(makeReportItem('CasaAsistencia', 'missing CasaDeVida parent', { id: record.id, casa_id: record.casa_id }));
+      }
+      if (record.member_id && !casaMiembroIds.has(record.member_id)) {
+        report.orphan_references.push(makeReportItem('CasaAsistencia', 'missing CasaMiembro parent', { id: record.id, member_id: record.member_id }));
+      }
+      if (record.clase_id && !casaClaseIds.has(record.clase_id)) {
+        report.orphan_references.push(makeReportItem('CasaAsistencia', 'missing CasaClase parent', { id: record.id, clase_id: record.clase_id }));
+      }
+
       if (!record.casa_leader_email && record.casa_id) {
         const casa = casaById.get(record.casa_id);
         if (casa?.leader_email) {
@@ -103,7 +134,12 @@ Deno.serve(async (req) => {
     const solicitudById = new Map(solicitudesMentoria.map((solicitud) => [solicitud.id, solicitud]));
     for (const session of mentoriaSesiones) {
       const solicitud = solicitudById.get(session.solicitud_id);
-      if (!solicitud) continue;
+      if (!solicitud) {
+        if (session.solicitud_id) {
+          report.orphan_references.push(makeReportItem('MentoriaSesion', 'missing SolicitudMentoria parent', { id: session.id, solicitud_id: session.solicitud_id }));
+        }
+        continue;
+      }
 
       const patch = {};
       if (!session.mentor_email && solicitud.mentor_email) patch.mentor_email = solicitud.mentor_email;
@@ -123,6 +159,9 @@ Deno.serve(async (req) => {
     }
 
     for (const registro of registrosEvento) {
+      if (registro.evento_id && !eventoIds.has(registro.evento_id)) {
+        report.orphan_references.push(makeReportItem('RegistroEvento', 'missing Evento parent', { id: registro.id, evento_id: registro.evento_id, evento: registro.evento }));
+      }
       if (registro.evento_id || !registro.evento) continue;
       const matches = eventosByTitle.get(registro.evento) || [];
       if (matches.length === 1) {
@@ -135,6 +174,24 @@ Deno.serve(async (req) => {
         report.relationship_backfills.push(makeReportItem('RegistroEvento', 'stamp evento_id/evento_date', { id: registro.id, evento: registro.evento }));
       } else if (matches.length > 1) {
         report.consistency_warnings.push(makeReportItem('RegistroEvento', 'ambiguous event title', { id: registro.id, evento: registro.evento, matches: matches.length }));
+      }
+    }
+
+    for (const favorite of sermonFavorites) {
+      if (favorite.sermon_id && !sermonIds.has(favorite.sermon_id)) {
+        report.orphan_references.push(makeReportItem('SermonFavorite', 'missing Sermon parent', { id: favorite.id, sermon_id: favorite.sermon_id }));
+      }
+    }
+
+    for (const progress of claseProgresos) {
+      if (progress.clase_id && !claseIds.has(progress.clase_id)) {
+        report.orphan_references.push(makeReportItem('ClaseProgreso', 'missing ClaseDiscipulado parent', { id: progress.id, clase_id: progress.clase_id }));
+      }
+    }
+
+    for (const progress of bibliotecaProgresos) {
+      if (progress.media_id && !mediaIds.has(progress.media_id)) {
+        report.orphan_references.push(makeReportItem('BibliotecaProgreso', 'missing BibliotecaMedia parent', { id: progress.id, media_id: progress.media_id }));
       }
     }
 

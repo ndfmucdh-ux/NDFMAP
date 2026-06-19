@@ -14,15 +14,25 @@ export default function RegistroEventos() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    Promise.all([
-      base44.entities.Evento.list("-date", 50),
-      base44.entities.RegistroEvento.list("-created_date", 500)
-    ]).then(([evts, regs]) => {
-      setEventos(evts);
-      setRegistros(regs);
-      setLoading(false);
-    }).catch(() => setLoading(false));
+    base44.entities.Evento.list("-date", 50)
+      .then((evts) => {
+        setEventos(evts);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
   }, []);
+
+  useEffect(() => {
+    if (!form.evento_id && !form.evento) {
+      setRegistros([]);
+      return;
+    }
+
+    const query = form.evento_id ? { evento_id: form.evento_id } : { evento: form.evento };
+    base44.entities.RegistroEvento.filter(query, "-created_date", 300)
+      .then(setRegistros)
+      .catch(() => setRegistros([]));
+  }, [form.evento_id, form.evento]);
 
   const selectedEvent = eventos.find(e => (form.evento_id && e.id === form.evento_id) || e.title === form.evento);
   const eventRegistrations = registros.filter(r => selectedEvent ? (r.evento_id === selectedEvent.id || r.evento === selectedEvent.title) : r.evento === form.evento);
@@ -83,7 +93,7 @@ export default function RegistroEventos() {
               <CheckCircle size={48} className="text-ndfm-gold mx-auto mb-4" />
               <h3 className="font-serif font-bold text-white text-[22px] mb-2">¡Asientos Reservados!</h3>
               <p className="font-serif text-white/60 text-[15px] mb-6">Hemos confirmado tu asistencia. Te esperamos con gran expectativa.</p>
-              <button onClick={() => { setSent(false); setForm({...form, evento: "", personas: 1, notas: ""}); }} className="text-ndfm-gold font-sans font-bold text-[13px] hover:underline">Hacer otra reservación</button>
+              <button onClick={() => { setSent(false); setForm({...form, evento: "", evento_id: "", evento_date: "", personas: 1, notas: "", status: "registrado"}); }} className="text-ndfm-gold font-sans font-bold text-[13px] hover:underline">Hacer otra reservación</button>
             </div>
           ) : loading ? (
             <div className="flex justify-center p-10"><div className="w-8 h-8 border-4 border-ndfm-gold border-t-transparent rounded-full animate-spin"/></div>
