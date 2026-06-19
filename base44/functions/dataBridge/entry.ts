@@ -1,11 +1,8 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
-// Restrict CORS to known NDFM origins (prevents data leakage to arbitrary sites)
-const ALLOWED_ORIGINS = [
-  'https://naciondefe.com',
-  'https://www.naciondefe.com',
-  'https://naciondefemichigan.base44.app',
-];
+// Restrict CORS to the configured public app origin (prevents data leakage to arbitrary sites)
+const PUBLIC_APP_ORIGIN = (Deno.env.get('PUBLIC_APP_URL') || 'https://base44.app').replace(/\/+$/, '');
+const ALLOWED_ORIGINS = [PUBLIC_APP_ORIGIN];
 
 // ═══ SECURITY: Entity allowlist ═══
 // dataBridge runs with service role (bypasses RLS). Without an allowlist, an admin

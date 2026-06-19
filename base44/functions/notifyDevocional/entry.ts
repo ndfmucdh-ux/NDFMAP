@@ -1,6 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
-const APP_URL = "https://naciondefe.com";
+const APP_URL = (Deno.env.get("PUBLIC_APP_URL") || "https://base44.app").replace(/\/+$/, "");
 const LOGO_URL = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
 
 function buildDevocionalEmail({ devocional, devocionalUrl }) {
@@ -50,7 +50,7 @@ function buildDevocionalEmail({ devocional, devocionalUrl }) {
   <div class="footer">
     <img src="${LOGO_URL}" alt="NDFM" style="width:40px;height:40px;border-radius:50%;margin:0 auto 14px;border:2px solid rgba(209,171,92,0.3);display:block"/>
     <p style="color:#706B61;font-size:11px;margin:0;font-family:sans-serif">⛪ <strong>Nación de Fe Michigan</strong> — Casa Apostólica de Avivamiento UCDH</p>
-    <p style="color:#706B61;font-size:11px;margin-top:8px;font-family:sans-serif"><a href="${APP_URL}" style="color:#D1AB5C;text-decoration:none;font-weight:bold">naciondefe.com</a></p>
+    <p style="color:#706B61;font-size:11px;margin-top:8px;font-family:sans-serif"><a href="${APP_URL}" style="color:#D1AB5C;text-decoration:none;font-weight:bold">Abrir app NDFM</a></p>
   </div>
 </div></div></body></html>`;
 }

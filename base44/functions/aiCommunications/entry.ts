@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
 const LOGO_URL = Deno.env.get("APP_LOGO_URL") || "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
-const APP_URL = Deno.env.get("APP_URL") || "https://naciondefe.com";
+const APP_URL = (Deno.env.get("PUBLIC_APP_URL") || Deno.env.get("APP_URL") || "https://base44.app").replace(/\/+$/, "");
 
 const DEPT_IMAGES = {
   "Adoración": "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=1200&q=80",
@@ -73,7 +73,7 @@ function buildDeptEmail({ department, tag, title, subtitle, bodyHtml, ctaText, c
   <div class="footer">
     <img src="${LOGO_URL}" alt="NDFM" class="footer-logo"/>
     <p class="footer-text">⛪ <strong>Nación de Fe Michigan</strong> — Casa Apostólica UCDH</p>
-    <p class="footer-text" style="margin-top:12px"><a href="${APP_URL}" class="footer-link">naciondefe.com</a></p>
+    <p class="footer-text" style="margin-top:12px"><a href="${APP_URL}" class="footer-link">Abrir app NDFM</a></p>
     <p class="footer-text" style="margin-top:8px;font-size:9px;color:#555">© ${new Date().getFullYear()} UCDH – Todos los derechos reservados</p>
   </div>
 </div></div></body></html>`;
