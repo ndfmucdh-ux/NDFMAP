@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Send, X, Users, Filter, AlertCircle } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { toast } from "sonner";
 
 const SEGMENTS = [
   { id: "todos", label: "Todos los miembros" },
@@ -33,9 +34,10 @@ export default function PushSegmentForm({ onClose, onSent, user }) {
 
     let targetEmails = [];
     
+    try {
     if (form.segment !== "todos") {
       // Get users and filter by segment
-      const allUsers = await base44.entities.User.list();
+      const allUsers = await base44.entities.User.list("-created_date", 1000);
       // Simple segment matching based on user data
       targetEmails = allUsers.map(u => u.email);
     }
@@ -67,9 +69,13 @@ export default function PushSegmentForm({ onClose, onSent, user }) {
       await base44.entities.Notificacion.bulkCreate(batch);
     }
 
-    setSending(false);
+    toast.success("Notificación enviada.");
     onSent();
     onClose();
+    } catch (error) {
+      toast.error("No se pudo enviar la notificación.");
+    }
+    setSending(false);
   };
 
   return (

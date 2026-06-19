@@ -39,11 +39,11 @@ export default function AdminReportes() {
   useEffect(() => {
     if (isAdminRole(user)) {
       Promise.all([
-        base44.entities.User.list(),
-        base44.entities.Asistencia.list(),
-        base44.entities.PeticionOracion.list(),
-        base44.entities.TurnoVoluntario.list(),
-        base44.entities.CasaDeVida.list()
+        base44.entities.User.list("-created_date", 1000),
+        base44.entities.Asistencia.list("-created_date", 1000),
+        base44.entities.PeticionOracion.list("-created_date", 500),
+        base44.entities.TurnoVoluntario.list("-created_date", 500),
+        base44.entities.CasaDeVida.list("-created_date", 200)
       ]).then(([users, asistencia, peticiones, voluntarios, casas]) => {
         setStats({
           users: users.length,

@@ -19,13 +19,13 @@ export default function MinistryProgressPanel({ ministryId, categoryName, title 
     const fetchData = async () => {
       try {
         const today = new Date().toISOString().split('T')[0];
-        let evs = [];
         try {
-          evs = await base44.entities.Evento.list("-date", 100);
-        } catch(e) {}
-        
-        const upcoming = evs.filter(e => e.category === categoryName && e.date >= today).slice(0, 3);
-        setEvents(upcoming);
+          const evs = await base44.entities.Evento.filter({ category: categoryName }, "-date", 20);
+          const upcoming = evs.filter(e => e.date >= today).slice(0, 3);
+          setEvents(upcoming);
+        } catch(e) {
+          setEvents([]);
+        }
 
         if (ministryId === 'superkids') {
           try {

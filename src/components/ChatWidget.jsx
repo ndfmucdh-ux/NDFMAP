@@ -3,6 +3,7 @@ import { MessageCircle, X, Send, Loader2, Mic } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import ReactMarkdown from 'react-markdown';
 import useDraggableFloat from '@/hooks/useDraggableFloat';
+import { toast } from 'sonner';
 
 const STORAGE_KEY = 'ndfm_chat_conv_id';
 
@@ -171,7 +172,7 @@ export default function ChatWidget() {
               className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-[13px] text-white font-sans focus:outline-none focus:border-ndfm-gold transition-colors"
             />
             <button type="button" onClick={() => {
-              if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) { alert('Tu navegador no soporta reconocimiento de voz'); return; }
+              if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) { toast.error('Tu navegador no soporta reconocimiento de voz'); return; }
               const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
               const rec = new SR(); rec.lang = 'es-ES'; rec.interimResults = false;
               rec.onresult = (e) => { const t = e.results[0][0].transcript; setInput(prev => prev ? prev + ' ' + t : t); };

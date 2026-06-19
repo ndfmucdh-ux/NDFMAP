@@ -2,6 +2,7 @@ import React from "react";
 import { ChevronUp, Edit, Trash2, Share2, BookOpen, Clock, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import AnimatedIcon from "./AnimatedIcon";
+import { toast } from "sonner";
 
 const CAT_STYLES = {
   General: { border: "border-ndfm-gold/30", bg: "bg-ndfm-gold/10", text: "text-ndfm-gold", glow: "from-ndfm-gold/15", accent: "#D1AB5C", color: "gold" },
@@ -36,7 +37,7 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
     e.stopPropagation();
     const url = `${window.location.origin}/devocionales?id=${d.id}`;
     if (navigator.share) navigator.share({ title: d.title, url });
-    else { navigator.clipboard.writeText(url); alert("¡Enlace copiado!"); }
+    else { navigator.clipboard.writeText(url); toast.success("¡Enlace copiado!"); }
   };
 
   return (

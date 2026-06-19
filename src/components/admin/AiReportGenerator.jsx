@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { Sparkles, Loader2, Download, FileText, X, BarChart3, Eye } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
+import { toast } from "sonner";
 
 export default function AiReportGenerator() {
   const { user } = useAuth();
@@ -17,26 +18,35 @@ export default function AiReportGenerator() {
 
   useEffect(() => {
     base44.entities.ReporteGenerado.list("-created_date", 30).then(setReports).catch(() => {});
-    base44.entities.CasaDeVida.list().then(setCasas).catch(() => {});
-    base44.entities.User.list().then(setUsers).catch(() => {});
+    base44.entities.CasaDeVida.list("-created_date", 100).then(setCasas).catch(() => {});
+    base44.entities.User.list("-created_date", 500).then(setUsers).catch(() => {});
   }, []);
 
   const handleGenerate = async () => {
     if (!prompt.trim()) return;
     setGenerating(true);
-    const res = await base44.functions.invoke("generateAiReport", { prompt, type, scopeId: scopeId || undefined });
-    if (res.data?.report) setReports(prev => [res.data.report, ...prev]);
+    try {
+      const res = await base44.functions.invoke("generateAiReport", { prompt, type, scopeId: scopeId || undefined });
+      if (res.data?.report) setReports(prev => [res.data.report, ...prev]);
+      setPrompt("");
+      toast.success("Reporte generado.");
+    } catch (error) {
+      toast.error("No se pudo generar el reporte.");
+    }
     setGenerating(false);
-    setPrompt("");
   };
 
   const handleDownloadPDF = async (reportId) => {
     setDownloading(reportId);
-    const response = await base44.functions.invoke("generateReportPDF", { reportId });
-    const blob = new Blob([response.data], { type: 'application/pdf' });
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = `reporte_${reportId}.pdf`;
-    document.body.appendChild(a); a.click(); window.URL.revokeObjectURL(url); document.body.removeChild(a);
+    try {
+      const response = await base44.functions.invoke("generateReportPDF", { reportId });
+      const blob = new Blob([response.data], { type: 'application/pdf' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `reporte_${reportId}.pdf`;
+      document.body.appendChild(a); a.click(); window.URL.revokeObjectURL(url); document.body.removeChild(a);
+    } catch (error) {
+      toast.error("No se pudo descargar el PDF.");
+    }
     setDownloading(null);
   };
 

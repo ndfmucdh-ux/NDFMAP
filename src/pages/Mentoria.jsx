@@ -42,15 +42,19 @@ export default function Mentoria() {
   const loadData = async () => {
     if (!user) { setLoading(false); return; }
     try {
-      const [data, mentorsData] = await Promise.all([
-        base44.entities.MentoriaSolicitud.list("-created_date", 50),
-        base44.entities.MentorPerfil.list()
+      const [primaryData, mentorAssignedData, mentorData] = await Promise.all([
+        isAdmin
+          ? base44.entities.MentoriaSolicitud.list("-created_date", 50)
+          : base44.entities.MentoriaSolicitud.filter({ user_email: user.email }, "-created_date", 50),
+        isAdmin ? Promise.resolve([]) : base44.entities.MentoriaSolicitud.filter({ mentor_email: user.email }, "-created_date", 50),
+        base44.entities.MentorPerfil.list("-created_date", 100)
       ]);
-      setMentors(mentorsData);
-      
-      if (isAdmin) setSolicitudes(data);
-      else setSolicitudes(data.filter(d => d.user_email === user.email || d.mentor_email === user.email));
-    } catch(e) {}
+      const byId = new Map([...primaryData, ...mentorAssignedData].map((item) => [item.id, item]));
+      setMentors(mentorData);
+      setSolicitudes(Array.from(byId.values()));
+    } catch(e) {
+      toast.error("No se pudieron cargar tus procesos de mentoría.");
+    }
     setLoading(false);
   };
 
@@ -63,7 +67,7 @@ export default function Mentoria() {
       const [msgs, sess, tasksData] = await Promise.all([
         base44.entities.MensajeChat.filter({ canal: `mentoria_${solicitud.id}` }, "-created_date", 50),
         base44.entities.MentoriaSesion.filter({ solicitud_id: solicitud.id }, "-date", 50),
-        base44.entities.MentoriaTarea.filter({ solicitud_id: solicitud.id })
+        base44.entities.MentoriaTarea.filter({ solicitud_id: solicitud.id }, "-created_date", 50)
       ]);
       setMessages(msgs.reverse());
       setSessions(sess);
@@ -81,7 +85,9 @@ export default function Mentoria() {
       });
       setTasks([...tasks, t]);
       setNewTask("");
-    } catch(e) {}
+    } catch(e) {
+      toast.error("No se pudo cargar el espacio de mentoría.");
+    }
   };
 
   const toggleTask = async (task) => {

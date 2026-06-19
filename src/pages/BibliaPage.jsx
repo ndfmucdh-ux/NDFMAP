@@ -13,6 +13,7 @@ import { useNavigate } from "react-router-dom";
 import EditableHeader from "../components/EditableHeader";
 import { base44 } from "@/api/base44Client";
 import { motion, AnimatePresence } from "framer-motion";
+import { toast } from "sonner";
 import confetti from "canvas-confetti";
 import FavoriteVersesPanel from "../components/FavoriteVersesPanel";
 import OfflineDownload, { getOfflineChapter } from "../components/bible/OfflineDownload";
@@ -257,7 +258,7 @@ export default function BibliaPage() {
     try {
       const me = await base44.auth.me();
       if (!me) {
-        alert("Debes iniciar sesión para guardar notas personales.");
+        toast.error("Debes iniciar sesión para guardar notas personales.");
         return;
       }
       
@@ -272,13 +273,17 @@ export default function BibliaPage() {
       
       setPersonalNotes([newNote, ...personalNotes]);
       setNoteForm(null);
-    } catch(e) { alert("Error al guardar nota"); }
+    } catch(e) { toast.error("Error al guardar nota"); }
   };
 
   const deleteNote = async (id) => {
     if (!confirm("¿Eliminar esta nota?")) return;
-    await base44.entities.NotaBiblica.delete(id);
-    setPersonalNotes(personalNotes.filter(n => n.id !== id));
+    try {
+      await base44.entities.NotaBiblica.delete(id);
+      setPersonalNotes(personalNotes.filter(n => n.id !== id));
+    } catch (error) {
+      toast.error("Error al eliminar nota");
+    }
   };
 
   const handleShareModal = (startVerseObj, endVerseNum) => {
@@ -870,12 +875,12 @@ export default function BibliaPage() {
                             last_bible_read: new Date().toISOString()
                           });
                           markChapterRead(book.id, chapter);
-                          alert(`¡Capítulo completado! +5 Puntos de Fe\n🔥 Racha: ${newStreak} días\n📖 Capítulos leídos: ${newChapters}`);
+                          toast.success(`¡Capítulo completado! +5 Puntos de Fe · Racha: ${newStreak} días · Capítulos leídos: ${newChapters}`);
                         } else {
-                          alert("¡Capítulo completado! Inicia sesión para ganar puntos de fe por tu lectura.");
+                          toast.success("¡Capítulo completado! Inicia sesión para ganar puntos de fe por tu lectura.");
                         }
                       } catch (e) {
-                        alert("Error al registrar lectura.");
+                        toast.error("Error al registrar lectura.");
                       }
                     }}
                     className="font-sans font-bold text-[12px] uppercase tracking-wider bg-gradient-to-r from-ndfm-gold via-amber-500 to-orange-500 text-ndfm-dark px-7 py-3 rounded-full hover:shadow-gold-lg hover:scale-[1.05] active:scale-[0.95] transition-all flex items-center gap-2 shadow-gold animate-pulse"
@@ -1000,7 +1005,7 @@ export default function BibliaPage() {
                   <Share2 size={16} /> Compartir Versículo
                 </button>
               )}
-              <button onClick={() => { navigator.clipboard.writeText(`"${qrData.fullText}"\n— ${qrData.title}\n${qrData.url}`); alert("Texto y enlace copiado"); }} className="w-full bg-ndfm-gold text-ndfm-dark hover:bg-ndfm-gold-light font-sans font-bold text-[13px] py-3 rounded-full transition-all shadow-gold">
+              <button onClick={() => { navigator.clipboard.writeText(`"${qrData.fullText}"\n— ${qrData.title}\n${qrData.url}`); toast.success("Texto y enlace copiado"); }} className="w-full bg-ndfm-gold text-ndfm-dark hover:bg-ndfm-gold-light font-sans font-bold text-[13px] py-3 rounded-full transition-all shadow-gold">
                 Copiar Texto y Enlace
               </button>
               <button onClick={() => setQrData(null)} className="w-full text-white/40 hover:text-white font-sans text-[12px] py-2 transition-colors">

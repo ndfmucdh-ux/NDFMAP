@@ -8,6 +8,7 @@ import { Shield, Search, User, Mail, MessageCircle, AlertCircle, Heart, Calendar
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import { isAdminRole } from "@/lib/roles";
+import { toast } from "sonner";
 
 export default function AdminPastoral({ embedded }) {
   const { user } = useAuth();
@@ -21,7 +22,7 @@ export default function AdminPastoral({ embedded }) {
   useEffect(() => {
     if (isAdminRole(user)) {
       Promise.all([
-        base44.entities.User.list(),
+        base44.entities.User.list("-created_date", 1000),
         base44.entities.PeticionOracion.list('-created_date', 30),
         base44.functions.invoke("getCalendlyMeetings", {}).catch(() => ({ data: null }))
       ]).then(([users, petitions, calRes]) => {
@@ -29,7 +30,10 @@ export default function AdminPastoral({ embedded }) {
         setPeticiones(petitions);
         setCalendly(calRes?.data);
         setLoading(false);
-      }).catch(() => setLoading(false));
+      }).catch(() => {
+        toast.error("No se pudo cargar el seguimiento pastoral.");
+        setLoading(false);
+      });
     } else {
       setLoading(false);
     }

@@ -5,6 +5,7 @@ import BackButton from "../components/BackButton";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import { Users, Shield, RefreshCw, Database, Cloud, ArrowUpDown } from "lucide-react";
+import { toast } from "sonner";
 import PeopleTable from "../components/people/PeopleTable";
 import PersonDetailPanel from "../components/people/PersonDetailPanel";
 import CrmStatsBar from "../components/people/CrmStatsBar";
@@ -26,7 +27,7 @@ export default function PeopleCRM() {
   const loadData = async () => {
     setRefreshing(true);
     const [usersRes, engRes] = await Promise.allSettled([
-      base44.entities.User.list(),
+      base44.entities.User.list("-created_date", 1000),
       base44.functions.invoke("computeEngagement", {}),
     ]);
     if (usersRes.status === "fulfilled") setMembers(usersRes.value);
@@ -47,10 +48,10 @@ export default function PeopleCRM() {
     try {
       const res = await base44.functions.invoke("syncBreezePeople", {});
       setLastSync(new Date().toISOString());
-      alert(`Sincronización completada: ${res.data?.updated || 0} actualizados, ${res.data?.total_breeze || 0} personas en Breeze`);
+      toast.success(`Sincronización completada: ${res.data?.updated || 0} actualizados, ${res.data?.total_breeze || 0} personas en Breeze`);
       loadData();
     } catch (e) {
-      alert("Error en la sincronización: " + e.message);
+      toast.error("Error en la sincronización: " + e.message);
     }
     setSyncing(false);
   };
@@ -59,9 +60,9 @@ export default function PeopleCRM() {
     setSyncing(true);
     try {
       const res = await base44.functions.invoke("syncBreezeEvents", {});
-      alert(`Eventos sincronizados: ${res.data?.created || 0} creados, ${res.data?.updated || 0} actualizados`);
+      toast.success(`Eventos sincronizados: ${res.data?.created || 0} creados, ${res.data?.updated || 0} actualizados`);
     } catch (e) {
-      alert("Error sincronizando eventos: " + e.message);
+      toast.error("Error sincronizando eventos: " + e.message);
     }
     setSyncing(false);
   };

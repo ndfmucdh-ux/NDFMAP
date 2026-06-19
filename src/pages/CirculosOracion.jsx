@@ -28,7 +28,9 @@ export default function CirculosOracion() {
     try {
       const data = await base44.entities.CirculoOracion.list("-created_date", 50);
       setCirculos(data);
-    } catch(e) {}
+    } catch(e) {
+      toast.error("No se pudieron cargar los círculos.");
+    }
     setLoading(false);
   };
 
@@ -39,7 +41,9 @@ export default function CirculosOracion() {
     try {
       const messages = await base44.entities.MensajeChat.filter({ canal: `circulo_${circulo.id}` }, "-created_date", 50);
       setChat(messages.reverse());
-    } catch(e) {}
+    } catch(e) {
+      toast.error("No se pudo cargar el chat del círculo.");
+    }
   };
 
   const handleCreate = async () => {
@@ -81,7 +85,9 @@ export default function CirculosOracion() {
       });
       setChat([...chat, newMsg]);
       setMsg("");
-    } catch(e) {}
+    } catch(e) {
+      toast.error("No se pudo enviar el mensaje.");
+    }
   };
 
   if (!user) {

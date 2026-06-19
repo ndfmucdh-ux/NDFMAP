@@ -115,13 +115,21 @@ export default function PerfilPage() {
       setShowAddKid(false);
       setKidForm({ name: "", allergies: "", avatar_url: "" });
       toast.success("Miembro añadido exitosamente.");
-    } catch(e) {}
+    } catch(e) {
+      toast.error("No se pudo añadir el miembro.");
+    }
     setSavingKid(false);
   };
 
   const handleRemoveKid = async (id) => {
     if(!confirm("¿Eliminar este miembro?")) return;
-    try { await base44.entities.MiembroFamilia.delete(id); setFamily(family.filter(f => f.id !== id)); } catch(e) {}
+    try {
+      await base44.entities.MiembroFamilia.delete(id);
+      setFamily(family.filter(f => f.id !== id));
+      toast.success("Miembro eliminado.");
+    } catch(e) {
+      toast.error("No se pudo eliminar el miembro.");
+    }
   };
 
   const handleAvatarUpload = async (e) => {
@@ -132,15 +140,22 @@ export default function PerfilPage() {
       const { file_url } = await base44.integrations.Core.UploadFile({ file });
       await base44.auth.updateMe({ avatar_url: file_url });
       await checkAppState();
-    } catch (err) {}
+    } catch (err) {
+      toast.error("No se pudo subir la foto.");
+    }
     setUploading(false);
   };
 
   const handleNameSave = async () => {
     if (!newName.trim()) return;
-    await base44.auth.updateMe({ profile_name: newName });
-    await checkAppState();
-    setEditingName(false);
+    try {
+      await base44.auth.updateMe({ profile_name: newName });
+      await checkAppState();
+      setEditingName(false);
+      toast.success("Nombre actualizado.");
+    } catch (error) {
+      toast.error("No se pudo actualizar el nombre.");
+    }
   };
   
   const handleGuardarTalento = async () => {
@@ -164,15 +179,24 @@ export default function PerfilPage() {
       toast.success("Información guardada. ¡Gracias por querer servir!");
       try {
         await base44.functions.invoke("notifyInterestGroupLeaders", { talentoForm: payload });
-      } catch(err) {}
-    } catch(e) {}
+      } catch(err) {
+        console.warn("No se pudo notificar a los líderes de interés.");
+      }
+    } catch(e) {
+      toast.error("No se pudo guardar tu información de servicio.");
+    }
   };
 
   const streak = user?.streak || 0;
 
   const togglePref = async (key) => {
     const val = !(user?.[key] ?? true);
-    await base44.auth.updateMe({ [key]: val });
+    try {
+      await base44.auth.updateMe({ [key]: val });
+      toast.success("Preferencia actualizada.");
+    } catch (error) {
+      toast.error("No se pudo actualizar la preferencia.");
+    }
   };
 
   return (

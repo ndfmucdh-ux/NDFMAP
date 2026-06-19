@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Calendar, Clock, MapPin, Plus, Edit, Trash2, X, Save, Users, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { toast } from "sonner";
 import MiniCalendarPicker from "../MiniCalendarPicker";
 import AiImageGenerator from "../AiImageGenerator";
 
@@ -75,42 +76,57 @@ export default function EventosMiniSection() {
   const handleSave = async () => {
     if (!form.title || !form.date) return;
     setSaving(true);
-    if (form.id) {
-      await base44.entities.Evento.update(form.id, form);
-    } else {
-      await base44.entities.Evento.create(form);
+    try {
+      if (form.id) {
+        await base44.entities.Evento.update(form.id, form);
+      } else {
+        await base44.entities.Evento.create(form);
+      }
+      setShowForm(false);
+      setForm({ title: "", date: "", time: "", description: "", location: "", image_url: "" });
+      const refreshed = await base44.entities.Evento.list("-date", 50);
+      setEvents(refreshed);
+    } catch (error) {
+      toast.error("No se pudo guardar el evento.");
     }
-    setShowForm(false);
-    setForm({ title: "", date: "", time: "", description: "", location: "", image_url: "" });
-    const refreshed = await base44.entities.Evento.list("-date", 50);
-    setEvents(refreshed);
     setSaving(false);
   };
 
   const handleDelete = async (id) => {
     if (!confirm("¿Eliminar evento?")) return;
-    await base44.entities.Evento.delete(id);
-    setEvents(events.filter(e => e.id !== id));
+    try {
+      await base44.entities.Evento.delete(id);
+      setEvents(events.filter(e => e.id !== id));
+    } catch (error) {
+      toast.error("No se pudo eliminar el evento.");
+    }
   };
 
   const handleRsvp = async (evento) => {
     if (!user) { base44.auth.redirectToLogin(window.location.href); return; }
-    const existing = registrations.find(r => r.evento === evento.title);
-    if (existing) {
-      await base44.entities.RegistroEvento.delete(existing.id);
-      setRegistrations(registrations.filter(r => r.id !== existing.id));
-    } else {
-      const reg = await base44.entities.RegistroEvento.create({
-        nombre: user.full_name || user.email,
-        email: user.email,
-        evento: evento.title,
-        personas: 1,
-      });
-      setRegistrations([...registrations, reg]);
+    const existing = registrations.find(r => r.evento_id === evento.id || r.evento === evento.title);
+    try {
+      if (existing) {
+        await base44.entities.RegistroEvento.delete(existing.id);
+        setRegistrations(registrations.filter(r => r.id !== existing.id));
+      } else {
+        const reg = await base44.entities.RegistroEvento.create({
+          nombre: user.full_name || user.email,
+          email: user.email,
+          evento: evento.title,
+          evento_id: evento.id,
+          evento_date: evento.date || "",
+          personas: 1,
+          status: "registrado",
+        });
+        setRegistrations([...registrations, reg]);
+      }
+    } catch (error) {
+      toast.error("No se pudo actualizar tu RSVP.");
     }
   };
 
-  const isRsvpd = (evento) => registrations.some(r => r.evento === evento.title);
+  const isRsvpd = (evento) => registrations.some(r => r.evento_id === evento.id || r.evento === evento.title);
 
   return (
     <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-[2rem] overflow-hidden">

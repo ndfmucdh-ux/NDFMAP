@@ -9,6 +9,7 @@ import { Compass, Users, Calendar, MapPin, MessageSquare, ArrowRight, CheckCircl
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import { toast } from "sonner";
 
 export default function PrimerosPasosHub() {
   const { user } = useAuth();
@@ -31,15 +32,17 @@ export default function PrimerosPasosHub() {
 
   const handleConnect = async (mentor) => {
     if (!user) {
-      alert("Inicia sesión para conectarte con un mentor.");
+      toast.error("Inicia sesión para conectarte con un mentor.");
       base44.auth.redirectToLogin(window.location.href);
       return;
     }
     try {
       // Simulate sending notification to both
-      alert(`Hemos notificado a ${mentor.full_name} sobre tu interés. ¡Se pondrá en contacto pronto!`);
+      toast.success(`Hemos notificado a ${mentor.full_name} sobre tu interés. ¡Se pondrá en contacto pronto!`);
       setSent(true);
-    } catch(e) {}
+    } catch(e) {
+      toast.error("No se pudo conectar con el mentor.");
+    }
   };
 
   return (
@@ -159,7 +162,7 @@ export default function PrimerosPasosHub() {
 
               <button 
                 onClick={async () => {
-                  if(!classForm.name || !classForm.email) return alert("Rellena los campos obligatorios");
+                  if(!classForm.name || !classForm.email) return toast.error("Rellena los campos obligatorios");
                   setInscribiendo(true);
                   try {
                     await base44.entities.InscripcionClase.create({
@@ -168,10 +171,12 @@ export default function PrimerosPasosHub() {
                       phone: classForm.phone,
                       date: classForm.date
                     });
-                    alert("¡Inscripción confirmada! Te esperamos en la clase.");
+                    toast.success("¡Inscripción confirmada! Te esperamos en la clase.");
                     setShowClassForm(false);
                     setClassForm({ name: "", email: "", phone: "", date: "" });
-                  } catch(e) {}
+                  } catch(e) {
+                    toast.error("No se pudo completar la inscripción.");
+                  }
                   setInscribiendo(false);
                 }} 
                 disabled={inscribiendo || !classForm.name || !classForm.email} 

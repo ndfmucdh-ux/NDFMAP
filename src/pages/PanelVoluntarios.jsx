@@ -39,16 +39,14 @@ export default function PanelVoluntarios() {
   const loadData = async () => {
     if (!user) { setLoading(false); return; }
     try {
-      const [allTurnos, directory] = await Promise.all([
+      const [allTurnos] = await Promise.all([
         base44.entities.TurnoVoluntario.list("-date", 100),
-        base44.entities.User.list() // Auto sync with users who have a role or just creating a separate entity? 
-        // Actually, let's use the users list, but we need specific team assignments. 
-        // Let's create a custom 'EquipoVoluntario' entity or just filter users. 
-        // For now, I'll assume we filter users by custom attributes if we had them. Let's use a specific entity to be robust.
       ]);
       setTurnos(allTurnos.filter(t => t.voluntario_email === user.email));
       setDisponibles(allTurnos.filter(t => t.status === "disponible" && t.voluntario_email !== user.email));
-    } catch(e) {}
+    } catch(e) {
+      toast.error("No se pudieron cargar los turnos.");
+    }
     setLoading(false);
   };
 
@@ -58,9 +56,11 @@ export default function PanelVoluntarios() {
     // Auto sync directory data for selected team
     const loadDirectory = async () => {
       try {
-         const members = await base44.entities.EquipoMiembro.filter({ team: selectedTeam });
+         const members = await base44.entities.EquipoMiembro.filter({ team: selectedTeam }, "full_name", 100);
          setTeamMembers(members);
-      } catch(e) {}
+         } catch(e) {
+         toast.error("No se pudo cargar el directorio del equipo.");
+         }
     };
     if (activeTab === 'directorio') loadDirectory();
   }, [activeTab, selectedTeam]);

@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { Calendar, Play, BookOpen, Heart, Download, MessageCircle, Users, Edit3, ClipboardCheck, Gift, Edit, Trash2, Plus, X, Link as LinkIcon, Star } from "lucide-react";
+import { toast } from "sonner";
 
 // Map allowed icons explicitly
 const ICON_MAP = {
@@ -20,7 +21,7 @@ export default function QuickAccessSection() {
 
   const loadData = async () => {
     try {
-      const data = await base44.entities.AccesoRapido.list();
+      const data = await base44.entities.AccesoRapido.list("order", 50);
       if (data.length > 0) setItems(data);
       else {
         setItems([
@@ -35,7 +36,9 @@ export default function QuickAccessSection() {
           { icon: "Heart", label: "Oración", href: "/oracion" },
         ]);
       }
-    } catch(e) {}
+    } catch(e) {
+      toast.error("No se pudieron cargar los accesos rápidos.");
+    }
   };
 
   useEffect(() => { loadData(); }, []);
@@ -48,14 +51,21 @@ export default function QuickAccessSection() {
       setShowForm(false);
       setFormData({ id: undefined, label: "", href: "", icon: "Star" });
       loadData();
-    } catch(e) {}
+    } catch(e) {
+      toast.error("No se pudo guardar el acceso rápido.");
+    }
   };
 
   const handleDelete = async (e, id) => {
     e.stopPropagation();
     if (!confirm("¿Eliminar este acceso rápido?")) return;
-    await base44.entities.AccesoRapido.delete(id);
-    loadData();
+    try {
+      await base44.entities.AccesoRapido.delete(id);
+      loadData();
+      toast.success("Acceso eliminado.");
+    } catch (error) {
+      toast.error("No se pudo eliminar el acceso.");
+    }
   };
 
   return (

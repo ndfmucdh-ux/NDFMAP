@@ -4,6 +4,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { BookOpen, Bookmark, QrCode, Share, CheckCircle, MessageSquare, Heart, Send, User, FileDown } from "lucide-react";
 import DevocionalPrivateNotes from "./DevocionalPrivateNotes";
 import NaturalVoicePlayer from "./NaturalVoicePlayer";
+import { toast } from "sonner";
 
 /* 
   Devotional content is stored as HTML (from ReactQuill). 
@@ -81,7 +82,7 @@ export default function DevocionalExpandedContent({ d, setQrData }) {
           </button>
           <button onClick={() => {
             if (navigator.share) navigator.share({ title: d.title, url: `${window.location.origin}/devocionales?id=${d.id}` }).catch(() => {});
-            else { navigator.clipboard.writeText(`${window.location.origin}/devocionales?id=${d.id}`); alert("Enlace copiado"); }
+            else { navigator.clipboard.writeText(`${window.location.origin}/devocionales?id=${d.id}`); toast.success("Enlace copiado"); }
           }} className="p-2 bg-white/5 text-white/50 hover:text-ndfm-gold border border-white/10 rounded-full transition-colors">
             <Share size={16} />
           </button>
@@ -131,7 +132,7 @@ export default function DevocionalExpandedContent({ d, setQrData }) {
         <button onClick={async () => {
           setCompleted(true);
           if (user) { const me = await base44.auth.me(); if (me) await base44.auth.updateMe({ points: (me.points||0)+10, streak: (me.streak||0)+1 }); }
-          alert("¡Devocional completado! +10 Puntos de Fe");
+          toast.success("¡Devocional completado! +10 Puntos de Fe");
         }} className={`flex items-center justify-center gap-2 font-sans font-bold text-[12px] px-6 py-3 rounded-full transition-all ${completed ? 'bg-green-500 text-white' : 'bg-white/5 text-white/60 border border-white/10 hover:border-ndfm-gold/30'}`}>
           <CheckCircle size={14} /> {completed ? 'Completado' : 'Marcar Completado'}
         </button>
@@ -142,7 +143,7 @@ export default function DevocionalExpandedContent({ d, setQrData }) {
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a'); a.href = url; a.download = `devocional-${d.id}.pdf`; a.click();
             URL.revokeObjectURL(url);
-          } catch(e) { alert('Error generando PDF'); }
+          } catch(e) { toast.error('Error generando PDF'); }
         }} className="flex items-center justify-center gap-2 bg-white/5 text-white/60 font-sans font-bold text-[12px] px-6 py-3 rounded-full border border-white/10 hover:border-ndfm-gold/30 transition-all">
           <FileDown size={14} /> Descargar PDF
         </button>

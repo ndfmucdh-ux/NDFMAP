@@ -41,7 +41,9 @@ export default function BibliotecaMultimedia() {
         const prog = await base44.entities.BibliotecaProgreso.filter({ user_email: user.email }, "-created_date", 100);
         setProgress(prog);
       }
-    } catch(e) {}
+    } catch(e) {
+      toast.error("No se pudo cargar la biblioteca.");
+    }
     setLoading(false);
   };
 
@@ -58,7 +60,9 @@ export default function BibliotecaMultimedia() {
       setShowAdmin(false);
       setForm({ id: undefined, title: "", type: "predicacion", category: "General", ministry: "General", video_url: "", thumbnail: "", description: "" });
       loadData();
-    } catch(e) {}
+    } catch(e) {
+      toast.error("No se pudo guardar el contenido.");
+    }
   };
 
   const handleEdit = (m) => {
@@ -77,8 +81,13 @@ export default function BibliotecaMultimedia() {
 
   const handleDelete = async (id) => {
     if(!confirm("¿Eliminar este contenido?")) return;
-    await base44.entities.BibliotecaMedia.delete(id);
-    loadData();
+    try {
+      await base44.entities.BibliotecaMedia.delete(id);
+      loadData();
+      toast.success("Contenido eliminado.");
+    } catch (error) {
+      toast.error("No se pudo eliminar el contenido.");
+    }
   };
 
   const handleToggleFavorite = async (e, m) => {
@@ -86,13 +95,21 @@ export default function BibliotecaMultimedia() {
     if (!user) { toast.error("Inicia sesión para guardar favoritos"); return; }
     const existing = progress.find(p => p.media_id === m.id);
     if (existing) {
-      const up = await base44.entities.BibliotecaProgreso.update(existing.id, { is_favorite: !existing.is_favorite });
-      setProgress(prev => prev.map(p => p.id === existing.id ? up : p));
+      try {
+        const up = await base44.entities.BibliotecaProgreso.update(existing.id, { is_favorite: !existing.is_favorite });
+        setProgress(prev => prev.map(p => p.id === existing.id ? up : p));
+      } catch (error) {
+        toast.error("No se pudo actualizar el favorito.");
+      }
     } else {
-      const nw = await base44.entities.BibliotecaProgreso.create({
-        user_email: user.email, media_id: m.id, progress_seconds: 0, is_favorite: true
-      });
-      setProgress([...progress, nw]);
+      try {
+        const nw = await base44.entities.BibliotecaProgreso.create({
+          user_email: user.email, media_id: m.id, progress_seconds: 0, is_favorite: true
+        });
+        setProgress([...progress, nw]);
+      } catch (error) {
+        toast.error("No se pudo guardar el favorito.");
+      }
     }
   };
 
@@ -309,7 +326,7 @@ export default function BibliotecaMultimedia() {
                   try {
                     const { file_url } = await base44.integrations.Core.UploadFile({ file });
                     setForm({...form, video_url: file_url});
-                  } catch (err) { alert("Error subiendo archivo"); }
+                  } catch (err) { toast.error("Error subiendo archivo"); }
                 }} className="w-full text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold cursor-pointer" />
               </div>
               <input value={form.video_url} onChange={e => setForm({...form, video_url: e.target.value})} placeholder="O ingresa la URL directamente *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />

@@ -12,7 +12,7 @@ export default function GrowthRanking({ compact = false }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    base44.entities.User.list().then(all => {
+    base44.entities.User.list("-created_date", 500).then(all => {
       const sorted = all
         .filter(u => (u.points || 0) > 0)
         .sort((a, b) => (b.points || 0) - (a.points || 0))

@@ -24,7 +24,7 @@ export default function BiblicalAchievements({ userEmail }) {
   useEffect(() => {
     if (!userEmail) return;
     base44.entities.UserBadge.filter({ user_email: userEmail }).then(ub => {
-      base44.entities.Badge.list().then(all => {
+      base44.entities.Badge.list("-created_date", 200).then(all => {
         const earned = all.filter(b => ub.some(u => u.badge_id === b.id));
         const locked = all.filter(b => !ub.some(u => u.badge_id === b.id));
         setBadges(earned);

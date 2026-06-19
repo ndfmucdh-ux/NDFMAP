@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { RefreshCw, TrendingUp, Users, FileText, ClipboardList, Heart, MessageSquare, Calendar } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line, CartesianGrid, AreaChart, Area } from "recharts";
+import { toast } from "sonner";
 
 const COLORS = ["#D1AB5C", "#6C9EFF", "#FF6B6B", "#4ECDC4", "#A78BFA", "#F97316", "#22D3EE", "#EC4899"];
 const tooltipStyle = { background: "#211F1A", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "12px", color: "#fff", fontSize: 12 };
@@ -14,13 +15,14 @@ export default function AdminReportsVisual() {
 
   const loadAll = async () => {
     setLoading(true);
+    try {
     const [forms, formResps, encuestas, encResp, testimonios, users, asistencia, eventos] = await Promise.all([
       base44.entities.Formulario.list("-created_date", 200),
       base44.entities.FormularioRespuesta.list("-created_date", 500),
       base44.entities.Encuesta.list("-created_date", 100),
       base44.entities.RespuestaEncuesta.list("-created_date", 500),
       base44.entities.Testimonio.list("-created_date", 300),
-      base44.entities.User.list(),
+      base44.entities.User.list("-created_date", 1000),
       base44.entities.Asistencia.list("-created_date", 500),
       base44.entities.Evento.list("-created_date", 100),
     ]);
@@ -69,6 +71,10 @@ export default function AdminReportsVisual() {
       formsByCatData, days30, statusData, encPart, userGrowth,
       testimoniosPie: [{ name: "Aprobados", value: aprobados }, { name: "Pendientes", value: pendientes }]
     });
+    } catch (error) {
+      toast.error("No se pudieron cargar los reportes visuales.");
+      setData(null);
+    }
     setLoading(false);
   };
 

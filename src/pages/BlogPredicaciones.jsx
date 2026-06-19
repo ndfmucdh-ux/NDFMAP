@@ -47,7 +47,7 @@ export default function BlogPredicaciones() {
     try {
       const [sermonsData, preachersData] = await Promise.all([
         base44.entities.Sermon.list("-created_date", 100),
-        base44.entities.Predicador.list()
+        base44.entities.Predicador.list("-created_date", 100)
       ]);
       setSermons(sermonsData);
       setPreachers(preachersData);
@@ -64,7 +64,9 @@ export default function BlogPredicaciones() {
         const s = sermonsData.find(x => x.id === sermonId);
         if (s && s.video_url) window.location.href = s.video_url;
       }
-    } catch(e) {}
+    } catch(e) {
+      toast.error("No se pudieron cargar los mensajes.");
+    }
   };
 
   useEffect(() => {
@@ -86,7 +88,10 @@ export default function BlogPredicaciones() {
       setShowForm(false);
       setFormData({ id: undefined, title: "", speaker: "", series: "", date: "", duration: "", category: "Identidad", thumbnail: "", video_url: "", audio_url: "", apple_podcast_url: "", spotify_url: "", featured: false });
       loadData();
-    } catch(e) {}
+      toast.success(formData.id ? "Mensaje actualizado." : "Mensaje publicado.");
+    } catch(e) {
+      toast.error("No se pudo guardar el mensaje.");
+    }
     setSaving(false);
   };
 
@@ -111,8 +116,13 @@ export default function BlogPredicaciones() {
 
   const handleDelete = async (id) => {
     if(!confirm("¿Eliminar este mensaje?")) return;
-    await base44.entities.Sermon.delete(id);
-    loadData();
+    try {
+      await base44.entities.Sermon.delete(id);
+      loadData();
+      toast.success("Mensaje eliminado.");
+    } catch (error) {
+      toast.error("No se pudo eliminar el mensaje.");
+    }
   };
 
   const featured = sermons.find(s => s.featured);

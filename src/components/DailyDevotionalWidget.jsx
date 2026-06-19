@@ -3,6 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { CheckCircle2, Star, BookOpen, ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 
 export default function DailyDevotionalWidget() {
   const { user } = useAuth();
@@ -28,7 +29,7 @@ export default function DailyDevotionalWidget() {
 
   const handleComplete = async () => {
     if (!user) {
-      alert("Inicia sesión para ganar puntos por tu lectura diaria.");
+      toast.error("Inicia sesión para ganar puntos por tu lectura diaria.");
       return;
     }
     try {
@@ -36,9 +37,9 @@ export default function DailyDevotionalWidget() {
       setCompleted(true);
       const today = new Date().toISOString().split('T')[0];
       localStorage.setItem(`dev_completed_${user.id}_${devocional.id}`, today);
-      alert("¡Devocional completado! Has ganado 10 Puntos de Fe y aumentado tu racha.");
+      toast.success("¡Devocional completado! Has ganado 10 Puntos de Fe y aumentado tu racha.");
     } catch(e) {
-      alert("Error al guardar el progreso.");
+      toast.error("Error al guardar el progreso.");
     }
   };
 

@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import { Users, Calendar, MapPin, Search, Edit, Trash2, Plus, X, Heart, MessageSquare, Clock, ArrowRight, Link as LinkIcon, Camera } from "lucide-react";
 import AiImageGenerator from "../components/AiImageGenerator";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import { toast } from "sonner";
 
 export default function MinisterioMentores() {
   const { user } = useAuth();
@@ -36,7 +37,9 @@ export default function MinisterioMentores() {
       ]);
       setMentores(data);
       setSlots(calRes?.data?.availableSlots || []);
-    } catch(e) {}
+    } catch(e) {
+      toast.error("No se pudieron cargar los mentores.");
+    }
     setLoading(false);
   };
 
@@ -57,7 +60,9 @@ export default function MinisterioMentores() {
       setShowForm(false);
       setFormData({ full_name: "", email: "", bio: "", specialties: "", availability: "", contact_link: "", avatar_url: "" });
       loadData();
-    } catch(e) {}
+    } catch(e) {
+      toast.error("No se pudo guardar el mentor.");
+    }
     setSaving(false);
   };
 
@@ -77,13 +82,18 @@ export default function MinisterioMentores() {
 
   const handleDelete = async (id) => {
     if (!confirm("¿Eliminar este perfil de mentor?")) return;
-    await base44.entities.MentorPerfil.delete(id);
-    loadData();
+    try {
+      await base44.entities.MentorPerfil.delete(id);
+      loadData();
+      toast.success("Mentor eliminado.");
+    } catch (error) {
+      toast.error("No se pudo eliminar el mentor.");
+    }
   };
 
   const handleAgendar = async () => {
-    if (!user) return alert("Inicia sesión para agendar una cita.");
-    if (!citaForm.date || !citaForm.time) return alert("Selecciona fecha y hora.");
+    if (!user) return toast.error("Inicia sesión para agendar una cita.");
+    if (!citaForm.date || !citaForm.time) return toast.error("Selecciona fecha y hora.");
     
     setAgendando(true);
     try {
@@ -108,11 +118,11 @@ export default function MinisterioMentores() {
         });
       } catch(e) {}
 
-      alert("Cita solicitada con éxito. El mentor se pondrá en contacto contigo.");
+      toast.success("Cita solicitada con éxito. El mentor se pondrá en contacto contigo.");
       setShowCitaModal(false);
       setCitaForm({ date: "", time: "", notes: "" });
     } catch(e) {
-      alert("Error al agendar la cita.");
+      toast.error("Error al agendar la cita.");
     }
     setAgendando(false);
   };
@@ -297,7 +307,7 @@ export default function MinisterioMentores() {
                   try {
                     const { file_url } = await base44.integrations.Core.UploadFile({ file });
                     setFormData({...formData, avatar_url: file_url});
-                  } catch(err) {}
+                  } catch(err) { toast.error("Error subiendo imagen"); }
                   setSaving(false);
                 }} className="w-full text-[12px] text-white/70 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-[11px] file:font-sans file:font-bold file:bg-white/10 file:text-white hover:file:bg-white/20 cursor-pointer bg-black/40 border border-white/10 rounded-xl" />
                 {formData.avatar_url && <img src={formData.avatar_url} alt="Previa" className="mt-3 w-16 h-16 rounded-full object-cover border border-white/10" />}

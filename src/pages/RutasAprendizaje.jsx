@@ -42,7 +42,9 @@ export default function RutasAprendizaje() {
         const dataProg = await base44.entities.RutaProgreso.filter({ user_email: user.email }, "-created_date", 50);
         setProgresos(dataProg);
       }
-    } catch(e) {}
+    } catch(e) {
+      toast.error("No se pudieron cargar las rutas.");
+    }
     setLoading(false);
   };
 
@@ -90,7 +92,9 @@ export default function RutasAprendizaje() {
       });
       setProgresos([...progresos, newProg]);
       setActiveRuta(ruta);
-    } catch(e) {}
+    } catch(e) {
+      toast.error("No se pudo comenzar esta ruta.");
+    }
   };
 
   const handleCompleteStep = async (stepIndex, points) => {
@@ -107,7 +111,9 @@ export default function RutasAprendizaje() {
       
       await base44.auth.updateMe({ points: (user.points || 0) + points });
       toast.success(`¡Paso completado! +${points} Puntos de Fe`);
-    } catch(e) {}
+    } catch(e) {
+      toast.error("No se pudo completar el paso.");
+    }
   };
 
   const getIconForType = (type) => {
@@ -223,7 +229,7 @@ export default function RutasAprendizaje() {
                                 try {
                                   generateCertificate(user.full_name, ruta.title);
                                 } catch(err) {
-                                  alert("Error descargando certificado");
+                                  toast.error("Error descargando certificado");
                                 }
                               } else {
                                 setActiveRuta(ruta);
@@ -365,7 +371,7 @@ export default function RutasAprendizaje() {
                     try {
                       const { file_url } = await base44.integrations.Core.UploadFile({ file });
                       setFormRuta({...formRuta, image_url: file_url});
-                    } catch(err) { alert("Error subiendo imagen"); }
+                    } catch(err) { toast.error("Error subiendo imagen"); }
                   }} />
                 </label>
                 <AiImageGenerator onImageGenerated={(url) => setFormRuta({...formRuta, image_url: url})} contextHint="learning path cover image, educational and spiritual" />
