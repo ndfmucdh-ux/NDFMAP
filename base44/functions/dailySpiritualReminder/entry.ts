@@ -8,7 +8,8 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
     }
 
-    const origin = req.headers.get('Origin') || 'https://naciondefemichigan.base44.app';
+    const rawOrigin = Deno.env.get('PUBLIC_APP_URL') || req.headers.get('Origin') || 'https://base44.app';
+    const origin = rawOrigin.replace(/\/+$/, '');
 
     // 1. Get today's date info
     const today = new Date();
