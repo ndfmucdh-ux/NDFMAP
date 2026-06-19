@@ -45,6 +45,7 @@ export default function CasaAttendance({ casa }) {
 
       const newRecords = members.map(m => ({
         casa_id: casa.id,
+        casa_leader_email: casa.leader_email || "",
         clase_id: selectedClass.id,
         clase_title: selectedClass.title,
         date: selectedClass.date,

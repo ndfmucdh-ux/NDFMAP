@@ -3,23 +3,52 @@
   "type": "object",
   "properties": {
     "nombre": {
-      "type": "string"
+      "type": "string",
+      "title": "Nombre"
     },
     "email": {
-      "type": "string"
+      "type": "string",
+      "title": "Email"
     },
     "telefono": {
-      "type": "string"
+      "type": "string",
+      "title": "Tel\u00e9fono"
     },
     "evento": {
-      "type": "string"
+      "type": "string",
+      "title": "Nombre del Evento"
+    },
+    "evento_id": {
+      "type": "string",
+      "title": "ID del Evento"
+    },
+    "evento_date": {
+      "type": "string",
+      "title": "Fecha del Evento"
     },
     "personas": {
       "type": "number",
-      "default": 1
+      "default": 1,
+      "title": "Personas"
     },
     "notas": {
-      "type": "string"
+      "type": "string",
+      "title": "Notas"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "registrado",
+        "confirmado",
+        "checked_in",
+        "cancelado"
+      ],
+      "default": "registrado",
+      "title": "Estado"
+    },
+    "checked_in_at": {
+      "type": "string",
+      "title": "Fecha/Hora de Check-in"
     }
   },
   "required": [

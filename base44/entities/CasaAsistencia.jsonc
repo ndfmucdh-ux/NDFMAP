@@ -6,6 +6,10 @@
       "type": "string",
       "title": "ID de la Casa"
     },
+    "casa_leader_email": {
+      "type": "string",
+      "title": "Email del L\u00edder de la Casa"
+    },
     "clase_id": {
       "type": "string",
       "title": "ID de la Clase"

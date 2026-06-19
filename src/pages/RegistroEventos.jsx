@@ -7,7 +7,7 @@ import { base44 } from "@/api/base44Client";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function RegistroEventos() {
-  const [form, setForm] = useState({ nombre: "", email: "", telefono: "", evento: new URLSearchParams(window.location.search).get('evento') || "", personas: 1, notas: "" });
+  const [form, setForm] = useState({ nombre: "", email: "", telefono: "", evento: new URLSearchParams(window.location.search).get('evento') || "", evento_id: "", evento_date: "", personas: 1, notas: "", status: "registrado" });
   const [sent, setSent] = useState(false);
   const [eventos, setEventos] = useState([]);
   const [registros, setRegistros] = useState([]);
@@ -24,8 +24,18 @@ export default function RegistroEventos() {
     }).catch(() => setLoading(false));
   }, []);
 
-  const selectedEvent = eventos.find(e => e.title === form.evento);
-  const eventRegistrations = registros.filter(r => r.evento === form.evento);
+  const selectedEvent = eventos.find(e => (form.evento_id && e.id === form.evento_id) || e.title === form.evento);
+  const eventRegistrations = registros.filter(r => selectedEvent ? (r.evento_id === selectedEvent.id || r.evento === selectedEvent.title) : r.evento === form.evento);
+
+  const handleEventChange = (eventId) => {
+    const event = eventos.find(e => e.id === eventId);
+    setForm({
+      ...form,
+      evento_id: event?.id || "",
+      evento: event?.title || "",
+      evento_date: event?.date || "",
+    });
+  };
   const totalReserved = eventRegistrations.reduce((acc, curr) => acc + (Number(curr.personas) || 1), 0);
   const capacity = selectedEvent?.capacity || 100;
   const remaining = capacity - totalReserved;
@@ -33,7 +43,13 @@ export default function RegistroEventos() {
 
   const handleSubmit = async () => {
     if (!form.nombre || !form.email || !form.evento || isFull) return;
-    await base44.entities.RegistroEvento.create(form);
+    await base44.entities.RegistroEvento.create({
+      ...form,
+      evento_id: selectedEvent?.id || form.evento_id,
+      evento: selectedEvent?.title || form.evento,
+      evento_date: selectedEvent?.date || form.evento_date,
+      status: form.status || "registrado",
+    });
     setSent(true);
   };
 
@@ -78,9 +94,9 @@ export default function RegistroEventos() {
                 
                 <div>
                   <label className="block font-sans text-[11px] text-ndfm-gold uppercase font-bold tracking-wider mb-2">Selecciona el Evento</label>
-                  <select value={form.evento} onChange={e => setForm({...form, evento: e.target.value})} className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all cursor-pointer">
+                  <select value={selectedEvent?.id || ""} onChange={e => handleEventChange(e.target.value)} className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all cursor-pointer">
                     <option value="" className="bg-ndfm-dark text-white/50">-- Elige un evento --</option>
-                    {eventos.map(e => <option key={e.id} value={e.title} className="bg-ndfm-dark">{e.title} ({e.date})</option>)}
+                    {eventos.map(e => <option key={e.id} value={e.id} className="bg-ndfm-dark">{e.title} ({e.date})</option>)}
                   </select>
                 </div>
 
