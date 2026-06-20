@@ -38,7 +38,7 @@ export default function SinglePreacherPage({
   const pageId = `preacher-${name.replace(/\s+/g, '-').toLowerCase()}`;
 
   useEffect(() => {
-    base44.entities.PageSetting.filter({ page_id: pageId }).then(res => {
+    base44.entities.PageSetting.filter({ page_id: pageId }, "-created_date", 1).then(res => {
       if (res.length > 0) setHeroData(res[0]);
     }).catch(() => {});
   }, [pageId]);

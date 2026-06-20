@@ -12,7 +12,7 @@ export default function EventMaterialPanel({ eventoId, isAdmin }) {
 
   const loadMaterials = async () => {
     setLoading(true);
-    const res = await base44.entities.EventoMaterial.filter({ evento_id: eventoId });
+    const res = await base44.entities.EventoMaterial.filter({ evento_id: eventoId }, "-created_date", 300);
     setMaterials(res);
     setLoading(false);
   };

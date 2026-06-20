@@ -33,7 +33,7 @@ export default function MensajesHub() {
 
   // Persist custom sections in PageSetting
   useEffect(() => {
-    base44.entities.PageSetting.filter({ page_id: "mensajes-hub-sections" }).then(res => {
+    base44.entities.PageSetting.filter({ page_id: "mensajes-hub-sections" }, "-created_date", 1).then(res => {
       if (res.length > 0 && res[0].subtitle) {
         try { const parsed = JSON.parse(res[0].subtitle); if (Array.isArray(parsed) && parsed.length > 0) setSections(parsed); } catch {}
       }
@@ -42,7 +42,7 @@ export default function MensajesHub() {
 
   const saveSections = async (newSections) => {
     setSections(newSections);
-    const existing = await base44.entities.PageSetting.filter({ page_id: "mensajes-hub-sections" });
+    const existing = await base44.entities.PageSetting.filter({ page_id: "mensajes-hub-sections" }, "-created_date", 1);
     const payload = { page_id: "mensajes-hub-sections", subtitle: JSON.stringify(newSections) };
     if (existing.length > 0) await base44.entities.PageSetting.update(existing[0].id, payload);
     else await base44.entities.PageSetting.create(payload);

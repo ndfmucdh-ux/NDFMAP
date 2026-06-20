@@ -42,7 +42,7 @@ export default function CasaDashboard() {
 
   useEffect(() => {
     if (!casaId) { navigate("/casas-de-vida"); return; }
-    base44.entities.CasaDeVida.filter({ id: casaId }).then(res => {
+    base44.entities.CasaDeVida.filter({ id: casaId }, "-created_date", 1).then(res => {
       if (res.length === 0) { navigate("/casas-de-vida"); return; }
       const c = res[0];
       // Security: only leader or admin can access dashboard

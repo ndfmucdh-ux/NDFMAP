@@ -32,9 +32,9 @@ export default function RetosEspirituales() {
   const [showAdminForm, setShowAdminForm] = useState(false);
 
   useEffect(() => {
-    base44.entities.RetoEspiritual.filter({ active: true }).then(setRetos).catch(() => {});
+    base44.entities.RetoEspiritual.filter({ active: true }, "-created_date", 100).then(setRetos).catch(() => {});
     if (user) {
-      base44.entities.RetoProgreso.filter({ user_email: user.email }).then(setProgresos).catch(() => {});
+      base44.entities.RetoProgreso.filter({ user_email: user.email }, "-created_date", 200).then(setProgresos).catch(() => {});
     }
     // Leaderboard from completed retos
     base44.entities.RetoProgreso.filter({ status: "completado" }, "-created_date", 100).then(data => {
@@ -81,7 +81,7 @@ export default function RetosEspirituales() {
   };
 
   const loadRetos = () => {
-    base44.entities.RetoEspiritual.filter({ active: true }).then(setRetos).catch(() => {});
+    base44.entities.RetoEspiritual.filter({ active: true }, "-created_date", 100).then(setRetos).catch(() => {});
   };
 
   const filteredRetos = activeLevel ? retos.filter(r => r.level === activeLevel) : retos;

@@ -52,7 +52,7 @@ export default function TeamEditPanel({ service, teamView, accentColor = "blue",
   const handleSync = async () => {
     setSyncing(true);
     try {
-      const fresh = await base44.entities.ServicioSemanal.filter({ id: service.id });
+      const fresh = await base44.entities.ServicioSemanal.filter({ id: service.id }, "-created_date", 1);
       if (fresh.length > 0) setForm({ ...fresh[0] });
     } catch (e) {
       console.error(e);

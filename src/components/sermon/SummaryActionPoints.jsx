@@ -11,8 +11,8 @@ export default function SummaryActionPoints({ sermon }) {
   const [challenges, setChallenges] = useState([]);
 
   useEffect(() => {
-    base44.entities.RetoEspiritual.filter({ active: true })
-      .then(res => setChallenges(res.slice(0, 2)))
+    base44.entities.RetoEspiritual.filter({ active: true }, "-created_date", 2)
+      .then(setChallenges)
       .catch(() => {});
   }, []);
 

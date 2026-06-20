@@ -27,7 +27,7 @@ export default function MentorDashboard({ user, solicitudes, onRefresh }) {
     setSelectedMentee(sol);
     const [sess, tks] = await Promise.all([
       base44.entities.MentoriaSesion.filter({ solicitud_id: sol.id }, "-date", 50),
-      base44.entities.MentoriaTarea.filter({ solicitud_id: sol.id })
+      base44.entities.MentoriaTarea.filter({ solicitud_id: sol.id }, "-created_date", 100)
     ]);
     setSessions(sess);
     setTasks(tks);

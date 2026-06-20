@@ -18,8 +18,8 @@ export default function SquadPanel() {
   useEffect(() => {
     if (!user) return;
     Promise.all([
-      base44.entities.UserFollow.filter({ follower_email: user.email }),
-      base44.entities.UserFollow.filter({ following_email: user.email }),
+      base44.entities.UserFollow.filter({ follower_email: user.email }, "-created_date", 1000),
+      base44.entities.UserFollow.filter({ following_email: user.email }, "-created_date", 1000),
       base44.entities.User.list("-created_date", 50),
     ]).then(([fing, fers, users]) => {
       setFollowing(fing);

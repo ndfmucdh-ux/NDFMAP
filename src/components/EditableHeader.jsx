@@ -32,7 +32,7 @@ export default function EditableHeader({
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    base44.entities.PageSetting.filter({ page_id: pageId }).then(res => {
+    base44.entities.PageSetting.filter({ page_id: pageId }, "-created_date", 1).then(res => {
       if (res.length > 0) {
         setDbRecord(res[0]);
         setData({

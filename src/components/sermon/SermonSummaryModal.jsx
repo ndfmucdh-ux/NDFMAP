@@ -101,7 +101,7 @@ export default function SermonSummaryModal({ sermon, isAdmin, onUpdated, onClose
 
   useEffect(() => {
     if (!user || !hasSummary) return;
-    base44.entities.DevocionalFavorito.filter({ user_email: user.email, devocional_id: `sermon-${sermon.id}` })
+    base44.entities.DevocionalFavorito.filter({ user_email: user.email, devocional_id: `sermon-${sermon.id}` }, "-created_date", 1)
       .then(res => { if (res.length > 0) setBookmarked(true); })
       .catch(() => {});
   }, [user, sermon.id, hasSummary]);
@@ -121,7 +121,7 @@ export default function SermonSummaryModal({ sermon, isAdmin, onUpdated, onClose
   const handleBookmark = async () => {
     if (!user) return;
     if (bookmarked) {
-      const existing = await base44.entities.DevocionalFavorito.filter({ user_email: user.email, devocional_id: `sermon-${sermon.id}` });
+      const existing = await base44.entities.DevocionalFavorito.filter({ user_email: user.email, devocional_id: `sermon-${sermon.id}` }, "-created_date", 1);
       if (existing.length > 0) await base44.entities.DevocionalFavorito.delete(existing[0].id);
       setBookmarked(false);
     } else {
@@ -160,7 +160,7 @@ export default function SermonSummaryModal({ sermon, isAdmin, onUpdated, onClose
     try {
       const res = await base44.functions.invoke("regenerateSingleSermon", { sermonId: sermon.id });
       if (res.data?.success) {
-        const updated = await base44.entities.Sermon.filter({ id: sermon.id });
+        const updated = await base44.entities.Sermon.filter({ id: sermon.id }, "-created_date", 1);
         if (updated.length > 0 && onUpdated) onUpdated(updated[0]);
       }
     } catch {}
@@ -172,7 +172,7 @@ export default function SermonSummaryModal({ sermon, isAdmin, onUpdated, onClose
     try {
       const res = await base44.functions.invoke("regenerateSingleSermon", { sermonId: sermon.id });
       if (res.data?.success) {
-        const updated = await base44.entities.Sermon.filter({ id: sermon.id });
+        const updated = await base44.entities.Sermon.filter({ id: sermon.id }, "-created_date", 1);
         if (updated.length > 0 && onUpdated) onUpdated(updated[0]);
       }
     } catch {}

@@ -123,7 +123,7 @@ export default function VirtualTour() {
   }, [currentStep]);
 
   useEffect(() => {
-    base44.entities.PageSetting.filter({ page_id: "virtual_tour_images" }).then(res => {
+    base44.entities.PageSetting.filter({ page_id: "virtual_tour_images" }, "-created_date", 1).then(res => {
       if (res.length > 0 && res[0].data) {
         try { setCustomImages(JSON.parse(res[0].data) || {}); } catch {}
       }
@@ -132,7 +132,7 @@ export default function VirtualTour() {
 
   const saveCustomImages = async (newImages) => {
     setCustomImages(newImages);
-    const existing = await base44.entities.PageSetting.filter({ page_id: "virtual_tour_images" });
+    const existing = await base44.entities.PageSetting.filter({ page_id: "virtual_tour_images" }, "-created_date", 1);
     const payload = { page_id: "virtual_tour_images", data: JSON.stringify(newImages) };
     if (existing.length > 0) await base44.entities.PageSetting.update(existing[0].id, payload);
     else await base44.entities.PageSetting.create(payload);

@@ -12,7 +12,7 @@ export default function SermonFavoriteButton({ sermonId, variant = "icon" }) {
     base44.auth.isAuthenticated().then(async (a) => {
       if (a) {
         const me = await base44.auth.me();
-        const favs = await base44.entities.SermonFavorite.filter({ sermon_id: sermonId, user_email: me.email });
+        const favs = await base44.entities.SermonFavorite.filter({ sermon_id: sermonId, user_email: me.email }, "-created_date", 1);
         if (favs.length > 0) { setIsFav(true); setFavId(favs[0].id); }
       }
     }).catch(() => {});

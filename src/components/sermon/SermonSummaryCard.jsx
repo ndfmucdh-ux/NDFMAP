@@ -54,7 +54,7 @@ export default function SermonSummaryCard({ sermon, isAdmin, onSummaryGenerated 
     try {
       const res = await base44.functions.invoke("regenerateSingleSermon", { sermonId: sermon.id });
       if (res.data?.success) {
-        const updated = await base44.entities.Sermon.filter({ id: sermon.id });
+        const updated = await base44.entities.Sermon.filter({ id: sermon.id }, "-created_date", 1);
         if (updated.length > 0) {
           if (onSummaryGenerated) onSummaryGenerated(updated[0].ai_summary);
         }

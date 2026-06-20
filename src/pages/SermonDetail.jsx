@@ -28,7 +28,7 @@ export default function SermonDetail() {
 
   useEffect(() => {
     if (!sermonId) { setLoading(false); return; }
-    base44.entities.Sermon.filter({ id: sermonId }).then(res => {
+    base44.entities.Sermon.filter({ id: sermonId }, "-created_date", 1).then(res => {
       if (res.length > 0) setSermon(res[0]);
       setLoading(false);
     });

@@ -39,11 +39,11 @@ export default function CheckInScanner() {
           const res = await base44.entities.User.filter({ email }, "-created_date", 1);
           if (res.length > 0) setAdultProfile(res[0]);
           
-          const family = await base44.entities.MiembroFamilia.filter({ adult_email: email });
+          const family = await base44.entities.MiembroFamilia.filter({ adult_email: email }, "-created_date", 50);
           setKids(family);
           
           // Get today's check-ins
-          const checks = await base44.entities.RegistroCheckIn.filter({ adult_email: email, date: today });
+          const checks = await base44.entities.RegistroCheckIn.filter({ adult_email: email, date: today }, "-created_date", 100);
           const st = {};
           checks.forEach(c => {
              // get the latest status for each kid
@@ -57,7 +57,7 @@ export default function CheckInScanner() {
           setStatuses(finalStatuses);
           
         } else if (kId) {
-          const res = await base44.entities.MiembroFamilia.filter({ id: kId });
+          const res = await base44.entities.MiembroFamilia.filter({ id: kId }, "-created_date", 1);
           if (res.length > 0) {
              setKids([res[0]]);
              const pRes = await base44.entities.User.filter({ email: res[0].adult_email }, "-created_date", 1);

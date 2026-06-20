@@ -12,7 +12,7 @@ export default function EventChecklistPanel({ eventoId, isAdmin, user }) {
 
   const loadChecklist = async () => {
     setLoading(true);
-    const res = await base44.entities.EventoChecklist.filter({ evento_id: eventoId });
+    const res = await base44.entities.EventoChecklist.filter({ evento_id: eventoId }, "-created_date", 300);
     setChecklist(res);
     setLoading(false);
   };

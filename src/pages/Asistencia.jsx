@@ -74,7 +74,7 @@ export default function Asistencia() {
     setScanningEvent(null);
     if (!email || !email.includes('@')) { toast.error('Código QR inválido.'); return; }
     try {
-      const users = await base44.entities.User.filter({ email });
+      const users = await base44.entities.User.filter({ email }, "-created_date", 1);
       if (users.length > 0) {
         await base44.entities.Asistencia.create({ user_name: users[0].full_name, user_email: users[0].email, event_name: currentEvent.title, date: new Date().toISOString().split('T')[0], status: "presente" });
         toast.success(`Asistencia registrada para ${users[0].full_name}`);

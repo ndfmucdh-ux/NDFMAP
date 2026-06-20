@@ -106,7 +106,7 @@ export default function ClasesDiscipulado() {
 
   useEffect(() => {
     if (user) {
-      base44.entities.ClaseProgreso.filter({ user_email: user.email })
+      base44.entities.ClaseProgreso.filter({ user_email: user.email }, "-created_date", 500)
         .then(recs => setCompletedIds(new Set(recs.map(r => r.clase_id))))
         .catch(() => {});
     }
@@ -127,7 +127,7 @@ export default function ClasesDiscipulado() {
     const key = String(claseId);
     try {
       if (completedIds.has(key)) {
-        const recs = await base44.entities.ClaseProgreso.filter({ user_email: user.email, clase_id: key });
+        const recs = await base44.entities.ClaseProgreso.filter({ user_email: user.email, clase_id: key }, "-created_date", 1);
         if (recs.length > 0) await base44.entities.ClaseProgreso.delete(recs[0].id);
         setCompletedIds(prev => { const n = new Set(prev); n.delete(key); return n; });
       } else {

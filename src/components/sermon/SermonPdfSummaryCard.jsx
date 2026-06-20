@@ -30,7 +30,7 @@ export default function SermonPdfSummaryCard({ sermon, isAdmin, onUpdated }) {
     setGenerating(true);
     const res = await base44.functions.invoke("regenerateSingleSermon", { sermonId: s.id });
     if (res.data?.success) {
-      const updated = await base44.entities.Sermon.filter({ id: s.id });
+      const updated = await base44.entities.Sermon.filter({ id: s.id }, "-created_date", 1);
       if (updated.length > 0 && onUpdated) onUpdated(updated[0]);
     }
     setGenerating(false);

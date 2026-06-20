@@ -19,7 +19,7 @@ export default function SermonQuiz({ sermon }) {
       if (a) {
         const me = await base44.auth.me();
         setUser(me);
-        const prev = await base44.entities.SermonQuizResponse.filter({ sermon_id: sermon.id, user_email: me.email });
+        const prev = await base44.entities.SermonQuizResponse.filter({ sermon_id: sermon.id, user_email: me.email }, "-created_date", 20);
         if (prev.some(r => r.passed)) setAlreadyPassed(true);
       }
     }).catch(() => {});

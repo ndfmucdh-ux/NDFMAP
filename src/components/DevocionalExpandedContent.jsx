@@ -21,7 +21,7 @@ export default function DevocionalExpandedContent({ d, setQrData }) {
 
   useEffect(() => {
     if (user) {
-      base44.entities.DevocionalFavorito.filter({ user_email: user.email }).then(setFavoritos).catch(() => {});
+      base44.entities.DevocionalFavorito.filter({ user_email: user.email }, "-created_date", 1000).then(setFavoritos).catch(() => {});
     }
   }, [user]);
 

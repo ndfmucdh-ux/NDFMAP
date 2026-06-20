@@ -51,10 +51,10 @@ export default function PlanesLectura() {
 
   useEffect(() => {
     if (user) {
-      base44.entities.PlanLecturaProgreso.filter({ user_email: user.email }).then(setMyProgress).catch(() => {});
+      base44.entities.PlanLecturaProgreso.filter({ user_email: user.email }, "-created_date", 200).then(setMyProgress).catch(() => {});
     }
     base44.entities.PlanLectura.list("-created_date", 100).then(setDbPlans).catch(() => {});
-    base44.entities.PageSetting.filter({ page_id: "planes_cat_images" }).then(res => {
+    base44.entities.PageSetting.filter({ page_id: "planes_cat_images" }, "-created_date", 1).then(res => {
       if (res.length > 0 && res[0].data) { try { setCatCustomData(JSON.parse(res[0].data)); } catch {} }
     }).catch(() => {});
   }, [user]);
@@ -489,7 +489,7 @@ Escribe todo en español.`,
           onSave={async (cat, form) => {
             const newData = { ...catCustomData, [cat]: form.image_url };
             setCatCustomData(newData);
-            const existing = await base44.entities.PageSetting.filter({ page_id: "planes_cat_images" });
+            const existing = await base44.entities.PageSetting.filter({ page_id: "planes_cat_images" }, "-created_date", 1);
             const payload = { page_id: "planes_cat_images", data: JSON.stringify(newData) };
             if (existing.length > 0) await base44.entities.PageSetting.update(existing[0].id, payload);
             else await base44.entities.PageSetting.create(payload);

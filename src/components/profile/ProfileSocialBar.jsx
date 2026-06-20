@@ -18,21 +18,21 @@ export default function ProfileSocialBar({ profileUser }) {
 
   useEffect(() => {
     if (!email) return;
-    base44.entities.UserFollow.filter({ following_email: email }).then(r => setFollowersCount(r.length)).catch(() => {});
-    base44.entities.UserFollow.filter({ follower_email: email }).then(r => setFollowingCount(r.length)).catch(() => {});
-    base44.entities.ProfileLike.filter({ profile_email: email }).then(r => {
+    base44.entities.UserFollow.filter({ following_email: email }, "-created_date", 1000).then(r => setFollowersCount(r.length)).catch(() => {});
+    base44.entities.UserFollow.filter({ follower_email: email }, "-created_date", 1000).then(r => setFollowingCount(r.length)).catch(() => {});
+    base44.entities.ProfileLike.filter({ profile_email: email }, "-created_date", 1000).then(r => {
       setLikesCount(r.length);
       if (myEmail) setLiked(r.some(l => l.liker_email === myEmail));
     }).catch(() => {});
     if (myEmail && myEmail !== email) {
-      base44.entities.UserFollow.filter({ follower_email: myEmail, following_email: email }).then(r => setFollowing(r.length > 0)).catch(() => {});
+      base44.entities.UserFollow.filter({ follower_email: myEmail, following_email: email }, "-created_date", 1).then(r => setFollowing(r.length > 0)).catch(() => {});
     }
   }, [email, myEmail]);
 
   const handleFollow = async () => {
     if (!myEmail || myEmail === email) return;
     if (following) {
-      const existing = await base44.entities.UserFollow.filter({ follower_email: myEmail, following_email: email });
+      const existing = await base44.entities.UserFollow.filter({ follower_email: myEmail, following_email: email }, "-created_date", 1);
       if (existing.length > 0) await base44.entities.UserFollow.delete(existing[0].id);
       setFollowing(false);
       setFollowersCount(c => Math.max(0, c - 1));
@@ -46,7 +46,7 @@ export default function ProfileSocialBar({ profileUser }) {
   const handleLike = async () => {
     if (!myEmail || myEmail === email) return;
     if (liked) {
-      const existing = await base44.entities.ProfileLike.filter({ liker_email: myEmail, profile_email: email });
+      const existing = await base44.entities.ProfileLike.filter({ liker_email: myEmail, profile_email: email }, "-created_date", 1);
       if (existing.length > 0) await base44.entities.ProfileLike.delete(existing[0].id);
       setLiked(false);
       setLikesCount(c => Math.max(0, c - 1));

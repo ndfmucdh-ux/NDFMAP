@@ -38,7 +38,7 @@ export default function PeopleCRM() {
 
   const loadSyncState = async () => {
     try {
-      const states = await base44.entities.SyncState.filter({ sync_type: 'breeze_people' });
+      const states = await base44.entities.SyncState.filter({ sync_type: 'breeze_people' }, "-updated_date", 1);
       if (states[0]) setLastSync(states[0].last_sync);
     } catch {}
   };

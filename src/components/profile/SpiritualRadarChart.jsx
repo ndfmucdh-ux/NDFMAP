@@ -29,12 +29,12 @@ export default function SpiritualRadarChart({ user }) {
     if (!user) return;
     const email = user.email;
     Promise.all([
-      base44.entities.RetoProgreso.filter({ user_email: email }),
-      base44.entities.DevocionalFavorito.filter({ user_email: email }),
-      base44.entities.PeticionOracion.filter({ created_by: email }),
-      base44.entities.TurnoVoluntario.filter({ voluntario_email: email, status: "completado" }),
-      base44.entities.MensajeChat.filter({ user_email: email }),
-      base44.entities.ClaseProgreso.filter({ user_email: email }),
+      base44.entities.RetoProgreso.filter({ user_email: email }, "-created_date", 500),
+      base44.entities.DevocionalFavorito.filter({ user_email: email }, "-created_date", 500),
+      base44.entities.PeticionOracion.filter({ created_by: email }, "-created_date", 500),
+      base44.entities.TurnoVoluntario.filter({ voluntario_email: email, status: "completado" }, "-created_date", 500),
+      base44.entities.MensajeChat.filter({ user_email: email }, "-created_date", 500),
+      base44.entities.ClaseProgreso.filter({ user_email: email }, "-created_date", 500),
     ]).then(([retos, devos, oraciones, turnos, msgs, clases]) => {
       const retoScore = Math.min(100, retos.filter(r => r.status === "completado").length * 20);
       const devoScore = Math.min(100, devos.length * 10);

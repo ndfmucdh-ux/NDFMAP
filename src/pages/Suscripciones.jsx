@@ -20,7 +20,7 @@ export default function Suscripciones() {
 
   useEffect(() => {
     if (user) {
-      base44.entities.SuscripcionCashApp.filter({ user_email: user.email }).then(setMySubscriptions).catch(() => {});
+      base44.entities.SuscripcionCashApp.filter({ user_email: user.email }, "-created_date", 100).then(setMySubscriptions).catch(() => {});
     }
   }, [user]);
 

@@ -10,7 +10,7 @@ export default function UserBadgesDisplay({ userEmail }) {
   useEffect(() => {
     if (!userEmail) return;
     Promise.all([
-      base44.entities.UserBadge.filter({ user_email: userEmail }),
+      base44.entities.UserBadge.filter({ user_email: userEmail }, "-created_date", 500),
       base44.entities.Badge.list("-created_date", 100)
     ]).then(([userBadges, all]) => {
       const enriched = userBadges.map(ub => {

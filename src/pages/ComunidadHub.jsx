@@ -35,7 +35,7 @@ export default function ComunidadHub() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    base44.entities.PageSetting.filter({ page_id: "comunidad-tiles" }).then(res => {
+    base44.entities.PageSetting.filter({ page_id: "comunidad-tiles" }, "-created_date", 1).then(res => {
       if (res.length > 0 && res[0].data) {
         try { setSections(JSON.parse(res[0].data)); } catch {}
       }
@@ -44,7 +44,7 @@ export default function ComunidadHub() {
 
   const saveSections = async (newSections) => {
     setSections(newSections);
-    const existing = await base44.entities.PageSetting.filter({ page_id: "comunidad-tiles" });
+    const existing = await base44.entities.PageSetting.filter({ page_id: "comunidad-tiles" }, "-created_date", 1);
     const payload = { page_id: "comunidad-tiles", data: JSON.stringify(newSections) };
     if (existing.length > 0) await base44.entities.PageSetting.update(existing[0].id, payload);
     else await base44.entities.PageSetting.create(payload);

@@ -15,7 +15,7 @@ export default function UcdhLeaderCard({ name, title, image, bio, delay = 0, onN
   // Load saved settings from DB
   useEffect(() => {
     if (!cardId) return;
-    base44.entities.PageSetting.filter({ page_id: cardId }).then(res => {
+    base44.entities.PageSetting.filter({ page_id: cardId }, "-created_date", 1).then(res => {
       if (res.length > 0) {
         if (res[0].image_url) setCardImage(res[0].image_url);
         if (res[0].image_position_y != null) setPosY(res[0].image_position_y);
@@ -37,7 +37,7 @@ export default function UcdhLeaderCard({ name, title, image, bio, delay = 0, onN
   const handleSavePosition = async () => {
     if (!cardId) return;
     setSaving(true);
-    const existing = await base44.entities.PageSetting.filter({ page_id: cardId });
+    const existing = await base44.entities.PageSetting.filter({ page_id: cardId }, "-created_date", 1);
     const payload = { page_id: cardId, image_url: cardImage, image_position_y: posY };
     if (existing.length > 0) {
       await base44.entities.PageSetting.update(existing[0].id, payload);

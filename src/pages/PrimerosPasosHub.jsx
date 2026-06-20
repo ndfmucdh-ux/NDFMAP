@@ -24,8 +24,8 @@ export default function PrimerosPasosHub() {
   useEffect(() => {
     // We fetch mentors from users with role 'leader' or 'admin' 
     // Ideally we would fetch from MentorPerfil, but we can simulate/fetch them.
-    base44.entities.User.filter({ role: "leader" }).then(res => {
-      setMentores(res.slice(0, 4)); // Get up to 4 mentors for display
+    base44.entities.User.filter({ role: "leader" }, "-created_date", 4).then(res => {
+      setMentores(res); // Get up to 4 mentors for display
       setLoading(false);
     }).catch(() => setLoading(false));
   }, []);

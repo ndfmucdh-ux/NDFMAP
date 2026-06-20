@@ -59,9 +59,9 @@ export default function GrowthProgressBars({ user }) {
     Promise.all([
       base44.entities.RutaAprendizaje.list("-created_date", 50),
       base44.entities.RutaProgreso.filter({ user_email: user.email }, "-created_date", 50),
-      base44.entities.DevocionalFavorito.filter({ user_email: user.email }),
-      base44.entities.CasaQuizResponse.filter({ user_email: user.email }),
-      base44.entities.TurnoVoluntario.filter({ volunteer_email: user.email }),
+      base44.entities.DevocionalFavorito.filter({ user_email: user.email }, "-created_date", 500),
+      base44.entities.CasaQuizResponse.filter({ user_email: user.email }, "-created_date", 500),
+      base44.entities.TurnoVoluntario.filter({ volunteer_email: user.email }, "-created_date", 500),
     ]).then(([r, p, devFavs, quizzes, turnos]) => {
       setRutas(r);
       setProgresos(p);

@@ -12,9 +12,9 @@ export default function QuickStatsBar({ user }) {
 
   useEffect(() => {
     if (!user) return;
-    base44.entities.UserBadge.filter({ user_email: user.email }).then(b => setBadges(b)).catch(() => {});
-    base44.entities.RetoProgreso.filter({ user_email: user.email, status: "completado" }).then(r => setRetosCompleted(r.length)).catch(() => {});
-    base44.entities.PeticionOracion.filter({ created_by: user.email }).then(p => setPrayerCount(p.length)).catch(() => {});
+    base44.entities.UserBadge.filter({ user_email: user.email }, "-created_date", 500).then(b => setBadges(b)).catch(() => {});
+    base44.entities.RetoProgreso.filter({ user_email: user.email, status: "completado" }, "-created_date", 500).then(r => setRetosCompleted(r.length)).catch(() => {});
+    base44.entities.PeticionOracion.filter({ created_by: user.email }, "-created_date", 500).then(p => setPrayerCount(p.length)).catch(() => {});
   }, [user]);
 
   const stats = [

@@ -45,7 +45,7 @@ export default function RedFCD() {
   const PAGE_ID = "red-fcd";
 
   useEffect(() => {
-    base44.entities.PageSetting.filter({ page_id: PAGE_ID }).then(res => {
+    base44.entities.PageSetting.filter({ page_id: PAGE_ID }, "-created_date", 1).then(res => {
       if (res.length > 0) setHeroData(res[0]);
     }).catch(() => {});
   }, []);

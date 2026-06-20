@@ -24,7 +24,7 @@ export default function NewsletterSignup({ compact = false }) {
         if (me?.email) {
           setEmail(me.email);
           setName(me.full_name || "");
-          const subs = await base44.entities.NewsletterSubscription.filter({ email: me.email });
+          const subs = await base44.entities.NewsletterSubscription.filter({ email: me.email }, "-created_date", 1);
           if (subs.length > 0) {
             setExistingSub(subs[0]);
             setSubscribed(true);

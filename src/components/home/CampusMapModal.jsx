@@ -40,7 +40,7 @@ export default function CampusMapModal({ isOpen, onClose }) {
 
   useEffect(() => {
     if (isOpen) {
-      base44.entities.Campus.filter({ status: "active" }).then(data => {
+      base44.entities.Campus.filter({ status: "active" }, "name", 100).then(data => {
         setCampuses(data);
         if (data.length > 0) setSelected(data[0].id);
       }).catch(() => {});

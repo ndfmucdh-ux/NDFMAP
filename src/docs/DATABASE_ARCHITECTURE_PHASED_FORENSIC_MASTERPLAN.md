@@ -40,7 +40,15 @@ Focus domains:
 - Devotionals and engagement
 
 ### Phase 3 — RLS hardening
-Next recommended phase.
+Status: in progress.
+
+Completed in this pass:
+- Added RLS to `CasaAsistencia`.
+- Added RLS to `CasaChatMsg`.
+- Added RLS to `CasaQuizResponse`.
+- Added RLS to `CirculoOracion`.
+- Added RLS to `ClaseComentario`.
+- Added RLS to `ClasePregunta`.
 
 Priorities:
 1. Owner-only user artifacts: favorites, progress, notes, badges.
@@ -49,7 +57,14 @@ Priorities:
 4. Admin-only operational entities: reports, sync state, email logs, moderation.
 
 ### Phase 4 — Query optimization across all pages
-Next recommended phase after RLS.
+Status: in progress.
+
+Completed in this pass:
+- Removed the remaining zero-argument `.list()` calls from scanned frontend/backend files.
+- Bounded high-density profile dashboard reads.
+- Bounded sermon summary, devotional, check-in, reading-plan, reto, and squad reads.
+- Bounded the remaining lower-density frontend `.filter({ ... })` calls discovered by static scan.
+- Final static scan result: 0 zero-argument `.list()` calls and 0 unbounded `.filter({ ... })` calls in scanned JS/JSX files.
 
 Rules:
 - Replace unbounded `.list()` with `.list(sort, limit)`.

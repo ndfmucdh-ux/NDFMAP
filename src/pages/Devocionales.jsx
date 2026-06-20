@@ -59,7 +59,7 @@ export default function Devocionales() {
 
   useEffect(() => {
     if (user) {
-      base44.entities.SuscripcionDevocional.filter({ user_email: user.email }).then(res => {
+      base44.entities.SuscripcionDevocional.filter({ user_email: user.email }, "-created_date", 1).then(res => {
         if (res && res.length > 0 && res[0].activa) setSuscrito(true);
       }).catch(() => {});
     }
@@ -73,7 +73,7 @@ export default function Devocionales() {
     }
     setSuscribing(true);
     try {
-      const existing = await base44.entities.SuscripcionDevocional.filter({ user_email: user.email });
+      const existing = await base44.entities.SuscripcionDevocional.filter({ user_email: user.email }, "-created_date", 1);
       if (existing && existing.length > 0) {
         await base44.entities.SuscripcionDevocional.update(existing[0].id, { activa: !suscrito });
         setSuscrito(!suscrito);
@@ -214,7 +214,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
 
   // Load custom category images from PageSetting
   useEffect(() => {
-    base44.entities.PageSetting.filter({ page_id: "devocional_cat_images" }).then(res => {
+    base44.entities.PageSetting.filter({ page_id: "devocional_cat_images" }, "-created_date", 1).then(res => {
       if (res.length > 0 && res[0].data) {
         try { setCatCustomImages(JSON.parse(res[0].data)); } catch {}
       }
@@ -521,7 +521,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
           onSave={async (cat, form) => {
             const newCustom = { ...catCustomImages, [cat]: form.image_url };
             setCatCustomImages(newCustom);
-            const existing = await base44.entities.PageSetting.filter({ page_id: "devocional_cat_images" });
+            const existing = await base44.entities.PageSetting.filter({ page_id: "devocional_cat_images" }, "-created_date", 1);
             const payload = { page_id: "devocional_cat_images", data: JSON.stringify(newCustom) };
             if (existing.length > 0) await base44.entities.PageSetting.update(existing[0].id, payload);
             else await base44.entities.PageSetting.create(payload);

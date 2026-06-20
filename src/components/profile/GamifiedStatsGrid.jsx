@@ -13,12 +13,12 @@ export default function GamifiedStatsGrid({ user }) {
 
   useEffect(() => {
     if (!user) return;
-    base44.entities.UserBadge.filter({ user_email: user.email }).then(b => setBadges(b.length)).catch(() => {});
-    base44.entities.RetoProgreso.filter({ user_email: user.email, status: "completado" }).then(r => setRetos(r.length)).catch(() => {});
-    base44.entities.PeticionOracion.filter({ created_by: user.email }).then(p => setPrayers(p.length)).catch(() => {});
-    base44.entities.UserFollow.filter({ following_email: user.email }).then(r => setFollowers(r.length)).catch(() => {});
-    base44.entities.ProfileLike.filter({ profile_email: user.email }).then(r => setLikes(r.length)).catch(() => {});
-    base44.entities.DevocionalFavorito.filter({ user_email: user.email }).then(d => setDevos(d.length)).catch(() => {});
+    base44.entities.UserBadge.filter({ user_email: user.email }, "-created_date", 500).then(b => setBadges(b.length)).catch(() => {});
+    base44.entities.RetoProgreso.filter({ user_email: user.email, status: "completado" }, "-created_date", 500).then(r => setRetos(r.length)).catch(() => {});
+    base44.entities.PeticionOracion.filter({ created_by: user.email }, "-created_date", 500).then(p => setPrayers(p.length)).catch(() => {});
+    base44.entities.UserFollow.filter({ following_email: user.email }, "-created_date", 1000).then(r => setFollowers(r.length)).catch(() => {});
+    base44.entities.ProfileLike.filter({ profile_email: user.email }, "-created_date", 1000).then(r => setLikes(r.length)).catch(() => {});
+    base44.entities.DevocionalFavorito.filter({ user_email: user.email }, "-created_date", 500).then(d => setDevos(d.length)).catch(() => {});
   }, [user]);
 
   const faithRank = Math.floor((user?.points || user?.faith_points || 0) / 100) + 1;

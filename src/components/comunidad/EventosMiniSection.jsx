@@ -66,7 +66,7 @@ export default function EventosMiniSection() {
   useEffect(() => {
     base44.entities.Evento.list("-date", 50).then(setEvents).catch(() => {});
     if (user) {
-      base44.entities.RegistroEvento.filter({ email: user.email }).then(setRegistrations).catch(() => {});
+      base44.entities.RegistroEvento.filter({ email: user.email }, "-created_date", 100).then(setRegistrations).catch(() => {});
     }
   }, [user]);
 

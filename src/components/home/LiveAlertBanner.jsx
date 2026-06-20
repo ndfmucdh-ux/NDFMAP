@@ -37,7 +37,7 @@ export default function LiveAlertBanner() {
     const nowMins = et.getHours() * 60 + et.getMinutes();
 
     try {
-      const services = await base44.entities.ServicioSemanal.filter({ date: today });
+      const services = await base44.entities.ServicioSemanal.filter({ date: today }, "-created_date", 20);
       const confirmed = services.filter(s => s.status !== "cancelado" && s.status !== "borrador");
 
       // Check manual toggle first

@@ -87,12 +87,12 @@ export default function PerfilPage() {
 
     // Batch all entity calls into a single Promise.all to avoid rate limiting
     Promise.all([
-      base44.entities.MiembroFamilia.filter({ adult_email: user.email }),
-      base44.entities.DevocionalFavorito.filter({ user_email: user.email }),
-      base44.entities.RegistroEvento.filter({ email: user.email }),
-      base44.entities.TalentoUsuario.filter({ user_email: user.email }),
+      base44.entities.MiembroFamilia.filter({ adult_email: user.email }, "-created_date", 50),
+      base44.entities.DevocionalFavorito.filter({ user_email: user.email }, "-created_date", 100),
+      base44.entities.RegistroEvento.filter({ email: user.email }, "-created_date", 100),
+      base44.entities.TalentoUsuario.filter({ user_email: user.email }, "-created_date", 1),
       base44.entities.RutaAprendizaje.list("-created_date", 50),
-      base44.entities.RutaProgreso.filter({ user_email: user.email }),
+      base44.entities.RutaProgreso.filter({ user_email: user.email }, "-created_date", 100),
     ]).then(([familyData, favData, evtData, talentoData, allRutas, progresos]) => {
       setFamily(familyData);
       setMisFavoritos(favData);
