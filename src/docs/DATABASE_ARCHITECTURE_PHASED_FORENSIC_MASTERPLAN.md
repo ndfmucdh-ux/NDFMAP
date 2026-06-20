@@ -49,6 +49,10 @@ Completed in this pass:
 - Added RLS to `CirculoOracion`.
 - Added RLS to `ClaseComentario`.
 - Added RLS to `ClasePregunta`.
+- Added RLS to `DevocionalComentario`, `DevocionalFavorito`, `EventoChecklist`, `InscripcionClase`, `IntercessorSquad`, `MentorPerfil`, `NewsletterSubscription`, `RegistroCheckIn`, `RegistroEvento`, `RutaProgreso`, `TalentoUsuario`, `Testimonio`, and `TestimonioComentario`.
+- Added RLS to public-read/admin-write content entities including sermons, events, devotionals, routes, challenges, media, ministries, forms, surveys, store products, campus content, Moodle catalog records, and page settings.
+- Added stricter admin-only RLS to operational entities such as moderation queue and sync/reporting records where appropriate.
+- Added RLS to remaining submission/cache schemas: `TestimonioVideo`, `TranslationCache`, and `VisitanteCasa`; kept the built-in `User` entity unchanged per platform security behavior.
 
 Priorities:
 1. Owner-only user artifacts: favorites, progress, notes, badges.
