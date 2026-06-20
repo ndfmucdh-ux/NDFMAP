@@ -1,6 +1,8 @@
 # NDFM — Data Architecture (Base44)
 
-> Full forensic audit and migration plan: see `docs/DATABASE_FORENSIC_AUDIT_2026.md`.
+> Full phased forensic architecture and migration plan: see `docs/DATABASE_ARCHITECTURE_PHASED_FORENSIC_MASTERPLAN.md`.
+>
+> Earlier forensic audit: see `docs/DATABASE_FORENSIC_AUDIT_2026.md`.
 
 > **Platform reality check.** This app's data layer is **Base44 Entities** — JSON-schema
 > documents stored in a managed NoSQL-style store. There is **no SQL DDL, no foreign keys,

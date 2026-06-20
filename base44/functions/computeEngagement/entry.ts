@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 Deno.serve(async (req) => {
   try {
@@ -19,7 +19,7 @@ Deno.serve(async (req) => {
 
     // Otherwise compute summary stats for dashboard
     const [users, donations, attendance, mentorships, prayers, voluntarios, casaMembers, alerts] = await Promise.all([
-      base44.asServiceRole.entities.User.list(),
+      base44.asServiceRole.entities.User.list('-created_date', 1000),
       base44.asServiceRole.entities.Donacion.list("-date", 500),
       base44.asServiceRole.entities.Asistencia.list("-created_date", 1000),
       base44.asServiceRole.entities.MentoriaSolicitud.list("-created_date", 200),
@@ -118,7 +118,10 @@ async function computeForPerson(base44, email) {
     base44.asServiceRole.entities.PeticionOracion.filter({ created_by: email }, "-created_date", 20),
     base44.asServiceRole.entities.TurnoVoluntario.filter({ voluntario_email: email }, "-created_date", 20),
     base44.asServiceRole.entities.CasaMiembro.filter({ email: email }, "-created_date", 10),
-    base44.asServiceRole.entities.MentoriaSesion.list("-date", 100),
+    Promise.all([
+      base44.asServiceRole.entities.MentoriaSesion.filter({ mentor_email: email }, "-date", 50),
+      base44.asServiceRole.entities.MentoriaSesion.filter({ mentee_email: email }, "-date", 50),
+    ]).then(([asMentor, asMentee]) => [...asMentor, ...asMentee]),
     base44.asServiceRole.entities.ConversacionPastoral.filter({ user_email: email }, "-last_updated", 10),
     base44.asServiceRole.entities.PastoralAlert.filter({ user_email: email }, "-created_date", 20),
     base44.asServiceRole.entities.RegistroEvento.filter({ email: email }, "-created_date", 20),

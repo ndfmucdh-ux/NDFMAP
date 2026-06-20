@@ -10,7 +10,7 @@ Deno.serve(async (req) => {
 
     // Fetch all key data
     const [users, asistencias, peticiones, testimonios] = await Promise.all([
-      base44.asServiceRole.entities.User.list(),
+      base44.asServiceRole.entities.User.list('-created_date', 1000),
       base44.asServiceRole.entities.Asistencia.list('-created_date', 1000),
       base44.asServiceRole.entities.PeticionOracion.list('-created_date', 500),
       base44.asServiceRole.entities.Testimonio.list('-created_date', 500),

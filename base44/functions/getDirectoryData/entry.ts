@@ -21,7 +21,7 @@ Deno.serve(async (req) => {
         }
 
         // Using service role to get full directory data for all users safely
-        const allUsers = await base44.asServiceRole.entities.User.list();
+        const allUsers = await base44.asServiceRole.entities.User.list('-created_date', 2000);
         
         const members = allUsers.map(u => ({
             id: u.id,
@@ -30,7 +30,7 @@ Deno.serve(async (req) => {
             role: u.role,
         }));
 
-        const volunteers = await base44.asServiceRole.entities.TurnoVoluntario.list();
+        const volunteers = await base44.asServiceRole.entities.TurnoVoluntario.list('-created_date', 1000);
 
         return Response.json({ members, volunteers });
     } catch (error) {

@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 const APP_URL = (Deno.env.get("PUBLIC_APP_URL") || "https://base44.app").replace(/\/+$/, "");
 const LOGO_URL = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
@@ -54,7 +54,7 @@ Deno.serve(async (req) => {
       }
     }
 
-    const users = await base44.asServiceRole.entities.User.list();
+    const users = await base44.asServiceRole.entities.User.list('-created_date', 500);
     const yesterday = new Date();
     yesterday.setDate(yesterday.getDate() - 1);
     const newUsers = users.filter(u => new Date(u.created_date) > yesterday);

@@ -1,6 +1,8 @@
 # Full Database Forensic Audit — NDFM App
 
 ## Executive summary
+Latest phased architecture masterplan: see `docs/DATABASE_ARCHITECTURE_PHASED_FORENSIC_MASTERPLAN.md`.
+
 Second production readiness sweep: see `docs/DATABASE_FORENSIC_SWEEP_2.md`.
 
 The app uses Base44 Entities as a managed document data layer. The production architecture should therefore optimize around denormalized references, server-side filters, role-aware RLS, additive schema migrations, and bounded reads. This audit covers all routed domains in `app/routing/routeDefinitions.js`, not only the home page or major pages.

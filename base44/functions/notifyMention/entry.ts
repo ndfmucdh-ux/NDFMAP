@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 Deno.serve(async (req) => {
     try {
@@ -23,7 +23,7 @@ Deno.serve(async (req) => {
 
         if (mentions.length > 0) {
             // Get all users
-            const users = await base44.asServiceRole.entities.User.list();
+            const users = await base44.asServiceRole.entities.User.list('-created_date', 1000);
             
             for (const mention of mentions) {
                 // Find user by profile_name or full_name containing the mention (case-insensitive)

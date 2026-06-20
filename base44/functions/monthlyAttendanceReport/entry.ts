@@ -105,7 +105,7 @@ Genera un reporte conciso con métricas clave, tendencias, y recomendaciones pas
     });
 
     // Notify admins
-    const admins = (await base44.asServiceRole.entities.User.list()).filter(u => ['admin', 'master_admin', 'super_admin', 'pastor'].includes(u.role));
+    const admins = (await base44.asServiceRole.entities.User.list('-created_date', 1000)).filter(u => ['admin', 'master_admin', 'super_admin', 'pastor'].includes(u.role));
     for (const admin of admins) {
       await base44.asServiceRole.entities.Notificacion.create({
         title: `📊 Reporte Mensual — ${monthName}`,
