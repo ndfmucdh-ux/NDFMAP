@@ -65,15 +65,20 @@ export default function ChatPastoral() {
   const handleSendMsg = async () => {
     if (!chatInput.trim() || !activeChat) return;
     try {
-      const newMsg = await base44.entities.MensajePastoral.create({
+      const messageText = chatInput.trim();
+      const tempMsg = {
+        id: `temp_${Date.now()}`,
         conversacion_id: activeChat.id,
+        conversation_user_email: activeChat.user_email,
         sender_email: user.email,
         sender_name: isAdmin ? `Líder Pastoral (${user.full_name})` : user.full_name,
-        text: chatInput,
+        text: messageText,
         date: new Date().toISOString()
-      });
-      setMensajes([...mensajes, newMsg]);
+      };
+      setMensajes(prev => [...prev, tempMsg]);
       setChatInput("");
+      const newMsg = await base44.entities.MensajePastoral.create(tempMsg);
+      setMensajes(prev => prev.map(m => m.id === tempMsg.id ? newMsg : m));
       setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: "smooth" }), 100);
       
       // Update last message
@@ -84,6 +89,7 @@ export default function ChatPastoral() {
       });
       if (isAdmin) loadConversations();
     } catch(e) {
+      setMensajes(prev => prev.filter(m => !String(m.id).startsWith('temp_')));
       toast.error("Error enviando mensaje");
     }
   };

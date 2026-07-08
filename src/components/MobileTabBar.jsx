@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
-import { Home, Tv, User, Search, Bell, Sprout, Heart } from "lucide-react";
+import { Home, CalendarDays, User, Search, Bell, Sprout, Heart, UsersRound } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import useUnreadNotifications from "@/hooks/useUnreadNotifications";
@@ -7,11 +7,12 @@ import SearchModal from "./SearchModal";
 import { nativeHaptics } from "@/lib/native";
 
 const TABS = [
-  { label: "Inicio",    path: "/",              icon: Home },
-  { label: "Crecer",    path: "/devocionales",   icon: Sprout },
-  { label: "Vivir",     path: "/calendario",     icon: Tv },
-  { label: "Conectar",  path: "/comunidad",      icon: Heart },
-  { label: "Perfil",    path: "/perfil",         icon: User },
+  { label: "Inicio",      path: "/",              icon: Home },
+  { label: "Devocional",  path: "/devocionales",   icon: Sprout },
+  { label: "Eventos",     path: "/calendario",     icon: CalendarDays },
+  { label: "Casas",       path: "/casas-de-vida",  icon: UsersRound },
+  { label: "Comunidad",   path: "/comunidad",      icon: Heart },
+  { label: "Perfil",      path: "/perfil",         icon: User },
 ];
 
 function getActiveTabIdx(pathname) {
@@ -21,10 +22,12 @@ function getActiveTabIdx(pathname) {
   // VIVIR pillar — events + media content (matches home "Vivir" tile + breadcrumbs)
   const vivir = ["/calendario","/categorias-eventos","/gather","/checkin","/checkin-event","/registro-eventos","/blog-predicaciones","/series-predicaciones","/predicadores","/audio-sermones","/galeria","/transmision","/red-fcd","/directorio-fcd","/sermones-fcd","/tienda-fcd","/red-ucdh","/sermones-ucdh","/multi-site-ucdh","/multi-site-fcd","/sermon","/mensajes-hub"];
   if (vivir.some(r => pathname.startsWith(r))) return 2;
-  const community = ["/noticias","/chat","/testimonios","/muro-de-fe","/directorio","/oracion","/circulos-oracion","/ministerios-hub","/voluntarios","/casas-de-vida","/donaciones","/sanctuary","/comunidad","/canal-oracion","/peticiones"];
-  if (community.some(r => pathname.startsWith(r))) return 3;
+  const casas = ["/casas-de-vida","/casa-dashboard"];
+  if (casas.some(r => pathname.startsWith(r))) return 3;
+  const community = ["/noticias","/chat","/testimonios","/muro-de-fe","/directorio","/oracion","/circulos-oracion","/ministerios-hub","/voluntarios","/donaciones","/sanctuary","/comunidad","/canal-oracion","/peticiones"];
+  if (community.some(r => pathname.startsWith(r))) return 4;
   const profile = ["/perfil","/notas","/mis-descargas","/suscripciones","/mis-envios","/notificaciones","/changelog","/encuestas","/formularios"];
-  if (profile.some(r => pathname.startsWith(r))) return 4;
+  if (profile.some(r => pathname.startsWith(r))) return 5;
   return -1;
 }
 
@@ -201,22 +204,22 @@ export default function MobileTabBar() {
                 aria-selected={isActive}
                 aria-label={tab.label}
                 onClick={() => handleTab(tab)}
-                className="relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5"
+                className="relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5 transition-[color,opacity,transform] duration-200 motion-reduce:transition-none"
                 style={{
                   height: "100%",
                   WebkitTapHighlightColor: "transparent",
                 }}
               >
                 <Icon
-                  size={isActive ? 28 : 25}
+                  size={isActive ? 26 : 23}
                   strokeWidth={isActive ? 1.8 : 1.3}
-                  className="transition-all duration-200"
+                  className="transition-[color,transform] duration-200 motion-reduce:transition-none"
                   style={{
                     color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.55)",
                   }}
                 />
                 <span
-                  className="font-sans transition-all duration-200"
+                  className="font-sans transition-[color,opacity] duration-200 motion-reduce:transition-none"
                   style={{
                     fontSize: 9,
                     fontWeight: isActive ? 600 : 500,
