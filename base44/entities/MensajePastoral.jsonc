@@ -5,6 +5,10 @@
     "conversacion_id": {
       "type": "string"
     },
+    "conversation_user_email": {
+      "type": "string",
+      "title": "Email del miembro due\u00f1o de la conversaci\u00f3n"
+    },
     "sender_email": {
       "type": "string"
     },
@@ -23,35 +27,133 @@
     "text"
   ],
   "rls": {
-    "create": true,
-    "read": {
+    "create": {
       "$or": [
+        {
+          "data.sender_email": "{{user.email}}"
+        },
         {
           "user_condition": {
             "role": "admin"
           }
         },
         {
+          "user_condition": {
+            "role": "master_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastoral_care"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
           "data.sender_email": "{{user.email}}"
+        },
+        {
+          "data.conversation_user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "master_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastoral_care"
+          }
         }
       ]
     },
     "update": {
       "$or": [
         {
+          "data.sender_email": "{{user.email}}"
+        },
+        {
           "user_condition": {
             "role": "admin"
           }
         },
         {
-          "data.sender_email": "{{user.email}}"
+          "user_condition": {
+            "role": "master_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastoral_care"
+          }
         }
       ]
     },
     "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "master_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastoral_care"
+          }
+        }
+      ]
     }
   }
 }
