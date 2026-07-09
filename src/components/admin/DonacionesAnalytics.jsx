@@ -65,7 +65,8 @@ export default function DonacionesAnalytics() {
     const donorMap = {};
     filtered.forEach(d => {
       const key = d.user_email || "anónimo";
-      if (!donorMap[key]) donorMap[key] = { email: key, name: d.user_name || "Anónimo", total: 0, count: 0 };
+      const donorName = typeof d.user_name === "string" && d.user_name.trim() ? d.user_name.trim() : "Anónimo";
+      if (!donorMap[key]) donorMap[key] = { email: key, name: donorName, total: 0, count: 0 };
       donorMap[key].total += d.amount || 0;
       donorMap[key].count += 1;
     });
