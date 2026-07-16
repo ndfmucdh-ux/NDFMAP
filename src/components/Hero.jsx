@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useTenant } from "@/context/TenantContext";
 
 const HERO_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/3ae4a295e_Avivamiento1.jpg";
@@ -9,9 +10,9 @@ export default function Hero() {
   return (
     <section id="inicio" aria-label="Hero principal" className="relative overflow-hidden">
       {/* === MOBILE HERO — Compact, no buttons === */}
-      <div className="lg:hidden relative flex flex-col items-center justify-center px-6" style={{ height: '22vh', minHeight: '155px', paddingTop: 'calc(env(safe-area-inset-top) + 40px)', paddingBottom: 12 }}>
+      <div className="lg:hidden relative flex flex-col items-center justify-center px-6" style={{ height: '30svh', minHeight: '220px', paddingTop: 'calc(env(safe-area-inset-top) + 40px)', paddingBottom: 20 }}>
         <div className="absolute inset-0 overflow-hidden">
-          <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" fetchpriority="high" decoding="async" style={{ transform: 'translateZ(0)', filter: 'brightness(0.8) saturate(1.4)' }} />
+          <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" fetchPriority="high" decoding="async" style={{ transform: 'translateZ(0)', filter: 'brightness(0.8) saturate(1.4)' }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0908]/30 via-[#0F0D0B]/40 to-[#171411]" />
         </div>
 
@@ -19,16 +20,19 @@ export default function Hero() {
           <h1 className="tracking-[-0.02em] leading-[0.88]" style={{ fontSize: "clamp(38px,10vw,52px)", letterSpacing: "-0.5px", fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, background: "linear-gradient(135deg, #e8e8ec 0%, #c0c0c8 25%, #f0f0f4 50%, #a8a8b4 75%, #d8d8e0 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
             Nación de Fe
           </h1>
-          <h2 className="font-sans font-bold text-ndfm-gold tracking-wide leading-[1] mt-3" style={{ fontSize: "clamp(14px,3.8vw,20px)" }}>
+          <p className="font-sans font-bold text-ndfm-gold tracking-wide leading-[1] mt-3" style={{ fontSize: "clamp(14px,3.8vw,20px)" }}>
             {campusName}
-          </h2>
+          </p>
+          <Link to="/onboarding" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-ndfm-gold px-5 font-sans text-[12px] font-bold text-ndfm-dark shadow-gold transition-[transform,background-color] duration-200 active:scale-95 motion-reduce:transition-none">
+            Planear mi visita
+          </Link>
         </div>
       </div>
 
       {/* === DESKTOP HERO — Full immersive === */}
       <div className="hidden lg:flex relative h-[75vh] min-h-[500px] items-center justify-center">
         <div className="absolute inset-0">
-          <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" fetchpriority="high" decoding="async" style={{ filter: 'brightness(0.8) saturate(1.4)' }} />
+          <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" fetchPriority="high" decoding="async" style={{ filter: 'brightness(0.8) saturate(1.4)' }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[rgba(15,13,11,0.4)] via-[rgba(15,13,11,0.2)] to-[rgba(15,13,11,0.85)]" />
         </div>
 
@@ -36,9 +40,9 @@ export default function Hero() {
           <h1 className="mb-2 tracking-[-0.02em]" style={{ fontSize: "clamp(56px,8vw,100px)", lineHeight: 0.90, fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, background: "linear-gradient(135deg, #e8e8ec 0%, #c0c0c8 25%, #f0f0f4 50%, #a8a8b4 75%, #d8d8e0 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
             Nación de Fe
           </h1>
-          <h2 className="font-sans font-bold text-ndfm-gold tracking-wide mt-3" style={{ fontSize: "clamp(28px,4vw,48px)", lineHeight: 0.95 }}>
+          <p className="font-sans font-bold text-ndfm-gold tracking-wide mt-3" style={{ fontSize: "clamp(28px,4vw,48px)", lineHeight: 0.95 }}>
             {campusName}
-          </h2>
+          </p>
 
           <div className="flex items-center justify-center gap-4 my-6">
             <div className="w-12 h-px bg-ndfm-gold/40" />

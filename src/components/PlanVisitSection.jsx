@@ -30,7 +30,7 @@ export default function PlanVisitSection() {
                 </span>
               ))}
             </div>
-            <button onClick={() => { navigate("/onboarding"); window.scrollTo({ top: 0 }); }} className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+            <button onClick={() => { navigate("/onboarding"); window.scrollTo({ top: 0 }); }} className="inline-flex min-h-11 items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-[transform,background-color,box-shadow] active:scale-[0.97] motion-reduce:transition-none" aria-label="Planear mi visita a Nación de Fe Michigan">
               Quiero Visitar <ArrowRight size={14} />
             </button>
           </div>

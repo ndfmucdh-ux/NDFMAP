@@ -9,7 +9,7 @@ export default function PrayerConnect() {
   return (
     <section className="py-4 lg:py-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
       <div className="relative rounded-2xl lg:rounded-[2rem] overflow-hidden border border-[rgba(209,171,92,0.2)] shadow-xl group">
-        <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1400&q=80" alt="Prayer" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1400&q=80" alt="Personas orando juntas" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#171411]/95 via-[#171411]/85 to-[#171411]/50" />
         
         <div className="relative z-10 p-6 md:p-8">
@@ -24,7 +24,7 @@ export default function PrayerConnect() {
           </p>
           
           <div className="flex flex-wrap gap-3">
-            <button onClick={go} className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+            <button onClick={go} className="inline-flex min-h-11 items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-[transform,background-color,box-shadow] active:scale-[0.97] motion-reduce:transition-none">
               <Heart size={14} /> Enviar Petición
             </button>
             <button onClick={() => { navigate("/canal-oracion"); window.scrollTo({ top: 0 }); }} className="inline-flex items-center gap-2 bg-white/8 text-white/70 font-sans font-bold text-[13px] px-5 py-3 rounded-full border border-white/15 hover:border-ndfm-gold/30 transition-all">

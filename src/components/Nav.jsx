@@ -179,8 +179,8 @@ export default function Nav() {
             </button>
           ) : (
             <button
-              onClick={() => scrollTo("/#visita")}
-              className="hidden lg:flex items-center gap-1 bg-ndfm-gold text-ndfm-dark font-sans text-[13px] font-bold px-5 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 ml-2">
+              onClick={() => scrollTo("/onboarding")}
+              className="hidden lg:flex min-h-11 items-center gap-1 bg-ndfm-gold text-ndfm-dark font-sans text-[13px] font-bold px-5 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light hover:scale-[1.03] active:scale-[0.97] transition-[transform,background-color,box-shadow] duration-200 motion-reduce:transition-none ml-2">
               Planear Mi Visita →
             </button>
           )}

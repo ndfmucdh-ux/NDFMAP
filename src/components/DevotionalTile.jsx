@@ -9,6 +9,8 @@ export default function DevotionalTile() {
   const navigate = useNavigate();
   const [devocional, setDevocional] = useState(null);
   const [completed, setCompleted] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [isCompleting, setIsCompleting] = useState(false);
 
   useEffect(() => {
     base44.entities.Devocional.filter({ published: true }, "-created_date", 1)
@@ -21,17 +23,29 @@ export default function DevotionalTile() {
             if (lastCompleted === today) setCompleted(true);
           }
         }
-      }).catch(() => {});
+      }).catch(() => {}).finally(() => setLoading(false));
   }, [user]);
 
   const handleComplete = async () => {
     if (!user) { base44.auth.redirectToLogin(window.location.href); return; }
-    await base44.auth.updateMe({ points: (user.points || 0) + 10, streak: (user.streak || 0) + 1 });
-    setCompleted(true);
+    if (isCompleting || completed) return;
     const today = new Date().toISOString().split('T')[0];
+    setCompleted(true);
+    setIsCompleting(true);
     localStorage.setItem(`dev_completed_${user.id}_${devocional.id}`, today);
+    try {
+      await base44.auth.updateMe({ points: (user.points || 0) + 10, streak: (user.streak || 0) + 1 });
+    } catch {
+      localStorage.removeItem(`dev_completed_${user.id}_${devocional.id}`);
+      setCompleted(false);
+    } finally {
+      setIsCompleting(false);
+    }
   };
 
+  if (!devocional && loading) {
+    return <section className="py-3 lg:py-8 px-4 lg:px-20 max-w-[1200px] mx-auto" aria-label="Cargando devocional"><div className="h-56 rounded-2xl lg:rounded-[2.5rem] border border-white/[0.05] bg-white/[0.03] animate-pulse motion-reduce:animate-none" /></section>;
+  }
   if (!devocional) return null;
 
   const streak = user?.streak || 0;
@@ -76,14 +90,15 @@ export default function DevotionalTile() {
             ) : (
               <button
                 onClick={handleComplete}
-                className="flex items-center gap-1.5 bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark font-sans font-bold text-[11px] px-5 py-2.5 rounded-full hover:from-ndfm-gold-light hover:to-amber-400 active:scale-95 transition-all shadow-gold"
+                disabled={isCompleting}
+                className="flex min-h-11 items-center gap-1.5 bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark font-sans font-bold text-[11px] px-5 py-2.5 rounded-full hover:from-ndfm-gold-light hover:to-amber-400 active:scale-95 transition-[transform,background-color,box-shadow] shadow-gold disabled:opacity-70 motion-reduce:transition-none"
               >
-                <Sparkles size={13} /> Completar (+10 pts)
+                <Sparkles size={13} /> {isCompleting ? "Guardando…" : "Completar (+10 pts)"}
               </button>
             )}
             <button
               onClick={() => navigate(`/devocionales?id=${devocional.id}`)}
-              className="flex items-center gap-1.5 bg-white/10 backdrop-blur-sm text-white font-sans font-bold text-[11px] px-4 py-2.5 rounded-full border border-ndfm-gold/25 hover:border-ndfm-gold/60 hover:bg-ndfm-gold/10 active:scale-95 transition-all"
+              className="flex min-h-11 items-center gap-1.5 bg-white/10 backdrop-blur-sm text-white font-sans font-bold text-[11px] px-4 py-2.5 rounded-full border border-ndfm-gold/25 hover:border-ndfm-gold/60 hover:bg-ndfm-gold/10 active:scale-95 transition-[transform,background-color,border-color] motion-reduce:transition-none"
             >
               <BookOpen size={13} /> Leer <ChevronRight size={12} />
             </button>

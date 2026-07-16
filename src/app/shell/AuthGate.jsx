@@ -4,6 +4,7 @@ import { isSuperAdmin } from '@/lib/roles';
 import PendingApprovalScreen from '@/components/approval/PendingApprovalScreen';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import AppChrome from './AppChrome';
+import AppLoadingSkeleton from '@/components/shared/AppLoadingSkeleton';
 
 export default function AuthGate() {
   const { user, isLoadingAuth, isLoadingPublicSettings, authError } = useAuth();
@@ -18,15 +19,7 @@ export default function AuthGate() {
   }, [isLoadingPublicSettings, isLoadingAuth]);
 
   if (isLoadingPublicSettings || isLoadingAuth) {
-    return (
-      <div className="fixed inset-0 bg-ndfm-dark">
-        {showSpinner && (
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-8 h-8 border-4 border-white/10 border-t-ndfm-gold rounded-full motion-safe:animate-spin motion-reduce:animate-none" role="status" aria-label="Cargando" />
-          </div>
-        )}
-      </div>
-    );
+    return showSpinner ? <AppLoadingSkeleton label="Preparando Nación de Fe Michigan" /> : <div className="fixed inset-0 bg-ndfm-dark" aria-hidden="true" />;
   }
 
   if (authError?.type === 'user_not_registered') return <UserNotRegisteredError />;

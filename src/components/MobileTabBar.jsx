@@ -167,7 +167,8 @@ export default function MobileTabBar() {
       </div>
 
       {/* ═══ Bottom Tab Bar — Native iOS flush to absolute edge ═══ */}
-      <div
+      <nav
+        aria-label="Navegación principal móvil"
         className="lg:hidden fixed bottom-0 left-0 right-0 z-[52]"
         style={{
           background: "rgba(18,16,13,0.98)",
@@ -176,7 +177,7 @@ export default function MobileTabBar() {
           borderTop: "0.5px solid rgba(255,255,255,0.08)",
         }}
       >
-        <div ref={containerRef} role="tablist" aria-label="Navegación principal" className="relative flex items-center w-full" style={{ height: 54 }}>
+        <div ref={containerRef} className="relative flex items-center w-full" style={{ height: 54 }}>
           {/* Active indicator line */}
           {indicator.ready && activeIdx >= 0 && (
             <div
@@ -200,8 +201,7 @@ export default function MobileTabBar() {
               <button
                 key={tab.label}
                 ref={el => tabRefs.current[i] = el}
-                role="tab"
-                aria-selected={isActive}
+                aria-current={isActive ? "page" : undefined}
                 aria-label={tab.label}
                 onClick={() => handleTab(tab)}
                 className="relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5 transition-[color,opacity,transform] duration-200 motion-reduce:transition-none"
@@ -236,7 +236,7 @@ export default function MobileTabBar() {
         </div>
         {/* Safe area fill — same background extends below the tabs */}
         <div style={{ height: "env(safe-area-inset-bottom)" }} />
-      </div>
+      </nav>
 
       {/* Search */}
       {searchOpen && <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />}

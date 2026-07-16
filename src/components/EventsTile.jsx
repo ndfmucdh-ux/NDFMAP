@@ -11,6 +11,7 @@ const ES_MONTHS = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","
 export default function EventsTile() {
   const navigate = useNavigate();
   const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [paused, setPaused] = useState(false);
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
@@ -30,7 +31,7 @@ export default function EventsTile() {
         const recent = [...data].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
         setEvents(recent.slice(0, 8));
       }
-    }).catch(() => {});
+    }).catch(() => {}).finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
@@ -47,6 +48,16 @@ export default function EventsTile() {
   const mobileShift = count * 232;
   const desktopShift = count * 296;
   
+  if (loading) {
+    return (
+      <section className="py-4 lg:py-8 bg-ndfm-dark" aria-label="Cargando próximos eventos" aria-busy="true">
+        <div className="max-w-[1200px] mx-auto px-4 lg:px-20 grid grid-flow-col auto-cols-[220px] gap-3 overflow-hidden animate-pulse motion-reduce:animate-none">
+          {[1, 2, 3].map((item) => <div key={item} className="h-44 rounded-[1.25rem] border border-white/[0.05] bg-white/[0.03]" />)}
+        </div>
+      </section>
+    );
+  }
+
   if (events.length === 0) {
     return (
       <section className="py-4 lg:py-8 bg-ndfm-dark overflow-hidden">
@@ -148,6 +159,9 @@ export default function EventsTile() {
         .events-track {
           animation: scrollEvents_${count} ${Math.max(count * 4, 20)}s linear infinite;
           will-change: transform;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .events-track { animation: none !important; }
         }
         @media (min-width: 768px) {
           .events-track {

@@ -16,6 +16,7 @@ export default function NewsletterSignup({ compact = false }) {
   const [subscribed, setSubscribed] = useState(false);
   const [loading, setLoading] = useState(false);
   const [existingSub, setExistingSub] = useState(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     base44.auth.isAuthenticated().then(async (authed) => {
@@ -40,22 +41,44 @@ export default function NewsletterSignup({ compact = false }) {
   };
 
   const handleSubscribe = async () => {
-    if (!email) return;
-    setLoading(true);
-    if (existingSub) {
-      await base44.entities.NewsletterSubscription.update(existingSub.id, { categories, active: true, user_name: name });
-    } else {
-      await base44.entities.NewsletterSubscription.create({ email, user_name: name, categories, active: true });
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!/^\S+@\S+\.\S+$/.test(normalizedEmail)) {
+      setError("Ingresa un correo electrónico válido.");
+      return;
     }
-    setSubscribed(true);
-    setLoading(false);
+    if (categories.length === 0) {
+      setError("Selecciona al menos una categoría.");
+      return;
+    }
+    setLoading(true);
+    setError("");
+    try {
+      if (existingSub) {
+        await base44.entities.NewsletterSubscription.update(existingSub.id, { categories, active: true, user_name: name.trim() });
+      } else {
+        const subscription = await base44.entities.NewsletterSubscription.create({ email: normalizedEmail, user_name: name.trim(), categories, active: true });
+        setExistingSub(subscription);
+      }
+      setEmail(normalizedEmail);
+      setSubscribed(true);
+    } catch {
+      setError("No pudimos guardar tu suscripción. Inténtalo de nuevo.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleUnsubscribe = async () => {
-    if (existingSub) {
+    if (!existingSub) return;
+    setLoading(true);
+    setError("");
+    try {
       await base44.entities.NewsletterSubscription.update(existingSub.id, { active: false });
       setSubscribed(false);
-      setExistingSub(null);
+    } catch {
+      setError("No pudimos actualizar tu suscripción. Inténtalo de nuevo.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -80,13 +103,15 @@ export default function NewsletterSignup({ compact = false }) {
             </motion.div>
           ) : (
             <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-2">
-              <input value={email} onChange={e => setEmail(e.target.value)} placeholder="tu@email.com" className="flex-1 px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[12px] outline-none focus:border-ndfm-gold" />
-              <button onClick={handleSubscribe} disabled={loading || !email} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[11px] px-4 py-2 rounded-lg hover:bg-ndfm-gold-light disabled:opacity-40 transition-all shrink-0">
+              <label className="sr-only" htmlFor="newsletter-email-compact">Correo electrónico</label>
+              <input id="newsletter-email-compact" value={email} onChange={e => setEmail(e.target.value)} placeholder="tu@email.com" type="email" aria-invalid={Boolean(error)} aria-describedby={error ? "newsletter-error" : undefined} className="flex-1 px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[12px] outline-none focus:border-ndfm-gold" />
+              <button type="button" onClick={handleSubscribe} disabled={loading || !email} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[11px] px-4 py-2 rounded-lg hover:bg-ndfm-gold-light disabled:opacity-40 transition-all shrink-0">
                 {loading ? "..." : "Suscribir"}
               </button>
             </motion.div>
           )}
         </AnimatePresence>
+        {error && <p id="newsletter-error" role="alert" className="mt-3 font-sans text-[11px] text-red-300">{error}</p>}
       </div>
     );
   }
@@ -115,8 +140,8 @@ export default function NewsletterSignup({ compact = false }) {
               {CATEGORIES.map(cat => {
                 const active = categories.includes(cat.id);
                 return (
-                  <button key={cat.id} onClick={() => toggleCat(cat.id)}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-full font-sans text-[11px] font-bold border transition-all ${
+                  <button key={cat.id} type="button" onClick={() => toggleCat(cat.id)} aria-pressed={active}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-full font-sans text-[11px] font-bold border transition-[background-color,border-color,color] motion-reduce:transition-none ${
                       active
                         ? "bg-ndfm-gold/15 border-ndfm-gold/30 text-ndfm-gold"
                         : "bg-white/[0.03] border-white/[0.06] text-white/40 hover:border-white/15"
@@ -146,10 +171,11 @@ export default function NewsletterSignup({ compact = false }) {
               ) : (
                 <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input value={name} onChange={e => setName(e.target.value)} placeholder="Tu nombre" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none focus:border-ndfm-gold" />
-                    <input value={email} onChange={e => setEmail(e.target.value)} placeholder="tu@email.com" type="email" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none focus:border-ndfm-gold" />
+                    <div><label className="sr-only" htmlFor="newsletter-name">Tu nombre</label><input id="newsletter-name" value={name} onChange={e => setName(e.target.value)} placeholder="Tu nombre" autoComplete="name" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none focus:border-ndfm-gold" /></div>
+                    <div><label className="sr-only" htmlFor="newsletter-email">Correo electrónico</label><input id="newsletter-email" value={email} onChange={e => setEmail(e.target.value)} placeholder="tu@email.com" type="email" autoComplete="email" aria-invalid={Boolean(error)} aria-describedby={error ? "newsletter-error" : undefined} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none focus:border-ndfm-gold" /></div>
                   </div>
-                  <button onClick={handleSubscribe} disabled={loading || !email || categories.length === 0}
+                  {error && <p id="newsletter-error" role="alert" className="font-sans text-[11px] text-red-300">{error}</p>}
+                  <button type="button" onClick={handleSubscribe} disabled={loading || !email || categories.length === 0}
                     className="w-full py-3 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 transition-all flex items-center justify-center gap-2"
                   >
                     <Bell size={14} />
