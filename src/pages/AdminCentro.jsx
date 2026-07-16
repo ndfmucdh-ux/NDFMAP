@@ -29,6 +29,7 @@ import { UpcomingServicesWidget, GivingSummaryWidget, WorkflowCardsWidget } from
 import PastoralCareReport from "../components/admin/PastoralCareReport";
 import EmailLogViewer from "../components/admin/EmailLogViewer";
 import DataExportPanel from "../components/admin/DataExportPanel";
+import ContactInbox from "../components/admin/ContactInbox";
 import BulkRegenerate from "./BulkRegenerate";
 import { isAdminRole, isSuperAdmin, getEffectiveRole, SUPER_ADMIN_EMAILS } from "@/lib/roles";
 
@@ -140,6 +141,8 @@ export default function AdminCentro() {
         return <PastoralCareReport />;
       case "email_logs":
         return <EmailLogViewer />;
+      case "contactos":
+        return <ContactInbox />;
       case "google_docs":
         return <GoogleDocsPanel />;
       case "bulk_regenerate":
@@ -198,6 +201,7 @@ export default function AdminCentro() {
     { key: "ai_contenido", label: "Contenido IA", icon: Flame, color: "from-emerald-500 to-teal-600" },
     { key: "cuidado_pastoral", label: "Cuidado Pastoral", icon: Heart, color: "from-rose-500 to-red-600" },
     { key: "email_logs", label: "Emails Log", icon: Mail, color: "from-sky-500 to-blue-600" },
+    { key: "contactos", label: "Contactos", icon: MessageSquare, color: "from-ndfm-gold to-amber-600" },
     { key: "google_docs", label: "Google Docs", icon: FileSpreadsheet, color: "from-green-500 to-emerald-600" },
     { key: "bulk_regenerate", label: "Bulk Regenerar", icon: Wand2, color: "from-orange-500 to-red-600" },
   ];

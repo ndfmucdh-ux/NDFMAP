@@ -25,7 +25,7 @@ export default function NewsletterSignup({ compact = false }) {
         if (me?.email) {
           setEmail(me.email);
           setName(me.full_name || "");
-          const subs = await base44.entities.NewsletterSubscription.filter({ email: me.email }, "-created_date", 1);
+          const subs = await base44.entities.NewsletterSubscriber.filter({ email: me.email }, "-created_date", 1);
           if (subs.length > 0) {
             setExistingSub(subs[0]);
             setSubscribed(true);
@@ -53,12 +53,10 @@ export default function NewsletterSignup({ compact = false }) {
     setLoading(true);
     setError("");
     try {
-      if (existingSub) {
-        await base44.entities.NewsletterSubscription.update(existingSub.id, { categories, active: true, user_name: name.trim() });
-      } else {
-        const subscription = await base44.entities.NewsletterSubscription.create({ email: normalizedEmail, user_name: name.trim(), categories, active: true });
-        setExistingSub(subscription);
-      }
+      const response = await base44.functions.invoke("manageNewsletterSubscriber", {
+        email: normalizedEmail, name: name.trim(), categories, action: "subscribe"
+      });
+      setExistingSub(response.data.subscriber);
       setEmail(normalizedEmail);
       setSubscribed(true);
     } catch {
@@ -73,7 +71,7 @@ export default function NewsletterSignup({ compact = false }) {
     setLoading(true);
     setError("");
     try {
-      await base44.entities.NewsletterSubscription.update(existingSub.id, { active: false });
+      await base44.functions.invoke("manageNewsletterSubscriber", { email, action: "unsubscribe" });
       setSubscribed(false);
     } catch {
       setError("No pudimos actualizar tu suscripción. Inténtalo de nuevo.");

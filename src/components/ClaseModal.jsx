@@ -1,8 +1,10 @@
-import { X, CheckCircle2 } from "lucide-react";
+import { useRef, useState } from "react";
+import { X, CheckCircle2, BookOpen } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import ClaseComments from "./discipulado/ClaseComments";
 import ClaseQA from "./discipulado/ClaseQA";
 import NaturalVoicePlayer from "./NaturalVoicePlayer";
+import ReadingProgress from "./reading/ReadingProgress";
 
 const LEVEL_STYLES = {
   Fundamentos: { bg: "bg-emerald-500/10", text: "text-emerald-400", border: "border-emerald-500/40", dot: "bg-emerald-500" },
@@ -12,6 +14,8 @@ const LEVEL_STYLES = {
 };
 
 export default function ClaseModal({ cls, onClose, isCompleted, onToggleComplete, user }) {
+  const [readingMode, setReadingMode] = useState(false);
+  const scrollRef = useRef(null);
   if (!cls) return null;
 
   const style = LEVEL_STYLES[cls.level] || LEVEL_STYLES.Fundamentos;
@@ -20,7 +24,7 @@ export default function ClaseModal({ cls, onClose, isCompleted, onToggleComplete
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-3" onClick={onClose}>
       <div className="absolute inset-0 bg-black/60 backdrop-blur-xl" style={{ WebkitBackdropFilter: "blur(40px)" }} />
       <div
-        className="relative w-full max-w-[560px] max-h-[90vh] overflow-hidden flex flex-col"
+        className={`relative w-full max-h-[90dvh] overflow-hidden flex flex-col ${readingMode ? "max-w-[760px]" : "max-w-[560px]"}`}
         onClick={e => e.stopPropagation()}
         style={{
           borderRadius: 28,
@@ -30,7 +34,7 @@ export default function ClaseModal({ cls, onClose, isCompleted, onToggleComplete
         }}
       >
         {/* Hero */}
-        <div className="shrink-0 relative h-[200px] overflow-hidden" style={{ borderRadius: "28px 28px 0 0" }}>
+        <div className={`shrink-0 relative h-[200px] overflow-hidden ${readingMode ? "hidden" : ""}`} style={{ borderRadius: "28px 28px 0 0" }}>
           <img src={cls.image} alt={cls.title} className="w-full h-full object-cover" style={{ filter: "brightness(0.7) saturate(1.3)" }} />
           <div className="absolute inset-0 bg-gradient-to-t from-[rgba(24,21,17,0.98)] via-[rgba(24,21,17,0.4)] to-transparent" />
 

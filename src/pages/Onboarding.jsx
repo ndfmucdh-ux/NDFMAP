@@ -2,6 +2,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState } from "react";
+import { base44 } from "@/api/base44Client";
 import { CheckCircle, Send, ArrowRight, HeartHandshake, Map, Star, Compass } from "lucide-react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
@@ -29,11 +30,26 @@ const DEPARTMENTS = [
 export default function Onboarding() {
   const [form, setForm] = useState({ nombre: "", email: "", telefono: "", mensaje: "", department: "" });
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState("");
   const navigate = useNavigate();
 
-  const handleSubmit = () => {
-    if (!form.nombre || !form.email) return;
-    setSent(true);
+  const handleSubmit = async () => {
+    const email = form.email.trim().toLowerCase();
+    if (!form.nombre.trim() || !/^\S+@\S+\.\S+$/.test(email)) {
+      setFormError("Ingresa tu nombre y un correo electrónico válido.");
+      return;
+    }
+    if (sessionStorage.getItem(`ndfm-contact:${email}`)) { setSent(true); return; }
+    setSubmitting(true); setFormError("");
+    try {
+      await base44.entities.ContactMessage.create({ name: form.nombre.trim(), email, phone: form.telefono.trim(), type: "contact", message: [form.department, form.mensaje.trim()].filter(Boolean).join(" — ") || "Solicita información sobre Nación de Fe Michigan.", status: "pending" });
+      sessionStorage.setItem(`ndfm-contact:${email}`, "sent");
+      setSent(true);
+    } catch {
+      setFormError("No pudimos enviar tus datos. Inténtalo nuevamente.");
+    }
+    setSubmitting(false);
   };
 
   return (
@@ -149,8 +165,9 @@ export default function Onboarding() {
                       <textarea value={form.mensaje} onChange={e => setForm({...form, mensaje: e.target.value})} placeholder="¿Cómo nos conociste o en qué podemos ayudarte?" rows={3} className="w-full px-5 py-4 font-serif text-[15px] text-white bg-black/30 border border-white/10 rounded-2xl focus:outline-none focus:border-ndfm-gold focus:bg-black/50 transition-all resize-none placeholder:text-white/30" />
                     </div>
                     
-                    <button onClick={handleSubmit} disabled={!form.nombre || !form.email} className="flex items-center justify-center gap-3 bg-gradient-to-r from-ndfm-gold to-ndfm-gold-light text-ndfm-dark font-sans font-black text-[15px] uppercase tracking-wider w-full py-4 rounded-2xl shadow-[0_10px_30px_rgba(209,171,92,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-40 disabled:hover:scale-100 mt-6 group">
-                      Enviar Mis Datos <Send size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                    {formError && <p role="alert" className="font-sans text-sm text-red-300">{formError}</p>}
+                    <button onClick={handleSubmit} disabled={submitting || !form.nombre || !form.email} className="flex items-center justify-center gap-3 bg-gradient-to-r from-ndfm-gold to-ndfm-gold-light text-ndfm-dark font-sans font-black text-[15px] uppercase tracking-wider w-full py-4 rounded-2xl shadow-[0_10px_30px_rgba(209,171,92,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-40 disabled:hover:scale-100 mt-6 group">
+                      {submitting ? "Enviando..." : <>Enviar Mis Datos <Send size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" /></>}
                     </button>
                   </div>
                 </>

@@ -10,6 +10,14 @@
       "type": "string",
       "title": "Nombre"
     },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "title": "Preferencias"
+    },
     "locale": {
       "type": "string",
       "default": "es",
