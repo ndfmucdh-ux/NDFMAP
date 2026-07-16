@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/lib/AuthContext";
-import { isAdminRole } from "@/lib/roles";
+import { isAdminRole, isLeaderRole } from "@/lib/roles";
 import { toast } from "sonner";
 import PullToRefresh from "../components/PullToRefresh";
 import RealTimePrayerWidget from "@/components/oracion/RealTimePrayerWidget";
@@ -20,6 +20,7 @@ const CATEGORIAS = ["Sanidad", "Familia", "Trabajo", "Fe", "Finanzas", "Otros"];
 export default function SistemaOracion() {
   const { user } = useAuth();
   const isAdmin = isAdminRole(user);
+  const isLeader = isLeaderRole(user);
   const [peticiones, setPeticiones] = useState([]);
   const [form, setForm] = useState({ nombre: "", categoria: "Sanidad", texto: "", anonimo: false, privacy: "publica" });
   const [sending, setSending] = useState(false);
@@ -82,11 +83,12 @@ export default function SistemaOracion() {
 
   const displayedPeticiones = useMemo(() => peticiones.filter(p => {
     const statusMatch = tab === 'activo' ? p.status !== 'respondida' : p.status === 'respondida';
+    const isOwner = p.created_by_id === user?.id;
     if (!statusMatch) return false;
-    if (p.privacy === "privada" && p.created_by !== user?.email) return false;
-    if (p.privacy === "lideres" && !isAdmin && p.created_by !== user?.email) return false;
+    if (p.privacy === "privada" && !isOwner) return false;
+    if (p.privacy === "lideres" && !isLeader && !isOwner) return false;
     return true;
-  }), [peticiones, tab, user, isAdmin]);
+  }), [peticiones, tab, user, isLeader]);
 
   const handleAiPrayer = async (p) => {
     setAiGeneratingId(p.id);
