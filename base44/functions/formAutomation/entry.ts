@@ -3,6 +3,22 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 const LOGO_URL = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
 const APP_URL = (Deno.env.get("PUBLIC_APP_URL") || "https://base44.app").replace(/\/+$/, "");
 
+function sanitizeTelegramText(text) {
+  return String(text || '').replace(/\bDios\b/g, 'el Padre').replace(/\bdios\b/g, 'el padre').replace(/\bGod\b/g, 'the Father').replace(/\bgod\b/g, 'the father').replace(/\ba el Padre\b/g, 'al Padre');
+}
+async function sendTelegramNotice(token, chatIds, message) {
+  const chunks = []; let remaining = sanitizeTelegramText(message);
+  while (remaining.length > 4000) { const point = Math.max(remaining.lastIndexOf('\n\n', 4000), remaining.lastIndexOf('\n', 4000), remaining.lastIndexOf(' ', 4000)); const end = point > 0 ? point : 4000; chunks.push(remaining.slice(0, end)); remaining = remaining.slice(end).trimStart(); }
+  if (remaining) chunks.push(remaining);
+  const results = [];
+  for (const chatId of chatIds) {
+    let success = true; let error = '';
+    for (const text of chunks) { try { const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'HTML' }) }); const result = await response.json(); if (!result.ok) { success = false; error = result.description || 'Telegram API error'; break; } } catch (cause) { success = false; error = cause.message; break; } await new Promise(resolve => setTimeout(resolve, 180)); }
+    results.push({ chat_id: chatId, success, error });
+  }
+  return results;
+}
+
 function buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl, bgImage, department, senderName, footerNote }) {
   return `<!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -178,16 +194,12 @@ Deno.serve(async (req) => {
 
     // Rule 5: Telegram notification
     try {
-      const TELEGRAM_TOKEN = Deno.env.get("TELEGRAM_BOT_TOKEN");
-      const TELEGRAM_CHAT = Deno.env.get("TELEGRAM_CHAT_ID");
-      if (TELEGRAM_TOKEN && TELEGRAM_CHAT) {
+      const token = Deno.env.get("TELEGRAM_BOT_TOKEN");
+      const chatIds = (Deno.env.get("TELEGRAM_CHAT_ID") || "").split(',').map(value => value.trim()).filter(Boolean);
+      if (token && chatIds.length) {
         const msg = `📋 <b>Nuevo Formulario</b>\n\n📝 ${form.title}\n👤 ${data.user_name || data.user_email}\n📂 ${form.category}`;
-        await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id: TELEGRAM_CHAT, text: msg, parse_mode: "HTML" })
-        });
-        results.push("telegram_sent");
+        const delivery = await sendTelegramNotice(token, chatIds, msg);
+        results.push(`telegram_channels:${delivery.filter(item => item.success).length}/${delivery.length}`);
       }
     } catch (e) {
       results.push("telegram_failed: " + e.message);

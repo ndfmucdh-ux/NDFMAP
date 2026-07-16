@@ -5,7 +5,7 @@
 export const SUPER_ADMIN_EMAILS = ["pastords@me.com", "endofchaos77@gmail.com"];
 
 export const LEADER_ROLES = [
-  "super_admin", "master_admin", "admin", "pastor", "lider",
+  "super_admin", "master_admin", "admin", "pastor", "pastoral_care", "lider",
   "worship_leader", "av_team", "production", "floor_manager"
 ];
 
