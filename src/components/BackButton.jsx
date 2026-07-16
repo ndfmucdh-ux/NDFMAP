@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { nativeHaptics } from "@/lib/native";
 
@@ -12,16 +12,18 @@ import { nativeHaptics } from "@/lib/native";
  */
 export default function BackButton({ fallback = "/" }) {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleBack = (e) => {
     e.preventDefault();
     nativeHaptics.impact('Light');
 
-    // Use browser history directly — same mechanism as iOS swipe-back.
-    if (window.history.length > 1) {
+    // React Router records an in-app index; browser history length can include
+    // OAuth and external entries in WKWebView, so only trust the in-app index.
+    if (typeof window.history.state?.idx === "number" && window.history.state.idx > 0) {
       navigate(-1);
     } else {
-      navigate(fallback);
+      navigate(fallback, { replace: true, state: { from: location.pathname } });
     }
   };
 

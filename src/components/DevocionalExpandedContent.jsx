@@ -18,6 +18,7 @@ export default function DevocionalExpandedContent({ d, setQrData }) {
   const [newComment, setNewComment] = useState("");
   const [sendingComment, setSendingComment] = useState(false);
   const [completed, setCompleted] = useState(false);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -137,15 +138,15 @@ export default function DevocionalExpandedContent({ d, setQrData }) {
           <CheckCircle size={14} /> {completed ? 'Completado' : 'Marcar Completado'}
         </button>
         <button onClick={async () => {
+          setDownloadingPdf(true);
           try {
             const res = await base44.functions.invoke('exportDevocionalPDF', { devocionalId: d.id });
-            const blob = new Blob([res.data], { type: 'application/pdf' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a'); a.href = url; a.download = `devocional-${d.id}.pdf`; a.click();
-            URL.revokeObjectURL(url);
-          } catch(e) { toast.error('Error generando PDF'); }
-        }} className="flex items-center justify-center gap-2 bg-white/5 text-white/60 font-sans font-bold text-[12px] px-6 py-3 rounded-full border border-white/10 hover:border-ndfm-gold/30 transition-all">
-          <FileDown size={14} /> Descargar PDF
+            const a = document.createElement('a'); a.href = res.data.pdfDataUrl; a.download = res.data.filename; a.click();
+            toast.success('PDF descargado');
+          } catch { toast.error('No pudimos preparar el PDF. Inténtalo nuevamente.'); }
+          setDownloadingPdf(false);
+        }} disabled={downloadingPdf} aria-label="Descargar este devocional en PDF" className="flex items-center justify-center gap-2 bg-white/5 text-white/60 font-sans font-bold text-[12px] px-6 py-3 rounded-full border border-white/10 hover:border-ndfm-gold/30 transition-all disabled:opacity-50">
+          <FileDown size={14} /> {downloadingPdf ? 'Preparando PDF...' : 'Descargar PDF'}
         </button>
       </div>
 

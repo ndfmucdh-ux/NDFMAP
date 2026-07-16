@@ -109,11 +109,11 @@ export default function MobileTabBar() {
     // Save current scroll before navigating
     if (activeIdx >= 0) scrollPositions.current[activeIdx] = window.scrollY;
 
-    // Restore this tab's last sub-page (multi-stack behavior). Replace history
-    // so swipe-back skips tab hops and goes to the actual previous page.
+    // Restore this tab's last sub-page without replacing history so iOS swipe-back
+    // can return to the page the member just left.
     const stack = getTabStack();
     const lastPath = stack[targetIdx] && stack[targetIdx] !== tab.path ? stack[targetIdx] : tab.path;
-    navigate(lastPath, { replace: true });
+    navigate(lastPath);
 
     // Restore scroll for target tab (next frame so DOM has rendered)
     const saved = scrollPositions.current[targetIdx];

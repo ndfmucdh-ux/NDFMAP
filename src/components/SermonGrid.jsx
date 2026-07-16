@@ -35,12 +35,11 @@ export default function SermonGrid() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {sermons.map((s, i) => (
-            <a
+            <button
               key={s.id}
-              href={s.video_url || "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 cursor-pointer block ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+              type="button"
+              onClick={() => navigate(`/sermon?id=${s.id}`)}
+              className={`w-full text-left bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-[border-color,box-shadow,transform,opacity] duration-300 cursor-pointer block active:scale-[0.98] ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
               style={{ transitionDelay: `${i * 80}ms` }}
             >
               <div className="relative h-[180px] overflow-hidden">
@@ -63,7 +62,7 @@ export default function SermonGrid() {
                 <p className="font-sans font-semibold text-ndfm-gold text-[12px] mb-1">{s.speaker}</p>
                 <p className="font-sans text-[11px] text-white/35">{s.date}</p>
               </div>
-            </a>
+            </button>
           ))}
         </div>
 

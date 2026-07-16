@@ -11,6 +11,7 @@ import SermonListenButton from "../components/audio/SermonListenButton";
 import NewsletterSignup from "../components/newsletter/NewsletterSignup";
 import SermonQuiz from "../components/sermon/SermonQuiz";
 import SermonFavoriteButton from "../components/sermon/SermonFavoriteButton";
+import BackButton from "../components/BackButton";
 
 function getYouTubeId(url) {
   if (!url) return null;
@@ -48,7 +49,7 @@ export default function SermonDetail() {
         <Nav />
         <div className="pt-24 pb-20 px-4 text-center">
           <p className="font-serif text-white/50 text-[18px]">Sermón no encontrado.</p>
-          <button onClick={() => navigate(-1)} className="mt-4 font-sans text-ndfm-gold text-[13px] font-bold">← Volver</button>
+          <div className="mt-4"><BackButton fallback="/blog-predicaciones" /></div>
         </div>
         <Footer />
       </div>
@@ -65,9 +66,7 @@ export default function SermonDetail() {
         <div className="max-w-[800px] mx-auto">
 
           {/* Back */}
-          <button onClick={() => navigate(-1)} className="inline-flex items-center gap-2 font-sans text-[12px] font-semibold text-white/45 hover:text-ndfm-gold transition-colors mb-6">
-            <ArrowLeft size={14} /> Volver
-          </button>
+          <div className="mb-6"><BackButton fallback="/blog-predicaciones" /></div>
 
           {/* Header */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>

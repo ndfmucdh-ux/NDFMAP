@@ -179,14 +179,8 @@ Deno.serve(async (req) => {
     y += 5;
     addText(`Generado el ${new Date().toLocaleDateString('es-ES')} - Nacion de Fe Michigan`, 7, [150, 150, 150], false, 4);
 
-    const pdfBytes = doc.output('arraybuffer');
-    return new Response(pdfBytes, {
-      status: 200,
-      headers: {
-        'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename=devocional-${devocionalId}.pdf`
-      }
-    });
+    const pdfDataUrl = doc.output('datauristring');
+    return Response.json({ pdfDataUrl, filename: `devocional-${devocionalId}.pdf` });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
   }

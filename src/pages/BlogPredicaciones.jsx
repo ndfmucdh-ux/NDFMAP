@@ -1,4 +1,5 @@
 import Nav from "../components/Nav";
+import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect, useRef } from "react";
 import { Play, Clock, Search, X, Plus, Trash2, QrCode, Edit, BellRing, Link as LinkIcon, Wand2, Headphones } from "lucide-react";
@@ -14,6 +15,7 @@ import { toast } from "sonner";
 import EditableHeader from "../components/EditableHeader";
 import InsightTriggerButton from "../components/insights/InsightTriggerButton";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import ContentSkeletonGrid from "../components/shared/ContentSkeletonGrid";
 
 const SERMON_FALLBACKS = [
   "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80",
@@ -35,6 +37,7 @@ export default function BlogPredicaciones() {
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [searchQuery, setSearchQuery] = useState("");
   const [visible, setVisible] = useState(false);
+  const [loading, setLoading] = useState(true);
   const ref = useRef(null);
   
   const [showForm, setShowForm] = useState(false);
@@ -66,6 +69,8 @@ export default function BlogPredicaciones() {
       }
     } catch(e) {
       toast.error("No se pudieron cargar los mensajes.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -272,7 +277,7 @@ export default function BlogPredicaciones() {
               {filtered.length} resultado{filtered.length !== 1 ? "s" : ""} para "<span className="text-ndfm-gold">{searchQuery}</span>"
             </p>
           )}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {loading ? <ContentSkeletonGrid count={6} /> : <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((s, i) => (
               <div key={s.id} className={`${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"} transition-all duration-300`} style={{ transitionDelay: `${Math.min(i * 60, 600)}ms` }}>
                 <SermonExpandableCard
@@ -290,7 +295,7 @@ export default function BlogPredicaciones() {
                 <button onClick={() => { setSearchQuery(""); setActiveCategory("Todos"); }} className="mt-3 font-sans text-[12px] text-ndfm-gold hover:underline">Limpiar búsqueda</button>
               </div>
             )}
-          </div>
+          </div>}
         </div>
       </section>
 
@@ -414,6 +419,7 @@ export default function BlogPredicaciones() {
       {showAiAssistant && <SermonAiAssistant onClose={() => setShowAiAssistant(false)} />}
 
       <InsightTriggerButton contextType="sermon_browsing" contextData={activeCategory !== "Todos" ? activeCategory : ""} />
+      <Footer />
     </div>
   );
 }
