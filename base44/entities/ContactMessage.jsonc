@@ -1,0 +1,62 @@
+{
+  "name": "ContactMessage",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Nombre"
+    },
+    "email": {
+      "type": "string",
+      "title": "Correo electr\u00f3nico"
+    },
+    "phone": {
+      "type": "string",
+      "title": "Tel\u00e9fono"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "prayer",
+        "contact"
+      ],
+      "title": "Tipo"
+    },
+    "message": {
+      "type": "string",
+      "title": "Mensaje"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "contacted",
+        "resolved"
+      ],
+      "default": "pending",
+      "title": "Estado"
+    }
+  },
+  "required": [
+    "type",
+    "message"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

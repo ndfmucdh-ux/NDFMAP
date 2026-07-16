@@ -59,20 +59,28 @@
     "categoria"
   ],
   "rls": {
-    "create": {
-      "data.privacy": "publica"
-    },
+    "create": {},
     "read": {
       "$or": [
         {
           "data.privacy": "publica"
         },
         {
-          "created_by": "{{user.email}}"
+          "created_by_id": "{{user.id}}"
         },
         {
           "user_condition": {
             "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastoral_care"
           }
         },
         {
@@ -83,11 +91,21 @@
     "update": {
       "$or": [
         {
-          "created_by": "{{user.email}}"
+          "created_by_id": "{{user.id}}"
         },
         {
           "user_condition": {
             "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastoral_care"
           }
         }
       ]
