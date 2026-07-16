@@ -69,8 +69,21 @@
           "created_by_id": "{{user.id}}"
         },
         {
+          "data.assigned_intercessor": "{{user.email}}"
+        },
+        {
           "user_condition": {
             "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "master_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
           }
         },
         {
@@ -82,9 +95,6 @@
           "user_condition": {
             "role": "pastoral_care"
           }
-        },
-        {
-          "data.assigned_intercessor": "{{user.email}}"
         }
       ]
     },
@@ -100,6 +110,16 @@
         },
         {
           "user_condition": {
+            "role": "master_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        },
+        {
+          "user_condition": {
             "role": "pastor"
           }
         },
@@ -111,9 +131,23 @@
       ]
     },
     "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "master_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        }
+      ]
     }
   }
 }
