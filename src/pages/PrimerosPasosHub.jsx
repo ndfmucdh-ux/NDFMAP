@@ -50,8 +50,8 @@ export default function PrimerosPasosHub() {
       <Nav />
       <MobileHeader title="Primeros Pasos" />
       <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
-          <BackButton />
+        <div className="relative z-10 max-w-[680px] mx-auto mb-4">
+          <BackButton fallback="/" />
         </div>
         <EditableHeader 
           pageId="primeros-pasos-hub"

@@ -42,7 +42,7 @@ export default function UcdhCampusSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.12, duration: 0.5 }}
-                className="relative bg-ndfm-surface border border-white/8 hover:border-ndfm-gold/30 rounded-2xl p-7 transition-all duration-300 group hover:shadow-[0_12px_40px_rgba(209,171,92,0.1)]"
+                className="relative bg-ndfm-surface border border-white/8 hover:border-ndfm-gold/40 rounded-2xl p-7 transition-all duration-300 group hover:shadow-[0_12px_40px_rgba(209,171,92,0.1)]"
               >
                 <div className="w-12 h-12 rounded-xl bg-ndfm-gold/10 flex items-center justify-center mb-5 group-hover:bg-ndfm-gold/20 transition-colors">
                   <Icon size={22} className="text-ndfm-gold" strokeWidth={1.8} />

@@ -30,7 +30,7 @@ export default function UcdhPillarsSection() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08, duration: 0.4 }}
-                className="bg-white/[0.03] border border-white/6 hover:border-ndfm-gold/25 rounded-2xl p-5 md:p-6 text-center group transition-all duration-300 hover:bg-ndfm-gold/[0.04]"
+                className="bg-white/[0.03] border border-white/6 hover:border-ndfm-gold/40 rounded-2xl p-5 md:p-6 text-center group transition-all duration-300 hover:bg-ndfm-gold/[0.04]"
               >
                 <div className="w-11 h-11 rounded-full bg-ndfm-gold/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-ndfm-gold/20 transition-colors">
                   <Icon size={20} className="text-ndfm-gold" strokeWidth={1.8} />

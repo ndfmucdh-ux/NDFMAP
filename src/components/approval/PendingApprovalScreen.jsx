@@ -1,10 +1,12 @@
 import { Clock, ShieldCheck, LogOut } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import HomeReturnButton from "@/components/shared/HomeReturnButton";
 
 export default function PendingApprovalScreen({ user }) {
   return (
     <div className="fixed inset-0 bg-ndfm-dark flex items-center justify-center p-6 z-[999]">
       <div className="max-w-[400px] w-full text-center">
+        <div className="mb-6"><HomeReturnButton /></div>
         <div className="w-20 h-20 rounded-full bg-ndfm-gold/15 border border-ndfm-gold/25 flex items-center justify-center mx-auto mb-6">
           <Clock size={32} className="text-ndfm-gold" />
         </div>

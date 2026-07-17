@@ -55,7 +55,7 @@ export default function UcdhTrainingCenter() {
         {user && (
           <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10">
             <div className="bg-ndfm-surface border border-white/8 rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-6">
-              <div className="w-20 h-20 rounded-full bg-ndfm-gold/10 border-2 border-ndfm-gold/30 flex items-center justify-center shrink-0">
+              <div className="w-20 h-20 rounded-full bg-ndfm-gold/10 border-2 border-ndfm-gold/40 flex items-center justify-center shrink-0">
                 <BarChart3 size={32} className="text-ndfm-gold" />
               </div>
               <div className="flex-1 text-center sm:text-left">
@@ -148,12 +148,12 @@ export default function UcdhTrainingCenter() {
                           }
                           setDownloading(null);
                         }}
-                        className="flex items-center gap-3 w-full bg-ndfm-gold/10 border border-ndfm-gold/20 rounded-xl p-3 hover:bg-ndfm-gold/20 transition-colors"
+                        className="flex items-center gap-3 w-full bg-ndfm-gold/10 border border-ndfm-gold/40 rounded-xl p-3 hover:bg-ndfm-gold/20 transition-colors"
                       >
                         {downloading === track.id ? <Loader2 size={16} className="text-ndfm-gold animate-spin shrink-0" /> : <Download size={16} className="text-ndfm-gold shrink-0" />}
                         <div className="flex-1 text-left">
                           <p className="font-sans text-[12px] text-ndfm-gold font-bold">{downloading === track.id ? "Generando..." : "Descargar Certificado"}</p>
-                          <p className="font-sans text-[10px] text-ndfm-gold/60">Certificado de {track.title}</p>
+                          <p className="font-sans text-[10px] text-ndfm-gold/65">Certificado de {track.title}</p>
                         </div>
                         <Award size={14} className="text-ndfm-gold" />
                       </button>

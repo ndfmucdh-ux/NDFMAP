@@ -31,13 +31,13 @@ export default function UcdhUniversitySection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="bg-ndfm-surface border border-white/8 hover:border-ndfm-gold/30 rounded-2xl p-6 text-center group transition-all duration-300 hover:shadow-[0_8px_30px_rgba(209,171,92,0.12)]"
+                className="bg-ndfm-surface border border-white/8 hover:border-ndfm-gold/40 rounded-2xl p-6 text-center group transition-all duration-300 hover:shadow-[0_8px_30px_rgba(209,171,92,0.12)]"
               >
                 <div className="w-14 h-14 rounded-2xl bg-ndfm-gold/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-ndfm-gold/20 transition-colors">
                   <Icon size={26} className="text-ndfm-gold" strokeWidth={1.5} />
                 </div>
                 <h4 className="font-serif font-bold text-white text-[15px] mb-2 group-hover:text-ndfm-gold transition-colors">{p.title}</h4>
-                <p className="font-sans text-ndfm-gold/60 text-[11px] font-semibold tracking-wide uppercase">{p.mentor}</p>
+                <p className="font-sans text-ndfm-gold/65 text-[11px] font-semibold tracking-wide uppercase">{p.mentor}</p>
               </motion.div>
             );
           })}

@@ -32,7 +32,7 @@ export default function UcdhContactSection() {
               <button
                 key={a.label}
                 onClick={() => { navigate(a.href); window.scrollTo(0, 0); }}
-                className="flex items-center gap-2.5 bg-ndfm-gold/10 hover:bg-ndfm-gold border border-ndfm-gold/30 hover:border-ndfm-gold text-ndfm-gold hover:text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3.5 rounded-full transition-all duration-300 shadow-lg hover:shadow-gold w-full sm:w-auto justify-center"
+                className="flex items-center gap-2.5 bg-ndfm-gold/10 hover:bg-ndfm-gold border border-ndfm-gold/40 hover:border-ndfm-gold text-ndfm-gold hover:text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3.5 rounded-full transition-all duration-300 shadow-lg hover:shadow-gold w-full sm:w-auto justify-center"
               >
                 <Icon size={16} /> {a.label} <ArrowRight size={13} />
               </button>

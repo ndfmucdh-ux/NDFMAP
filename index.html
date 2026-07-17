@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="es" style="background-color:#171411">
   <head>
+    <script>
+      (function() {
+        const applyDarkSurface = function() {
+          document.documentElement.style.backgroundColor = '#171411';
+          document.documentElement.style.colorScheme = 'dark';
+          if (document.body) document.body.style.backgroundColor = '#171411';
+        };
+        applyDarkSurface();
+        document.addEventListener('DOMContentLoaded', applyDarkSurface, { once: true });
+      })();
+    </script>
     <meta charset="UTF-8" />
     <link rel="preload" as="image" href="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/3ae4a295e_Avivamiento1.jpg" fetchpriority="high" />
     <link rel="icon" type="image/jpeg" href="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg" />
@@ -23,6 +34,9 @@
         window.history.scrollRestoration = 'manual';
       }
       document.documentElement.style.setProperty('-webkit-overflow-scrolling', 'touch');
+      document.documentElement.style.backgroundColor = '#171411';
+      document.body.style.backgroundColor = '#171411';
+      document.documentElement.style.colorScheme = 'dark';
 
       const savedTheme = localStorage.getItem('ndfm-theme');
       const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;

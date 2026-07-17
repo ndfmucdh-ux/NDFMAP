@@ -94,6 +94,7 @@ export default function CampusMapSection() {
   const [selected, setSelected] = useState(null);
   const [mapCenter, setMapCenter] = useState(MI_CENTER);
   const [mapKey, setMapKey] = useState(0);
+  const [mapReady, setMapReady] = useState(false);
 
   useEffect(() => {
     base44.entities.Campus.filter({ status: "active" }, "name", 100).then(data => {
@@ -106,6 +107,7 @@ export default function CampusMapSection() {
     setSelected(campus.id);
     const coords = getCoordsForCampus(campus);
     setMapCenter(coords);
+    setMapReady(false);
     setMapKey(k => k + 1);
   };
 
@@ -134,13 +136,15 @@ export default function CampusMapSection() {
       {/* Map + Cards Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
         {/* Map */}
-        <div className="lg:col-span-3 rounded-2xl overflow-hidden border border-white/10 bg-ndfm-surface" style={{ height: 360 }}>
+        <div className="relative h-64 md:h-80 lg:h-96 lg:col-span-3 rounded-2xl overflow-hidden border border-white/10 bg-ndfm-surface">
+          {!mapReady && <div className="absolute inset-0 z-10 animate-pulse rounded-2xl bg-ndfm-surface/50 transition-opacity" aria-label="Cargando mapa" />}
           <MapContainer
             key={mapKey}
             center={mapCenter}
             zoom={selected ? 11 : DEFAULT_ZOOM}
             scrollWheelZoom={false}
-            style={{ height: "100%", width: "100%" }}
+            whenReady={() => setMapReady(true)}
+            style={{ height: "100%", width: "100%", opacity: mapReady ? 1 : 0, transition: "opacity 200ms ease" }}
             className="z-0"
           >
             <TileLayer

@@ -154,6 +154,21 @@ canvas, pre, code, .recharts-wrapper, .recharts-surface,
 }
 body { top: 0 !important; }
 
+/* Google Translate widget — retain the app's dark, high-contrast presentation. */
+.goog-te-banner-frame, .goog-te-menu-value, .goog-te-menu2, .goog-te-menu2-item div, .goog-te-menu2-item:link div, .goog-te-menu2-item:visited div {
+  background-color: #1a1a1a !important;
+  color: #F5F0E6 !important;
+  border-color: rgba(209,171,92,0.4) !important;
+}
+.goog-te-gadget { color: transparent !important; }
+.goog-te-gadget .goog-te-combo {
+  color: #F5F0E6 !important;
+  background-color: #1a1a1a !important;
+  border: 1px solid rgba(209,171,92,0.4) !important;
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
 /* Quick page fade-in to mask reload flash */
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 

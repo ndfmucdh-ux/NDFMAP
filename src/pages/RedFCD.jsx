@@ -75,8 +75,8 @@ export default function RedFCD() {
         )}
 
         <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: '75dvh' }}>
-          <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
-            <BackButton />
+          <div className="max-w-[800px] mx-auto mb-6">
+            <BackButton fallback="/" />
           </div>
 
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
