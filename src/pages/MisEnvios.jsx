@@ -8,6 +8,7 @@ import BackButton from "../components/BackButton";
 import { FileText, ClipboardList, Calendar, Heart, Hand, CheckCircle2, Clock, ChevronRight, Inbox } from "lucide-react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import AccountGate from "../components/shared/AccountGate";
 
 const FILTERS = [
   { id: "all", label: "Todos", icon: Inbox },
@@ -133,8 +134,15 @@ export default function MisEnvios() {
 
   if (!user) {
     return (
-      <div className="bg-ndfm-dark min-h-screen flex items-center justify-center">
-        <p className="text-white/40 font-sans text-[14px]">Inicia sesión para ver tus envíos.</p>
+      <div className="bg-ndfm-dark min-h-screen">
+        <Nav />
+        <MobileHeader title="Mis Envíos" />
+        <div className="pt-28 pb-16">
+          <AccountGate
+            title="Mis Envíos"
+            message="Inicia sesión para ver tus formularios, registros de eventos, peticiones y solicitudes."
+          />
+        </div>
       </div>
     );
   }

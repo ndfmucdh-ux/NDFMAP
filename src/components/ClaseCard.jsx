@@ -40,13 +40,6 @@ export default function ClaseCard({ cls, isOpen, onToggle, isCompleted, onToggle
           </span>
         </div>
 
-        {/* Class Number */}
-        <div className="absolute top-4 right-4 z-10">
-          <span className="bg-black/50 backdrop-blur-md text-white/70 font-sans text-[11px] font-bold px-3 py-1.5 rounded-full border border-white/10">
-            Clase {cls.id}
-          </span>
-        </div>
-
         {/* Title overlay */}
         <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 z-10">
           <div className="flex items-end justify-between gap-4">

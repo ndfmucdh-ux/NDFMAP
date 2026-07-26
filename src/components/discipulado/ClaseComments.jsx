@@ -4,7 +4,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { MessageSquare, Send, Heart, Trash2 } from "lucide-react";
 
 export default function ClaseComments({ claseId }) {
-  const { user } = useAuth();
+  const { user, navigateToLogin } = useAuth();
   const [comments, setComments] = useState([]);
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
@@ -52,6 +52,14 @@ export default function ClaseComments({ claseId }) {
         Comentarios ({comments.length})
       </h4>
 
+      {!user && (
+        <button
+          onClick={() => navigateToLogin()}
+          className="w-full mb-5 flex items-center justify-center gap-2 bg-ndfm-gold/10 border border-ndfm-gold/25 text-ndfm-gold font-sans text-[12px] font-bold py-3 rounded-xl hover:bg-ndfm-gold/20 transition-colors"
+        >
+          <MessageSquare size={14} /> Inicia sesión para comentar
+        </button>
+      )}
       {user && (
         <div className="flex gap-3 mb-5">
           <div className="w-8 h-8 rounded-full bg-ndfm-gold/20 flex items-center justify-center shrink-0 text-ndfm-gold font-sans font-bold text-[11px]">

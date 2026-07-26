@@ -46,6 +46,7 @@ import ExploreModal from "../components/profile/ExploreModal";
 import SpiritualJourney from "../components/profile/SpiritualJourney";
 import AiInsightsPanel from "../components/insights/AiInsightsPanel";
 import VolunteerShiftsCard from "../components/profile/VolunteerShiftsCard";
+import AccountGate from "../components/shared/AccountGate";
 import { motion } from "framer-motion";
 
 export default function PerfilPage() {
@@ -212,10 +213,10 @@ export default function PerfilPage() {
 
       <div className="py-8 lg:py-16 px-4 lg:px-20 max-w-[1200px] mx-auto pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-16 overflow-x-hidden">
         {!user ? (
-          <div className="flex flex-col items-center justify-center py-20">
-            <div className="w-10 h-10 border-4 border-ndfm-gold/30 border-t-ndfm-gold rounded-full animate-spin mb-4" />
-            <p className="font-sans text-white/40 text-[13px]">Cargando tu perfil...</p>
-          </div>
+          <AccountGate
+            title="Crea tu perfil NDFM"
+            message="Inicia sesión o crea una cuenta gratis para ver tu perfil, tu progreso espiritual, tus eventos y mucho más."
+          />
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 w-full min-w-0">
             

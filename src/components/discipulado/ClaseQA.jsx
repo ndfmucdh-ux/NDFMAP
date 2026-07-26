@@ -4,7 +4,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { HelpCircle, Send, CheckCircle2, Clock, MessageSquare } from "lucide-react";
 
 export default function ClaseQA({ claseId, claseTitle }) {
-  const { user } = useAuth();
+  const { user, navigateToLogin } = useAuth();
   const [questions, setQuestions] = useState([]);
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
@@ -49,6 +49,14 @@ export default function ClaseQA({ claseId, claseTitle }) {
         Preguntas y Respuestas ({questions.length})
       </h4>
 
+      {!user && (
+        <button
+          onClick={() => navigateToLogin()}
+          className="w-full mb-5 flex items-center justify-center gap-2 bg-ndfm-gold/10 border border-ndfm-gold/25 text-ndfm-gold font-sans text-[12px] font-bold py-3 rounded-xl hover:bg-ndfm-gold/20 transition-colors"
+        >
+          <HelpCircle size={14} /> Inicia sesión para hacer una pregunta
+        </button>
+      )}
       {user && (
         <div className="flex gap-3 mb-5">
           <div className="flex-1 flex gap-2">

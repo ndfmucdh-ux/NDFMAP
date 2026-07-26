@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import lazyWithRetry from "@/lib/lazyWithRetry";
 import Nav from "../components/Nav";
 import Hero from "../components/Hero";
+import Footer from "../components/Footer";
 import HomeSectionWrapper from "../components/HomeSectionWrapper";
 import HomeSectionFallback from "../components/home/HomeSectionFallback";
 import { base44 } from "@/api/base44Client";
@@ -102,7 +103,7 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-ndfm-dark overflow-x-hidden min-h-screen no-global-pad">
+    <div className="bg-ndfm-dark overflow-x-hidden min-h-screen">
       <Nav />
       <Hero />
       <Suspense fallback={null}>
@@ -135,8 +136,7 @@ export default function Home() {
         })}
       </div>
 
-      {/* Minimal spacer — just clears tab bar */}
-      <div className="lg:hidden h-[6px]" />
+      <Footer />
       {editMode && (
         <Suspense fallback={null}>
           <HomeEditMode sections={sectionOrder} onSave={handleSaveSections} onClose={() => setEditMode(false)} />
