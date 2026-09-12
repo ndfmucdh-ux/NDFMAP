@@ -1,16 +1,16 @@
 import lazyWithRetry from '@/lib/lazyWithRetry';
 export const growthTabs = [
-  { id: 'devocionales', label: 'Devocionales', description: 'Una reflexión para conectar la Palabra con tu vida diaria.', component: lazyWithRetry(() => import('@/pages/Devocionales')) },
-  { id: 'biblia', label: 'Biblia', description: 'Lee, escucha, compara y guarda tus notas. BTX3 · Fuente: Bolls.life.', component: lazyWithRetry(() => import('@/pages/BibliaPage')) },
-  { id: 'planes', label: 'Planes de lectura', description: 'Elige un plan y continúa desde donde te quedaste.', component: lazyWithRetry(() => import('@/pages/PlanesLectura')) },
-  { id: 'clases', label: 'Discipulado', description: 'Lecciones por nivel, preguntas y conversaciones para seguir creciendo.', component: lazyWithRetry(() => import('@/pages/ClasesDiscipulado')) },
-  { id: 'rutas', label: 'Rutas', description: 'Un recorrido guiado, paso a paso, con tu progreso guardado.', component: lazyWithRetry(() => import('@/pages/RutasAprendizaje')) },
-  { id: 'retos', label: 'Retos', description: 'Pequeñas prácticas para vivir tu fe con constancia.', component: lazyWithRetry(() => import('@/pages/RetosEspirituales')) },
+  { id: 'devocionales', label: 'Devocionales', labelEn: 'Devotionals', description: 'Una reflexión para conectar la Palabra con tu vida diaria.', descriptionEn: 'A reflection connecting the Word with your daily life.', component: lazyWithRetry(() => import('@/pages/Devocionales')) },
+  { id: 'biblia', label: 'Biblia', labelEn: 'Bible', description: 'Lee, escucha, compara y guarda tus notas. BTX3 · Fuente: Bolls.life.', descriptionEn: 'Read, listen, compare, and save your notes. BTX3 · Source: Bolls.life.', component: lazyWithRetry(() => import('@/pages/BibliaPage')) },
+  { id: 'planes', label: 'Planes de lectura', labelEn: 'Reading plans', description: 'Elige un plan y continúa desde donde te quedaste.', descriptionEn: 'Choose a plan and continue where you left off.', component: lazyWithRetry(() => import('@/pages/PlanesLectura')) },
+  { id: 'clases', label: 'Discipulado', labelEn: 'Discipleship', description: 'Lecciones por nivel, preguntas y conversaciones para seguir creciendo.', descriptionEn: 'Level-based lessons, questions, and conversations to keep growing.', component: lazyWithRetry(() => import('@/pages/ClasesDiscipulado')) },
+  { id: 'rutas', label: 'Rutas', labelEn: 'Paths', description: 'Un recorrido guiado, paso a paso, con tu progreso guardado.', descriptionEn: 'A guided, step-by-step journey with saved progress.', component: lazyWithRetry(() => import('@/pages/RutasAprendizaje')) },
+  { id: 'retos', label: 'Retos', labelEn: 'Challenges', description: 'Pequeñas prácticas para vivir tu fe con constancia.', descriptionEn: 'Small practices for living your faith consistently.', component: lazyWithRetry(() => import('@/pages/RetosEspirituales')) },
 ];
 export const prayerTabs = [
-  { id: 'peticiones', label: 'Peticiones y respuestas', description: 'Comparte una petición, acompaña a otros y da gracias por las respuestas.', component: lazyWithRetry(() => import('@/pages/SistemaOracion')) },
-  { id: 'salas', label: 'Orar juntos', description: 'Entra a una sala de intercesión o comparte una petición con el equipo pastoral.', component: lazyWithRetry(() => import('@/pages/CanalOracion')) },
-  { id: 'circulos', label: 'Mis círculos', description: 'Grupos de oración y estudio, conversaciones y miembros en un mismo espacio.', component: lazyWithRetry(() => import('@/pages/CirculosOracion')) },
+  { id: 'peticiones', label: 'Peticiones y respuestas', labelEn: 'Requests and answers', description: 'Comparte una petición, acompaña a otros y da gracias por las respuestas.', descriptionEn: 'Share a request, support others, and give thanks for answered prayers.', component: lazyWithRetry(() => import('@/pages/SistemaOracion')) },
+  { id: 'salas', label: 'Orar juntos', labelEn: 'Pray together', description: 'Entra a una sala de intercesión o comparte una petición con el equipo pastoral.', descriptionEn: 'Join an intercession room or share a request with the pastoral team.', component: lazyWithRetry(() => import('@/pages/CanalOracion')) },
+  { id: 'circulos', label: 'Mis círculos', labelEn: 'My circles', description: 'Grupos de oración y estudio, conversaciones y miembros en un mismo espacio.', descriptionEn: 'Prayer and study groups, conversations, and members in one place.', component: lazyWithRetry(() => import('@/pages/CirculosOracion')) },
 ];
 export const eventTabs = [
   { id: 'agenda', label: 'Agenda', description: 'Busca por categoría, consulta el calendario y conoce cada encuentro.', component: lazyWithRetry(() => import('@/pages/CalendarioEventos')) },
@@ -22,11 +22,11 @@ export const messageTabs = [
   { id: 'series', label: 'Por serie', description: 'Sigue una enseñanza de principio a fin.', component: lazyWithRetry(() => import('@/pages/SeriesPredicaciones')) },
 ];
 export const firstStepTabs = [
-  { id: 'bienvenida', label: 'Soy nuevo', description: 'Conoce nuestra casa y dinos cómo podemos acompañarte.', component: lazyWithRetry(() => import('@/pages/Onboarding')) },
-  { id: 'clase', label: 'Clase de bienvenida', description: 'Conoce nuestra visión e inscríbete a Primeros Pasos.', component: lazyWithRetry(() => import('@/pages/PrimerosPasosHub')) },
-  { id: 'fe', label: 'Comenzar en la fe', description: 'Lecturas y pasos sencillos para tu nueva vida con el Padre.', component: lazyWithRetry(() => import('@/pages/NuevosCreyentes')) },
+  { id: 'bienvenida', label: 'Soy nuevo', labelEn: 'I’m new', description: 'Conoce nuestra casa y dinos cómo podemos acompañarte.', descriptionEn: 'Meet our church and tell us how we can support you.', component: lazyWithRetry(() => import('@/pages/Onboarding')) },
+  { id: 'clase', label: 'Clase de bienvenida', labelEn: 'Welcome class', description: 'Conoce nuestra visión e inscríbete a Primeros Pasos.', descriptionEn: 'Learn our vision and register for First Steps.', component: lazyWithRetry(() => import('@/pages/PrimerosPasosHub')) },
+  { id: 'fe', label: 'Comenzar en la fe', labelEn: 'Begin in faith', description: 'Lecturas y pasos sencillos para tu nueva vida con el Padre.', descriptionEn: 'Simple readings and steps for your new life with the Father.', component: lazyWithRetry(() => import('@/pages/NuevosCreyentes')) },
 ];
 export const mentorshipTabs = [
-  { id: 'mentores', label: 'Encontrar acompañamiento', description: 'Conoce a los mentores y solicita un encuentro.', component: lazyWithRetry(() => import('@/pages/MinisterioMentores')) },
-  { id: 'proceso', label: 'Mi proceso', description: 'Solicitudes, conversaciones, sesiones y metas de tu mentoría.', component: lazyWithRetry(() => import('@/pages/Mentoria')) },
+  { id: 'mentores', label: 'Encontrar acompañamiento', labelEn: 'Find support', description: 'Conoce a los mentores y solicita un encuentro.', descriptionEn: 'Meet the mentors and request a conversation.', component: lazyWithRetry(() => import('@/pages/MinisterioMentores')) },
+  { id: 'proceso', label: 'Mi proceso', labelEn: 'My journey', description: 'Solicitudes, conversaciones, sesiones y metas de tu mentoría.', descriptionEn: 'Requests, conversations, sessions, and goals in your mentorship journey.', component: lazyWithRetry(() => import('@/pages/Mentoria')) },
 ];

@@ -1,3 +1,3 @@
 import WorkspacePage from '@/components/remodel/WorkspacePage';
 import { prayerTabs } from '@/components/remodel/spaceTabs';
-export default function OracionHub() { return <WorkspacePage title="Oremos juntos." description="Un espacio para compartir lo que llevas en el corazón, acompañar a otros y dar gracias." tabs={prayerTabs} />; }
+export default function OracionHub() { return <WorkspacePage title="Oremos juntos." titleEn="Let’s pray together." description="Un espacio para compartir lo que llevas en el corazón, acompañar a otros y dar gracias." descriptionEn="A place to share what is on your heart, support others, and give thanks." tabs={prayerTabs} />; }

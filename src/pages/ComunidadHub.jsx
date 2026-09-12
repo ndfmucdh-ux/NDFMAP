@@ -17,20 +17,22 @@ import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import SpaceFrame from '@/components/remodel/SpaceFrame';
 import CalmCommunityCard from '@/components/comunidad/CalmCommunityCard';
 import { visibleNavigation } from '@/components/navigation/navigationVisibility';
+import { useLanguage } from '@/context/LanguageContext';
 
 const DEFAULT_SECTIONS = [
-  { icon: "MessageCircle", label: "Chat Comunitario", desc: "Únete a canales en tiempo real para oración, eventos y discipulado.", href: "/chat", image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&q=80" },
-  { icon: "Home", label: "Casas de Vida", desc: "Grupos pequeños que se reúnen en hogares para crecer en comunidad.", href: "/casas-de-vida", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80" },
-  { icon: "Heart", label: "Sistema de Oración", desc: "Únete a la red de intercesión de NDFM y presenta tus peticiones.", href: "/oracion", image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80" },
-  { icon: "Star", label: "Testimonios Escritos", desc: "Lee y comparte historias de lo que el Padre está haciendo en nuestra comunidad.", href: "/testimonios", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80" },
-  { icon: "Video", label: "Testimonios Multimedia", desc: "Muro de testimonios en video con historias reales de transformación.", href: "/testimonios-multimedia", image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=700&q=80" },
-  { icon: "Users", label: "Nuevos — Onboarding", desc: "¿Eres nuevo en NDFM? Conoce los pasos para conectarte a la familia.", href: "/onboarding", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=80" },
+  { icon: 'MessageCircle', label: 'Chat Comunitario', label_en: 'Community Chat', desc: 'Únete a canales en tiempo real para oración, eventos y discipulado.', desc_en: 'Join real-time channels for prayer, events, and discipleship.', href: '/chat' },
+  { icon: 'Home', label: 'Casas de Vida', label_en: 'Life Groups', desc: 'Grupos pequeños que se reúnen en hogares para crecer en comunidad.', desc_en: 'Small groups meeting in homes to grow in community.', href: '/casas-de-vida' },
+  { icon: 'Heart', label: 'Sistema de Oración', label_en: 'Prayer', desc: 'Únete a la red de intercesión de NDFM y presenta tus peticiones.', desc_en: 'Join the NDFM intercession network and share your prayer requests.', href: '/oracion' },
+  { icon: 'Star', label: 'Testimonios Escritos', label_en: 'Written Testimonies', desc: 'Lee y comparte historias de lo que el Padre está haciendo en nuestra comunidad.', desc_en: 'Read and share stories of what the Father is doing in our community.', href: '/testimonios' },
+  { icon: 'Video', label: 'Testimonios Multimedia', label_en: 'Video Testimonies', desc: 'Muro de testimonios en video con historias reales de transformación.', desc_en: 'Video testimonies featuring real stories of transformation.', href: '/testimonios-multimedia' },
+  { icon: 'Users', label: 'Nuevos — Onboarding', label_en: 'New here', desc: '¿Eres nuevo en NDFM? Conoce los pasos para conectarte a la familia.', desc_en: 'New to NDFM? Discover the steps to connect with our church family.', href: '/onboarding' },
 ];
 
 const ICON_MAP = { MessageCircle, Home, Heart, Star, Video, Users };
 
 export default function ComunidadHub() {
   const { user } = useAuth();
+  const { lang } = useLanguage();
   const isAdmin = isAdminRole(user);
   const [sections, setSections] = useState(DEFAULT_SECTIONS);
   const [editIdx, setEditIdx] = useState(null);
@@ -73,16 +75,18 @@ export default function ComunidadHub() {
   };
 
   return (
-    <SpaceFrame title="La vida se comparte." eyebrow="Conectar" description="Encuentra compañía, comparte tu historia y participa en la vida de nuestra casa.">
+    <SpaceFrame title="La vida se comparte." titleEn="Life is meant to be shared." eyebrow="Conectar" eyebrowEn="Connect" description="Encuentra compañía, comparte tu historia y participa en la vida de nuestra casa." descriptionEn="Find community, share your story, and take part in the life of our church.">
       <div className="embedded-space">
       {isAdmin && <div className="max-w-6xl mx-auto px-5"><button onClick={() => { setForm({ icon: 'Star', label: '', desc: '', href: '/', image: '' }); setEditIdx(-1); }} className="min-h-11 rounded-full bg-calm-sage text-calm-paper px-5">Añadir sección</button></div>}
-      <details className="max-w-6xl mx-auto px-5 py-4"><summary className="font-display text-2xl min-h-11 cursor-pointer">Encuentros y actividad de la comunidad</summary>
+      <details className="max-w-6xl mx-auto px-5 py-4"><summary className="font-display text-2xl min-h-11 cursor-pointer">{lang === 'en' ? 'Community gatherings and activity' : 'Encuentros y actividad de la comunidad'}</summary>
       <div className="px-4 lg:px-20 pt-8 relative z-20">
         <div className="max-w-[1200px] mx-auto">
           <MinistryDailyQuest
             ministryId="comunidad-hub"
             questTitle="Participa en Comunidad"
+            questTitleEn="Join the Community"
             questDescription="Envía un mensaje en el chat o comenta en un testimonio"
+            questDescriptionEn="Send a chat message or comment on a testimony"
             xpReward={15}
           />
         </div>
@@ -109,7 +113,7 @@ export default function ComunidadHub() {
         <div className="max-w-[1200px] mx-auto">
           <div className="flex items-center gap-2 mb-6">
             <Calendar size={16} className="text-ndfm-gold" />
-            <span className="font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase">EVENTOS DE LA COMUNIDAD</span>
+            <span className="font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase">{lang === 'en' ? 'COMMUNITY EVENTS' : 'EVENTOS DE LA COMUNIDAD'}</span>
           </div>
           <EventosMiniSection />
         </div>
@@ -124,7 +128,7 @@ export default function ComunidadHub() {
 
       </details>
       <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {visibleNavigation(sections.map((s, sourceIndex) => ({ ...s, sourceIndex }))).map(s => <CalmCommunityCard key={s.href} section={s} onEdit={isAdmin ? () => { setForm(s); setEditIdx(s.sourceIndex); } : undefined} onDelete={isAdmin ? () => handleDeleteTile(s.sourceIndex) : undefined} />)}
+        {visibleNavigation(sections.map((s, sourceIndex) => ({ ...DEFAULT_SECTIONS.find(item => item.href === s.href), ...s, sourceIndex }))).map(s => <CalmCommunityCard key={s.href} section={s} onEdit={isAdmin ? () => { setForm(s); setEditIdx(s.sourceIndex); } : undefined} onDelete={isAdmin ? () => handleDeleteTile(s.sourceIndex) : undefined} />)}
       </div>
 
       {/* Edit Tile Modal */}

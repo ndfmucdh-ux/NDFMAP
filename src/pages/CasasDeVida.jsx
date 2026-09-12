@@ -170,7 +170,9 @@ export default function CasasDeVida() {
           <MinistryDailyQuest
             ministryId="casas"
             questTitle="Anfitrión Fiel"
+            questTitleEn="Faithful Host"
             questDescription="Invita a alguien nuevo a tu Casa de Vida esta semana"
+            questDescriptionEn="Invite someone new to your Life Group this week"
             xpReward={40}
           />
           <MinistryBadges ministryType="men" />

@@ -2,10 +2,14 @@ import { Suspense } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import SpaceFrame from '@/components/remodel/SpaceFrame';
 import { EmbeddedSpaceContext } from '@/components/remodel/EmbeddedSpaceContext';
+import { useLanguage } from '@/context/LanguageContext';
 
-export default function WorkspacePage({ title, description, tabs, defaultArea }) {
+export default function WorkspacePage({ title, titleEn, description, descriptionEn, tabs, defaultArea }) {
   const [params] = useSearchParams();
-  const selected = tabs.find(tab => tab.id === params.get('area')) || tabs.find(tab => tab.id === defaultArea) || tabs[0];
+  const { lang, t } = useLanguage();
+  const localizedTabs = tabs.map(tab => ({ ...tab, label: lang === 'en' ? tab.labelEn || tab.label : tab.label, description: lang === 'en' ? tab.descriptionEn || tab.description : tab.description }));
+  const selected = localizedTabs.find(tab => tab.id === params.get('area')) || localizedTabs.find(tab => tab.id === defaultArea) || localizedTabs[0];
+  const localizedTitle = lang === 'en' ? titleEn || title : title;
   const Panel = selected.component;
   const href = tab => {
     const next = new URLSearchParams(params);
@@ -13,17 +17,17 @@ export default function WorkspacePage({ title, description, tabs, defaultArea })
     next.set('area', tab.id);
     return '?' + next.toString();
   };
-  return <SpaceFrame title={title} description={description}>
+  return <SpaceFrame title={title} titleEn={titleEn} description={description} descriptionEn={descriptionEn}>
     <div className="max-w-6xl mx-auto px-5 lg:px-10">
-      <nav aria-label={`Secciones de ${title}`} className="space-tabs flex gap-2 overflow-x-auto pb-4 border-b border-calm-line">
-        {tabs.map(tab => <Link key={tab.id} to={href(tab)} aria-current={selected.id === tab.id ? 'page' : undefined} className={`inline-flex items-center justify-center min-h-11 shrink-0 rounded-full px-5 text-sm border ${selected.id === tab.id ? 'bg-calm-sage text-calm-paper border-calm-sage' : 'bg-calm-paper text-calm-muted border-calm-line hover:border-calm-sage'}`}>{tab.label}</Link>)}
+      <nav aria-label={`${localizedTitle}: ${t('common.explore')}`} className="space-tabs flex gap-2 overflow-x-auto pb-4 border-b border-calm-line">
+        {localizedTabs.map(tab => <Link key={tab.id} to={href(tab)} aria-current={selected.id === tab.id ? 'page' : undefined} className={`inline-flex items-center justify-center min-h-11 shrink-0 rounded-full px-5 text-sm border ${selected.id === tab.id ? 'bg-calm-sage text-calm-paper border-calm-sage' : 'bg-calm-paper text-calm-muted border-calm-line hover:border-calm-sage'}`}>{tab.label}</Link>)}
       </nav>
       <p className="text-calm-muted text-sm py-5">{selected.description}</p>
     </div>
     <section aria-label={selected.label} className={selected.id === 'biblia' ? 'embedded-bible pb-10' : 'embedded-space pb-10'}>
       <EmbeddedSpaceContext.Provider value={true}>
-        <Suspense fallback={<div role="status" className="max-w-5xl mx-auto px-6 py-12 text-calm-muted">Cargando {selected.label.toLowerCase()}…</div>}>
-          <Panel key={selected.id + ':' + params.toString()} />
+        <Suspense fallback={<div role="status" className="max-w-5xl mx-auto px-6 py-12 text-calm-muted">{t('common.loading')} {selected.label.toLocaleLowerCase(lang)}…</div>}>
+          <Panel key={`${selected.id}:${lang}:${params.toString()}`} />
         </Suspense>
       </EmbeddedSpaceContext.Provider>
     </section>

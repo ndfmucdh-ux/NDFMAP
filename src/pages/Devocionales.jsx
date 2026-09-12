@@ -313,7 +313,9 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
         <MinistryDailyQuest
           ministryId="devocional"
           questTitle="Reflexión Diaria"
+          questTitleEn="Daily Reflection"
           questDescription="Lee el devocional de hoy y comparte tu reflexión"
+          questDescriptionEn="Read today’s devotional and share your reflection"
           xpReward={25}
         />
       </div>

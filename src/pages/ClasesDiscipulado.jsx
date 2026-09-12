@@ -194,7 +194,9 @@ export default function ClasesDiscipulado() {
         <MinistryDailyQuest
           ministryId="discipulado"
           questTitle="Clase del Día"
+          questTitleEn="Today’s Class"
           questDescription="Completa una clase de discipulado y aplica los puntos de acción"
+          questDescriptionEn="Complete a discipleship class and apply its action points"
           xpReward={35}
         />
       </div>

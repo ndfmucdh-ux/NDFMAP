@@ -189,7 +189,9 @@ export default function PlanesLectura() {
         <MinistryDailyQuest
           ministryId="planes-lectura"
           questTitle="Lectura del Día"
+          questTitleEn="Today’s Reading"
           questDescription="Completa tu lectura bíblica del plan de hoy y gana puntos"
+          questDescriptionEn="Complete today’s reading-plan passage and earn points"
           xpReward={25}
         />
       </div>

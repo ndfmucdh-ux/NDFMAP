@@ -135,7 +135,7 @@ export default function SistemaOracion() {
       <PageHero pageId="sistema-oracion" icon={Flame} tag="MINISTERIO DE INTERCESIÓN" title="Muro de Oración" subtitle="No estás solo en tus batallas. Somos una familia que clama, intercede y cree en el poder milagroso de la oración unida." image="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1800&q=85" mobileTitle="Muro de Oración" />
 
       <div className="pt-8 px-6 lg:px-20 max-w-[1300px] mx-auto relative z-20">
-        <MinistryDailyQuest ministryId="oracion" questTitle="Intercesor del Día" questDescription="Ora por 3 peticiones en el muro de oración" xpReward={30} />
+        <MinistryDailyQuest ministryId="oracion" questTitle="Intercesor del Día" questTitleEn="Intercessor of the Day" questDescription="Ora por 3 peticiones en el muro de oración" questDescriptionEn="Pray for three requests on the prayer wall" xpReward={30} />
       </div>
 
       <PullToRefresh onRefresh={async () => { const d = await base44.entities.PeticionOracion.list("-created_date", 50); setPeticiones(d); }} className="w-full">
