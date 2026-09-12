@@ -4,6 +4,22 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Stage-one palette: scoped surfaces keep unmigrated pages readable. */
+:root, .dark {
+  --calm-bg: 40 23% 95%;
+  --calm-paper: 40 27% 97%;
+  --calm-sand: 38 25% 89%;
+  --calm-ink: 225 10% 10%;
+  --calm-muted: 220 10% 35%;
+  --calm-sage: 113 10% 31%;
+  --calm-accent: 31 61% 35%;
+  --calm-line: 37 15% 81%;
+  --calm-slate: 217 20% 22%;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -84,6 +100,34 @@ body::before {
   background-color: #171411;
   z-index: -1;
   pointer-events: none;
+}
+
+/* The remodel is opt-in per surface, not an inversion of legacy pages. */
+html:has(.calm-home), body:has(.calm-home), #root:has(.calm-home),
+html:has(.calm-home)::before, body:has(.calm-home)::before {
+  background-color: hsl(var(--calm-bg)) !important;
+}
+html:has(.calm-home) { color-scheme: light !important; }
+.calm-home, .calm-dialog { color-scheme: light; }
+.calm-home, #main-content:has(.calm-home), .bg-calm-bg:has(.calm-home) {
+  background-color: hsl(var(--calm-bg)) !important;
+}
+.calm-home :where(a, button):focus-visible, .calm-dialog :where(a, button):focus-visible {
+  outline-color: hsl(var(--calm-sage));
+}
+.calm-mobile-nav {
+  background: hsl(var(--calm-paper) / 0.98) !important;
+  border-top: 1px solid hsl(var(--calm-line)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.calm-mobile-nav button svg, .calm-mobile-nav button span { color: hsl(var(--calm-muted)) !important; }
+.calm-mobile-nav button[aria-current='page'] svg, .calm-mobile-nav button[aria-current='page'] span { color: hsl(var(--calm-sage)) !important; }
+.calm-mobile-nav button span { font-size: 0.6875rem !important; }
+.calm-mobile-nav .pointer-events-none { background: hsl(var(--calm-sage)) !important; }
+body:has(.calm-dialog) .calm-mobile-nav { z-index: 40 !important; }
+@media (max-width: 1023px) {
+  .calm-home { padding-bottom: calc(54px + env(safe-area-inset-bottom)); }
 }
 
 /* Disable tap highlight globally for native feel */

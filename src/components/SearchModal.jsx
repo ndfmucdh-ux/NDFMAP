@@ -2,12 +2,12 @@ import { useState, useEffect } from "react";
 import { Search, X, Calendar, Newspaper, Users, Video, FileText, BookOpen, Bookmark, ArrowRight, Clock, TrendingUp, Heart, MessageCircle, Flame } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
+import { isHiddenDestination } from '@/components/navigation/navigationVisibility';
 
 const QUICK_LINKS = [
   { label: "Devocionales", href: "/devocionales", icon: Flame, color: "text-orange-400" },
   { label: "Calendario", href: "/calendario", icon: Calendar, color: "text-cyan-400" },
   { label: "Oración", href: "/oracion", icon: Heart, color: "text-rose-400" },
-  { label: "Red FCD", href: "/red-fcd", icon: Users, color: "text-purple-400" },
   { label: "Red UCDH", href: "/red-ucdh", icon: Users, color: "text-amber-400" },
   { label: "En Vivo", href: "/transmision", icon: Video, color: "text-red-400" },
 ];
@@ -70,8 +70,8 @@ export default function SearchModal({ isOpen, onClose }) {
         setResults({
           events: evts.filter(e => e.title?.toLowerCase().includes(q) || e.description?.toLowerCase().includes(q) || e.category?.toLowerCase().includes(q)),
           news: nws.filter(n => n.title?.toLowerCase().includes(q) || n.excerpt?.toLowerCase().includes(q)),
-          ministries: mins.filter(m => m.name?.toLowerCase().includes(q) || m.description?.toLowerCase().includes(q)),
-          sermons: sermonsData.filter(s => s.title?.toLowerCase().includes(q) || s.speaker?.toLowerCase().includes(q) || s.series?.toLowerCase().includes(q)),
+          ministries: mins.filter(m => !isHiddenDestination(m.href) && (m.name?.toLowerCase().includes(q) || m.description?.toLowerCase().includes(q))),
+          sermons: sermonsData.filter(s => s.network !== 'fcd' && (s.title?.toLowerCase().includes(q) || s.speaker?.toLowerCase().includes(q) || s.series?.toLowerCase().includes(q))),
           resources: resourcesData.filter(r => r.title?.toLowerCase().includes(q) || r.description?.toLowerCase().includes(q) || r.category?.toLowerCase().includes(q)),
           devotionals: devosData.filter(d => d.title?.toLowerCase().includes(q) || d.reflexion?.toLowerCase().includes(q) || d.aplicacion?.toLowerCase().includes(q)),
           bible: bibleResults

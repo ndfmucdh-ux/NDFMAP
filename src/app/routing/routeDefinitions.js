@@ -1,3 +1,5 @@
+import { isHiddenDestination } from '@/components/navigation/navigationVisibility';
+
 export const routeDefinitions = [
   { path: '/', page: 'Home', title: 'Home', domain: 'public' },
   { path: '/calendario', page: 'CalendarioEventos', title: 'Calendar', domain: 'events' },
@@ -105,6 +107,6 @@ export const routeDefinitions = [
   { path: '/mis-envios', page: 'MisEnvios', title: 'My Submissions', domain: 'forms' },
   { path: '/asistencia-dashboard', page: 'AsistenciaDashboard', title: 'Attendance Dashboard', domain: 'attendance' },
   { path: '/miembros', page: 'NuevosMiembros', title: 'Members', domain: 'people' },
-];
+].map(route => isHiddenDestination(route.path) ? { path: route.path, redirectTo: '/', title: 'Inicio', domain: 'redirect' } : route);
 
 export const routeMetadata = Object.fromEntries(routeDefinitions.map(({ path, title }) => [path, title]));

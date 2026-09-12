@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { useLocation } from 'react-router-dom';
 import lazyWithRetry from '@/lib/lazyWithRetry';
 import { TenantProvider } from '@/context/TenantContext';
 import { AudioPlayerProvider } from '@/context/AudioPlayerContext';
@@ -19,10 +20,11 @@ const DiagnosticsLayer = import.meta.env.DEV
   : null;
 
 export default function AppChrome() {
+  const isCalmHome = useLocation().pathname === '/';
   return (
     <TenantProvider>
       <AudioPlayerProvider>
-        <div className="w-full min-h-screen bg-ndfm-dark animate-[fadeIn_0.15s_ease-out]">
+        <div className={isCalmHome ? 'w-full min-h-screen no-global-pad bg-calm-bg' : 'w-full min-h-screen bg-ndfm-dark animate-[fadeIn_0.15s_ease-out]'}>
           <SkipLink />
           <ProductionGuard />
           <SwipeBackGuard />
@@ -35,7 +37,7 @@ export default function AppChrome() {
             </Suspense>
           )}
           <DeferredGlobalChrome placement="route" />
-          <main id="main-content" tabIndex={-1} className="min-h-screen focus:outline-none">
+          <main id="main-content" tabIndex={-1} className={isCalmHome ? 'min-h-screen no-global-pad bg-calm-bg focus:outline-none' : 'min-h-screen focus:outline-none'}>
             <RouteErrorBoundary>
               <Suspense fallback={<PageLoader />}>
                 <PageTransition>

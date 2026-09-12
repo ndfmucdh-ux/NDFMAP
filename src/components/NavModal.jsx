@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import NavModalCard from "./NavModalCard";
 import { nativeHaptics } from "@/lib/native";
+import { visibleNavigation } from '@/components/navigation/navigationVisibility';
 
 /*
  * NavModal — iOS-style centered sheet with:
@@ -357,7 +358,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage, her
 
   if (!mounted) return null;
 
-  const filteredItems = items ? items.filter(i => i.type !== "section" && i.type !== "divider" && i.href) : [];
+  const filteredItems = visibleNavigation(items || []).filter(i => i.type !== "section" && i.type !== "divider" && i.href);
   const hero = heroImage || HERO_IMAGES[label] || FALLBACK_IMG;
   const isOpen_ = phase === "open";
   const isDismissing = phase === "dismissing";

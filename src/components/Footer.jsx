@@ -1,8 +1,10 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
+import CalmHomeFooter from '@/components/home/CalmHomeFooter';
 import { useTenant } from "@/context/TenantContext";
 
 export default function Footer() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { currentCampus } = useTenant();
   const campusName = currentCampus?.name || "Michigan";
 
@@ -18,6 +20,8 @@ export default function Footer() {
     { label: "Mis Envíos", href: "/mis-envios" },
     { label: "Novedades", href: "/changelog" },
   ];
+
+  if (location.pathname === '/') return <CalmHomeFooter />;
 
   return (
     <footer className="hidden lg:block bg-ndfm-deeper border-t border-[rgba(209,171,92,0.12)] pt-16 pb-16 px-6 lg:px-20">

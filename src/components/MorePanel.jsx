@@ -1,5 +1,6 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
+import { visibleNavigation } from '@/components/navigation/navigationVisibility';
 import { X, Search, BookOpen, Play, Calendar, Heart, MessageSquare, Download, Bell, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Users, Home, Map, Share2, Headphones, Bot, BarChart3, ShoppingBag, User, Settings, Shield, Baby, Music, Tv, Footprints } from "lucide-react";
 
 const LEADER_ROLES = ["super_admin", "master_admin", "admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
@@ -137,7 +138,7 @@ export default function MorePanel({ onClose, onOpenSearch }) {
   const userRole = user?.role || "user";
   const isLeader = LEADER_ROLES.includes(userRole);
 
-  const allCategories = isLeader ? [...MEMBER_CATEGORIES, ...LEADER_CATEGORIES] : MEMBER_CATEGORIES;
+  const allCategories = visibleNavigation(isLeader ? [...MEMBER_CATEGORIES, ...LEADER_CATEGORIES] : MEMBER_CATEGORIES);
 
   const go = (href) => {
     onClose();
@@ -171,7 +172,6 @@ export default function MorePanel({ onClose, onOpenSearch }) {
             { label: "📖 Biblia", href: "/biblia" },
             { label: "🔥 Retos", href: "/retos" },
             { label: "🙏 Oración", href: "/oracion" },
-            { label: "⛪ FCD", href: "/red-fcd" },
             { label: "🏠 UCDH", href: "/red-ucdh" },
           ].map(q => (
             <button key={q.href} onClick={() => go(q.href)} className="shrink-0 px-3.5 py-2 rounded-full bg-white/[0.06] border border-white/[0.08] font-sans text-[11px] font-semibold text-white/60 active:bg-ndfm-gold/15 active:text-ndfm-gold active:border-ndfm-gold/25 transition-colors">

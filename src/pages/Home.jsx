@@ -22,7 +22,7 @@ const HomeEditMode = lazyWithRetry(() => import("../components/HomeEditMode"));
 const BattlePassCrown = lazyWithRetry(() => import("../components/BattlePassCrown"));
 const FusionEventsBanner = lazyWithRetry(() => import("../components/fusion/FusionEventsBanner"));
 const EventsTile = lazyWithRetry(() => import("../components/EventsTile"));
-const SermonsTile = lazyWithRetry(() => import("../components/SermonsTile"));
+const SermonsTile = lazyWithRetry(() => import("@/components/home/CalmRecentMessages"));
 const DevotionalTile = lazyWithRetry(() => import("../components/DevotionalTile"));
 const LeaderDashboard = lazyWithRetry(() => import("../components/dashboard/LeaderDashboard"));
 const SECTION_MAP = {
@@ -103,7 +103,7 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-ndfm-dark overflow-x-hidden min-h-screen">
+    <div className="calm-home bg-calm-bg text-calm-ink overflow-x-hidden min-h-screen no-global-pad">
       <Nav />
       <Hero />
       <Suspense fallback={null}>
@@ -112,7 +112,7 @@ export default function Home() {
 
       {/* Edit mode — triggered by double-tap on home sections area */}
 
-      <div className="home-sections" onDoubleClick={() => { if (user) setEditMode(true); }}>
+      <div className="calm-home-sections" onDoubleClick={() => { if (user) setEditMode(true); }}>
         {sectionOrder.map((id, idx) => {
           const Component = SECTION_MAP[id];
           if (!Component || Component === null) return null;
@@ -129,13 +129,14 @@ export default function Home() {
               onMoveDown={() => handleMoveDown(idx)}
             >
               <Suspense fallback={<HomeSectionFallback />}>
-                <Component />
+                <div className={['navtiles', 'sermons', 'fusion_events'].includes(id) ? '' : 'bg-ndfm-dark text-white'}><Component /></div>
               </Suspense>
             </HomeSectionWrapper>
           );
         })}
       </div>
 
+      {!sectionOrder.includes('sermons') && <Suspense fallback={<HomeSectionFallback />}><SermonsTile /></Suspense>}
       <Footer />
       {editMode && (
         <Suspense fallback={null}>

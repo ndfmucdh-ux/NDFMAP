@@ -8,10 +8,10 @@ import { nativeHaptics } from "@/lib/native";
 
 const TABS = [
   { label: "Inicio",      path: "/",              icon: Home },
-  { label: "Devocional",  path: "/devocionales",   icon: Sprout },
-  { label: "Eventos",     path: "/calendario",     icon: CalendarDays },
+  { label: "Crecer",      path: "/devocionales",   icon: Sprout },
+  { label: "Vivir",       path: "/calendario",     icon: CalendarDays },
   { label: "Casas",       path: "/casas-de-vida",  icon: UsersRound },
-  { label: "Comunidad",   path: "/comunidad",      icon: Heart },
+  { label: "Conectar",    path: "/comunidad",      icon: Heart },
   { label: "Perfil",      path: "/perfil",         icon: User },
 ];
 
@@ -126,8 +126,8 @@ export default function MobileTabBar() {
 
   return (
     <>
-      {/* ═══ Top action icons ═══ */}
-      <div
+      {/* Home has a single integrated header; other screens keep their controls. */}
+      {location.pathname !== '/' && <div
         className="lg:hidden fixed top-0 right-0 z-[52] flex items-center gap-2 pr-3"
         style={{ paddingTop: "calc(env(safe-area-inset-top) + 12px)" }}
       >
@@ -164,12 +164,12 @@ export default function MobileTabBar() {
             <User size={18} className="text-ndfm-gold" />
           )}
         </button>
-      </div>
+      </div>}
 
       {/* ═══ Bottom Tab Bar — Native iOS flush to absolute edge ═══ */}
       <nav
         aria-label="Navegación principal móvil"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-[52]"
+        className={`lg:hidden fixed bottom-0 left-0 right-0 z-[52] ${location.pathname === '/' ? 'calm-mobile-nav' : ''}`}
         style={{
           background: "rgba(18,16,13,0.98)",
           backdropFilter: "blur(50px) saturate(180%)",

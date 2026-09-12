@@ -2,6 +2,8 @@
  * Home navigation tile definitions — single source of truth.
  * Tiles with `leaderOnly: true` are filtered at render time.
  */
+import { visibleNavigation } from '@/components/navigation/navigationVisibility';
+
 const HOME_TILES = [
   // ── Redes Apostólicas ──
   {
@@ -194,4 +196,4 @@ const HOME_TILES = [
   },
 ];
 
-export default HOME_TILES;
+export default visibleNavigation(HOME_TILES);

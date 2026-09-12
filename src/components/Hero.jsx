@@ -1,70 +1,25 @@
-import { Link } from "react-router-dom";
-import { useTenant } from "@/context/TenantContext";
-
-const HERO_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/3ae4a295e_Avivamiento1.jpg";
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { useTenant } from '@/context/TenantContext';
 
 export default function Hero() {
   const { currentCampus } = useTenant();
-  const campusName = currentCampus?.name || "Michigan";
-
   return (
-    <section id="inicio" aria-label="Hero principal" className="relative overflow-hidden">
-      {/* === MOBILE HERO — Compact, no buttons === */}
-      <div className="lg:hidden relative flex flex-col items-center justify-center px-6" style={{ height: '30svh', minHeight: '220px', paddingTop: 'calc(env(safe-area-inset-top) + 40px)', paddingBottom: 20 }}>
-        <div className="absolute inset-0 overflow-hidden">
-          <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" fetchPriority="high" decoding="async" style={{ transform: 'translateZ(0)', filter: 'brightness(0.8) saturate(1.4)' }} />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0908]/30 via-[#0F0D0B]/40 to-[#171411]" />
-        </div>
-
-        <div className="relative z-10 text-center w-full max-w-[400px]">
-          <h1 className="tracking-[-0.02em] leading-[0.88]" style={{ fontSize: "clamp(38px,10vw,52px)", letterSpacing: "-0.5px", fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, background: "linear-gradient(135deg, #e8e8ec 0%, #c0c0c8 25%, #f0f0f4 50%, #a8a8b4 75%, #d8d8e0 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-            Nación de Fe
-          </h1>
-          <p className="font-sans font-bold text-ndfm-gold tracking-wide leading-[1] mt-3" style={{ fontSize: "clamp(14px,3.8vw,20px)" }}>
-            {campusName}
-          </p>
-          <Link to="/onboarding" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-ndfm-gold px-5 font-sans text-[12px] font-bold text-ndfm-dark shadow-gold transition-[transform,background-color] duration-200 active:scale-95 motion-reduce:transition-none">
-            Planear mi visita
-          </Link>
-        </div>
-      </div>
-
-      {/* === DESKTOP HERO — Full immersive === */}
-      <div className="hidden lg:flex relative h-[75vh] min-h-[500px] items-center justify-center">
-        <div className="absolute inset-0">
-          <img src={HERO_IMAGE} alt="Nación de Fe Michigan" className="w-full h-full object-cover" fetchPriority="high" decoding="async" style={{ filter: 'brightness(0.8) saturate(1.4)' }} />
-          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(15,13,11,0.4)] via-[rgba(15,13,11,0.2)] to-[rgba(15,13,11,0.85)]" />
-        </div>
-
-        <div className="relative z-10 text-center px-6 max-w-[800px] mx-auto">
-          <h1 className="mb-2 tracking-[-0.02em]" style={{ fontSize: "clamp(56px,8vw,100px)", lineHeight: 0.90, fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, background: "linear-gradient(135deg, #e8e8ec 0%, #c0c0c8 25%, #f0f0f4 50%, #a8a8b4 75%, #d8d8e0 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-            Nación de Fe
-          </h1>
-          <p className="font-sans font-bold text-ndfm-gold tracking-wide mt-3" style={{ fontSize: "clamp(28px,4vw,48px)", lineHeight: 0.95 }}>
-            {campusName}
-          </p>
-
-          <div className="flex items-center justify-center gap-4 my-6">
-            <div className="w-12 h-px bg-ndfm-gold/40" />
-            <div className="w-2 h-2 rounded-full bg-ndfm-gold" />
-            <div className="w-12 h-px bg-ndfm-gold/40" />
+    <section id="inicio" className="bg-calm-bg text-calm-ink">
+      <div className="max-w-6xl mx-auto px-6 lg:px-10 pt-10 pb-10 lg:pt-16 lg:pb-16 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div>
+          <p className="font-body text-xs uppercase tracking-widest text-calm-sage mb-5">Una Casa de Hijos · {currentCampus?.name || 'Michigan'}</p>
+          <h1 className="font-display font-normal text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-none">Una casa de fe.<br /><em className="text-calm-sage font-normal">Un lugar para ti.</em></h1>
+          <p className="font-body text-base lg:text-lg text-calm-muted leading-relaxed mt-6 max-w-md">Para acercarte al Padre, compartir la vida y dar tu próximo paso. Caminamos juntos, a tu ritmo.</p>
+          <div className="flex flex-wrap gap-3 mt-8 font-body text-sm">
+            <Link to="/onboarding" className="min-h-12 inline-flex items-center justify-center gap-3 rounded-full bg-calm-ink text-calm-paper px-6 hover:bg-calm-sage transition-colors">Planear mi visita <ArrowRight size={16} /></Link>
+            <Link to="/blog-predicaciones" className="min-h-12 inline-flex items-center justify-center rounded-full border border-calm-line px-6 hover:border-calm-sage transition-colors">Escuchar un mensaje</Link>
           </div>
-
-          <p className="font-sans text-[12px] font-bold tracking-[5px] text-white/50 uppercase mb-3">
-            Red Apostólica UCDH
-          </p>
-          <p className="font-serif text-white/60 text-[18px] leading-relaxed max-w-[500px] mx-auto mb-10">
-            Casa Apostólica de Avivamiento — Discipulando naciones desde {campusName}.
-          </p>
-
-          {/* Buttons removed — live system handles streaming announcements */}
         </div>
-
-        {/* Scroll cue */}
-        <div className="absolute bottom-8 right-8 flex flex-col items-center gap-2 z-10 animate-scroll-pulse">
-          <span className="font-sans text-[9px] tracking-[3px] text-white/30 uppercase rotate-90 origin-center mb-4">scroll</span>
-          <div className="w-px h-12 bg-gradient-to-b from-white/30 to-transparent" />
-        </div>
+        <figure>
+          <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/3ae4a295e_Avivamiento1.jpg" alt="Nuestra comunidad reunida en Nación de Fe" fetchPriority="high" className="aspect-[4/3] lg:aspect-[5/4] w-full object-cover rounded-3xl" />
+          <figcaption className="font-body text-xs text-calm-muted mt-3">Nación de Fe · Fe que se vive en comunidad.</figcaption>
+        </figure>
       </div>
     </section>
   );

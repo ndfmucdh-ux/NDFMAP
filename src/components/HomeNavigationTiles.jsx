@@ -1,120 +1,36 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { ChevronRight } from "lucide-react";
-import NavModal from "./NavModal";
-import { useAuth } from "@/lib/AuthContext";
-import { nativeHaptics } from "@/lib/native";
-import { LEADER_ROLES } from "@/lib/roles";
-import HOME_TILES from "@/data/homeTiles";
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useAuth } from '@/lib/AuthContext';
+import { isLeaderRole } from '@/lib/roles';
+import HOME_TILES from '@/data/homeTiles';
+import CalmSpaceCard from '@/components/home/CalmSpaceCard';
+import CalmNavigationDialog from '@/components/home/CalmNavigationDialog';
 
-// Tile data imported from data/homeTiles.js
-
-function TileItem({ tile, onOpenModal, onNavigate }) {
-  const hasItems = tile.items && tile.items.length > 0;
-
-  if (tile.isScripture) {
-    return (
-      <div
-        className="w-full relative overflow-hidden rounded-2xl h-[82px] lg:h-[80px]"
-        style={{ border: '1px solid rgba(209,171,92,0.30)', boxShadow: '0 4px 20px rgba(209,171,92,0.12), 0 2px 8px rgba(0,0,0,0.3)' }}
-      >
-        <img src={tile.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: 'brightness(0.45) saturate(1.3)', objectPosition: tile.imgPos || 'center 30%' }} loading="lazy" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
-        <div className="relative z-10 flex items-center justify-center h-full px-5 text-center">
-          <div>
-            <span className="font-serif font-black text-ndfm-gold text-[20px] tracking-wide block">{tile.label}</span>
-            <span className="font-sans text-[10px] text-white/30 tracking-[2px] uppercase block mt-0.5">{tile.subtitle}</span>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  const handleClick = () => {
-    if (hasItems) { onOpenModal(tile); return; }
-    onNavigate(tile.href);
-  };
-
-  return (
-    <button
-      onClick={handleClick}
-      className="w-full relative overflow-hidden rounded-2xl h-[82px] lg:h-[80px] active:scale-[0.98]"
-      style={{
-        WebkitTapHighlightColor: 'transparent',
-        transition: 'transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1)',
-        border: '1px solid rgba(209,171,92,0.30)',
-        boxShadow: '0 4px 20px rgba(209,171,92,0.12), 0 2px 8px rgba(0,0,0,0.3)',
-      }}
-    >
-      <img src={tile.image} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ filter: `brightness(${tile.imgBrightness || 0.50}) saturate(1.3)`, objectPosition: tile.imgPos || 'center 30%' }} loading="lazy" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-transparent" />
-      <div className="relative z-10 flex items-center justify-center h-full px-5">
-        <span className="font-sans font-bold text-white text-[17px] tracking-wide">{tile.label}</span>
-        <ChevronRight size={16} className="text-ndfm-gold/30 shrink-0 absolute right-5" />
-      </div>
-    </button>
-  );
-}
-
+const DESCRIPTIONS = {
+  'Próximos Pasos': 'Conoce nuestra casa y encuentra acompañamiento para comenzar.',
+  Crecer: 'La Palabra, lecturas y aprendizajes para cultivar tu fe cada día.',
+  Conectar: 'Comparte la vida, encuentra apoyo y ora en comunidad.',
+  Ministerios: 'Un espacio para cada etapa de la vida. Un lugar para servir.',
+  Vivir: 'Encuentros, mensajes y experiencias para vivir nuestra fe juntos.',
+  Sembrar: 'Acompaña la misión de nuestra casa con tu generosidad.',
+};
 export default function HomeNavigationTiles() {
-  const navigate = useNavigate();
   const { user } = useAuth();
-  const [modalTile, setModalTile] = useState(null);
-
-  const userRole = user?.role || "user";
-
-  const handleNavigate = (href) => {
-    nativeHaptics.impact('Light');
-    setModalTile(null);
-    navigate(href);
-    window.scrollTo({ top: 0 });
-  };
-
-  const handleOpenModal = (tile) => {
-    nativeHaptics.impact('Light');
-    setModalTile(tile);
-  };
-
-
-
-  const visibleTiles = HOME_TILES
-    .filter(tile => !tile.leaderOnly || LEADER_ROLES.includes(userRole))
-    .map(tile => {
-      if (tile.items) {
-        return { ...tile, items: tile.items.filter(item => !item.leaderOnly || LEADER_ROLES.includes(userRole)) };
-      }
-      return tile;
-    });
-
-  const modalItems = modalTile?.items?.map(sub => ({
-    label: sub.label,
-    href: sub.href,
-    ...(sub.image ? { image: sub.image } : {}),
-  })) || null;
-
+  const [group, setGroup] = useState(null);
+  const tiles = HOME_TILES.filter(tile => !tile.leaderOnly || isLeaderRole(user)).map(tile => ({ ...tile, items: tile.items?.filter(item => !item.leaderOnly || isLeaderRole(user)) }));
+  const primary = Object.keys(DESCRIPTIONS).map(label => tiles.find(tile => tile.label === label)).filter(Boolean);
+  const secondary = tiles.filter(tile => !DESCRIPTIONS[tile.label] && !tile.isScripture);
   return (
-    <section className="pt-4 px-3 lg:px-20 max-w-[1200px] mx-auto" style={{ paddingBottom: 0, marginBottom: 0 }}>
-      <div className="space-y-1.5">
-        {visibleTiles.map(tile => (
-          <TileItem
-            key={tile.label}
-            tile={tile}
-            onOpenModal={handleOpenModal}
-            onNavigate={handleNavigate}
-          />
-        ))}
+    <section aria-labelledby="home-spaces-heading" className="max-w-6xl mx-auto px-6 lg:px-10 py-10 lg:py-14">
+      <div className="mb-8"><p className="text-calm-sage font-body text-xs uppercase tracking-widest mb-3">La vida de nuestra casa</p><h2 id="home-spaces-heading" className="font-display text-4xl font-normal text-calm-ink">Encuentra tu próximo paso.</h2></div>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
+        {primary.map((tile, index) => <CalmSpaceCard key={tile.label} tile={{ ...tile, description: DESCRIPTIONS[tile.label] }} index={index} onOpen={setGroup} />)}
       </div>
-
-      <NavModal
-        isOpen={!!modalTile}
-        onClose={() => setModalTile(null)}
-        label={modalTile?.label || ""}
-        items={modalItems}
-        heroImage={modalTile?.image}
-        heroImagePos={modalTile?.imgPos}
-      />
-
-
+      <div className="flex flex-wrap items-center gap-x-7 gap-y-2 border-t border-calm-line mt-8 pt-5 font-body text-sm text-calm-sage">
+        {secondary.map(tile => <button key={tile.label} onClick={() => setGroup(tile)} className="min-h-11 hover:underline">{tile.label}</button>)}
+        <Link to="/casas-de-vida" className="inline-flex items-center min-h-11 hover:underline">Casas de Vida</Link>
+      </div>
+      <CalmNavigationDialog group={group} onClose={() => setGroup(null)} />
     </section>
   );
 }

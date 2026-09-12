@@ -69,7 +69,7 @@ export default function Donaciones() {
 
   const totalDonado = donaciones.reduce((acc, curr) => acc + curr.amount, 0);
 
-  // Removed secure checkout — only Tithe.ly and Mercantile are used
+  // Online giving uses the existing Mercantile link.
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
@@ -122,17 +122,13 @@ export default function Donaciones() {
                 <CreditCard className="text-ndfm-gold" size={22} /> Sembrar en Línea
               </h2>
               <div className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4">
                   <motion.a whileHover={{ scale: 1.03, y: -4 }} whileTap={{ scale: 0.98 }}
                     href="https://app.autobooks.co/pay/nacion-de-fe-una-casa-de-hijos" target="_blank" rel="noopener noreferrer"
                     className="relative h-28 bg-white rounded-3xl overflow-hidden flex items-center justify-center group border border-ndfm-gold/10 shadow-lg hover:shadow-[0_12px_40px_rgba(209,171,92,0.15)] transition-shadow">
                     <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b97d02512_uuid873CAAE0-C908-4CAA-8513-11EA4C50DBF9code001library1type1mode1loctruecaptrue.jpeg" alt="Mercantile Bank" className="w-[80%] h-[80%] object-contain" />
                   </motion.a>
-                  <motion.a whileHover={{ scale: 1.03, y: -4 }} whileTap={{ scale: 0.98 }}
-                    href="https://give.tithe.ly/my-church" target="_blank" rel="noopener noreferrer"
-                    className="relative h-28 bg-[#2A303C] rounded-3xl overflow-hidden flex items-center justify-center group border border-ndfm-gold/10 shadow-lg hover:shadow-[0_12px_40px_rgba(209,171,92,0.15)] transition-shadow">
-                    <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/95b7dfee1_Image5.jpg" alt="Tithe.ly" className="w-full h-full object-cover" />
-                  </motion.a>
+
                 </div>
               </div>
 

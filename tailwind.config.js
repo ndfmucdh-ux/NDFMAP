@@ -10,6 +10,15 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+            'calm-bg': 'hsl(var(--calm-bg))',
+            'calm-paper': 'hsl(var(--calm-paper))',
+            'calm-sand': 'hsl(var(--calm-sand))',
+            'calm-ink': 'hsl(var(--calm-ink))',
+            'calm-muted': 'hsl(var(--calm-muted))',
+            'calm-sage': 'hsl(var(--calm-sage))',
+            'calm-accent': 'hsl(var(--calm-accent))',
+            'calm-line': 'hsl(var(--calm-line))',
+            'calm-slate': 'hsl(var(--calm-slate))',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: { DEFAULT: 'hsl(var(--card))', foreground: 'hsl(var(--card-foreground))' },
@@ -35,6 +44,9 @@ module.exports = {
   			'ndfm-gray': '#706B61',
   		},
   		fontFamily: {
+            heading: ['var(--font-heading)'],
+            display: ['var(--font-display)'],
+            body: ['var(--font-body)'],
   			serif: ['Playfair Display', 'Georgia', 'Times New Roman', 'serif'],
   			sans: ['DM Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
   		},

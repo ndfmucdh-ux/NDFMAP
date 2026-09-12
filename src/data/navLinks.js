@@ -2,6 +2,8 @@
  * Main navigation links — single source of truth used by Nav and NavModal.
  * Items with `leaderOnly: true` are filtered at render time via isLeaderRole().
  */
+import { visibleNavigation } from '@/components/navigation/navigationVisibility';
+
 const navLinks = [
   {
     label: "INICIO",
@@ -122,4 +124,4 @@ const navLinks = [
   },
 ];
 
-export default navLinks;
+export default visibleNavigation(navLinks);

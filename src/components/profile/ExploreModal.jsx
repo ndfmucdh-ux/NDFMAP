@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
+import { visibleNavigation } from '@/components/navigation/navigationVisibility';
 import { X, Search, BookOpen, Play, Calendar, Heart, MessageSquare, Download, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Users, Home, Map, Share2, Headphones, Bot, BarChart3, ShoppingBag, Settings, Shield, Baby, Music, Tv, Footprints } from "lucide-react";
 
 const LEADER_ROLES = ["super_admin", "master_admin", "admin", "pastor", "lider", "worship_leader", "av_team", "production", "floor_manager"];
@@ -157,7 +158,7 @@ export default function ExploreModal({ onClose }) {
   const isLeader = LEADER_ROLES.includes(user?.role || "user");
   const [search, setSearch] = useState("");
 
-  const allCats = isLeader ? [...MEMBER_CATEGORIES, ...LEADER_CATEGORIES] : MEMBER_CATEGORIES;
+  const allCats = visibleNavigation(isLeader ? [...MEMBER_CATEGORIES, ...LEADER_CATEGORIES] : MEMBER_CATEGORIES);
 
   const filteredCats = search.length >= 2
     ? allCats.map(c => ({ ...c, items: c.items.filter(i => i.label.toLowerCase().includes(search.toLowerCase())) })).filter(c => c.items.length > 0)

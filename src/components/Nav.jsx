@@ -10,6 +10,7 @@ import { isLeaderRole } from "@/lib/roles";
 import useUnreadNotifications from "@/hooks/useUnreadNotifications";
 import navLinks from "@/data/navLinks";
 import LanguageToggle from "@/components/LanguageToggle";
+import CalmHomeHeader from '@/components/home/CalmHomeHeader';
 
 
 
@@ -91,6 +92,8 @@ export default function Nav() {
     const el = document.querySelector(href);
     if (el) window.scrollTo({ top: el.offsetTop - 72, behavior: 'smooth' });
   };
+
+  if (location.pathname === '/') return <><CalmHomeHeader onSearch={() => setSearchOpen(true)} unreadCount={unreadCount} /><SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} /></>;
 
   return (
     <>
