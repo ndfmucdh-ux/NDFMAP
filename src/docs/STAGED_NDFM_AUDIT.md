@@ -20,11 +20,11 @@ Routes: `/crecer`; canonical child areas `/devocionales`, `/biblia`, `/planes-le
 ### Stage 2 — Conectar (shared audit implemented)
 Routes: `/comunidad`, `/noticias`, `/chat`, `/testimonios`, `/testimonios-multimedia`, `/muro-de-fe`, `/directorio`, `/miembros`, `/oracion`, `/peticiones`, `/muro-oracion` (canonical redirect), `/circulos-oracion`, `/canal-oracion`, `/ministerios-hub`, `/nacion-kids`, `/next-gen`, `/generacion-de-fe`, `/next-level`, `/k-mens`, `/k-womens`, legacy ministry aliases, `/voluntarios`, `/casas-de-vida`, `/casa-dashboard?id=…`, `/donaciones`, `/sanctuary`. Shared community, prayer and ministry surfaces now use locale-aware headings, descriptions, cards, calls to action, interest forms and daily practices. Canonical ministry aliases, role gates, records, forms, prayer privacy, Casa leadership access and donation history were preserved.
 
-### Stage 3 — Vivir (inventory complete; audit pending)
-`/calendario`, `/categorias-eventos`, `/registro-eventos`, `/checkin`, `/checkin-event`, `/gather`, `/mensajes`, `/mensajes-hub`, `/blog-predicaciones`, `/sermon`, `/series-predicaciones`, `/audio-sermones`, `/predicadores`, `/galeria`, `/transmision`, `/red-ucdh`, `/sermones-ucdh`, `/multi-site-ucdh`.
+### Stage 3 — Vivir (shared audit implemented; child audit active)
+Routes: `/calendario`, `/categorias-eventos`, `/registro-eventos`, `/checkin`, `/checkin-event`, `/gather`, `/mensajes`, `/mensajes-hub`, `/blog-predicaciones`, `/sermon`, `/series-predicaciones`, `/audio-sermones`, `/predicadores`, `/galeria`, `/transmision`, `/red-ucdh`, `/sermones-ucdh`, `/multi-site-ucdh`. Canonical event and message workspaces now provide ES/EN headings, tab labels, descriptions, loading states, mobile clearance and reduced-motion behavior while preserving registration, playback, series, detail and check-in routes.
 
-### Stage 4 — Yo (inventory complete; audit pending)
-`/perfil`, `/mis-envios`, `/notificaciones`, `/encuestas`, `/formularios`, `/changelog`, `/suscripciones`.
+### Stage 4 — Yo (shared audit implemented; deep profile remains Stage 6)
+Routes: `/perfil`, `/mis-envios`, `/notificaciones`, `/encuestas`, `/formularios`, `/changelog`, `/suscripciones`. Profile entry, submission history, notification states, surveys and forms now expose locale-aware public headings, filters, summaries, calls to action and empty/account states without changing user records or role gates. Deep profile widgets and their dialogs remain assigned to Stage 6.
 
 ### Stage 5 — Líderes (inventory complete; audit pending)
 `/leaders-dashboard`, `/leaders-hub`, `/lumina`, `/tareas`, `/people-crm`, `/chat-pastoral`, `/service-planner`, `/av-team`, `/production-team`, `/floor-managers`, `/admin/centro`, `/admin/reportes`, `/admin/analisis`, `/admin/pastoral`, `/admin/crecimiento`, `/admin/planificador`, `/admin/campus-reportes`, `/panel-voluntarios`, `/guarderia`, `/campus`, `/asistente-ia`, `/asistencia`, `/asistencia-dashboard`, `/shared-data`, `/equipo-ministerial`, `/directorio-talentos`.

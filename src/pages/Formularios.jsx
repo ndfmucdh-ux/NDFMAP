@@ -13,6 +13,7 @@ import FormFillModal from "../components/forms/FormFillModal";
 import FormSuccessScreen from "../components/forms/FormSuccessScreen";
 import { useNavigate } from "react-router-dom";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import { useLanguage } from '@/context/LanguageContext';
 
 const CATEGORIES = ["Todos", "Eventos", "Voluntariado", "Membresía", "Grupos", "Oración", "Mentoría", "Ministerios", "General"];
 const CAT_IMAGES = {
@@ -28,6 +29,7 @@ const CAT_IMAGES = {
 
 export default function Formularios() {
   const { user } = useAuth();
+  const { lang } = useLanguage();
   const isAdmin = isAdminRole(user);
   const navigate = useNavigate();
   const [forms, setForms] = useState([]);
@@ -84,8 +86,8 @@ export default function Formularios() {
   return (
     <div className="bg-ndfm-dark min-h-screen flex flex-col">
       <PageHero
-        pageId="formularios" icon={FileText} tag="FORMULARIOS" title="Centro de Formularios"
-        subtitle="Inscríbete, aplica y conecta con las oportunidades de la iglesia."
+        pageId="formularios" icon={FileText} tag="FORMULARIOS" tagEn="FORMS" title="Centro de Formularios" titleEn="Forms Center"
+        subtitle="Inscríbete, aplica y conecta con las oportunidades de la iglesia." subtitleEn="Register, apply, and connect with opportunities in our church."
         image="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1600&q=80"
         mobileTitle="Formularios"
       >
@@ -108,7 +110,9 @@ export default function Formularios() {
         <MinistryDailyQuest
           ministryId="formularios"
           questTitle="Participa Hoy"
+          questTitleEn="Participate Today"
           questDescription="Completa un formulario disponible y conecta con las oportunidades"
+          questDescriptionEn="Complete an available form and connect with opportunities"
           xpReward={20}
         />
       </div>
@@ -135,15 +139,15 @@ export default function Formularios() {
         ) : forms.length === 0 ? (
           <div className="text-center py-20 bg-ndfm-surface border border-white/5 rounded-3xl">
             <FileText size={48} className="text-white/15 mx-auto mb-4" />
-            <h3 className="font-serif font-bold text-white/50 text-[20px] mb-2">Sin formularios disponibles</h3>
-            <p className="font-sans text-[13px] text-white/30">Vuelve pronto para nuevas oportunidades.</p>
+            <h3 className="font-serif font-bold text-white/50 text-[20px] mb-2">{lang === 'en' ? 'No forms available' : 'Sin formularios disponibles'}</h3>
+            <p className="font-sans text-[13px] text-white/30">{lang === 'en' ? 'Check back soon for new opportunities.' : 'Vuelve pronto para nuevas oportunidades.'}</p>
           </div>
         ) : (
           <div className="space-y-8">
             {pending.length > 0 && (
               <div>
                 <h2 className="font-sans text-[11px] font-bold text-ndfm-gold uppercase tracking-[2px] mb-4 flex items-center gap-2">
-                  <Clock size={14} /> Disponibles ({pending.length})
+                  <Clock size={14} /> {lang === 'en' ? 'Available' : 'Disponibles'} ({pending.length})
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {pending.map(f => (
@@ -156,7 +160,7 @@ export default function Formularios() {
             {completed.length > 0 && (
               <div>
                 <h2 className="font-sans text-[11px] font-bold text-green-400 uppercase tracking-[2px] mb-4 flex items-center gap-2">
-                  <CheckCircle size={14} /> Enviados ({completed.length})
+                  <CheckCircle size={14} /> {lang === 'en' ? 'Submitted' : 'Enviados'} ({completed.length})
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {completed.map(f => (

@@ -8,9 +8,11 @@ import { isAdminRole } from "@/lib/roles";
 import { base44 } from "@/api/base44Client";
 import { motion, AnimatePresence } from "framer-motion";
 import PushSegmentForm from "../components/notificaciones/PushSegmentForm";
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function Notificaciones() {
   const { user } = useAuth();
+  const { lang } = useLanguage();
   const isAdmin = isAdminRole(user);
   const [notificaciones, setNotificaciones] = useState([]);
   const [showAdminForm, setShowAdminForm] = useState(false);
@@ -45,13 +47,13 @@ export default function Notificaciones() {
         <BackButton />
         <div className="mt-8 flex flex-col md:flex-row md:items-center justify-between mb-8 border-b border-white/10 pb-6 gap-4">
           <div>
-            <h1 className="font-serif font-black text-white text-[32px]">Notificaciones</h1>
-            <p className="font-sans text-white/50 text-[14px]">Mantente al día con lo que sucede en la iglesia.</p>
+            <h1 className="font-serif font-black text-white text-[32px]">{lang === 'en' ? 'Notifications' : 'Notificaciones'}</h1>
+            <p className="font-sans text-white/50 text-[14px]">{lang === 'en' ? 'Stay up to date with what is happening in our church.' : 'Mantente al día con lo que sucede en la iglesia.'}</p>
           </div>
           <div className="flex items-center gap-4">
             {isAdmin && (
               <button onClick={() => setShowAdminForm(true)} className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark px-4 py-2 rounded-full font-bold text-[12px] hover:bg-ndfm-gold-light transition-all shadow-gold">
-                <Plus size={14} /> Crear Alerta (Push)
+                <Plus size={14} /> {lang === 'en' ? 'Create alert' : 'Crear Alerta (Push)'}
               </button>
             )}
             <div className="w-12 h-12 bg-ndfm-surface border border-white/10 rounded-full flex items-center justify-center">
@@ -63,8 +65,8 @@ export default function Notificaciones() {
         <div className="space-y-4 relative">
           {!user && (
             <div className="text-center py-20 bg-ndfm-surface border border-white/5 rounded-3xl">
-               <p className="text-white/50 mb-6 font-serif text-[18px]">Inicia sesión para ver tus notificaciones</p>
-               <button onClick={() => base44.auth.redirectToLogin(window.location.href)} className="bg-ndfm-gold text-ndfm-dark px-8 py-3.5 rounded-full font-bold text-sm shadow-gold hover:scale-105 transition-transform">Iniciar Sesión Segura</button>
+               <p className="text-white/50 mb-6 font-serif text-[18px]">{lang === 'en' ? 'Sign in to view your notifications' : 'Inicia sesión para ver tus notificaciones'}</p>
+               <button onClick={() => base44.auth.redirectToLogin(window.location.href)} className="bg-ndfm-gold text-ndfm-dark px-8 py-3.5 rounded-full font-bold text-sm shadow-gold hover:scale-105 transition-transform">{lang === 'en' ? 'Sign in securely' : 'Iniciar Sesión Segura'}</button>
             </div>
           )}
           
@@ -82,7 +84,7 @@ export default function Notificaciones() {
                   <h3 className={`font-serif font-bold text-[18px] ${n.read ? 'text-white/70' : 'text-ndfm-gold'}`}>{n.title}</h3>
                   {!n.read && (
                     <button onClick={() => markAsRead(n.id)} className="flex items-center gap-1.5 text-ndfm-gold/60 hover:text-ndfm-gold transition-colors font-sans text-[11px] font-bold uppercase tracking-wider bg-ndfm-gold/10 px-3 py-1.5 rounded-full">
-                      <CheckCircle2 size={14} /> Marcar Leída
+                      <CheckCircle2 size={14} /> {lang === 'en' ? 'Mark as read' : 'Marcar Leída'}
                     </button>
                   )}
                 </div>
@@ -100,8 +102,8 @@ export default function Notificaciones() {
               <div className="w-20 h-20 bg-black/30 rounded-full flex items-center justify-center mx-auto mb-6">
                 <CheckCircle2 size={32} className="text-white/20" />
               </div>
-              <h3 className="font-serif font-bold text-white text-[22px] mb-2">Estás al día</h3>
-              <p className="text-white/40 font-serif text-[16px]">No tienes notificaciones pendientes en este momento.</p>
+              <h3 className="font-serif font-bold text-white text-[22px] mb-2">{lang === 'en' ? 'You are all caught up' : 'Estás al día'}</h3>
+              <p className="text-white/40 font-serif text-[16px]">{lang === 'en' ? 'You have no pending notifications right now.' : 'No tienes notificaciones pendientes en este momento.'}</p>
             </motion.div>
           )}
         </div>

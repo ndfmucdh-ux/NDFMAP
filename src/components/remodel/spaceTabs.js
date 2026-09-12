@@ -13,13 +13,13 @@ export const prayerTabs = [
   { id: 'circulos', label: 'Mis círculos', labelEn: 'My circles', description: 'Grupos de oración y estudio, conversaciones y miembros en un mismo espacio.', descriptionEn: 'Prayer and study groups, conversations, and members in one place.', component: lazyWithRetry(() => import('@/pages/CirculosOracion')) },
 ];
 export const eventTabs = [
-  { id: 'agenda', label: 'Agenda', description: 'Busca por categoría, consulta el calendario y conoce cada encuentro.', component: lazyWithRetry(() => import('@/pages/CalendarioEventos')) },
-  { id: 'reservar', label: 'Reservar un lugar', description: 'Registra tu asistencia y la de tu familia.', component: lazyWithRetry(() => import('@/pages/RegistroEventos')) },
-  { id: 'inscripciones', label: 'Mis inscripciones', description: 'Consulta tus registros y el estado de cada solicitud.', component: lazyWithRetry(() => import('@/components/events/MyEventRegistrations')) },
+  { id: 'agenda', label: 'Agenda', labelEn: 'Calendar', description: 'Busca por categoría, consulta el calendario y conoce cada encuentro.', descriptionEn: 'Browse by category, check the calendar, and explore each gathering.', component: lazyWithRetry(() => import('@/pages/CalendarioEventos')) },
+  { id: 'reservar', label: 'Reservar un lugar', labelEn: 'Reserve a place', description: 'Registra tu asistencia y la de tu familia.', descriptionEn: 'Register yourself and your family to attend.', component: lazyWithRetry(() => import('@/pages/RegistroEventos')) },
+  { id: 'inscripciones', label: 'Mis inscripciones', labelEn: 'My registrations', description: 'Consulta tus registros y el estado de cada solicitud.', descriptionEn: 'Review your registrations and the status of each request.', component: lazyWithRetry(() => import('@/components/events/MyEventRegistrations')) },
 ];
 export const messageTabs = [
-  { id: 'mensajes', label: 'Todos los mensajes', description: 'Escucha, lee los resúmenes y guarda lo que quieres volver a visitar.', component: lazyWithRetry(() => import('@/pages/BlogPredicaciones')) },
-  { id: 'series', label: 'Por serie', description: 'Sigue una enseñanza de principio a fin.', component: lazyWithRetry(() => import('@/pages/SeriesPredicaciones')) },
+  { id: 'mensajes', label: 'Todos los mensajes', labelEn: 'All messages', description: 'Escucha, lee los resúmenes y guarda lo que quieres volver a visitar.', descriptionEn: 'Listen, read summaries, and save what you want to revisit.', component: lazyWithRetry(() => import('@/pages/BlogPredicaciones')) },
+  { id: 'series', label: 'Por serie', labelEn: 'By series', description: 'Sigue una enseñanza de principio a fin.', descriptionEn: 'Follow a teaching series from beginning to end.', component: lazyWithRetry(() => import('@/pages/SeriesPredicaciones')) },
 ];
 export const firstStepTabs = [
   { id: 'bienvenida', label: 'Soy nuevo', labelEn: 'I’m new', description: 'Conoce nuestra casa y dinos cómo podemos acompañarte.', descriptionEn: 'Meet our church and tell us how we can support you.', component: lazyWithRetry(() => import('@/pages/Onboarding')) },

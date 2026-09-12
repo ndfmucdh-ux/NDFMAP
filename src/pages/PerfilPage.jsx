@@ -48,10 +48,12 @@ import AiInsightsPanel from "../components/insights/AiInsightsPanel";
 import VolunteerShiftsCard from "../components/profile/VolunteerShiftsCard";
 import AccountGate from "../components/shared/AccountGate";
 import { motion } from "framer-motion";
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function PerfilPage() {
   const navigate = useNavigate();
   const { user, logout, checkAppState } = useAuth();
+  const { lang } = useLanguage();
   const isAdmin = isAdminRole(user);
   const isLeader = isLeaderRole(user);
   
@@ -214,8 +216,8 @@ export default function PerfilPage() {
       <div className="py-8 lg:py-16 px-4 lg:px-20 max-w-[1200px] mx-auto pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-16 overflow-x-hidden">
         {!user ? (
           <AccountGate
-            title="Crea tu perfil NDFM"
-            message="Inicia sesión o crea una cuenta gratis para ver tu perfil, tu progreso espiritual, tus eventos y mucho más."
+            title={lang === 'en' ? 'Create your NDFM profile' : 'Crea tu perfil NDFM'}
+            message={lang === 'en' ? 'Sign in or create a free account to view your profile, spiritual progress, events, and more.' : 'Inicia sesión o crea una cuenta gratis para ver tu perfil, tu progreso espiritual, tus eventos y mucho más.'}
           />
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 w-full min-w-0">
@@ -336,8 +338,8 @@ export default function PerfilPage() {
                         <Zap size={16} className="text-ndfm-gold" />
                       </div>
                       <div className="text-left">
-                        <p className="font-sans font-bold text-white text-[14px]">Explorar NDFM</p>
-                        <p className="font-sans text-[10px] text-white/35">Todas las secciones y herramientas</p>
+                        <p className="font-sans font-bold text-white text-[14px]">{lang === 'en' ? 'Explore NDFM' : 'Explorar NDFM'}</p>
+                        <p className="font-sans text-[10px] text-white/35">{lang === 'en' ? 'All sections and tools' : 'Todas las secciones y herramientas'}</p>
                       </div>
                     </div>
                     <Settings size={16} className="text-ndfm-gold/50" />
@@ -345,7 +347,7 @@ export default function PerfilPage() {
 
                   {/* Quick links */}
                   <button onClick={() => navigate("/mis-envios")} className="w-full mt-4 flex items-center justify-center gap-2 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-ndfm-gold/25 rounded-xl py-3 font-sans text-[12px] font-bold text-white/60 hover:text-ndfm-gold transition-all">
-                    <FileText size={14} /> Mis Envíos y Registros
+                    <FileText size={14} /> {lang === 'en' ? 'My Submissions and Registrations' : 'Mis Envíos y Registros'}
                   </button>
                   <button onClick={() => navigate("/shared-data")} className="w-full mt-2 flex items-center justify-center gap-2 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-ndfm-gold/25 rounded-xl py-3 font-sans text-[12px] font-bold text-white/60 hover:text-ndfm-gold transition-all">
                     <Share2 size={14} /> Datos Compartidos
@@ -607,7 +609,7 @@ export default function PerfilPage() {
                 <DeleteAccountSection />
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                   <button onClick={() => logout()} className="flex items-center gap-2 text-white/50 hover:text-white font-sans text-[13px] font-bold bg-white/5 px-8 py-3 rounded-full hover:bg-white/10 transition-colors w-full sm:w-auto">
-                    <LogOut size={15} /> Cerrar sesión segura
+                    <LogOut size={15} /> {lang === 'en' ? 'Sign out securely' : 'Cerrar sesión segura'}
                   </button>
                 </div>
               </div>

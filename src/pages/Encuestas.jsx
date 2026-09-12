@@ -12,9 +12,11 @@ import AiFormHelper from "../components/ai/AiFormHelper";
 import EncuestaFormModal from "../components/encuestas/EncuestaFormModal";
 import { useNavigate } from "react-router-dom";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function Encuestas() {
   const { user } = useAuth();
+  const { lang } = useLanguage();
   const isAdmin = isAdminRole(user);
   const navigate = useNavigate();
   const [encuestas, setEncuestas] = useState([]);
@@ -65,8 +67,8 @@ export default function Encuestas() {
   return (
     <div className="bg-ndfm-dark min-h-screen flex flex-col">
       <PageHero
-        pageId="encuestas" icon={ClipboardList} tag="ENCUESTAS" title="Tu Voz Importa"
-        subtitle="Comparte tu experiencia y ayúdanos a crecer como comunidad de fe."
+        pageId="encuestas" icon={ClipboardList} tag="ENCUESTAS" tagEn="SURVEYS" title="Tu Voz Importa" titleEn="Your Voice Matters"
+        subtitle="Comparte tu experiencia y ayúdanos a crecer como comunidad de fe." subtitleEn="Share your experience and help us grow as a community of faith."
         image="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600&q=80"
         mobileTitle="Encuestas"
       >
@@ -89,7 +91,9 @@ export default function Encuestas() {
         <MinistryDailyQuest
           ministryId="encuestas"
           questTitle="Tu Opinión Cuenta"
+          questTitleEn="Your Feedback Matters"
           questDescription="Responde una encuesta activa y comparte tu experiencia"
+          questDescriptionEn="Answer an active survey and share your experience"
           xpReward={20}
         />
       </div>
@@ -101,15 +105,15 @@ export default function Encuestas() {
         ) : encuestas.length === 0 ? (
           <div className="text-center py-20 bg-ndfm-surface border border-white/5 rounded-3xl">
             <ClipboardList size={48} className="text-white/15 mx-auto mb-4" />
-            <h3 className="font-serif font-bold text-white/50 text-[20px] mb-2">Sin encuestas activas</h3>
-            <p className="font-sans text-[13px] text-white/30">Vuelve pronto para participar.</p>
+            <h3 className="font-serif font-bold text-white/50 text-[20px] mb-2">{lang === 'en' ? 'No active surveys' : 'Sin encuestas activas'}</h3>
+            <p className="font-sans text-[13px] text-white/30">{lang === 'en' ? 'Check back soon to participate.' : 'Vuelve pronto para participar.'}</p>
           </div>
         ) : (
           <div className="space-y-8">
             {pendientes.length > 0 && (
               <div>
                 <h2 className="font-sans text-[11px] font-bold text-ndfm-gold uppercase tracking-[2px] mb-4 flex items-center gap-2">
-                  <Clock size={14} /> Pendientes ({pendientes.length})
+                  <Clock size={14} /> {lang === 'en' ? 'Pending' : 'Pendientes'} ({pendientes.length})
                 </h2>
                 <div className="space-y-4">
                   {pendientes.map(e => (
@@ -122,7 +126,7 @@ export default function Encuestas() {
             {completadas.length > 0 && (
               <div>
                 <h2 className="font-sans text-[11px] font-bold text-green-400 uppercase tracking-[2px] mb-4 flex items-center gap-2">
-                  <CheckCircle size={14} /> Completadas ({completadas.length})
+                  <CheckCircle size={14} /> {lang === 'en' ? 'Completed' : 'Completadas'} ({completadas.length})
                 </h2>
                 <div className="space-y-4">
                   {completadas.map(e => (

@@ -3,19 +3,22 @@ import MobileHeader from "../MobileHeader";
 import BackButton from "../BackButton";
 import EditableHeader from "../EditableHeader";
 import { useEmbeddedSpace } from '@/components/remodel/EmbeddedSpaceContext';
+import { useLanguage } from '@/context/LanguageContext';
 
 /**
  * World-class immersive hero for all major pages.
  * Replaced 3 framer-motion infinite JS loops with CSS-only ambient glow.
  * Background scale-in uses CSS animation instead of motion.div.
  */
-export default function PageHero({ pageId, icon, tag, title, subtitle, image, mobileTitle, backFallback = "/", children }) {
+export default function PageHero({ pageId, icon, tag, tagEn, title, titleEn, subtitle, subtitleEn, image, mobileTitle, mobileTitleEn, backFallback = "/", children }) {
   const embedded = useEmbeddedSpace();
+  const { lang } = useLanguage();
+  const copy = (es, en) => lang === 'en' ? en || es : es;
   if (embedded) return children ? <div className="py-3">{children}</div> : null;
   return (
     <>
       <Nav />
-      <MobileHeader title={mobileTitle || title} />
+      <MobileHeader title={copy(mobileTitle || title, mobileTitleEn || titleEn)} />
       <div className="relative overflow-hidden">
         {/* Ambient gradient orbs — pure CSS, no JS animation loops */}
         <div className="absolute top-20 -left-20 w-[400px] h-[400px] rounded-full bg-ndfm-gold/[0.06] blur-[100px] hidden lg:block" />
@@ -28,9 +31,9 @@ export default function PageHero({ pageId, icon, tag, title, subtitle, image, mo
           <EditableHeader
             pageId={pageId}
             icon={icon}
-            defaultTag={tag}
-            defaultTitle={title}
-            defaultSubtitle={subtitle}
+            defaultTag={copy(tag, tagEn)}
+            defaultTitle={copy(title, titleEn)}
+            defaultSubtitle={copy(subtitle, subtitleEn)}
             defaultImage={image}
           />
           {children}

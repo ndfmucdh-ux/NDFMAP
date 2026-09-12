@@ -1,3 +1,3 @@
 import WorkspacePage from '@/components/remodel/WorkspacePage';
 import { messageTabs } from '@/components/remodel/spaceTabs';
-export default function MensajesPage() { return <WorkspacePage title="Palabras para el camino." description="Mensajes recientes y series para escuchar, reflexionar y llevar la Palabra a tu vida." tabs={messageTabs} />; }
+export default function MensajesPage() { return <WorkspacePage title="Palabras para el camino." titleEn="Words for the journey." description="Mensajes recientes y series para escuchar, reflexionar y llevar la Palabra a tu vida." descriptionEn="Recent messages and series to listen to, reflect on, and carry into your life." tabs={messageTabs} />; }
