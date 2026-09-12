@@ -1,0 +1,23 @@
+.landing-metal-text {
+  color: #e6e7e5;
+  -webkit-text-stroke: 0.02em rgba(209, 171, 92, 0.85);
+  text-shadow: 0 0 0.75rem rgba(209, 171, 92, 0.3);
+}
+
+.landing-enter-button {
+  color: #171411;
+  background: linear-gradient(145deg, #fafaf7 0%, #d9dad7 46%, #aeb0ad 100%);
+  border: 1px solid rgba(245, 224, 173, 0.95);
+  box-shadow:
+    0 0 0 1px rgba(166, 128, 28, 0.45),
+    0 0 1.5rem rgba(209, 171, 92, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.landing-enter-button:hover {
+  background: linear-gradient(145deg, #ffffff 0%, #ecece8 48%, #c8c9c6 100%);
+  box-shadow:
+    0 0 0 1px rgba(209, 171, 92, 0.7),
+    0 0 2rem rgba(209, 171, 92, 0.55),
+    inset 0 1px 0 #ffffff;
+}
