@@ -18,9 +18,13 @@ import DevocionalModal from "../components/DevocionalModal";
 import CategoryTileEditor from "../components/admin/CategoryTileEditor";
 import InsightTriggerButton from "../components/insights/InsightTriggerButton";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import { useLanguage } from "@/context/LanguageContext";
+import { localizeCategory } from "@/i18n/translations";
 
 export default function Devocionales() {
   const { user } = useAuth();
+  const { t, lang, formatNumber } = useLanguage();
+  const catLabel = (cat) => localizeCategory(cat, lang);
   const isAdmin = isAdminRole(user);
   const [devocionales, setDevocionales] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -69,7 +73,7 @@ export default function Devocionales() {
 
   const handleSubscribe = async () => {
     if (!user) {
-      toast.error("Debes iniciar sesión para suscribirte.");
+      toast.error(t('devotionals.toasts.signIn'));
       base44.auth.redirectToLogin(window.location.href);
       return;
     }
@@ -94,10 +98,10 @@ export default function Devocionales() {
         });
       }
       
-      toast.success(!suscrito ? "¡Te has suscrito exitosamente!" : "Suscripción cancelada.");
+      toast.success(!suscrito ? t('devotionals.toasts.subscribed') : t('devotionals.toasts.unsubscribed'));
     } catch (e) {
       console.error(e);
-      toast.error("Error al procesar la suscripción.");
+      toast.error(t('devotionals.toasts.subscribeError'));
     }
     setSuscribing(false);
   };
@@ -210,7 +214,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
         const d = data.find(x => x.id === id);
         if (d) setExpandedId(d.id);
       }
-    }).catch(() => setLoadError('No pudimos cargar los devocionales.')).finally(() => setLoading(false));
+    }).catch(() => setLoadError(true)).finally(() => setLoading(false));
   };
 
   useEffect(() => { loadData(); }, []);
@@ -297,11 +301,11 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
         <div className="relative z-10 max-w-[680px] mx-auto mt-6">
           <div className="flex justify-center gap-4 flex-wrap">
             <button onClick={handleSubscribe} disabled={suscribing} className={`flex items-center justify-center gap-2 font-sans font-bold text-[13px] px-6 py-3 rounded-full transition-all ${suscrito ? 'bg-green-500/15 text-green-400 border border-green-500/30' : 'bg-white text-ndfm-dark hover:bg-white/90 shadow-lg'}`}>
-              {suscribing ? <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" /> : <Bell size={16} />} {suscrito ? "✓ Notificaciones Activas" : "Suscribirme a Novedades"}
+              {suscribing ? <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" /> : <Bell size={16} />} {suscrito ? `✓ ${t('devotionals.subscribed')}` : t('devotionals.subscribe')}
             </button>
             {isAdmin && (
               <button onClick={() => setShowForm(true)} className="flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-                <Plus size={16} /> Añadir Devocional
+                <Plus size={16} /> {t('devotionals.add')}
               </button>
             )}
           </div>
@@ -324,23 +328,23 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
       <div className="flex-1 w-full max-w-[880px] mx-auto px-4 md:px-6 lg:px-0 py-10">
         {/* Filters and Search */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
-          <div className="flex flex-wrap gap-2 justify-center">
+          <div role="group" aria-label={t('reading.categoriesAria')} className="flex flex-wrap gap-2 justify-center">
             {CATEGORIES.map(cat => (
-              <button key={cat} onClick={() => setActiveCategory(cat)}
-                className={`px-5 py-2 rounded-full font-sans text-[12px] font-bold transition-all border ${activeCategory === cat ? 'bg-ndfm-gold text-ndfm-dark border-ndfm-gold shadow-gold' : 'bg-white/5 text-white/60 border-white/10 hover:border-ndfm-gold/50 hover:text-white'}`}>
-                {cat}
+              <button key={cat} onClick={() => setActiveCategory(cat)} aria-pressed={activeCategory === cat}
+                className={`min-h-11 px-5 py-2 rounded-full font-sans text-[12px] font-bold transition-all border ${activeCategory === cat ? 'bg-ndfm-gold text-ndfm-dark border-ndfm-gold shadow-gold' : 'bg-white/5 text-white/60 border-white/10 hover:border-ndfm-gold/50 hover:text-white'}`}>
+                {catLabel(cat)}
               </button>
             ))}
           </div>
           <div className="relative w-full md:w-auto min-w-[280px]">
-            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40" />
-            <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Buscar por título, versículo..." className="w-full bg-white/5 border border-white/10 text-white rounded-full pl-10 pr-4 py-2.5 font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+            <Search size={16} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40" />
+            <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} aria-label={t('devotionals.searchLabel')} placeholder={t('devotionals.searchPlaceholder')} className="w-full bg-white/5 border border-white/10 text-white rounded-full pl-10 pr-4 py-2.5 font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
           </div>
         </div>
 
         {/* Devotional Cards — Grouped by Category when "Todos" selected */}
-        {loading && <p role="status" className="text-calm-muted py-8">Cargando devocionales…</p>}
-        {loadError && <div role="alert" className="py-5">{loadError} <button onClick={loadData} className="underline min-h-11">Reintentar</button></div>}
+        {loading && <p role="status" className="text-calm-muted py-8">{t('devotionals.loading')}</p>}
+        {loadError && <div role="alert" className="py-5">{t('devotionals.loadError')} <button onClick={loadData} className="underline min-h-11">{t('common.retry')}</button></div>}
         {(() => {
           if (loading || loadError) return null;
           const filteredDevos = devocionales.filter(d => {
@@ -354,7 +358,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
             return (
               <div className="text-center py-20">
                 <BookOpen size={48} className="text-white/20 mx-auto mb-4" />
-                <p className="font-serif text-white/40 text-[18px]">Aún no hay devocionales disponibles.</p>
+                <p className="font-serif text-white/40 text-[18px]">{t('devotionals.empty')}</p>
               </div>
             );
           }
@@ -399,13 +403,13 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
             return (
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 {Object.entries(groups).map(([cat, items]) => (
-                  <div key={cat} className="relative h-[160px] md:h-[200px] rounded-[1.5rem] overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all cursor-pointer" onClick={() => setActiveCategory(cat)}>
-                    <img src={CAT_IMAGES[cat] || CAT_IMAGES.General} alt={cat} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  <div key={cat} className="relative h-[160px] md:h-[200px] rounded-[1.5rem] overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all">
+                    <img src={CAT_IMAGES[cat] || CAT_IMAGES.General} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/50 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-5">
-                      <h3 className="font-serif font-black text-white text-[18px] md:text-[22px] leading-tight">{cat}</h3>
-                      <p className="font-sans text-[11px] text-white/50 mt-1">{items.length} devocionales</p>
-                    </div>
+                    <button type="button" onClick={() => setActiveCategory(cat)} aria-label={t('devotionals.openCategory', { category: catLabel(cat) })} className="absolute inset-0 z-10 text-left p-5 flex flex-col justify-end focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
+                      <h3 className="font-serif font-black text-white text-[18px] md:text-[22px] leading-tight">{catLabel(cat)}</h3>
+                      <p className="font-sans text-[11px] text-white/50 mt-1">{t('devotionals.count', { count: formatNumber(items.length) })}</p>
+                    </button>
                     {isAdmin && (
                       <button className="absolute top-3 right-3 z-20 w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity"
                         onClick={e => { e.stopPropagation(); setEditingCatTile(cat); }}>
@@ -513,11 +517,11 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
         <div className="fixed inset-0 z-[200] bg-black/85 flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setQrData(null)}>
           <div className="bg-ndfm-surface border border-ndfm-gold/30 rounded-3xl p-8 max-w-[320px] w-full text-center shadow-2xl" onClick={e => e.stopPropagation()}>
             <h3 className="font-serif font-bold text-white text-[18px] mb-2">{qrData.title}</h3>
-            <p className="font-sans text-[12px] text-white/50 mb-6">Escanea para compartir</p>
+            <p className="font-sans text-[12px] text-white/50 mb-6">{t('common.scanToShare')}</p>
             <div className="bg-white p-4 rounded-2xl inline-block mx-auto mb-6 shadow-lg">
               <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData.url)}`} alt="QR" className="w-[180px] h-[180px] object-contain" />
             </div>
-            <button onClick={() => setQrData(null)} className="w-full bg-ndfm-gold/10 text-ndfm-gold hover:bg-ndfm-gold hover:text-ndfm-dark font-sans font-bold text-[13px] py-2.5 rounded-full transition-all">Cerrar</button>
+            <button onClick={() => setQrData(null)} className="w-full min-h-11 bg-ndfm-gold/10 text-ndfm-gold hover:bg-ndfm-gold hover:text-ndfm-dark font-sans font-bold text-[13px] py-2.5 rounded-full transition-all">{t('common.close')}</button>
           </div>
         </div>
       )}

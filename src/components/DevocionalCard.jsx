@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import AnimatedIcon from "./AnimatedIcon";
 import { toast } from "sonner";
 import AwakenWatermark from '@/components/brand/AwakenWatermark';
+import { useLanguage } from '@/context/LanguageContext';
+import { localizeCategory } from '@/i18n/translations';
 
 const CAT_STYLES = {
   General: { border: "border-ndfm-gold/30", bg: "bg-ndfm-gold/10", text: "text-ndfm-gold", glow: "from-ndfm-gold/15", accent: "#D1AB5C", color: "gold" },
@@ -30,6 +32,7 @@ const CAT_IMAGES = {
 };
 
 export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, onDelete, children }) {
+  const { t, lang } = useLanguage();
   const cat = d.categoria || "General";
   const style = CAT_STYLES[cat] || CAT_STYLES.General;
   const image = d.image_url || CAT_IMAGES[cat] || CAT_IMAGES.General;
@@ -38,7 +41,7 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
     e.stopPropagation();
     const url = `${window.location.origin}/devocionales?id=${d.id}`;
     if (navigator.share) navigator.share({ title: d.title, url });
-    else { navigator.clipboard.writeText(url); toast.success("¡Enlace copiado!"); }
+    else { navigator.clipboard.writeText(url); toast.success(t('devotionals.toasts.linkCopied')); }
   };
 
   return (
@@ -56,8 +59,8 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
       </div>
       <AwakenWatermark />
       {/* Tile Face */}
-      <div className="relative h-[220px] md:h-[280px] overflow-hidden cursor-pointer" onClick={onToggle}>
-        <img src={image} alt={d.title} className={`w-full h-full object-cover transition-transform duration-700 ${isOpen ? "scale-110" : "group-hover:scale-110"}`} />
+      <div role="button" tabIndex={0} aria-label={`${t('devotionals.read')}: ${d.title}`} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(); } }} className="relative h-[220px] md:h-[280px] overflow-hidden cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage" onClick={onToggle}>
+        <img src={image} alt="" className={`w-full h-full object-cover transition-transform duration-700 ${isOpen ? "scale-110" : "group-hover:scale-110"}`} />
         <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/60 to-transparent" />
         {/* Category glow — animated pulse */}
         <div className={`absolute inset-0 bg-gradient-to-tr ${style.glow} to-transparent opacity-30 group-hover:opacity-50 transition-opacity duration-500`} />
@@ -67,10 +70,10 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
         {/* Top bar */}
         <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between">
           <span className={`${style.bg} ${style.text} border ${style.border} font-sans text-[9px] font-bold uppercase tracking-[2px] px-4 py-1.5 rounded-full backdrop-blur-md flex items-center gap-1.5`}>
-            <Sparkles size={9} /> {cat}
+            <Sparkles size={9} /> {localizeCategory(cat, lang)}
           </span>
           <div className="flex gap-2">
-            <button onClick={handleShare} className="w-8 h-8 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white/60 hover:text-ndfm-gold transition-colors">
+            <button onClick={handleShare} aria-label={t('devotionals.shareAria')} className="w-8 h-8 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white/60 hover:text-ndfm-gold transition-colors">
               <Share2 size={13} />
             </button>
             {isAdmin && (
@@ -109,7 +112,7 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
                 animate={{ opacity: 1, x: 0 }}
                 className="hidden group-hover:flex items-center gap-1.5 bg-ndfm-gold/90 text-ndfm-dark font-sans text-[10px] font-bold px-3.5 py-1.5 rounded-full shadow-gold"
               >
-                <BookOpen size={10} /> Leer Devocional →
+                <BookOpen size={10} /> {t('devotionals.read')} →
               </motion.span>
             )}
             {isOpen && (

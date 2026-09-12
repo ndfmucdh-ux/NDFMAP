@@ -1,5 +1,7 @@
 import { X, Share2, BookOpen, Clock, Sparkles } from "lucide-react";
 import DevocionalExpandedContent from "./DevocionalExpandedContent";
+import { useLanguage } from "@/context/LanguageContext";
+import { localizeCategory } from "@/i18n/translations";
 
 const CAT_STYLES = {
   General: { bg: "bg-ndfm-gold/10", text: "text-ndfm-gold", border: "border-ndfm-gold/30" },
@@ -26,6 +28,7 @@ const CAT_IMAGES = {
 };
 
 export default function DevocionalModal({ d, onClose, setQrData }) {
+  const { t, lang } = useLanguage();
   if (!d) return null;
 
   const cat = d.categoria || "General";
@@ -39,7 +42,7 @@ export default function DevocionalModal({ d, onClose, setQrData }) {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3" onClick={onClose}>
+    <div role="dialog" aria-modal="true" aria-label={d.title} className="fixed inset-0 z-[100] flex items-center justify-center p-3" onClick={onClose}>
       <div className="absolute inset-0 bg-black/60 backdrop-blur-xl" style={{ WebkitBackdropFilter: "blur(40px)" }} />
       <div
         className="relative w-full max-w-[520px] max-h-[90vh] overflow-hidden flex flex-col"
@@ -59,13 +62,13 @@ export default function DevocionalModal({ d, onClose, setQrData }) {
           {/* Category + actions */}
           <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
             <span className={`${style.bg} ${style.text} border ${style.border} font-sans text-[9px] font-bold uppercase tracking-[2px] px-3 py-1 rounded-full backdrop-blur-md flex items-center gap-1.5`}>
-              <Sparkles size={9} /> {cat}
+              <Sparkles size={9} /> {localizeCategory(cat, lang)}
             </span>
             <div className="flex gap-2">
-              <button onClick={handleShare} className="w-8 h-8 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white/60 hover:text-ndfm-gold">
+              <button onClick={handleShare} aria-label={t('devotionals.shareAria')} className="w-8 h-8 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white/60 hover:text-ndfm-gold">
                 <Share2 size={13} />
               </button>
-              <button onClick={onClose} className="w-8 h-8 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white/60 hover:text-white">
+              <button onClick={onClose} aria-label={t('devotionals.closeAria')} className="w-8 h-8 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white/60 hover:text-white">
                 <X size={14} />
               </button>
             </div>
@@ -85,7 +88,8 @@ export default function DevocionalModal({ d, onClose, setQrData }) {
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto" style={{ scrollbarWidth: "none" }}>
+        <div lang="es" className="flex-1 overflow-y-auto" style={{ scrollbarWidth: "none" }}>
+          {lang === 'en' && <p lang="en" className="mx-5 mt-4 rounded-xl border border-white/10 bg-white/5 px-4 py-2 font-sans text-[11px] text-white/60">{t('reading.sourceNotice')}</p>}
           <DevocionalExpandedContent d={d} setQrData={setQrData || (() => {})} />
         </div>
       </div>

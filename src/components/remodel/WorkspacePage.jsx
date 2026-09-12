@@ -27,7 +27,7 @@ export default function WorkspacePage({ title, titleEn, description, description
     <section aria-label={selected.label} className={selected.id === 'biblia' ? 'embedded-bible pb-10' : 'embedded-space pb-10'}>
       <EmbeddedSpaceContext.Provider value={true}>
         <Suspense fallback={<div role="status" className="max-w-5xl mx-auto px-6 py-12 text-calm-muted">{t('common.loading')} {selected.label.toLocaleLowerCase(lang)}…</div>}>
-          <Panel key={`${selected.id}:${lang}:${params.toString()}`} />
+          <Panel key={`${selected.id}:${params.toString()}`} />
         </Suspense>
       </EmbeddedSpaceContext.Provider>
     </section>
