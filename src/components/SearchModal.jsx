@@ -4,16 +4,18 @@ import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { isHiddenDestination } from '@/components/navigation/navigationVisibility';
 import { MINISTRY_CATALOG, ministryIdentity } from '@/components/ministry/ministryCatalog';
+import { useLanguage } from '@/context/LanguageContext';
 
 const QUICK_LINKS = [
-  { label: "Devocionales", href: "/devocionales", icon: Flame, color: "text-orange-400" },
-  { label: "Calendario", href: "/calendario", icon: Calendar, color: "text-cyan-400" },
-  { label: "Oración", href: "/oracion", icon: Heart, color: "text-rose-400" },
-  { label: "Red UCDH", href: "/red-ucdh", icon: Users, color: "text-amber-400" },
-  { label: "En Vivo", href: "/transmision", icon: Video, color: "text-red-400" },
+  { key: "devotionals", href: "/devocionales", icon: Flame, color: "text-orange-400" },
+  { key: "calendar", href: "/calendario", icon: Calendar, color: "text-cyan-400" },
+  { key: "prayer", href: "/oracion", icon: Heart, color: "text-rose-400" },
+  { key: "network", href: "/red-ucdh", icon: Users, color: "text-amber-400" },
+  { key: "live", href: "/transmision", icon: Video, color: "text-red-400" },
 ];
 
 export default function SearchModal({ isOpen, onClose }) {
+  const { t } = useLanguage();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState({ events: [], news: [], ministries: [], sermons: [], resources: [], devotionals: [], bible: [] });
   const [searching, setSearching] = useState(false);
@@ -95,27 +97,27 @@ export default function SearchModal({ isOpen, onClose }) {
     <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-start justify-center pt-20 px-6 backdrop-blur-sm" onClick={onClose}>
       <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl w-full max-w-[700px] overflow-hidden shadow-2xl animate-fade-up" onClick={e => e.stopPropagation()}>
         <div className="flex items-center px-6 py-4 border-b border-white/10">
-          <label htmlFor="ndfm-search" className="sr-only">Buscar en la app</label>
+          <label htmlFor="ndfm-search" className="sr-only">{t('search.label')}</label>
           <Search size={20} className="text-ndfm-gold flex-shrink-0" aria-hidden="true" />
           <input 
             id="ndfm-search"
             autoFocus
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder="Buscar eventos, sermones, recursos, versículos..."
+            placeholder={t('search.placeholder')}
             className="flex-1 bg-transparent border-none text-white font-serif text-[18px] px-4 focus:outline-none placeholder:text-white/30"
           />
           {searching ? (
             <div className="w-5 h-5 border-2 border-ndfm-gold border-t-transparent rounded-full animate-spin flex-shrink-0 mr-2" />
           ) : null}
-          <button onClick={onClose} aria-label="Cerrar búsqueda" className="text-white/40 hover:text-white flex-shrink-0"><X size={20} /></button>
+          <button onClick={onClose} aria-label={t('search.close')} className="text-white/40 hover:text-white flex-shrink-0"><X size={20} /></button>
         </div>
         
         {/* Quick links when no query */}
         {(!query || query.length < 2) && (
           <div className="p-5 space-y-4">
             <div>
-              <h3 className="font-sans text-[9px] font-bold text-white/30 tracking-[2px] uppercase mb-3">ACCESO RÁPIDO</h3>
+              <h3 className="font-sans text-[9px] font-bold text-white/30 tracking-[2px] uppercase mb-3">{t('search.quickAccess')}</h3>
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                 {QUICK_LINKS.map(link => {
                   const Icon = link.icon;
@@ -123,14 +125,14 @@ export default function SearchModal({ isOpen, onClose }) {
                     <button key={link.href} onClick={() => { onClose(); navigate(link.href); window.scrollTo(0,0); }}
                       className="flex flex-col items-center gap-1.5 py-3 px-2 rounded-xl bg-white/[0.03] border border-white/5 hover:border-ndfm-gold/20 hover:bg-white/[0.06] transition-all">
                       <Icon size={18} className={link.color} />
-                      <span className="font-sans text-[10px] text-white/60 font-semibold">{link.label}</span>
+                      <span className="font-sans text-[10px] text-white/60 font-semibold">{t(`search.quick.${link.key}`)}</span>
                     </button>
                   );
                 })}
               </div>
             </div>
             <p className="font-sans text-[10px] text-white/20 text-center">
-              Tip: Usa <kbd className="bg-white/10 px-1.5 py-0.5 rounded text-white/40">⌘K</kbd> para abrir la búsqueda
+              {t('search.shortcutTip', { keys: '⌘K' })}
             </p>
           </div>
         )}
@@ -140,7 +142,7 @@ export default function SearchModal({ isOpen, onClose }) {
             
             {results.sermons.length > 0 && (
               <div>
-                <h3 className="font-sans text-[10px] font-bold text-ndfm-gold tracking-wider uppercase mb-3">Mensajes y Predicaciones ({results.sermons.length})</h3>
+                <h3 className="font-sans text-[10px] font-bold text-ndfm-gold tracking-wider uppercase mb-3">{t('search.groups.messages')} ({results.sermons.length})</h3>
                 <div className="space-y-2">
                   {results.sermons.map(s => (
                     <div key={s.id} onClick={() => { onClose(); navigate(`/blog-predicaciones?sermon=${s.id}`); }} className="p-3 bg-white/5 rounded-xl cursor-pointer hover:bg-white/10 flex items-center gap-3">
@@ -157,7 +159,7 @@ export default function SearchModal({ isOpen, onClose }) {
 
             {results.bible.length > 0 && (
               <div>
-                <h3 className="font-sans text-[10px] font-bold text-ndfm-gold tracking-wider uppercase mb-3">La Biblia ({results.bible.length})</h3>
+                <h3 className="font-sans text-[10px] font-bold text-ndfm-gold tracking-wider uppercase mb-3">{t('search.groups.bible')} ({results.bible.length})</h3>
                 <div className="space-y-2">
                   {results.bible.map((b, idx) => (
                     <div key={idx} onClick={() => { onClose(); navigate("/biblia"); }} className="p-3 bg-[#FAF5EB]/10 rounded-xl cursor-pointer hover:bg-[#FAF5EB]/20 border border-[#D1AB5C]/20 flex items-start gap-3">
@@ -174,7 +176,7 @@ export default function SearchModal({ isOpen, onClose }) {
 
             {results.resources.length > 0 && (
               <div>
-                <h3 className="font-sans text-[10px] font-bold text-ndfm-gold tracking-wider uppercase mb-3">Recursos Descargables ({results.resources.length})</h3>
+                <h3 className="font-sans text-[10px] font-bold text-ndfm-gold tracking-wider uppercase mb-3">{t('search.groups.resources')} ({results.resources.length})</h3>
                 <div className="space-y-2">
                   {results.resources.map(r => (
                     <div key={r.id} onClick={() => { onClose(); navigate("/descargas"); }} className="p-3 bg-white/5 rounded-xl cursor-pointer hover:bg-white/10 flex items-center gap-3">
@@ -191,14 +193,14 @@ export default function SearchModal({ isOpen, onClose }) {
 
             {results.devotionals.length > 0 && (
               <div>
-                <h3 className="font-sans text-[10px] font-bold text-ndfm-gold tracking-wider uppercase mb-3">Devocionales ({results.devotionals.length})</h3>
+                <h3 className="font-sans text-[10px] font-bold text-ndfm-gold tracking-wider uppercase mb-3">{t('search.groups.devotionals')} ({results.devotionals.length})</h3>
                 <div className="space-y-2">
                   {results.devotionals.map(d => (
                     <div key={d.id} onClick={() => { onClose(); navigate(`/devocionales?id=${d.id}`); }} className="p-3 bg-white/5 rounded-xl cursor-pointer hover:bg-white/10 flex items-center gap-3">
                       <Bookmark size={16} className="text-white/50 flex-shrink-0" />
                       <div className="overflow-hidden">
                         <p className="font-serif font-bold text-white text-[14px] truncate">{d.title}</p>
-                        <p className="font-sans text-[11px] text-white/50 truncate">{d.dia || d.fecha || "Reflexión"}</p>
+                        <p className="font-sans text-[11px] text-white/50 truncate">{d.dia || d.fecha || t('search.reflection')}</p>
                       </div>
                     </div>
                   ))}
@@ -208,7 +210,7 @@ export default function SearchModal({ isOpen, onClose }) {
 
             {results.events.length > 0 && (
               <div>
-                <h3 className="font-sans text-[10px] font-bold text-ndfm-gold tracking-wider uppercase mb-3">Eventos ({results.events.length})</h3>
+                <h3 className="font-sans text-[10px] font-bold text-ndfm-gold tracking-wider uppercase mb-3">{t('search.groups.events')} ({results.events.length})</h3>
                 <div className="space-y-2">
                   {results.events.map(e => (
                     <div key={e.id} onClick={() => { onClose(); navigate("/calendario"); }} className="p-3 bg-white/5 rounded-xl cursor-pointer hover:bg-white/10 flex items-center gap-3">
@@ -225,7 +227,7 @@ export default function SearchModal({ isOpen, onClose }) {
             
             {results.news.length > 0 && (
               <div>
-                <h3 className="font-sans text-[10px] font-bold text-ndfm-gold tracking-wider uppercase mb-3">Noticias ({results.news.length})</h3>
+                <h3 className="font-sans text-[10px] font-bold text-ndfm-gold tracking-wider uppercase mb-3">{t('search.groups.news')} ({results.news.length})</h3>
                 <div className="space-y-2">
                   {results.news.map(n => (
                     <div key={n.id} onClick={() => { onClose(); navigate("/noticias"); }} className="p-3 bg-white/5 rounded-xl cursor-pointer hover:bg-white/10 flex items-center gap-3">
@@ -242,7 +244,7 @@ export default function SearchModal({ isOpen, onClose }) {
 
             {results.ministries.length > 0 && (
               <div>
-                <h3 className="font-sans text-[10px] font-bold text-ndfm-gold tracking-wider uppercase mb-3">Ministerios ({results.ministries.length})</h3>
+                <h3 className="font-sans text-[10px] font-bold text-ndfm-gold tracking-wider uppercase mb-3">{t('search.groups.ministries')} ({results.ministries.length})</h3>
                 <div className="space-y-2">
                   {results.ministries.map(m => (
                     <div key={m.id} onClick={() => { onClose(); navigate(m.href); }} className="p-3 bg-white/5 rounded-xl cursor-pointer hover:bg-white/10 flex items-center gap-3">
@@ -260,7 +262,7 @@ export default function SearchModal({ isOpen, onClose }) {
             {!searching && totalResults === 0 && (
               <div className="text-center py-10">
                 <Search size={32} className="text-white/10 mx-auto mb-3" />
-                <p className="font-serif text-white/40 text-[16px]">No encontramos resultados para "{query}".<br/>Intenta con otros términos.</p>
+                <p className="font-serif text-white/40 text-[16px]">{t('search.empty', { query })}<br/>{t('search.emptyHint')}</p>
               </div>
             )}
           </div>

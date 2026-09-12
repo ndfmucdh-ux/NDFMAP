@@ -168,7 +168,7 @@ export default function MobileTabBar() {
 
       {/* ═══ Bottom Tab Bar — Native iOS flush to absolute edge ═══ */}
       <nav
-        aria-label="Navegación principal móvil"
+        aria-label={t('nav.mobile')}
         className="calm-mobile-nav lg:hidden fixed bottom-0 left-0 right-0 z-[52]"
         style={{
           background: "rgba(18,16,13,0.98)",

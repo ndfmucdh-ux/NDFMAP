@@ -1,6 +1,8 @@
 import { Link, useLocation } from "react-router-dom";
 import { ChevronRight, Home } from "lucide-react";
 import { isCalmRoute } from '@/components/remodel/spaceRoutes';
+import { useLanguage } from '@/context/LanguageContext';
+import { localizeLabel } from '@/i18n/translations';
 
 const ROUTE_LABELS = {
   "/": "Entrada",
@@ -222,20 +224,21 @@ function buildCrumbs(pathname) {
 
 export default function Breadcrumbs() {
   const { pathname } = useLocation();
+  const { t, lang } = useLanguage();
   if (isCalmRoute(pathname)) return null;
-  const crumbs = buildCrumbs(pathname);
+  const crumbs = buildCrumbs(pathname).map(crumb => ({ ...crumb, label: localizeLabel(crumb.label, lang) }));
   if (crumbs.length <= 1) return null;
 
   return (
-    <nav aria-label="Breadcrumb" className="hidden lg:flex items-center gap-1.5 px-6 lg:px-20 py-2 max-w-[1200px] mx-auto">
+    <nav aria-label={t('a11y.breadcrumb')} className="hidden lg:flex items-center gap-1.5 px-6 lg:px-20 py-2 max-w-[1200px] mx-auto">
       {crumbs.map((crumb, i) => {
         const isLast = i === crumbs.length - 1;
         return (
           <span key={crumb.path} className="flex items-center gap-1.5">
             {i > 0 && <ChevronRight size={10} className="text-white/20" />}
             {i === 0 ? (
-              <Link to="/" className="text-white/30 hover:text-ndfm-gold transition-colors">
-                <Home size={12} />
+              <Link to="/" aria-label={t('a11y.home')} className="text-white/30 hover:text-ndfm-gold transition-colors">
+                <Home size={12} aria-hidden="true" />
               </Link>
             ) : isLast ? (
               <span className="font-sans text-[11px] font-semibold text-ndfm-gold/70">{crumb.label}</span>

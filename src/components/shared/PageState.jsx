@@ -4,24 +4,9 @@ import { cn } from "@/lib/utils";
 import { useLanguage } from '@/context/LanguageContext';
 
 const stateStyles = {
-  loading: {
-    icon: Loader2,
-    title: "Cargando…",
-    titleEn: "Loading…",
-    iconClass: "animate-spin text-ndfm-gold",
-  },
-  empty: {
-    icon: Inbox,
-    title: "Aún no hay contenido",
-    titleEn: "There is no content yet",
-    iconClass: "text-ndfm-gold",
-  },
-  error: {
-    icon: AlertCircle,
-    title: "Algo salió mal",
-    titleEn: "Something went wrong",
-    iconClass: "text-red-300",
-  },
+  loading: { icon: Loader2, titleKey: 'state.loading', iconClass: "animate-spin text-ndfm-gold" },
+  empty: { icon: Inbox, titleKey: 'state.empty', iconClass: "text-ndfm-gold" },
+  error: { icon: AlertCircle, titleKey: 'state.error', iconClass: "text-red-300" },
 };
 
 export default function PageState({
@@ -34,7 +19,7 @@ export default function PageState({
   children,
   headingLevel = 2,
 }) {
-  const { lang } = useLanguage();
+  const { t } = useLanguage();
   const config = stateStyles[state] || stateStyles.empty;
   const Icon = config.icon;
   const Heading = `h${Math.min(Math.max(Number(headingLevel) || 2, 1), 6)}`;
@@ -53,7 +38,7 @@ export default function PageState({
         <Icon className={cn("h-7 w-7", config.iconClass)} aria-hidden="true" />
       </div>
       <Heading className="font-serif text-2xl font-bold text-white text-balance">
-        {title || (lang === 'en' ? config.titleEn : config.title)}
+        {title || t(config.titleKey)}
       </Heading>
       {description && (
         <p className="mt-3 max-w-md font-sans text-sm leading-6 text-white/70 text-pretty">
