@@ -26,10 +26,12 @@ Routes: `/calendario`, `/categorias-eventos`, `/registro-eventos`, `/checkin`, `
 ### Stage 4 — Yo (shared audit implemented; deep profile remains Stage 6)
 Routes: `/perfil`, `/mis-envios`, `/notificaciones`, `/encuestas`, `/formularios`, `/changelog`, `/suscripciones`. Profile entry, submission history, notification states, surveys and forms now expose locale-aware public headings, filters, summaries, calls to action and empty/account states without changing user records or role gates. Deep profile widgets and their dialogs remain assigned to Stage 6.
 
-### Stage 5 — Líderes (inventory complete; audit pending)
+### Stage 5 — Líderes (audit started)
+Leadership hub headings, tab labels and daily practice now respond to ES/EN with role gates, dashboards and data untouched. Remaining leader/admin panels stay queued.
 `/leaders-dashboard`, `/leaders-hub`, `/lumina`, `/tareas`, `/people-crm`, `/chat-pastoral`, `/service-planner`, `/av-team`, `/production-team`, `/floor-managers`, `/admin/centro`, `/admin/reportes`, `/admin/analisis`, `/admin/pastoral`, `/admin/crecimiento`, `/admin/planificador`, `/admin/campus-reportes`, `/panel-voluntarios`, `/guarderia`, `/campus`, `/asistente-ia`, `/asistencia`, `/asistencia-dashboard`, `/shared-data`, `/equipo-ministerial`, `/directorio-talentos`.
 
-### Stage 6 — Mi Perfil (inventory complete; audit pending)
+### Stage 6 — Mi Perfil (audit started)
+Account deletion flow is now bilingual, including its confirmation word, without altering the deletion logic or backend call. Remaining profile widgets stay queued.
 `/perfil` and its profile settings, role requests, invitations, achievements, activity, events, volunteer shifts, membership history, account deletion and related dialogs/states.
 
 ## Files changed in Stage 0
