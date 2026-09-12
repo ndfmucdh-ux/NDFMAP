@@ -46,6 +46,8 @@ export default function EditableHeader({
           image_position_y: res[0].image_position_y ?? 30,
           image_scale: res[0].image_scale ?? 100,
         });
+      } else {
+        setData(current => ({ ...current, title: defaultTitle, subtitle: defaultSubtitle, tag: defaultTag, image_url: defaultImage }));
       }
     }).catch(() => {});
   }, [pageId, defaultTitle, defaultSubtitle, defaultTag, defaultImage]);
