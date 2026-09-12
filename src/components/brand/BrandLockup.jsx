@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom';
-import { BRAND_ASSETS } from '@/lib/brandAssets';
+import { BRAND_ASSETS, BRAND_NAMES } from '@/lib/brandAssets';
 export default function BrandLockup({ compact = false, to = '/home' }) {
-  return <Link to={to} className="brand-lockup flex items-center gap-3 min-h-11 shrink-0" aria-label="Nación de Fe Michigan Campus, inicio">
-    <img src={BRAND_ASSETS.church} alt="" className={compact ? 'w-11 h-11 object-contain' : 'w-14 h-14 object-contain'} />
-    <span className="min-w-0"><span className="block font-display text-xl leading-none text-calm-ink">Nación de Fe</span><span className="block mt-1 font-body text-[0.65rem] uppercase tracking-[0.16em] text-calm-muted">Michigan Campus</span><span className="mt-1.5 flex items-center gap-2"><span className="w-12 h-6 rounded bg-calm-slate px-1 flex items-center"><img src={BRAND_ASSETS.awaken} alt="" className="w-full h-full object-contain" /></span><span className="font-body text-[0.55rem] uppercase tracking-[0.12em] text-calm-sage">Awaken Apostolic Network</span></span></span>
+  const imageClass = compact ? 'h-7 w-16' : 'h-8 w-20';
+  return <Link to={to} className="brand-lockup grid min-h-11 min-w-0 grid-cols-[4rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1 sm:grid-cols-[5rem_minmax(0,1fr)]" aria-label={`${BRAND_NAMES.church}, inicio`}>
+    <span className={`${imageClass} flex items-center justify-center`}><img src={BRAND_ASSETS.churchTransparent} alt="" className="h-full w-full object-contain" /></span>
+    <span className="self-center font-display text-base leading-tight text-calm-ink sm:text-lg">{BRAND_NAMES.church}</span>
+    <span className={`${imageClass} flex items-center justify-center`}><img src={BRAND_ASSETS.awakenTransparent} alt="" className="h-full w-full object-contain" /></span>
+    <span className="self-center font-body text-[0.62rem] font-semibold uppercase leading-tight tracking-[0.11em] text-calm-sage sm:text-[0.68rem]">{BRAND_NAMES.network}</span>
   </Link>;
 }

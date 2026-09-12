@@ -39,7 +39,7 @@ export default function Footer() {
             <div>
               <p className="font-sans font-black text-ndfm-gold tracking-[3px] text-[14px]">NDFM</p>
               <p className="font-serif text-white/50 text-[12px]">Nación de Fe {campusName}</p>
-              <p className="font-sans text-white/30 text-[10px] tracking-wider">Awaken Apostolic Network</p>
+              <p className="font-sans text-white/30 text-[10px] tracking-wider">Awaken apostolic Network</p>
             </div>
           </div>
           <nav aria-label="Enlaces del pie de página" className="flex flex-wrap gap-x-6 gap-y-3">

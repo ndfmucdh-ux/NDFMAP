@@ -73,7 +73,7 @@ const navLinks = [
         ],
       },
       {
-        type: "pill", label: "Awaken Apostolic Network", href: "/red-ucdh",
+        type: "pill", label: "Awaken apostolic Network", href: "/red-ucdh",
         image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f08d4ee24_AwakenApNetworkT-2.PNG",
         sub: [
           { label: "Hub Awaken", href: "/red-ucdh" },

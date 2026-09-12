@@ -82,9 +82,9 @@ export default function FirstTimeSplash() {
           className="text-center font-sans text-[8px] font-bold tracking-[2.5px] uppercase mt-1"
           style={{ color: "rgba(209,171,92,0.22)" }}
         >
-          Awaken Apostolic Network
+          Awaken apostolic Network
         </p>
-        <img src={BRAND_ASSETS.awaken} alt="Awaken Apostolic Network" className="w-40 h-16 object-contain mt-3" />
+        <img src={BRAND_ASSETS.awaken} alt="Awaken apostolic Network" className="w-40 h-16 object-contain mt-3" />
       </div>
 
       {/* Minimal progress line */}

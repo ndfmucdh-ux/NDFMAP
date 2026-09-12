@@ -80,7 +80,7 @@ export const routeDefinitions = [
   { path: '/apostoles', page: 'Apostoles', title: 'Apostles', domain: 'leadership' },
   { path: '/ap-danny-soria', page: 'ApDannySoria', title: 'Apostle Danny Soria', domain: 'leadership' },
   { path: '/ap-damaris-soria', page: 'ApDamarisSoria', title: 'Apostle Damaris Soria', domain: 'leadership' },
-  { path: '/red-ucdh', page: 'RedUCDH', title: 'Awaken Apostolic Network', domain: 'network' },
+  { path: '/red-ucdh', page: 'RedUCDH', title: 'Awaken apostolic Network', domain: 'network' },
   { path: '/checkin-event', page: 'CheckinEvent', title: 'Event Check-In', domain: 'events' },
   { path: '/ap-claribel-mojica', page: 'ApClaribelMojica', title: 'Apostle Claribel Mojica', domain: 'leadership' },
   { path: '/asistente-ia', page: 'AsistenteIA', title: 'AI Assistant', domain: 'ai' },

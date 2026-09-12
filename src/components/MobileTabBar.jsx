@@ -5,15 +5,15 @@ import { useAuth } from "@/lib/AuthContext";
 import useUnreadNotifications from "@/hooks/useUnreadNotifications";
 import SearchModal from "./SearchModal";
 import { nativeHaptics } from "@/lib/native";
-import { isCalmRoute } from '@/components/remodel/spaceRoutes';
+import { useLanguage } from '@/context/LanguageContext';
 
 const TABS = [
-  { label: "Inicio",      path: "/home",          icon: Home },
-  { label: "Crecer",      path: "/crecer",         icon: Sprout },
-  { label: "Vivir",       path: "/calendario",     icon: CalendarDays },
-  { label: "Casas",       path: "/casas-de-vida",  icon: UsersRound },
-  { label: "Conectar",    path: "/comunidad",      icon: Heart },
-  { label: "Perfil",      path: "/perfil",         icon: User },
+  { key: 'home', path: '/home', icon: Home },
+  { key: 'grow', path: '/crecer', icon: Sprout },
+  { key: 'live', path: '/calendario', icon: CalendarDays },
+  { key: 'houses', path: '/casas-de-vida', icon: UsersRound },
+  { key: 'connect', path: '/comunidad', icon: Heart },
+  { key: 'profile', path: '/perfil', icon: User },
 ];
 
 function getActiveTabIdx(pathname) {
@@ -36,6 +36,7 @@ export default function MobileTabBar() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [searchOpen, setSearchOpen] = useState(false);
   const unreadCount = useUnreadNotifications(user);
 
@@ -198,10 +199,10 @@ export default function MobileTabBar() {
             const Icon = tab.icon;
             return (
               <button
-                key={tab.label}
+                key={tab.key}
                 ref={el => tabRefs.current[i] = el}
                 aria-current={isActive ? "page" : undefined}
-                aria-label={tab.label}
+                aria-label={t(`nav.groups.${tab.key}`)}
                 onClick={() => handleTab(tab)}
                 className="relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5 transition-[color,opacity,transform] duration-200 motion-reduce:transition-none"
                 style={{
@@ -227,7 +228,7 @@ export default function MobileTabBar() {
                     marginTop: 1,
                   }}
                 >
-                  {tab.label}
+                  {t(`nav.groups.${tab.key}`)}
                 </span>
               </button>
             );

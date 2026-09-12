@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { BRAND_ASSETS } from '@/lib/brandAssets';
+import { BRAND_ASSETS, BRAND_NAMES } from '@/lib/brandAssets';
 import '@/components/landing/landing.css';
 export default function Landing() {
   return (
@@ -11,10 +11,10 @@ export default function Landing() {
       <section className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[90rem] flex-col items-center justify-center px-6 py-12 sm:px-10 lg:px-16">
         <div className="grid w-full grid-cols-1 items-center lg:grid-cols-2">
           <div className="flex min-h-56 items-center justify-center border-b border-ndfm-gold/20 px-4 py-8 lg:min-h-80 lg:border-b-0 lg:border-r">
-            <img src={BRAND_ASSETS.church} alt="Nación de Fe Michigan Campus" className="h-48 w-full max-w-md object-contain sm:h-56 lg:h-64" fetchPriority="high" />
+            <img src={BRAND_ASSETS.church} alt={BRAND_NAMES.church} className="h-48 w-full max-w-md object-contain sm:h-56 lg:h-64" fetchPriority="high" />
           </div>
           <div className="flex min-h-56 items-center justify-center px-4 py-8 lg:min-h-80">
-            <img src={BRAND_ASSETS.awaken} alt="Awaken Apostolic Network" className="h-48 w-full max-w-md object-contain sm:h-56 lg:h-64" />
+            <img src={BRAND_ASSETS.awaken} alt={BRAND_NAMES.network} className="h-48 w-full max-w-md object-contain sm:h-56 lg:h-64" />
           </div>
         </div>
 

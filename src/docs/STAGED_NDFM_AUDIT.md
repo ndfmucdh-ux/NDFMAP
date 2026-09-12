@@ -1,0 +1,39 @@
+# Nación de Fe Michigan Campus — staged audit
+
+## Scope and source of truth
+Current project tokens, `brandAssets.js`, ministry catalog, router, and navigation are authoritative. No public-site rollback, Kingdom University branding, AYD branding, invented ministry names, or data migrations were used.
+
+## Stage 0 — implemented foundation
+- Home/shared branding and deterministic ES/EN provider addressed.
+- Home route: `/home`; public entrance: `/`.
+- Exact hero headline keys implemented for ES/EN.
+- Shared header lockup uses consistent rows and optical image bounds.
+- Desktop footer is hidden at the established `lg` mobile breakpoint.
+- Google Translate DOM overlay and its stale widget styling removed as the translation mechanism.
+- Translation namespace parity is exposed by `translationParity`; no automated test runner exists in the current project scripts.
+- Blocker: the approved asset registry contains a transparent NDF logo only. A regular/non-transparent NDF footer logo URL is not available; the footer therefore uses an accessible text lockup rather than fabricating or altering artwork. Approved AAN regular artwork remains available.
+
+## Sequential route inventory
+### Stage 1 — Crecer (inventory complete; audit pending)
+`/crecer`, `/devocionales`, `/biblia`, `/planes-lectura`, `/clases-discipulado`, `/rutas`, `/retos`, `/mentoria`, `/ministerio-mentores`, `/universidad`, `/notas`, `/biblioteca`, `/mis-descargas`, `/descargas`, `/nuevos-creyentes`, `/primeros-pasos`, `/primeros-pasos-hub`, `/onboarding`, `/visita`, `/virtual-tour`.
+
+### Stage 2 — Conectar (inventory complete; audit pending)
+`/comunidad`, `/noticias`, `/chat`, `/testimonios`, `/testimonios-multimedia`, `/muro-de-fe`, `/directorio`, `/miembros`, `/oracion`, `/peticiones`, `/muro-oracion` (redirect), `/circulos-oracion`, `/canal-oracion`, `/ministerios-hub`, `/nacion-kids`, `/next-gen`, `/generacion-de-fe`, `/next-level`, `/k-mens`, `/k-womens`, legacy ministry aliases, `/voluntarios`, `/casas-de-vida`, `/casa-dashboard`, `/donaciones`, `/sanctuary`.
+
+### Stage 3 — Vivir (inventory complete; audit pending)
+`/calendario`, `/categorias-eventos`, `/registro-eventos`, `/checkin`, `/checkin-event`, `/gather`, `/mensajes`, `/mensajes-hub`, `/blog-predicaciones`, `/sermon`, `/series-predicaciones`, `/audio-sermones`, `/predicadores`, `/galeria`, `/transmision`, `/red-ucdh`, `/sermones-ucdh`, `/multi-site-ucdh`.
+
+### Stage 4 — Yo (inventory complete; audit pending)
+`/perfil`, `/mis-envios`, `/notificaciones`, `/encuestas`, `/formularios`, `/changelog`, `/suscripciones`.
+
+### Stage 5 — Líderes (inventory complete; audit pending)
+`/leaders-dashboard`, `/leaders-hub`, `/lumina`, `/tareas`, `/people-crm`, `/chat-pastoral`, `/service-planner`, `/av-team`, `/production-team`, `/floor-managers`, `/admin/centro`, `/admin/reportes`, `/admin/analisis`, `/admin/pastoral`, `/admin/crecimiento`, `/admin/planificador`, `/admin/campus-reportes`, `/panel-voluntarios`, `/guarderia`, `/campus`, `/asistente-ia`, `/asistencia`, `/asistencia-dashboard`, `/shared-data`, `/equipo-ministerial`, `/directorio-talentos`.
+
+### Stage 6 — Mi Perfil (inventory complete; audit pending)
+`/perfil` and its profile settings, role requests, invitations, achievements, activity, events, volunteer shifts, membership history, account deletion and related dialogs/states.
+
+## Files changed in Stage 0
+`src/lib/brandAssets.js`, `src/i18n/translations.js`, `src/context/LanguageContext.jsx`, shared language/header/hero/footer/navigation components, shared network labels, `index.html`, and this report.
+
+## Validation status
+No build/lint/runtime suite was executed in this editing environment. Responsive and authorization runtime verification remain pending; no claim of passing tests is made. ES/EN migration beyond shared Stage 0 surfaces remains a blocker for Stages 1–6 and is intentionally reported as incomplete.

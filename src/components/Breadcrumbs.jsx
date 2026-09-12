@@ -53,7 +53,7 @@ const ROUTE_LABELS = {
   "/formularios": "Formularios",
   "/changelog": "Novedades",
   "/suscripciones": "Suscripciones",
-  "/red-ucdh": "Awaken Apostolic Network",
+  "/red-ucdh": "Awaken apostolic Network",
   "/red-fcd": "Red FCD",
   "/apostoles": "Apóstoles",
   "/ap-danny-soria": "Ap. Danny Soria",
