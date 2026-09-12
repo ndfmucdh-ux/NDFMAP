@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import lazyWithRetry from '@/lib/lazyWithRetry';
 
 const ChatWidget = lazyWithRetry(() => import('@/components/ChatWidget'));
@@ -25,11 +26,12 @@ const scheduleIdle = (callback) => {
 };
 
 export default function DeferredChatWidget() {
+  const { pathname } = useLocation();
   const [canLoad, setCanLoad] = useState(false);
 
   useEffect(() => scheduleIdle(() => setCanLoad(true)), []);
 
-  if (!canLoad) return null;
+  if (!canLoad || pathname === '/') return null;
 
   return (
     <Suspense fallback={null}>
