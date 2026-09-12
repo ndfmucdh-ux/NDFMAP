@@ -76,7 +76,7 @@ export default function CanalOracion() {
     <div className="bg-ndfm-dark min-h-screen flex flex-col">
       <Nav />
       <MobileHeader title="Canal de Oración" />
-      <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden shrink-0">
+      <div className="legacy-page-hero relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden shrink-0">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4"><BackButton /></div>
         <EditableHeader
           pageId="canal-oracion"
@@ -92,7 +92,7 @@ export default function CanalOracion() {
               <Plus size={16} /> Crear Sala
             </button>
           )}
-          <button onClick={() => setShowPrivate(true)} className="inline-flex items-center gap-2 bg-white/8 border border-white/15 text-white/70 font-sans font-bold text-[13px] px-6 py-3 rounded-full hover:border-ndfm-gold/30 hover:text-ndfm-gold transition-all">
+          <button onClick={() => user ? setShowPrivate(true) : base44.auth.redirectToLogin(window.location.href)} className="inline-flex items-center gap-2 bg-white/8 border border-white/15 text-white/70 font-sans font-bold text-[13px] px-6 py-3 rounded-full hover:border-ndfm-gold/30 hover:text-ndfm-gold transition-all">
             <Lock size={14} /> Petición Privada
           </button>
         </div>

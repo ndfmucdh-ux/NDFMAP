@@ -71,7 +71,7 @@ export default function SeriesPredicaciones() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+      <div className="legacy-page-hero relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
         </div>
@@ -141,7 +141,7 @@ export default function SeriesPredicaciones() {
                 <span className="block font-sans text-[10px] font-bold text-ndfm-gold/60 uppercase tracking-wider mb-1">{s.year}</span>
                 <h3 className="font-serif font-bold text-white text-[18px] mb-2">{s.title}</h3>
                 <p className="font-serif text-white/50 text-[13px] leading-relaxed mb-4">{s.description}</p>
-                <a href={`/blog-predicaciones?search=${encodeURIComponent(s.title)}`} className="inline-flex items-center gap-2 font-sans text-[12px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">
+                <a href={`/mensajes?area=mensajes&serie=${encodeURIComponent(s.title)}`} className="inline-flex items-center gap-2 font-sans text-[12px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">
                   <Play size={12} /> Ver Serie
                 </a>
               </div>

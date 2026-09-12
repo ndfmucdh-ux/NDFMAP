@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { ChevronRight, Home } from "lucide-react";
+import { isCalmRoute } from '@/components/remodel/spaceRoutes';
 
 const ROUTE_LABELS = {
   "/": "Inicio",
@@ -220,7 +221,7 @@ function buildCrumbs(pathname) {
 
 export default function Breadcrumbs() {
   const { pathname } = useLocation();
-  if (pathname === "/") return null;
+  if (isCalmRoute(pathname)) return null;
   const crumbs = buildCrumbs(pathname);
   if (crumbs.length <= 1) return null;
 

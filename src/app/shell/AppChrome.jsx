@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { useLocation } from 'react-router-dom';
+import { isCalmRoute } from '@/components/remodel/spaceRoutes';
 import lazyWithRetry from '@/lib/lazyWithRetry';
 import { TenantProvider } from '@/context/TenantContext';
 import { AudioPlayerProvider } from '@/context/AudioPlayerContext';
@@ -20,7 +21,7 @@ const DiagnosticsLayer = import.meta.env.DEV
   : null;
 
 export default function AppChrome() {
-  const isCalmHome = useLocation().pathname === '/';
+  const isCalmHome = isCalmRoute(useLocation().pathname);
   return (
     <TenantProvider>
       <AudioPlayerProvider>

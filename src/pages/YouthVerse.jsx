@@ -3,10 +3,10 @@ import { Flame, Shield, Users, Zap, Music, Megaphone } from "lucide-react";
 
 const CONFIG = {
   id: "youthverse",
-  mobileTitle: "YouthVerse",
+  mobileTitle: "Next Gen",
   pageId: "youthverse",
   tag: "MINISTERIO JUVENIL",
-  title: "YouthVerse",
+  title: "Next Gen",
   subtitle: "Una generación de jóvenes apasionados por el Padre, listos para impactar su mundo y vivir en identidad.",
   heroImage: "https://images.unsplash.com/photo-1523580494112-071d16940a1c?w=1600&q=80",
   icon: Flame,
@@ -33,7 +33,7 @@ const CONFIG = {
       { key: "age", placeholder: "¿Cuántos años tienes?", type: "number" },
     ],
     title: "¿Eres joven y quieres conectar?",
-    subtitle: "YouthVerse se reúne cada semana. Déjanos tus datos y prepárate para lo que viene.",
+    subtitle: "Next Gen es nuestra comunidad para jóvenes de 14 a 21 años.",
     buttonLabel: "Conectarme Ahora",
     successTitle: "¡Estás Dentro!",
     successMessage: "Te hemos enviado un correo de bienvenida. Nuestros líderes te contactarán pronto.",

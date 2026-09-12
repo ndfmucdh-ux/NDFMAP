@@ -6,7 +6,7 @@ import { COMPARE_VERSIONS, BOOK_USFM } from "@/lib/bibleVersions";
 const VERSIONS = COMPARE_VERSIONS.map(v => ({ id: v.id, name: v.id.startsWith("yv_") ? v.name : v.id, source: v.source, yvId: v.yvId }));
 
 export default function VersionCompare({ bookId, chapter, verseNum, bookName, onClose }) {
-  const [versions, setVersions] = useState(["RV1960", "NVI"]);
+  const [versions, setVersions] = useState(["BTX3", "RV1960"]);
   const [texts, setTexts] = useState({});
   const [loading, setLoading] = useState(false);
 
@@ -91,21 +91,7 @@ export default function VersionCompare({ bookId, chapter, verseNum, bookName, on
               })}
             </div>
           </div>
-          <div>
-            <p className="font-sans text-[9px] text-violet-400/60 uppercase tracking-widest font-bold mb-1.5">YouVersion</p>
-            <div className="flex flex-wrap gap-1.5">
-              {VERSIONS.filter(v => v.source === "youversion").map(v => {
-                const active = versions.includes(v.id);
-                return (
-                  <button key={v.id} onClick={() => active ? removeVersion(v.id) : addVersion(v.id)}
-                    className={`px-2.5 py-1 rounded-lg font-sans text-[10px] font-bold transition-all ${active ? 'bg-violet-500 text-white' : 'bg-white/5 text-white/50 hover:bg-white/10'}`}>
-                    {v.name}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-          <span className="font-sans text-[10px] text-white/30 block">Máx. 4 versiones simultáneas</span>
+          <span className="font-sans text-[10px] text-white/30 block">Máx. 4 versiones simultáneas · Fuente: Bolls.life</span>
         </div>
 
         {/* Comparison */}

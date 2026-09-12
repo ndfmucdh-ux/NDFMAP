@@ -19,8 +19,12 @@ const STEPS = [
 
 const DEPARTMENTS = [
   "Adoración y Música",
-  "SuperKids (Ministerio Infantil)",
-  "YouthVerse (Jóvenes)",
+  "Nación Kids (0–10 años)",
+  "Generación de Fe (11–13 años)",
+  "Next Gen (14–21 años)",
+  "Next Level (21–29 años)",
+  "K-Mens",
+  "K-Womens",
   "Ujieres y Bienvenida",
   "Transmisión y Media",
   "Casas de Vida (Liderazgo)",
@@ -58,7 +62,7 @@ export default function Onboarding() {
       
       <MobileHeader title="Nuevos en NDFM" />
       {/* Hero Section */}
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+      <div className="legacy-page-hero relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
         </div>

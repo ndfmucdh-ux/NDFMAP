@@ -2,6 +2,7 @@ import Nav from "../Nav";
 import MobileHeader from "../MobileHeader";
 import BackButton from "../BackButton";
 import EditableHeader from "../EditableHeader";
+import { useEmbeddedSpace } from '@/components/remodel/EmbeddedSpaceContext';
 
 /**
  * World-class immersive hero for all major pages.
@@ -9,6 +10,8 @@ import EditableHeader from "../EditableHeader";
  * Background scale-in uses CSS animation instead of motion.div.
  */
 export default function PageHero({ pageId, icon, tag, title, subtitle, image, mobileTitle, backFallback = "/", children }) {
+  const embedded = useEmbeddedSpace();
+  if (embedded) return children ? <div className="py-3">{children}</div> : null;
   return (
     <>
       <Nav />

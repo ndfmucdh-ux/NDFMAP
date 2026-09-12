@@ -23,6 +23,8 @@ export default function Devocionales() {
   const { user } = useAuth();
   const isAdmin = isAdminRole(user);
   const [devocionales, setDevocionales] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [expandedId, setExpandedId] = useState(null);
   
   const [showForm, setShowForm] = useState(false);
@@ -199,6 +201,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
   };
 
   const loadData = () => {
+    setLoading(true); setLoadError('');
     base44.entities.Devocional.filter(isAdmin ? {} : { published: true }, "-created_date", 200).then(data => {
       setDevocionales(data);
       const params = new URLSearchParams(window.location.search);
@@ -207,7 +210,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
         const d = data.find(x => x.id === id);
         if (d) setExpandedId(d.id);
       }
-    }).catch(() => {});
+    }).catch(() => setLoadError('No pudimos cargar los devocionales.')).finally(() => setLoading(false));
   };
 
   useEffect(() => { loadData(); }, []);
@@ -279,7 +282,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
     <div className="bg-ndfm-dark min-h-screen flex flex-col">
       <Nav />
       <MobileHeader title="Devocionales" />
-      <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden shrink-0">
+      <div className="legacy-page-hero relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden shrink-0">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
         </div>
@@ -334,7 +337,10 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
         </div>
 
         {/* Devotional Cards — Grouped by Category when "Todos" selected */}
+        {loading && <p role="status" className="text-calm-muted py-8">Cargando devocionales…</p>}
+        {loadError && <div role="alert" className="py-5">{loadError} <button onClick={loadData} className="underline min-h-11">Reintentar</button></div>}
         {(() => {
+          if (loading || loadError) return null;
           const filteredDevos = devocionales.filter(d => {
             const catMatch = activeCategory === "Todos" || (d.categoria || "General") === activeCategory;
             const q = searchQuery.toLowerCase();

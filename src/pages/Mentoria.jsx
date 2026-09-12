@@ -15,6 +15,7 @@ import BookingPanel from "../components/mentoria/BookingPanel";
 import AiMentorMatcher from "../components/mentoria/AiMentorMatcher";
 import AiChatAssistant from "../components/mentoria/AiChatAssistant";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import AccountGate from '@/components/shared/AccountGate';
 
 export default function Mentoria() {
   const { user } = useAuth();
@@ -203,8 +204,7 @@ export default function Mentoria() {
     return (
       <div className="bg-ndfm-dark min-h-screen text-center py-48">
          <Nav />
-         <h2 className="font-serif font-bold text-white text-[24px]">Inicia Sesión</h2>
-         <p className="text-white/50 mt-4">Debes iniciar sesión para acceder al programa de mentoría.</p>
+         <AccountGate title="Tu proceso de mentoría" message="Inicia sesión para ver tus solicitudes, conversaciones y metas." />
          <Footer />
       </div>
     );
@@ -213,7 +213,7 @@ export default function Mentoria() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+      <div className="legacy-page-hero relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
         </div>

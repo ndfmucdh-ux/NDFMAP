@@ -24,13 +24,16 @@ export default function PrayerRequestCard({ p, i, user, isAdmin, tab, notifyingI
       <div className="flex flex-col gap-2 shrink-0">
         <button
           onClick={() => onPray(p)}
+          aria-label="Estoy orando por esta petición"
+          aria-pressed={!!user && p.praying_by?.includes(user.email)}
           className={`flex flex-col items-center justify-center gap-2 w-[72px] h-[72px] rounded-2xl transition-all shadow-lg border ${p.praying_count > 0 ? 'bg-ndfm-gold/10 border-ndfm-gold/40 text-ndfm-gold' : 'bg-black/30 border-white/10 text-white/40 hover:bg-ndfm-gold/10 hover:border-ndfm-gold/40 hover:text-ndfm-gold'}`}
         >
           <Heart size={24} className={p.praying_count > 0 ? "fill-ndfm-gold" : ""} />
           <span className="font-sans text-[13px] font-black">{p.praying_count || 0}</span>
         </button>
 
-        {isAdmin && p.created_by && tab === "activo" && (
+        {!isAdmin && user?.id && p.created_by_id === user.id && tab === 'activo' && <button onClick={() => onAnswered(p)} className="min-h-11 text-sm text-calm-sage underline">Respondida</button>}
+        {isAdmin && tab === "activo" && (
           <>
             <button
               onClick={() => onNotify(p)}

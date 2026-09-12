@@ -120,7 +120,10 @@ const BOOKS = [
 
 export default function BibliaPage() {
   const navigate = useNavigate();
-  const [version, setVersion] = useState("RV1960");
+  const [version, setVersion] = useState(() => {
+    const requested = new URLSearchParams(window.location.search).get('version');
+    return VERSIONS.some(v => v.id === requested) ? requested : 'BTX3';
+  });
   const [book, setBook] = useState(BOOKS[0]);
   const [chapter, setChapter] = useState(1);
   const [verses, setVerses] = useState([]);
@@ -356,19 +359,19 @@ export default function BibliaPage() {
   };
   
   const isDark = themeMode === "dark";
-  const bgMain = isDark ? "bg-[#171411]" : "bg-[#FAF8F5]";
+  const bgMain = isDark ? "bg-ndfm-dark" : "bg-calm-bg";
   const textMain = isDark ? "text-[#E0D6C2]" : "text-[#2E2A25]";
   const bgCard = isDark ? "bg-[#211F1A] border-[#D1AB5C]/20" : "bg-white border-[#E0D6C2]/30";
   const bgInput = isDark ? "bg-[#1C1916] border-[#D1AB5C]/30 text-white" : "bg-[#F5F0E6] border-[#E0D6C2] text-[#2E2A25]";
   const verseHover = isDark ? "hover:bg-[#2A261F]" : "hover:bg-[#F9F7F2]";
 
   return (
-    <div className={`${bgMain} min-h-screen font-serif ${textMain} transition-colors duration-500`}>
+    <div data-reader-theme={themeMode} className={`bible-page ${bgMain} min-h-screen font-serif ${textMain} transition-colors duration-500`}>
       <Nav />
       
       {/* Hero Header — compact on mobile with small photo */}
       <MobileHeader title="Biblia Interactiva" />
-      <div className="relative bg-ndfm-deeper py-10 pt-20 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
+      <div className="legacy-page-hero relative bg-ndfm-deeper py-10 pt-20 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
         {/* Small hero photo — visible on mobile */}
         <div className="absolute inset-0 lg:hidden">
           <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60" alt="" className="w-full h-full object-cover" style={{ filter: "brightness(0.25) saturate(1.2)" }} />
@@ -587,7 +590,7 @@ export default function BibliaPage() {
               </>
             )}
 
-            {/* Bible Map Explorer - Step 7 */}
+            <details className="border border-calm-line rounded-2xl p-4"><summary className="cursor-pointer font-sans text-sm min-h-11">Herramientas de lectura y estudio</summary>
             <BibleMapExplorer isDark={isDark} bgCard={bgCard} />
 
             {/* Reading Timer */}
@@ -616,6 +619,7 @@ export default function BibliaPage() {
               BOOKS={BOOKS}
               onNavigate={(bk, ch) => { setBook(bk); setChapter(ch); setActiveSidebarTab("read"); }}
             />
+            </details>
           </div>
 
           {/* Main Reading Area */}
@@ -824,8 +828,8 @@ export default function BibliaPage() {
                 </div>
               )}
 
-              {/* ═══ Discovery widgets — moved below reading for organic flow ═══ */}
-              <div className="mt-10 space-y-6">
+              <details className="mt-8 border border-calm-line rounded-2xl p-5"><summary className="cursor-pointer font-sans text-sm min-h-11">Profundizar: progreso, oración y estudio</summary>
+              <div className="mt-5 space-y-6">
                 <BibleHeroVerse />
                 <BibleReadingStreak isDark={isDark} bgCard={bgCard} />
                 <BibleReadingProgress isDark={isDark} bgCard={bgCard} />
@@ -848,6 +852,8 @@ export default function BibliaPage() {
 
               {/* Social Bible Study */}
               <BibleSocialStudy bookName={book.name} chapter={chapter} isDark={isDark} bgCard={bgCard} />
+              </details>
+              <a href="https://bolls.life" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm text-calm-sage mt-5">Texto bíblico: Bolls.life · {version}</a>
 
               {/* Navigation Footer */}
               <div className={`mt-16 pt-8 border-t ${isDark ? 'border-white/10' : 'border-[#E0D6C2]/50'} flex items-center justify-between max-w-[800px] mx-auto flex-wrap gap-4`}>
@@ -883,9 +889,9 @@ export default function BibliaPage() {
                         toast.error("Error al registrar lectura.");
                       }
                     }}
-                    className="font-sans font-bold text-[12px] uppercase tracking-wider bg-gradient-to-r from-ndfm-gold via-amber-500 to-orange-500 text-ndfm-dark px-7 py-3 rounded-full hover:shadow-gold-lg hover:scale-[1.05] active:scale-[0.95] transition-all flex items-center gap-2 shadow-gold animate-pulse"
+                    className="font-sans font-medium text-sm bg-calm-sage text-calm-paper px-6 py-3 rounded-full transition-colors flex items-center gap-2"
                   >
-                    <CheckCircle2 size={16} /> Marcar como Leído (+5 Pts)
+                    <CheckCircle2 size={16} /> Marcar como leído
                   </button>
                 </div>
 

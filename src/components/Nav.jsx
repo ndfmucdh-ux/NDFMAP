@@ -11,6 +11,8 @@ import useUnreadNotifications from "@/hooks/useUnreadNotifications";
 import navLinks from "@/data/navLinks";
 import LanguageToggle from "@/components/LanguageToggle";
 import CalmHomeHeader from '@/components/home/CalmHomeHeader';
+import { useEmbeddedSpace } from '@/components/remodel/EmbeddedSpaceContext';
+import { isCalmRoute } from '@/components/remodel/spaceRoutes';
 
 
 
@@ -22,6 +24,7 @@ import CalmHomeHeader from '@/components/home/CalmHomeHeader';
 
 
 export default function Nav() {
+  const embedded = useEmbeddedSpace();
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
@@ -93,7 +96,8 @@ export default function Nav() {
     if (el) window.scrollTo({ top: el.offsetTop - 72, behavior: 'smooth' });
   };
 
-  if (location.pathname === '/') return <><CalmHomeHeader onSearch={() => setSearchOpen(true)} unreadCount={unreadCount} /><SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} /></>;
+  if (embedded) return null;
+  if (isCalmRoute(location.pathname)) return <><CalmHomeHeader onSearch={() => setSearchOpen(true)} unreadCount={unreadCount} /><SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} /></>;
 
   return (
     <>

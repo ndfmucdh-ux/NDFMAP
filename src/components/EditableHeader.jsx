@@ -6,6 +6,7 @@ import { Edit2, Save, X, Upload } from 'lucide-react';
 import AiImageGenerator from './AiImageGenerator';
 import ImagePositionEditor from './admin/ImagePositionEditor';
 import { motion } from 'framer-motion';
+import { useEmbeddedSpace } from '@/components/remodel/EmbeddedSpaceContext';
 
 export default function EditableHeader({ 
   pageId, 
@@ -16,6 +17,7 @@ export default function EditableHeader({
   icon: Icon
 }) {
   const { user } = useAuth();
+  const embedded = useEmbeddedSpace();
   const isAdmin = isAdminRole(user);
   const [data, setData] = useState({
     title: defaultTitle,
@@ -67,6 +69,7 @@ export default function EditableHeader({
     setSaving(false);
   };
 
+  if (embedded) return null;
   return (
     <>
       <div className="absolute inset-0">

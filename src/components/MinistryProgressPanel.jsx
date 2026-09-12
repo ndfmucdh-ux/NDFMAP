@@ -91,27 +91,8 @@ export default function MinistryProgressPanel({ ministryId, categoryName, title 
             <h3 className="font-serif font-bold text-white text-[18px] mb-4 flex items-center gap-2">
               <BookOpen className="text-ndfm-gold" size={18} /> Lecciones y Progreso
             </h3>
-            <div className="space-y-3">
-              <div className="bg-white/5 px-4 py-3 rounded-xl border border-white/5 flex gap-3 items-center">
-                <div className="w-8 h-8 rounded-full bg-ndfm-gold/20 flex items-center justify-center shrink-0">
-                  <CheckCircle size={14} className="text-ndfm-gold" />
-                </div>
-                <div>
-                  <p className="font-sans font-bold text-[13px] text-white">Identidad en Cristo</p>
-                  <p className="font-sans text-[11px] text-green-400">Completada la semana pasada</p>
-                </div>
-              </div>
-              <div className="bg-white/5 px-4 py-3 rounded-xl border border-white/5 flex gap-3 items-center">
-                <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center shrink-0">
-                  <Clock size={14} className="text-blue-400" />
-                </div>
-                <div>
-                  <p className="font-sans font-bold text-[13px] text-white">El Fruto del Espíritu</p>
-                  <p className="font-sans text-[11px] text-blue-400">En curso esta semana</p>
-                </div>
-              </div>
-              <p className="font-sans text-[11px] text-white/40 italic mt-2">* Lecciones registradas por el equipo pastoral.</p>
-            </div>
+            <p className="font-sans text-sm text-white/60">Consulta tus lecciones y el progreso guardado en Crecer.</p>
+            <a href="/crecer?area=clases" className="inline-flex min-h-11 items-center text-calm-sage underline">Ver mi discipulado</a>
           </div>
 
           {/* Eventos */}

@@ -5,10 +5,11 @@ import { useAuth } from "@/lib/AuthContext";
 import useUnreadNotifications from "@/hooks/useUnreadNotifications";
 import SearchModal from "./SearchModal";
 import { nativeHaptics } from "@/lib/native";
+import { isCalmRoute } from '@/components/remodel/spaceRoutes';
 
 const TABS = [
   { label: "Inicio",      path: "/",              icon: Home },
-  { label: "Crecer",      path: "/devocionales",   icon: Sprout },
+  { label: "Crecer",      path: "/crecer",         icon: Sprout },
   { label: "Vivir",       path: "/calendario",     icon: CalendarDays },
   { label: "Casas",       path: "/casas-de-vida",  icon: UsersRound },
   { label: "Conectar",    path: "/comunidad",      icon: Heart },
@@ -17,14 +18,14 @@ const TABS = [
 
 function getActiveTabIdx(pathname) {
   if (pathname === "/") return 0;
-  const growth = ["/biblia","/planes-lectura","/devocionales","/clases-discipulado","/rutas","/retos","/mentoria","/universidad","/biblioteca"];
+  const growth = ["/crecer","/biblia","/planes-lectura","/devocionales","/clases-discipulado","/rutas","/retos","/mentoria","/universidad","/biblioteca"];
   if (growth.some(r => pathname.startsWith(r))) return 1;
   // VIVIR pillar — events + media content (matches home "Vivir" tile + breadcrumbs)
-  const vivir = ["/calendario","/categorias-eventos","/gather","/checkin","/checkin-event","/registro-eventos","/blog-predicaciones","/series-predicaciones","/predicadores","/audio-sermones","/galeria","/transmision","/red-fcd","/directorio-fcd","/sermones-fcd","/tienda-fcd","/red-ucdh","/sermones-ucdh","/multi-site-ucdh","/multi-site-fcd","/sermon","/mensajes-hub"];
+  const vivir = ["/mensajes","/calendario","/categorias-eventos","/gather","/checkin","/checkin-event","/registro-eventos","/blog-predicaciones","/series-predicaciones","/predicadores","/audio-sermones","/galeria","/transmision","/red-fcd","/directorio-fcd","/sermones-fcd","/tienda-fcd","/red-ucdh","/sermones-ucdh","/multi-site-ucdh","/multi-site-fcd","/sermon","/mensajes-hub"];
   if (vivir.some(r => pathname.startsWith(r))) return 2;
   const casas = ["/casas-de-vida","/casa-dashboard"];
   if (casas.some(r => pathname.startsWith(r))) return 3;
-  const community = ["/noticias","/chat","/testimonios","/muro-de-fe","/directorio","/oracion","/circulos-oracion","/ministerios-hub","/voluntarios","/donaciones","/sanctuary","/comunidad","/canal-oracion","/peticiones"];
+  const community = ["/primeros-pasos","/nacion-kids","/next-gen","/next-level","/generacion-de-fe","/k-mens","/k-womens","/noticias","/chat","/testimonios","/muro-de-fe","/directorio","/oracion","/circulos-oracion","/ministerios-hub","/voluntarios","/donaciones","/sanctuary","/comunidad","/canal-oracion","/peticiones"];
   if (community.some(r => pathname.startsWith(r))) return 4;
   const profile = ["/perfil","/notas","/mis-descargas","/suscripciones","/mis-envios","/notificaciones","/changelog","/encuestas","/formularios"];
   if (profile.some(r => pathname.startsWith(r))) return 5;
@@ -70,7 +71,7 @@ export default function MobileTabBar() {
   // Multi-stack navigation: each tab remembers its last sub-page (like native iOS).
   // Tapping a tab returns to where you left off in that tab.
   // Double-tap the active tab to pop to that tab's root.
-  const TAB_STACK_KEY = "__tab_stack";
+  const TAB_STACK_KEY = "__tab_stack_remodel_v2";
   const getTabStack = () => {
     try { return JSON.parse(sessionStorage.getItem(TAB_STACK_KEY) || "{}"); }
     catch { return {}; }
@@ -127,7 +128,7 @@ export default function MobileTabBar() {
   return (
     <>
       {/* Home has a single integrated header; other screens keep their controls. */}
-      {location.pathname !== '/' && <div
+      {!isCalmRoute(location.pathname) && <div
         className="lg:hidden fixed top-0 right-0 z-[52] flex items-center gap-2 pr-3"
         style={{ paddingTop: "calc(env(safe-area-inset-top) + 12px)" }}
       >
@@ -169,7 +170,7 @@ export default function MobileTabBar() {
       {/* ═══ Bottom Tab Bar — Native iOS flush to absolute edge ═══ */}
       <nav
         aria-label="Navegación principal móvil"
-        className={`lg:hidden fixed bottom-0 left-0 right-0 z-[52] ${location.pathname === '/' ? 'calm-mobile-nav' : ''}`}
+        className={`lg:hidden fixed bottom-0 left-0 right-0 z-[52] ${isCalmRoute(location.pathname) ? 'calm-mobile-nav' : ''}`}
         style={{
           background: "rgba(18,16,13,0.98)",
           backdropFilter: "blur(50px) saturate(180%)",

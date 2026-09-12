@@ -5,22 +5,33 @@ import { useState, useEffect } from "react";
 import { CheckCircle, Send, Calendar, Users, Info } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import { useAuth } from '@/lib/AuthContext';
+import { useQueryClient } from '@tanstack/react-query';
 
 export default function RegistroEventos() {
-  const [form, setForm] = useState({ nombre: "", email: "", telefono: "", evento: new URLSearchParams(window.location.search).get('evento') || "", evento_id: "", evento_date: "", personas: 1, notas: "", status: "registrado" });
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+  const [form, setForm] = useState({ nombre: "", email: "", telefono: "", evento: new URLSearchParams(window.location.search).get('evento') || "", evento_id: new URLSearchParams(window.location.search).get('evento_id') || "", evento_date: "", personas: 1, notas: "", status: "registrado" });
   const [sent, setSent] = useState(false);
   const [eventos, setEventos] = useState([]);
   const [registros, setRegistros] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    base44.entities.Evento.list("-date", 50)
-      .then((evts) => {
-        setEventos(evts);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+    let active = true;
+    Promise.allSettled([base44.entities.Evento.list('-date', 200), base44.functions.invoke('fetchBreezeCalendar', {})]).then(([local, external]) => {
+      if (!active) return;
+      const events = local.status === 'fulfilled' ? local.value : [];
+      const breeze = external.status === 'fulfilled' ? (external.value.data?.events || []).map(event => ({ ...event, id: `breeze_${event.id || event.date + '_' + event.title}` })) : [];
+      setEventos([...events, ...breeze]);
+      if (local.status === 'rejected' && !breeze.length) setError('No pudimos cargar los eventos. Vuelve a abrir esta sección.');
+      setLoading(false);
+    });
+    return () => { active = false; };
   }, []);
+  useEffect(() => { if (user) setForm(previous => ({ ...previous, nombre: previous.nombre || user.full_name || '', email: previous.email || user.email || '' })); }, [user]);
 
   useEffect(() => {
     if (!form.evento_id && !form.evento) {
@@ -47,38 +58,27 @@ export default function RegistroEventos() {
     });
   };
   const totalReserved = eventRegistrations.reduce((acc, curr) => acc + (Number(curr.personas) || 1), 0);
-  const capacity = selectedEvent?.capacity || 100;
-  const remaining = capacity - totalReserved;
-  const isFull = selectedEvent && remaining <= 0;
+  const capacity = Number(selectedEvent?.capacity) || null;
+  const remaining = capacity === null ? Infinity : capacity - totalReserved;
+  const isFull = selectedEvent && capacity !== null && remaining <= 0;
 
   const handleSubmit = async () => {
-    if (!form.nombre || !form.email || !form.evento || isFull) return;
-    await base44.entities.RegistroEvento.create({
-      ...form,
-      evento_id: selectedEvent?.id || form.evento_id,
-      evento: selectedEvent?.title || form.evento,
-      evento_date: selectedEvent?.date || form.evento_date,
-      status: form.status || "registrado",
-    });
-    setSent(true);
+    if (submitting || !selectedEvent || isFull) return;
+    if (!form.nombre.trim() || !/^\S+@\S+\.\S+$/.test(form.email.trim())) { setError('Ingresa tu nombre y un correo electrónico válido.'); return; }
+    if (form.personas > remaining) { setError('La cantidad de personas supera el cupo publicado disponible.'); return; }
+    setSubmitting(true); setError('');
+    try {
+      await base44.entities.RegistroEvento.create({ ...form, nombre: form.nombre.trim(), email: form.email.trim().toLowerCase(), evento_id: selectedEvent.id, evento: selectedEvent.title, evento_date: selectedEvent.date || '', status: 'registrado' });
+      queryClient.invalidateQueries({ queryKey: ['event-registrations'] });
+      setSent(true);
+    } catch { setError('No pudimos guardar tu registro. Inténtalo nuevamente.'); }
+    finally { setSubmitting(false); }
   };
 
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center">
-        <div className="max-w-[680px] mx-auto">
-          <BackButton />
-          <div className="mt-8">
-            <span className="inline-block bg-ndfm-gold text-ndfm-dark font-sans text-[10px] font-bold tracking-[3px] uppercase px-4 py-2 rounded-full mb-5">REGISTRO</span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(32px,5vw,52px)" }}>Reserva de Asientos</h1>
-            <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mb-5" />
-            <p className="font-serif text-white/65 text-[17px] leading-relaxed">Asegura tu lugar y el de tu familia para nuestros próximos eventos.</p>
-          </div>
-        </div>
-      </div>
-      
-      <div className="pt-8 px-6 lg:px-20 max-w-[600px] mx-auto">
+      <div className="pt-4 px-6 max-w-[600px] mx-auto">
         <MinistryDailyQuest
           ministryId="registro-eventos"
           questTitle="Reserva tu Lugar"
@@ -91,8 +91,8 @@ export default function RegistroEventos() {
           {sent ? (
             <div className="text-center py-8">
               <CheckCircle size={48} className="text-ndfm-gold mx-auto mb-4" />
-              <h3 className="font-serif font-bold text-white text-[22px] mb-2">¡Asientos Reservados!</h3>
-              <p className="font-serif text-white/60 text-[15px] mb-6">Hemos confirmado tu asistencia. Te esperamos con gran expectativa.</p>
+              <h3 className="font-serif font-bold text-white text-[22px] mb-2">Tu inscripción quedó registrada.</h3>
+              <p className="font-serif text-white/60 text-[15px] mb-6">Gracias por participar. Nuestro equipo tiene los datos de tu inscripción.</p>
               <button onClick={() => { setSent(false); setForm({...form, evento: "", evento_id: "", evento_date: "", personas: 1, notas: "", status: "registrado"}); }} className="text-ndfm-gold font-sans font-bold text-[13px] hover:underline">Hacer otra reservación</button>
             </div>
           ) : loading ? (
@@ -115,10 +115,10 @@ export default function RegistroEventos() {
                     <Info size={18} className={isFull ? "text-red-400 mt-0.5" : "text-ndfm-gold mt-0.5"} />
                     <div>
                       <p className={`font-sans font-bold text-[13px] ${isFull ? 'text-red-400' : 'text-ndfm-gold'}`}>
-                        {isFull ? "¡Cupo Lleno!" : `Quedan ${remaining} asientos disponibles`}
+                        {isFull ? 'Cupo completo' : 'Información del encuentro'}
                       </p>
                       <p className="font-sans text-[11px] text-white/60 mt-1">
-                        Capacidad total: {capacity}. Reservados: {totalReserved}.
+                        {capacity ? `Capacidad publicada: ${capacity} personas.` : 'Consulta con nuestro equipo si necesitas ayuda para asistir.'}
                       </p>
                     </div>
                   </div>
@@ -140,12 +140,14 @@ export default function RegistroEventos() {
                 
                 <textarea value={form.notas} onChange={e => setForm({...form, notas: e.target.value})} placeholder="Notas especiales (Ej: Necesito acceso para silla de ruedas)" rows={2} className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all resize-none" />
                 
+                {error && <p role="alert" className="text-destructive text-sm">{error}</p>}
+                {!eventos.length && <p className="text-calm-muted text-sm">No hay encuentros disponibles para inscripción.</p>}
                 <button 
                   onClick={handleSubmit} 
-                  disabled={!form.nombre || !form.email || !form.evento || isFull} 
+                  disabled={submitting || !form.nombre || !form.email || !selectedEvent || isFull} 
                   className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-4 rounded-xl shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-40 w-full justify-center mt-4"
                 >
-                  <Calendar size={16} /> Confirmar Reserva de Asientos
+                  <Calendar size={16} /> {submitting ? 'Guardando…' : 'Enviar inscripción'}
                 </button>
               </div>
             </>

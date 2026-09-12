@@ -35,7 +35,8 @@ export default function BlogPredicaciones() {
   const [preachers, setPreachers] = useState([]);
   const [categories, setCategories] = useState(["Todos", "Identidad", "Reino", "Paternidad", "Comunidad"]);
   const [activeCategory, setActiveCategory] = useState("Todos");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(() => new URLSearchParams(window.location.search).get('search') || '');
+  const seriesFilter = new URLSearchParams(window.location.search).get('serie') || '';
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(true);
   const ref = useRef(null);
@@ -52,8 +53,8 @@ export default function BlogPredicaciones() {
         base44.entities.Sermon.list("-created_date", 100),
         base44.entities.Predicador.list("-created_date", 100)
       ]);
-      setSermons(sermonsData);
-      setPreachers(preachersData);
+      setSermons(sermonsData.filter(s => s.network !== 'fcd'));
+      setPreachers(preachersData.filter(p => p.network !== 'fcd'));
       
       const dynamicCategories = new Set(["Todos", "Identidad", "Reino", "Paternidad", "Comunidad"]);
       sermonsData.forEach(s => {
@@ -65,7 +66,7 @@ export default function BlogPredicaciones() {
       const sermonId = params.get('sermon');
       if (sermonId) {
         const s = sermonsData.find(x => x.id === sermonId);
-        if (s && s.video_url) window.location.href = s.video_url;
+        if (s) navigate(`/sermon?id=${encodeURIComponent(s.id)}`, { replace: true });
       }
     } catch(e) {
       toast.error("No se pudieron cargar los mensajes.");
@@ -133,7 +134,8 @@ export default function BlogPredicaciones() {
   const featured = sermons.find(s => s.featured);
   const q = searchQuery.toLowerCase();
   const filtered = sermons
-    .filter(s => !s.featured)
+    .filter(s => !s.featured || !!q || !!seriesFilter || activeCategory !== 'Todos')
+    .filter(s => !seriesFilter || s.series === seriesFilter)
     .filter(s => activeCategory === "Todos" || s.category === activeCategory)
     .filter(s => !q || s.title.toLowerCase().includes(q) || s.speaker.toLowerCase().includes(q) || s.series?.toLowerCase().includes(q));
 
@@ -141,7 +143,7 @@ export default function BlogPredicaciones() {
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
 
-      <section className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+      <section className="legacy-page-hero relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
         </div>
@@ -191,7 +193,7 @@ export default function BlogPredicaciones() {
       </div>
 
       {/* Featured */}
-      {featured && !q && (
+      {featured && !q && !seriesFilter && activeCategory === 'Todos' && (
         <section className="py-14 px-6 lg:px-20 bg-ndfm-deeper">
           <div className="max-w-[1200px] mx-auto">
             <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-6">MENSAJE DESTACADO</span>

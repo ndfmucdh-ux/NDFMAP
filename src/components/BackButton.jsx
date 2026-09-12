@@ -1,6 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { nativeHaptics } from "@/lib/native";
+import { useEmbeddedSpace } from '@/components/remodel/EmbeddedSpaceContext';
 
 /**
  * Back button that mirrors iOS swipe-back behavior:
@@ -13,6 +14,7 @@ import { nativeHaptics } from "@/lib/native";
 export default function BackButton({ fallback = "/" }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const embedded = useEmbeddedSpace();
 
   const handleBack = (e) => {
     e.preventDefault();
@@ -27,6 +29,7 @@ export default function BackButton({ fallback = "/" }) {
     }
   };
 
+  if (embedded) return null;
   return (
     <button
       type="button"

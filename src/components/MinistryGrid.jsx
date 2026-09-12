@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { ChevronRight, Church } from "lucide-react";
 import UcdhWatermark from "./UcdhWatermark";
+import { MINISTRY_CATALOG, ministryIdentity } from '@/components/ministry/ministryCatalog';
+import { isHiddenDestination } from '@/components/navigation/navigationVisibility';
 
 const STATIC_MINISTRIES = [
   { name: "SuperKids", href: "/superkids", image_url: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80", description: "Ministerio infantil" },
@@ -12,13 +14,13 @@ const STATIC_MINISTRIES = [
 ];
 
 export default function MinistryGrid() {
-  const [ministries, setMinistries] = useState(STATIC_MINISTRIES);
+  const [ministries, setMinistries] = useState(MINISTRY_CATALOG.map(m => ({ ...m, image_url: m.logo })));
   const [showAll, setShowAll] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
     base44.entities.Ministerio.list("-created_date", 50).then(data => {
-      if (data.length > 0) setMinistries(data);
+      setMinistries([...MINISTRY_CATALOG.map(m => ({ ...m, image_url: m.logo })), ...data.filter(m => !ministryIdentity(m.href) && !isHiddenDestination(m.href))]);
     }).catch(() => {});
   }, []);
 
@@ -50,7 +52,7 @@ export default function MinistryGrid() {
             <div key={m.name} onClick={() => { navigate(m.href); window.scrollTo({ top: 0 }); }}
               className="bg-black/30 border border-white/8 hover:border-ndfm-gold/30 rounded-xl overflow-hidden cursor-pointer transition-all group">
               <div className="relative h-[70px] md:h-[100px]">
-                <img src={m.image_url} alt={m.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                {m.image_url && <img src={m.image_url} alt={m.name} className="w-full h-full object-contain" />}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-2.5">
                   <p className="font-serif font-bold text-white text-[12px] leading-tight line-clamp-2 group-hover:text-ndfm-gold transition-colors">{m.name}</p>

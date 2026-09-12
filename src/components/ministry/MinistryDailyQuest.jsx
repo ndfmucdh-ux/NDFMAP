@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { Flame, CheckCircle2, Trophy } from "lucide-react";
+import { useEmbeddedSpace } from '@/components/remodel/EmbeddedSpaceContext';
 
 export default function MinistryDailyQuest({ ministryId, questTitle, questDescription, xpReward = 50 }) {
+  const embedded = useEmbeddedSpace();
   const storageKey = `quest_${ministryId}_${new Date().toDateString()}`;
   const streakKey = `streak_${ministryId}`;
   const [completed, setCompleted] = useState(false);
@@ -20,6 +22,7 @@ export default function MinistryDailyQuest({ ministryId, questTitle, questDescri
     setCompleted(true);
   };
 
+  if (embedded) return <details className="border border-calm-line rounded-xl px-4 py-3 text-calm-ink"><summary className="cursor-pointer min-h-11 flex items-center text-sm">Práctica de hoy · {questTitle}</summary><p className="text-sm text-calm-muted my-3">{questDescription}</p>{completed ? <p role="status" className="text-sm text-calm-sage">Completada</p> : <button onClick={handleComplete} className="text-sm min-h-11 underline">Marcar como completada</button>}</details>;
   return (
     <div className="bg-ndfm-surface border border-ndfm-gold/20 rounded-3xl p-6 flex items-center gap-5">
       <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500/20 to-ndfm-gold/10 flex items-center justify-center shrink-0">

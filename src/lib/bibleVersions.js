@@ -9,12 +9,12 @@
 
 // ── Bolls.life translations (used for main reading + offline) ──
 export const BOLLS_VERSIONS = [
-  // Spanish — verified on Bolls.life API
+  // Spanish — BTX3 is the primary reading translation.
+  { id: "BTX3", name: "Biblia Textual 3ra Edición", lang: "es", source: "bolls" },
   { id: "RV1960", name: "Reina Valera 1960", lang: "es", source: "bolls" },
   { id: "NVI",    name: "Nueva Versión Internacional", lang: "es", source: "bolls" },
   { id: "LBLA",   name: "La Biblia de las Américas", lang: "es", source: "bolls" },
   { id: "PDT",    name: "Palabra de Dios para Todos", lang: "es", source: "bolls" },
-  { id: "BTX3",   name: "Biblia Textual 3ra Edición", lang: "es", source: "bolls" },
   // English (verified on Bolls.life)
   { id: "KJV",    name: "King James Version", lang: "en", source: "bolls" },
   { id: "AMP",    name: "Amplified Bible", lang: "en", source: "bolls" },
@@ -60,7 +60,7 @@ export const ALL_VERSIONS = [...BOLLS_VERSIONS, ...YOUVERSION_VERSIONS];
 export const READING_VERSIONS = BOLLS_VERSIONS;
 
 // ── Compare versions (all sources) ──
-export const COMPARE_VERSIONS = ALL_VERSIONS;
+export const COMPARE_VERSIONS = BOLLS_VERSIONS;
 
 // ── USFM book codes for YouVersion API ──
 export const BOOK_USFM = {

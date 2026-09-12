@@ -9,6 +9,8 @@ import { base44 } from "@/api/base44Client";
 import { toast } from "sonner";
 import { useAuth } from "@/lib/AuthContext";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import AccountGate from '@/components/shared/AccountGate';
+import CirclePetitions from '@/components/oracion/CirclePetitions';
 
 export default function CirculosOracion() {
   const { user } = useAuth();
@@ -80,7 +82,7 @@ export default function CirculosOracion() {
         canal: `circulo_${activeCircle.id}`,
         user_email: user.email,
         user_name: user.full_name || "Usuario",
-        text: msg,
+        text: circleTab === 'peticiones' ? `[Petición] ${msg.trim()}` : msg.trim(),
         reactions: []
       });
       setChat([...chat, newMsg]);
@@ -94,8 +96,7 @@ export default function CirculosOracion() {
     return (
       <div className="bg-ndfm-dark min-h-screen text-center py-48">
          <Nav />
-         <h2 className="font-serif font-bold text-white text-[24px]">Inicia Sesión</h2>
-         <p className="text-white/50 mt-4">Debes iniciar sesión para usar los círculos de oración.</p>
+         <AccountGate title="Tus círculos de oración" message="Inicia sesión para participar en un círculo y conversar con tu grupo." />
          <Footer />
       </div>
     );
@@ -104,7 +105,7 @@ export default function CirculosOracion() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+      <div className="legacy-page-hero relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
         </div>
@@ -258,13 +259,7 @@ export default function CirculosOracion() {
                     ))}
                   </div>
                 )}
-                {circleTab === "peticiones" && (
-                  <div className="space-y-4">
-                     <p className="text-center font-serif text-[14px] text-white/50 py-10">
-                       Para compartir un devocional en este círculo para su estudio, simplemente copia el enlace del devocional y pégalo en el chat grupal.
-                     </p>
-                  </div>
-                )}
+                {circleTab === 'peticiones' && <CirclePetitions messages={chat} />}
                 {circleTab === "chat" && chat.map(m => {
                   const isMe = m.user_email === user.email;
                   return (
@@ -278,7 +273,7 @@ export default function CirculosOracion() {
                 })}
               </div>
               
-              {circleTab === "chat" && (
+              {(circleTab === "chat" || circleTab === 'peticiones') && (
                 <div className="p-4 border-t border-white/10 bg-black/20 shrink-0">
                   <div className="flex items-center gap-2 bg-ndfm-dark border border-white/10 rounded-full p-1.5 pl-4 focus-within:border-ndfm-gold transition-colors shadow-inner">
                     <input value={msg} onChange={e => setMsg(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSend()} placeholder="Comparte un enlace de devocional, petición o palabra de ánimo..." className="flex-1 bg-transparent text-[14px] font-serif text-white focus:outline-none placeholder:text-white/30" />

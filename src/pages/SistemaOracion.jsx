@@ -22,6 +22,8 @@ export default function SistemaOracion() {
   const isAdmin = isAdminRole(user);
   const isLeader = isLeaderRole(user);
   const [peticiones, setPeticiones] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [form, setForm] = useState({ nombre: "", categoria: "Sanidad", texto: "", anonimo: false, privacy: "publica" });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -32,11 +34,12 @@ export default function SistemaOracion() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    base44.entities.PeticionOracion.list("-created_date", 50).then(setPeticiones).catch(() => {});
+    base44.entities.PeticionOracion.list("-created_date", 50).then(setPeticiones).catch(() => setLoadError('No pudimos cargar las peticiones. Vuelve a abrir esta sección para intentarlo nuevamente.')).finally(() => setLoading(false));
   }, []);
 
   const handleSubmit = async () => {
-    if (!form.texto) return;
+    if (!form.texto.trim() || sending) return;
+    if (!user && form.privacy !== 'publica') { base44.auth.redirectToLogin(window.location.href); return; }
     setSending(true);
     try {
       const created = await base44.entities.PeticionOracion.create({ ...form, praying_count: 0 });
@@ -54,27 +57,20 @@ export default function SistemaOracion() {
     setSending(false);
   };
 
-  const handlePray = async (p) => {
+  const handlePray = async p => {
+    if (!user) { base44.auth.redirectToLogin(window.location.href); return; }
     try {
-      const newBy = [...(p.praying_by || [])];
-      if (user?.email && !newBy.includes(user.email)) newBy.push(user.email);
-      const updated = await base44.entities.PeticionOracion.update(p.id, { praying_count: (p.praying_count || 0) + 1, praying_by: newBy });
-      setPeticiones(prev => prev.map(x => x.id === p.id ? updated : x));
-      confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 }, colors: ['#D1AB5C', '#ffffff'] });
-      if (p.created_by && p.created_by !== user?.email) {
-        base44.entities.Notificacion.create({ title: "Alguien está orando por ti", message: `${user?.full_name || "Un hermano(a)"} está intercediendo por tu petición.`, type: "sistema", date: new Date().toISOString(), user_email: p.created_by }).catch(() => {});
-      }
-    } catch (e) {
-      console.error(e);
-      toast.error("No se pudo registrar tu oración. Intenta de nuevo.");
-    }
+      const { data } = await base44.functions.invoke('prayForRequest', { petitionId: p.id });
+      setPeticiones(prev => prev.map(item => item.id === p.id ? { ...item, praying_count: data.praying_count, praying_by: [...new Set([...(item.praying_by || []), user.email])] } : item));
+      toast.success('Gracias por acompañar esta petición.');
+    } catch { toast.error('No pudimos registrar tu oración. Inténtalo nuevamente.'); }
   };
 
   const handleAnswered = async (p) => {
     try {
       const updated = await base44.entities.PeticionOracion.update(p.id, { status: 'respondida' });
       setPeticiones(prev => prev.map(x => x.id === p.id ? updated : x));
-      confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 }, colors: ['#4ade80', '#ffffff', '#D1AB5C'] });
+      toast.success('Petición marcada como respondida.');
     } catch (e) {
       console.error(e);
       toast.error("No se pudo marcar como respondida. Intenta de nuevo.");
@@ -83,7 +79,7 @@ export default function SistemaOracion() {
 
   const displayedPeticiones = useMemo(() => peticiones.filter(p => {
     const statusMatch = tab === 'activo' ? p.status !== 'respondida' : p.status === 'respondida';
-    const isOwner = p.created_by_id === user?.id;
+    const isOwner = !!user?.id && p.created_by_id === user.id;
     if (!statusMatch) return false;
     if (p.privacy === "privada" && !isOwner) return false;
     if (p.privacy === "lideres" && !isLeader && !isOwner) return false;
@@ -213,10 +209,12 @@ export default function SistemaOracion() {
                     onPray={handlePray} onAnswered={handleAnswered} onNotify={handleNotifyPastoral} onAiPrayer={handleAiPrayer} />
                 ))}
               </AnimatePresence>
-              {peticiones.length === 0 && (
+              {loading && <p role="status" className="py-8 text-calm-muted">Cargando peticiones…</p>}
+              {loadError && <p role="alert" className="text-destructive">{loadError}</p>}
+              {!loading && !loadError && displayedPeticiones.length === 0 && (
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-20 bg-ndfm-surface rounded-[2.5rem] border border-white/5">
                   <div className="w-20 h-20 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-6"><Heart size={40} className="text-ndfm-gold/50" /></div>
-                  <h3 className="font-serif font-bold text-white text-[24px] mb-2">Sé el primero</h3>
+                  <h3 className="font-serif font-bold text-white text-[24px] mb-2">{tab === 'activo' ? 'Un espacio para acompañarnos' : 'Aún no hay respuestas compartidas'}</h3>
                   <p className="font-serif text-white/50 text-[18px]">Comparte tu petición y dejemos que el Padre obre.</p>
                 </motion.div>
               )}

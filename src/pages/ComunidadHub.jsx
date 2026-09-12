@@ -14,6 +14,9 @@ import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
 import { base44 } from "@/api/base44Client";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import SpaceFrame from '@/components/remodel/SpaceFrame';
+import CalmCommunityCard from '@/components/comunidad/CalmCommunityCard';
+import { visibleNavigation } from '@/components/navigation/navigationVisibility';
 
 const DEFAULT_SECTIONS = [
   { icon: "MessageCircle", label: "Chat Comunitario", desc: "Únete a canales en tiempo real para oración, eventos y discipulado.", href: "/chat", image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&q=80" },
@@ -70,31 +73,10 @@ export default function ComunidadHub() {
   };
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
-      <Nav />
-      <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden min-h-[240px] lg:min-h-[340px]">
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
-          <BackButton />
-        </div>
-        <MobileHeader title="Comunidad" />
-        <EditableHeader 
-          pageId="comunidad-hub"
-          icon={Users}
-          defaultTag="LA FAMILIA DEL PADRE"
-          defaultTitle="Hub de Comunidad"
-          defaultSubtitle="Conéctate, ora, testifica y crece junto a la familia de Nación de Fe Michigan."
-          defaultImage="https://images.unsplash.com/photo-1511895426328-dc8714191011?w=1600&q=80"
-        />
-        {isAdmin && (
-          <div className="relative z-10 mt-6">
-            <button onClick={() => { setForm({ icon: "Star", label: "", desc: "", href: "/", image: "" }); setEditIdx(-1); }}
-              className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-              <Plus size={16} /> Añadir Sección
-            </button>
-          </div>
-        )}
-      </div>
-
+    <SpaceFrame title="La vida se comparte." eyebrow="Conectar" description="Encuentra compañía, comparte tu historia y participa en la vida de nuestra casa.">
+      <div className="embedded-space">
+      {isAdmin && <div className="max-w-6xl mx-auto px-5"><button onClick={() => { setForm({ icon: 'Star', label: '', desc: '', href: '/', image: '' }); setEditIdx(-1); }} className="min-h-11 rounded-full bg-calm-sage text-calm-paper px-5">Añadir sección</button></div>}
+      <details className="max-w-6xl mx-auto px-5 py-4"><summary className="font-display text-2xl min-h-11 cursor-pointer">Encuentros y actividad de la comunidad</summary>
       <div className="px-4 lg:px-20 pt-8 relative z-20">
         <div className="max-w-[1200px] mx-auto">
           <MinistryDailyQuest
@@ -140,44 +122,9 @@ export default function ComunidadHub() {
         </div>
       </div>
 
-      <div className="py-8 lg:py-12 px-4 lg:px-20">
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {sections.map((s, i) => {
-            const Icon = ICON_MAP[s.icon] || Star;
-            return (
-              <motion.div key={`${s.label}-${i}`} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 + (i * 0.1) }}>
-                <LongPressWrapper
-                  onAdminEdit={() => { setForm(s); setEditIdx(i); }}
-                  previewTitle={s.label}
-                  previewImage={s.image}
-                >
-                  <Link to={s.href} className="flex flex-col h-full bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-[2rem] overflow-hidden group hover:border-[rgba(209,171,92,0.4)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)] transition-all duration-500 relative">
-                    {isAdmin && (
-                      <div className="absolute top-3 right-3 z-10 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <button onClick={(e) => { e.preventDefault(); e.stopPropagation(); setForm(s); setEditIdx(i); }} className="w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg"><Save size={13} /></button>
-                        <button onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleDeleteTile(i); }} className="w-8 h-8 bg-red-500/80 rounded-full flex items-center justify-center text-white hover:bg-red-500 shadow-lg"><Trash2 size={13} /></button>
-                      </div>
-                    )}
-                    <div className="relative h-[160px] lg:h-[220px] overflow-hidden shrink-0">
-                      <img src={s.image} alt={s.label} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-[rgba(15,13,11,0.4)] to-[rgba(15,13,11,0.2)]" />
-                      <div className="absolute bottom-5 left-6 w-14 h-14 rounded-2xl bg-ndfm-gold/20 backdrop-blur-md border border-ndfm-gold/30 flex items-center justify-center group-hover:bg-ndfm-gold transition-colors shadow-lg">
-                        <Icon size={24} className="text-ndfm-gold group-hover:text-ndfm-dark transition-colors" />
-                      </div>
-                    </div>
-                    <div className="p-5 lg:p-8 flex flex-col flex-1">
-                      <h3 className="font-serif font-bold text-white text-[22px] mb-3 group-hover:text-ndfm-gold transition-colors">{s.label}</h3>
-                      <p className="font-sans text-white/50 text-[14px] leading-relaxed mb-6 flex-1">{s.desc}</p>
-                      <div className="flex items-center gap-2 font-sans text-[13px] font-bold text-ndfm-gold mt-auto group-hover:translate-x-2 transition-transform">
-                        Ingresar a sección <ArrowRight size={16} />
-                      </div>
-                    </div>
-                  </Link>
-                </LongPressWrapper>
-              </motion.div>
-            );
-          })}
-        </div>
+      </details>
+      <div className="max-w-6xl mx-auto px-5 lg:px-10 py-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {visibleNavigation(sections.map((s, sourceIndex) => ({ ...s, sourceIndex }))).map(s => <CalmCommunityCard key={s.href} section={s} onEdit={isAdmin ? () => { setForm(s); setEditIdx(s.sourceIndex); } : undefined} onDelete={isAdmin ? () => handleDeleteTile(s.sourceIndex) : undefined} />)}
       </div>
 
       {/* Edit Tile Modal */}
@@ -215,7 +162,7 @@ export default function ComunidadHub() {
           </div>
         </div>
       )}
-
-    </div>
+      </div>
+    </SpaceFrame>
   );
 }

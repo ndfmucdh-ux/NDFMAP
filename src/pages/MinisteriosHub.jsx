@@ -8,7 +8,10 @@ import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
-import MinistryTile from "../components/ministry/MinistryTile";
+import CalmMinistryCard from '@/components/ministry/CalmMinistryCard';
+import SpaceFrame from '@/components/remodel/SpaceFrame';
+import { MINISTRY_CATALOG, ministryIdentity } from '@/components/ministry/ministryCatalog';
+import { isHiddenDestination } from '@/components/navigation/navigationVisibility';
 
 export default function MinisteriosHub() {
   const { user } = useAuth();
@@ -34,9 +37,9 @@ export default function MinisteriosHub() {
     setSaving(true);
     try {
       if (formData.id) {
-        await base44.entities.Ministerio.update(formData.id, formData);
+        await base44.entities.Ministerio.update(formData.id, { ...formData, description: formData.desc });
       } else {
-        await base44.entities.Ministerio.create(formData);
+        await base44.entities.Ministerio.create({ ...formData, description: formData.desc });
       }
       setShowForm(false);
       setFormData({ id: undefined, name: "", desc: "", href: "", image_url: "" });
@@ -67,53 +70,18 @@ export default function MinisteriosHub() {
   };
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
-      <Nav />
-      <MobileHeader title="Ministerios" />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
-          <BackButton />
+    <SpaceFrame title="Un lugar para cada etapa." eyebrow="Ministerios" description="Encuentra comunidad, crece en tu fe y descubre cómo puedes servir.">
+      {isAdmin && <div className="max-w-6xl mx-auto px-5 lg:px-10"><button onClick={() => setShowForm(true)} className="min-h-11 rounded-full px-5 bg-calm-sage text-calm-paper text-sm">Añadir ministerio</button></div>}
+      <div className="py-8 px-5 lg:px-10 max-w-6xl mx-auto">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {MINISTRY_CATALOG.map(m => {
+            const record = ministerios.find(item => ministryIdentity(item.href)?.id === m.id);
+            return <CalmMinistryCard key={m.id} ministry={{ ...m, description: record?.description || record?.desc || m.description, image: record?.image_url }} onEdit={isAdmin && record ? e => handleEdit(e, { ...record, name: m.name }) : undefined} />;
+          })}
+          <CalmMinistryCard ministry={{ name: 'Mentoría', href: '/mentoria', description: 'Acompañamiento personal para tus preguntas, decisiones y crecimiento espiritual.' }} />
+          {ministerios.filter(m => !ministryIdentity(m.href) && !isHiddenDestination(m.href) && !['/mentoria', '/ministerio-mentores'].includes(m.href)).map(m => <CalmMinistryCard key={m.id} ministry={{ ...m, image: m.image_url, description: m.description || m.desc }} onEdit={isAdmin ? e => handleEdit(e, m) : undefined} onDelete={isAdmin ? e => handleDelete(e, m.id) : undefined} />)}
         </div>
-        <EditableHeader 
-          pageId="ministerios-hub"
-          icon={Heart}
-          defaultTag="DEPARTAMENTOS"
-          defaultTitle="Hub de Ministerios"
-          defaultSubtitle="Cada ministerio es un espacio donde encontrarás familia, propósito y crecimiento espiritual integral."
-          defaultImage="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1600&q=80"
-        />
-        <div className="relative z-10 max-w-[680px] mx-auto mt-6">
-            {isAdmin && (
-              <button onClick={() => setShowForm(true)} className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-                <Plus size={14} /> Añadir Ministerio
-              </button>
-            )}
-        </div>
-      </div>
-
-      <div className="py-12 px-4 lg:px-20 relative z-20 -mt-10">
-        <div className="max-w-[1200px] mx-auto grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5">
-          {/* Static Mentor Ministry */}
-          <MinistryTile
-            name="Ministerio de Mentores"
-            description="Acompañamiento personal para nuevos creyentes y líderes. Conéctate uno a uno con un mentor espiritual."
-            image="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=700&q=80"
-            href="/ministerio-mentores"
-          />
-
-          {ministerios.map((m) => (
-            <MinistryTile
-              key={m.id}
-              name={m.name}
-              description={m.description || m.desc}
-              image={m.image_url}
-              href={m.href}
-              isAdmin={isAdmin}
-              onEdit={(e) => handleEdit(e, m)}
-              onDelete={(e) => handleDelete(e, m.id)}
-            />
-          ))}
-        </div>
+        {loading && <p role="status" className="py-5 text-sm text-calm-muted">Cargando otros ministerios…</p>}
       </div>
 
       {showForm && (
@@ -151,6 +119,6 @@ export default function MinisteriosHub() {
           </div>
         </div>
       )}
-    </div>
+    </SpaceFrame>
   );
 }

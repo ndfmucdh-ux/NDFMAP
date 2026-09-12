@@ -4,6 +4,7 @@ import { Menu, Search, Bell, Globe } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
 import { isLeaderRole } from '@/lib/roles';
 import navLinks from '@/data/navLinks';
+import { visibleNavigation } from '@/components/navigation/navigationVisibility';
 import CalmNavigationDialog from '@/components/home/CalmNavigationDialog';
 import LanguageToggle from '@/components/LanguageToggle';
 
@@ -26,7 +27,7 @@ export default function CalmHomeHeader({ onSearch, unreadCount }) {
             <button onClick={onSearch} aria-label="Buscar" className="w-11 h-11 flex items-center justify-center"><Search size={19} strokeWidth={1.5} /></button>
             <Link to="/notificaciones" aria-label={`Notificaciones${unreadCount ? ` (${unreadCount} sin leer)` : ''}`} className="hidden sm:flex relative w-11 h-11 items-center justify-center"><Bell size={19} strokeWidth={1.5} />{!!unreadCount && <span className="absolute right-2 top-2 w-2 h-2 rounded-full bg-calm-sage" />}</Link>
             <div className="relative hidden lg:block"><button onClick={() => setLanguage(!language)} aria-label="Cambiar idioma" aria-expanded={language} className="w-11 h-11 flex items-center justify-center"><Globe size={18} strokeWidth={1.5} /></button>{language && <div className="absolute top-full right-0 z-50 bg-ndfm-surface p-2 rounded-xl"><LanguageToggle onPicked={() => setLanguage(false)} /></div>}</div>
-            <button onClick={() => setGroup({ label: 'Tu comunidad', items: menuItems })} aria-label="Abrir menú" className="lg:hidden w-11 h-11 flex items-center justify-center"><Menu size={21} strokeWidth={1.5} /></button>
+            <button onClick={() => setGroup({ label: 'Tu comunidad', items: visibleNavigation(menuItems) })} aria-label="Abrir menú" className="lg:hidden w-11 h-11 flex items-center justify-center"><Menu size={21} strokeWidth={1.5} /></button>
           </div>
         </div>
       </div>

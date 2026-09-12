@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { isCalmRoute } from '@/components/remodel/spaceRoutes';
 import lazyWithRetry from '@/lib/lazyWithRetry';
 
 const Breadcrumbs = lazyWithRetry(() => import('@/components/Breadcrumbs'));
@@ -20,13 +21,13 @@ function RouteChrome() {
 }
 
 function PersistentChrome() {
-  const isHome = useLocation().pathname === '/';
+  const isHome = isCalmRoute(useLocation().pathname);
   return (
     <>
       <PersistentAudioBar />
       {!isHome && <FloatingGiveButton />}
       <InstallPrompt />
-      <MobileBackChevron />
+      {!isHome && <MobileBackChevron />}
       <MobileTabBar />
     </>
   );

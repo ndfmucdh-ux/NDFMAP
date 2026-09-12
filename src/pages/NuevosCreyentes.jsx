@@ -13,7 +13,7 @@ const STEPS = [
   { num: "01", title: "Conoce la Palabra", desc: "La Biblia es el manual de vida que el Padre nos dejó. Te recomendamos comenzar leyendo el libro de San Juan.", icon: BookOpen, action: "Comenzar Lectura", link: "/biblia?book=43&chapter=1", hint: "San Juan 1" },
   { num: "02", title: "Aprende a Orar", desc: "Orar es hablar con el Padre. Agradece, pide perdón y entrega tus preocupaciones con un corazón sincero.", icon: Heart, action: "Ver Devocionales", link: "/devocionales", hint: "Conecta a Diario" },
   { num: "03", title: "Congrégate", desc: "No fuiste diseñado para caminar solo. La iglesia es tu nueva familia espiritual. Te esperamos.", icon: Navigation, action: "Ver Horarios", link: "/calendario", hint: "Somos Familia" },
-  { num: "04", title: "Conéctate con un Mentor", desc: "Permítenos acompañarte. Nuestros mentores están listos para guiarte en tus primeros pasos de fe y resolver tus dudas.", icon: UserPlus, action: "Buscar un Mentor", link: "/primeros-pasos-hub", hint: "Crecimiento" },
+  { num: "04", title: "Conéctate con un Mentor", desc: "Permítenos acompañarte. Nuestros mentores están listos para guiarte en tus primeros pasos de fe y resolver tus dudas.", icon: UserPlus, action: "Buscar un Mentor", link: "/mentoria", hint: "Crecimiento" },
 ];
 
 export default function NuevosCreyentes() {
@@ -25,7 +25,7 @@ export default function NuevosCreyentes() {
       <MobileHeader title="Primeros Pasos" />
       
       {/* Hero Section */}
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
+      <div className="legacy-page-hero relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
         </div>

@@ -3,10 +3,10 @@ import { Shield, Target, Users, Flame, Swords, Mountain } from "lucide-react";
 
 const CONFIG = {
   id: "hijos-del-rey",
-  mobileTitle: "Hijos del Rey",
+  mobileTitle: "K-Mens",
   pageId: "hijos-del-rey",
   tag: "MINISTERIO DE HOMBRES",
-  title: "Hijos del Rey",
+  title: "K-Mens",
   subtitle: "Hombres de integridad, formados para ser sacerdotes, líderes y constructores del Reino.",
   heroImage: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1600&q=80",
   icon: Shield,
@@ -33,16 +33,16 @@ const CONFIG = {
     ],
     title: "Conéctate al Grupo",
     subtitle: "El hierro se afila con el hierro. Ingresa tus datos para recibir invitaciones a desayunos, retiros y grupos.",
-    buttonLabel: "Unirme a Hijos del Rey",
+    buttonLabel: "Unirme a K-Mens",
     successTitle: "¡Nos Vemos Pronto!",
     successMessage: "Revisa tu correo. Te avisaremos sobre nuestra próxima reunión de hombres.",
-    emailSubject: "¡Bienvenido a Hijos del Rey!",
+    emailSubject: "¡Bienvenido a K-Mens!",
     emailBody: (name) => `Hola ${name},\n\nEs tiempo de levantarse y liderar con el carácter de Cristo.\nPronto te enviaremos la información de nuestras reuniones.\n\n¡Un fuerte abrazo!`,
   },
   quest: { id: "men", title: "Misión del Guerrero", description: "Ora por tu familia hoy y lee Josué 1:9", xp: 40 },
   badgeType: "men",
   quickActionsTitle: "Conecta con tus Hermanos",
-  progressTitle: "Mi Progreso: Hijos del Rey",
+  progressTitle: "Mi Progreso: K-Mens",
   progressCategory: "Hombres",
 };
 

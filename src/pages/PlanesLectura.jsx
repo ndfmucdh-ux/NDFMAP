@@ -168,7 +168,7 @@ export default function PlanesLectura() {
       <Nav />
       <MobileHeader title="Planes de Lectura" />
 
-      <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
+      <div className="legacy-page-hero relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4"><BackButton /></div>
         <EditableHeader pageId="planes-lectura" icon={BookOpen}
           defaultTag="PLANES DE LECTURA" defaultTitle="Planes de Lectura Bíblica"

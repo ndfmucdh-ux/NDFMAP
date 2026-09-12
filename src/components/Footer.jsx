@@ -1,8 +1,10 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import CalmHomeFooter from '@/components/home/CalmHomeFooter';
+import { useEmbeddedSpace } from '@/components/remodel/EmbeddedSpaceContext';
 import { useTenant } from "@/context/TenantContext";
 
 export default function Footer() {
+  const embedded = useEmbeddedSpace();
   const navigate = useNavigate();
   const location = useLocation();
   const { currentCampus } = useTenant();
@@ -21,6 +23,7 @@ export default function Footer() {
     { label: "Novedades", href: "/changelog" },
   ];
 
+  if (embedded) return null;
   if (location.pathname === '/') return <CalmHomeFooter />;
 
   return (

@@ -14,6 +14,7 @@ import CalendarGridView from "../components/calendar/CalendarGridView";
 import EventFormModal from "../components/calendar/EventFormModal";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
+import { useNavigate } from 'react-router-dom';
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const STATIC_EVENTS = [
@@ -30,10 +31,12 @@ const CAT_COLORS = { "Adoración": "from-purple-500 to-indigo-600", "Jóvenes": 
 const EMPTY_FORM = { title: "", description: "", date: "", time: "", location: "", category: "General", image_url: "", featured: false };
 
 export default function CalendarioEventos() {
+  const navigate = useNavigate();
   const { user } = useAuth();
   const isAdmin = isAdminRole(user);
   const [view, setView] = useState("tiles");
-  const [activeCategory, setActiveCategory] = useState("Todos");
+  const [activeCategory, setActiveCategory] = useState(() => new URLSearchParams(window.location.search).get('cat') || 'Todos');
+  const categoryGroups = { escuelas_ministerios: ['Discipulado', 'Escuela'], eventos_especiales: ['Celebración', 'General', 'Adoración'], escuela_matrimonios: ['Matrimonios'], escuela_dimensiones: ['Discipulado'], fellowship: ['Familia', 'General'], meet_ministries: ['General'] };
   const [entityEvents, setEntityEvents] = useState([]);
   const [currentDate, setCurrentDate] = useState(new Date());
   const [showForm, setShowForm] = useState(false);
@@ -45,60 +48,56 @@ export default function CalendarioEventos() {
   const [recurrence, setRecurrence] = useState("none");
   const [qrData, setQrData] = useState(null);
   const [selectedEvent, setSelectedEvent] = useState(null);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(() => new URLSearchParams(window.location.search).get('evento') || '');
   const [registeredEvents, setRegisteredEvents] = useState([]);
+  const [registrationRecords, setRegistrationRecords] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [registering, setRegistering] = useState(null);
   const [breezeEvents, setBreezeEvents] = useState([]);
   const [showAiCreator, setShowAiCreator] = useState(false);
 
-  const handleRegister = async (ev) => {
-    if (!user) { base44.auth.redirectToLogin(window.location.href); return; }
-    if (registeredEvents.includes(ev.id)) return;
-    setRegistering(ev.id);
-    await base44.entities.RegistroEvento.create({
-      nombre: user.full_name || user.email, email: user.email, evento: ev.title, personas: 1,
-      notas: `Fecha: ${ev.date} | Hora: ${ev.time || ''} | Lugar: ${ev.location || ''}`
-    });
-    setRegisteredEvents(prev => [...prev, ev.id]);
-    setRegistering(null);
-    toast.success(`¡Te registraste en "${ev.title}"!`);
+  const handleRegister = ev => {
+    navigate(`/calendario?area=reservar&evento=${encodeURIComponent(ev.title)}&evento_id=${encodeURIComponent(ev.id)}`);
   };
 
   useEffect(() => {
     if (user) {
       base44.entities.RegistroEvento.filter({ email: user.email }, "-created_date", 100).then(regs => {
-        window.__registeredEventNames = regs.map(r => r.evento);
+        setRegistrationRecords(regs.filter(r => r.status !== 'cancelado'));
       }).catch(() => {});
     }
   }, [user]);
 
-  const allEvents = useMemo(() => [...entityEvents, ...breezeEvents, ...STATIC_EVENTS], [entityEvents, breezeEvents]);
+  const allEvents = useMemo(() => [...entityEvents, ...breezeEvents], [entityEvents, breezeEvents]);
 
   useEffect(() => {
-    if (window.__registeredEventNames && allEvents.length > 0) {
-      const ids = allEvents.filter(e => window.__registeredEventNames.includes(e.title)).map(e => e.id);
-      if (ids.length > 0) setRegisteredEvents(ids);
-    }
-  }, [allEvents]);
+    setRegisteredEvents(allEvents.filter(event => registrationRecords.some(record => record.evento_id ? record.evento_id === event.id : record.evento === event.title)).map(event => event.id));
+  }, [allEvents, registrationRecords]);
 
   useEffect(() => {
-    base44.entities.Evento.list("-date", 200).then(setEntityEvents).catch(() => {});
-    base44.functions.invoke("fetchBreezeCalendar", {}).then(res => {
-      if (res.data?.events) {
-        setBreezeEvents(res.data.events.map((e, i) => ({ ...e, id: `breeze_${i}`, image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80" })));
-      }
-    }).catch(() => {});
+    let active = true;
+    Promise.allSettled([base44.entities.Evento.list('-date', 200), base44.functions.invoke('fetchBreezeCalendar', {})]).then(([local, calendar]) => {
+      if (!active) return;
+      if (local.status === 'fulfilled') setEntityEvents(local.value);
+      else setLoadError('No pudimos cargar los eventos de la iglesia. Vuelve a abrir la agenda para intentarlo nuevamente.');
+      if (calendar.status === 'fulfilled') setBreezeEvents((calendar.value.data?.events || []).map(event => ({ ...event, id: `breeze_${event.id || event.date + '_' + event.title}` })));
+      setLoading(false);
+    });
+    return () => { active = false; };
   }, []);
 
   const filtered = useMemo(() => allEvents.filter(e => {
-    const catMatch = activeCategory === "Todos" || e.category === activeCategory;
+    const catMatch = activeCategory === 'Todos' || e.category === activeCategory || categoryGroups[activeCategory]?.includes(e.category);
     const q = searchQuery.toLowerCase();
     const searchMatch = !searchQuery || (e.title||'').toLowerCase().includes(q) || (e.description||'').toLowerCase().includes(q);
     return catMatch && searchMatch;
   }).sort((a, b) => { try { return compareAsc(parseISO(a.date), parseISO(b.date)); } catch { return 0; } }), [allEvents, activeCategory, searchQuery]);
 
   const featured = filtered.filter(e => e.featured).slice(0, 3);
-  const upcoming = filtered.slice(0, 12);
+  const [timeRange, setTimeRange] = useState('proximos');
+  const today = format(new Date(), 'yyyy-MM-dd');
+  const upcoming = filtered.filter(e => timeRange === 'todos' || (e.date || '') >= today);
 
   const handleSave = async () => {
     if (!formData.title || !formData.date) return;
@@ -137,42 +136,6 @@ export default function CalendarioEventos() {
         <MinistryDailyQuest ministryId="calendario" questTitle="Participa Hoy" questDescription="Regístrate a un evento o invita a alguien a asistir contigo" xpReward={20} />
       </div>
 
-      {/* Featured */}
-      {view === "tiles" && featured.length > 0 && (
-        <div className="bg-gradient-to-b from-ndfm-deeper to-ndfm-dark py-10 px-6 lg:px-20 -mt-6 relative z-10">
-          <div className="max-w-[1200px] mx-auto">
-            <h2 className="font-sans text-[11px] font-bold text-ndfm-gold uppercase tracking-[3px] mb-6">✦ EVENTOS DESTACADOS</h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {featured.map((ev, i) => (
-                <motion.div key={ev.id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.15 }}
-                  onClick={() => setSelectedEvent(ev)}
-                  className="relative h-[320px] rounded-[2rem] overflow-hidden cursor-pointer group shadow-[0_20px_60px_rgba(0,0,0,0.4)]">
-                  <img src={ev.image_url || ev.image} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-                  <div className="absolute inset-0 p-8 flex flex-col justify-end">
-                    <div className={`inline-flex items-center self-start gap-1.5 bg-gradient-to-r ${CAT_COLORS[ev.category] || CAT_COLORS.General} text-white font-sans text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3 shadow-lg`}>
-                      <Star size={10} className="fill-current" /> {ev.category}
-                    </div>
-                    <h3 className="font-serif font-black text-white text-[24px] leading-tight mb-2 group-hover:text-ndfm-gold transition-colors">{ev.title}</h3>
-                    <div className="flex items-center gap-4 font-sans text-[12px] text-white/70">
-                      <span className="flex items-center gap-1"><Clock size={12} /> {ev.time}</span>
-                      {ev.location && <span className="flex items-center gap-1"><MapPin size={12} /> {ev.location}</span>}
-                    </div>
-                    <span className="mt-4 bg-white/20 backdrop-blur-md text-white font-sans font-bold text-[11px] px-4 py-1.5 rounded-full border border-white/20 self-start">{ev.date}</span>
-                  </div>
-                  {isAdmin && !ev.id.startsWith("s") && (
-                    <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity z-20">
-                      <button onClick={(e) => { e.stopPropagation(); openEdit(ev); }} className="w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white"><Edit size={14}/></button>
-                      <button onClick={(e) => { e.stopPropagation(); handleDelete(ev.id); }} className="w-8 h-8 bg-red-500/80 rounded-full flex items-center justify-center text-white hover:bg-red-500"><Trash2 size={14}/></button>
-                    </div>
-                  )}
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Controls Bar */}
       <div className="bg-ndfm-dark py-6 px-6 lg:px-20 border-b border-white/5 sticky top-[72px] z-30">
         <div className="max-w-[1200px] mx-auto">
@@ -182,6 +145,7 @@ export default function CalendarioEventos() {
               <button onClick={() => setView("calendar")} className={`flex items-center gap-2 font-sans text-[12px] font-semibold px-5 py-2 rounded-full border transition-all ${view === "calendar" ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "text-white/55 border-white/20 hover:border-white/40"}`}><Calendar size={13} /> Calendario</button>
             </div>
             <div className="flex items-center gap-3">
+              <select aria-label="Periodo de eventos" value={timeRange} onChange={e => setTimeRange(e.target.value)} className="min-h-11 rounded-xl px-3 border border-calm-line bg-calm-paper text-calm-ink text-sm"><option value="proximos">Próximos</option><option value="todos">Todos, incluidos anteriores</option></select>
               <div className="relative">
                 <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30" />
                 <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Buscar evento..." className="pl-9 pr-4 py-2 bg-white/5 border border-white/10 rounded-full text-white font-sans text-[12px] w-[180px] focus:outline-none focus:border-ndfm-gold" />
@@ -195,11 +159,14 @@ export default function CalendarioEventos() {
             </div>
           </div>
           {view === "tiles" && (
-            <div className="flex gap-2 flex-wrap">
-              {CATEGORIES.map(cat => (
-                <button key={cat} onClick={() => setActiveCategory(cat)} className={`font-sans text-[11px] font-semibold px-4 py-2 rounded-full border transition-all ${cat === activeCategory ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "bg-transparent text-white/55 border-white/20 hover:border-white/40"}`}>{cat}</button>
-              ))}
-            </div>
+            <label className="flex flex-wrap items-center gap-3 text-sm text-calm-muted">Categoría
+              <select value={activeCategory} onChange={e => setActiveCategory(e.target.value)} className="min-h-11 rounded-xl border border-calm-line bg-calm-paper px-4 text-calm-ink">
+                {CATEGORIES.map(cat => <option key={cat} value={cat}>{cat}</option>)}
+                <optgroup label="Escuelas y encuentros">
+                  <option value="escuelas_ministerios">Escuelas de ministerios</option><option value="eventos_especiales">Eventos especiales</option><option value="escuela_matrimonios">Escuela para matrimonios</option><option value="escuela_dimensiones">Escuela Dimensiones</option><option value="fellowship">Encuentros de hombres y mujeres</option><option value="meet_ministries">Conoce los ministerios</option>
+                </optgroup>
+              </select>
+            </label>
           )}
         </div>
       </div>
@@ -208,7 +175,8 @@ export default function CalendarioEventos() {
       {view === "tiles" && (
         <div className="py-16 px-6 lg:px-20">
           <div className="max-w-[1200px] mx-auto">
-            {upcoming.length === 0 ? (
+            {loadError && <p role="alert" className="text-destructive text-sm pb-4">{loadError}</p>}
+            {loading ? <p role="status" className="text-calm-muted py-10">Cargando encuentros…</p> : upcoming.length === 0 ? (
               <div className="text-center py-20"><Calendar size={48} className="text-white/20 mx-auto mb-4" /><p className="font-serif text-white/40 text-[18px]">No hay eventos en esta categoría.</p></div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -224,7 +192,7 @@ export default function CalendarioEventos() {
 
       {/* Calendar View */}
       {view === "calendar" && (
-        <CalendarGridView allEvents={allEvents} currentDate={currentDate} setCurrentDate={setCurrentDate} selectedDay={selectedDay} setSelectedDay={setSelectedDay} isAdmin={isAdmin}
+        <CalendarGridView allEvents={filtered} currentDate={currentDate} setCurrentDate={setCurrentDate} selectedDay={selectedDay} setSelectedDay={setSelectedDay} isAdmin={isAdmin}
           onSelectEvent={setSelectedEvent} onEdit={openEdit} onDelete={handleDelete} onAddEvent={(date) => { setFormData({ ...EMPTY_FORM, date }); setShowForm(true); }} />
       )}
 

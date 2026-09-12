@@ -121,8 +121,10 @@ const HOME_TILES = [
     image: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800&q=60",
     imgPos: "center 30%",
     items: [
-      { label: "SuperKids", href: "/superkids" },
-      { label: "YouthVerse", href: "/youthverse" },
+      { label: "Nación Kids · 0–10 años", href: "/nacion-kids" },
+      { label: "Generación de Fe · 11–13 años", href: "/generacion-de-fe" },
+      { label: "Next Gen · 14–21 años", href: "/next-gen" },
+      { label: "Next Level · 21–29 años", href: "/next-level" },
       { label: "Hijas del Rey", href: "/hijas-del-rey" },
       { label: "Hijos del Rey", href: "/hijos-del-rey" },
       { label: "Matrimonios", href: "/matrimonios" },

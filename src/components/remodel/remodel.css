@@ -1,0 +1,42 @@
+.calm-space { color-scheme: light; background: hsl(var(--calm-bg)) !important; color: hsl(var(--calm-ink)); font-family: var(--font-body); min-height: 100svh; }
+html:has(.calm-space), body:has(.calm-space), #root:has(.calm-space), html:has(.calm-space)::before, body:has(.calm-space)::before, #main-content:has(.calm-space) { background-color: hsl(var(--calm-bg)) !important; }
+html:has(.calm-space) { color-scheme: light !important; }
+.embedded-space { --background: var(--calm-paper); --foreground: var(--calm-ink); --muted-foreground: var(--calm-muted); --border: var(--calm-line); }
+.embedded-space > div { min-height: 0 !important; padding-bottom: 1rem !important; background: transparent !important; }
+.embedded-space .legacy-page-hero { padding: 0.5rem 1rem !important; margin: 0 !important; min-height: 0 !important; background: transparent !important; }
+.embedded-space .legacy-page-hero > .absolute { display: none; }
+.embedded-space :is(.bg-ndfm-dark, .bg-ndfm-deeper, .bg-ndfm-surface), .embedded-space div[class*='bg-[#1'], .embedded-space div[class*='bg-[#2'] { background-color: hsl(var(--calm-paper)) !important; }
+.embedded-space [class*='blur-3xl'] { display: none; }
+.embedded-space :is(.bg-black\/10, .bg-black\/20, .bg-black\/30, .bg-black\/40, .bg-white\/3, .bg-white\/5, .bg-white\/10) { background-color: hsl(var(--calm-sand) / 0.65) !important; }
+.embedded-space [class*='bg-gradient']:not(.absolute):not(:has(> img)):not([role='progressbar']) { background-image: none !important; background-color: hsl(var(--calm-paper)); }
+.embedded-space :is(.text-white, [class*='text-white/'], .text-ndfm-dark) { color: hsl(var(--calm-ink)) !important; }
+.embedded-space :is([class*='text-ndfm-gold'], .text-purple-300, .text-violet-400, .text-sky-400, .text-amber-400, .text-emerald-400, .text-green-400) { color: hsl(var(--calm-sage)) !important; }
+.embedded-space :is(input, textarea, select) { color: hsl(var(--calm-ink)) !important; background: hsl(var(--calm-paper)) !important; border-color: hsl(var(--calm-line)) !important; min-width: 0; }
+.embedded-space :is(input, textarea)::placeholder { color: hsl(var(--calm-muted)) !important; }
+.embedded-space [class*='border-'] { border-color: hsl(var(--calm-line)); }
+.embedded-space :is(button, a).bg-ndfm-gold, .embedded-space button[class*='from-ndfm-gold'] { background: hsl(var(--calm-sage)) !important; color: hsl(var(--calm-paper)) !important; }
+.embedded-space :is(button, a).bg-ndfm-gold *, .embedded-space button[class*='from-ndfm-gold'] * { color: inherit !important; }
+.embedded-space [class*='shadow'] { box-shadow: none !important; }
+.embedded-space .font-black { font-weight: 600; }
+.embedded-space :is(h1,h2,h3,h4) { font-family: var(--font-display); }
+.embedded-space :is(.animate-ping, .animate-pulse):not([role='status']) { animation: none; }
+.embedded-space :is(.py-16, .py-20, .py-24, .py-48) { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.embedded-space :is(.-mt-6, .-mt-10) { margin-top: 0; }
+.embedded-space .sticky { top: 0; }
+/* Keep captions over photographs and full-screen dark backdrops readable. */
+.embedded-space .relative:has(> img) :is(.absolute, .absolute *) { color: hsl(var(--calm-paper)) !important; }
+.embedded-space .relative:has(> img) button { color: hsl(var(--calm-ink)) !important; }
+.embedded-space .fixed > div:not(.absolute) { background: hsl(var(--calm-paper)) !important; }
+.embedded-space .devocional-clase-content :is(p,li,span) { color: hsl(var(--calm-ink)); }
+.embedded-space .devocional-clase-content :is(h3,strong,a) { color: hsl(var(--calm-sage)); }
+.embedded-space .bible-reader-dark { color: hsl(var(--calm-paper)); background: hsl(var(--calm-slate)) !important; }
+.calm-space :is(a,button,input,textarea,select):focus-visible { outline: 2px solid hsl(var(--calm-sage)); outline-offset: 3px; }
+.calm-space .space-tabs { scrollbar-width: thin; }
+.embedded-bible > .bible-page { min-height: 0 !important; padding-bottom: 1rem !important; }
+.embedded-bible [data-reader-theme='light'] { background: hsl(var(--calm-bg)) !important; }
+.embedded-bible [data-reader-theme='dark'] { background: hsl(var(--calm-slate)) !important; }
+.embedded-bible .legacy-page-hero { padding: 1rem !important; background: hsl(var(--calm-slate)); }
+.embedded-bible .legacy-page-hero > .absolute { display: none; }
+.embedded-bible [data-reader-theme='light'] .bg-white { background-color: hsl(var(--calm-paper)); }
+.embedded-bible [class*='shadow'] { box-shadow: none !important; }
+@media (max-width: 1023px) { .calm-space { padding-bottom: calc(54px + env(safe-area-inset-bottom)); } .embedded-space .lg\:px-20 { padding-left: 1rem; padding-right: 1rem; } }

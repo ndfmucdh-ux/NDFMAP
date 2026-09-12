@@ -25,6 +25,7 @@ export default function RetosEspirituales() {
   const { user } = useAuth();
   const isAdmin = isAdminRole(user);
   const [retos, setRetos] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [progresos, setProgresos] = useState([]);
   const [activeReto, setActiveReto] = useState(null);
   const [activeLevel, setActiveLevel] = useState(null);
@@ -32,7 +33,7 @@ export default function RetosEspirituales() {
   const [showAdminForm, setShowAdminForm] = useState(false);
 
   useEffect(() => {
-    base44.entities.RetoEspiritual.filter({ active: true }, "-created_date", 100).then(setRetos).catch(() => {});
+    base44.entities.RetoEspiritual.filter({ active: true }, "-created_date", 100).then(setRetos).catch(() => {}).finally(() => setLoading(false));
     if (user) {
       base44.entities.RetoProgreso.filter({ user_email: user.email }, "-created_date", 200).then(setProgresos).catch(() => {});
     }
@@ -81,7 +82,7 @@ export default function RetosEspirituales() {
   };
 
   const loadRetos = () => {
-    base44.entities.RetoEspiritual.filter({ active: true }, "-created_date", 100).then(setRetos).catch(() => {});
+    base44.entities.RetoEspiritual.filter({ active: true }, "-created_date", 100).then(setRetos).catch(() => {}).finally(() => setLoading(false));
   };
 
   const filteredRetos = activeLevel ? retos.filter(r => r.level === activeLevel) : retos;
@@ -91,7 +92,7 @@ export default function RetosEspirituales() {
       <Nav />
       <MobileHeader title="Retos Espirituales" />
 
-      <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
+      <div className="legacy-page-hero relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4"><BackButton /></div>
         <EditableHeader pageId="retos-espirituales" icon={Flame}
           defaultTag="RETOS DE FE" defaultTitle="Retos Espirituales"
@@ -163,7 +164,7 @@ export default function RetosEspirituales() {
         {/* Retos Grid */}
         <div>
           <h2 className="font-serif font-bold text-white text-[20px] mb-4 flex items-center gap-2"><Target size={20} className="text-ndfm-gold" /> Retos Disponibles</h2>
-          {filteredRetos.length === 0 ? (
+          {loading ? <p role="status" className="py-8 text-calm-muted">Cargando retos…</p> : filteredRetos.length === 0 ? (
             <div className="text-center py-16 bg-ndfm-surface rounded-3xl border border-white/5">
               <Flame size={40} className="text-white/15 mx-auto mb-3" />
               <p className="font-sans text-[14px] text-white/30">Próximamente nuevos retos</p>

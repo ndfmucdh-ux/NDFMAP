@@ -9,8 +9,11 @@ import { Users, Calendar, MapPin, Search, Edit, Trash2, Plus, X, Heart, MessageS
 import AiImageGenerator from "../components/AiImageGenerator";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import { toast } from "sonner";
+import { useQueryClient } from '@tanstack/react-query';
+import MentorshipAppointments from '@/components/mentoria/MentorshipAppointments';
 
 export default function MinisterioMentores() {
+  const queryClient = useQueryClient();
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin';
   const [mentores, setMentores] = useState([]);
@@ -101,6 +104,7 @@ export default function MinisterioMentores() {
       await base44.entities.SolicitudMentoria.create({
         mentor_id: selectedMentor.id,
         mentor_name: selectedMentor.full_name,
+        mentor_email: selectedMentor.user_email || selectedMentor.email,
         user_email: user.email,
         user_name: user.full_name || "Usuario",
         date: citaForm.date,
@@ -118,7 +122,8 @@ export default function MinisterioMentores() {
         });
       } catch(e) {}
 
-      toast.success("Cita solicitada con éxito. El mentor se pondrá en contacto contigo.");
+      queryClient.invalidateQueries({ queryKey: ['mentorship-appointments'] });
+      toast.success("Tu solicitud de encuentro quedó registrada.");
       setShowCitaModal(false);
       setCitaForm({ date: "", time: "", notes: "" });
     } catch(e) {
@@ -130,31 +135,7 @@ export default function MinisterioMentores() {
   return (
     <div className="bg-ndfm-dark min-h-screen font-serif text-white">
       <Nav />
-      <div className="relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-20 mix-blend-luminosity" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/80 to-ndfm-dark" />
-        </div>
-        <div className="relative z-10 max-w-[800px] mx-auto">
-          <BackButton />
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-8">
-            <span className="inline-flex items-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-2 rounded-full mb-5 shadow-lg backdrop-blur">
-              <Heart size={14} /> MINISTERIO DE ACOMPAÑAMIENTO
-            </span>
-            <h1 className="font-serif font-black text-white mb-4" style={{ fontSize: "clamp(36px,6vw,64px)", lineHeight: 1 }}>Mentores NDFM</h1>
-            <div className="w-12 h-1 bg-ndfm-gold mx-auto mb-6 rounded-full" />
-            <p className="font-serif text-white/70 text-[18px] md:text-[20px] leading-relaxed">
-              No tienes que caminar solo. Nuestros mentores están capacitados y listos para guiarte, escucharte y orar contigo en tu proceso espiritual y personal.
-            </p>
-            {isAdmin && (
-              <button onClick={() => setShowForm(true)} className="mt-8 flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-8 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all mx-auto">
-                <Plus size={14} /> Añadir Mentor
-              </button>
-            )}
-          </motion.div>
-        </div>
-      </div>
-
+      <div className="max-w-6xl mx-auto px-5 py-3">{isAdmin && <button onClick={() => setShowForm(true)} className="min-h-11 rounded-full bg-ndfm-gold text-ndfm-dark px-5">Añadir mentor</button>}</div>
       <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
         <MinistryDailyQuest
           ministryId="mentores-ndfm"
@@ -218,7 +199,7 @@ export default function MinisterioMentores() {
                         Agendar Cita Externa <LinkIcon size={14} />
                       </a>
                     ) : (
-                      <button onClick={() => { setSelectedMentor(m); setShowCitaModal(true); }} className="w-full flex items-center justify-center gap-2 bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/30 font-sans font-bold text-[13px] py-3.5 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark transition-all">
+                      <button onClick={() => { if (!user) { base44.auth.redirectToLogin(window.location.href); return; } setSelectedMentor(m); setShowCitaModal(true); }} className="w-full flex items-center justify-center gap-2 bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/30 font-sans font-bold text-[13px] py-3.5 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark transition-all">
                         Solicitar Mentoría <ArrowRight size={14} />
                       </button>
                     )}
@@ -230,6 +211,7 @@ export default function MinisterioMentores() {
         )}
       </div>
 
+      <MentorshipAppointments />
       {showCitaModal && selectedMentor && (
         <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setShowCitaModal(false)}>
           <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[500px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>

@@ -1,8 +1,13 @@
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
+import { canonicalSpaceUrl } from '@/components/remodel/spaceRoutes';
 import PageNotFound from '@/lib/PageNotFound';
 import * as Pages from './lazyPages';
 
 export default function RouteRenderer({ route }) {
+  const location = useLocation();
+  const current = location.pathname + location.search + location.hash;
+  const canonical = canonicalSpaceUrl(current);
+  if (canonical !== current) return <Navigate to={canonical} replace />;
   if (route.redirectTo) return <Navigate to={route.redirectTo} replace />;
 
   const Page = Pages[route.page];

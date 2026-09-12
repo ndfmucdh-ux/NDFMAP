@@ -3,10 +3,10 @@ import { Star, BookOpen, Heart, Users, Palette, Music, Gamepad2 } from "lucide-r
 
 const CONFIG = {
   id: "superkids",
-  mobileTitle: "SuperKids",
+  mobileTitle: "Nación Kids",
   pageId: "superkids",
   tag: "MINISTERIO INFANTIL",
-  title: "SuperKids",
+  title: "Nación Kids",
   subtitle: "Formando la fe de los más pequeños con amor, creatividad y la Palabra del Padre.",
   heroImage: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80",
   icon: Star,
@@ -34,7 +34,7 @@ const CONFIG = {
       { key: "email", placeholder: "Correo Electrónico", type: "email" },
     ],
     title: "¿Tu hijo quiere unirse?",
-    subtitle: "Los domingos durante el servicio, contamos con SuperKids para niños de 2 a 12 años.",
+    subtitle: "Nación Kids acompaña a niños de 0 a 10 años y a sus familias.",
     buttonLabel: "Registrar Mi Hijo/a",
     successTitle: "¡Registro Exitoso!",
     successMessage: "Hemos enviado un correo con los detalles de bienvenida. ¡Nos vemos el domingo!",
