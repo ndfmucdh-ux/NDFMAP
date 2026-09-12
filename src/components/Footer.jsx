@@ -2,6 +2,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import CalmHomeFooter from '@/components/home/CalmHomeFooter';
 import { useEmbeddedSpace } from '@/components/remodel/EmbeddedSpaceContext';
 import { useTenant } from "@/context/TenantContext";
+import { BRAND_ASSETS, BRAND_NAMES } from '@/lib/brandAssets';
 
 export default function Footer() {
   const embedded = useEmbeddedSpace();
@@ -32,14 +33,14 @@ export default function Footer() {
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 mb-10">
           <div className="flex items-center gap-4">
             <img
-              src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/ec9b3963e_LogoNDFMichgantransparent.png"
+              src={BRAND_ASSETS.churchRegular || BRAND_ASSETS.churchTransparent}
               alt="NDFM"
               className="h-14 w-14 object-contain"
             />
             <div>
               <p className="font-sans font-black text-ndfm-gold tracking-[3px] text-[14px]">NDFM</p>
               <p className="font-serif text-white/50 text-[12px]">Nación de Fe {campusName}</p>
-              <p className="font-sans text-white/30 text-[10px] tracking-wider">Awaken apostolic Network</p>
+              <p className="font-sans text-white/30 text-[10px] tracking-wider">{BRAND_NAMES.network}</p>
             </div>
           </div>
           <nav aria-label="Enlaces del pie de página" className="flex flex-wrap gap-x-6 gap-y-3">
