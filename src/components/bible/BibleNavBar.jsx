@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown, X } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 /**
  * Compact Bible navigation bar: Version | Book | Chapter  (dropdown selectors)
@@ -12,6 +13,7 @@ export default function BibleNavBar({
 }) {
   const [openPanel, setOpenPanel] = useState(null); // "version" | "book" | "chapter" | null
   const containerRef = useRef(null);
+  const { t } = useLanguage();
 
   // Close on outside click
   useEffect(() => {
@@ -38,8 +40,8 @@ export default function BibleNavBar({
       {/* Selector Row */}
       <div className={`flex items-center gap-2 rounded-2xl p-1.5 ${bg} border ${border}`}>
         {/* Version Pill */}
-        <button onClick={() => toggle("version")}
-          className={`flex items-center gap-1.5 px-3 py-2.5 rounded-xl font-sans font-bold text-[12px] transition-colors ${openPanel === "version" ? activeBg : `${text} ${hoverBg}`}`}>
+        <button onClick={() => toggle("version")} aria-label={`${t('bible.version')}: ${version}`} aria-expanded={openPanel === "version"}
+          className={`flex items-center gap-1.5 min-h-11 px-3 py-2.5 rounded-xl font-sans font-bold text-[12px] transition-colors ${openPanel === "version" ? activeBg : `${text} ${hoverBg}`}`}>
           <span className="w-7 h-7 rounded-lg bg-ndfm-gold text-ndfm-dark flex items-center justify-center font-black text-[9px] shrink-0">{version.slice(0, 3)}</span>
           <ChevronDown size={13} className={`${muted} transition-transform ${openPanel === "version" ? "rotate-180" : ""}`} />
         </button>
@@ -48,8 +50,8 @@ export default function BibleNavBar({
         <div className={`w-px h-6 ${isDark ? "bg-white/10" : "bg-gray-200"}`} />
 
         {/* Book */}
-        <button onClick={() => toggle("book")}
-          className={`flex-1 flex items-center justify-between gap-1 px-3 py-2.5 rounded-xl font-serif font-bold text-[14px] transition-colors min-w-0 ${openPanel === "book" ? activeBg : `${text} ${hoverBg}`}`}>
+        <button onClick={() => toggle("book")} aria-label={`${t('bible.book')}: ${book.name}`} aria-expanded={openPanel === "book"}
+          className={`flex-1 flex items-center justify-between gap-1 min-h-11 px-3 py-2.5 rounded-xl font-serif font-bold text-[14px] transition-colors min-w-0 ${openPanel === "book" ? activeBg : `${text} ${hoverBg}`}`}>
           <span className="truncate">{book.name}</span>
           <ChevronDown size={13} className={`${muted} shrink-0 transition-transform ${openPanel === "book" ? "rotate-180" : ""}`} />
         </button>
@@ -58,8 +60,8 @@ export default function BibleNavBar({
         <div className={`w-px h-6 ${isDark ? "bg-white/10" : "bg-gray-200"}`} />
 
         {/* Chapter */}
-        <button onClick={() => toggle("chapter")}
-          className={`flex items-center gap-1 px-3 py-2.5 rounded-xl font-sans font-bold text-[14px] transition-colors ${openPanel === "chapter" ? activeBg : `${text} ${hoverBg}`}`}>
+        <button onClick={() => toggle("chapter")} aria-label={`${t('bible.chapter')}: ${chapter}`} aria-expanded={openPanel === "chapter"}
+          className={`flex items-center gap-1 min-h-11 px-3 py-2.5 rounded-xl font-sans font-bold text-[14px] transition-colors ${openPanel === "chapter" ? activeBg : `${text} ${hoverBg}`}`}>
           {chapter}
           <ChevronDown size={13} className={`${muted} transition-transform ${openPanel === "chapter" ? "rotate-180" : ""}`} />
         </button>
@@ -72,9 +74,9 @@ export default function BibleNavBar({
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-white/8">
             <span className={`font-sans text-[11px] font-bold uppercase tracking-wider ${muted}`}>
-              {openPanel === "version" ? "Versión" : openPanel === "book" ? "Libro" : "Capítulo"}
+              {openPanel === "version" ? t('bible.version') : openPanel === "book" ? t('bible.book') : t('bible.chapter')}
             </span>
-            <button onClick={() => setOpenPanel(null)} className={`${muted} p-1`}><X size={14} /></button>
+            <button onClick={() => setOpenPanel(null)} aria-label={t('common.close')} className={`${muted} min-h-11 min-w-11 flex items-center justify-center`}><X size={14} /></button>
           </div>
 
           <div className="overflow-y-auto" style={{ maxHeight: "calc(55vh - 48px)", WebkitOverflowScrolling: "touch" }}>
@@ -96,7 +98,7 @@ export default function BibleNavBar({
                   <button key={b.id} onClick={() => { onBookChange(b); setOpenPanel(null); }}
                     className={`w-full text-left px-3 py-2.5 rounded-xl font-serif text-[14px] transition-colors ${book.id === b.id ? "bg-ndfm-gold text-ndfm-dark font-bold" : `${text} ${hoverBg}`}`}>
                     {b.name}
-                    <span className={`ml-2 font-sans text-[11px] ${book.id === b.id ? "text-ndfm-dark/60" : muted}`}>{b.chapters} cap.</span>
+                    <span className={`ml-2 font-sans text-[11px] ${book.id === b.id ? "text-ndfm-dark/60" : muted}`}>{b.chapters} {t('bible.chapterShort')}</span>
                   </button>
                 ))}
               </div>

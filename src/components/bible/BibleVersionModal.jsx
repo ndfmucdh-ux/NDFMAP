@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { X, BookOpen, Check, Search } from "lucide-react";
 import { READING_VERSIONS } from "@/lib/bibleVersions";
+import { useLanguage } from "@/context/LanguageContext";
 
 /**
  * BibleVersionModal — Full-screen modal card with searchable Bible version list.
@@ -8,6 +9,7 @@ import { READING_VERSIONS } from "@/lib/bibleVersions";
  */
 export default function BibleVersionModal({ isOpen, onClose, currentVersion, onSelect }) {
   const [search, setSearch] = useState("");
+  const { t } = useLanguage();
 
   if (!isOpen) return null;
 
@@ -24,7 +26,7 @@ export default function BibleVersionModal({ isOpen, onClose, currentVersion, onS
   };
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4" onClick={onClose}>
+    <div role="dialog" aria-modal="true" aria-label={t('bible.versionModal.title')} className="fixed inset-0 z-[200] flex items-center justify-center p-4" onClick={onClose}>
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
       <div
         className="relative w-full max-w-[480px] max-h-[80vh] bg-gradient-to-br from-[#1E1B17] to-[#141210] border border-ndfm-gold/20 rounded-[2rem] shadow-2xl flex flex-col overflow-hidden"
@@ -38,11 +40,11 @@ export default function BibleVersionModal({ isOpen, onClose, currentVersion, onS
                 <BookOpen size={18} className="text-ndfm-gold" />
               </div>
               <div>
-                <h2 className="font-serif font-bold text-white text-[18px]">Traducción Bíblica</h2>
-                <p className="font-sans text-[10px] text-white/35">Selecciona tu versión preferida</p>
+                <h2 className="font-serif font-bold text-white text-[18px]">{t('bible.versionModal.title')}</h2>
+                <p className="font-sans text-[10px] text-white/50">{t('bible.versionModal.subtitle')}</p>
               </div>
             </div>
-            <button onClick={onClose} className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 transition-colors">
+            <button onClick={onClose} aria-label={t('bible.versionModal.closeAria')} className="w-11 h-11 rounded-full bg-white/5 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 transition-colors">
               <X size={18} />
             </button>
           </div>
@@ -52,8 +54,9 @@ export default function BibleVersionModal({ isOpen, onClose, currentVersion, onS
             <input
               value={search}
               onChange={e => setSearch(e.target.value)}
-              placeholder="Buscar versión..."
-              className="w-full pl-10 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl font-sans text-[13px] text-white placeholder-white/25 outline-none focus:border-ndfm-gold/40 transition-colors"
+              placeholder={t('bible.versionModal.searchPlaceholder')}
+              aria-label={t('bible.versionModal.searchPlaceholder')}
+              className="w-full min-h-11 pl-10 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl font-sans text-[13px] text-white placeholder-white/25 outline-none focus:border-ndfm-gold/40 transition-colors"
             />
           </div>
         </div>
@@ -63,7 +66,7 @@ export default function BibleVersionModal({ isOpen, onClose, currentVersion, onS
           {spanish.length > 0 && (
             <>
               <p className="font-sans text-[9px] font-black text-ndfm-gold/50 uppercase tracking-[3px] px-2 py-2 sticky top-0 bg-[#1E1B17]/95 backdrop-blur-sm z-10">
-                Español
+                {t('bible.versionModal.spanish')}
               </p>
               <div className="space-y-1">
                 {spanish.map(v => (
@@ -75,7 +78,7 @@ export default function BibleVersionModal({ isOpen, onClose, currentVersion, onS
           {english.length > 0 && (
             <>
               <p className="font-sans text-[9px] font-black text-sky-400/50 uppercase tracking-[3px] px-2 py-2 mt-4 sticky top-0 bg-[#1E1B17]/95 backdrop-blur-sm z-10">
-                English
+                {t('bible.versionModal.english')}
               </p>
               <div className="space-y-1">
                 {english.map(v => (
@@ -100,7 +103,8 @@ function VersionRow({ v, active, onPick, accent = "gold" }) {
   return (
     <button
       onClick={() => onPick(v)}
-      className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl border transition-all ${
+      aria-pressed={active}
+      className={`w-full min-h-11 flex items-center gap-3 px-4 py-3 rounded-xl border transition-all ${
         active ? `${a.bg} shadow-md` : "border-transparent hover:bg-white/[0.04] hover:border-white/[0.06]"
       }`}
     >

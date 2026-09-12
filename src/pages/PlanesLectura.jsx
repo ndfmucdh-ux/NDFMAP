@@ -16,6 +16,8 @@ import AiImageGenerator from "../components/AiImageGenerator";
 import CategoryTileEditor from "../components/admin/CategoryTileEditor";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import AwakenWatermark from '@/components/brand/AwakenWatermark';
+import { useLanguage } from '@/context/LanguageContext';
+import { localizeCategory, localizeLevel } from '@/i18n/translations';
 
 const CAT_COLORS = {
   "Oración": { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/40", img: "https://images.unsplash.com/photo-1473492201326-7c01dd7e5730?w=700&q=80" },
@@ -37,6 +39,8 @@ const CATEGORIES = ["Todos", ...Object.keys(CAT_COLORS)];
 
 export default function PlanesLectura() {
   const { user } = useAuth();
+  const { t, lang, formatNumber } = useLanguage();
+  const catLabel = (cat) => localizeCategory(cat, lang);
   const isAdmin = isAdminRole(user);
   const [expandedId, setExpandedId] = useState(null);
   const [activeCategory, setActiveCategory] = useState("Todos");
@@ -79,7 +83,7 @@ export default function PlanesLectura() {
       is_private: isPrivate, friends: []
     });
     setMyProgress([...myProgress, prog]);
-    toast.success(`¡Te uniste al plan "${plan.title}"!`);
+    toast.success(t('plans.toasts.joined', { title: plan.title }));
   };
 
   const handleCompleteDay = async (plan, dayNum) => {
@@ -93,7 +97,7 @@ export default function PlanesLectura() {
     setMyProgress(myProgress.map(p => p.id === prog.id ? updated : p));
     if (isComplete) {
       if (user) { const me = await base44.auth.me(); await base44.auth.updateMe({ points: (me.points||0) + plan.points_reward }); }
-      toast.success(`¡Completaste "${plan.title}"! +${plan.points_reward} Puntos de Fe`);
+      toast.success(t('plans.toasts.completed', { title: plan.title, points: plan.points_reward }));
     }
   };
 
@@ -179,7 +183,7 @@ export default function PlanesLectura() {
           <div className="relative z-10 mt-6">
             <button onClick={() => { setAdminForm({ category: "Fe", duration_days: 7, difficulty: "Principiante", points_reward: 70, featured: false }); setShowAdmin(true); }}
               className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-              <Plus size={16} /> Crear Plan
+              <Plus size={16} /> {t('plans.create')}
             </button>
           </div>
         )}
@@ -200,32 +204,34 @@ export default function PlanesLectura() {
       {featured.length > 0 && !expandedId && activeCategory === "Todos" && !searchQuery && (
         <div className="bg-gradient-to-b from-ndfm-deeper to-ndfm-dark py-10 px-6 lg:px-20 -mt-6 relative z-10">
           <div className="max-w-[1200px] mx-auto">
-            <h2 className="font-sans text-[11px] font-bold text-ndfm-gold uppercase tracking-[3px] mb-6">✦ PLANES DESTACADOS</h2>
+            <h2 className="font-sans text-[11px] font-bold text-ndfm-gold uppercase tracking-[3px] mb-6">✦ {t('plans.featured')}</h2>
             <div className="grid md:grid-cols-3 gap-6">
               {featured.slice(0, 3).map((plan, i) => {
                 const prog = myProgress.find(p => p.plan_id === plan.id);
                 const pct = prog ? Math.round((prog.completed_days.length / plan.duration_days) * 100) : 0;
                 return (
                   <motion.div key={plan.id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.15 }}
+                    role="button" tabIndex={0} aria-label={t('plans.openPlan', { title: plan.title })}
+                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedId(expandedId === plan.id ? null : plan.id); } }}
                     onClick={() => setExpandedId(expandedId === plan.id ? null : plan.id)}
-                    className="relative h-[260px] rounded-[2rem] overflow-hidden cursor-pointer group shadow-[0_20px_60px_rgba(0,0,0,0.4)]">
+                    className="relative h-[260px] rounded-[2rem] overflow-hidden cursor-pointer group shadow-[0_20px_60px_rgba(0,0,0,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
                     <img src={plan.image_url} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
                     <div className="absolute inset-0 p-6 flex flex-col justify-end">
                       <div className="flex items-center gap-2 mb-2">
                         <span className={`${CAT_COLORS[plan.category]?.bg} ${CAT_COLORS[plan.category]?.text} border ${CAT_COLORS[plan.category]?.border} font-sans text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-md`}>
-                          {plan.category}
+                          {catLabel(plan.category)}
                         </span>
                         <span className="bg-ndfm-gold/20 text-ndfm-gold font-sans text-[9px] font-bold px-2 py-1 rounded-full">
-                          <Trophy size={10} className="inline mr-1" />{plan.points_reward} pts
+                          <Trophy size={10} className="inline mr-1" aria-hidden="true" />{t('plans.points', { count: formatNumber(plan.points_reward) })}
                         </span>
                       </div>
                       <h3 className="font-serif font-black text-white text-[20px] leading-tight mb-1">{plan.title}</h3>
                       <div className="flex items-center gap-3 font-sans text-[11px] text-white/60">
-                        <span className="flex items-center gap-1"><Clock size={11} /> {plan.duration_days} días</span>
-                        <span className="flex items-center gap-1"><Users size={11} /> {plan.participants_count}</span>
+                        <span className="flex items-center gap-1"><Clock size={11} aria-hidden="true" /> {t('plans.days', { count: formatNumber(plan.duration_days) })}</span>
+                        <span className="flex items-center gap-1"><Users size={11} aria-hidden="true" /> <span className="sr-only">{t('plans.participants', { count: formatNumber(plan.participants_count) })}</span><span aria-hidden="true">{formatNumber(plan.participants_count)}</span></span>
                       </div>
-                      {prog && <div className="mt-2"><div className="h-1.5 bg-white/20 rounded-full overflow-hidden"><div className="h-full bg-ndfm-gold rounded-full" style={{ width: `${pct}%` }} /></div></div>}
+                      {prog && <div className="mt-2"><div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="h-1.5 bg-white/20 rounded-full overflow-hidden"><div className="h-full bg-ndfm-gold rounded-full" style={{ width: `${pct}%` }} /></div></div>}
                     </div>
                   </motion.div>
                 );
@@ -238,18 +244,18 @@ export default function PlanesLectura() {
       {/* Filters */}
       <div className="py-6 px-4 lg:px-20 max-w-[1200px] mx-auto">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
-          <div className="flex flex-wrap gap-2 justify-center">
+          <div role="group" aria-label={t('reading.categoriesAria')} className="flex flex-wrap gap-2 justify-center">
             {CATEGORIES.map(cat => (
-              <button key={cat} onClick={() => { setActiveCategory(cat); setExpandedId(null); }}
-                className={`px-4 py-2 rounded-full font-sans text-[11px] font-bold transition-all border ${activeCategory === cat ? 'bg-ndfm-gold text-ndfm-dark border-ndfm-gold' : 'bg-white/5 text-white/60 border-white/10 hover:border-ndfm-gold/50'}`}>
-                {cat}
+              <button key={cat} onClick={() => { setActiveCategory(cat); setExpandedId(null); }} aria-pressed={activeCategory === cat}
+                className={`min-h-11 px-4 py-2 rounded-full font-sans text-[11px] font-bold transition-all border ${activeCategory === cat ? 'bg-ndfm-gold text-ndfm-dark border-ndfm-gold' : 'bg-white/5 text-white/60 border-white/10 hover:border-ndfm-gold/50'}`}>
+                {catLabel(cat)}
               </button>
             ))}
           </div>
           <div className="relative w-full md:w-auto min-w-[260px]">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
-            <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Buscar plan..."
-              className="w-full bg-white/5 border border-white/10 text-white rounded-full pl-9 pr-4 py-2 font-sans text-[12px] focus:outline-none focus:border-ndfm-gold" />
+            <Search size={14} aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
+            <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder={t('plans.searchPlaceholder')} aria-label={t('plans.searchLabel')}
+              className="w-full min-h-11 bg-white/5 border border-white/10 text-white rounded-full pl-9 pr-4 py-2 font-sans text-[12px] focus:outline-none focus:border-ndfm-gold" />
           </div>
         </div>
 
@@ -260,13 +266,13 @@ export default function PlanesLectura() {
               const count = allPlans.filter(p => p.category === cat).length;
               if (count === 0) return null;
               return (
-                <div key={cat} className="relative h-[120px] md:h-[140px] rounded-2xl overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all cursor-pointer" onClick={() => setActiveCategory(cat)}>
-                 <img src={catCustomData[cat] || style.img} alt={cat} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div key={cat} className="relative h-[120px] md:h-[140px] rounded-2xl overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all">
+                 <img src={catCustomData[cat] || style.img} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                  <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/50 to-transparent" />
-                 <div className="absolute bottom-0 left-0 right-0 p-4">
-                   <h3 className="font-serif font-bold text-white text-[15px] leading-tight">{cat}</h3>
-                   <p className="font-sans text-[10px] text-white/50">{count} {count === 1 ? "plan" : "planes"}</p>
-                 </div>
+                 <button type="button" onClick={() => setActiveCategory(cat)} aria-label={t('devotionals.openCategory', { category: catLabel(cat) })} className="absolute inset-0 z-10 text-left p-4 flex flex-col justify-end focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
+                   <h3 className="font-serif font-bold text-white text-[15px] leading-tight">{catLabel(cat)}</h3>
+                   <p className="font-sans text-[10px] text-white/50">{count === 1 ? t('plans.planCount', { count }) : t('plans.plansCount', { count: formatNumber(count) })}</p>
+                 </button>
                  {isAdmin && (
                    <button className="absolute top-2 right-2 z-20 w-7 h-7 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
                      onClick={e => { e.stopPropagation(); setEditingCatTile(cat); }}>
@@ -281,6 +287,7 @@ export default function PlanesLectura() {
 
         {/* Plan Cards */}
         <div className="space-y-5 max-w-[880px] mx-auto">
+          {filtered.length === 0 && <p role="status" className="text-center font-serif text-white/60 text-[16px] py-12">{t('plans.empty')}</p>}
           {filtered.map(plan => {
             const prog = myProgress.find(p => p.plan_id === plan.id);
             const pct = prog ? Math.round((prog.completed_days.length / plan.duration_days) * 100) : 0;
@@ -291,24 +298,24 @@ export default function PlanesLectura() {
             return (
               <div key={plan.id} className={`relative rounded-[1.5rem] overflow-hidden transition-all duration-500 ${isOpen ? `${style.border} border-2 shadow-[0_16px_48px_rgba(0,0,0,0.3)]` : "border border-white/8 hover:border-white/15"}`}>
                 <AwakenWatermark />
-                <div id={`plan-${plan.id}`} className="relative h-[140px] md:h-[200px] overflow-hidden cursor-pointer group" onClick={() => {
+                <div id={`plan-${plan.id}`} role="button" tabIndex={0} aria-expanded={isOpen} aria-label={t('plans.openPlan', { title: plan.title })} className="relative h-[140px] md:h-[200px] overflow-hidden cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage" onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedId(isOpen ? null : plan.id); } }} onClick={() => {
                 const newId = isOpen ? null : plan.id;
                 setExpandedId(newId);
                 if (newId) setTimeout(() => document.getElementById(`plan-${plan.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
               }}>
-                  <img src={plan.image_url} alt={plan.title} className={`w-full h-full object-cover transition-transform duration-700 ${isOpen ? "scale-105" : "group-hover:scale-105"}`} />
+                  <img src={plan.image_url} alt="" className={`w-full h-full object-cover transition-transform duration-700 ${isOpen ? "scale-105" : "group-hover:scale-105"}`} />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/60 to-transparent" />
                   <div className="absolute top-4 left-4 z-10">
                     <span className={`${style.bg} ${style.text} border ${style.border} font-sans text-[10px] font-bold uppercase tracking-[2px] px-4 py-1.5 rounded-full backdrop-blur-md`}>
-                      {plan.category}
+                      {catLabel(plan.category)}
                     </span>
                   </div>
                   <div className="absolute top-4 right-4 z-10 flex gap-2">
                     <span className="bg-black/50 backdrop-blur-md text-white/70 font-sans text-[10px] font-bold px-3 py-1.5 rounded-full border border-white/10">
-                      <Clock size={10} className="inline mr-1" /> {plan.duration_days} días
+                      <Clock size={10} className="inline mr-1" aria-hidden="true" /> {t('plans.days', { count: formatNumber(plan.duration_days) })}
                     </span>
                     <span className="bg-ndfm-gold/20 backdrop-blur-md text-ndfm-gold font-sans text-[10px] font-bold px-3 py-1.5 rounded-full border border-ndfm-gold/30">
-                      <Star size={10} className="inline mr-1" /> {plan.difficulty}
+                      <Star size={10} className="inline mr-1" aria-hidden="true" /> {localizeLevel(plan.difficulty, lang)}
                     </span>
                   </div>
                   {isAdmin && (
@@ -320,7 +327,7 @@ export default function PlanesLectura() {
                   <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6 z-10">
                     <h3 className="font-serif font-black text-white text-[20px] md:text-[24px] leading-tight mb-1">{plan.title}</h3>
                     <p className="font-sans text-[11px] text-white/50 line-clamp-1">{plan.description}</p>
-                    {prog && <div className="mt-2 max-w-[300px]"><div className="h-2 bg-white/20 rounded-full overflow-hidden"><div className="h-full bg-ndfm-gold rounded-full" style={{ width: `${pct}%` }} /></div><span className="font-sans text-[10px] text-ndfm-gold font-bold mt-1 block">{pct}% — Día {prog.current_day}</span></div>}
+                    {prog && <div className="mt-2 max-w-[300px]"><div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="h-2 bg-white/20 rounded-full overflow-hidden"><div className="h-full bg-ndfm-gold rounded-full" style={{ width: `${pct}%` }} /></div><span className="font-sans text-[10px] text-ndfm-gold font-bold mt-1 block">{t('plans.progress', { pct: formatNumber(pct), day: prog.current_day })}</span></div>}
                     {isOpen && <div className="absolute bottom-5 right-6"><div className="w-10 h-10 rounded-full bg-ndfm-gold/20 flex items-center justify-center"><ChevronUp size={20} className="text-ndfm-gold" /></div></div>}
                   </div>
                 </div>
@@ -331,18 +338,18 @@ export default function PlanesLectura() {
                     <div className="flex items-center justify-between flex-wrap gap-3 mb-6">
                       <div className="flex items-center gap-3">
                         <span className="bg-ndfm-gold/10 text-ndfm-gold font-sans font-bold text-[11px] px-4 py-2 rounded-full flex items-center gap-1.5">
-                          <Trophy size={14} /> {plan.points_reward} pts
+                          <Trophy size={14} aria-hidden="true" /> {t('plans.points', { count: formatNumber(plan.points_reward) })}
                         </span>
                         <span className="bg-white/5 text-white/60 font-sans text-[11px] px-3 py-2 rounded-full flex items-center gap-1.5">
-                          <Users size={12} /> {plan.participants_count}
+                          <Users size={12} aria-hidden="true" /> {t('plans.participants', { count: formatNumber(plan.participants_count) })}
                         </span>
                       </div>
                       <div className="flex gap-2">
-                        <button onClick={() => setQrData({ url: `${window.location.origin}/planes-lectura?id=${plan.id}`, title: plan.title })} className="p-2 bg-white/5 text-white/50 hover:text-ndfm-gold border border-white/10 rounded-full"><QrCode size={16} /></button>
+                        <button onClick={() => setQrData({ url: `${window.location.origin}/planes-lectura?id=${plan.id}`, title: plan.title })} aria-label={t('plans.qrAria')} className="min-h-11 min-w-11 flex items-center justify-center bg-white/5 text-white/60 hover:text-ndfm-gold border border-white/10 rounded-full"><QrCode size={16} /></button>
                         <button onClick={() => {
                           if (navigator.share) navigator.share({ title: plan.title, url: `${window.location.origin}/planes-lectura?id=${plan.id}` }).catch(() => {});
-                          else { navigator.clipboard.writeText(`${window.location.origin}/planes-lectura?id=${plan.id}`); toast.success("Enlace copiado"); }
-                        }} className="p-2 bg-white/5 text-white/50 hover:text-ndfm-gold border border-white/10 rounded-full"><Share size={16} /></button>
+                          else { navigator.clipboard.writeText(`${window.location.origin}/planes-lectura?id=${plan.id}`); toast.success(t('plans.toasts.linkCopied')); }
+                        }} aria-label={t('plans.shareAria')} className="min-h-11 min-w-11 flex items-center justify-center bg-white/5 text-white/60 hover:text-ndfm-gold border border-white/10 rounded-full"><Share size={16} /></button>
                       </div>
                     </div>
 
@@ -350,10 +357,10 @@ export default function PlanesLectura() {
                     {!prog ? (
                       <div className="flex flex-col sm:flex-row gap-3 mb-6">
                         <button onClick={() => handleJoinPlan(plan, false)} className="flex-1 flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] py-3.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-                          <Globe size={16} /> Comenzar Plan
+                          <Globe size={16} aria-hidden="true" /> {t('plans.start')}
                         </button>
                         <button onClick={() => handleJoinPlan(plan, true)} className="flex-1 flex items-center justify-center gap-2 bg-white/5 text-white/70 font-sans font-bold text-[13px] py-3.5 rounded-full border border-white/15 hover:border-ndfm-gold/40 transition-all">
-                          <Lock size={16} /> Leer en Privado
+                          <Lock size={16} aria-hidden="true" /> {t('plans.private')}
                         </button>
                       </div>
                     ) : (
@@ -364,7 +371,7 @@ export default function PlanesLectura() {
                       <div className="bg-white/5 rounded-xl p-4 mt-6 flex items-center gap-4 border border-white/5">
                         <div className="w-12 h-12 rounded-full bg-ndfm-gold/20 flex items-center justify-center text-[24px]">🏆</div>
                         <div>
-                          <p className="font-sans text-[10px] text-white/40 uppercase tracking-wider">Badge al Completar</p>
+                          <p className="font-sans text-[10px] text-white/60 uppercase tracking-wider">{t('plans.badge')}</p>
                           <p className="font-serif font-bold text-[16px] text-ndfm-gold">{plan.badge_name}</p>
                         </div>
                       </div>
@@ -382,10 +389,11 @@ export default function PlanesLectura() {
         <div className="fixed inset-0 z-[200] bg-black/85 flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setQrData(null)}>
           <div className="bg-ndfm-surface border border-ndfm-gold/30 rounded-3xl p-8 max-w-[320px] w-full text-center shadow-2xl" onClick={e => e.stopPropagation()}>
             <h3 className="font-serif font-bold text-white text-[18px] mb-2">{qrData.title}</h3>
+            <p className="font-sans text-[12px] text-white/50 mb-4">{t('common.scanToShare')}</p>
             <div className="bg-white p-4 rounded-2xl inline-block mx-auto mb-6 shadow-lg">
               <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData.url)}`} alt="QR" className="w-[180px] h-[180px]" />
             </div>
-            <button onClick={() => setQrData(null)} className="w-full bg-ndfm-gold/10 text-ndfm-gold hover:bg-ndfm-gold hover:text-ndfm-dark font-sans font-bold text-[13px] py-2.5 rounded-full transition-all">Cerrar</button>
+            <button onClick={() => setQrData(null)} className="w-full min-h-11 bg-ndfm-gold/10 text-ndfm-gold hover:bg-ndfm-gold hover:text-ndfm-dark font-sans font-bold text-[13px] py-2.5 rounded-full transition-all">{t('common.close')}</button>
           </div>
         </div>
       )}
