@@ -8,7 +8,7 @@ import { nativeHaptics } from "@/lib/native";
 import { isCalmRoute } from '@/components/remodel/spaceRoutes';
 
 const TABS = [
-  { label: "Inicio",      path: "/",              icon: Home },
+  { label: "Inicio",      path: "/home",          icon: Home },
   { label: "Crecer",      path: "/crecer",         icon: Sprout },
   { label: "Vivir",       path: "/calendario",     icon: CalendarDays },
   { label: "Casas",       path: "/casas-de-vida",  icon: UsersRound },
@@ -17,7 +17,7 @@ const TABS = [
 ];
 
 function getActiveTabIdx(pathname) {
-  if (pathname === "/") return 0;
+  if (pathname === "/home") return 0;
   const growth = ["/crecer","/biblia","/planes-lectura","/devocionales","/clases-discipulado","/rutas","/retos","/mentoria","/universidad","/biblioteca"];
   if (growth.some(r => pathname.startsWith(r))) return 1;
   // VIVIR pillar — events + media content (matches home "Vivir" tile + breadcrumbs)
@@ -112,9 +112,7 @@ export default function MobileTabBar() {
 
     // Restore this tab's last sub-page without replacing history so iOS swipe-back
     // can return to the page the member just left.
-    const stack = getTabStack();
-    const lastPath = stack[targetIdx] && stack[targetIdx] !== tab.path ? stack[targetIdx] : tab.path;
-    navigate(lastPath);
+    navigate(tab.path);
 
     // Restore scroll for target tab (next frame so DOM has rendered)
     const saved = scrollPositions.current[targetIdx];
@@ -128,7 +126,7 @@ export default function MobileTabBar() {
   return (
     <>
       {/* Home has a single integrated header; other screens keep their controls. */}
-      {!isCalmRoute(location.pathname) && <div
+      {false && <div
         className="lg:hidden fixed top-0 right-0 z-[52] flex items-center gap-2 pr-3"
         style={{ paddingTop: "calc(env(safe-area-inset-top) + 12px)" }}
       >
@@ -170,7 +168,7 @@ export default function MobileTabBar() {
       {/* ═══ Bottom Tab Bar — Native iOS flush to absolute edge ═══ */}
       <nav
         aria-label="Navegación principal móvil"
-        className={`lg:hidden fixed bottom-0 left-0 right-0 z-[52] ${isCalmRoute(location.pathname) ? 'calm-mobile-nav' : ''}`}
+        className="calm-mobile-nav lg:hidden fixed bottom-0 left-0 right-0 z-[52]"
         style={{
           background: "rgba(18,16,13,0.98)",
           backdropFilter: "blur(50px) saturate(180%)",

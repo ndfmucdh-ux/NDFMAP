@@ -3,6 +3,7 @@ import { ChevronUp, Edit, Trash2, Share2, BookOpen, Clock, Sparkles } from "luci
 import { motion, AnimatePresence } from "framer-motion";
 import AnimatedIcon from "./AnimatedIcon";
 import { toast } from "sonner";
+import AwakenWatermark from '@/components/brand/AwakenWatermark';
 
 const CAT_STYLES = {
   General: { border: "border-ndfm-gold/30", bg: "bg-ndfm-gold/10", text: "text-ndfm-gold", glow: "from-ndfm-gold/15", accent: "#D1AB5C", color: "gold" },
@@ -53,6 +54,7 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
       <div className="absolute inset-0 z-[1] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700">
         <div className="absolute top-0 -left-full w-1/2 h-full bg-gradient-to-r from-transparent via-ndfm-gold/8 to-transparent skew-x-12 group-hover:left-[150%] transition-all duration-1000 ease-out" />
       </div>
+      <AwakenWatermark />
       {/* Tile Face */}
       <div className="relative h-[220px] md:h-[280px] overflow-hidden cursor-pointer" onClick={onToggle}>
         <img src={image} alt={d.title} className={`w-full h-full object-cover transition-transform duration-700 ${isOpen ? "scale-110" : "group-hover:scale-110"}`} />

@@ -12,7 +12,6 @@ import navLinks from "@/data/navLinks";
 import LanguageToggle from "@/components/LanguageToggle";
 import CalmHomeHeader from '@/components/home/CalmHomeHeader';
 import { useEmbeddedSpace } from '@/components/remodel/EmbeddedSpaceContext';
-import { isCalmRoute } from '@/components/remodel/spaceRoutes';
 
 
 
@@ -97,7 +96,7 @@ export default function Nav() {
   };
 
   if (embedded) return null;
-  if (isCalmRoute(location.pathname)) return <><CalmHomeHeader onSearch={() => setSearchOpen(true)} unreadCount={unreadCount} /><SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} /></>;
+  if (location.pathname !== '/') return <><CalmHomeHeader onSearch={() => setSearchOpen(true)} unreadCount={unreadCount} /><SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} /></>;
 
   return (
     <>
@@ -113,9 +112,9 @@ export default function Nav() {
         {/* Brand */}
         <button onClick={() => scrollTo("/")} className="flex items-center gap-3">
           <img
-            src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
+            src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/ec9b3963e_LogoNDFMichgantransparent.png"
             alt="Nación de Fe Michigan"
-            className="h-12 w-12 object-contain rounded-full"
+            className="h-12 w-12 object-contain"
           />
           <div className="flex flex-col gap-0.5">
             <span className="font-sans text-[13px] font-black tracking-[3px] text-ndfm-gold leading-none">NDFM</span>

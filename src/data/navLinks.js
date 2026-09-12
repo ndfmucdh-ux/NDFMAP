@@ -7,7 +7,7 @@ import { visibleNavigation } from '@/components/navigation/navigationVisibility'
 const navLinks = [
   {
     label: "INICIO",
-    href: "/",
+    href: "/home",
     items: null,
   },
   {
@@ -73,12 +73,12 @@ const navLinks = [
         ],
       },
       {
-        type: "pill", label: "Red Ap. UCDH", href: "/red-ucdh",
-        image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png",
+        type: "pill", label: "Awaken Apostolic Network", href: "/red-ucdh",
+        image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f08d4ee24_AwakenApNetworkT-2.PNG",
         sub: [
-          { label: "Hub Red UCDH", href: "/red-ucdh" },
-          { label: "Mensajes UCDH", href: "/sermones-ucdh" },
-          { label: "Multi-Site UCDH", href: "/multi-site-ucdh" },
+          { label: "Hub Awaken", href: "/red-ucdh" },
+          { label: "Mensajes Awaken", href: "/sermones-ucdh" },
+          { label: "Campus Awaken", href: "/multi-site-ucdh" },
         ],
       },
       { type: "section", label: "Media" },

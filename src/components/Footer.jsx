@@ -24,7 +24,7 @@ export default function Footer() {
   ];
 
   if (embedded) return null;
-  if (location.pathname === '/') return <CalmHomeFooter />;
+  if (location.pathname !== '/') return <CalmHomeFooter />;
 
   return (
     <footer className="hidden lg:block bg-ndfm-deeper border-t border-[rgba(209,171,92,0.12)] pt-16 pb-16 px-6 lg:px-20">
@@ -32,14 +32,14 @@ export default function Footer() {
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 mb-10">
           <div className="flex items-center gap-4">
             <img
-              src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg"
+              src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/ec9b3963e_LogoNDFMichgantransparent.png"
               alt="NDFM"
-              className="h-14 w-14 rounded-full object-cover"
+              className="h-14 w-14 object-contain"
             />
             <div>
               <p className="font-sans font-black text-ndfm-gold tracking-[3px] text-[14px]">NDFM</p>
               <p className="font-serif text-white/50 text-[12px]">Nación de Fe {campusName}</p>
-              <p className="font-sans text-white/30 text-[10px] tracking-wider">UCDH — Casa Apostólica de Avivamiento</p>
+              <p className="font-sans text-white/30 text-[10px] tracking-wider">Awaken Apostolic Network</p>
             </div>
           </div>
           <nav aria-label="Enlaces del pie de página" className="flex flex-wrap gap-x-6 gap-y-3">

@@ -12,7 +12,7 @@ import { TrendingUp, Users, Calendar, Heart, DollarSign, BookOpen, Activity, Fla
 import { useTenant } from "@/context/TenantContext";
 import MobileHeader from "../components/MobileHeader";
 
-const COLORS = ["#D1AB5C", "#22d3ee", "#fb7185", "#a78bfa", "#34d399", "#f59e0b", "#60a5fa"];
+const COLORS = ["#53634F", "#788673", "#A6801C", "#9E8052", "#667064", "#B7A889", "#39433A"];
 
 function StatCard({ icon: Icon, label, value, change, color, delay = 0 }) {
   return (
@@ -105,20 +105,20 @@ export default function LeadersDashboard() {
   }
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
+    <div className="calm-space embedded-space min-h-screen">
       <Nav />
       <MobileHeader title="Dashboard Líderes" />
       
       {/* Hero */}
       <section className="relative py-16 pt-28 lg:pt-36 px-6 bg-gradient-to-b from-ndfm-deeper to-ndfm-dark">
         <div className="max-w-[1200px] mx-auto">
-          <div className="hidden lg:block mb-4"><BackButton fallback="/" /></div>
+          <div className="hidden lg:block mb-4"><BackButton fallback="/home" /></div>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <span className="font-sans text-[9px] font-black tracking-[5px] text-ndfm-gold/60 uppercase mb-3 block">CENTRO DE COMANDO</span>
+            <span className="font-sans text-[9px] font-semibold tracking-[0.2em] text-calm-sage uppercase mb-3 block">ESPACIO DE LIDERAZGO</span>
             <h1 className="font-serif font-black text-white text-[28px] md:text-[42px] leading-tight mb-2">
               Panel de <span className="text-ndfm-gold">Líderes</span>
             </h1>
-            <p className="font-serif text-white/45 text-[14px] max-w-[500px]">Métricas, equipos y herramientas — todo en un solo lugar.</p>
+            <p className="font-serif text-white/45 text-[14px] max-w-[500px]">Métricas, equipos y herramientas organizadas con claridad en un solo lugar.</p>
             {currentCampus && (
               <div className="flex items-center gap-2 mt-3 bg-ndfm-gold/10 border border-ndfm-gold/20 px-4 py-2 rounded-full w-fit">
                 <MapPin size={13} className="text-ndfm-gold" />

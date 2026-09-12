@@ -18,8 +18,9 @@ import UcdhCampusSection from "../components/ucdh/UcdhCampusSection";
 import UcdhContactSection from "../components/ucdh/UcdhContactSection";
 import AdminHeroEditor from "../components/admin/AdminHeroEditor";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import { BRAND_ASSETS } from '@/lib/brandAssets';
 
-const HEADER_IMAGE = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png";
+const HEADER_IMAGE = BRAND_ASSETS.awakenDark;
 
 
 const FOUNDERS = [
@@ -43,16 +44,16 @@ const FOUNDERS = [
 const MICHIGAN_LEADERS = [
   {
     name: "Apóstol Danny Soria",
-    title: "Fundador UCDH · Pastor Principal NDFM",
+    title: "Fundador de Awaken · Pastor Principal NDFM",
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/45f140b21_IMG_4099.jpg",
-    bio: "Apóstol Danny Soria, junto con su esposa la Apóstol Damaris Soria, son los fundadores de la Red Apostólica UCDH y de la UCDH University – Campus Michigan. Imparte mentoría en Liderazgo, enfocado en vivir como hijos del Padre y equipar a la iglesia para caminar en identidad, autoridad y propósito.",
+    bio: "Apóstol Danny Soria, junto con su esposa la Apóstol Damaris Soria, son los fundadores de Awaken Apostolic Network y de la UCDH University – Campus Michigan. Imparte mentoría en Liderazgo, enfocado en vivir como hijos del Padre y equipar a la iglesia para caminar en identidad, autoridad y propósito.",
     link: "/ap-danny-soria",
   },
   {
     name: "Apóstol Damaris Soria",
-    title: "Cofundadora UCDH · Co-Pastora NDFM",
+    title: "Cofundadora de Awaken · Co-Pastora NDFM",
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f0c03e8d5_ApDamarisProfilephoto16.jpg",
-    bio: "Apóstol Damaris Soria es cofundadora de la Red Apostólica UCDH y de la UCDH University – Campus Michigan. Reconocida como 'madre de la casa' por su amor, enseñanza y ejemplo vivo en la formación espiritual de familias y líderes.",
+    bio: "Apóstol Damaris Soria es cofundadora de la Awaken Apostolic Network y de la UCDH University – Campus Michigan. Reconocida como 'madre de la casa' por su amor, enseñanza y ejemplo vivo en la formación espiritual de familias y líderes.",
     link: "/ap-damaris-soria",
     imagePositionY: 10,
   },
@@ -74,12 +75,12 @@ export default function RedUCDH() {
   }, []);
 
   const heroImage = heroData?.image_url || HEADER_IMAGE;
-  const heroTag = heroData?.tag || "RED APOSTÓLICA UCDH";
-  const heroTitle = heroData?.title || "Una Casa de Hijos";
-  const heroSubtitle = heroData?.subtitle || "UCDH — Formando líderes con pasión por el Espíritu Santo, el Diseño de Hijos del Padre y una vida de experiencias sobrenaturales.";
+  const heroTag = "AWAKEN APOSTOLIC NETWORK";
+  const heroTitle = heroData?.title || "Despierta. Equipa. Envía.";
+  const heroSubtitle = heroData?.subtitle || "Una red apostólica dedicada a formar hijos, equipar líderes y extender el Reino desde Michigan hacia las naciones.";
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
+    <div className="calm-space embedded-space min-h-screen">
       <Nav />
 
       {/* ═══ HERO ═══ */}
@@ -89,7 +90,7 @@ export default function RedUCDH() {
             style={{ objectPosition: `${heroData?.image_position_x ?? 50}% ${heroData?.image_position_y ?? 35}%`, transform: (heroData?.image_scale ?? 100) !== 100 ? `scale(${heroData.image_scale / 100})` : undefined, transformOrigin: `${heroData?.image_position_x ?? 50}% ${heroData?.image_position_y ?? 35}%`, backgroundColor: '#171411' }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/80 via-[#0A0806]/50 to-ndfm-dark" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(209,171,92,0.06),transparent_70%)]" />
-          {/* Logo removed — non-transparent image */}
+          <img src={BRAND_ASSETS.awaken} alt="" className="absolute left-5 bottom-5 w-40 opacity-80 object-contain" />
         </div>
 
         {isAdmin && (
@@ -98,9 +99,9 @@ export default function RedUCDH() {
           </button>
         )}
 
-        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: '75dvh' }}>
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: 'min(75dvh, 42rem)' }}>
           <div className="max-w-[800px] mx-auto mb-6">
-            <BackButton fallback="/" />
+            <BackButton fallback="/home" />
           </div>
 
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
@@ -122,7 +123,7 @@ export default function RedUCDH() {
         <AdminHeroEditor
           pageId={PAGE_ID}
           current={heroData}
-          defaults={{ image_url: HEADER_IMAGE, tag: "RED APOSTÓLICA UCDH", title: "Una Casa de Hijos", subtitle: "UCDH — Formando líderes con pasión por el Espíritu Santo, el Diseño de Hijos del Padre y una vida de experiencias sobrenaturales." }}
+          defaults={{ image_url: HEADER_IMAGE, tag: "AWAKEN APOSTOLIC NETWORK", title: "Despierta. Equipa. Envía.", subtitle: "Una red apostólica dedicada a formar hijos, equipar líderes y extender el Reino desde Michigan hacia las naciones." }}
           onSave={(updated) => { setHeroData(updated); setEditingHero(false); }}
           onClose={() => setEditingHero(false)}
         />
@@ -131,8 +132,8 @@ export default function RedUCDH() {
       <div className="max-w-[1100px] mx-auto px-4 md:px-6 pt-8">
         <MinistryDailyQuest
           ministryId="red-ucdh"
-          questTitle="Conoce la Red UCDH"
-          questDescription="Explora la visión y los pilares de Una Casa de Hijos"
+          questTitle="Conoce Awaken Apostolic Network"
+          questDescription="Explora la visión y los pilares de nuestra red apostólica"
           xpReward={15}
         />
       </div>
@@ -152,7 +153,7 @@ export default function RedUCDH() {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
             <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-3">PATERNIDAD Y COBERTURA APOSTÓLICA</span>
             <h2 className="font-serif font-black text-white text-[28px] md:text-[40px] leading-tight">Apóstoles y Padres Espirituales</h2>
-            <p className="font-sans text-white/40 text-[13px] mt-3 max-w-[600px] mx-auto">Fundadores de Nación de Fe Internacional y la Red Apostólica "El Diseño de Hijos del Padre"</p>
+            <p className="font-sans text-white/40 text-[13px] mt-3 max-w-[600px] mx-auto">Fundadores de Nación de Fe Internacional y cobertura espiritual de Awaken Apostolic Network</p>
             <div className="w-12 h-1 bg-ndfm-gold mx-auto mt-4 rounded-full" />
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -167,9 +168,9 @@ export default function RedUCDH() {
       <section className="py-20 px-4 md:px-6">
         <div className="max-w-[1100px] mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
-            <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-3">NDFM — CAMPUS MICHIGAN</span>
+            <span className="inline-block font-sans text-[10px] font-semibold tracking-[0.2em] text-calm-sage uppercase mb-3">NACIÓN DE FE MICHIGAN CAMPUS · AWAKEN</span>
             <h2 className="font-serif font-black text-white text-[28px] md:text-[40px] leading-tight">Apóstoles Fundadores</h2>
-            <p className="font-sans text-white/40 text-[13px] mt-3 max-w-[600px] mx-auto">Padres Espirituales de Nación de Fe Michigan Campus · Fundadores de la Red UCDH y UCDH University</p>
+            <p className="font-sans text-white/40 text-[13px] mt-3 max-w-[600px] mx-auto">Padres Espirituales de Nación de Fe Michigan Campus · Fundadores de Awaken Apostolic Network y UCDH University</p>
             <div className="w-12 h-1 bg-ndfm-gold mx-auto mt-4 rounded-full" />
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

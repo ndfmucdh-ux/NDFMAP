@@ -16,7 +16,7 @@ export default function MinistryPageLayout({ config: c }) {
   const title = identity?.name || c.title;
   return <SpaceFrame title={title} eyebrow={identity?.ages || c.tag} description={identity?.description || c.subtitle}>
     <div className="max-w-6xl mx-auto px-5 lg:px-10 pb-12 space-y-10">
-      {identity?.logo && <img src={identity.logo} alt={`Identidad oficial de ${title}`} className="max-w-md w-full max-h-80 object-contain rounded-2xl bg-calm-ink" />}
+      {identity?.logo && <img src={identity.logo} alt={`Identidad oficial de ${title}`} className="max-w-md w-full max-h-80 object-contain rounded-2xl bg-calm-ink" onError={event => { event.currentTarget.hidden = true; }} />}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{c.pillars.map(item => <article key={item.title} className="rounded-2xl border border-calm-line bg-calm-paper p-6"><item.icon size={22} strokeWidth={1.5} className="text-calm-sage mb-4" /><h2 className="font-display text-2xl">{item.title}</h2><p className="text-calm-muted text-sm leading-relaxed mt-2">{item.desc}</p></article>)}</div>
       {currentCampus && <p className="text-sm text-calm-muted border-t border-calm-line pt-5">Tu campus: {currentCampus.name}{currentCampus.pastor_name ? ` · ${currentCampus.pastor_name}` : ''}</p>}
       <div className="max-w-2xl"><MinistryInterestForm config={c} identity={identity} /></div>

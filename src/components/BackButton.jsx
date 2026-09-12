@@ -11,7 +11,7 @@ import { useEmbeddedSpace } from '@/components/remodel/EmbeddedSpaceContext';
  * We track our own "has prior page" flag because window.history.length
  * is unreliable in PWAs and WKWebView — it can include external pages.
  */
-export default function BackButton({ fallback = "/" }) {
+export default function BackButton({ fallback = "/home" }) {
   const navigate = useNavigate();
   const location = useLocation();
   const embedded = useEmbeddedSpace();

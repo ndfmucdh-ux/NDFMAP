@@ -1,0 +1,2 @@
+import { BRAND_ASSETS } from '@/lib/brandAssets';
+export default function AwakenWatermark() { return <img src={BRAND_ASSETS.awaken} alt="" aria-hidden="true" className="absolute bottom-3 left-3 z-10 w-16 h-9 object-contain object-left opacity-35 pointer-events-none" />; }

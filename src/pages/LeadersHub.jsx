@@ -22,7 +22,7 @@ export default function LeadersHub() {
   const [tab, setTab] = useState("ministries");
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
+    <div className="calm-space embedded-space min-h-screen">
       <Nav />
       <MobileHeader title="Líderes" />
 
@@ -33,7 +33,7 @@ export default function LeadersHub() {
           icon={Users}
           defaultTag="HUB DE LÍDERES"
           defaultTitle="Centro de Liderazgo"
-          defaultSubtitle="Panel unificado para todos los ministerios, cuidado pastoral y gestión de equipos."
+          defaultSubtitle="Un espacio sereno y organizado para ministerios, cuidado pastoral y gestión de equipos."
           defaultImage="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1600&q=80"
         />
       </div>

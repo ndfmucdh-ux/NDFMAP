@@ -15,6 +15,7 @@ import READING_PLANS from "../data/readingPlans";
 import AiImageGenerator from "../components/AiImageGenerator";
 import CategoryTileEditor from "../components/admin/CategoryTileEditor";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import AwakenWatermark from '@/components/brand/AwakenWatermark';
 
 const CAT_COLORS = {
   "Oración": { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/40", img: "https://images.unsplash.com/photo-1473492201326-7c01dd7e5730?w=700&q=80" },
@@ -286,7 +287,8 @@ export default function PlanesLectura() {
             const isDbPlan = !String(plan.id).startsWith("p");
 
             return (
-              <div key={plan.id} className={`rounded-[1.5rem] overflow-hidden transition-all duration-500 ${isOpen ? `${style.border} border-2 shadow-[0_16px_48px_rgba(0,0,0,0.3)]` : "border border-white/8 hover:border-white/15"}`}>
+              <div key={plan.id} className={`relative rounded-[1.5rem] overflow-hidden transition-all duration-500 ${isOpen ? `${style.border} border-2 shadow-[0_16px_48px_rgba(0,0,0,0.3)]` : "border border-white/8 hover:border-white/15"}`}>
+                <AwakenWatermark />
                 <div id={`plan-${plan.id}`} className="relative h-[140px] md:h-[200px] overflow-hidden cursor-pointer group" onClick={() => {
                 const newId = isOpen ? null : plan.id;
                 setExpandedId(newId);

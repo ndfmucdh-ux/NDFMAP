@@ -10,14 +10,14 @@ const CAMPUSES = [
   },
   {
     name: "Nación de Fe Michigan",
-    type: "UCDH Campus Michigan",
+    type: "Awaken · Campus Michigan",
     desc: "Casa Apostólica de Avivamiento en Grandville, Michigan, bajo el liderazgo de los Apóstoles Danny y Damaris Soria.",
     icon: Church,
   },
   {
     name: "Red Internacional",
     type: "138 Iglesias · 15 Países",
-    desc: "Iglesias, Casas de Vida y centros de formación apostólica en 14 estados de USA y 15 países alrededor del mundo.",
+    desc: "Iglesias, Casas de Vida y centros de formación apostólica conectados para equipar líderes y servir a las naciones.",
     icon: MapPin,
   },
 ];

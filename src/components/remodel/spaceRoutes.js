@@ -21,5 +21,5 @@ export function canonicalSpaceUrl(href) {
   if (mapping[1]) url.searchParams.set('area', mapping[1]);
   return url.pathname + url.search + url.hash;
 }
-export const CALM_ROUTES = ['/', '/comunidad', '/crecer', '/oracion', '/calendario', '/mensajes', '/primeros-pasos', '/mentoria', '/ministerios-hub', '/nacion-kids', '/generacion-de-fe', '/next-gen', '/next-level', '/k-mens', '/k-womens', '/matrimonios'];
+export const CALM_ROUTES = ['/home', '/comunidad', '/crecer', '/oracion', '/calendario', '/mensajes', '/primeros-pasos', '/mentoria', '/ministerios-hub', '/nacion-kids', '/generacion-de-fe', '/next-gen', '/next-level', '/k-mens', '/k-womens', '/matrimonios', '/red-ucdh', '/multi-site-ucdh', '/leaders-dashboard', '/leaders-hub'];
 export const isCalmRoute = pathname => CALM_ROUTES.includes(pathname);

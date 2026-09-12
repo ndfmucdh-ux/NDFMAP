@@ -4,6 +4,8 @@ import { routeDefinitions } from './routeDefinitions';
 import RouteRenderer from './RouteRenderer';
 import lazyWithRetry from '@/lib/lazyWithRetry';
 const SPACE_PAGES = {
+  '/': lazyWithRetry(() => import('@/pages/Landing')),
+  '/home': lazyWithRetry(() => import('@/pages/Home')),
   '/login': lazyWithRetry(() => import('@/pages/Login')),
   '/register': lazyWithRetry(() => import('@/pages/Register')),
   '/forgot-password': lazyWithRetry(() => import('@/pages/ForgotPassword')),

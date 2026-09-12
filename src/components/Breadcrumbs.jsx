@@ -3,7 +3,8 @@ import { ChevronRight, Home } from "lucide-react";
 import { isCalmRoute } from '@/components/remodel/spaceRoutes';
 
 const ROUTE_LABELS = {
-  "/": "Inicio",
+  "/": "Entrada",
+  "/home": "Inicio",
   "/devocionales": "Crecer",
   "/biblia": "Biblia",
   "/planes-lectura": "Planes de Lectura",
@@ -52,7 +53,7 @@ const ROUTE_LABELS = {
   "/formularios": "Formularios",
   "/changelog": "Novedades",
   "/suscripciones": "Suscripciones",
-  "/red-ucdh": "Red UCDH",
+  "/red-ucdh": "Awaken Apostolic Network",
   "/red-fcd": "Red FCD",
   "/apostoles": "Apóstoles",
   "/ap-danny-soria": "Ap. Danny Soria",
@@ -61,7 +62,7 @@ const ROUTE_LABELS = {
   "/directorio-fcd": "Directorio FCD",
   "/sermones-ucdh": "Sermones UCDH",
   "/sermones-fcd": "Sermones FCD",
-  "/multi-site-ucdh": "Multi-Site UCDH",
+  "/multi-site-ucdh": "Campus Awaken",
   "/multi-site-fcd": "Multi-Site FCD",
   "/primeros-pasos-hub": "Primeros Pasos",
   "/onboarding": "Bienvenida",

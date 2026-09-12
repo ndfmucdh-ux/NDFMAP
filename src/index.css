@@ -106,6 +106,7 @@ body::before {
 
 /* The remodel is opt-in per surface, not an inversion of legacy pages. */
 html:has(.calm-home), body:has(.calm-home), #root:has(.calm-home),
+html:has(.global-remodel), body:has(.global-remodel), #root:has(.global-remodel),
 html:has(.calm-home)::before, body:has(.calm-home)::before {
   background-color: hsl(var(--calm-bg)) !important;
 }
@@ -584,4 +585,20 @@ html.light { color-scheme: dark !important; }
   .fixed.top-0 {
     padding-top: env(safe-area-inset-top) !important;
   }
+}
+
+/* Unified cream-and-sage application surface; the primary landing remains black and gold. */
+html:has(.global-remodel), body:has(.global-remodel), #root:has(.global-remodel),
+html:has(.global-remodel)::before, body:has(.global-remodel)::before,
+.global-remodel, .global-remodel main, .global-remodel [class*="min-h-screen"] {
+  background-color: hsl(var(--calm-bg)) !important;
+}
+html:has(.global-remodel) { color-scheme: light !important; }
+.global-remodel [class*="border-white"], .global-remodel [class*="border-ndfm-gold"] { border-color: hsl(var(--calm-line)) !important; }
+.global-remodel :where(a,button,input,textarea,select):focus-visible { outline-color: hsl(var(--calm-sage)); }
+.global-remodel .fixed.inset-0.bg-black\/85, .global-remodel .fixed.inset-0.bg-black\/70 { background-color: rgb(0 0 0 / 0.65) !important; }
+@media (max-width: 640px) {
+  .landing-page { padding-top: max(2rem, env(safe-area-inset-top)); padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
+  .brand-lockup > span > span:first-child { font-size: 1.05rem; }
+  .brand-lockup > span { max-width: 12.5rem; }
 }

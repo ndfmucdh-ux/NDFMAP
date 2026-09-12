@@ -39,4 +39,17 @@ html:has(.calm-space) { color-scheme: light !important; }
 .embedded-bible .legacy-page-hero > .absolute { display: none; }
 .embedded-bible [data-reader-theme='light'] .bg-white { background-color: hsl(var(--calm-paper)); }
 .embedded-bible [class*='shadow'] { box-shadow: none !important; }
-@media (max-width: 1023px) { .calm-space { padding-bottom: calc(54px + env(safe-area-inset-bottom)); } .embedded-space .lg\:px-20 { padding-left: 1rem; padding-right: 1rem; } }
+.global-remodel { color-scheme: light; background: hsl(var(--calm-bg)); color: hsl(var(--calm-ink)); font-family: var(--font-body); }
+.global-remodel :is(.bg-ndfm-dark,.bg-ndfm-deeper,.bg-ndfm-surface) { background-color: hsl(var(--calm-paper)) !important; }
+.global-remodel [class*='bg-gradient']:not(.absolute):not(:has(> img)):not([role='progressbar']) { background-image: none !important; background-color: hsl(var(--calm-paper)); }
+.global-remodel :is(.text-white,[class*='text-white/'],.text-ndfm-dark) { color: hsl(var(--calm-ink)) !important; }
+.global-remodel :is([class*='text-ndfm-gold'],[class*='text-cyan'],[class*='text-sky'],[class*='text-purple'],[class*='text-violet'],[class*='text-amber'],[class*='text-emerald']) { color: hsl(var(--calm-sage)) !important; }
+.global-remodel :is(input,textarea,select) { color: hsl(var(--calm-ink)) !important; background-color: hsl(var(--calm-paper)) !important; border-color: hsl(var(--calm-line)) !important; }
+.global-remodel :is(input,textarea)::placeholder { color: hsl(var(--calm-muted)) !important; }
+.global-remodel :is(.bg-black\/10,.bg-black\/20,.bg-black\/30,.bg-black\/40,.bg-white\/3,.bg-white\/5,.bg-white\/10) { background-color: hsl(var(--calm-sand) / 0.65) !important; }
+.global-remodel [class*='shadow'] { box-shadow: none !important; }
+.global-remodel .relative:has(> img) :is(.absolute,.absolute *) { color: hsl(var(--calm-paper)) !important; }
+.global-remodel .relative:has(> img) button { color: hsl(var(--calm-ink)) !important; }
+.global-remodel :is(h1,h2,h3,h4) { font-family: var(--font-display); }
+.global-remodel .font-black { font-weight: 600; }
+@media (max-width: 1023px) { .calm-space { padding-bottom: calc(54px + env(safe-area-inset-bottom)); } .embedded-space .lg\:px-20 { padding-left: 1rem; padding-right: 1rem; } .brand-lockup > span { max-width: 12rem; } }

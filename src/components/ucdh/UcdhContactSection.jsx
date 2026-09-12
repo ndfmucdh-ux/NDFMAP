@@ -21,7 +21,7 @@ export default function UcdhContactSection() {
             Ven a Ser Parte de <span className="text-ndfm-gold">Esta Casa</span>
           </h2>
           <p className="font-sans text-white/45 text-[14px] leading-relaxed max-w-[550px] mx-auto mb-10">
-            UCDH es más que una red — es una familia. Te invitamos a conocer el Diseño del Padre y a caminar en identidad, autoridad y propósito.
+            Awaken es más que una red — es una familia. Te invitamos a conocer el Diseño del Padre y a caminar en identidad, autoridad y propósito.
           </p>
         </motion.div>
 

@@ -1,11 +1,10 @@
 import { useEffect, useState, useCallback } from "react";
-
-const LOGO_URL = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
+import { BRAND_ASSETS } from '@/lib/brandAssets';
 const AUTO_DISMISS_MS = 3000;
 
 export default function FirstTimeSplash() {
   const [phase, setPhase] = useState(() => {
-    if (sessionStorage.getItem("ndfm_splash_shown")) return "gone";
+    if (window.location.pathname === '/' || sessionStorage.getItem("ndfm_splash_shown")) return "gone";
     return "enter";
   });
 
@@ -50,9 +49,9 @@ export default function FirstTimeSplash() {
         }}
       >
         <img
-          src={LOGO_URL}
-          alt="NDFM"
-          className="w-28 h-28 md:w-36 md:h-36 object-cover rounded-3xl"
+          src={BRAND_ASSETS.church}
+          alt="Nación de Fe Michigan Campus"
+          className="w-40 h-36 md:w-52 md:h-44 object-contain"
         />
       </div>
 
@@ -83,8 +82,9 @@ export default function FirstTimeSplash() {
           className="text-center font-sans text-[8px] font-bold tracking-[2.5px] uppercase mt-1"
           style={{ color: "rgba(209,171,92,0.22)" }}
         >
-          Red Apostólica UCDH
+          Awaken Apostolic Network
         </p>
+        <img src={BRAND_ASSETS.awaken} alt="Awaken Apostolic Network" className="w-40 h-16 object-contain mt-3" />
       </div>
 
       {/* Minimal progress line */}

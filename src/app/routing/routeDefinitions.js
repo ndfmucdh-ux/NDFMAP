@@ -1,7 +1,8 @@
 import { isHiddenDestination } from '@/components/navigation/navigationVisibility';
 
 export const routeDefinitions = [
-  { path: '/', page: 'Home', title: 'Home', domain: 'public' },
+  { path: '/', page: 'Landing', title: 'Nación de Fe Michigan Campus', domain: 'public' },
+  { path: '/home', page: 'Home', title: 'Inicio', domain: 'public' },
   { path: '/calendario', page: 'CalendarioEventos', title: 'Calendar', domain: 'events' },
   { path: '/peticiones', page: 'PeticionesOracion', title: 'Prayer Requests', domain: 'prayer' },
   { path: '/biblia', page: 'BibliaPage', title: 'Bible', domain: 'discipleship' },
@@ -79,7 +80,7 @@ export const routeDefinitions = [
   { path: '/apostoles', page: 'Apostoles', title: 'Apostles', domain: 'leadership' },
   { path: '/ap-danny-soria', page: 'ApDannySoria', title: 'Apostle Danny Soria', domain: 'leadership' },
   { path: '/ap-damaris-soria', page: 'ApDamarisSoria', title: 'Apostle Damaris Soria', domain: 'leadership' },
-  { path: '/red-ucdh', page: 'RedUCDH', title: 'UCDH Network', domain: 'network' },
+  { path: '/red-ucdh', page: 'RedUCDH', title: 'Awaken Apostolic Network', domain: 'network' },
   { path: '/checkin-event', page: 'CheckinEvent', title: 'Event Check-In', domain: 'events' },
   { path: '/ap-claribel-mojica', page: 'ApClaribelMojica', title: 'Apostle Claribel Mojica', domain: 'leadership' },
   { path: '/asistente-ia', page: 'AsistenteIA', title: 'AI Assistant', domain: 'ai' },
@@ -90,7 +91,7 @@ export const routeDefinitions = [
   { path: '/universidad', page: 'UCDHUniversity', title: 'UCDH University', domain: 'education' },
   { path: '/changelog', page: 'Changelog', title: 'What’s New', domain: 'content' },
   { path: '/sermon', page: 'SermonDetail', title: 'Sermon Detail', domain: 'sermons' },
-  { path: '/multi-site-ucdh', page: 'MultiSiteUCDH', title: 'UCDH Multi-Site', domain: 'network' },
+  { path: '/multi-site-ucdh', page: 'MultiSiteUCDH', title: 'Awaken Campuses', domain: 'network' },
   { path: '/multi-site-fcd', page: 'MultiSiteFCD', title: 'FCD Multi-Site', domain: 'network' },
   { path: '/admin/bulk-regenerate', page: 'BulkRegenerate', title: 'Bulk Regeneration Admin', domain: 'admin' },
   { path: '/red-fcd', page: 'RedFCD', title: 'FCD Network', domain: 'network' },

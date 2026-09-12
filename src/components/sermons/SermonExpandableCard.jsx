@@ -6,6 +6,7 @@ import SermonPdfSummaryCard from "../sermon/SermonPdfSummaryCard";
 import ContentActionBar from "../shared/ContentActionBar";
 import SermonListenButton from "../audio/SermonListenButton";
 import SermonFavoriteButton from "../sermon/SermonFavoriteButton";
+import AwakenWatermark from '@/components/brand/AwakenWatermark';
 
 const FALLBACK_THUMBNAILS = [
   "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80",
@@ -32,7 +33,8 @@ export default function SermonExpandableCard({ s, idx, isAdmin, onUpdated, compa
 
   return (
     <div className="space-y-3">
-      <div className="bg-ndfm-surface border border-white/8 rounded-2xl overflow-hidden hover:border-ndfm-gold/40 transition-[border-color] duration-300">
+      <div className="relative bg-ndfm-surface border border-white/8 rounded-2xl overflow-hidden hover:border-ndfm-gold/40 transition-[border-color] duration-300">
+        <AwakenWatermark />
         {/* Collapsed header — always visible */}
         <div
           role="button"

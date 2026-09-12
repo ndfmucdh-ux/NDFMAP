@@ -16,7 +16,7 @@ export default function UcdhPillarsSection() {
       <div className="max-w-[1100px] mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
           <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-3">FUNDAMENTOS</span>
-          <h2 className="font-serif font-black text-white text-[28px] md:text-[40px] leading-tight">Pilares de la Red UCDH</h2>
+          <h2 className="font-serif font-black text-white text-[28px] md:text-[40px] leading-tight">Pilares de Awaken</h2>
           <div className="w-12 h-1 bg-ndfm-gold mx-auto mt-4 rounded-full" />
         </motion.div>
 

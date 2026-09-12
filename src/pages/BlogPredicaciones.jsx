@@ -16,6 +16,7 @@ import EditableHeader from "../components/EditableHeader";
 import InsightTriggerButton from "../components/insights/InsightTriggerButton";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import ContentSkeletonGrid from "../components/shared/ContentSkeletonGrid";
+import AwakenWatermark from '@/components/brand/AwakenWatermark';
 
 const SERMON_FALLBACKS = [
   "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80",
@@ -198,6 +199,7 @@ export default function BlogPredicaciones() {
           <div className="max-w-[1200px] mx-auto">
             <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-6">MENSAJE DESTACADO</span>
             <div className="grid lg:grid-cols-2 gap-8 bg-ndfm-surface border border-[rgba(209,171,92,0.25)] rounded-3xl overflow-hidden relative">
+              <AwakenWatermark />
               <div className="relative h-[280px] lg:h-auto overflow-hidden group">
                 <img src={getSermonThumb(featured, 0)} alt={featured.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                 <div className="absolute inset-0 bg-[rgba(15,13,11,0.4)]" />
