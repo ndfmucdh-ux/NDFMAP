@@ -13,6 +13,7 @@ import BackButton from "../components/BackButton";
 import AiImageGenerator from "../components/AiImageGenerator";
 import UcdhWatermark from "../components/UcdhWatermark";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import { useLanguage } from '@/context/LanguageContext';
 
 const PREACHER_PAGE_LINKS = {
   "danny soria": "/ap-danny-soria",
@@ -23,6 +24,8 @@ const PREACHER_PAGE_LINKS = {
 
 function PreacherCard({ p, index, onEdit, isAdmin }) {
   const navigate = useNavigate();
+  const { lang } = useLanguage();
+  const en = lang === 'en';
   const posY = p.avatar_position_y ?? 20;
   const lower = (p.name || "").toLowerCase();
   const pageLink = Object.entries(PREACHER_PAGE_LINKS).find(([k]) => lower.includes(k))?.[1] || null;
@@ -53,11 +56,11 @@ function PreacherCard({ p, index, onEdit, isAdmin }) {
       <div className="relative z-10 -mt-14 px-5 pb-6">
         <div className="bg-ndfm-surface/90 backdrop-blur-xl border border-white/10 rounded-2xl p-5 group-hover:border-ndfm-gold/20 transition-colors">
           <h3 className="font-serif font-bold text-white text-[18px] leading-tight mb-1 group-hover:text-ndfm-gold transition-colors">{p.name}</h3>
-          <p className="font-sans text-ndfm-gold text-[12px] font-bold tracking-wide uppercase mb-3">{p.role || "Predicador"}</p>
+          <p className="font-sans text-ndfm-gold text-[12px] font-bold tracking-wide uppercase mb-3">{p.role || (en ? "Preacher" : "Predicador")}</p>
           {p.bio && <p className="font-sans text-white/50 text-[13px] leading-relaxed line-clamp-3">{p.bio}</p>}
           {p.messages > 0 && (
             <div className="flex items-center gap-1.5 mt-3 text-white/30 font-sans text-[11px]">
-              <Mic size={12} className="text-ndfm-gold" /> {p.messages} mensajes
+              <Mic size={12} className="text-ndfm-gold" /> {p.messages} {en ? "messages" : "mensajes"}
             </div>
           )}
           {pageLink && (
@@ -65,7 +68,7 @@ function PreacherCard({ p, index, onEdit, isAdmin }) {
               onClick={(e) => { e.stopPropagation(); navigate(pageLink); window.scrollTo(0, 0); }}
               className="mt-3 flex items-center gap-1.5 text-ndfm-gold font-sans text-[11px] font-bold hover:gap-2.5 transition-all"
             >
-              Ver Página Completa <ArrowRight size={12} />
+              {en ? "View Full Page" : "Ver Página Completa"} <ArrowRight size={12} />
             </button>
           )}
         </div>
@@ -159,7 +162,9 @@ function PreacherFormModal({ preacher, onClose, onSaved }) {
   );
 }
 
-function FounderCard({ name, role, image, delay = 0, onNavigate }) {
+function FounderCard({ name, role, roleEn, image, delay = 0, onNavigate }) {
+  const { lang } = useLanguage();
+  const en = lang === 'en';
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -175,11 +180,11 @@ function FounderCard({ name, role, image, delay = 0, onNavigate }) {
       </div>
       <div className="relative z-10 -mt-14 px-5 pb-6">
         <div className="bg-ndfm-surface/90 backdrop-blur-xl border border-ndfm-gold/15 rounded-2xl p-5 group-hover:border-ndfm-gold/30 transition-colors">
-          <span className="inline-block font-sans text-[8px] font-black tracking-[3px] text-ndfm-gold uppercase bg-ndfm-gold/10 px-3 py-1 rounded-full mb-2">FUNDADOR</span>
+          <span className="inline-block font-sans text-[8px] font-black tracking-[3px] text-ndfm-gold uppercase bg-ndfm-gold/10 px-3 py-1 rounded-full mb-2">{en ? "FOUNDER" : "FUNDADOR"}</span>
           <h3 className="font-serif font-bold text-white text-[18px] leading-tight mb-1 group-hover:text-ndfm-gold transition-colors">{name}</h3>
-          <p className="font-sans text-ndfm-gold text-[12px] font-bold tracking-wide uppercase mb-3">{role}</p>
+          <p className="font-sans text-ndfm-gold text-[12px] font-bold tracking-wide uppercase mb-3">{en ? roleEn || role : role}</p>
           <div className="flex items-center gap-2 text-ndfm-gold font-sans text-[11px] font-bold group-hover:gap-3 transition-all">
-            Ver Página Completa <ArrowRight size={13} />
+            {en ? "View Full Page" : "Ver Página Completa"} <ArrowRight size={13} />
           </div>
         </div>
       </div>
@@ -189,6 +194,8 @@ function FounderCard({ name, role, image, delay = 0, onNavigate }) {
 
 export default function Predicadores() {
   const { user } = useAuth();
+  const { lang } = useLanguage();
+  const en = lang === 'en';
   const navigate = useNavigate();
   const isAdmin = isAdminRole(user);
   const [preachers, setPreachers] = useState([]);
@@ -212,14 +219,14 @@ export default function Predicadores() {
   return (
     <div className="bg-ndfm-dark min-h-screen flex flex-col">
       <Nav />
-      <MobileHeader title="Predicadores" />
+      <MobileHeader title={en ? "Preachers" : "Predicadores"} />
       <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden shrink-0">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4"><BackButton /></div>
-        <EditableHeader pageId="predicadores" icon={Mic} defaultTag="LIDERAZGO" defaultTitle="Predicadores" defaultSubtitle="Conoce a los líderes que comparten la Palabra en NDFM." defaultImage="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80" />
+        <EditableHeader pageId="predicadores" icon={Mic} defaultTag={en ? "LEADERSHIP" : "LIDERAZGO"} defaultTitle={en ? "Preachers" : "Predicadores"} defaultSubtitle={en ? "Meet the leaders who share the Word at NDFM." : "Conoce a los líderes que comparten la Palabra en NDFM."} defaultImage="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80" />
         {isAdmin && (
           <div className="relative z-10 mt-6">
             <button onClick={handleNew} className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-              <Plus size={16} /> Agregar Predicador
+              <Plus size={16} /> {en ? "Add Preacher" : "Agregar Predicador"}
             </button>
           </div>
         )}
@@ -228,21 +235,24 @@ export default function Predicadores() {
         <MinistryDailyQuest
           ministryId="predicadores"
           questTitle="Palabra del Día"
+          questTitleEn="Word of the Day"
           questDescription="Escucha un mensaje de uno de nuestros predicadores"
+          questDescriptionEn="Listen to a message from one of our preachers"
           xpReward={25}
         />
       </div>
       {/* ═══ Founders Section ═══ */}
       <div className="w-full max-w-[1100px] mx-auto px-4 md:px-6 pt-8 pb-4">
         <div className="text-center mb-6">
-          <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-2">COBERTURA APOSTÓLICA</span>
-          <h2 className="font-serif font-bold text-white text-[22px]">Nuestros Fundadores</h2>
+          <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-2">{en ? "APOSTOLIC COVERING" : "COBERTURA APOSTÓLICA"}</span>
+          <h2 className="font-serif font-bold text-white text-[22px]">{en ? "Our Founders" : "Nuestros Fundadores"}</h2>
           <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mt-2 rounded-full" />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
           <FounderCard
             name="Ap. Rafael Mojica"
             role="Apóstol · Fundador"
+            roleEn="Apostle · Founder"
             image="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/8e86d93ee_Papaphoto12.jpg"
             delay={0.05}
             onNavigate={() => { navigate("/apostoles"); window.scrollTo(0, 0); }}
@@ -250,6 +260,7 @@ export default function Predicadores() {
           <FounderCard
             name="Ap. Claribel Mojica"
             role="Apóstol · Cofundadora"
+            roleEn="Apostle · Co-Founder"
             image="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/54f6c87b6_MomPhoto13.jpg"
             delay={0.15}
             onNavigate={() => { navigate("/apostoles"); window.scrollTo(0, 0); }}
@@ -258,13 +269,14 @@ export default function Predicadores() {
 
         {/* NDFM Pastors */}
         <div className="text-center mb-6 mt-6">
-          <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-2">PASTORES NDFM MICHIGAN</span>
+          <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-2">{en ? "NDFM MICHIGAN PASTORS" : "PASTORES NDFM MICHIGAN"}</span>
           <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mt-1 rounded-full" />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
           <FounderCard
             name="Ap. Danny Soria"
             role="Apóstol · Pastor Principal"
+            roleEn="Apostle · Lead Pastor"
             image="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/e0c915473_IMG_1359.JPG"
             delay={0.05}
             onNavigate={() => { navigate("/ap-danny-soria"); window.scrollTo(0, 0); }}
@@ -272,6 +284,7 @@ export default function Predicadores() {
           <FounderCard
             name="Ap. Damaris Soria"
             role="Apóstol · Co-Pastora"
+            roleEn="Apostle · Co-Pastor"
             image="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/8c9e47d61_IMG_5126.jpg"
             delay={0.15}
             onNavigate={() => { navigate("/ap-damaris-soria"); window.scrollTo(0, 0); }}
@@ -282,7 +295,7 @@ export default function Predicadores() {
       {/* ═══ Divider ═══ */}
       <div className="w-full max-w-[1100px] mx-auto px-4 md:px-6">
         <div className="border-t border-white/8 my-2" />
-        <p className="text-center font-sans text-[10px] font-bold tracking-[3px] text-white/25 uppercase py-4">PREDICADORES & MAESTROS</p>
+        <p className="text-center font-sans text-[10px] font-bold tracking-[3px] text-white/25 uppercase py-4">{en ? "PREACHERS & TEACHERS" : "PREDICADORES & MAESTROS"}</p>
       </div>
 
       <div className="flex-1 w-full max-w-[1100px] mx-auto px-4 md:px-6 pb-8">
@@ -291,7 +304,7 @@ export default function Predicadores() {
         ) : preachers.length === 0 ? (
           <div className="text-center py-20">
             <Mic size={48} className="text-white/15 mx-auto mb-4" />
-            <p className="font-serif text-white/40 text-[18px]">Aún no hay predicadores registrados.</p>
+            <p className="font-serif text-white/40 text-[18px]">{en ? "No preachers have been added yet." : "Aún no hay predicadores registrados."}</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

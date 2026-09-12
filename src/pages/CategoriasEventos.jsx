@@ -6,16 +6,17 @@ import { useNavigate } from "react-router-dom";
 import { Calendar, MapPin, Clock, Share2, Mail, Phone, ChevronRight, ExternalLink } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { parseISO, format, compareAsc } from "date-fns";
-import { es } from "date-fns/locale";
+import { enUS, es } from "date-fns/locale";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import { useLanguage } from '@/context/LanguageContext';
 
 const CATEGORIES = [
-  { id: "escuelas_ministerios", label: "Escuelas de Ministerios", image: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=800&q=80", color: "from-indigo-600 to-purple-700", desc: "Formación ministerial avanzada para líderes en desarrollo." },
-  { id: "eventos_especiales", label: "Eventos Especiales", image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80", color: "from-amber-500 to-orange-600", desc: "Conferencias, retiros y celebraciones especiales de la iglesia." },
-  { id: "escuela_matrimonios", label: "Escuela para Matrimonios", image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80", color: "from-rose-500 to-pink-600", desc: "Fortalecimiento y restauración del matrimonio bíblico." },
-  { id: "escuela_dimensiones", label: "Escuela Dimensiones", image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=80", color: "from-emerald-500 to-teal-600", desc: "Profundiza en las dimensiones espirituales del Reino." },
-  { id: "fellowship", label: "Fellowship (Caballeros/Damas)", image: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=800&q=80", color: "from-sky-500 to-blue-600", desc: "Confraternidad y crecimiento para hombres y mujeres de fe." },
-  { id: "meet_ministries", label: "Meet The Ministries", image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80", color: "from-violet-500 to-purple-600", desc: "Conoce y conéctate con cada ministerio de nuestra casa." },
+  { id: "escuelas_ministerios", label: "Escuelas de Ministerios", labelEn: "Ministry Schools", image: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=800&q=80", color: "from-indigo-600 to-purple-700", desc: "Formación ministerial avanzada para líderes en desarrollo.", descEn: "Advanced ministry training for developing leaders." },
+  { id: "eventos_especiales", label: "Eventos Especiales", labelEn: "Special Events", image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80", color: "from-amber-500 to-orange-600", desc: "Conferencias, retiros y celebraciones especiales de la iglesia.", descEn: "Conferences, retreats, and special church celebrations." },
+  { id: "escuela_matrimonios", label: "Escuela para Matrimonios", labelEn: "Marriage School", image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80", color: "from-rose-500 to-pink-600", desc: "Fortalecimiento y restauración del matrimonio bíblico.", descEn: "Strengthening and restoring biblical marriage." },
+  { id: "escuela_dimensiones", label: "Escuela Dimensiones", labelEn: "Dimensions School", image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=80", color: "from-emerald-500 to-teal-600", desc: "Profundiza en las dimensiones espirituales del Reino.", descEn: "Go deeper into the spiritual dimensions of the Kingdom." },
+  { id: "fellowship", label: "Fellowship (Caballeros/Damas)", labelEn: "Fellowship (Men/Women)", image: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=800&q=80", color: "from-sky-500 to-blue-600", desc: "Confraternidad y crecimiento para hombres y mujeres de fe.", descEn: "Fellowship and growth for men and women of faith." },
+  { id: "meet_ministries", label: "Meet The Ministries", labelEn: "Meet The Ministries", image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&q=80", color: "from-violet-500 to-purple-600", desc: "Conoce y conéctate con cada ministerio de nuestra casa.", descEn: "Discover and connect with every ministry in our house." },
 ];
 
 const CATEGORY_MAP = {
@@ -29,6 +30,8 @@ const CATEGORY_MAP = {
 
 export default function CategoriasEventos() {
   const navigate = useNavigate();
+  const { lang } = useLanguage();
+  const en = lang === 'en';
   const urlParams = new URLSearchParams(window.location.search);
   const catParam = urlParams.get("cat");
   const [selectedCat, setSelectedCat] = useState(catParam || null);
@@ -54,7 +57,7 @@ export default function CategoriasEventos() {
   const shareEvent = (ev) => {
     const text = `${ev.title}\n📅 ${ev.date} ${ev.time || ""}\n📍 ${ev.location || ""}\n${window.location.origin}/categorias-eventos?cat=${selectedCat}`;
     if (navigator.share) navigator.share({ title: ev.title, text });
-    else { navigator.clipboard.writeText(text); alert("Enlace copiado"); }
+    else { navigator.clipboard.writeText(text); alert(en ? "Link copied" : "Enlace copiado"); }
   };
 
   const catInfo = CATEGORIES.find(c => c.id === selectedCat);
@@ -68,25 +71,25 @@ export default function CategoriasEventos() {
           <img src={catInfo.image} alt="" className="absolute inset-0 w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-ndfm-dark via-black/60 to-black/30" />
           <div className="absolute inset-0 flex flex-col justify-end p-6 lg:p-16 max-w-[1200px] mx-auto">
-            <button onClick={() => setSelectedCat(null)} className="font-sans text-[11px] text-white/50 hover:text-ndfm-gold mb-3 flex items-center gap-1 self-start">← Todas las Categorías</button>
+            <button onClick={() => setSelectedCat(null)} className="font-sans text-[11px] text-white/50 hover:text-ndfm-gold mb-3 flex items-center gap-1 self-start">← {en ? "All Categories" : "Todas las Categorías"}</button>
             <div className={`inline-flex self-start items-center bg-gradient-to-r ${catInfo.color} text-white font-sans text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2`}>
-              {catInfo.label}
+              {en ? catInfo.labelEn : catInfo.label}
             </div>
-            <h1 className="font-serif font-black text-white text-[28px] lg:text-[40px] leading-tight">{catInfo.label}</h1>
-            <p className="font-sans text-[13px] text-white/60 mt-2 max-w-[500px]">{catInfo.desc}</p>
+            <h1 className="font-serif font-black text-white text-[28px] lg:text-[40px] leading-tight">{en ? catInfo.labelEn : catInfo.label}</h1>
+            <p className="font-sans text-[13px] text-white/60 mt-2 max-w-[500px]">{en ? catInfo.descEn : catInfo.desc}</p>
           </div>
         </div>
 
         <div className="py-10 px-4 lg:px-20 max-w-[1200px] mx-auto pb-32">
-          <p className="font-sans text-[11px] text-white/30 mb-6">{filteredEvents.length} evento{filteredEvents.length !== 1 ? "s" : ""} encontrado{filteredEvents.length !== 1 ? "s" : ""}</p>
+          <p className="font-sans text-[11px] text-white/30 mb-6">{en ? `${filteredEvents.length} event${filteredEvents.length !== 1 ? "s" : ""} found` : `${filteredEvents.length} evento${filteredEvents.length !== 1 ? "s" : ""} encontrado${filteredEvents.length !== 1 ? "s" : ""}`}</p>
 
           {loading ? (
             <div className="flex justify-center py-16"><div className="w-8 h-8 border-4 border-white/20 border-t-ndfm-gold rounded-full animate-spin" /></div>
           ) : filteredEvents.length === 0 ? (
             <div className="text-center py-20 bg-ndfm-surface border border-white/8 rounded-3xl">
               <Calendar size={48} className="text-white/15 mx-auto mb-4" />
-              <p className="font-serif text-white/40 text-[16px]">No hay eventos en esta categoría todavía.</p>
-              <button onClick={() => navigate("/calendario")} className="mt-4 font-sans text-[12px] text-ndfm-gold hover:underline">Ver todos los eventos →</button>
+              <p className="font-serif text-white/40 text-[16px]">{en ? "There are no events in this category yet." : "No hay eventos en esta categoría todavía."}</p>
+              <button onClick={() => navigate("/calendario")} className="mt-4 font-sans text-[12px] text-ndfm-gold hover:underline">{en ? "See all events →" : "Ver todos los eventos →"}</button>
             </div>
           ) : (
             <div className="space-y-4">
@@ -98,7 +101,7 @@ export default function CategoriasEventos() {
                       <div className="lg:w-[200px] h-[140px] lg:h-auto relative shrink-0">
                         <img src={ev.image_url || catInfo.image} alt="" className="w-full h-full object-cover" />
                         <div className="absolute top-3 left-3 bg-white/95 rounded-xl px-2 py-1 text-center min-w-[44px]">
-                          <p className="font-sans text-[8px] font-bold text-ndfm-gold-deep uppercase">{format(d, "MMM", { locale: es })}</p>
+                          <p className="font-sans text-[8px] font-bold text-ndfm-gold-deep uppercase">{format(d, "MMM", { locale: en ? enUS : es })}</p>
                           <p className="font-serif font-black text-ndfm-dark text-[20px] leading-none">{format(d, "d")}</p>
                         </div>
                       </div>
@@ -117,16 +120,16 @@ export default function CategoriasEventos() {
                         <div className="flex flex-wrap gap-2">
                           <a href={googleCalUrl(ev)} target="_blank" rel="noopener noreferrer"
                             className="flex items-center gap-1 bg-ndfm-gold/15 text-ndfm-gold border border-ndfm-gold/30 font-sans font-bold text-[10px] px-3 py-1.5 rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark transition-all">
-                            <Calendar size={11} /> Agregar al Calendario
+                            <Calendar size={11} /> {en ? "Add to Calendar" : "Agregar al Calendario"}
                           </a>
                           <button onClick={() => shareEvent(ev)}
                             className="flex items-center gap-1 bg-white/5 text-white/50 border border-white/10 font-sans font-bold text-[10px] px-3 py-1.5 rounded-full hover:border-ndfm-gold/30 hover:text-ndfm-gold transition-all">
-                            <Share2 size={11} /> Compartir
+                            <Share2 size={11} /> {en ? "Share" : "Compartir"}
                           </button>
                           {ev.location && (
                             <a href={googleMapsUrl(ev.location)} target="_blank" rel="noopener noreferrer"
                               className="flex items-center gap-1 bg-white/5 text-white/50 border border-white/10 font-sans font-bold text-[10px] px-3 py-1.5 rounded-full hover:border-ndfm-gold/30 hover:text-ndfm-gold transition-all">
-                              <MapPin size={11} /> Mapa
+                              <MapPin size={11} /> {en ? "Map" : "Mapa"}
                             </a>
                           )}
                         </div>
@@ -153,9 +156,9 @@ export default function CategoriasEventos() {
         <div className="absolute inset-0 bg-gradient-to-t from-ndfm-dark via-black/60 to-black/30" />
         <div className="absolute inset-0 flex flex-col justify-end p-6 lg:p-16 max-w-[1200px] mx-auto">
           <div className="hidden lg:block mb-4"><BackButton /></div>
-          <span className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[3px]">AGENDA {new Date().getFullYear()}</span>
-          <h1 className="font-serif font-black text-white text-[28px] lg:text-[44px] leading-tight mt-1">Próximos Eventos</h1>
-          <p className="font-sans text-[13px] text-white/50 mt-2">Explora por categoría y no te pierdas nada</p>
+          <span className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[3px]">{en ? "SCHEDULE" : "AGENDA"} {new Date().getFullYear()}</span>
+          <h1 className="font-serif font-black text-white text-[28px] lg:text-[44px] leading-tight mt-1">{en ? "Upcoming Events" : "Próximos Eventos"}</h1>
+          <p className="font-sans text-[13px] text-white/50 mt-2">{en ? "Browse by category so you never miss a thing" : "Explora por categoría y no te pierdas nada"}</p>
         </div>
       </div>
 
@@ -164,7 +167,9 @@ export default function CategoriasEventos() {
           <MinistryDailyQuest
             ministryId="categorias-eventos"
             questTitle="Explora un Evento"
+            questTitleEn="Explore an Event"
             questDescription="Conoce las próximas actividades de la iglesia por categoría"
+            questDescriptionEn="Discover upcoming church activities by category"
             xpReward={10}
           />
         </div>
@@ -178,10 +183,10 @@ export default function CategoriasEventos() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
                 <div className="absolute inset-0 p-5 flex flex-col justify-end">
                   <div className={`inline-flex self-start bg-gradient-to-r ${cat.color} text-white font-sans text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-2`}>
-                    {count} evento{count !== 1 ? "s" : ""}
+                    {count} {en ? `event${count !== 1 ? "s" : ""}` : `evento${count !== 1 ? "s" : ""}`}
                   </div>
-                  <h3 className="font-serif font-bold text-white text-[18px] leading-tight group-hover:text-ndfm-gold transition-colors">{cat.label}</h3>
-                  <p className="font-sans text-[11px] text-white/50 mt-1 line-clamp-2">{cat.desc}</p>
+                  <h3 className="font-serif font-bold text-white text-[18px] leading-tight group-hover:text-ndfm-gold transition-colors">{en ? cat.labelEn : cat.label}</h3>
+                  <p className="font-sans text-[11px] text-white/50 mt-1 line-clamp-2">{en ? cat.descEn : cat.desc}</p>
                 </div>
               </button>
             );
