@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { Lock, CheckCircle, ChevronRight, BookOpen } from "lucide-react";
 import NaturalVoicePlayer from "./NaturalVoicePlayer";
+import { useLanguage } from "@/context/LanguageContext";
 
 function parseDays(content, totalDays) {
   // Split content by day markers (### Día X, **Día X:**, Día X:, etc.)
@@ -40,6 +41,7 @@ export default function PlanDayView({ plan, progress, onCompleteDay }) {
   const completedDays = progress?.completed_days || [];
   const currentDay = progress?.current_day || 1;
   const [viewDay, setViewDay] = useState(null);
+  const { t, lang } = useLanguage();
 
   // Find which day to show
   const activeDayContent = viewDay !== null
@@ -82,7 +84,9 @@ export default function PlanDayView({ plan, progress, onCompleteDay }) {
                   if (!isLocked || progress?.completed) setViewDay(day);
                 }}
                 disabled={isLocked && !progress?.completed}
-                className={`relative flex flex-col items-center gap-1 min-w-[52px] py-2 px-1 rounded-xl transition-all ${
+                aria-current={isViewing ? 'step' : undefined}
+                aria-label={t('plans.day', { day })}
+                className={`relative flex flex-col items-center gap-1 min-w-[52px] min-h-11 py-2 px-1 rounded-xl transition-all ${
                   isViewing
                     ? "bg-ndfm-gold/20 border-2 border-ndfm-gold shadow-lg"
                     : done
@@ -102,7 +106,7 @@ export default function PlanDayView({ plan, progress, onCompleteDay }) {
                   <BookOpen size={14} className={isCurrent ? "text-ndfm-gold" : "text-white/50"} />
                 )}
                 <span className={`font-sans text-[10px] font-bold ${isViewing ? "text-ndfm-gold" : done ? "text-green-400" : "text-white/50"}`}>
-                  Día {day}
+                  {t('plans.day', { day })}
                 </span>
               </button>
             );
@@ -115,15 +119,18 @@ export default function PlanDayView({ plan, progress, onCompleteDay }) {
         <div className="bg-white/3 border border-white/8 rounded-2xl p-5 md:p-7">
           <div className="mb-5">
             <NaturalVoicePlayer
-              title={`${plan.title} - Día ${activeDayContent.day}`}
+              title={`${plan.title} - ${t('plans.day', { day: activeDayContent.day })}`}
               text={activeDayContent.content}
               compact={true}
-              label="Escuchar"
+              label={t('plans.listen')}
             />
           </div>
-          <ReactMarkdown components={mdComponents}>
-            {activeDayContent.content}
-          </ReactMarkdown>
+          {lang === 'en' && <p className="mb-4 rounded-xl border border-white/10 bg-white/5 px-4 py-2 font-sans text-[11px] text-white/60">{t('reading.sourceNotice')}</p>}
+          <div lang="es">
+            <ReactMarkdown components={mdComponents}>
+              {activeDayContent.content}
+            </ReactMarkdown>
+          </div>
 
           {/* Complete Day Button — show for current or any unlocked incomplete day */}
           {progress && !progress.completed && !completedDays.includes(activeDayContent.day) && activeDayContent.day <= currentDay && !activeDayContent.isIntro && (
@@ -131,7 +138,7 @@ export default function PlanDayView({ plan, progress, onCompleteDay }) {
               onClick={() => onCompleteDay(plan, activeDayContent.day)}
               className="w-full mt-6 flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] py-3.5 rounded-xl shadow-gold hover:bg-ndfm-gold-light transition-all"
             >
-              <CheckCircle size={16} /> Completar Día {activeDayContent.day}
+              <CheckCircle size={16} aria-hidden="true" /> {t('plans.completeDay', { day: activeDayContent.day })}
             </button>
           )}
 
@@ -140,7 +147,7 @@ export default function PlanDayView({ plan, progress, onCompleteDay }) {
             <div className="mt-4 space-y-3">
               <div className="text-center">
                 <span className="inline-flex items-center gap-2 bg-green-500/10 text-green-400 font-sans text-[11px] font-bold px-4 py-2 rounded-full border border-green-500/20">
-                  <CheckCircle size={12} /> Día completado
+                  <CheckCircle size={12} aria-hidden="true" /> {t('plans.dayDone')}
                 </span>
               </div>
               {activeDayContent.day < plan.duration_days && !progress?.completed && (
@@ -148,7 +155,7 @@ export default function PlanDayView({ plan, progress, onCompleteDay }) {
                   onClick={() => setViewDay(activeDayContent.day + 1)}
                   className="w-full flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] py-4 rounded-xl shadow-gold hover:bg-ndfm-gold-light transition-all"
                 >
-                  Siguiente Día <ChevronRight size={18} />
+                  {t('plans.nextDay')} <ChevronRight size={18} aria-hidden="true" />
                 </button>
               )}
               {activeDayContent.day < plan.duration_days && progress?.completed && (
@@ -156,7 +163,7 @@ export default function PlanDayView({ plan, progress, onCompleteDay }) {
                   onClick={() => setViewDay(activeDayContent.day + 1)}
                   className="w-full flex items-center justify-center gap-2 bg-ndfm-gold/15 text-ndfm-gold font-sans font-bold text-[13px] py-3.5 rounded-xl border border-ndfm-gold/30 hover:bg-ndfm-gold/25 transition-all"
                 >
-                  Siguiente Día <ChevronRight size={16} />
+                  {t('plans.nextDay')} <ChevronRight size={16} aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -168,8 +175,8 @@ export default function PlanDayView({ plan, progress, onCompleteDay }) {
       {progress?.completed && (
         <div className="bg-ndfm-gold/10 border border-ndfm-gold/30 rounded-2xl p-6 text-center">
           <div className="text-[32px] mb-3">🎉</div>
-          <h4 className="font-serif font-bold text-ndfm-gold text-[18px] mb-2">¡Plan Completado!</h4>
-          <p className="font-sans text-[12px] text-white/60">Puedes releer cualquier día cuando quieras.</p>
+          <h4 className="font-serif font-bold text-ndfm-gold text-[18px] mb-2">{t('plans.completedTitle')}</h4>
+          <p className="font-sans text-[12px] text-white/60">{t('plans.completedHint')}</p>
         </div>
       )}
     </div>
