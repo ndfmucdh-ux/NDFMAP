@@ -574,7 +574,7 @@ export default function BibliaPage() {
                             <button onClick={() => deleteNote(n.id)} aria-label={t('bible.deleteNote')} className="min-h-11 min-w-11 flex items-center justify-center text-red-400 hover:text-red-500"><X size={14}/></button>
                           </div>
                           <p className={`font-sans text-[13px] ${isDark ? 'text-white/80' : 'text-gray-800'}`}>{n.text}</p>
-                          <span className="block mt-2 font-sans text-[9px] text-gray-400">{formatDate(n.date, { dateStyle: 'medium' })}</span>
+                          <span className="block mt-2 font-sans text-[9px] text-gray-400">{n.date && !isNaN(new Date(n.date)) ? formatDate(n.date, { dateStyle: 'medium' }) : ''}</span>
                         </div>
                       )
                     })}
