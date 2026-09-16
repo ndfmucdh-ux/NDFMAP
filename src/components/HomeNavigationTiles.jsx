@@ -5,6 +5,9 @@ import { isLeaderRole } from '@/lib/roles';
 import HOME_TILES from '@/data/homeTiles';
 import CalmSpaceCard from '@/components/home/CalmSpaceCard';
 import CalmNavigationDialog from '@/components/home/CalmNavigationDialog';
+import DevotionalTile from '@/components/DevotionalTile';
+import HomeNextEventCard from '@/components/home/HomeNextEventCard';
+import HomePlanProgressCard from '@/components/home/HomePlanProgressCard';
 
 const DESCRIPTIONS = {
   'Próximos Pasos': 'Conoce nuestra casa y encuentra acompañamiento para comenzar.',
@@ -21,14 +24,23 @@ export default function HomeNavigationTiles() {
   const primary = Object.keys(DESCRIPTIONS).map(label => tiles.find(tile => tile.label === label)).filter(Boolean);
   const secondary = tiles.filter(tile => !DESCRIPTIONS[tile.label] && !tile.isScripture);
   return (
-    <section aria-labelledby="home-spaces-heading" className="max-w-6xl mx-auto px-6 lg:px-10 py-10 lg:py-14">
-      <div className="mb-8"><p className="text-calm-sage font-body text-xs uppercase tracking-widest mb-3">La vida de nuestra casa</p><h2 id="home-spaces-heading" className="font-display text-4xl font-normal text-calm-ink">Encuentra tu próximo paso.</h2></div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
-        {primary.map((tile, index) => <CalmSpaceCard key={tile.label} tile={{ ...tile, description: DESCRIPTIONS[tile.label] }} index={index} onOpen={setGroup} />)}
+    <section aria-labelledby="home-spaces-heading" className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:px-10 lg:py-16 text-calm-ink">
+      <div className="mb-7">
+        <h2 id="home-spaces-heading" className="font-heading text-3xl font-bold sm:text-4xl">La vida de nuestra casa</h2>
+        <p className="mt-1 font-body text-lg text-calm-muted">Encuentra tu próximo paso.</p>
       </div>
-      <div className="flex flex-wrap items-center gap-x-7 gap-y-2 border-t border-calm-line mt-8 pt-5 font-body text-sm text-calm-sage">
-        {secondary.map(tile => <button key={tile.label} onClick={() => setGroup(tile)} className="min-h-11 hover:underline">{tile.label}</button>)}
-        <Link to="/casas-de-vida" className="inline-flex items-center min-h-11 hover:underline">Casas de Vida</Link>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <DevotionalTile />
+        <div className="grid gap-4">
+          <div className="grid gap-4 sm:grid-cols-2"><HomeNextEventCard /><HomePlanProgressCard /></div>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {primary.map(tile => <CalmSpaceCard key={tile.label} tile={{ ...tile, description: DESCRIPTIONS[tile.label] }} onOpen={setGroup} />)}
+          </div>
+        </div>
+      </div>
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-2 font-body text-sm text-calm-ink">
+        {secondary.map(tile => <button key={tile.label} onClick={() => setGroup(tile)} className="min-h-11 underline decoration-calm-line underline-offset-4 hover:text-calm-sage">{tile.label}</button>)}
+        <Link to="/casas-de-vida" className="inline-flex min-h-11 items-center underline decoration-calm-line underline-offset-4 hover:text-calm-sage">Casas de Vida</Link>
       </div>
       <CalmNavigationDialog group={group} onClose={() => setGroup(null)} />
     </section>

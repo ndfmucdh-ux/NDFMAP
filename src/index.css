@@ -133,6 +133,24 @@ body:has(.calm-dialog) .calm-mobile-nav { z-index: 40 !important; }
   .calm-home { padding-bottom: calc(54px + env(safe-area-inset-bottom)); }
 }
 
+/* Sanctuary Night — the home hub reuses the calm token names on a deep slate base. */
+.sanctuary-night {
+  --calm-bg: 220 23% 15%;
+  --calm-paper: 220 22% 19%;
+  --calm-sand: 220 21% 22%;
+  --calm-ink: 40 38% 92%;
+  --calm-muted: 40 9% 69%;
+  --calm-sage: 110 10% 60%;
+  --calm-accent: 110 10% 60%;
+  --calm-line: 218 17% 28%;
+  --calm-slate: 220 23% 15%;
+  color-scheme: dark;
+}
+html:has(.sanctuary-night), body:has(.sanctuary-night), #root:has(.sanctuary-night), #main-content:has(.sanctuary-night),
+html:has(.sanctuary-night)::before, body:has(.sanctuary-night)::before { background-color: #1E2430 !important; }
+html:has(.sanctuary-night) { color-scheme: dark !important; }
+.sanctuary-night img { color-scheme: dark; }
+
 /* Disable tap highlight globally for native feel */
 * {
   -webkit-tap-highlight-color: transparent;

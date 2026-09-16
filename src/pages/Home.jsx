@@ -17,20 +17,18 @@ const ScriptureSection = lazyWithRetry(() => import("../components/ScriptureSect
 const PrayerConnect = lazyWithRetry(() => import("../components/PrayerConnect"));
 const QuienesSomosSection = lazyWithRetry(() => import("../components/QuienesSomosSection"));
 const HomeNavigationTiles = lazyWithRetry(() => import("../components/HomeNavigationTiles"));
-const PlanesHighlightTile = lazyWithRetry(() => import("../components/PlanesHighlightTile"));
 const HomeEditMode = lazyWithRetry(() => import("../components/HomeEditMode"));
 const BattlePassCrown = lazyWithRetry(() => import("../components/BattlePassCrown"));
 const FusionEventsBanner = lazyWithRetry(() => import("../components/fusion/FusionEventsBanner"));
 const EventsTile = lazyWithRetry(() => import("../components/EventsTile"));
 const SermonsTile = lazyWithRetry(() => import("@/components/home/CalmRecentMessages"));
-const DevotionalTile = lazyWithRetry(() => import("../components/DevotionalTile"));
 const LeaderDashboard = lazyWithRetry(() => import("../components/dashboard/LeaderDashboard"));
 const SECTION_MAP = {
   battlepass: BattlePassCrown,
   fusion_events: FusionEventsBanner,
   bible_quiz: null,
-  devotional: DevotionalTile,
-  plans: PlanesHighlightTile,
+  devotional: null,
+  plans: null,
   navtiles: HomeNavigationTiles,
   sermons: SermonsTile,
   visit: PlanVisitSection,
@@ -103,7 +101,7 @@ export default function Home() {
   };
 
   return (
-    <div className="calm-home bg-calm-bg text-calm-ink overflow-x-hidden min-h-screen no-global-pad">
+    <div className="calm-home sanctuary-night bg-calm-bg text-calm-ink overflow-x-hidden min-h-screen no-global-pad font-body">
       <Nav />
       <Hero />
       <Suspense fallback={null}>
@@ -129,7 +127,7 @@ export default function Home() {
               onMoveDown={() => handleMoveDown(idx)}
             >
               <Suspense fallback={<HomeSectionFallback />}>
-                <div className={['navtiles', 'sermons', 'fusion_events'].includes(id) ? '' : 'bg-ndfm-dark text-white'}><Component /></div>
+                <Component />
               </Suspense>
             </HomeSectionWrapper>
           );

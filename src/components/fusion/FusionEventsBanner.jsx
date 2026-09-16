@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
-import { Zap, Calendar, MapPin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export default function FusionEventsBanner() {
   const [event, setEvent] = useState(null);
@@ -28,15 +28,14 @@ export default function FusionEventsBanner() {
   if (!event) return null;
 
   return (
-    <section className="px-6 lg:px-10 py-5 max-w-6xl mx-auto">
-      <button type="button" onClick={() => { navigate('/calendario'); window.scrollTo(0, 0); }} className="w-full text-left rounded-2xl border border-calm-line bg-calm-sand p-6 hover:border-calm-sage transition-colors">
-        <p className="font-body text-xs uppercase tracking-widest text-calm-sage mb-2">Nos encontramos pronto</p>
-        <h2 className="font-display font-normal text-2xl text-calm-ink">{event.title}</h2>
-        <div className="flex flex-wrap items-center gap-4 font-body text-sm text-calm-muted mt-3">
-          <span className="inline-flex items-center gap-2"><Calendar size={15} />{event.date}</span>
-          {event.location && <span className="inline-flex items-center gap-2"><MapPin size={15} />{event.location}</span>}
-          <span className="text-calm-sage underline underline-offset-4">Ver encuentro</span>
+    <section className="border-y border-calm-line bg-calm-paper/40">
+      <button type="button" onClick={() => { navigate('/calendario'); window.scrollTo(0, 0); }} className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-10 gap-y-3 px-5 py-6 text-left sm:px-8 lg:px-10 hover:bg-calm-paper/60 transition-colors">
+        <h2 className="font-heading text-2xl font-bold text-calm-ink">Nos encontramos pronto</h2>
+        <div className="min-w-0 flex-1 font-body">
+          <p className="truncate text-sm font-semibold text-calm-ink">{event.title}</p>
+          <p className="mt-0.5 truncate text-xs text-calm-muted">{[event.date, event.location && `Lugar: ${event.location}`].filter(Boolean).join(' · ')}</p>
         </div>
+        <span className="inline-flex items-center gap-1.5 font-body text-sm text-calm-ink underline decoration-calm-line underline-offset-4">Ver encuentro <ArrowUpRight size={15} /></span>
       </button>
     </section>
   );
