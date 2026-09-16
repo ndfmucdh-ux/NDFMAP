@@ -283,10 +283,10 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
   }, [devocionales]);
 
   return (
-    <div className="bg-ndfm-dark min-h-screen flex flex-col">
+    <div className="calm-space bg-calm-bg min-h-screen flex flex-col font-body text-calm-ink">
       <Nav />
       <MobileHeader title="Devocionales" />
-      <div className="legacy-page-hero relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden shrink-0">
+      <div className="legacy-page-hero relative mx-auto mt-4 w-[calc(100%-2rem)] max-w-6xl overflow-hidden rounded-3xl bg-calm-slate px-6 py-16 text-center lg:mt-6 lg:py-24 shrink-0">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
           <BackButton />
         </div>
@@ -300,11 +300,11 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
         />
         <div className="relative z-10 max-w-[680px] mx-auto mt-6">
           <div className="flex justify-center gap-4 flex-wrap">
-            <button onClick={handleSubscribe} disabled={suscribing} className={`flex items-center justify-center gap-2 font-sans font-bold text-[13px] px-6 py-3 rounded-full transition-all ${suscrito ? 'bg-green-500/15 text-green-400 border border-green-500/30' : 'bg-white text-ndfm-dark hover:bg-white/90 shadow-lg'}`}>
+            <button onClick={handleSubscribe} disabled={suscribing} className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-colors ${suscrito ? 'border border-white/40 text-white' : 'bg-calm-paper text-calm-ink hover:bg-calm-sand'}`}>
               {suscribing ? <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" /> : <Bell size={16} />} {suscrito ? `✓ ${t('devotionals.subscribed')}` : t('devotionals.subscribe')}
             </button>
             {isAdmin && (
-              <button onClick={() => setShowForm(true)} className="flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+              <button onClick={() => setShowForm(true)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/40 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10">
                 <Plus size={16} /> {t('devotionals.add')}
               </button>
             )}
@@ -313,7 +313,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
       </div>
 
       {/* Daily Devotional Quest */}
-      <div className="w-full max-w-[880px] mx-auto px-4 md:px-6 lg:px-0 pt-8">
+      <div className="embedded-space w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-10 pt-8">
         <MinistryDailyQuest
           ministryId="devocional"
           questTitle="Reflexión Diaria"
@@ -325,20 +325,20 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 w-full max-w-[880px] mx-auto px-4 md:px-6 lg:px-0 py-10">
+      <div className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-10 py-10">
         {/* Filters and Search */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
-          <div role="group" aria-label={t('reading.categoriesAria')} className="flex flex-wrap gap-2 justify-center">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-4 mb-10">
+          <div role="group" aria-label={t('reading.categoriesAria')} className="flex flex-wrap gap-2 justify-center lg:justify-start">
             {CATEGORIES.map(cat => (
               <button key={cat} onClick={() => setActiveCategory(cat)} aria-pressed={activeCategory === cat}
-                className={`min-h-11 px-5 py-2 rounded-full font-sans text-[12px] font-bold transition-all border ${activeCategory === cat ? 'bg-ndfm-gold text-ndfm-dark border-ndfm-gold shadow-gold' : 'bg-white/5 text-white/60 border-white/10 hover:border-ndfm-gold/50 hover:text-white'}`}>
+                className={`min-h-11 px-4 rounded-full text-xs font-semibold transition-colors border ${activeCategory === cat ? 'bg-calm-ink text-calm-paper border-calm-ink' : 'bg-calm-paper text-calm-muted border-calm-line hover:border-calm-sage hover:text-calm-ink'}`}>
                 {catLabel(cat)}
               </button>
             ))}
           </div>
-          <div className="relative w-full md:w-auto min-w-[280px]">
-            <Search size={16} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40" />
-            <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} aria-label={t('devotionals.searchLabel')} placeholder={t('devotionals.searchPlaceholder')} className="w-full bg-white/5 border border-white/10 text-white rounded-full pl-10 pr-4 py-2.5 font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+          <div className="relative w-full lg:w-auto min-w-[280px]">
+            <Search size={16} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-calm-muted" />
+            <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} aria-label={t('devotionals.searchLabel')} placeholder={t('devotionals.searchPlaceholder')} className="w-full min-h-11 bg-calm-paper border border-calm-line text-calm-ink placeholder:text-calm-muted rounded-full pl-10 pr-4 text-sm focus:outline-none focus:border-calm-sage" />
           </div>
         </div>
 
@@ -357,8 +357,8 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
           if (filteredDevos.length === 0) {
             return (
               <div className="text-center py-20">
-                <BookOpen size={48} className="text-white/20 mx-auto mb-4" />
-                <p className="font-serif text-white/40 text-[18px]">{t('devotionals.empty')}</p>
+                <BookOpen size={44} strokeWidth={1.25} className="text-calm-muted mx-auto mb-4" />
+                <p className="font-heading text-calm-muted text-lg">{t('devotionals.empty')}</p>
               </div>
             );
           }
@@ -366,7 +366,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
           // If specific category selected, show flat list
           if (activeCategory !== "Todos") {
             return (
-              <div className="space-y-6">
+              <div className="grid gap-6 sm:grid-cols-2">
                 {filteredDevos.map(d => (
                   <DevocionalCard key={d.id} d={d} isOpen={false}
                     onToggle={() => setExpandedId(d.id)}
@@ -401,17 +401,17 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
           // If no category is expanded, show category tiles
           if (!expandedId) {
             return (
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                {Object.entries(groups).map(([cat, items]) => (
-                  <div key={cat} className="relative h-[160px] md:h-[200px] rounded-[1.5rem] overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
+                {Object.entries(groups).map(([cat, items], i) => (
+                  <div key={cat} className={`relative rounded-3xl overflow-hidden group border border-calm-line hover:border-calm-sage transition-colors ${i === 0 ? 'col-span-2 h-[240px] md:h-[300px]' : 'h-[200px] md:h-[240px]'}`}>
                     <img src={CAT_IMAGES[cat] || CAT_IMAGES.General} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/50 to-transparent" />
-                    <button type="button" onClick={() => setActiveCategory(cat)} aria-label={t('devotionals.openCategory', { category: catLabel(cat) })} className="absolute inset-0 z-10 text-left p-5 flex flex-col justify-end focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
-                      <h3 className="font-serif font-black text-white text-[18px] md:text-[22px] leading-tight">{catLabel(cat)}</h3>
-                      <p className="font-sans text-[11px] text-white/50 mt-1">{t('devotionals.count', { count: formatNumber(items.length) })}</p>
+                    <div className="absolute inset-0 bg-gradient-to-t from-calm-ink/85 via-calm-ink/30 to-transparent" />
+                    <button type="button" onClick={() => setActiveCategory(cat)} aria-label={t('devotionals.openCategory', { category: catLabel(cat) })} className="absolute inset-0 z-10 text-left p-6 flex flex-col justify-end focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
+                      <h3 className="font-heading font-bold text-calm-paper text-2xl md:text-3xl leading-tight">{catLabel(cat)}</h3>
+                      <p className="text-xs text-calm-paper/75 mt-1.5">{t('devotionals.count', { count: formatNumber(items.length) })}</p>
                     </button>
                     {isAdmin && (
-                      <button className="absolute top-3 right-3 z-20 w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity"
+                      <button aria-label="Editar categoría" className="absolute top-3 right-3 z-20 w-9 h-9 bg-calm-paper/90 rounded-full flex items-center justify-center text-calm-ink hover:text-calm-sage shadow cursor-pointer opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
                         onClick={e => { e.stopPropagation(); setEditingCatTile(cat); }}>
                         <Edit2 size={13} />
                       </button>
@@ -428,7 +428,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
           const catDevos = filteredDevos.filter(d => (d.categoria || "General") === expandedCat);
 
           return (
-            <div className="space-y-6">
+            <div className="grid gap-6 sm:grid-cols-2">
               {catDevos.map(d => (
                 <DevocionalCard key={d.id} d={d} isOpen={false}
                   onToggle={() => setExpandedId(d.id)}

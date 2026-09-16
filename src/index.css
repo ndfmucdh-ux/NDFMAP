@@ -146,9 +146,11 @@ body:has(.calm-dialog) .calm-mobile-nav { z-index: 40 !important; }
   --calm-slate: 220 23% 15%;
   color-scheme: dark;
 }
-html:has(.sanctuary-night), body:has(.sanctuary-night), #root:has(.sanctuary-night), #main-content:has(.sanctuary-night),
-html:has(.sanctuary-night)::before, body:has(.sanctuary-night)::before { background-color: #1E2430 !important; }
-html:has(.sanctuary-night) { color-scheme: dark !important; }
+html:has(.calm-home.sanctuary-night), body:has(.calm-home.sanctuary-night), #root:has(.calm-home.sanctuary-night), #main-content:has(.calm-home.sanctuary-night),
+html:has(.calm-home.sanctuary-night)::before, body:has(.calm-home.sanctuary-night)::before { background-color: #1E2430 !important; }
+html:has(.calm-home.sanctuary-night) { color-scheme: dark !important; }
+/* Night reading surfaces (devotional / class modals) inherit the same tokens. */
+.sanctuary-night .clase-content :is(h3) { font-family: var(--font-heading); }
 .sanctuary-night img { color-scheme: dark; }
 
 /* Disable tap highlight globally for native feel */

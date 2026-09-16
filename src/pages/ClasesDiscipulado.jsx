@@ -173,11 +173,11 @@ export default function ClasesDiscipulado() {
   };
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
+    <div className="calm-space bg-calm-bg min-h-screen font-body text-calm-ink">
       <Nav />
       <MobileHeader title="Clases de Discipulado" />
 
-      <div className="legacy-page-hero relative py-28 pt-36 px-6 text-center overflow-hidden">
+      <div className="legacy-page-hero relative mx-auto mt-4 w-[calc(100%-2rem)] max-w-6xl overflow-hidden rounded-3xl bg-calm-slate px-6 py-16 text-center lg:mt-6 lg:py-24">
         <div className="relative z-10 max-w-[680px] mx-auto mb-4"><BackButton fallback="/" /></div>
         <EditableHeader
           pageId="clases-discipulado"
@@ -189,7 +189,7 @@ export default function ClasesDiscipulado() {
         />
       </div>
 
-      <div className="pt-8 px-4 md:px-6 lg:px-20 max-w-[880px] mx-auto">
+      <div className="embedded-space pt-8 px-4 sm:px-8 lg:px-10 max-w-6xl mx-auto">
         <SmartSearchBar />
         <MinistryDailyQuest
           ministryId="discipulado"
@@ -200,34 +200,34 @@ export default function ClasesDiscipulado() {
           xpReward={35}
         />
       </div>
-      <div className="py-6 px-4 md:px-6 lg:px-20 max-w-[880px] mx-auto">
+      <div className="py-6 px-4 sm:px-8 lg:px-10 max-w-6xl mx-auto">
         {/* Admin Buttons */}
         {isAdmin && (
           <div className="flex justify-end gap-3 mb-6">
-            <button onClick={() => setShowQADashboard(true)} className="bg-white/10 hover:bg-amber-500/20 hover:text-amber-400 text-white/70 px-5 py-2.5 rounded-full font-sans font-bold text-[13px] flex items-center gap-2 transition-colors border border-white/10">
+            <button onClick={() => setShowQADashboard(true)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-calm-line bg-calm-paper px-5 text-sm font-semibold text-calm-ink transition-colors hover:border-calm-sage">
               <HelpCircle size={16}/> Panel Q&A
             </button>
-            <button onClick={() => { setEditingClass(null); setShowForm(true); }} className="bg-white/10 hover:bg-ndfm-gold hover:text-ndfm-dark text-white px-6 py-2.5 rounded-full font-sans font-bold text-[13px] flex items-center gap-2 transition-colors">
+            <button onClick={() => { setEditingClass(null); setShowForm(true); }} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-calm-ink px-5 text-sm font-semibold text-calm-paper transition-colors hover:bg-calm-sage">
               <Plus size={16}/> Crear Nueva Clase
             </button>
           </div>
         )}
 
         {/* Search */}
-        <ClaseSearchBar value={searchQuery} onChange={setSearchQuery} />
+        <div className="embedded-space"><ClaseSearchBar value={searchQuery} onChange={setSearchQuery} /></div>
 
         {/* Progress */}
-        {user && <ClaseProgressBar total={allClasses.length} completed={completedIds.size} />}
+        {user && <div className="embedded-space"><ClaseProgressBar total={allClasses.length} completed={completedIds.size} /></div>}
 
         {/* Filters */}
-        <div className="flex flex-wrap gap-2 mb-10 justify-center">
-          <button onClick={() => setFilterLevel("Todos")} className={`px-5 py-2.5 rounded-full font-sans text-[12px] font-bold border transition-all ${filterLevel === "Todos" ? "bg-white text-ndfm-dark border-white shadow-lg" : "bg-white/5 text-white/50 border-white/10 hover:border-white/25"}`}>
+        <div className="flex flex-wrap gap-2 mb-10 justify-center lg:justify-start">
+          <button onClick={() => setFilterLevel("Todos")} aria-pressed={filterLevel === "Todos"} className={`min-h-11 px-4 rounded-full text-xs font-semibold border transition-colors ${filterLevel === "Todos" ? "bg-calm-ink text-calm-paper border-calm-ink" : "bg-calm-paper text-calm-muted border-calm-line hover:border-calm-sage hover:text-calm-ink"}`}>
             Todas ({allClasses.length})
           </button>
           {LEVELS.map(l => {
             const count = allClasses.filter(c => c.level === l.name).length;
             return (
-              <button key={l.name} onClick={() => setFilterLevel(l.name)} className={`px-5 py-2.5 rounded-full font-sans text-[12px] font-bold border transition-all flex items-center gap-2 ${filterLevel === l.name ? "bg-white text-ndfm-dark border-white shadow-lg" : "bg-white/5 text-white/50 border-white/10 hover:border-white/25"}`}>
+              <button key={l.name} onClick={() => setFilterLevel(l.name)} aria-pressed={filterLevel === l.name} className={`min-h-11 px-4 rounded-full text-xs font-semibold border transition-colors flex items-center gap-2 ${filterLevel === l.name ? "bg-calm-ink text-calm-paper border-calm-ink" : "bg-calm-paper text-calm-muted border-calm-line hover:border-calm-sage hover:text-calm-ink"}`}>
                 <span className={`w-2 h-2 rounded-full ${l.color}`}/>
                 {l.name} ({count})
               </button>
@@ -236,13 +236,13 @@ export default function ClasesDiscipulado() {
         </div>
 
         {/* Cards */}
-        <div className="space-y-6">
+        <div className="grid gap-6 sm:grid-cols-2">
           {filtered.map((cls) => (
             <div key={cls.id} className="relative group/card">
               {isAdmin && (
-                <div className="absolute top-4 right-16 z-20 flex gap-2 lg:opacity-0 lg:group-hover/card:opacity-100 transition-opacity">
-                  <button onClick={() => { setEditingClass(cls); setShowForm(true); }} className="p-2 bg-white/80 rounded-full text-black hover:bg-white shadow-lg"><Edit size={14}/></button>
-                  {cls.dbId && <button onClick={() => handleDelete(cls.dbId)} className="p-2 bg-red-500/80 rounded-full text-white hover:bg-red-500 shadow-lg"><Trash2 size={14}/></button>}
+                <div className="absolute top-4 right-4 z-20 flex gap-2 lg:opacity-0 lg:group-hover/card:opacity-100 lg:focus-within:opacity-100 transition-opacity">
+                  <button onClick={() => { setEditingClass(cls); setShowForm(true); }} aria-label="Editar clase" className="flex h-9 w-9 items-center justify-center rounded-full bg-calm-paper/90 text-calm-ink shadow hover:text-calm-sage"><Edit size={14}/></button>
+                  {cls.dbId && <button onClick={() => handleDelete(cls.dbId)} aria-label="Eliminar clase" className="flex h-9 w-9 items-center justify-center rounded-full bg-calm-paper/90 text-calm-ink shadow hover:text-red-600"><Trash2 size={14}/></button>}
                 </div>
               )}
               <ClaseCard

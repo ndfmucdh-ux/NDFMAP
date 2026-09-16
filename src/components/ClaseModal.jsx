@@ -1,102 +1,50 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { X, CheckCircle2, BookOpen } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import ClaseComments from "./discipulado/ClaseComments";
 import ClaseQA from "./discipulado/ClaseQA";
 import NaturalVoicePlayer from "./NaturalVoicePlayer";
-import ReadingProgress from "./reading/ReadingProgress";
+import { claseMarkdownComponents } from "./discipulado/claseMarkdown";
 
-const LEVEL_STYLES = {
-  Fundamentos: { bg: "bg-emerald-500/10", text: "text-emerald-400", border: "border-emerald-500/40", dot: "bg-emerald-500" },
-  Crecimiento: { bg: "bg-sky-500/10", text: "text-sky-400", border: "border-sky-500/40", dot: "bg-sky-500" },
-  Intermedio: { bg: "bg-amber-500/10", text: "text-amber-400", border: "border-amber-500/40", dot: "bg-amber-500" },
-  Avanzado: { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/40", dot: "bg-purple-500" },
-};
+const LEVEL_DOTS = { Fundamentos: "bg-emerald-500", Crecimiento: "bg-sky-500", Intermedio: "bg-amber-500", Avanzado: "bg-purple-500" };
 
 export default function ClaseModal({ cls, onClose, isCompleted, onToggleComplete, user }) {
   const [readingMode, setReadingMode] = useState(false);
-  const scrollRef = useRef(null);
   if (!cls) return null;
-
-  const style = LEVEL_STYLES[cls.level] || LEVEL_STYLES.Fundamentos;
+  const dot = LEVEL_DOTS[cls.level] || LEVEL_DOTS.Fundamentos;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3" onClick={onClose}>
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-xl" style={{ WebkitBackdropFilter: "blur(40px)" }} />
-      <div
-        className={`relative w-full max-h-[90dvh] overflow-hidden flex flex-col ${readingMode ? "max-w-[760px]" : "max-w-[560px]"}`}
-        onClick={e => e.stopPropagation()}
-        style={{
-          borderRadius: 28,
-          background: "linear-gradient(180deg, rgba(42,38,32,0.97) 0%, rgba(24,21,17,0.98) 100%)",
-          boxShadow: "0 24px 80px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.05)",
-          border: "0.5px solid rgba(209,171,92,0.18)",
-        }}
-      >
-        {/* Hero */}
-        <div className={`shrink-0 relative h-[200px] overflow-hidden ${readingMode ? "hidden" : ""}`} style={{ borderRadius: "28px 28px 0 0" }}>
-          <img src={cls.image} alt={cls.title} className="w-full h-full object-cover" style={{ filter: "brightness(0.7) saturate(1.3)" }} />
-          <div className="absolute inset-0 bg-gradient-to-t from-[rgba(24,21,17,0.98)] via-[rgba(24,21,17,0.4)] to-transparent" />
-
-          <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-            <span className={`${style.bg} ${style.text} border ${style.border} font-sans text-[10px] font-bold uppercase tracking-[2px] px-3 py-1 rounded-full backdrop-blur-md`}>
-              {cls.level}
-            </span>
-            <button onClick={onClose} className="w-9 h-9 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white/60 hover:text-white">
-              <X size={16} />
-            </button>
+    <div role="dialog" aria-modal="true" aria-label={cls.title} className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6" onClick={onClose}>
+      <div className="absolute inset-0 bg-[#0f131b]/80 backdrop-blur-md" />
+      <div className={`sanctuary-night relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-3xl border border-calm-line bg-calm-bg font-body text-calm-ink shadow-[0_30px_90px_rgba(0,0,0,0.6)] ${readingMode ? "max-w-[820px]" : "max-w-[760px]"}`} onClick={e => e.stopPropagation()}>
+        <div className={`relative shrink-0 overflow-hidden ${readingMode ? "h-24" : "h-[240px] sm:h-[320px]"}`}>
+          {!readingMode && <img src={cls.image || "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1200&q=80"} alt={cls.title} className="h-full w-full object-cover" />}
+          <div className="absolute inset-0 bg-gradient-to-t from-calm-bg via-calm-bg/45 to-calm-bg/10" aria-hidden="true" />
+          <div className="absolute left-5 right-5 top-5 z-10 flex items-center justify-between">
+            <span className="inline-flex items-center gap-2 rounded-full bg-calm-paper/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] backdrop-blur"><span className={`h-2 w-2 rounded-full ${dot}`} />{cls.level}</span>
+            <div className="flex gap-2">
+              <button onClick={() => setReadingMode(v => !v)} aria-pressed={readingMode} aria-label="Modo lectura" className="flex h-10 w-10 items-center justify-center rounded-full bg-calm-paper/80 text-calm-ink backdrop-blur hover:text-calm-sage"><BookOpen size={15} /></button>
+              <button onClick={onClose} aria-label="Cerrar clase" className="flex h-10 w-10 items-center justify-center rounded-full bg-calm-paper/80 text-calm-ink backdrop-blur hover:text-calm-sage"><X size={16} /></button>
+            </div>
           </div>
-
-          <div className="absolute bottom-0 left-0 right-0 p-5 z-10">
-            <h2 className="font-serif font-black text-white text-[24px] leading-tight">{cls.title}</h2>
-          </div>
+          {!readingMode && <div className="absolute bottom-0 left-0 right-0 z-10 p-6 sm:p-8"><h2 className="font-heading text-3xl font-bold leading-tight sm:text-4xl">{cls.title}</h2></div>}
         </div>
 
-        {/* Content */}
         <div className="flex-1 overflow-y-auto" style={{ scrollbarWidth: "none" }}>
-          <div className="px-5 py-5">
-            <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
+          <div className="px-6 py-6 sm:px-8">
+            {readingMode && <h2 className="mb-6 font-heading text-3xl font-bold leading-tight">{cls.title}</h2>}
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-calm-line pb-5">
               <NaturalVoicePlayer title={cls.title} text={cls.content} compact={true} label="Escuchar Clase" />
               {user && (
-                <button
-                  onClick={(e) => { e.stopPropagation(); onToggleComplete && onToggleComplete(); }}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full font-sans text-[12px] font-bold transition-all ${isCompleted ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30" : "bg-white/5 text-white/50 border border-white/10 hover:border-ndfm-gold/40 hover:text-ndfm-gold"}`}
-                >
-                  <CheckCircle2 size={14} />
-                  {isCompleted ? "Completada ✓" : "Completar"}
+                <button onClick={(e) => { e.stopPropagation(); onToggleComplete && onToggleComplete(); }} className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-xs font-semibold transition-colors ${isCompleted ? "border-calm-sage text-calm-sage" : "border-calm-line text-calm-muted hover:border-calm-sage hover:text-calm-ink"}`}>
+                  <CheckCircle2 size={14} /> {isCompleted ? "Completada" : "Completar"}
                 </button>
               )}
             </div>
-
-            <div className="devocional-clase-content">
-              <ReactMarkdown
-                components={{
-                  blockquote: ({ children }) => (
-                    <div className="bg-ndfm-gold/8 border-l-4 border-ndfm-gold rounded-r-2xl p-6 mb-8">{children}</div>
-                  ),
-                  h3: ({ children }) => (
-                    <h3 className="font-serif font-black text-ndfm-gold text-[18px] mt-10 mb-4 flex items-center gap-3 pb-3 border-b border-ndfm-gold/15">{String(children)}</h3>
-                  ),
-                  p: ({ children }) => (
-                    <p className="font-serif text-white/80 text-[15px] leading-[1.9] mb-6">{children}</p>
-                  ),
-                  strong: ({ children }) => <strong className="text-ndfm-gold font-bold">{children}</strong>,
-                  ul: ({ children }) => <ul className="space-y-3 mb-8 list-none">{children}</ul>,
-                  ol: ({ children }) => <ol className="space-y-3 mb-8 list-none">{children}</ol>,
-                  li: ({ children }) => (
-                    <li className="flex items-start gap-3 bg-white/3 border border-white/5 rounded-xl px-5 py-3.5">
-                      <span className="w-6 h-6 rounded-full bg-ndfm-gold/15 text-ndfm-gold flex items-center justify-center shrink-0 mt-0.5 font-sans font-bold text-[11px]">✓</span>
-                      <span className="font-sans text-white/75 text-[14px] leading-relaxed">{children}</span>
-                    </li>
-                  ),
-                  hr: () => <div className="my-8 border-t border-white/8" />,
-                }}
-              >
-                {cls.content}
-              </ReactMarkdown>
+            <div className="clase-content mx-auto max-w-[62ch]">
+              <ReactMarkdown components={claseMarkdownComponents}>{cls.content}</ReactMarkdown>
             </div>
           </div>
-
           <ClaseQA claseId={String(cls.dbId || cls.id)} claseTitle={cls.title} />
           <ClaseComments claseId={String(cls.dbId || cls.id)} />
         </div>
