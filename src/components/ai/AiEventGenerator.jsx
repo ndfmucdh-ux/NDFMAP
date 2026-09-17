@@ -17,7 +17,7 @@ export default function AiEventGenerator({ onEventCreated, onClose }) {
     if (!type.trim()) return;
     setLoading(true);
     const res = await base44.integrations.Core.InvokeLLM({
-      prompt: `Eres un planificador de eventos para la iglesia UCDH (Nación de Fe Michigan). Genera un plan COMPLETO para un evento de tipo: "${type}".
+      prompt: `Eres un planificador de eventos para la iglesia Nación de Fe Michigan (Awaken Apostolic Network). Genera un plan COMPLETO para un evento de tipo: "${type}".
 
 Incluye todo lo necesario para ejecutar el evento. Responde en español.`,
       response_json_schema: {

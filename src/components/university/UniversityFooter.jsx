@@ -44,7 +44,7 @@ export default function UniversityFooter() {
         </div>
       </div>
       <div className="max-w-[1200px] mx-auto border-t border-white/[0.06] mt-10 pt-6 text-center">
-        <p className="font-sans text-white/25 text-[13px]">© {new Date().getFullYear()} Universidad: Dimensiones — Casa de Hijos (UCDH) — Todos los derechos reservados.</p>
+        <p className="font-sans text-white/25 text-[13px]">© {new Date().getFullYear()} Universidad: Dimensiones — Awaken Apostolic Network — Todos los derechos reservados.</p>
       </div>
     </footer>
   );

@@ -53,7 +53,7 @@ export default function Footer() {
         </div>
         <div className="border-t border-white/8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <p className="font-sans text-[11px] text-white/25">© {new Date().getFullYear()} Una Casa de Hijos (UCDH) — Nación de Fe {campusName}</p>
+            <p className="font-sans text-[11px] text-white/25">© {new Date().getFullYear()} Awaken Apostolic Network — Nación de Fe {campusName}</p>
             <p className="font-sans text-[9px] text-white/15 mt-1">Todos los derechos reservados.</p>
           </div>
           <a href="https://www.youtube.com/@naciondefe" target="_blank" rel="noopener noreferrer" className="font-sans text-[11px] text-ndfm-gold/50 hover:text-ndfm-gold transition-colors">

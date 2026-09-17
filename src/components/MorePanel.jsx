@@ -33,7 +33,7 @@ const MEMBER_CATEGORIES = [
     items: [
       { label: "Red FCD", icon: Church, href: "/red-fcd" },
       { label: "Directorio FCD", icon: Users, href: "/directorio-fcd" },
-      { label: "Red UCDH", icon: Church, href: "/red-ucdh" },
+      { label: "Awaken", icon: Church, href: "/red-ucdh" },
       { label: "Apóstoles", icon: Users, href: "/apostoles" },
     ]
   },
@@ -62,7 +62,7 @@ const MEMBER_CATEGORIES = [
     title: "Dar & Tienda", icon: HandHeart, color: "amber",
     items: [
       { label: "Sembrar", icon: HandHeart, href: "/donaciones" },
-      { label: "Tienda UCDH", icon: ShoppingBag, href: "/sanctuary" },
+      { label: "Tienda Awaken", icon: ShoppingBag, href: "/sanctuary" },
       { label: "Tienda FCD", icon: ShoppingBag, href: "/tienda-fcd" },
     ]
   },
@@ -172,7 +172,7 @@ export default function MorePanel({ onClose, onOpenSearch }) {
             { label: "📖 Biblia", href: "/biblia" },
             { label: "🔥 Retos", href: "/retos" },
             { label: "🙏 Oración", href: "/oracion" },
-            { label: "🏠 UCDH", href: "/red-ucdh" },
+            { label: "🏠 Awaken", href: "/red-ucdh" },
           ].map(q => (
             <button key={q.href} onClick={() => go(q.href)} className="shrink-0 px-3.5 py-2 rounded-full bg-white/[0.06] border border-white/[0.08] font-sans text-[11px] font-semibold text-white/60 active:bg-ndfm-gold/15 active:text-ndfm-gold active:border-ndfm-gold/25 transition-colors">
               {q.label}

@@ -29,8 +29,8 @@ export default function NurseryActivityLog({ children, logs, user, onRefresh }) 
     });
     if (selectedAction === "parent_alert" && child?.parent_email) {
       base44.integrations.Core.SendEmail({
-        to: child.parent_email, subject: `Alerta Guardería UCDH: ${child.child_name}`,
-        body: `Hola ${child.parent_name},\n\n${notes || "Se requiere su presencia en la guardería."}\n\nGuardería UCDH`
+        to: child.parent_email, subject: `Alerta Guardería Awaken: ${child.child_name}`,
+        body: `Hola ${child.parent_name},\n\n${notes || "Se requiere su presencia en la guardería."}\n\nGuardería Awaken`
       }).catch(() => {});
     }
     setSelectedChild(""); setSelectedAction(""); setNotes("");

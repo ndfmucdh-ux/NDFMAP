@@ -53,7 +53,7 @@ export default function ContentActionBar({
   <div style="line-height:1.9;font-size:15px;color:rgba(255,255,255,0.8)">${textContent || title}</div>
   ${pdfUrl ? `<div style="text-align:center;margin-top:24px"><a href="${pdfUrl}" style="display:inline-block;background:#D1AB5C;color:#171411;padding:12px 32px;border-radius:12px;font-weight:800;font-size:13px;text-decoration:none">📄 Ver PDF Completo</a></div>` : ""}
   <hr style="border-color:rgba(209,171,92,0.15);margin:28px 0"/>
-  <p style="text-align:center;color:rgba(255,255,255,0.25);font-size:10px">Nación de Fe Michigan — UCDH Casa Apostólica de Avivamiento</p>
+  <p style="text-align:center;color:rgba(255,255,255,0.25);font-size:10px">Nación de Fe Michigan — Awaken Apostolic Network</p>
 </div>`;
 
     await base44.integrations.Core.SendEmail({

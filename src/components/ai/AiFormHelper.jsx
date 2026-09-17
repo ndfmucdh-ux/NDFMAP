@@ -11,7 +11,7 @@ export default function AiFormHelper({ context, department, onSuggestion, button
   const generateHelp = async () => {
     setLoading(true);
     const res = await base44.integrations.Core.InvokeLLM({
-      prompt: `Eres un asistente IA pastoral para el departamento "${department || "General"}" de la iglesia UCDH. 
+      prompt: `Eres un asistente IA pastoral para el departamento "${department || "General"}" de la iglesia Nación de Fe Michigan (Awaken Apostolic Network). 
 Contexto: ${context || "Ayudar con formularios y encuestas de la iglesia."}
 Solicitud: ${prompt || "Genera sugerencias para mejorar la eficiencia."}
 

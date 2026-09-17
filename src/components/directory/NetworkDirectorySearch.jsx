@@ -6,15 +6,15 @@ import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 const CHURCHES = [
   // Red FCD
   { name: "Nación de Fe — Main Campus", network: "FCD", leader: "Ap. Rafael & Claribel Mojica", address: "Kissimmee, FL", phone: "", lat: 28.2920, lng: -81.4068, country: "USA" },
-  { name: "Nación de Fe Michigan", network: "UCDH", leader: "Ap. Danny & Damaris Soria", address: "Grandville, MI", phone: "", lat: 42.9097, lng: -85.7639, country: "USA" },
+  { name: "Nación de Fe Michigan", network: "Awaken", leader: "Ap. Danny & Damaris Soria", address: "Grandville, MI", phone: "", lat: 42.9097, lng: -85.7639, country: "USA" },
   { name: "Nación de Fe — Orlando", network: "FCD", leader: "Pastor Asociado", address: "Orlando, FL", lat: 28.5383, lng: -81.3792, country: "USA" },
   { name: "Nación de Fe — Tampa", network: "FCD", leader: "Pastor Regional", address: "Tampa, FL", lat: 27.9506, lng: -82.4572, country: "USA" },
   { name: "NDF — Puerto Rico", network: "FCD", leader: "Pastor Regional", address: "San Juan, PR", lat: 18.4655, lng: -66.1057, country: "Puerto Rico" },
   { name: "NDF — República Dominicana", network: "FCD", leader: "Pastor Regional", address: "Santo Domingo, RD", lat: 18.4861, lng: -69.9312, country: "Rep. Dominicana" },
   { name: "NDF — Colombia", network: "FCD", leader: "Pastor Regional", address: "Bogotá, Colombia", lat: 4.7110, lng: -74.0721, country: "Colombia" },
   { name: "NDF — Honduras", network: "FCD", leader: "Pastor Regional", address: "Tegucigalpa, Honduras", lat: 14.0723, lng: -87.1921, country: "Honduras" },
-  { name: "UCDH — Campus West Michigan", network: "UCDH", leader: "Líder Regional", address: "West Michigan", lat: 42.96, lng: -85.67, country: "USA" },
-  { name: "UCDH — Campus Grand Rapids", network: "UCDH", leader: "Líder Regional", address: "Grand Rapids, MI", lat: 42.9634, lng: -85.6681, country: "USA" },
+  { name: "Awaken — Campus West Michigan", network: "Awaken", leader: "Líder Regional", address: "West Michigan", lat: 42.96, lng: -85.67, country: "USA" },
+  { name: "Awaken — Campus Grand Rapids", network: "Awaken", leader: "Líder Regional", address: "Grand Rapids, MI", lat: 42.9634, lng: -85.6681, country: "USA" },
 ];
 
 export default function NetworkDirectorySearch() {
@@ -53,7 +53,7 @@ export default function NetworkDirectorySearch() {
             {[
               { id: "all", label: "Todas", icon: Globe },
               { id: "FCD", label: "Red FCD", icon: Church },
-              { id: "UCDH", label: "Red UCDH", icon: Users },
+              { id: "Awaken", label: "Red Awaken", icon: Users },
             ].map(f => (
               <button
                 key={f.id}

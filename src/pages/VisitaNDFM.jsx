@@ -87,7 +87,7 @@ export default function VisitaNDFM() {
                 </div>
                 <div>
                   <h3 className="font-serif font-bold text-white text-[20px]">2do y 3er Martes del Mes</h3>
-                  <p className="font-sans text-[12px] text-white/50 uppercase tracking-wider">Universidad UCDH</p>
+                  <p className="font-sans text-[12px] text-white/50 uppercase tracking-wider">Universidad Awaken</p>
                 </div>
               </div>
               <p className="font-sans text-[14px] text-white/70 flex items-center gap-2"><Clock size={14} className="text-ndfm-gold"/> 7:00 PM</p>

@@ -73,13 +73,13 @@ export function buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl
   </div>` : ''}
   <div class="footer">
     <img src="${LOGO_URL}" alt="NDFM" class="footer-logo"/>
-    <p class="footer-text">⛪ <strong>Nación de Fe Michigan</strong> — Casa Apostólica de Avivamiento UCDH</p>
+    <p class="footer-text">⛪ <strong>Nación de Fe Michigan</strong> — Casa Apostólica de Avivamiento · Awaken Apostolic Network</p>
     ${department ? `<p class="footer-text" style="margin-top:4px;color:#D1AB5C;font-weight:bold">${department}</p>` : ''}
     ${footerNote ? `<p class="footer-text" style="margin-top:8px;font-style:italic">${footerNote}</p>` : ''}
     <p class="footer-text" style="margin-top:12px">
       <a href="${APP_URL}" class="footer-link">naciondefe.com</a>
     </p>
-    <p class="footer-text" style="margin-top:8px;font-size:9px;color:#555">Este email fue generado automáticamente · © ${new Date().getFullYear()} UCDH – Todos los derechos reservados</p>
+    <p class="footer-text" style="margin-top:8px;font-size:9px;color:#555">Este email fue generado automáticamente · © ${new Date().getFullYear()} Awaken Apostolic Network – Todos los derechos reservados</p>
   </div>
 </div>
 </div>

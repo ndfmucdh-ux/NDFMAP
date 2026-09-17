@@ -7,16 +7,16 @@ import { visibleNavigation } from '@/components/navigation/navigationVisibility'
 const HOME_TILES = [
   // ── Redes Apostólicas ──
   {
-    label: "Red Apostólica UCDH", href: "/red-ucdh",
+    label: "Red Apostólica Awaken", href: "/red-ucdh",
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png",
     imgPos: "center 15%",
     imgBrightness: 0.65,
     items: [
-      { label: "Directorio UCDH", href: "/red-ucdh" },
+      { label: "Directorio Awaken", href: "/red-ucdh" },
       { label: "Ap. Danny Soria", href: "/ap-danny-soria", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/e0c915473_IMG_1359.JPG" },
       { label: "Ap. Damaris Soria", href: "/ap-damaris-soria", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/8c9e47d61_IMG_5126.jpg" },
-      { label: "Sermones UCDH", href: "/sermones-ucdh" },
-      { label: "Multi-Site UCDH", href: "/multi-site-ucdh" },
+      { label: "Sermones Awaken", href: "/sermones-ucdh" },
+      { label: "Multi-Site Awaken", href: "/multi-site-ucdh" },
       { type: "divider" },
       { label: "🔒 Hub de Líderes", href: "/leaders-hub", leaderOnly: true },
       { label: "🔒 Dashboard Líderes", href: "/leaders-dashboard", leaderOnly: true },

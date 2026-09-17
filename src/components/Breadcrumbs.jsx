@@ -62,7 +62,7 @@ const ROUTE_LABELS = {
   "/ap-damaris-soria": "Ap. Damaris Soria",
   "/ap-claribel-mojica": "Ap. Claribel Mojica",
   "/directorio-fcd": "Directorio FCD",
-  "/sermones-ucdh": "Sermones UCDH",
+  "/sermones-ucdh": "Mensajes Awaken",
   "/sermones-fcd": "Sermones FCD",
   "/multi-site-ucdh": "Campus Awaken",
   "/multi-site-fcd": "Multi-Site FCD",

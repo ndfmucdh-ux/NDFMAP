@@ -28,7 +28,7 @@ export default function Nav() {
   const location = useLocation();
   const { user } = useAuth();
   const { currentCampus } = useTenant();
-  const campusLabel = currentCampus?.name ? `UCDH ${currentCampus.name}` : "UCDH";
+  const campusLabel = currentCampus?.name ? `Awaken ${currentCampus.name}` : "Awaken";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeModal, setActiveModal] = useState(null);

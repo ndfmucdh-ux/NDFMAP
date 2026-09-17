@@ -70,7 +70,7 @@ export default function SermonesRed({ network, title, subtitle, heroImage, accen
         <div className="relative z-10 max-w-[680px] mx-auto">
           <div className="hidden lg:block mb-4"><BackButton /></div>
           <span className={`inline-block font-sans text-[10px] font-black tracking-[4px] text-${accentColor} uppercase mb-3`}>
-            {network === "fcd" ? "RED APOSTÓLICA FCD" : "RED APOSTÓLICA UCDH"} · MENSAJES
+            {network === "fcd" ? "RED APOSTÓLICA FCD" : "AWAKEN APOSTOLIC NETWORK"} · MENSAJES
           </span>
           <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(28px, 6vw, 56px)", lineHeight: 1.05 }}>
             {title}
@@ -183,7 +183,7 @@ export default function SermonesRed({ network, title, subtitle, heroImage, accen
                 )}
               </div>
               <p className="font-sans text-[11px] text-white/20 text-center mt-10">
-                {sermons.length} mensajes en la red {network === "fcd" ? "FCD" : "UCDH"}
+                {sermons.length} mensajes en la red {network === "fcd" ? "FCD" : "Awaken"}
               </p>
             </>
           )}

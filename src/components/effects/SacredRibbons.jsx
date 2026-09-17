@@ -4,7 +4,7 @@
  * Sits as an overlay inside the Hero.
  */
 
-const ROW1 = ["Divine Designs", "Holy DNA", "UCDH Collective", "NDFM", "Nación de Fe", "Casa Apostólica"];
+const ROW1 = ["Divine Designs", "Holy DNA", "Awaken Collective", "NDFM", "Nación de Fe", "Casa Apostólica"];
 const ROW2 = ["Avivamiento", "Discipulado", "Adoración", "Servicio", "Identidad en Cristo", "Casas de Vida"];
 
 export default function SacredRibbons() {

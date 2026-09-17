@@ -72,7 +72,7 @@ export default function MultiCampus() {
           pageId="multi-campus"
           icon={Building2}
           defaultTag="RED MULTISITIO"
-          defaultTitle="Campus UCDH"
+          defaultTitle="Campus Awaken"
           defaultSubtitle="Gestión descentralizada por sede. Cada campus administra sus propios equipos, voluntarios y reportes."
           defaultImage="https://images.unsplash.com/photo-1438032005730-c779502df39b?w=1600&q=80"
         />

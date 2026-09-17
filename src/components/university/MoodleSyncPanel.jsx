@@ -65,7 +65,7 @@ export default function MoodleSyncPanel() {
               </div>
               <div>
                 <h3 className="font-sans font-extrabold text-white text-[18px] lg:text-[20px] mb-1">
-                  Sincronización con Moodle UCDH
+                  Sincronización con Moodle Awaken
                 </h3>
                 <p className="font-sans text-white/60 text-[13px] leading-relaxed max-w-[520px]">
                   Importa cursos, categorías, instructores y datos de inscripción desde ucdhuniversity.org.

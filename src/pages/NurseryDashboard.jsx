@@ -54,7 +54,7 @@ export default function NurseryDashboard() {
         <EditableHeader
           pageId="nursery-dashboard"
           icon={Baby}
-          defaultTag="GUARDERÍA UCDH"
+          defaultTag="GUARDERÍA AWAKEN"
           defaultTitle="Guardería en Vivo"
           defaultSubtitle="Check-in seguro, seguimiento de actividad y comunicación con padres en tiempo real."
           defaultImage="https://images.unsplash.com/photo-1587654780401-74e7ecf63929?w=1600&q=80"

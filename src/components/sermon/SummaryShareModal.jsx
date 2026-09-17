@@ -62,7 +62,7 @@ export default function SummaryShareModal({ sermon, summaryHtml, onClose }) {
         </div>
         ${summaryHtml}
         <div class="footer">
-          Nación de Fe Michigan — UCDH Casa Apostólica de Avivamiento<br/>
+          Nación de Fe Michigan — Awaken Apostolic Network<br/>
           ${sermonUrl}
         </div>
         <script>window.onload = function() { window.print(); }</script>

@@ -47,7 +47,7 @@ export default function NurseryAiSummary({ children, logs, user }) {
     const childrenList = checkedIn.map(c => `${c.child_name} (${c.age_months || "?"} meses, alergias: ${c.allergies || "ninguna"})`).join(", ");
 
     const res = await base44.integrations.Core.InvokeLLM({
-      prompt: `Eres un asistente de guardería pastoral para la iglesia UCDH. Genera un resumen diario profesional y cálido en español.
+      prompt: `Eres un asistente de guardería pastoral para la iglesia Nación de Fe Michigan (Awaken Apostolic Network). Genera un resumen diario profesional y cálido en español.
 
 Niños registrados hoy: ${childrenList}
 Actividades del día:

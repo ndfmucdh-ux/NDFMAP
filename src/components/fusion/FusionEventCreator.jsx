@@ -31,7 +31,7 @@ export default function FusionEventCreator({ onCreated, onClose }) {
     setGenerating(true);
     const labels = selected.map(id => MINISTRIES.find(m => m.id === id)?.label).filter(Boolean);
     const res = await base44.integrations.Core.InvokeLLM({
-      prompt: `Genera un evento de fusión de ministerios para la iglesia UCDH que combine: ${labels.join(", ")}. El evento debe ser creativo, relevante y atractivo. Responde en español.`,
+      prompt: `Genera un evento de fusión de ministerios para la iglesia Nación de Fe Michigan (Awaken Apostolic Network) que combine: ${labels.join(", ")}. El evento debe ser creativo, relevante y atractivo. Responde en español.`,
       response_json_schema: {
         type: "object",
         properties: {

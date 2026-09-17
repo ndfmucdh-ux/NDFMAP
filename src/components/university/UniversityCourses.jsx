@@ -64,7 +64,7 @@ export default function UniversityCourses() {
           <span className="font-sans text-[12px] font-bold tracking-[3px] uppercase text-[#764DF0] mb-3 block">Cursos Activos</span>
           <h2 className="font-sans font-extrabold text-white text-[28px] lg:text-[36px] leading-tight mb-3">Nuestro Currículo</h2>
           <p className="font-sans text-white/75 text-[16px] leading-relaxed">
-            {loading ? "Cargando cursos…" : `${courses.length} curso${courses.length !== 1 ? "s" : ""} ${usingFallback ? "destacados" : "activos desde Moodle UCDH"} diseñados para formarte como hijo, líder y ministro del Reino.`}
+            {loading ? "Cargando cursos…" : `${courses.length} curso${courses.length !== 1 ? "s" : ""} ${usingFallback ? "destacados" : "activos desde Moodle Awaken"} diseñados para formarte como hijo, líder y ministro del Reino.`}
           </p>
         </div>
 
