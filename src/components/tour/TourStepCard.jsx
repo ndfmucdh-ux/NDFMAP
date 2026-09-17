@@ -8,7 +8,7 @@ export default function TourStepCard({ step, stepImage, onAction, onNavigate }) 
   return (
     <div className="flex flex-col gap-0 bg-ndfm-dark">
       {/* Hero Image with overlay */}
-      <div className="relative h-[35vh] md:h-[40vh] overflow-hidden">
+      <div className="relative h-[210px] md:h-[38vh] overflow-hidden">
         <motion.img
           src={stepImage}
           alt=""
@@ -19,7 +19,7 @@ export default function TourStepCard({ step, stepImage, onAction, onNavigate }) 
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ndfm-dark via-ndfm-dark/50 to-transparent" />
         
-        <div className="absolute bottom-0 left-0 right-0 p-5 md:p-8">
+        <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8">
           <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }}>
             {/* Icon + subtitle in one row */}
             <div className="flex items-center gap-2.5 mb-2">
@@ -32,18 +32,18 @@ export default function TourStepCard({ step, stepImage, onAction, onNavigate }) 
               />
               <p className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[3px]">{step.subtitle}</p>
             </div>
-            <h1 className="font-serif font-black text-white text-[28px] md:text-[44px] leading-[1.05]">{step.title}</h1>
+            <h1 className="font-serif font-black text-white text-[23px] md:text-[40px] leading-[1.1]">{step.title}</h1>
           </motion.div>
         </div>
       </div>
 
       {/* Content */}
-      <div className="max-w-[800px] mx-auto w-full px-5 py-5 space-y-5">
+      <div className="max-w-[800px] mx-auto w-full px-4 py-4 space-y-4 md:px-5 md:py-5 md:space-y-5">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35 }}
-          className="font-serif text-white/75 text-[15px] md:text-[18px] leading-relaxed"
+          className="font-serif text-white/75 text-[14px] md:text-[18px] leading-relaxed"
         >
           {step.description}
         </motion.p>
@@ -54,7 +54,7 @@ export default function TourStepCard({ step, stepImage, onAction, onNavigate }) 
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.45 }}
-            className="bg-gradient-to-br from-ndfm-gold/[0.06] to-white/[0.01] border border-ndfm-gold/10 rounded-2xl p-5"
+            className="bg-white/[0.04] border border-ndfm-gold/10 rounded-2xl p-4"
           >
             <h3 className="font-sans font-bold text-ndfm-gold text-[10px] uppercase tracking-[2px] mb-3 flex items-center gap-2">
               <Sparkles size={12} /> CONSEJOS CLAVE
@@ -68,10 +68,10 @@ export default function TourStepCard({ step, stepImage, onAction, onNavigate }) 
                   transition={{ delay: 0.5 + i * 0.1 }}
                   className="flex items-start gap-3"
                 >
-                  <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-ndfm-gold/25 to-amber-600/10 border border-ndfm-gold/20 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-lg bg-ndfm-gold/15 border border-ndfm-gold/20 flex items-center justify-center shrink-0 mt-0.5">
                     <span className="font-sans font-black text-ndfm-gold text-[10px]">{i + 1}</span>
                   </div>
-                  <p className="font-sans text-[13px] text-white/60 leading-relaxed">{tip}</p>
+                  <p className="font-sans text-[13px] text-white/70 leading-relaxed">{tip}</p>
                 </motion.div>
               ))}
             </div>
@@ -83,7 +83,7 @@ export default function TourStepCard({ step, stepImage, onAction, onNavigate }) 
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}>
             <button
               onClick={onAction}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark font-sans font-bold text-[14px] px-7 py-3.5 rounded-full shadow-gold hover:shadow-gold-lg active:scale-[0.97] transition-all"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-ndfm-gold px-7 text-ndfm-dark font-sans font-bold text-[14px] shadow-gold active:scale-[0.97] transition-transform sm:w-auto"
             >
               {step.action.label} <ChevronRight size={16} />
             </button>

@@ -49,41 +49,33 @@ function CampusCard({ campus, selected, onClick }) {
   return (
     <button
       onClick={onClick}
-      className={`w-full text-left rounded-2xl p-4 transition-all ${
-        selected
-          ? "bg-ndfm-gold/10 border border-ndfm-gold/30"
-          : "bg-white/[0.03] border border-white/[0.06] hover:border-ndfm-gold/15"
+      className={`w-full text-left rounded-2xl border p-4 transition-colors ${
+        selected ? "border-calm-sage/50 bg-calm-sand" : "border-calm-line bg-calm-paper"
       }`}
     >
       <div className="flex items-start gap-3">
-        <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-          selected ? "bg-ndfm-gold/20" : "bg-white/5"
-        }`}>
-          <Church size={18} className={selected ? "text-ndfm-gold" : "text-white/40"} />
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-calm-sage/15">
+          <Church size={18} className="text-calm-sage" />
         </div>
-        <div className="flex-1 min-w-0">
-          <p className={`font-sans font-bold text-[14px] truncate ${selected ? "text-ndfm-gold" : "text-white/90"}`}>
-            {campus.name}
-          </p>
-          <div className="flex items-center gap-1 mt-1">
-            <MapPin size={10} className="text-white/30 shrink-0" />
-            <span className="font-sans text-[10px] text-white/40 truncate">
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-sans text-[14px] font-bold text-calm-ink">{campus.name}</p>
+          <div className="mt-1 flex items-center gap-1">
+            <MapPin size={11} className="shrink-0 text-calm-muted" />
+            <span className="truncate font-sans text-[11px] text-calm-muted">
               {campus.address || `${campus.city}${campus.state ? `, ${campus.state}` : ""}`}
             </span>
           </div>
           {campus.phone && (
-            <div className="flex items-center gap-1 mt-0.5">
-              <Phone size={10} className="text-white/30 shrink-0" />
-              <span className="font-sans text-[10px] text-white/40">{campus.phone}</span>
+            <div className="mt-0.5 flex items-center gap-1">
+              <Phone size={11} className="shrink-0 text-calm-muted" />
+              <span className="font-sans text-[11px] text-calm-muted">{campus.phone}</span>
             </div>
           )}
           {campus.pastor_name && (
-            <p className="font-sans text-[10px] text-ndfm-gold/60 mt-1">
-              Pastor: {campus.pastor_name}
-            </p>
+            <p className="mt-1 font-sans text-[11px] text-calm-sage">Pastor: {campus.pastor_name}</p>
           )}
         </div>
-        <ChevronRight size={14} className={selected ? "text-ndfm-gold/50" : "text-white/15"} />
+        <ChevronRight size={14} className="text-calm-muted" />
       </div>
     </button>
   );
@@ -124,11 +116,11 @@ export default function CampusMapSection() {
     <section className="py-6 lg:py-10 px-4 lg:px-20 max-w-[1200px] mx-auto">
       {/* Header */}
       <div className="text-center mb-6">
-        <span className="font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase">NUESTRAS SEDES</span>
-        <h2 className="font-serif font-bold text-white text-[22px] lg:text-[28px] mt-1">
+        <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-calm-sage">NUESTRAS SEDES</span>
+        <h2 className="font-heading text-[22px] font-bold text-calm-ink lg:text-[28px] mt-1">
           Encuéntranos en Michigan
         </h2>
-        <p className="font-sans text-white/40 text-[12px] mt-1">
+        <p className="font-sans text-calm-muted text-[12px] mt-1">
           {campuses.length} campus activos · Visítanos este domingo
         </p>
       </div>
@@ -136,8 +128,8 @@ export default function CampusMapSection() {
       {/* Map + Cards Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
         {/* Map */}
-        <div className="relative h-56 md:h-80 lg:h-96 lg:col-span-3 rounded-2xl overflow-hidden border border-white/10 bg-ndfm-surface">
-          {!mapReady && <div className="absolute inset-0 z-10 animate-pulse rounded-2xl bg-ndfm-surface/50 transition-opacity" aria-label="Cargando mapa" />}
+        <div className="relative h-56 md:h-80 lg:h-96 lg:col-span-3 rounded-2xl overflow-hidden border border-calm-line bg-calm-sand">
+          {!mapReady && <div className="absolute inset-0 z-10 animate-pulse rounded-2xl bg-calm-sand transition-opacity" aria-label="Cargando mapa" />}
           <MapContainer
             key={mapKey}
             center={mapCenter}
@@ -148,7 +140,7 @@ export default function CampusMapSection() {
             className="z-0"
           >
             <TileLayer
-              url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+              url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
               attribution='&copy; <a href="https://www.openstreetmap.org/">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>'
             />
             {markers.map(c => (
@@ -178,7 +170,7 @@ export default function CampusMapSection() {
               {selected === c.id && (
                 <button
                   onClick={() => openDirections(c)}
-                  className="w-full mt-1 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-ndfm-gold/10 border border-ndfm-gold/20 text-ndfm-gold font-sans font-bold text-[12px] hover:bg-ndfm-gold/20 transition-all"
+                  className="w-full mt-1 flex min-h-11 items-center justify-center gap-2 rounded-xl border border-calm-sage/40 bg-calm-sage/10 text-calm-sage font-sans font-bold text-[12px] transition-colors"
                 >
                   <Navigation size={13} /> Cómo Llegar
                 </button>
