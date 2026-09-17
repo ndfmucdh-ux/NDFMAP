@@ -52,5 +52,8 @@ html:has(.calm-space) { color-scheme: light !important; }
 .global-remodel .relative:has(> img) button { color: hsl(var(--calm-ink)) !important; }
 .global-remodel :is(h1,h2,h3,h4) { font-family: var(--font-display); }
 .global-remodel .font-black { font-weight: 600; }
+/* Legacy photo heroes keep a dark backdrop so their titles stay legible on the light theme. */
+:is(.global-remodel, .embedded-space, .calm-space) .bg-ndfm-deeper:has(> .absolute img) { background-color: #171411 !important; }
+:is(.global-remodel, .embedded-space, .calm-space) .bg-ndfm-deeper:has(> .absolute img) :is(h1, h2, p, span, a):not([class*='text-ndfm-gold']) { color: #FAF5EB !important; }
 @media (max-width: 1023px) { .calm-space { padding-bottom: calc(70px + env(safe-area-inset-bottom)); } .embedded-space .lg\:px-20 { padding-left: 1rem; padding-right: 1rem; } .brand-lockup > span { max-width: 12rem; } }
 @media (prefers-reduced-motion: reduce) { .calm-space *, .embedded-space * { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; } }

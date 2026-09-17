@@ -8,7 +8,6 @@ import { motion } from "framer-motion";
 import { Compass, Users, Calendar, MapPin, MessageSquare, ArrowRight, CheckCircle2, X, Star } from "lucide-react";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
-import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import { toast } from "sonner";
 
 export default function PrimerosPasosHub() {
@@ -56,19 +55,11 @@ export default function PrimerosPasosHub() {
         />
       </div>
 
-      <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
-        <MinistryDailyQuest
-          ministryId="primeros-pasos"
-          questTitle="Primer Paso"
-          questDescription="Explora un recurso para nuevos creyentes o inscríbete a una clase"
-          xpReward={25}
-        />
-      </div>
-      <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto">
+      <div className="py-8 lg:py-16 px-4 lg:px-20 max-w-[1200px] mx-auto">
         
         {/* Info Classes */}
-        <div className="grid lg:grid-cols-2 gap-12 mb-20 items-center">
-          <div className="order-2 lg:order-1 relative h-[400px] rounded-3xl overflow-hidden border border-[rgba(209,171,92,0.2)] shadow-2xl">
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-12 mb-10 lg:mb-20 items-center">
+          <div className="order-2 lg:order-1 relative h-56 lg:h-[400px] rounded-3xl overflow-hidden border border-[rgba(209,171,92,0.2)] shadow-2xl">
             <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=800&q=80" alt="Clase" className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-ndfm-dark to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 p-8">
@@ -77,7 +68,7 @@ export default function PrimerosPasosHub() {
             </div>
           </div>
           <div className="order-1 lg:order-2 space-y-6">
-            <h2 className="font-serif font-black text-white text-[32px] mb-4">¿De qué trata la clase?</h2>
+            <h2 className="font-serif font-black text-white text-[24px] lg:text-[32px] mb-4">¿De qué trata la clase?</h2>
             <p className="font-sans text-[15px] text-white/70 leading-relaxed mb-8">
               La Clase de Primeros Pasos está diseñada para ayudarte a entender la visión de NDFM, conocer los fundamentos de la fe cristiana y descubrir cómo puedes involucrarte en nuestra comunidad.
             </p>

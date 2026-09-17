@@ -136,7 +136,7 @@ export default function CampusMapSection() {
       {/* Map + Cards Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
         {/* Map */}
-        <div className="relative h-64 md:h-80 lg:h-96 lg:col-span-3 rounded-2xl overflow-hidden border border-white/10 bg-ndfm-surface">
+        <div className="relative h-56 md:h-80 lg:h-96 lg:col-span-3 rounded-2xl overflow-hidden border border-white/10 bg-ndfm-surface">
           {!mapReady && <div className="absolute inset-0 z-10 animate-pulse rounded-2xl bg-ndfm-surface/50 transition-opacity" aria-label="Cargando mapa" />}
           <MapContainer
             key={mapKey}
@@ -167,7 +167,7 @@ export default function CampusMapSection() {
         </div>
 
         {/* Campus List */}
-        <div className="lg:col-span-2 space-y-2 max-h-[360px] overflow-y-auto pr-1" style={{ scrollbarWidth: "none" }}>
+        <div className="lg:col-span-2 space-y-2 lg:max-h-[360px] lg:overflow-y-auto lg:pr-1" style={{ scrollbarWidth: "none" }}>
           {campuses.map(c => (
             <div key={c.id}>
               <CampusCard
@@ -178,7 +178,7 @@ export default function CampusMapSection() {
               {selected === c.id && (
                 <button
                   onClick={() => openDirections(c)}
-                  className="w-full mt-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-ndfm-gold/10 border border-ndfm-gold/20 text-ndfm-gold font-sans font-bold text-[11px] hover:bg-ndfm-gold/20 transition-all"
+                  className="w-full mt-1 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-ndfm-gold/10 border border-ndfm-gold/20 text-ndfm-gold font-sans font-bold text-[12px] hover:bg-ndfm-gold/20 transition-all"
                 >
                   <Navigation size={13} /> Cómo Llegar
                 </button>
