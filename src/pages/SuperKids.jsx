@@ -38,13 +38,13 @@ const CONFIG = {
     buttonLabel: "Registrar Mi Hijo/a",
     successTitle: "¡Registro Exitoso!",
     successMessage: "Hemos enviado un correo con los detalles de bienvenida. ¡Nos vemos el domingo!",
-    emailSubject: "¡Bienvenido a SuperKids!",
-    emailBody: (name) => `Hola ${name},\n\nNos emociona que tu familia se una a SuperKids.\nNuestro equipo te contactará pronto.\n\n¡Bendiciones!`,
+    emailSubject: "¡Bienvenido a Nación Kids!",
+    emailBody: (name) => `Hola ${name},\n\nNos emociona que tu familia se una a Nación Kids.\nNuestro equipo te contactará pronto.\n\n¡Bendiciones!`,
   },
   quest: { id: "kids", title: "¡Misión del Día!", description: "Memoriza Josué 1:9 — Sé fuerte y valiente", xp: 50 },
   badgeType: "kids",
-  quickActionsTitle: "Conecta con SuperKids",
-  progressTitle: "Panel de Padres: SuperKids",
+  quickActionsTitle: "Conecta con Nación Kids",
+  progressTitle: "Panel de Padres: Nación Kids",
   progressCategory: "Infantil",
 };
 

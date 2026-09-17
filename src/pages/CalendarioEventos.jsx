@@ -17,15 +17,6 @@ import { toast } from "sonner";
 import { useNavigate } from 'react-router-dom';
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
-const STATIC_EVENTS = [
-  { id: "s1", title: "Noche de Adoración", category: "Adoración", date: "2026-04-12", time: "7:00 PM", location: "Santuario Principal", description: "Una noche especial de alabanza y adoración para toda la familia.", image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80", featured: true },
-  { id: "s2", title: "Retiro de Jóvenes NDFM", category: "Jóvenes", date: "2026-04-19", time: "Sábado todo el día", location: "Camp Lake Michigan", description: "Un retiro transformador para los jóvenes.", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80", featured: true },
-  { id: "s3", title: "Conferencia de Familia", category: "Familia", date: "2026-04-26", time: "10:00 AM – 5:00 PM", location: "Salón Multiusos", description: "Un día dedicado a fortalecer el hogar con principios bíblicos.", image: "https://images.unsplash.com/photo-1511895426328-dc8714191011?w=700&q=80", featured: true },
-  { id: "s4", title: "Bautismos NDFM", category: "Celebración", date: "2026-05-03", time: "11:00 AM", location: "Santuario Principal", description: "Celebramos con quienes dan el paso de declarar públicamente su fe.", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80" },
-  { id: "s5", title: "Estudio Bíblico Intensivo", category: "Discipulado", date: "2026-05-10", time: "9:00 AM – 1:00 PM", location: "Salón de Clases A", description: "Profundiza en la Palabra con nuestros líderes.", image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=700&q=80" },
-  { id: "s6", title: "Noche de Parejas", category: "Matrimonios", date: "2026-05-17", time: "7:00 PM", location: "Salón Principal", description: "Una velada especial para fortalecer tu matrimonio.", image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=700&q=80" },
-];
-
 const CATEGORIES = ["Todos", "Adoración", "Jóvenes", "Familia", "Celebración", "Discipulado", "Matrimonios", "General", "Breeze", "Iglesia"];
 const CAT_COLORS = { "Adoración": "from-purple-500 to-indigo-600", "Jóvenes": "from-cyan-500 to-blue-600", "Familia": "from-amber-500 to-orange-600", "Celebración": "from-pink-500 to-rose-600", "Discipulado": "from-emerald-500 to-teal-600", "Matrimonios": "from-red-500 to-pink-600", "General": "from-slate-500 to-gray-600", "Breeze": "from-blue-500 to-indigo-500", "Iglesia": "from-teal-500 to-cyan-600" };
 const EMPTY_FORM = { title: "", description: "", date: "", time: "", location: "", category: "General", image_url: "", featured: false };
@@ -87,6 +78,10 @@ export default function CalendarioEventos() {
     return () => { active = false; };
   }, []);
 
+  useEffect(() => base44.entities.Evento.subscribe(({ type, data }) => {
+    setEntityEvents(prev => type === 'delete' ? prev.filter(e => e.id !== data.id) : type === 'update' ? prev.map(e => e.id === data.id ? data : e) : prev.some(e => e.id === data.id) ? prev : [data, ...prev]);
+  }), []);
+
   const filtered = useMemo(() => allEvents.filter(e => {
     const catMatch = activeCategory === 'Todos' || e.category === activeCategory || categoryGroups[activeCategory]?.includes(e.category);
     const q = searchQuery.toLowerCase();
@@ -137,49 +132,48 @@ export default function CalendarioEventos() {
       </div>
 
       {/* Controls Bar */}
-      <div className="bg-ndfm-dark py-6 px-6 lg:px-20 border-b border-white/5 sticky top-[72px] z-30">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
-            <div className="flex gap-2">
-              <button onClick={() => setView("tiles")} className={`flex items-center gap-2 font-sans text-[12px] font-semibold px-5 py-2 rounded-full border transition-all ${view === "tiles" ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "text-white/55 border-white/20 hover:border-white/40"}`}>🗂 Eventos</button>
-              <button onClick={() => setView("calendar")} className={`flex items-center gap-2 font-sans text-[12px] font-semibold px-5 py-2 rounded-full border transition-all ${view === "calendar" ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "text-white/55 border-white/20 hover:border-white/40"}`}><Calendar size={13} /> Calendario</button>
+      <div className="bg-ndfm-dark py-4 px-4 lg:px-20 border-b border-white/5 sticky top-0 lg:top-[72px] z-30">
+        <div className="max-w-[1200px] mx-auto space-y-3">
+          <div className="flex items-center gap-3">
+            <div role="tablist" className="flex flex-1 sm:flex-none gap-1 p-1 rounded-2xl bg-white/5">
+              {[{ id: "tiles", label: "Eventos" }, { id: "calendar", label: "Calendario" }].map(v => (
+                <button key={v.id} role="tab" aria-selected={view === v.id} onClick={() => setView(v.id)} className={`flex-1 sm:flex-none min-h-11 px-5 rounded-xl font-sans text-[13px] font-semibold transition-colors ${view === v.id ? "bg-ndfm-gold text-ndfm-dark" : "text-white/60"}`}>{v.label}</button>
+              ))}
             </div>
-            <div className="flex items-center gap-3">
-              <select aria-label="Periodo de eventos" value={timeRange} onChange={e => setTimeRange(e.target.value)} className="min-h-11 rounded-xl px-3 border border-calm-line bg-calm-paper text-calm-ink text-sm"><option value="proximos">Próximos</option><option value="todos">Todos, incluidos anteriores</option></select>
-              <div className="relative">
-                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30" />
-                <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Buscar evento..." className="pl-9 pr-4 py-2 bg-white/5 border border-white/10 rounded-full text-white font-sans text-[12px] w-[180px] focus:outline-none focus:border-ndfm-gold" />
+            {isAdmin && (
+              <div className="flex gap-2 ml-auto">
+                <button onClick={() => setShowAiCreator(true)} aria-label="Crear evento con IA" className="min-h-11 min-w-11 rounded-full border border-white/15 text-white/70 flex items-center justify-center"><Sparkles size={16} /></button>
+                <button onClick={() => setShowForm(true)} aria-label="Agregar evento" className="min-h-11 min-w-11 rounded-full bg-ndfm-gold text-ndfm-dark flex items-center justify-center"><Plus size={18} /></button>
               </div>
-              {isAdmin && (
-                <div className="flex gap-2">
-                  <button onClick={() => setShowAiCreator(true)} className="flex items-center gap-2 bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-sans font-bold text-[12px] px-5 py-2 rounded-full shadow-lg hover:brightness-110 transition-all"><Sparkles size={14} /> IA</button>
-                  <button onClick={() => setShowForm(true)} className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all"><Plus size={14} /> Agregar</button>
-                </div>
-              )}
-            </div>
+            )}
           </div>
-          {view === "tiles" && (
-            <label className="flex flex-wrap items-center gap-3 text-sm text-calm-muted">Categoría
-              <select value={activeCategory} onChange={e => setActiveCategory(e.target.value)} className="min-h-11 rounded-xl border border-calm-line bg-calm-paper px-4 text-calm-ink">
+          <div className="flex flex-wrap gap-2">
+            <div className="relative basis-full sm:basis-auto sm:flex-1 min-w-0">
+              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
+              <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Buscar evento…" aria-label="Buscar evento" className="w-full min-h-11 pl-10 pr-4 bg-white/5 border border-white/10 rounded-full text-white font-sans text-[14px] focus:outline-none focus:border-ndfm-gold" />
+            </div>
+            <select aria-label="Periodo de eventos" value={timeRange} onChange={e => setTimeRange(e.target.value)} className="min-h-11 flex-1 sm:flex-none rounded-full px-3 border border-white/10 bg-white/5 text-white font-sans text-[13px]"><option value="proximos">Próximos</option><option value="todos">Todos</option></select>
+            {view === "tiles" && (
+              <select aria-label="Categoría" value={activeCategory} onChange={e => setActiveCategory(e.target.value)} className="min-h-11 flex-1 sm:flex-none min-w-0 rounded-full border border-white/10 bg-white/5 px-3 text-white font-sans text-[13px]">
                 {CATEGORIES.map(cat => <option key={cat} value={cat}>{cat}</option>)}
                 <optgroup label="Escuelas y encuentros">
                   <option value="escuelas_ministerios">Escuelas de ministerios</option><option value="eventos_especiales">Eventos especiales</option><option value="escuela_matrimonios">Escuela para matrimonios</option><option value="escuela_dimensiones">Escuela Dimensiones</option><option value="fellowship">Encuentros de hombres y mujeres</option><option value="meet_ministries">Conoce los ministerios</option>
                 </optgroup>
               </select>
-            </label>
-          )}
+            )}
+          </div>
         </div>
       </div>
 
       {/* Tiles View */}
       {view === "tiles" && (
-        <div className="py-16 px-6 lg:px-20">
+        <div className="py-8 lg:py-16 px-4 lg:px-20">
           <div className="max-w-[1200px] mx-auto">
-            {loadError && <p role="alert" className="text-destructive text-sm pb-4">{loadError}</p>}
-            {loading ? <p role="status" className="text-calm-muted py-10">Cargando encuentros…</p> : upcoming.length === 0 ? (
-              <div className="text-center py-20"><Calendar size={48} className="text-white/20 mx-auto mb-4" /><p className="font-serif text-white/40 text-[18px]">No hay eventos en esta categoría.</p></div>
+            {loadError && <p role="alert" className="text-red-300 text-sm pb-4">{loadError}</p>}
+            {loading ? <p role="status" className="text-white/60 py-10 text-center font-sans text-sm">Cargando encuentros…</p> : upcoming.length === 0 ? (
+              <div className="text-center py-20"><Calendar size={40} className="text-white/25 mx-auto mb-4" /><p className="font-serif text-white/60 text-[17px]">Aún no hay eventos programados.</p></div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-8">
                 {upcoming.map((ev, i) => (
                   <EventTileCard key={ev.id} ev={ev} i={i} isAdmin={isAdmin} registering={registering} registeredEvents={registeredEvents} catColors={CAT_COLORS}
                     onSelect={setSelectedEvent} onRegister={handleRegister} onEdit={openEdit} onDelete={handleDelete} onQr={setQrData} />

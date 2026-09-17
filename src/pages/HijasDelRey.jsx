@@ -3,10 +3,10 @@ import { Crown, Heart, Sparkles, Users, Flower2, BookOpen } from "lucide-react";
 
 const CONFIG = {
   id: "hijas-del-rey",
-  mobileTitle: "K-Womens",
+  mobileTitle: "K-Women",
   pageId: "hijas-del-rey",
   tag: "MINISTERIO DE MUJERES",
-  title: "K-Womens",
+  title: "K-Women",
   subtitle: "Mujeres que conocen su identidad, caminan en su llamado divino y transforman su entorno.",
   heroImage: "https://images.unsplash.com/photo-1522881113653-999335ffcd66?w=1600&q=80",
   icon: Crown,
@@ -33,16 +33,16 @@ const CONFIG = {
     ],
     title: "¿Quieres unirte?",
     subtitle: "Nuestros encuentros y retiros de mujeres son transformadores. Déjanos tus datos.",
-    buttonLabel: "Unirme a K-Womens",
+    buttonLabel: "Unirme a K-Women",
     successTitle: "¡Bienvenida!",
     successMessage: "Revisa tu correo. Nos pondremos en contacto contigo para nuestro próximo evento.",
-    emailSubject: "¡Bienvenida a K-Womens!",
+    emailSubject: "¡Bienvenida a K-Women!",
     emailBody: (name) => `Hola ${name},\n\nEres amada, eres valiosa y tienes un propósito divino.\nNos pondremos en contacto contigo pronto.\n\n¡Bendiciones!`,
   },
   quest: { id: "women", title: "Corona de Gracia", description: "Lee Proverbios 31:25 y comparte tu reflexión con una hermana", xp: 30 },
   badgeType: "women",
   quickActionsTitle: "Conecta con tus Hermanas",
-  progressTitle: "Mi Progreso: K-Womens",
+  progressTitle: "Mi Progreso: K-Women",
   progressCategory: "Mujeres",
 };
 

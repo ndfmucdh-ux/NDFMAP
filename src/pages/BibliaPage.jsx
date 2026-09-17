@@ -3,6 +3,7 @@ import Nav from "../components/Nav";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import BibleNavBar from "../components/bible/BibleNavBar";
+import VerseActionSheet from "../components/bible/VerseActionSheet";
 import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X, Share2, Sun, Moon, ArrowLeftRight, Link2, Languages, Image } from "lucide-react";
 import ReadingControls from "../components/bible/ReadingControls";
 import VerseOfTheDay from "../components/bible/VerseOfTheDay";
@@ -393,8 +394,8 @@ export default function BibliaPage() {
             defaultImage="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80"
           />
         </div>
-        <div className="relative z-10 max-w-[680px] mx-auto mt-3 lg:mt-6 flex justify-center gap-3">
-          <button onClick={() => setThemeMode(isDark ? "light" : "dark")} className="flex items-center gap-2 bg-gradient-to-r from-white/10 to-white/5 backdrop-blur-md border border-ndfm-gold/30 px-4 py-2 lg:px-5 lg:py-2.5 rounded-full text-white font-sans text-[12px] font-bold hover:from-ndfm-gold/20 hover:to-amber-500/10 hover:border-ndfm-gold/50 transition-all">
+        <div className="relative z-10 max-w-[680px] mx-auto mt-3 lg:mt-6 flex flex-wrap justify-center gap-3">
+          <button onClick={() => setThemeMode(isDark ? "light" : "dark")} className="flex min-h-11 items-center gap-2 bg-gradient-to-r from-white/10 to-white/5 backdrop-blur-md border border-ndfm-gold/30 px-4 lg:px-5 rounded-full text-white font-sans text-[12px] font-bold hover:from-ndfm-gold/20 hover:to-amber-500/10 hover:border-ndfm-gold/50 transition-all">
             {isDark ? <Sun size={14} className="text-ndfm-gold" /> : <Moon size={14} className="text-ndfm-gold" />}
             {isDark ? t('bible.light') : t('bible.dark')}
           </button>
@@ -732,7 +733,7 @@ export default function BibliaPage() {
                       layout
                       key={v.verse}
                       ref={el => verseRefs.current[v.verse] = el}
-                      className={`relative rounded-lg py-1.5 px-3 md:px-5 transition-all duration-300 border ${currentStyle} select-none`}
+                      className={`relative rounded-lg py-1.5 pl-3 pr-11 md:px-5 md:pr-12 transition-all duration-300 border ${currentStyle} select-none`}
                     >
                         <div className="flex gap-3 md:gap-4 items-start">
                           <span className={`font-sans font-bold text-[12px] pt-[3px] md:pt-1 w-5 md:w-6 text-right shrink-0 ${isHigh ? '' : 'text-[#A09B92]'}`}>
@@ -755,50 +756,26 @@ export default function BibliaPage() {
                           onClick={(e) => { e.stopPropagation(); setActiveVerseMenu(isMenuOpen ? null : v.verse); setShowCopyMenu(null); }}
                           aria-label={t('bible.actions.menu', { verse: v.verse })}
                           aria-expanded={isMenuOpen}
-                          className={`absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center transition-all z-10 ${isMenuOpen ? 'text-ndfm-gold rotate-45' : isDark ? 'text-white/30 active:text-white/60' : 'text-black/30 active:text-black/50'}`}
+                          className={`absolute right-0 top-1 w-11 h-11 rounded-full flex items-center justify-center transition-all z-10 ${isMenuOpen ? 'text-ndfm-gold rotate-45' : isDark ? 'text-white/40 active:text-white/70' : 'text-black/35 active:text-black/60'}`}
                         >
-                          <Plus size={12} strokeWidth={2} />
+                          <Plus size={16} strokeWidth={2} />
                         </button>
 
                         {/* Verse actions toolbar — only visible on explicit tap */}
                         {isMenuOpen && (
-                          <div className={`mt-2 transition-all ${isDark ? 'bg-[#211F1A]/95 border-[#D1AB5C]/25' : 'bg-white/95 border-[#E0D6C2]'} shadow-xl rounded-xl px-1 py-1 border backdrop-blur-xl`}>
-                           <div className="grid grid-cols-5 gap-px">
-                              <button onClick={() => saveHighlight(id, "yellow")} className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold" title={t('bible.actions.highlight')} aria-label={t('bible.actions.highlight')}>
-                                <Highlighter size={15} />
-                              </button>
-                              <button onClick={() => toggleSaveVerse(v)} className={`min-h-11 min-w-11 flex items-center justify-center rounded-lg ${isSaved ? 'text-ndfm-gold' : 'text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold'}`} title={t('bible.actions.save')} aria-label={t('bible.actions.save')} aria-pressed={isSaved}>
-                                <Bookmark size={15} className={isSaved ? "fill-current" : ""} />
-                              </button>
-                              <button onClick={() => { setNoteForm(noteForm?.verse === v.verse ? null : {verse: v.verse, text: ''}); setActiveVerseMenu(null); }} className={`min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold ${noteForm?.verse === v.verse ? 'bg-ndfm-gold/20 text-ndfm-gold' : ''}`} title={t('bible.actions.note')} aria-label={t('bible.actions.note')}>
-                                <MessageSquare size={15} />
-                              </button>
-                              <button onClick={() => { setCompareVerse({ verseNum: v.verse }); setActiveVerseMenu(null); }} className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold" title={t('bible.actions.compare')} aria-label={t('bible.actions.compare')}>
-                                <ArrowLeftRight size={15} />
-                              </button>
-                              <button onClick={() => { setExplainVerse({ verseNum: v.verse, text: v.text }); setActiveVerseMenu(null); }} className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[#A09B92] hover:bg-purple-500/10 hover:text-purple-400" title={t('bible.actions.explain')} aria-label={t('bible.actions.explain')}>
-                                <Info size={15} />
-                              </button>
-                              <button onClick={() => { setCrossRefVerse({ verseNum: v.verse, text: v.text }); setActiveVerseMenu(null); }} className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[#A09B92] hover:bg-cyan-500/10 hover:text-cyan-400" title={t('bible.actions.references')} aria-label={t('bible.actions.references')}>
-                                <Link2 size={15} />
-                              </button>
-                              <button onClick={() => { setWordStudyVerse({ verseNum: v.verse, text: v.text }); setActiveVerseMenu(null); }} className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[#A09B92] hover:bg-violet-500/10 hover:text-violet-400" title={t('bible.actions.study')} aria-label={t('bible.actions.study')}>
-                                <Languages size={15} />
-                              </button>
-                              <button onClick={() => { setImageVerse({ verseNum: v.verse, text: v.text }); setActiveVerseMenu(null); }} className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[#A09B92] hover:bg-fuchsia-500/10 hover:text-fuchsia-400" title={t('bible.actions.image')} aria-label={t('bible.actions.image')}>
-                                <Image size={15} />
-                              </button>
-                              <button onClick={() => setShowCopyMenu(showCopyMenu === v.verse ? null : v.verse)} className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[#A09B92] hover:bg-ndfm-gold/10 hover:text-ndfm-gold" title={t('bible.actions.share')} aria-label={t('bible.actions.share')}>
-                                <Share2 size={15} />
-                              </button>
-                              <div className="flex items-center justify-center gap-1 p-1">
-                                {[{c:"yellow",bg:"bg-yellow-400",b:"border-yellow-500"},{c:"pink",bg:"bg-pink-400",b:"border-pink-500"},{c:"green",bg:"bg-green-400",b:"border-green-500"},{c:"blue",bg:"bg-blue-400",b:"border-blue-500"},{c:"purple",bg:"bg-purple-400",b:"border-purple-500"},{c:"orange",bg:"bg-orange-400",b:"border-orange-500"},{c:"red",bg:"bg-red-400",b:"border-red-500"},{c:"teal",bg:"bg-teal-400",b:"border-teal-500"}].map(({c,bg,b}) => (
-                                  <button key={c} onClick={() => saveHighlight(id, c)} aria-label={t('bible.actions.color', { color: c })} aria-pressed={hlColor === c} className="min-h-11 min-w-6 flex items-center justify-center"><span aria-hidden="true" className={`block w-3 h-3 rounded-full ${bg} border ${b} ${hlColor === c ? 'ring-1 ring-offset-1 ring-ndfm-gold ring-offset-ndfm-dark' : ''}`} /></button>
-                                ))}
-                              </div>
-                            </div>
+                          <div className="w-full overflow-hidden">
+                            <VerseActionSheet t={t} isDark={isDark} isSaved={isSaved} hlColor={hlColor} noteOpen={noteForm?.verse === v.verse}
+                              onHighlight={(c) => saveHighlight(id, c)}
+                              onSave={() => toggleSaveVerse(v)}
+                              onNote={() => { setNoteForm(noteForm?.verse === v.verse ? null : {verse: v.verse, text: ''}); setActiveVerseMenu(null); }}
+                              onCompare={() => { setCompareVerse({ verseNum: v.verse }); setActiveVerseMenu(null); }}
+                              onExplain={() => { setExplainVerse({ verseNum: v.verse, text: v.text }); setActiveVerseMenu(null); }}
+                              onRefs={() => { setCrossRefVerse({ verseNum: v.verse, text: v.text }); setActiveVerseMenu(null); }}
+                              onStudy={() => { setWordStudyVerse({ verseNum: v.verse, text: v.text }); setActiveVerseMenu(null); }}
+                              onImage={() => { setImageVerse({ verseNum: v.verse, text: v.text }); setActiveVerseMenu(null); }}
+                              onShare={() => setShowCopyMenu(showCopyMenu === v.verse ? null : v.verse)} />
                             {showCopyMenu === v.verse && (
-                              <div className={`mt-1.5 pt-1.5 border-t ${isDark ? 'border-white/10' : 'border-gray-100'} min-w-[200px]`}>
+                              <div className={`mt-2 rounded-2xl border p-2 ${isDark ? 'bg-[#211F1A] border-white/10' : 'bg-white border-[#E0D6C2]'}`}>
                                 <button onClick={() => handleShareModal(v, v.verse)} className={`w-full text-left px-3 py-2 text-[13px] font-sans rounded-lg ${isDark ? 'text-white/80 hover:bg-white/10' : 'text-gray-700 hover:bg-gray-50'}`}>
                                   {t('bible.shareVerse', { verse: v.verse })}
                                 </button>
