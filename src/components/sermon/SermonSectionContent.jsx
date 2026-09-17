@@ -6,15 +6,17 @@ import { motion, AnimatePresence } from "framer-motion";
  * Rotating color palette from the NDFM brand.
  * Each paragraph/item gets a distinct color for visual distinction.
  */
+/* Text colour is inherited from the surrounding surface so the summary stays
+   legible on both the dark reader and the light listing themes. */
 const PARAGRAPH_COLORS = [
-  { bg: "bg-amber-500/8", border: "border-l-amber-500/40", text: "text-amber-200/90" },
-  { bg: "bg-violet-500/8", border: "border-l-violet-500/40", text: "text-violet-200/90" },
-  { bg: "bg-emerald-500/8", border: "border-l-emerald-500/40", text: "text-emerald-200/90" },
-  { bg: "bg-rose-500/8", border: "border-l-rose-500/40", text: "text-rose-200/90" },
-  { bg: "bg-sky-500/8", border: "border-l-sky-500/40", text: "text-sky-200/90" },
-  { bg: "bg-fuchsia-500/8", border: "border-l-fuchsia-500/40", text: "text-fuchsia-200/90" },
-  { bg: "bg-teal-500/8", border: "border-l-teal-500/40", text: "text-teal-200/90" },
-  { bg: "bg-orange-500/8", border: "border-l-orange-500/40", text: "text-orange-200/90" },
+  { bg: "bg-amber-500/8", border: "border-l-amber-500/40" },
+  { bg: "bg-violet-500/8", border: "border-l-violet-500/40" },
+  { bg: "bg-emerald-500/8", border: "border-l-emerald-500/40" },
+  { bg: "bg-rose-500/8", border: "border-l-rose-500/40" },
+  { bg: "bg-sky-500/8", border: "border-l-sky-500/40" },
+  { bg: "bg-fuchsia-500/8", border: "border-l-fuchsia-500/40" },
+  { bg: "bg-teal-500/8", border: "border-l-teal-500/40" },
+  { bg: "bg-orange-500/8", border: "border-l-orange-500/40" },
 ];
 
 const LIST_ITEM_COLORS = [
@@ -136,7 +138,7 @@ export default function SermonSectionContent({ htmlContent, sectionId, sermonId 
             <div key={i} className="flex items-start gap-2">
               <ReadMark storageKey={storageKey} index={i} />
               <blockquote className={`flex-1 ${pColor.bg} border-l-4 ${pColor.border} rounded-r-xl px-4 py-3`}>
-                <div className="font-serif text-[14px] leading-[1.85] text-white/80 italic" dangerouslySetInnerHTML={{ __html: block.html }} />
+                <div className="font-serif text-[14px] leading-[1.85] italic opacity-90" dangerouslySetInnerHTML={{ __html: block.html }} />
               </blockquote>
             </div>
           );
@@ -152,7 +154,7 @@ export default function SermonSectionContent({ htmlContent, sectionId, sermonId 
                     <ReadMark storageKey={storageKey} index={`${i}_${j}`} />
                     <div className={`flex-1 flex items-start gap-2.5 ${lc.bg} border ${lc.border} rounded-xl px-3.5 py-2.5`}>
                       <span className={`shrink-0 w-2 h-2 rounded-full ${lc.dot} mt-1.5`} />
-                      <span className="font-sans text-[13px] text-white/75 leading-relaxed" dangerouslySetInnerHTML={{ __html: item }} />
+                      <span className="font-sans text-[13px] leading-relaxed opacity-90" dangerouslySetInnerHTML={{ __html: item }} />
                     </div>
                   </div>
                 );
@@ -168,7 +170,7 @@ export default function SermonSectionContent({ htmlContent, sectionId, sermonId 
                 html={block.html}
                 storageKey={storageKey}
                 index={i}
-                colorClass="text-white/80"
+                colorClass="opacity-90"
               />
             </div>
           );

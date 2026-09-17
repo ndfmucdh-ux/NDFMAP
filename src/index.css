@@ -572,12 +572,23 @@ html.light { color-scheme: dark !important; }
 
   /* ═══ Compact Page Heroes on mobile — reduce vertical whitespace ═══ */
   .py-28.pt-36 {
-    padding-top: 5rem !important;
-    padding-bottom: 3rem !important;
+    padding-top: 3.25rem !important;
+    padding-bottom: 1.5rem !important;
   }
   .py-20.pt-28 {
-    padding-top: 4.5rem !important;
-    padding-bottom: 2.5rem !important;
+    padding-top: 3rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+  .legacy-page-hero {
+    padding-top: 3rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+  .legacy-page-hero h1 {
+    font-size: clamp(24px, 6.5vw, 34px) !important;
+    line-height: 1.1 !important;
+  }
+  .legacy-page-hero p {
+    font-size: 13px !important;
   }
   .lg\:py-28 { /* no-op on mobile */ }
 

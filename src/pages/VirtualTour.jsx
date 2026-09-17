@@ -23,10 +23,10 @@ const TOUR_STEPS = [
   },
   {
     id: "profile", icon: User, title: "Tu Perfil", subtitle: "Tu identidad en la comunidad",
-    description: "Personaliza tu avatar, registra a tu familia, consulta tus Puntos de Fe, tus badges y descargas.",
+    description: "Personaliza tu avatar, registra a tu familia y consulta tus descargas.",
     image: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=1200&q=80",
     gradient: "from-violet-500 to-purple-600", color: "violet", action: { label: "Ir a Mi Perfil", href: "/perfil" },
-    tips: ["Sube una foto de perfil para que te reconozcan", "Registra a tus hijos para el check-in de SuperKids", "Revisa tus badges y certificados ganados"],
+    tips: ["Sube una foto de perfil para que te reconozcan", "Registra a tus hijos para el check-in de Nación Kids"],
   },
   {
     id: "biblia", icon: BookOpen, title: "Biblia Interactiva", subtitle: "La Palabra al alcance de tu mano",
@@ -68,21 +68,14 @@ const TOUR_STEPS = [
     description: "Consulta todos los eventos, regístrate con un toque y recibe recordatorios.",
     image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=80",
     gradient: "from-cyan-500 to-blue-500", color: "cyan", action: { label: "Ver Calendario", href: "/calendario" },
-    tips: ["Registra tu asistencia con el QR en cada evento", "Gana puntos y racha por asistir"],
+    tips: ["Registra tu asistencia con el QR en cada evento"],
   },
   {
     id: "rutas", icon: Map, title: "Rutas de Aprendizaje", subtitle: "Tu camino de discipulado",
     description: "Sigue rutas estructuradas de crecimiento espiritual con certificados al completar.",
     image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&q=80",
     gradient: "from-indigo-500 to-violet-600", color: "indigo", action: { label: "Explorar Rutas", href: "/rutas" },
-    tips: ["Completa los pasos en orden para desbloquear el siguiente", "Cada paso te da Puntos de Fe"],
-  },
-  {
-    id: "puntos", icon: Award, title: "Puntos de Fe", subtitle: "Gamificación espiritual",
-    description: "Gana puntos leyendo la Biblia, asistiendo a eventos, completando rutas y participando.",
-    image: "https://images.unsplash.com/photo-1533227268428-f9ed0900fb3b?w=1200&q=80",
-    gradient: "from-amber-500 to-yellow-500", color: "amber", action: null,
-    tips: ["Biblia: +5 pts por capítulo", "Eventos: +10 pts por check-in", "Rutas: +10-50 pts por paso"],
+    tips: ["Completa los pasos en orden para desbloquear el siguiente"],
   },
   {
     id: "envivo", icon: Play, title: "Transmisión En Vivo", subtitle: "Domingos 11:00 AM",
@@ -302,38 +295,6 @@ export default function VirtualTour() {
 
               {/* Welcome step — no grid tiles, just proceed */}
 
-              {/* Points info grid on puntos step */}
-              {step.id === "puntos" && (
-                <div className="max-w-[800px] mx-auto px-5 pb-6">
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                    {[
-                      { label: "Lectura Bíblica", pts: "+5 pts/capítulo", icon: BookOpen, color: "sky" },
-                      { label: "Asistencia", pts: "+10 pts/check-in", icon: Calendar, color: "cyan" },
-                      { label: "Devocional", pts: "+5 pts/día", icon: Flame, color: "orange" },
-                      { label: "Rutas", pts: "+10-50 pts/paso", icon: Map, color: "indigo" },
-                      { label: "Oración", pts: "+3 pts/petición", icon: Heart, color: "rose" },
-                      { label: "Retos", pts: "+20 pts/reto", icon: Award, color: "amber" },
-                    ].map((item, i) => {
-                      const IIcon = item.icon;
-                      return (
-                        <motion.div
-                          key={item.label}
-                          initial={{ opacity: 0, scale: 0.9 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: 0.5 + i * 0.07 }}
-                          className="bg-white/[0.03] border border-white/8 rounded-xl p-3.5 flex items-center gap-3"
-                        >
-                          <AnimatedIcon icon={IIcon} size={16} containerSize="w-9 h-9" gradient={item.color} animate={true} rounded="rounded-lg" />
-                          <div>
-                            <p className="font-sans text-[11px] font-bold text-white/80">{item.label}</p>
-                            <p className="font-sans text-[10px] text-ndfm-gold font-bold">{item.pts}</p>
-                          </div>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
             </motion.div>
           </AnimatePresence>
         </div>

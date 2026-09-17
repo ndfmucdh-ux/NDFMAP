@@ -73,7 +73,7 @@ export default function MultiSiteUCDH() {
       </div>
 
       <div className="max-w-[1200px] mx-auto px-4 lg:px-20 py-8 space-y-8">
-        <MinistryDailyQuest ministryId="ucdh-multisite" questTitle="Conecta tu Campus Awaken" questDescription="Explora los datos de tu sede en Awaken apostolic Network" xpReward={20} />
+        <MinistryDailyQuest ministryId="ucdh-multisite" questTitle="Conecta tu Campus Awaken" questDescription="Explora los datos de tu sede en Awaken Apostolic Network" xpReward={20} />
 
         {isMasterAdmin && (
           <div className="bg-gradient-to-r from-sky-500/10 to-cyan-500/10 border border-sky-500/30 rounded-2xl p-5 flex items-center gap-4">
@@ -82,7 +82,7 @@ export default function MultiSiteUCDH() {
             </div>
             <div className="flex-1">
               <h3 className="font-sans font-bold text-sky-400 text-[14px]">Administración de Awaken</h3>
-              <p className="font-sans text-[12px] text-white/50">Acceso a todos los campus de Awaken apostolic Network.</p>
+              <p className="font-sans text-[12px] text-white/50">Acceso a todos los campus de Awaken Apostolic Network.</p>
             </div>
             <button onClick={() => setShowCreate(!showCreate)} className="flex items-center gap-2 bg-sky-500 text-white font-sans font-bold text-[12px] px-5 py-2.5 rounded-full hover:bg-sky-400 transition-all shrink-0">
               <Plus size={14} /> Nuevo Campus
@@ -140,7 +140,7 @@ export default function MultiSiteUCDH() {
         <div className="bg-black/20 border border-white/5 rounded-xl p-4 flex items-start gap-3">
           <Lock size={16} className="text-white/20 mt-0.5 shrink-0" />
           <p className="font-sans text-[11px] text-white/30 leading-relaxed">
-            Awaken apostolic Network. Los datos de cada campus están aislados por seguridad.
+            Awaken Apostolic Network. Los datos de cada campus están aislados por seguridad.
           </p>
         </div>
       </div>

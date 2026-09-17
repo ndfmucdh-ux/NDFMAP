@@ -6,7 +6,7 @@ export default function StoreHero({ onExplore }) {
   const [audioOn, setAudioOn] = useState(false);
 
   return (
-    <section className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#0A0806] via-[#1A150F] to-[#0D0B09]">
+    <section className="relative min-h-[62dvh] lg:min-h-[100dvh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#0A0806] via-[#1A150F] to-[#0D0B09]">
       {/* Multi-layer background */}
       <div className="absolute inset-0">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[radial-gradient(circle,rgba(209,171,92,0.08),transparent_60%)]" />
@@ -39,7 +39,7 @@ export default function StoreHero({ onExplore }) {
           className="font-serif font-black text-white leading-[0.95] mb-6"
           style={{ fontSize: "clamp(42px, 9vw, 86px)" }}
         >
-          The UCDH<br />
+          The Awaken<br />
           <span className="bg-gradient-to-r from-ndfm-gold via-amber-300 to-ndfm-gold bg-clip-text text-transparent">Collective</span>
         </motion.h1>
 
