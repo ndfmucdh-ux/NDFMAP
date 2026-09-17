@@ -1,6 +1,6 @@
 export const BRAND_NAMES = {
   church: 'Nación de Fe Michigan Campus',
-  network: 'Awaken apostolic Network',
+  network: 'Awaken Apostolic Network',
 };
 
 export const BRAND_SHORT = {

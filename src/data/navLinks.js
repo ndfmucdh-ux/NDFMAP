@@ -45,7 +45,7 @@ const navLinks = [
       { label: "Casas de Vida", href: "/casas-de-vida" },
       { type: "section", label: "Dar" },
       { label: "Sembrar", href: "/donaciones" },
-      { label: "Tienda UCDH", href: "/sanctuary" },
+      { label: "The Awaken Collective", href: "/sanctuary" },
     ],
   },
   {
