@@ -84,14 +84,8 @@ export default function EditableHeader({
 
       <div className="relative z-10 max-w-[800px] mx-auto mt-2 lg:mt-8" onDoubleClick={() => { if (isAdmin) { setForm(data); setEditing(true); } }}>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-          {data.tag && (
-            <span className="inline-flex items-center justify-center gap-2 bg-ndfm-gold/20 border border-ndfm-gold/30 text-ndfm-gold font-sans text-[10px] font-bold tracking-[3px] uppercase px-5 py-1.5 lg:py-2 rounded-full mb-3 lg:mb-5 shadow-lg backdrop-blur">
-              {Icon && <Icon size={14} />} {data.tag}
-            </span>
-          )}
-          <h1 className="font-serif font-black text-white mb-2 lg:mb-4" style={{ fontSize: "clamp(28px,7vw,72px)", lineHeight: 1 }}>{data.title}</h1>
-          <div className="w-10 lg:w-12 h-1 bg-ndfm-gold mx-auto mb-3 lg:mb-6 rounded-full" />
-          <p className="font-serif text-white/70 text-[15px] md:text-[20px] leading-relaxed max-w-[700px] mx-auto">{data.subtitle}</p>
+          <h1 className="metal-title font-serif font-black mb-2 lg:mb-4" style={{ fontSize: "clamp(30px,7vw,72px)", lineHeight: 1.05 }}>{data.title}</h1>
+          <p className="legacy-hero-copy font-serif text-[14px] md:text-[19px] leading-relaxed max-w-[640px] mx-auto">{data.subtitle}</p>
         </motion.div>
       </div>
 

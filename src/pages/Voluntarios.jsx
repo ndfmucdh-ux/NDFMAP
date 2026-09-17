@@ -31,7 +31,7 @@ export default function Voluntarios() {
           <Award size={48} className="text-ndfm-gold mx-auto mb-6" />
           <h2 className="font-serif font-bold text-white text-[32px] mb-4">Un Liderazgo de Excelencia</h2>
           <p className="font-sans text-white/60 text-[15px] leading-relaxed">
-            Nuestro equipo de voluntarios es la columna vertebral de NDFM. Al servir, no solo ayudas a otros a conectarse con el Padre, sino que desarrollas tus propios dones, sumas puntos de fe en tu perfil y desbloqueas medallas de reconocimiento.
+            Nuestro equipo de voluntarios es la columna vertebral de NDFM. Al servir, no solo ayudas a otros a conectarse con el Padre, sino que desarrollas tus propios dones en comunidad.
           </p>
         </div>
 
@@ -67,7 +67,6 @@ export default function Voluntarios() {
               <p className="font-sans text-[11px] text-white/40 uppercase tracking-widest font-bold">Beneficios</p>
               <ul className="space-y-3 font-sans text-[13px] text-white/70">
                 <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-ndfm-gold rounded-full" /> Entrenamiento exclusivo</li>
-                <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-ndfm-gold rounded-full" /> Medallas en tu Perfil</li>
                 <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-ndfm-gold rounded-full" /> Comunidad íntima</li>
                 <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-ndfm-gold rounded-full" /> Crecimiento Espiritual</li>
               </ul>

@@ -16,11 +16,6 @@ export default function Hero() {
     <section id="inicio" className="relative isolate flex min-h-[78vh] items-end overflow-hidden text-calm-ink lg:min-h-[86vh]">
       <HeroBackdrop alt={t('home.hero.imageAlt')} />
       <motion.div variants={stagger} initial="hidden" animate="show" className="relative mx-auto w-full max-w-6xl px-5 pb-16 pt-28 sm:px-8 lg:px-10 lg:pb-24">
-        <motion.p variants={fadeUp} className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-calm-line/70 bg-calm-paper/50 px-4 py-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-calm-muted backdrop-blur">
-          <span className="relative flex h-2 w-2"><span className={`absolute inline-flex h-full w-full rounded-full bg-calm-sage opacity-75 ${reduce ? '' : 'animate-ping'}`} /><span className="relative inline-flex h-2 w-2 rounded-full bg-calm-sage" /></span>
-          Nación de Fe · Michigan
-        </motion.p>
-
         <h1 className="max-w-4xl font-heading text-5xl font-bold leading-[0.98] tracking-tight sm:text-6xl lg:text-[5.5rem]">
           {words.map((w, i) => (
             <span key={i} className="inline-block overflow-hidden pb-1 pr-[0.28em]">

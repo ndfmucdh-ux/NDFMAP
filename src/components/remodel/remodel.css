@@ -52,6 +52,20 @@ html:has(.calm-space) { color-scheme: light !important; }
 .global-remodel .relative:has(> img) button { color: hsl(var(--calm-ink)) !important; }
 .global-remodel :is(h1,h2,h3,h4) { font-family: var(--font-display); }
 .global-remodel .font-black { font-weight: 600; }
+/* Metal-plated titles: gold and silver sheen with a slow shimmer. */
+.metal-title {
+  background: linear-gradient(115deg, #8a7340 0%, #d1ab5c 18%, #f5e0ad 34%, #dcdcdc 48%, #f4f4f4 54%, #b9b9b9 62%, #d1ab5c 80%, #8a7340 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  animation: metalShine 7s linear infinite;
+}
+@keyframes metalShine { to { background-position: 220% center; } }
+@media (prefers-reduced-motion: reduce) { .metal-title { animation: none; } }
+.legacy-photo-hero { background-color: #171411 !important; }
+.legacy-photo-hero .legacy-hero-copy { color: rgba(250, 245, 235, 0.86) !important; }
 /* Legacy photo heroes keep a dark backdrop so their titles stay legible on the light theme. */
 :is(.global-remodel, .embedded-space, .calm-space) .bg-ndfm-deeper:has(> .absolute img) { background-color: #171411 !important; }
 :is(.global-remodel, .embedded-space, .calm-space) .bg-ndfm-deeper:has(> .absolute img) :is(h1, h2, p, span, a):not([class*='text-ndfm-gold']) { color: #FAF5EB !important; }

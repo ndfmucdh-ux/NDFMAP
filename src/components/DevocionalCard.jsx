@@ -30,7 +30,7 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
     else { navigator.clipboard.writeText(url); toast.success(t('devotionals.toasts.linkCopied')); }
   };
 
-  const iconBtn = "flex h-9 w-9 items-center justify-center rounded-full bg-calm-paper/90 text-calm-ink shadow-sm backdrop-blur transition-colors hover:text-calm-sage";
+  const iconBtn = "flex h-8 w-8 items-center justify-center rounded-full bg-calm-paper/90 text-calm-ink shadow-sm backdrop-blur transition-colors hover:text-calm-sage";
 
   return (
     <motion.article
@@ -44,9 +44,9 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
       <div role="button" tabIndex={0} aria-label={`${t('devotionals.read')}: ${d.title}`} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(); } }} onClick={onToggle} className="relative aspect-[16/10] cursor-pointer overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
         <img src={image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-calm-ink/50 via-transparent to-transparent" aria-hidden="true" />
-        <div className="absolute left-4 right-4 top-4 z-10 flex items-start justify-between gap-3">
-          <span className="rounded-full bg-calm-paper/90 px-3 py-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.16em] text-calm-ink backdrop-blur">{localizeCategory(cat, lang)}</span>
-          <div className="flex gap-2">
+        <div className="absolute left-3 right-3 top-3 z-10 flex items-center justify-between gap-2">
+          <span className="truncate rounded-full bg-calm-paper/90 px-2.5 py-1 font-body text-[9px] font-semibold uppercase tracking-[0.14em] text-calm-ink backdrop-blur">{localizeCategory(cat, lang)}</span>
+          <div className="flex shrink-0 gap-1.5">
             <button onClick={handleShare} aria-label={t('devotionals.shareAria')} className={iconBtn}><Share2 size={14} /></button>
             {isAdmin && (
               <>
