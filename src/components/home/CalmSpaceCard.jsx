@@ -1,7 +1,25 @@
-export default function CalmSpaceCard({ tile, onOpen }) {
+import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { iconFor } from '@/components/home/tileIcons.jsx';
+
+export default function CalmSpaceCard({ tile, onOpen, detail, to }) {
+  const navigate = useNavigate();
+  const Icon = iconFor(tile.label);
   return (
-    <button type="button" onClick={() => onOpen(tile)} className="group flex min-h-[88px] w-full items-center justify-center rounded-2xl border border-calm-line bg-calm-paper px-4 py-5 text-center transition-colors hover:border-calm-sage hover:bg-calm-sand focus-visible:outline-calm-sage sm:min-h-[112px]">
-      <h3 className="metal-title font-heading text-2xl font-bold leading-tight transition-transform duration-300 group-hover:scale-105 sm:text-[1.7rem]">{tile.label}</h3>
-    </button>
+    <motion.button
+      type="button"
+      onClick={() => (to ? navigate(to) : onOpen(tile))}
+      whileTap={{ scale: 0.97 }}
+      className="group relative flex min-h-[96px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-calm-line bg-calm-paper px-3 py-4 text-center transition-colors hover:border-calm-sage hover:bg-calm-sand focus-visible:outline-calm-sage sm:min-h-[116px]"
+    >
+      <Icon
+        aria-hidden="true"
+        stroke="url(#metalGold)"
+        strokeWidth={1.1}
+        className="pointer-events-none absolute -bottom-3 -right-3 h-[74px] w-[74px] opacity-30 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 sm:h-[92px] sm:w-[92px]"
+      />
+      <h3 className="metal-title relative z-10 font-heading text-[1.25rem] font-bold leading-tight sm:text-2xl">{tile.label}</h3>
+      {detail && <p className="relative z-10 mt-1 max-w-full truncate font-body text-[11px] text-calm-muted">{detail}</p>}
+    </motion.button>
   );
 }

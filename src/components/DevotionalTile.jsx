@@ -65,9 +65,9 @@ export default function DevotionalTile() {
         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
           <button onClick={() => navigate(`/devocionales?id=${devocional.id}`)} className="inline-flex min-h-11 items-center gap-1.5 underline decoration-calm-line underline-offset-4 hover:text-calm-sage">Leer devocional <ArrowUpRight size={15} /></button>
           {completed ? (
-            <span className="inline-flex min-h-11 items-center gap-1.5 text-calm-sage"><CheckCircle2 size={15} /> Completado · +10 pts</span>
+            <span className="inline-flex min-h-11 items-center gap-1.5 text-calm-sage"><CheckCircle2 size={15} /> Completado</span>
           ) : (
-            <button onClick={handleComplete} disabled={isCompleting} className="inline-flex min-h-11 items-center gap-1.5 text-calm-muted hover:text-calm-ink disabled:opacity-60">{isCompleting ? "Guardando…" : "Marcar completado · +10 pts"}</button>
+            <button onClick={handleComplete} disabled={isCompleting} className="inline-flex min-h-11 items-center gap-1.5 text-calm-muted hover:text-calm-ink disabled:opacity-60">{isCompleting ? "Guardando…" : "Marcar completado"}</button>
           )}
         </div>
       </div>
