@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import SpaceFrame from '@/components/remodel/SpaceFrame';
+import SpaceSearchButton from '@/components/remodel/SpaceSearchButton';
 import { EmbeddedSpaceContext } from '@/components/remodel/EmbeddedSpaceContext';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -21,6 +22,7 @@ export default function WorkspacePage({ title, titleEn, description, description
     <div className="max-w-6xl mx-auto px-5 lg:px-10">
       <nav aria-label={`${localizedTitle}: ${t('common.explore')}`} className="space-tabs flex gap-2 overflow-x-auto pb-4 border-b border-calm-line">
         {localizedTabs.map(tab => <Link key={tab.id} to={href(tab)} aria-current={selected.id === tab.id ? 'page' : undefined} className={`inline-flex items-center justify-center min-h-11 shrink-0 rounded-full px-5 text-sm border ${selected.id === tab.id ? 'bg-calm-sage text-calm-paper border-calm-sage' : 'bg-calm-paper text-calm-muted border-calm-line hover:border-calm-sage'}`}>{tab.label}</Link>)}
+        <SpaceSearchButton />
       </nav>
       <p className="text-calm-muted text-sm py-5">{selected.description}</p>
     </div>

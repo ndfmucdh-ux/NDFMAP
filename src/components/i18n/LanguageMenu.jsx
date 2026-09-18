@@ -16,8 +16,8 @@ export default function LanguageMenu() {
   }, [open]);
 
   return <>
-    <button type="button" onClick={() => setOpen(true)} aria-label={t('language.choose')} aria-expanded={open} className="min-h-11 min-w-11 px-2 flex items-center justify-center gap-2 rounded-full hover:bg-calm-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
-      <Globe size={18} strokeWidth={1.5} /><span className="hidden sm:inline text-xs font-semibold uppercase">{lang}</span>
+    <button type="button" onClick={() => setOpen(true)} aria-label={t('language.choose')} aria-expanded={open} className="min-h-11 min-w-11 px-2.5 flex items-center justify-center gap-1.5 rounded-full border bg-calm-paper hover:bg-calm-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage" style={{ color: '#A6801C', borderColor: 'rgba(209,171,92,0.45)' }}>
+      <Globe size={18} strokeWidth={2} /><span className="text-xs font-bold uppercase">{lang}</span>
     </button>
     {open && createPortal(
       <div className="fixed inset-0 z-[300]" role="presentation">

@@ -64,6 +64,23 @@ html:has(.calm-space) { color-scheme: light !important; }
 }
 @keyframes metalShine { to { background-position: 220% center; } }
 @media (prefers-reduced-motion: reduce) { .metal-title { animation: none; } }
+/* Home tiles breathe like a CTA: soft gold pulse, staggered per tile. */
+.calm-tile-pulse { animation: tilePulse 3.2s ease-in-out infinite; }
+.calm-tile-pulse:nth-child(2n) { animation-delay: 0.6s; }
+.calm-tile-pulse:nth-child(3n) { animation-delay: 1.2s; }
+.calm-tile-pulse:hover, .calm-tile-pulse:focus-visible { animation-play-state: paused; box-shadow: 0 0 0 4px rgba(209,171,92,0.18); }
+@keyframes tilePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(209,171,92,0); }
+  50% { box-shadow: 0 0 0 5px rgba(209,171,92,0.16), 0 6px 22px rgba(209,171,92,0.12); }
+}
+@media (prefers-reduced-motion: reduce) { .calm-tile-pulse { animation: none; } }
+/* Header stays below any open dialog so the backdrop can't leak taps to it. */
+body:has(.calm-dialog) .calm-header, body:has([role='dialog'][data-state='open']) .calm-header { z-index: 30 !important; }
+/* Calm dialog close control: round, soft, no dark focus box. */
+.calm-dialog > button.absolute { width: 2.75rem; height: 2.75rem; display: flex; align-items: center; justify-content: center; border-radius: 9999px; opacity: 1; background: hsl(var(--calm-sand)); color: hsl(var(--calm-ink)); right: 1rem; top: 1rem; box-shadow: none !important; }
+.calm-dialog > button.absolute:hover { background: hsl(var(--calm-line)); }
+.calm-dialog > button.absolute:focus, .calm-dialog > button.absolute:focus-visible { outline: 2px solid hsl(var(--calm-sage)); outline-offset: 2px; }
+.calm-dialog > button.absolute svg { width: 1.125rem; height: 1.125rem; }
 .legacy-photo-hero { background-color: #171411 !important; }
 .legacy-photo-hero .legacy-hero-copy { color: rgba(250, 245, 235, 0.86) !important; }
 /* Legacy photo heroes keep a dark backdrop so their titles stay legible on the light theme. */

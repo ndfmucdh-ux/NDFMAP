@@ -9,8 +9,9 @@ export default function CalmSpaceCard({ tile, onOpen, detail, to }) {
     <motion.button
       type="button"
       onClick={() => (to ? navigate(to) : onOpen(tile))}
-      whileTap={{ scale: 0.97 }}
-      className="group relative flex min-h-[96px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-calm-line bg-calm-paper px-3 py-4 text-center transition-colors hover:border-calm-sage hover:bg-calm-sand focus-visible:outline-calm-sage sm:min-h-[116px]"
+      whileTap={{ scale: 0.96 }}
+      whileHover={{ scale: 1.02 }}
+      className="calm-tile-pulse group relative flex min-h-[96px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-calm-line bg-calm-paper px-3 py-4 text-center transition-colors hover:border-ndfm-gold hover:bg-calm-sand focus-visible:outline-calm-sage sm:min-h-[116px]"
     >
       <Icon
         aria-hidden="true"

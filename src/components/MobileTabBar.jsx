@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
-import { Home, CalendarDays, User, Search, Bell, Sprout, Heart, UsersRound } from "lucide-react";
+import { Home, CalendarDays, User, Search, Bell, Sprout, Heart, UsersRound, Shield } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
+import { isLeaderRole } from "@/lib/roles";
 import useUnreadNotifications from "@/hooks/useUnreadNotifications";
 import SearchModal from "./SearchModal";
 import { nativeHaptics } from "@/lib/native";
@@ -15,6 +16,9 @@ const TABS = [
   { key: 'connect', path: '/comunidad', icon: Heart },
   { key: 'profile', path: '/perfil', icon: User },
 ];
+// Leaders get a seventh tab that absorbs the old burger-menu "Líderes" group.
+const LEADER_TAB = { key: 'leaders', path: '/leaders-dashboard', icon: Shield };
+const LEADER_ROUTES = ["/leaders-dashboard","/leaders-hub","/lumina","/tareas","/people-crm","/chat-pastoral","/equipo-ministerial","/panel-voluntarios","/guarderia","/service-planner","/av-team","/production-team","/floor-managers","/admin","/campus"];
 
 function getActiveTabIdx(pathname) {
   if (pathname === "/home") return 0;
@@ -29,6 +33,7 @@ function getActiveTabIdx(pathname) {
   if (community.some(r => pathname.startsWith(r))) return 4;
   const profile = ["/perfil","/notas","/mis-descargas","/suscripciones","/mis-envios","/notificaciones","/changelog","/encuestas","/formularios"];
   if (profile.some(r => pathname.startsWith(r))) return 5;
+  if (LEADER_ROUTES.some(r => pathname.startsWith(r))) return 6;
   return -1;
 }
 
@@ -46,7 +51,9 @@ export default function MobileTabBar() {
   const scrollPositions = useRef({});
   const prevTabIdx = useRef(-1);
 
-  const activeIdx = getActiveTabIdx(location.pathname);
+  const tabs = isLeaderRole(user) ? [...TABS, LEADER_TAB] : TABS;
+  const rawIdx = getActiveTabIdx(location.pathname);
+  const activeIdx = rawIdx >= tabs.length ? -1 : rawIdx;
 
   // Notification count provided by shared useUnreadNotifications hook
 
@@ -91,7 +98,7 @@ export default function MobileTabBar() {
 
   const handleTab = (tab) => {
     nativeHaptics.impact('Light');
-    const targetIdx = TABS.indexOf(tab);
+    const targetIdx = tabs.indexOf(tab);
     const isActiveTab = targetIdx === activeIdx;
 
     if (isActiveTab) {
@@ -194,7 +201,7 @@ export default function MobileTabBar() {
             />
           )}
 
-          {TABS.map((tab, i) => {
+          {tabs.map((tab, i) => {
             const isActive = i === activeIdx;
             const Icon = tab.icon;
             return (

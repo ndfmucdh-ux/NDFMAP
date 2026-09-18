@@ -13,17 +13,11 @@ export default function Hero() {
   const words = t('home.hero.line1').split(' ');
 
   return (
-    <section id="inicio" className="relative isolate flex min-h-[52vh] items-end overflow-hidden text-calm-ink sm:min-h-[70vh] lg:min-h-[86vh]">
+    <section id="inicio" className="relative isolate flex min-h-[30vh] items-end overflow-hidden text-calm-ink sm:min-h-[48vh] lg:min-h-[64vh]">
       <HeroBackdrop alt={t('home.hero.imageAlt')} />
-      <motion.div variants={stagger} initial="hidden" animate="show" className="relative mx-auto w-full max-w-6xl px-5 pb-8 pt-20 sm:px-8 sm:pb-14 sm:pt-28 lg:px-10 lg:pb-24">
-        <h1 className="max-w-4xl font-heading text-[2rem] font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-[5.5rem]">
-          {words.map((w, i) => (
-            <span key={i} className="inline-block overflow-hidden pb-1 pr-[0.28em]">
-              <motion.span variants={fadeUp} className="inline-block">{w}</motion.span>
-            </span>
-          ))}
-        </h1>
-        <motion.div variants={fadeUp} className="mt-6 flex flex-nowrap items-center gap-2.5 font-body text-[13px] sm:mt-10 sm:gap-4 sm:text-sm">
+      <motion.div variants={stagger} initial="hidden" animate="show" className="relative mx-auto w-full max-w-6xl px-5 pb-5 pt-14 sm:px-8 sm:pb-10 sm:pt-20 lg:px-10 lg:pb-16">
+        <h1 className="sr-only">{words.join(' ')}</h1>
+        <motion.div variants={fadeUp} className="flex flex-nowrap items-center gap-2.5 font-body text-[13px] sm:gap-4 sm:text-sm">
           <Link to="/onboarding" className="group inline-flex min-h-12 items-center gap-2 rounded-full border border-calm-line bg-calm-paper/40 px-4 font-medium backdrop-blur transition-colors hover:border-calm-sage hover:text-calm-sage focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage sm:px-5">
             {t('home.hero.visit')} <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
@@ -33,7 +27,7 @@ export default function Hero() {
           </Link>
         </motion.div>
 
-        <motion.div variants={fadeUp} className="mt-14 hidden items-center gap-3 font-body text-[11px] uppercase tracking-[0.2em] text-calm-muted lg:flex">
+        <motion.div variants={fadeUp} className="mt-10 hidden items-center gap-3 font-body text-[11px] uppercase tracking-[0.2em] text-calm-muted lg:flex">
           <motion.span animate={reduce ? {} : { y: [0, 6, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}><ChevronDown size={16} /></motion.span>
           {t('home.hero.scroll')}
         </motion.div>

@@ -8,7 +8,6 @@ const GlobalPullToRefresh = lazyWithRetry(() => import('@/components/GlobalPullT
 const PersistentAudioBar = lazyWithRetry(() => import('@/components/audio/PersistentAudioBar'));
 const FloatingGiveButton = lazyWithRetry(() => import('@/components/FloatingGiveButton'));
 const InstallPrompt = lazyWithRetry(() => import('@/components/InstallPrompt'));
-const MobileBackChevron = lazyWithRetry(() => import('@/components/MobileBackChevron'));
 const MobileTabBar = lazyWithRetry(() => import('@/components/MobileTabBar'));
 
 function RouteChrome() {
@@ -27,7 +26,6 @@ function PersistentChrome() {
       <PersistentAudioBar />
       {!isHome && <FloatingGiveButton />}
       <InstallPrompt />
-      {!isHome && <MobileBackChevron />}
       <MobileTabBar />
     </>
   );

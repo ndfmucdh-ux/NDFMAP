@@ -96,7 +96,7 @@ export default function Nav() {
   };
 
   if (embedded) return null;
-  if (location.pathname !== '/') return <><CalmHomeHeader onSearch={() => setSearchOpen(true)} unreadCount={unreadCount} /><SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} /></>;
+  if (location.pathname !== '/') return <><CalmHomeHeader /><SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} /></>;
 
   return (
     <>
