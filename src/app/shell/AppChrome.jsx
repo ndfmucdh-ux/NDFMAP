@@ -14,6 +14,7 @@ import DeferredGlobalChrome from './DeferredGlobalChrome';
 import DeferredAccessibilityAutoRepair from './DeferredAccessibilityAutoRepair';
 import PageLoader from './PageLoader';
 import ScrollToTop from './ScrollToTop';
+import LiveTranslator from '@/components/i18n/LiveTranslator';
 
 const DiagnosticsLayer = import.meta.env.DEV
   ? lazyWithRetry(() => import('@/app/forensics/DiagnosticsLayer'))
@@ -31,6 +32,7 @@ export default function AppChrome() {
           <SwipeBackGuard />
           <ScrollToTop />
           <RouteAnnouncer />
+          <LiveTranslator />
           <DeferredAccessibilityAutoRepair />
           {DiagnosticsLayer && (
             <Suspense fallback={null}>

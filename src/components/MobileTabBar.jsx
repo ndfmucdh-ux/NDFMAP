@@ -98,27 +98,31 @@ export default function MobileTabBar() {
       <nav
         aria-label={t('nav.mobile')}
         className="calm-mobile-nav lg:hidden fixed bottom-0 left-0 right-0 z-[52]"
-        style={{
-          background: "rgba(18,16,13,0.98)",
-          backdropFilter: "blur(50px) saturate(180%)",
-          WebkitBackdropFilter: "blur(50px) saturate(180%)",
-          borderTop: "0.5px solid rgba(255,255,255,0.08)",
-        }}
       >
         <div ref={containerRef} className="relative flex items-center w-full" style={{ height: 54 }}>
           {indicator.ready && activeIdx >= 0 && (
-            <div
-              className="absolute pointer-events-none"
-              style={{
-                left: indicator.left + indicator.width / 2 - 16,
-                width: 32,
-                top: 0,
-                height: 2,
-                borderRadius: "0 0 4px 4px",
-                background: "#D1AB5C",
-                transition: "left 0.3s cubic-bezier(0.4, 0, 0.1, 1)",
-              }}
-            />
+            <>
+              <div
+                className="calm-tab-glow absolute pointer-events-none"
+                style={{
+                  left: indicator.left,
+                  width: indicator.width,
+                  top: 0,
+                  height: "100%",
+                  transition: "left 0.3s cubic-bezier(0.4, 0, 0.1, 1)",
+                }}
+              />
+              <div
+                className="calm-tab-indicator absolute pointer-events-none"
+                style={{
+                  left: indicator.left + indicator.width / 2 - 14,
+                  width: 28,
+                  top: 0,
+                  height: 2,
+                  transition: "left 0.3s cubic-bezier(0.4, 0, 0.1, 1)",
+                }}
+              />
+            </>
           )}
 
           {tabs.map((tab, i) => {
@@ -135,20 +139,13 @@ export default function MobileTabBar() {
                 style={{ height: "100%", WebkitTapHighlightColor: "transparent" }}
               >
                 <Icon
-                  size={isActive ? 26 : 23}
-                  strokeWidth={isActive ? 1.8 : 1.3}
+                  size={isActive ? 25 : 22}
+                  strokeWidth={isActive ? 1.9 : 1.4}
                   className="transition-[color,transform] duration-200 motion-reduce:transition-none"
-                  style={{ color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.55)" }}
                 />
                 <span
                   className="font-sans transition-[color,opacity] duration-200 motion-reduce:transition-none"
-                  style={{
-                    fontSize: 10,
-                    fontWeight: isActive ? 600 : 500,
-                    color: isActive ? "#D1AB5C" : "rgba(255,255,255,0.50)",
-                    letterSpacing: 0.2,
-                    marginTop: 1,
-                  }}
+                  style={{ fontWeight: isActive ? 600 : 500, marginTop: 1 }}
                 >
                   {t(`nav.groups.${tab.key}`)}
                 </span>
