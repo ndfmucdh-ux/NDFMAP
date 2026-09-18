@@ -43,18 +43,19 @@ export default function Lumina() {
   }, []);
 
   const loadAll = async () => {
-    const [svc, events, registros, donaciones, alerts, asistencias] = await Promise.all([
+    const [svc, events, registros, donaciones, alerts, asistencias, users] = await Promise.all([
       base44.entities.ServicioSemanal.list("-date", 200).catch(() => []),
       base44.entities.Evento.list("-date", 100).catch(() => []),
       base44.entities.RegistroEvento.list("-created_date", 500).catch(() => []),
       base44.entities.Donacion.list("-created_date", 200).catch(() => []),
       base44.entities.PastoralAlert.list("-created_date", 10).catch(() => []),
       base44.entities.Asistencia.list("-date", 500).catch(() => []),
+      base44.entities.User.list("-created_date", 1000).catch(() => []),
     ]);
 
     setServices(svc);
 
-    const totalMembers = new Set(registros.map(r => r.email)).size;
+    const totalMembers = users.length;
     const totalDonations = donaciones.reduce((s, d) => s + (d.amount || 0), 0);
     const pendingAlerts = alerts.filter(a => a.status === "pendiente").length;
     setStats({ totalMembers, totalEvents: events.length, totalDonations, totalRegistrations: registros.length, pendingAlerts });
