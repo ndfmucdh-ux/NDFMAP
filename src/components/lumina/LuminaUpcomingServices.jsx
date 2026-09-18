@@ -27,7 +27,7 @@ export default function LuminaUpcomingServices({ services, onSelect, onNew }) {
     <div className="bg-ndfm-surface border border-white/8 rounded-2xl overflow-hidden">
       <div className="flex items-center justify-between p-4 pb-3 border-b border-white/6">
         <div>
-          <h3 className="font-serif font-bold text-white text-[16px]">Próximos Servicios</h3>
+          <h3 className="font-serif font-bold text-white text-[16px]">Próximas Celebraciones</h3>
           <p className="font-sans text-white/30 text-[10px]">Planificación y coordinación</p>
         </div>
         <div className="flex items-center gap-2">

@@ -15,7 +15,7 @@ const navLinks = [
     href: "/devocionales",
     items: [
       { label: "Devocionales", href: "/devocionales" },
-      { label: "Biblia Interactiva", href: "/biblia" },
+      { label: "Sagradas Escrituras", href: "/biblia" },
       { label: "Planes de Lectura", href: "/planes-lectura" },
       { label: "Clases de Discipulado", href: "/clases-discipulado" },
       { label: "Rutas de Aprendizaje", href: "/rutas" },
@@ -43,9 +43,9 @@ const navLinks = [
       { label: "Hub de Ministerios", href: "/ministerios-hub" },
       { label: "Voluntarios", href: "/voluntarios" },
       { label: "Casas de Vida", href: "/casas-de-vida" },
-      { type: "section", label: "Dar" },
+      { type: "section", label: "Sembrar" },
       { label: "Sembrar", href: "/donaciones" },
-      { label: "The Awaken Collective", href: "/sanctuary" },
+      { label: "Awaken Collective Store", href: "/sanctuary" },
     ],
   },
   {
@@ -73,7 +73,7 @@ const navLinks = [
         ],
       },
       {
-        type: "pill", label: "Awaken apostolic Network", href: "/red-ucdh",
+        type: "pill", label: "Red Apostólica Despertar", href: "/red-ucdh",
         image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f08d4ee24_AwakenApNetworkT-2.PNG",
         sub: [
           { label: "Hub Awaken", href: "/red-ucdh" },

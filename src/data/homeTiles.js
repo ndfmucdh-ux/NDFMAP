@@ -7,7 +7,7 @@ import { visibleNavigation } from '@/components/navigation/navigationVisibility'
 const HOME_TILES = [
   // ── Redes Apostólicas ──
   {
-    label: "Red Apostólica Awaken", href: "/red-ucdh",
+    label: "Red Apostólica Despertar", href: "/red-ucdh",
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png",
     imgPos: "center 15%",
     imgBrightness: 0.65,
@@ -67,7 +67,7 @@ const HOME_TILES = [
     image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=800&q=60",
     imgPos: "center 50%",
     items: [
-      { label: "Biblia Interactiva", href: "/biblia" },
+      { label: "Sagradas Escrituras", href: "/biblia" },
       { label: "Devocionales", href: "/devocionales" },
       { label: "Planes de Lectura", href: "/planes-lectura" },
       { label: "Clases de Discipulado", href: "/clases-discipulado" },
@@ -108,8 +108,8 @@ const HOME_TILES = [
     image: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800&q=60",
     imgPos: "center 50%",
     items: [
-      { label: "Dar / Donaciones", href: "/donaciones" },
-      { label: "Tienda Sanctuary", href: "/sanctuary" },
+      { label: "Sembrar", href: "/donaciones" },
+      { label: "Awaken Collective Store", href: "/sanctuary" },
       { label: "Tienda FCD", href: "/tienda-fcd" },
       { label: "Mis Envíos", href: "/mis-envios" },
     ],

@@ -39,8 +39,8 @@ export default function StoreHero({ onExplore }) {
           className="font-serif font-black text-white leading-[0.95] mb-6"
           style={{ fontSize: "clamp(42px, 9vw, 86px)" }}
         >
-          The Awaken<br />
-          <span className="bg-gradient-to-r from-ndfm-gold via-amber-300 to-ndfm-gold bg-clip-text text-transparent">Collective</span>
+          Awaken Collective<br />
+          <span className="bg-gradient-to-r from-ndfm-gold via-amber-300 to-ndfm-gold bg-clip-text text-transparent">Store</span>
         </motion.h1>
 
         <motion.div
@@ -70,7 +70,7 @@ export default function StoreHero({ onExplore }) {
             onClick={onExplore}
             className="group relative bg-gradient-to-r from-ndfm-gold to-amber-500 hover:from-ndfm-gold-light hover:to-amber-400 text-ndfm-dark font-sans font-black text-[13px] tracking-[2px] uppercase px-10 py-4 rounded-full shadow-gold hover:shadow-gold-lg transition-all duration-300 hover:scale-105 active:scale-95"
           >
-            Entrar al Santuario
+            Entrar a la Tienda
             <span className="absolute inset-0 rounded-full bg-ndfm-gold opacity-0 group-hover:opacity-30 blur-2xl transition-opacity" />
           </button>
           <button

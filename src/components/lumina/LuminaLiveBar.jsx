@@ -32,7 +32,7 @@ export default function LuminaLiveBar({ services }) {
           <h4 className="font-sans text-[13px] font-bold text-white truncate">{nextService.title}</h4>
         </div>
         <p className="font-sans text-[11px] text-white/40">
-          {isLive ? "Servicio en progreso" : minsUntil <= 60 ? `Comienza en ${minsUntil} min` : `Hoy a las ${nextService.time}`}
+          {isLive ? "Celebración en progreso" : minsUntil <= 60 ? `Comienza en ${minsUntil} min` : `Hoy a las ${nextService.time}`}
           {nextService.preacher_name && ` · ${nextService.preacher_name}`}
         </p>
       </div>

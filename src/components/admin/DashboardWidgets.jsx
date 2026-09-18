@@ -25,7 +25,7 @@ function UpcomingServicesWidget() {
     <div className="bg-ndfm-surface border border-white/8 rounded-2xl p-5">
       <div className="flex items-center justify-between mb-4">
         <h3 className="font-sans text-[11px] font-bold text-ndfm-gold uppercase tracking-[2px] flex items-center gap-2">
-          <Calendar size={14} /> Próximos Servicios
+          <Calendar size={14} /> Próximas Celebraciones
         </h3>
         <button onClick={() => navigate("/service-planner")} className="font-sans text-[10px] text-ndfm-gold hover:text-ndfm-gold-light flex items-center gap-0.5">
           Ver todos <ChevronRight size={12} />

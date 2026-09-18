@@ -53,7 +53,7 @@ export default function NetworkDirectorySearch() {
             {[
               { id: "all", label: "Todas", icon: Globe },
               { id: "FCD", label: "Red FCD", icon: Church },
-              { id: "Awaken", label: "Red Awaken", icon: Users },
+              { id: "Awaken", label: "Red Ap. Despertar", icon: Users },
             ].map(f => (
               <button
                 key={f.id}

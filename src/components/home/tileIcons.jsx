@@ -8,7 +8,7 @@ export const TILE_ICONS = {
   Ministerios: Users,
   Vivir: CalendarDays,
   Sembrar: Coins,
-  'Red Apostólica Awaken': Globe,
+  'Red Apostólica Despertar': Globe,
   'Red Apostólica FCD': Network,
   'Encuéntranos en Michigan': MapPin,
   'En Vivo': Radio,

@@ -96,7 +96,7 @@ export const routeDefinitions = [
   { path: '/admin/bulk-regenerate', page: 'BulkRegenerate', title: 'Bulk Regeneration Admin', domain: 'admin' },
   { path: '/red-fcd', page: 'RedFCD', title: 'FCD Network', domain: 'network' },
   { path: '/directorio-fcd', page: 'DirectorioFCD', title: 'FCD Directory', domain: 'network' },
-  { path: '/sanctuary', page: 'SanctuaryCollective', title: 'Sanctuary Collective', domain: 'ministries' },
+  { path: '/sanctuary', page: 'SanctuaryCollective', title: 'Awaken Collective Store', domain: 'ministries' },
   { path: '/admin/tienda', page: 'AdminTienda', title: 'Store Admin', domain: 'admin' },
   { path: '/sermones-ucdh', page: 'SermonesUCDH', title: 'Awaken Sermons', domain: 'sermons' },
   { path: '/sermones-fcd', page: 'SermonesFCD', title: 'FCD Sermons', domain: 'sermons' },

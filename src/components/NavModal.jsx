@@ -16,7 +16,7 @@ import { visibleNavigation } from '@/components/navigation/navigationVisibility'
 const HERO_IMAGES = {
   "Inicio": "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=800&q=60",
   "Red Apostólica FCD": "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png",
-  "Red Apostólica Awaken": "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png",
+  "Red Apostólica Despertar": "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png",
   "Planes de Lectura": "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=800&q=60",
   "Media": "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
   "Próximos Eventos": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=60",

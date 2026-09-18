@@ -18,7 +18,7 @@ export default function Footer() {
     { label: "Vivir", href: "/calendario" },
     { label: "Mensajes", href: "/blog-predicaciones" },
     { label: "En Vivo", href: "/transmision" },
-    { label: "Dar", href: "/donaciones" },
+    { label: "Sembrar", href: "/donaciones" },
     { label: "The Awaken Collective", href: "/sanctuary" },
     { label: "Mis Envíos", href: "/mis-envios" },
     { label: "Novedades", href: "/changelog" },

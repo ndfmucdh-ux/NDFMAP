@@ -9,7 +9,7 @@ const MEMBER_CATEGORIES = [
   {
     title: "Mi Fe", icon: BookOpen, color: "amber",
     items: [
-      { label: "Biblia", icon: BookOpen, href: "/biblia" },
+      { label: "Sagradas Escrituras", icon: BookOpen, href: "/biblia" },
       { label: "Devocionales", icon: BookOpen, href: "/devocionales" },
       { label: "Planes", icon: Map, href: "/planes-lectura" },
       { label: "Discipulado", icon: GraduationCap, href: "/clases-discipulado" },
@@ -33,7 +33,7 @@ const MEMBER_CATEGORIES = [
     items: [
       { label: "Red FCD", icon: Church, href: "/red-fcd" },
       { label: "Directorio FCD", icon: Users, href: "/directorio-fcd" },
-      { label: "Awaken", icon: Church, href: "/red-ucdh" },
+      { label: "Red Ap. Despertar", icon: Church, href: "/red-ucdh" },
       { label: "Apóstoles", icon: Users, href: "/apostoles" },
     ]
   },
@@ -62,7 +62,7 @@ const MEMBER_CATEGORIES = [
     title: "Dar & Tienda", icon: HandHeart, color: "amber",
     items: [
       { label: "Sembrar", icon: HandHeart, href: "/donaciones" },
-      { label: "Tienda Awaken", icon: ShoppingBag, href: "/sanctuary" },
+      { label: "Awaken Collective Store", icon: ShoppingBag, href: "/sanctuary" },
       { label: "Tienda FCD", icon: ShoppingBag, href: "/tienda-fcd" },
     ]
   },

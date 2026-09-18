@@ -237,7 +237,7 @@ export default function Breadcrumbs() {
           <span key={crumb.path} className="flex items-center gap-1.5">
             {i > 0 && <ChevronRight size={10} className="text-white/20" />}
             {i === 0 ? (
-              <Link to="/" aria-label={t('a11y.home')} className="text-white/30 hover:text-ndfm-gold transition-colors">
+              <Link to="/home" aria-label={t('a11y.home')} className="text-white/30 hover:text-ndfm-gold transition-colors">
                 <Home size={12} aria-hidden="true" />
               </Link>
             ) : isLast ? (
