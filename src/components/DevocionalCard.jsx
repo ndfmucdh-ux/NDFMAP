@@ -30,7 +30,8 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
     else { navigator.clipboard.writeText(url); toast.success(t('devotionals.toasts.linkCopied')); }
   };
 
-  const iconBtn = "flex h-8 w-8 items-center justify-center rounded-full bg-calm-paper/90 text-calm-ink shadow-sm backdrop-blur transition-colors hover:text-calm-sage";
+  // Photo overlay controls use fixed colors so they stay legible in both light and night themes.
+  const iconBtn = "flex h-8 w-8 items-center justify-center rounded-full bg-[rgba(20,18,15,0.62)] text-white shadow-sm backdrop-blur transition-colors hover:bg-[rgba(20,18,15,0.82)]";
 
   return (
     <motion.article
@@ -45,7 +46,7 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
         <img src={image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-calm-ink/50 via-transparent to-transparent" aria-hidden="true" />
         <div className="absolute left-3 right-3 top-3 z-10 flex items-center justify-between gap-2">
-          <span className="truncate rounded-full bg-calm-paper/90 px-2.5 py-1 font-body text-[9px] font-semibold uppercase tracking-[0.14em] text-calm-ink backdrop-blur">{localizeCategory(cat, lang)}</span>
+          <span className="truncate rounded-full bg-[rgba(20,18,15,0.62)] px-2.5 py-1 font-body text-[9px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur">{localizeCategory(cat, lang)}</span>
           <div className="flex shrink-0 gap-1.5">
             <button onClick={handleShare} aria-label={t('devotionals.shareAria')} className={iconBtn}><Share2 size={14} /></button>
             {isAdmin && (

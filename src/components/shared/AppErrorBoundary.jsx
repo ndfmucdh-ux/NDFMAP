@@ -30,8 +30,8 @@ export default class AppErrorBoundary extends React.Component {
         >
           <Button
             variant="outline"
-            onClick={() => { window.location.href = "/"; }}
-            className="mt-3 border-white/15 bg-transparent text-white hover:bg-white/10"
+            onClick={() => { window.location.href = "/home"; }}
+            className="mt-3 border-calm-line bg-calm-paper text-calm-ink hover:bg-calm-sand"
           >
             <Home className="h-4 w-4" aria-hidden="true" />
             Ir al inicio

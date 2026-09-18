@@ -2,65 +2,41 @@ import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 /**
- * SwipeBackGuard — prevents iOS edge-swipe-back (and browser back button)
- * from exiting the SPA into the OAuth/login flow.
+ * SwipeBackGuard — keeps iOS edge-swipe-back inside the app.
  *
- * Why this is needed:
- * When the app is opened via PWA cold start, push notification, share link,
- * or any direct URL load, the browser history contains the OAuth landing
- * page BEFORE the SPA loaded. A back-swipe at that point navigates the
- * WKWebView out of the app and re-triggers Google login — effectively
- * logging the user out.
- *
- * The fix:
- * 1. On first mount, push a sentinel history entry pointing back to "/".
- *    This guarantees there is always at least ONE in-app history entry
- *    behind the current page.
- * 2. Listen for popstate. If the user reaches the sentinel (the very
- *    bottom of our in-app stack), redirect to "/" instead of letting the
- *    browser pop further back into the OAuth URL.
- *
- * This mirrors iOS native behavior where edge-swipe-back inside an app
- * never exits the app — it just goes to the previous in-app screen, or
- * does nothing at the root.
+ * The only job here is to make sure a back gesture never pops out of the SPA
+ * into the pre-app (OAuth / cold-start) history entry. It deliberately does
+ * NOT interfere with normal in-app back navigation: every real in-app entry is
+ * marked, and only an unmarked entry (i.e. the pre-app one) is intercepted —
+ * in which case we land on the member home instead of exiting.
  */
 export default function SwipeBackGuard() {
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Install sentinel ONCE per app session.
-    if (!window.__ndfm_swipe_guard_installed) {
-      window.__ndfm_swipe_guard_installed = true;
+    if (window.__ndfm_swipe_guard_installed) return;
+    window.__ndfm_swipe_guard_installed = true;
 
-      // Push a sentinel state so back-swipe lands here instead of OAuth URL.
-      window.history.pushState({ __ndfm_sentinel: true }, "", window.location.href);
+    // One sentinel entry behind the first screen so a back gesture at the
+    // bottom of the stack has somewhere in-app to go.
+    window.history.replaceState({ ...window.history.state, __ndfm_in_app: true }, "", window.location.href);
 
-      const handlePopState = (e) => {
-        // If we somehow popped to a state without our sentinel marker AND
-        // we're not on the home page, the next back would exit the app.
-        // Re-install the sentinel and route to home.
-        if (!e.state?.__ndfm_in_app && window.location.pathname !== "/") {
-          window.history.pushState({ __ndfm_sentinel: true }, "", window.location.href);
-          navigate("/", { replace: true });
-        }
-      };
+    const handlePopState = (event) => {
+      if (event.state?.__ndfm_in_app) return; // genuine in-app history — let it through
+      window.history.replaceState({ __ndfm_in_app: true }, "", window.location.href);
+      navigate("/home", { replace: true });
+    };
 
-      window.addEventListener("popstate", handlePopState);
-    }
+    window.addEventListener("popstate", handlePopState);
   }, [navigate]);
 
-  // Mark every in-app navigation with a flag so popstate can distinguish
-  // genuine in-app history from the pre-SPA OAuth entry.
+  // Mark every in-app navigation so popstate can tell app history from pre-app history.
   useEffect(() => {
     if (window.history.state && !window.history.state.__ndfm_in_app) {
-      window.history.replaceState(
-        { ...window.history.state, __ndfm_in_app: true },
-        "",
-        window.location.href
-      );
+      window.history.replaceState({ ...window.history.state, __ndfm_in_app: true }, "", window.location.href);
     }
-  }, [location.pathname]);
+  }, [location.key]);
 
   return null;
 }

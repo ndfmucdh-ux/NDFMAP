@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { Lock, CheckCircle, ChevronRight, BookOpen } from "lucide-react";
 import NaturalVoicePlayer from "./NaturalVoicePlayer";
+import PlanVerseInsights from "./reading/PlanVerseInsights";
 import { useLanguage } from "@/context/LanguageContext";
 
 function parseDays(content, totalDays) {
@@ -131,6 +132,8 @@ export default function PlanDayView({ plan, progress, onCompleteDay }) {
               {activeDayContent.content}
             </ReactMarkdown>
           </div>
+
+          <PlanVerseInsights plan={plan} day={activeDayContent.day} content={activeDayContent.content} />
 
           {/* Complete Day Button — show for current or any unlocked incomplete day */}
           {progress && !progress.completed && !completedDays.includes(activeDayContent.day) && activeDayContent.day <= currentDay && !activeDayContent.isIntro && (

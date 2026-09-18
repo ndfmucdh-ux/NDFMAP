@@ -53,7 +53,7 @@
   html {
     scroll-behavior: auto;
     overflow-x: hidden;
-    background-color: #171411 !important;
+    background-color: hsl(var(--calm-bg));
     -webkit-overflow-scrolling: touch;
     /* iOS: Disable text size adjustment to prevent layout shifts */
     -webkit-text-size-adjust: 100%;
@@ -68,8 +68,8 @@
     overflow-x: hidden;
     overscroll-behavior: none;
     width: 100%;
-    max-width: 100vw;
-    background-color: #171411 !important;
+    max-width: 100%;
+    background-color: hsl(var(--calm-bg));
   }
 
   /* iOS Swipe-Back Performance + Black-Space Fix
@@ -77,11 +77,11 @@
      The ::before pseudo-elements + background-color handle the flash prevention. */
   html,
   body {
-    background-color: #171411 !important;
     -webkit-overflow-scrolling: touch;
   }
   #root {
-    background-color: #171411 !important;
+    background-color: hsl(var(--calm-bg));
+    min-height: 100dvh;
   }
 
   button, a, nav, svg {
@@ -90,19 +90,20 @@
   }
 }
 
-/* iOS Swipe-Back: opaque backdrop prevents any micro-flash of WKWebView background */
+/* iOS Swipe-Back: opaque backdrop prevents any micro-flash of WKWebView background.
+   Uses inset (not 100vw/100vh) so it never creates a horizontal overflow strip. */
 html::before,
 body::before {
   content: '';
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: #171411;
+  inset: 0;
+  background-color: hsl(var(--calm-bg));
   z-index: -1;
   pointer-events: none;
 }
+/* The public landing page keeps the black-and-gold identity. */
+html:has(.landing-page), body:has(.landing-page), #root:has(.landing-page),
+html:has(.landing-page)::before, body:has(.landing-page)::before { background-color: #171411 !important; }
 
 /* The remodel is opt-in per surface, not an inversion of legacy pages. */
 html:has(.calm-home), body:has(.calm-home), #root:has(.calm-home),
@@ -220,9 +221,9 @@ canvas, pre, code, .recharts-wrapper, .recharts-surface,
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 /* ═══ iOS Gesture-Safe Navigation ═══ */
-/* Prevent iOS swipe-back from creating white flash behind pages */
-main, [class*="min-h-screen"] {
-  background-color: #171411;
+/* Prevent iOS swipe-back from creating a flash behind pages */
+main {
+  background-color: hsl(var(--calm-bg));
 }
 /* Ensure fixed elements don't jank during iOS rubber-banding */
 .fixed:not([class*="bottom-0"]) {
@@ -469,13 +470,8 @@ html.light { color-scheme: dark !important; }
 
 /* Mobile Optimizations for App Store (Only applies to Mobile/Tablet) */
 @media (max-width: 1024px) {
-  html, body {
-    background-color: #171411;
-  }
-
-  /* Fix black gap: ensure root div fills viewport with correct background */
+  /* Fix background gaps: ensure root div fills viewport with the app background */
   #root {
-    background-color: #171411;
     min-height: 100dvh;
     overflow-x: hidden;
     width: 100%;

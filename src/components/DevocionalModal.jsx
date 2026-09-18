@@ -28,7 +28,8 @@ export default function DevocionalModal({ d, onClose, setQrData }) {
     else { navigator.clipboard.writeText(url); }
   };
 
-  const iconBtn = "flex h-10 w-10 items-center justify-center rounded-full bg-calm-paper/80 text-calm-ink backdrop-blur transition-colors hover:text-calm-sage";
+  // Fixed colors: these sit on the photo, so they must not follow the light/night tokens.
+  const iconBtn = "flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(20,18,15,0.62)] text-white backdrop-blur transition-colors hover:bg-[rgba(20,18,15,0.85)]";
 
   return (
     <div role="dialog" aria-modal="true" aria-label={d.title} className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6" onClick={onClose}>
@@ -36,19 +37,19 @@ export default function DevocionalModal({ d, onClose, setQrData }) {
       <div className="sanctuary-night relative flex max-h-[92dvh] w-full max-w-[760px] flex-col overflow-hidden rounded-3xl border border-calm-line bg-calm-bg font-body text-calm-ink shadow-[0_30px_90px_rgba(0,0,0,0.6)]" onClick={e => e.stopPropagation()}>
         <div className="relative h-[240px] shrink-0 overflow-hidden sm:h-[320px]">
           <img src={image} alt={d.title} className="h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-calm-bg via-calm-bg/45 to-calm-bg/10" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[rgba(12,14,20,0.95)] via-[rgba(12,14,20,0.55)] to-[rgba(12,14,20,0.25)]" aria-hidden="true" />
           <div className="absolute left-5 right-5 top-5 z-10 flex items-center justify-between">
-            <span className="rounded-full bg-calm-paper/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] backdrop-blur">{localizeCategory(cat, lang)}</span>
+            <span className="rounded-full bg-[rgba(20,18,15,0.62)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur">{localizeCategory(cat, lang)}</span>
             <div className="flex gap-2">
               <button onClick={handleShare} aria-label={t('devotionals.shareAria')} className={iconBtn}><Share2 size={15} /></button>
               <button onClick={onClose} aria-label={t('devotionals.closeAria')} className={iconBtn}><X size={16} /></button>
             </div>
           </div>
-          <div className="absolute bottom-0 left-0 right-0 z-10 p-6 sm:p-8">
-            {d.versiculo && <p className="mb-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-calm-sage"><BookOpen size={12} /> {d.versiculo}</p>}
-            <h2 className="font-heading text-3xl font-bold leading-tight sm:text-4xl">{d.title}</h2>
-            {d.subtitulo && <p className="mt-2 text-sm text-calm-muted sm:text-base">{d.subtitulo}</p>}
-            {d.fecha && <span className="mt-3 inline-flex items-center gap-1.5 text-xs text-calm-muted"><Clock size={11} /> {d.fecha}</span>}
+          <div className="absolute bottom-0 left-0 right-0 z-10 p-6 text-white sm:p-8">
+            {d.versiculo && <p className="mb-2 line-clamp-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#E7D9AE]"><BookOpen size={12} /> {d.versiculo}</p>}
+            <h2 className="font-heading text-2xl font-bold leading-tight text-white sm:text-4xl">{d.title}</h2>
+            {d.subtitulo && <p className="mt-2 text-sm text-white/75 sm:text-base">{d.subtitulo}</p>}
+            {d.fecha && <span className="mt-3 inline-flex items-center gap-1.5 text-xs text-white/65"><Clock size={11} /> {d.fecha}</span>}
           </div>
         </div>
 

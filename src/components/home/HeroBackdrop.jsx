@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { BRAND_ASSETS } from '@/lib/brandAssets';
 
-const IMG = 'https://media.base44.com/images/public/69d3233a0a95b78e1102b256/3ae4a295e_Avivamiento1.jpg';
+const IMG = 'https://media.base44.com/images/public/69d3233a0a95b78e1102b256/6b978bdcc_NDFMAWAKEN.JPG';
 
 export default function HeroBackdrop({ alt }) {
   const [failed, setFailed] = useState(false);
