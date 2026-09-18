@@ -214,7 +214,7 @@ export default function PlanesLectura() {
                     role="button" tabIndex={0} aria-label={t('plans.openPlan', { title: plan.title })}
                     onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedId(expandedId === plan.id ? null : plan.id); } }}
                     onClick={() => setExpandedId(expandedId === plan.id ? null : plan.id)}
-                    className="relative h-[260px] rounded-[2rem] overflow-hidden cursor-pointer group shadow-[0_20px_60px_rgba(0,0,0,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
+                    className="reading-photo-header relative h-[260px] rounded-[2rem] overflow-hidden cursor-pointer group shadow-[0_20px_60px_rgba(0,0,0,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
                     <img src={plan.image_url} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
                     <div className="absolute inset-0 p-6 flex flex-col justify-end">
@@ -266,7 +266,7 @@ export default function PlanesLectura() {
               const count = allPlans.filter(p => p.category === cat).length;
               if (count === 0) return null;
               return (
-                <div key={cat} className="relative h-[120px] md:h-[140px] rounded-2xl overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all">
+                <div key={cat} className="reading-photo-header relative h-[120px] md:h-[140px] rounded-2xl overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all">
                  <img src={catCustomData[cat] || style.img} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                  <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/50 to-transparent" />
                  <button type="button" onClick={() => setActiveCategory(cat)} aria-label={t('devotionals.openCategory', { category: catLabel(cat) })} className="absolute inset-0 z-10 text-left p-4 flex flex-col justify-end focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
@@ -298,7 +298,7 @@ export default function PlanesLectura() {
             return (
               <div key={plan.id} className={`relative rounded-[1.5rem] overflow-hidden transition-all duration-500 ${isOpen ? `${style.border} border-2 shadow-[0_16px_48px_rgba(0,0,0,0.3)]` : "border border-white/8 hover:border-white/15"}`}>
                 <AwakenWatermark />
-                <div id={`plan-${plan.id}`} role="button" tabIndex={0} aria-expanded={isOpen} aria-label={t('plans.openPlan', { title: plan.title })} className="relative h-[140px] md:h-[200px] overflow-hidden cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage" onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedId(isOpen ? null : plan.id); } }} onClick={() => {
+                <div id={`plan-${plan.id}`} role="button" tabIndex={0} aria-expanded={isOpen} aria-label={t('plans.openPlan', { title: plan.title })} className="reading-photo-header relative h-[140px] md:h-[200px] overflow-hidden cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage" onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedId(isOpen ? null : plan.id); } }} onClick={() => {
                 const newId = isOpen ? null : plan.id;
                 setExpandedId(newId);
                 if (newId) setTimeout(() => document.getElementById(`plan-${plan.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
@@ -333,7 +333,7 @@ export default function PlanesLectura() {
                 </div>
 
                 {isOpen && (
-                  <div className="bg-[#1C1916] px-5 md:px-8 py-6 md:py-8">
+                  <div className="sanctuary-night bg-calm-bg text-calm-ink px-5 md:px-8 py-6 md:py-8">
                     {/* Action Bar */}
                     <div className="flex items-center justify-between flex-wrap gap-3 mb-6">
                       <div className="flex items-center gap-3">

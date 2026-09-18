@@ -42,7 +42,7 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
       className={`group relative flex flex-col overflow-hidden rounded-3xl border bg-calm-paper text-calm-ink transition-colors ${isOpen ? 'border-calm-sage' : 'border-calm-line hover:border-calm-sage'}`}
     >
       <AwakenWatermark />
-      <div role="button" tabIndex={0} aria-label={`${t('devotionals.read')}: ${d.title}`} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(); } }} onClick={onToggle} className="relative aspect-[16/10] cursor-pointer overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
+      <div role="button" tabIndex={0} aria-label={`${t('devotionals.read')}: ${d.title}`} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(); } }} onClick={onToggle} className="reading-photo-header relative aspect-[16/10] cursor-pointer overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
         <img src={image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-calm-ink/50 via-transparent to-transparent" aria-hidden="true" />
         <div className="absolute left-3 right-3 top-3 z-10 flex items-center justify-between gap-2">

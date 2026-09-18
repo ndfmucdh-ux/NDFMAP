@@ -35,7 +35,7 @@ export default function DevocionalModal({ d, onClose, setQrData }) {
     <div role="dialog" aria-modal="true" aria-label={d.title} className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6" onClick={onClose}>
       <div className="absolute inset-0 bg-[#0f131b]/80 backdrop-blur-md" />
       <div className="sanctuary-night relative flex max-h-[92dvh] w-full max-w-[760px] flex-col overflow-hidden rounded-3xl border border-calm-line bg-calm-bg font-body text-calm-ink shadow-[0_30px_90px_rgba(0,0,0,0.6)]" onClick={e => e.stopPropagation()}>
-        <div className="relative h-[240px] shrink-0 overflow-hidden sm:h-[320px]">
+        <div className="reading-photo-header relative h-[240px] shrink-0 overflow-hidden sm:h-[320px]">
           <img src={image} alt={d.title} className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-[rgba(12,14,20,0.95)] via-[rgba(12,14,20,0.55)] to-[rgba(12,14,20,0.25)]" aria-hidden="true" />
           <div className="absolute left-5 right-5 top-5 z-10 flex items-center justify-between">

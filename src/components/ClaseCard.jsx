@@ -13,7 +13,7 @@ export default function ClaseCard({ cls, isOpen, onToggle, isCompleted, onToggle
 
   return (
     <article className={`group flex flex-col overflow-hidden rounded-3xl border bg-calm-paper text-calm-ink transition-colors ${isOpen ? "border-calm-sage" : "border-calm-line hover:border-calm-sage"}`}>
-      <div role="button" tabIndex={0} aria-label={`Abrir clase: ${cls.title}`} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(); } }} onClick={onToggle} className="relative aspect-[16/10] cursor-pointer overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
+      <div role="button" tabIndex={0} aria-label={`Abrir clase: ${cls.title}`} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(); } }} onClick={onToggle} className="reading-photo-header relative aspect-[16/10] cursor-pointer overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
         <img src={cls.image || "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1200&q=80"} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-calm-ink/50 via-transparent to-transparent" aria-hidden="true" />
         <div className="absolute left-4 top-4 z-10 flex items-center gap-2">

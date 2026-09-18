@@ -17,7 +17,7 @@ export default function ClaseModal({ cls, onClose, isCompleted, onToggleComplete
     <div role="dialog" aria-modal="true" aria-label={cls.title} className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6" onClick={onClose}>
       <div className="absolute inset-0 bg-[#0f131b]/80 backdrop-blur-md" />
       <div className={`sanctuary-night relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-3xl border border-calm-line bg-calm-bg font-body text-calm-ink shadow-[0_30px_90px_rgba(0,0,0,0.6)] ${readingMode ? "max-w-[820px]" : "max-w-[760px]"}`} onClick={e => e.stopPropagation()}>
-        <div className={`relative shrink-0 overflow-hidden ${readingMode ? "h-24" : "h-[240px] sm:h-[320px]"}`}>
+        <div className={`reading-photo-header relative shrink-0 overflow-hidden ${readingMode ? "h-24" : "h-[240px] sm:h-[320px]"}`}>
           {!readingMode && <img src={cls.image || "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1200&q=80"} alt={cls.title} className="h-full w-full object-cover" />}
           <div className="absolute inset-0 bg-gradient-to-t from-calm-bg via-calm-bg/45 to-calm-bg/10" aria-hidden="true" />
           <div className="absolute left-5 right-5 top-5 z-10 flex items-center justify-between">

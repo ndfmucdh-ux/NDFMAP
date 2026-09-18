@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
 
 @import url('./components/remodel/remodel.css');
+@import url('./components/reading/reading-surfaces.css');
 
 @tailwind base;
 @tailwind components;
@@ -121,14 +122,18 @@ html:has(.calm-home) { color-scheme: light !important; }
 }
 /* ═══ Tab bar — frosted glass extension of the page, metallic accents ═══ */
 .calm-mobile-nav {
-  --tab-metal: 31 61% 42%;
+  --tab-metal: 38 45% 62%;
+  --tab-paper: 220 22% 22%;
+  --tab-bg: 220 23% 15%;
+  --tab-muted: 40 9% 72%;
+  color-scheme: dark;
   background:
-    linear-gradient(to bottom, hsl(var(--calm-paper) / 0.86), hsl(var(--calm-bg) / 0.96)) !important;
+    linear-gradient(to bottom, hsl(var(--tab-paper) / 0.86), hsl(var(--tab-bg) / 0.96)) !important;
   backdrop-filter: blur(24px) saturate(170%) !important;
   -webkit-backdrop-filter: blur(24px) saturate(170%) !important;
   border-top: none !important;
   box-shadow:
-    inset 0 1px 0 hsl(var(--calm-paper) / 0.7),
+    inset 0 1px 0 hsl(var(--tab-paper) / 0.7),
     0 -14px 34px -22px rgb(0 0 0 / 0.4) !important;
 }
 /* Hairline that fades in from the page — metal in the middle, nothing at the edges */
@@ -140,7 +145,7 @@ html:has(.calm-home) { color-scheme: light !important; }
   background: linear-gradient(90deg, transparent, hsl(var(--tab-metal) / 0.45) 22%, hsl(var(--tab-metal) / 0.65) 50%, hsl(var(--tab-metal) / 0.45) 78%, transparent);
   pointer-events: none;
 }
-.calm-mobile-nav button svg, .calm-mobile-nav button span { color: hsl(var(--calm-muted)) !important; }
+.calm-mobile-nav button svg, .calm-mobile-nav button span { color: hsl(var(--tab-muted)) !important; }
 .calm-mobile-nav button[aria-current='page'] svg {
   color: hsl(var(--tab-metal)) !important;
   filter: drop-shadow(0 1px 4px hsl(var(--tab-metal) / 0.4));
@@ -155,14 +160,7 @@ html:has(.calm-home) { color-scheme: light !important; }
 .calm-tab-indicator {
   background: linear-gradient(90deg, transparent, hsl(var(--tab-metal)), transparent) !important;
 }
-/* Sanctuary Night: same glass, warmer metal, so the bar keeps extending the page */
-body:has(.sanctuary-night) .calm-mobile-nav,
-body:has(.calm-home.sanctuary-night) .calm-mobile-nav {
-  --tab-metal: 38 45% 62%;
-  --calm-paper: 220 22% 22%;
-  --calm-bg: 220 23% 15%;
-  --calm-muted: 40 9% 66%;
-}
+/* Tab colors are self-contained and never change with the current page. */
 body:has(.calm-dialog) .calm-mobile-nav { z-index: 40 !important; }
 @media (max-width: 1023px) {
   .calm-home { padding-bottom: calc(54px + env(safe-area-inset-bottom)); }
