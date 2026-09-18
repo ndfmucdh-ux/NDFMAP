@@ -13,6 +13,10 @@ import BackButton from "../components/BackButton";
 import AiImageGenerator from "../components/AiImageGenerator";
 import PreacherTile from "../components/predicadores/PreacherTile";
 import { useLanguage } from '@/context/LanguageContext';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+// Leaders featured in the hardcoded sections above the grid — excluded from the grid to avoid duplicates.
+const FEATURED_KEYS = ["danny soria", "damaris soria", "rafael mojica", "claribel mojica"];
 
 const PREACHER_PAGE_LINKS = {
   "danny soria": "/ap-danny-soria",
@@ -89,10 +93,12 @@ function PreacherFormModal({ preacher, onClose, onSaved }) {
             </div>
           )}
           <input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="Nombre Completo *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[14px] focus:border-ndfm-gold outline-none" />
-          <select value={form.role} onChange={e => setForm({ ...form, role: e.target.value })} className="w-full px-4 py-3 bg-ndfm-surface border border-white/10 rounded-xl text-white font-sans text-[14px] focus:border-ndfm-gold outline-none">
-            <option value="" className="bg-ndfm-dark">Selecciona rol...</option>
-            {["Apóstol", "Profeta", "Pastor", "Evangelista", "Maestro", "Predicador Invitado"].map(r => <option key={r} value={r} className="bg-ndfm-dark">{r}</option>)}
-          </select>
+          <Select value={form.role} onValueChange={v => setForm({ ...form, role: v })}>
+            <SelectTrigger aria-label="Rol" className="w-full min-h-12 rounded-xl bg-black/30 border-white/10 text-white font-sans text-[14px]"><SelectValue placeholder="Selecciona rol..." /></SelectTrigger>
+            <SelectContent>
+              {["Apóstol", "Profeta", "Pastor", "Evangelista", "Maestro", "Predicador Invitado"].map(r => <SelectItem key={r} value={r}>{r}</SelectItem>)}
+            </SelectContent>
+          </Select>
           <textarea value={form.bio} onChange={e => setForm({ ...form, bio: e.target.value })} placeholder="Biografía breve..." rows={3} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[14px] focus:border-ndfm-gold outline-none resize-none" />
           <input type="number" value={form.messages} onChange={e => setForm({ ...form, messages: Number(e.target.value) })} placeholder="Cantidad de mensajes" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
         </div>
@@ -119,7 +125,7 @@ export default function Predicadores() {
 
   const load = () => {
     base44.entities.Predicador.list("-created_date", 200).then(data => {
-      setPreachers(data);
+      setPreachers(data.filter(p => !FEATURED_KEYS.some(k => (p.name || "").toLowerCase().includes(k))));
       setLoading(false);
     }).catch(() => setLoading(false));
   };

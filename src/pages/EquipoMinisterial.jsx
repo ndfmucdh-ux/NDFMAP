@@ -11,7 +11,6 @@ import EditableHeader from "../components/EditableHeader";
 import BackButton from "../components/BackButton";
 import StaffCard from "../components/staff/StaffCard";
 import StaffFormModal from "../components/staff/StaffFormModal";
-import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const TEAMS_ORDER = ["Equipo Apostólico", "Pastores", "Líderes de Ministerio", "Equipo de Adoración", "Equipo Administrativo", "Voluntarios Clave"];
 
@@ -79,14 +78,6 @@ export default function EquipoMinisterial() {
         )}
       </div>
 
-      <div className="w-full max-w-[1100px] mx-auto px-4 md:px-6 pt-8">
-        <MinistryDailyQuest
-          ministryId="equipo-ministerial"
-          questTitle="Conoce al Equipo"
-          questDescription="Lee la biografía de un miembro del equipo ministerial"
-          xpReward={10}
-        />
-      </div>
       {/* Team Filters */}
       <div className="w-full max-w-[1100px] mx-auto px-4 md:px-6 pt-8 pb-2">
         <div className="flex flex-wrap gap-2 justify-center">

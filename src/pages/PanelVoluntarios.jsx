@@ -10,7 +10,10 @@ import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
-import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+const inputClass = "w-full px-4 py-3 bg-calm-paper border border-calm-line rounded-xl text-calm-ink font-sans text-[13px] focus:outline-none focus:border-calm-sage";
+const selectTriggerClass = "min-h-11 rounded-xl bg-calm-paper border-calm-line text-calm-ink font-sans text-[13px]";
 
 const AREAS = ["Ujieres", "Media", "Alabanza", "SuperKids", "Seguridad", "Cafetería"];
 
@@ -169,14 +172,6 @@ export default function PanelVoluntarios() {
         />
       </div>
 
-      <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
-        <MinistryDailyQuest
-          ministryId="panel-voluntarios"
-          questTitle="Sirve con Gozo"
-          questDescription="Confirma un turno o apúntate a un nuevo turno de servicio"
-          xpReward={30}
-        />
-      </div>
       <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">
         <div className="flex flex-wrap gap-3 mb-10 border-b border-white/10 pb-4">
           <button onClick={() => setActiveTab("mis_turnos")} className={`px-6 py-2.5 rounded-full font-sans text-[13px] font-bold transition-all ${activeTab === "mis_turnos" ? "bg-ndfm-gold text-ndfm-dark" : "bg-white/5 text-white/60 hover:text-white"}`}>
@@ -227,7 +222,7 @@ export default function PanelVoluntarios() {
               <div className="space-y-4">
                 <h2 className="font-serif font-bold text-white text-[20px] mb-6">Mis Próximos Turnos</h2>
                 {turnos.length === 0 ? (
-                  <div className="bg-[#1C1916] border border-white/5 rounded-2xl p-10 text-center">
+                  <div className="bg-calm-paper border border-calm-line rounded-2xl p-10 text-center">
                     <Calendar size={40} className="text-white/20 mx-auto mb-4" />
                     <p className="font-serif text-[16px] text-white/40 mb-4">No tienes turnos asignados por el momento.</p>
                     <button onClick={() => setActiveTab("disponibles")} className="text-ndfm-gold font-sans font-bold text-[13px] hover:underline">Ver turnos disponibles →</button>
@@ -268,12 +263,11 @@ export default function PanelVoluntarios() {
                           onClick={async () => {
                             const updated = await base44.entities.TurnoVoluntario.update(turno.id, { status: "completado" });
                             setTurnos(prev => prev.map(t => t.id === turno.id ? updated : t));
-                            await base44.auth.updateMe({ points: (user.points || 0) + 50 });
-                            toast.success("¡Servicio registrado! +50 Puntos de Fe");
+                            toast.success("¡Servicio registrado!");
                           }}
                           className="flex items-center justify-center gap-2 bg-green-500/20 text-green-400 border border-green-500/30 font-sans font-bold text-[12px] px-6 py-2.5 rounded-full hover:bg-green-500 hover:text-white transition-all whitespace-nowrap"
                         >
-                          <CheckCircle size={14} /> Registrar Servicio Terminado (+50 Pts)
+                          <CheckCircle size={14} /> Registrar Servicio Terminado
                         </button>
                       )}
                     </div>
@@ -284,7 +278,7 @@ export default function PanelVoluntarios() {
               <div className="space-y-4">
                 <h2 className="font-serif font-bold text-white text-[20px] mb-6">Apuntarse a un Turno</h2>
                 {disponibles.length === 0 ? (
-                  <div className="bg-[#1C1916] border border-white/5 rounded-2xl p-10 text-center">
+                  <div className="bg-calm-paper border border-calm-line rounded-2xl p-10 text-center">
                     <Search size={40} className="text-white/20 mx-auto mb-4" />
                     <p className="font-serif text-[16px] text-white/40">No hay turnos disponibles en este momento. Vuelve pronto.</p>
                   </div>
@@ -325,9 +319,10 @@ export default function PanelVoluntarios() {
                     <p className="font-sans text-[13px] text-white/50 mt-1">Conoce a los miembros y líderes de este ministerio.</p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <select value={selectedTeam} onChange={e => setSelectedTeam(e.target.value)} className="px-4 py-2 bg-black/30 border border-white/10 rounded-full text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold">
-                      {AREAS.map(a => <option key={a} value={a}>{a}</option>)}
-                    </select>
+                    <Select value={selectedTeam} onValueChange={setSelectedTeam}>
+                      <SelectTrigger aria-label="Equipo" className={`${selectTriggerClass} w-44`}><SelectValue /></SelectTrigger>
+                      <SelectContent>{AREAS.map(a => <SelectItem key={a} value={a}>{a}</SelectItem>)}</SelectContent>
+                    </Select>
                     {isLeader && (
                       <button onClick={() => setShowMemberForm(true)} className="bg-white/10 hover:bg-white/20 text-white p-2 rounded-full transition-colors"><Plus size={18}/></button>
                     )}
@@ -350,13 +345,13 @@ export default function PanelVoluntarios() {
                 </div>
 
                 {showMemberForm && (
-                  <div className="bg-black/20 p-6 rounded-2xl border border-white/10 mt-6">
+                  <div className="bg-calm-paper p-6 rounded-2xl border border-calm-line mt-6">
                     <h4 className="font-serif font-bold text-white text-[18px] mb-4">Añadir Miembro a {selectedTeam}</h4>
                     <div className="grid grid-cols-2 gap-4 mb-4">
-                      <input value={memberForm.name} onChange={e => setMemberForm({...memberForm, name: e.target.value})} placeholder="Nombre completo" className="w-full px-4 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
-                      <input value={memberForm.role} onChange={e => setMemberForm({...memberForm, role: e.target.value})} placeholder="Rol (Ej: Coordinador, Apoyo)" className="w-full px-4 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
-                      <input value={memberForm.email} onChange={e => setMemberForm({...memberForm, email: e.target.value})} placeholder="Email" className="w-full px-4 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
-                      <input value={memberForm.phone} onChange={e => setMemberForm({...memberForm, phone: e.target.value})} placeholder="Teléfono" className="w-full px-4 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+                      <input value={memberForm.name} onChange={e => setMemberForm({...memberForm, name: e.target.value})} placeholder="Nombre completo" className={inputClass} />
+                      <input value={memberForm.role} onChange={e => setMemberForm({...memberForm, role: e.target.value})} placeholder="Rol (Ej: Coordinador, Apoyo)" className={inputClass} />
+                      <input value={memberForm.email} onChange={e => setMemberForm({...memberForm, email: e.target.value})} placeholder="Email" className={inputClass} />
+                      <input value={memberForm.phone} onChange={e => setMemberForm({...memberForm, phone: e.target.value})} placeholder="Teléfono" className={inputClass} />
                       
                       <div className="col-span-2">
                         <label className="block text-[11px] text-white/50 mb-2">Foto de Perfil (Opcional)</label>
@@ -385,23 +380,24 @@ export default function PanelVoluntarios() {
                   <div className="space-y-4">
                     <div>
                       <label className="block font-sans text-[11px] font-bold text-white/50 uppercase tracking-wider mb-2">Ministerio / Área</label>
-                      <select value={formAdmin.area} onChange={e => setFormAdmin({...formAdmin, area: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold">
-                        {AREAS.map(a => <option key={a} value={a} className="bg-ndfm-dark">{a}</option>)}
-                      </select>
+                      <Select value={formAdmin.area} onValueChange={v => setFormAdmin({...formAdmin, area: v})}>
+                        <SelectTrigger aria-label="Ministerio / Área" className={`${selectTriggerClass} w-full`}><SelectValue /></SelectTrigger>
+                        <SelectContent>{AREAS.map(a => <SelectItem key={a} value={a}>{a}</SelectItem>)}</SelectContent>
+                      </Select>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <label className="block font-sans text-[11px] font-bold text-white/50 uppercase tracking-wider mb-2">Fecha</label>
-                        <input type="date" value={formAdmin.date} onChange={e => setFormAdmin({...formAdmin, date: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+                        <input type="date" value={formAdmin.date} onChange={e => setFormAdmin({...formAdmin, date: e.target.value})} className={inputClass} />
                       </div>
                       <div>
                         <label className="block font-sans text-[11px] font-bold text-white/50 uppercase tracking-wider mb-2">Hora</label>
-                        <input type="time" value={formAdmin.time} onChange={e => setFormAdmin({...formAdmin, time: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+                        <input type="time" value={formAdmin.time} onChange={e => setFormAdmin({...formAdmin, time: e.target.value})} className={inputClass} />
                       </div>
                     </div>
                     <div>
                       <label className="block font-sans text-[11px] font-bold text-white/50 uppercase tracking-wider mb-2">Cantidad de Voluntarios (Cupos)</label>
-                      <input type="number" min="1" max="20" value={formAdmin.cantidad} onChange={e => setFormAdmin({...formAdmin, cantidad: parseInt(e.target.value) || 1})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
+                      <input type="number" min="1" max="20" value={formAdmin.cantidad} onChange={e => setFormAdmin({...formAdmin, cantidad: parseInt(e.target.value) || 1})} className={inputClass} />
                     </div>
                     
                     <button onClick={crearTurnosAdmin} className="w-full mt-4 flex items-center justify-center gap-2 bg-white text-ndfm-dark font-sans font-bold text-[14px] px-8 py-4 rounded-xl hover:bg-white/90 transition-all">
