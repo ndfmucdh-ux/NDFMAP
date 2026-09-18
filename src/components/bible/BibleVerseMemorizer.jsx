@@ -3,12 +3,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Zap, Eye, EyeOff, CheckCircle2, RotateCcw, ChevronDown, Star } from "lucide-react";
 
 const MEMORIZE_VERSES = [
-  { ref: "Josué 1:9", text: "Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes, porque Jehová tu Dios estará contigo en dondequiera que vayas." },
+  { ref: "Josué 1:9", text: "Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes, porque Jehová tu el Padre estará contigo en dondequiera que vayas." },
   { ref: "Filipenses 4:13", text: "Todo lo puedo en Cristo que me fortalece." },
   { ref: "Salmos 23:1", text: "Jehová es mi pastor; nada me faltará." },
-  { ref: "Romanos 8:28", text: "Y sabemos que a los que aman a Dios, todas las cosas les ayudan a bien, esto es, a los que conforme a su propósito son llamados." },
+  { ref: "Romanos 8:28", text: "Y sabemos que a los que aman al Padre, todas las cosas les ayudan a bien, esto es, a los que conforme a su propósito son llamados." },
   { ref: "Proverbios 3:5-6", text: "Fíate de Jehová de todo tu corazón, y no te apoyes en tu propia prudencia. Reconócelo en todos tus caminos, y él enderezará tus veredas." },
-  { ref: "Isaías 41:10", text: "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia." },
+  { ref: "Isaías 41:10", text: "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu el Padre que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia." },
   { ref: "Jeremías 29:11", text: "Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis." },
 ];
 

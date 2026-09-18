@@ -10,7 +10,7 @@ const CRECER_ITEMS = [
   { tag: "RUTAS", label: "Rutas de Aprendizaje", sub: "Aprendizaje paso a paso", href: "/rutas", image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=200&q=60" },
   { tag: "RETOS", label: "Retos Espirituales", sub: "Desafíos semanales", href: "/retos", image: "https://images.unsplash.com/photo-1476234251651-f353703a034d?w=200&q=60" },
   { tag: "MENTORÍA", label: "Mentoría", sub: "Mentoría 1-a-1", href: "/mentoria", image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&q=60" },
-  { tag: "NOTAS", label: "Notas Espirituales", sub: "Lo que Dios te habla", href: "/notas", image: "https://images.unsplash.com/photo-1517842645767-c639042777db?w=200&q=60" },
+  { tag: "NOTAS", label: "Notas Espirituales", sub: "Lo que el Padre te habla", href: "/notas", image: "https://images.unsplash.com/photo-1517842645767-c639042777db?w=200&q=60" },
   { tag: "UNIVERSIDAD", label: "Universidad: Dimensiones", sub: "Escuela Dimensiones", href: "/universidad", image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=200&q=60" },
 ];
 

@@ -17,7 +17,7 @@ const CANALES = [
   { id: "Discipulado", name: "Discipulado 2025", desc: "Estudios bíblicos y crecimiento", image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=200&q=80" },
   { id: "Mujeres", name: "Mujeres en Fe", desc: "Hijas del Rey community", image: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=200&q=80" },
   { id: "Eventos", name: "Eventos", desc: "Coordinación de próximos eventos", image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=200&q=80" },
-  { id: "Testimonios", name: "Testimonios", desc: "Comparte lo que Dios hizo", image: "https://images.unsplash.com/photo-1533227268428-f9ed0900fb3b?w=200&q=80" },
+  { id: "Testimonios", name: "Testimonios", desc: "Comparte lo que el Padre hizo", image: "https://images.unsplash.com/photo-1533227268428-f9ed0900fb3b?w=200&q=80" },
 ];
 
 const EMOJIS = ["😊","😂","❤️","🙏","🔥","🙌","👍","👏","💪","🎉","✨","💯","🤗","😇","🥳","❤️‍🔥"];
@@ -420,7 +420,7 @@ function ChannelRow({ channel, onSelect }) {
     "Oracion": { last: "Orando por la familia Mendez 🙏", time: "3 hrs", unread: 0 },
     "Discipulado": { last: "Clase de mañana cancelada", time: "Ayer", unread: 0 },
     "Eventos": { last: "Confirmado el evento del sábado", time: "Ayer", unread: 0 },
-    "Testimonios": { last: "Dios es fiel siempre ❤️", time: "2 días", unread: 0 },
+    "Testimonios": { last: "El Padre es fiel siempre ❤️", time: "2 días", unread: 0 },
   };
   const info = mockData[channel.id] || { last: channel.desc, time: "", unread: 0 };
 

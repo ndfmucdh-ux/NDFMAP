@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import { Crown, Heart, Globe, BookOpen } from "lucide-react";
 
 const PILLARS = [
-  { icon: Crown, label: "Diseño", desc: "Restaurar el diseño original del Padre en cada creyente — levantar hijos con identidad que manifiesten el Reino de Dios en la tierra." },
+  { icon: Crown, label: "Diseño", desc: "Restaurar el diseño original del Padre en cada creyente — levantar hijos con identidad que manifiesten el Reino del Padre en la tierra." },
   { icon: Heart, label: "Paternidad", desc: "Erradicar la orfandad espiritual formando hijos maduros que vivan bajo cobertura apostólica y relación padre-hijo." },
-  { icon: Globe, label: "Reino", desc: "Establecer la cultura, gobierno y manifestación del poder de Dios a través de 138 iglesias en 15 países." },
+  { icon: Globe, label: "Reino", desc: "Establecer la cultura, gobierno y manifestación del poder del Padre a través de 138 iglesias en 15 países." },
   { icon: BookOpen, label: "Gobierno", desc: "Palabra revelada que establece estructura apostólica, orden profético y autoridad delegada en cada esfera." },
 ];
 

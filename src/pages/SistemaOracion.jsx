@@ -91,7 +91,7 @@ export default function SistemaOracion() {
     setAiReflection(null);
     try {
       const result = await base44.integrations.Core.InvokeLLM({
-        prompt: `Eres un consejero pastoral compasivo de la iglesia Nación de Fe Michigan. Analiza esta petición de oración y genera una reflexión bíblica breve y personalizada de aliento.\n\nPetición: "${p.texto}"\nCategoría: ${p.categoria}\n\nIMPORTANTE: Usa "Padre" en vez de "Dios". Usa "Las Escrituras del Padre" en vez de "Palabra de Dios".\n\nGenera:\n1. Un versículo bíblico de aliento relevante (cita completa)\n2. Una reflexión pastoral breve (2-3 oraciones máximo)\n3. Una oración corta de intercesión personalizada (2 oraciones)`,
+        prompt: `Eres un consejero pastoral compasivo de la iglesia Nación de Fe Michigan. Analiza esta petición de oración y genera una reflexión bíblica breve y personalizada de aliento.\n\nPetición: "${p.texto}"\nCategoría: ${p.categoria}\n\nIMPORTANTE: Usa "Padre" en vez de "El Padre". Usa "Las Escrituras del Padre" en vez de "Palabra del Padre".\n\nGenera:\n1. Un versículo bíblico de aliento relevante (cita completa)\n2. Una reflexión pastoral breve (2-3 oraciones máximo)\n3. Una oración corta de intercesión personalizada (2 oraciones)`,
         response_json_schema: {
           type: "object",
           properties: { versiculo: { type: "string" }, reflexion: { type: "string" }, oracion: { type: "string" } },

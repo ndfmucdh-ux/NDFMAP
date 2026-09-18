@@ -7,7 +7,7 @@ const TOPICS = [
     id: "ansiedad", icon: Heart, label: "Ansiedad", color: "rose",
     gradient: "from-rose-500/20 to-pink-500/10", border: "border-rose-400/20",
     verses: [
-      { ref: "Filipenses 4:6-7", text: "Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias." },
+      { ref: "Filipenses 4:6-7", text: "Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante del Padre en toda oración y ruego, con acción de gracias." },
       { ref: "1 Pedro 5:7", text: "Echando toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros." },
       { ref: "Mateo 6:34", text: "No os afanéis por el día de mañana, porque el día de mañana traerá su afán." },
     ]
@@ -36,7 +36,7 @@ const TOPICS = [
     verses: [
       { ref: "Josué 1:9", text: "Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes." },
       { ref: "Isaías 40:31", text: "Los que esperan a Jehová tendrán nuevas fuerzas; levantarán alas como las águilas." },
-      { ref: "2 Timoteo 1:7", text: "Porque no nos ha dado Dios espíritu de cobardía, sino de poder, de amor y de dominio propio." },
+      { ref: "2 Timoteo 1:7", text: "Porque no nos ha dado el Padre espíritu de cobardía, sino de poder, de amor y de dominio propio." },
     ]
   },
   {

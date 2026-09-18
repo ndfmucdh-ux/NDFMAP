@@ -61,7 +61,7 @@ const TOUR_STEPS = [
     description: "Comparte peticiones de oración, únete a círculos de intercesión y lleva un registro.",
     image: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1200&q=80",
     gradient: "from-rose-500 to-pink-600", color: "rose", action: { label: "Ir a Oración", href: "/oracion" },
-    tips: ["Marca cuando Dios responda tu oración", "Tus peticiones pueden ser anónimas"],
+    tips: ["Marca cuando el Padre responda tu oración", "Tus peticiones pueden ser anónimas"],
   },
   {
     id: "eventos", icon: Calendar, title: "Eventos y Calendario", subtitle: "No te pierdas nada",

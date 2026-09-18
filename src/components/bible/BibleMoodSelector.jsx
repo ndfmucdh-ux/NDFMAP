@@ -11,7 +11,7 @@ const MOODS = [
       { ref: "Salmos 34:18", text: "Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu." },
       { ref: "Salmos 147:3", text: "Él sana a los quebrantados de corazón, y venda sus heridas." },
       { ref: "Mateo 5:4", text: "Bienaventurados los que lloran, porque ellos recibirán consolación." },
-      { ref: "Isaías 41:10", text: "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios." },
+      { ref: "Isaías 41:10", text: "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu el Padre." },
     ]
   },
   {
@@ -30,7 +30,7 @@ const MOODS = [
     gradient: "from-rose-500 to-red-500", glow: "shadow-[0_0_30px_rgba(244,63,94,0.3)]",
     bg: "from-rose-500/20 to-red-500/10", border: "border-rose-400/30", color: "text-rose-400",
     verses: [
-      { ref: "Filipenses 4:6-7", text: "Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios." },
+      { ref: "Filipenses 4:6-7", text: "Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante del Padre." },
       { ref: "1 Pedro 5:7", text: "Echando toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros." },
       { ref: "Salmos 55:22", text: "Echa sobre Jehová tu carga, y él te sustentará." },
       { ref: "Isaías 26:3", text: "Tú guardarás en completa paz a aquel cuyo pensamiento en ti persevera." },
@@ -41,9 +41,9 @@ const MOODS = [
     gradient: "from-emerald-500 to-teal-500", glow: "shadow-[0_0_30px_rgba(16,185,129,0.3)]",
     bg: "from-emerald-500/20 to-teal-500/10", border: "border-emerald-400/30", color: "text-emerald-400",
     verses: [
-      { ref: "1 Tesalonicenses 5:18", text: "Dad gracias en todo, porque esta es la voluntad de Dios para con vosotros." },
+      { ref: "1 Tesalonicenses 5:18", text: "Dad gracias en todo, porque esta es la voluntad del Padre para con vosotros." },
       { ref: "Salmos 107:1", text: "Alabad a Jehová, porque él es bueno; porque para siempre es su misericordia." },
-      { ref: "Colosenses 3:17", text: "Todo lo que hacéis, de palabra o de hecho, hacedlo todo en el nombre del Señor Jesús, dando gracias a Dios." },
+      { ref: "Colosenses 3:17", text: "Todo lo que hacéis, de palabra o de hecho, hacedlo todo en el nombre del Señor Jesús, dando gracias al Padre." },
       { ref: "Salmos 100:4", text: "Entrad por sus puertas con acción de gracias, por sus atrios con alabanza." },
     ]
   },

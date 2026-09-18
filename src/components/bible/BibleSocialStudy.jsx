@@ -58,7 +58,7 @@ export default function BibleSocialStudy({ bookName, chapter, isDark, bgCard }) 
           </motion.div>
           <div className="text-left">
             <p className={`font-serif font-bold text-[16px] ${isDark ? 'text-white' : 'text-gray-900'}`}>Estudio en Comunidad</p>
-            <p className={`font-sans text-[11px] ${isDark ? 'text-white/45' : 'text-gray-500'}`}>Comparte lo que Dios te habla en {bookName} {chapter}</p>
+            <p className={`font-sans text-[11px] ${isDark ? 'text-white/45' : 'text-gray-500'}`}>Comparte lo que el Padre te habla en {bookName} {chapter}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">

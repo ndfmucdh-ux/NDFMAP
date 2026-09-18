@@ -10,7 +10,7 @@ export default function TelegramPanel() {
 
   const TEMPLATES = [
     { label: "🙏 Invitación Servicio", text: "🙏 <b>¡Te esperamos este domingo!</b>\n\nServicio a las 10:00 AM\n📍 Nación de Fe Michigan\n\n¡Ven y trae a tu familia! 🙌" },
-    { label: "📖 Devocional", text: "📖 <b>Devocional del día</b>\n\n\"Porque yo sé los planes que tengo para ustedes\" - Jeremías 29:11\n\n¡Dios tiene un propósito para tu vida! 🌟" },
+    { label: "📖 Devocional", text: "📖 <b>Devocional del día</b>\n\n\"Porque yo sé los planes que tengo para ustedes\" - Jeremías 29:11\n\n¡El Padre tiene un propósito para tu vida! 🌟" },
     { label: "🎉 Evento", text: "🎉 <b>¡Evento Especial!</b>\n\n📅 Fecha: \n⏰ Hora: \n📍 Lugar: Nación de Fe Michigan\n\n¡No te lo pierdas! Confirma tu asistencia." },
     { label: "📢 Anuncio", text: "📢 <b>Anuncio Importante</b>\n\n" },
   ];

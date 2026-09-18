@@ -8,7 +8,7 @@ const MOCK_TESTIMONIALS = [
   { nombre: "Ana L.", texto: "Vine buscando respuestas y encontré al Padre que siempre estuvo ahí. NDFM fue el lugar.", categoria: "Identidad" },
   { nombre: "Javier M.", texto: "Servir en el equipo de alabanza ha sido la mayor bendición. El Padre es fiel.", categoria: "Servicio" },
   { nombre: "Patricia S.", texto: "Mis hijos aman SuperKids. Ver cómo crecen en fe no tiene precio. Gracias NDFM.", categoria: "Familia" },
-  { nombre: "Miguel T.", texto: "Después de años alejado de Dios, llegué a NDFM y encontré gracia. Hoy soy un hombre nuevo.", categoria: "Restauración" },
+  { nombre: "Miguel T.", texto: "Después de años alejado del Padre, llegué a NDFM y encontré gracia. Hoy soy un hombre nuevo.", categoria: "Restauración" },
 ];
 
 export default function TestimonialsSection() {

@@ -38,7 +38,7 @@ export default function QuienesSomosSection() {
               </p>
               <blockquote className="border-l-[3px] border-ndfm-gold pl-3 py-1.5 mb-5 bg-ndfm-gold/5 rounded-r-xl">
                 <p className="font-serif italic text-ndfm-gold-light text-[13px] leading-relaxed">
-                  "Porque todos los que son guiados por el Espíritu de Dios, estos son hijos de Dios."
+                  "Porque todos los que son guiados por el Espíritu del Padre, estos son hijos del Padre."
                 </p>
                 <cite className="font-sans text-[10px] text-white/40 mt-1 block not-italic tracking-wider">— Romanos 8:14-17</cite>
               </blockquote>
@@ -68,7 +68,7 @@ export default function QuienesSomosSection() {
                 Nación de Fe Michigan es una iglesia hispana en el corazón de Michigan, comprometida con revelar el corazón del Padre a cada generación.
               </p>
               <blockquote className="border-l-4 border-ndfm-gold pl-4 py-2 mb-8">
-                <p className="font-serif italic text-ndfm-gold-light text-[16px] leading-relaxed">"Porque todos los que son guiados por el Espíritu de Dios, estos son hijos de Dios."</p>
+                <p className="font-serif italic text-ndfm-gold-light text-[16px] leading-relaxed">"Porque todos los que son guiados por el Espíritu del Padre, estos son hijos del Padre."</p>
                 <cite className="font-sans text-[11px] text-white/40 mt-2 block not-italic tracking-wider">— Romanos 8:14-17</cite>
               </blockquote>
             </div>

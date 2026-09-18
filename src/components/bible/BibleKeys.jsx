@@ -4,11 +4,11 @@ import { Key, Plus, Loader2, ChevronDown, X, Search, FolderPlus, Trash2, Sparkle
 import { base44 } from "@/api/base44Client";
 
 const DEFAULT_TOPICS = [
-  { id: "amor", label: "Amor", emoji: "❤️", color: "from-rose-500/20 to-pink-500/10", border: "border-rose-400/25", text: "text-rose-400", query: "amor de Dios, amor al prójimo" },
-  { id: "fe", label: "Fe", emoji: "✝️", color: "from-amber-500/20 to-yellow-500/10", border: "border-amber-400/25", text: "text-amber-400", query: "fe, creer, confianza en Dios" },
+  { id: "amor", label: "Amor", emoji: "❤️", color: "from-rose-500/20 to-pink-500/10", border: "border-rose-400/25", text: "text-rose-400", query: "amor del Padre, amor al prójimo" },
+  { id: "fe", label: "Fe", emoji: "✝️", color: "from-amber-500/20 to-yellow-500/10", border: "border-amber-400/25", text: "text-amber-400", query: "fe, creer, confianza en el Padre" },
   { id: "temor", label: "No Temas", emoji: "🛡️", color: "from-sky-500/20 to-blue-500/10", border: "border-sky-400/25", text: "text-sky-400", query: "no temas, no tengas miedo, valentía" },
   { id: "valentia", label: "Valentía", emoji: "🦁", color: "from-orange-500/20 to-red-500/10", border: "border-orange-400/25", text: "text-orange-400", query: "esfuérzate, sé valiente, fortaleza" },
-  { id: "esperanza", label: "Esperanza", emoji: "🌅", color: "from-emerald-500/20 to-teal-500/10", border: "border-emerald-400/25", text: "text-emerald-400", query: "esperanza, futuro, promesas de Dios" },
+  { id: "esperanza", label: "Esperanza", emoji: "🌅", color: "from-emerald-500/20 to-teal-500/10", border: "border-emerald-400/25", text: "text-emerald-400", query: "esperanza, futuro, promesas del Padre" },
   { id: "sanidad", label: "Sanidad", emoji: "💊", color: "from-violet-500/20 to-purple-500/10", border: "border-violet-400/25", text: "text-violet-400", query: "sanidad, curación, restauración" },
   { id: "paz", label: "Paz", emoji: "🕊️", color: "from-cyan-500/20 to-teal-500/10", border: "border-cyan-400/25", text: "text-cyan-400", query: "paz, tranquilidad, reposo" },
   { id: "perdon", label: "Perdón", emoji: "🤝", color: "from-indigo-500/20 to-blue-500/10", border: "border-indigo-400/25", text: "text-indigo-400", query: "perdón, misericordia, gracia" },

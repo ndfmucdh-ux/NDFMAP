@@ -26,8 +26,8 @@ export default function AdminClaseForm({ initialData, onSave, onClose }) {
         prompt: `Eres un pastor y maestro bíblico de la iglesia Nación de Fe Michigan. Genera una clase de discipulado completa con el siguiente título: "${form.title}" para nivel "${form.level}".
 
 INSTRUCCIONES OBLIGATORIAS:
-- Usa "Padre" en vez de "Dios" en todo momento.
-- Usa "Las Escrituras del Padre" en vez de "Palabra de Dios".
+- Usa "Padre" en vez de "El Padre" en todo momento.
+- Usa "Las Escrituras del Padre" en vez de "Palabra del Padre".
 - Escribe desde una perspectiva de VICTORIA, la obra completa de la cruz. Nunca desde victimismo.
 - El tono debe ser cálido, pastoral, invitante y profesional.
 
@@ -101,8 +101,8 @@ FORMATO EXACTO (usa Markdown):
           prompt: `Toma el siguiente texto de una clase y reformatéalo EXACTAMENTE en el formato de clase de discipulado de Nación de Fe Michigan. Usa Markdown.
 
 INSTRUCCIONES:
-- Usa "Padre" en vez de "Dios".
-- Usa "Las Escrituras del Padre" en vez de "Palabra de Dios".
+- Usa "Padre" en vez de "El Padre".
+- Usa "Las Escrituras del Padre" en vez de "Palabra del Padre".
 - Perspectiva de VICTORIA, obra completa de la cruz.
 
 FORMATO:

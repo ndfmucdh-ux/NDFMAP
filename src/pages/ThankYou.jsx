@@ -41,7 +41,7 @@ export default function ThankYou() {
             Tu transacción ha sido procesada correctamente. Recibirás un correo de confirmación en breve.
           </p>
           <p className="font-serif italic text-ndfm-gold/50 text-[13px] mb-10">
-            "Dios ama al dador alegre" — 2 Corintios 9:7
+            "El Padre ama al dador alegre" — 2 Corintios 9:7
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">

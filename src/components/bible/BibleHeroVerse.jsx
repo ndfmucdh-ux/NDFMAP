@@ -3,10 +3,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { BookOpen, ChevronLeft, ChevronRight, Share2, Volume2, VolumeX } from "lucide-react";
 
 const HERO_VERSES = [
-  { text: "Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito...", ref: "Juan 3:16", bg: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=900&q=80", gradient: "from-amber-900/90 to-ndfm-gold/30" },
+  { text: "Porque de tal manera amó el Padre al mundo, que ha dado a su Hijo unigénito...", ref: "Juan 3:16", bg: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=900&q=80", gradient: "from-amber-900/90 to-ndfm-gold/30" },
   { text: "El Señor es mi pastor; nada me faltará.", ref: "Salmos 23:1", bg: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=900&q=80", gradient: "from-emerald-900/90 to-teal-600/30" },
   { text: "Todo lo puedo en Cristo que me fortalece.", ref: "Filipenses 4:13", bg: "https://images.unsplash.com/photo-1507400492013-162706c8c05e?w=900&q=80", gradient: "from-indigo-900/90 to-violet-600/30" },
-  { text: "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios.", ref: "Isaías 41:10", bg: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900&q=80", gradient: "from-sky-900/90 to-blue-600/30" },
+  { text: "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu el Padre.", ref: "Isaías 41:10", bg: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900&q=80", gradient: "from-sky-900/90 to-blue-600/30" },
   { text: "Confía en el Señor de todo tu corazón, y no te apoyes en tu propia prudencia.", ref: "Proverbios 3:5", bg: "https://images.unsplash.com/photo-1501854140801-50d01698950b?w=900&q=80", gradient: "from-rose-900/90 to-pink-600/30" },
 ];
 

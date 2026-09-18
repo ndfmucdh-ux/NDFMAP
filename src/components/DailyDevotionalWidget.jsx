@@ -68,7 +68,7 @@ export default function DailyDevotionalWidget() {
           
           <div className="bg-black/30 p-4 rounded-xl border border-white/5 mb-6">
             <h4 className="font-sans font-bold text-ndfm-gold text-[12px] uppercase tracking-wider mb-2 flex items-center gap-2"><Star size={14}/> Acción Práctica</h4>
-            <div className="font-serif text-white/60 text-[14px] line-clamp-2" dangerouslySetInnerHTML={{ __html: devocional.aplicacion || "Aplica esta palabra hoy orando y compartiendo con alguien lo que Dios te habló." }} />
+            <div className="font-serif text-white/60 text-[14px] line-clamp-2" dangerouslySetInnerHTML={{ __html: devocional.aplicacion || "Aplica esta palabra hoy orando y compartiendo con alguien lo que el Padre te habló." }} />
           </div>
 
           <div className="flex flex-wrap gap-4">

@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState } from "react";
 
 const PILLARS = [
-  { num: "01", title: "Fe", desc: "Creemos en el Dios de lo imposible. Nuestra fe es activa, viva y transformadora." },
+  { num: "01", title: "Fe", desc: "Creemos en el el Padre de lo imposible. Nuestra fe es activa, viva y transformadora." },
   { num: "02", title: "Discipulado", desc: "Formamos hijos e hijas del Padre que discipulan a otros con la misma pasión." },
   { num: "03", title: "Comunidad", desc: "Somos familia. La iglesia no es un evento, es una red de relaciones reales." },
   { num: "04", title: "Propósito", desc: "Cada miembro tiene un llamado único. Aquí descubrirás el tuyo y lo vivirás." },
