@@ -176,8 +176,8 @@ export default function RetosEspirituales() {
                 const joined = !!getProgress(reto.id);
                 return (
                   <motion.div key={reto.id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}
-                    className="bg-ndfm-surface border border-white/8 rounded-3xl overflow-hidden group hover:border-ndfm-gold/30 transition-all relative">
-                    <div className="relative h-[140px]">
+                    className="bg-calm-paper border border-calm-line rounded-2xl overflow-hidden group hover:border-calm-sage transition-colors relative flex flex-col">
+                    <div className="reading-photo-header relative h-[180px] overflow-hidden">
                       <img src={reto.cover_image_url || "https://images.unsplash.com/photo-1533227268428-f9ed0900fb3b?w=700&q=80"} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                       <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface to-transparent" />
                       <div className="absolute top-3 left-3 flex gap-2">
@@ -186,15 +186,15 @@ export default function RetosEspirituales() {
                       </div>
                       <UcdhWatermark className="absolute bottom-2 right-2" />
                     </div>
-                    <div className="p-5">
-                      <h3 className="font-serif font-bold text-white text-[16px] mb-2 group-hover:text-ndfm-gold transition-colors">{reto.title}</h3>
-                      <p className="font-sans text-[12px] text-white/40 line-clamp-2 mb-4">{reto.description}</p>
+                    <div className="p-4 flex flex-col flex-1">
+                                           <h3 className="font-heading font-bold text-calm-ink text-lg leading-snug mb-2 line-clamp-2">{reto.title}</h3>
+                      <p className="font-body text-xs text-calm-muted line-clamp-2 mb-4">{reto.description}</p>
                       <div className="flex items-center justify-between">
                         <span className="font-sans text-[10px] text-white/30 flex items-center gap-1"><Users size={10} /> {reto.participants_count || 0}</span>
                         <span className="font-sans text-[10px] text-ndfm-gold flex items-center gap-1"><Award size={10} /> +{reto.points_reward || 200} pts</span>
                       </div>
                       <button onClick={() => joined ? setActiveReto(reto) : handleJoin(reto)} disabled={joined && getProgress(reto.id)?.status === "completado"}
-                        className={`w-full mt-4 py-2.5 rounded-full font-sans font-bold text-[12px] transition-all flex items-center justify-center gap-2 ${joined ? "bg-green-500/15 text-green-400 border border-green-500/20" : `bg-gradient-to-r ${lvl.color} text-white shadow-lg hover:brightness-110`}`}>
+                                               className="w-full mt-auto min-h-11 rounded-xl font-body font-semibold text-xs transition-colors flex items-center justify-center gap-2 bg-calm-sage text-calm-paper disabled:opacity-60 hover:bg-calm-ink">
                         {joined ? (getProgress(reto.id)?.status === "completado" ? <><Trophy size={14} /> Completado</> : <><CheckCircle2 size={14} /> Continuar</>) : <><Flame size={14} /> Unirme al Reto</>}
                       </button>
                     </div>

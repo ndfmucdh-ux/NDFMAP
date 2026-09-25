@@ -1,3 +1,7 @@
-import WorkspacePage from '@/components/remodel/WorkspacePage';
-import { messageTabs } from '@/components/remodel/spaceTabs';
-export default function MensajesPage() { return <WorkspacePage title="Palabras para el camino." titleEn="Words for the journey." description="Mensajes recientes y series para escuchar, reflexionar y llevar la Palabra a tu vida." descriptionEn="Recent messages and series to listen to, reflect on, and carry into your life." tabs={messageTabs} />; }
+import { Navigate, useLocation } from 'react-router-dom';
+export default function MensajesPage() {
+  const { search, hash } = useLocation();
+  const params = new URLSearchParams(search);
+  if (!['mensajes', 'series'].includes(params.get('area'))) params.set('area', 'mensajes');
+  return <Navigate to={`/crecer?${params.toString()}${hash}`} replace />;
+}

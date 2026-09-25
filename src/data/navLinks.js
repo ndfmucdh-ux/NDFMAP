@@ -20,6 +20,10 @@ const navLinks = [
       { label: "Clases de Discipulado", href: "/clases-discipulado" },
       { label: "Rutas de Aprendizaje", href: "/rutas" },
       { label: "Retos Espirituales", href: "/retos" },
+      { label: "Mensajes", href: "/blog-predicaciones" },
+      { label: "Series", href: "/series-predicaciones" },
+      { label: "Audio & Podcasts", href: "/audio-sermones" },
+      { label: "Predicadores", href: "/predicadores" },
       { label: "Mentoría", href: "/mentoria" },
       { label: "Universidad: Dimensiones", href: "/universidad" },
       { label: "Notas Espirituales", href: "/notas" },
@@ -56,11 +60,7 @@ const navLinks = [
       { label: "Calendario", href: "/calendario" },
       { label: "Categorías de Eventos", href: "/categorias-eventos" },
       { label: "✦ Gather in Grace", href: "/gather" },
-      { type: "section", label: "Mensajes" },
-      { label: "Blog de Predicaciones", href: "/blog-predicaciones" },
-      { label: "Series", href: "/series-predicaciones" },
-      { label: "Audio & Podcasts", href: "/audio-sermones" },
-      { label: "Predicadores", href: "/predicadores" },
+
       {
         type: "pill", label: "Red Ap. FCD", href: "/red-fcd",
         image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png",
@@ -76,7 +76,6 @@ const navLinks = [
         type: "pill", label: "Red Apostólica Despertar", href: "/red-ucdh",
         image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f08d4ee24_AwakenApNetworkT-2.PNG",
         sub: [
-          { label: "Hub Awaken", href: "/red-ucdh" },
           { label: "Mensajes Awaken", href: "/sermones-ucdh" },
           { label: "Campus Awaken", href: "/multi-site-ucdh" },
         ],

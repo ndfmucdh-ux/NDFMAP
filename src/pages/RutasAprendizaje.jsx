@@ -166,7 +166,7 @@ export default function RutasAprendizaje() {
         )}
 
         {!activeRuta ? (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {loading ? (
               <div className="col-span-full flex justify-center py-20"><div className="w-8 h-8 border-4 border-ndfm-gold border-t-transparent rounded-full animate-spin" /></div>
             ) : rutas.length === 0 ? (
@@ -181,10 +181,10 @@ export default function RutasAprendizaje() {
               const isCompleted = myProg && myProg.completed_steps.length === ruta.steps.length;
 
               return (
-                <div key={ruta.id} className="bg-ndfm-surface border border-[rgba(209,171,92,0.12)] hover:border-[rgba(209,171,92,0.5)] rounded-[2rem] overflow-hidden flex flex-col group transition-all duration-500 shadow-[0_8px_32px_rgba(0,0,0,0.3)] hover:shadow-[0_16px_48px_rgba(209,171,92,0.15)] cursor-pointer" onClick={() => isEnrolled ? setActiveRuta(ruta) : handleEnroll(ruta)}>
-                  {ruta.image_url && (
-                    <div className="h-48 relative overflow-hidden bg-black">
-                      <img src={ruta.image_url} alt="" className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" />
+                <div key={ruta.id} className="bg-calm-paper border border-calm-line hover:border-calm-sage rounded-2xl overflow-hidden flex flex-col group transition-colors cursor-pointer" onClick={() => isEnrolled ? setActiveRuta(ruta) : handleEnroll(ruta)}>
+                  {(
+                    <div className="reading-photo-header h-[180px] relative overflow-hidden bg-calm-slate">
+                      <img src={ruta.image_url || "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=700&q=80"} alt="" className="w-full h-full object-cover opacity-80" />
                       <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface to-transparent" />
                       {isEnrolled && (
                         <div className="absolute top-4 right-4 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[10px] uppercase px-3 py-1 rounded-full shadow-lg z-10">
@@ -198,14 +198,14 @@ export default function RutasAprendizaje() {
                       )}
                     </div>
                   )}
-                  <div className="p-8 flex-1 flex flex-col">
-                    <h3 className="font-serif font-black text-white text-[22px] mb-2 group-hover:text-ndfm-gold transition-colors">{ruta.title}</h3>
+                  <div className="p-4 flex-1 flex flex-col">
+                    <h3 className="font-heading font-bold text-calm-ink text-lg leading-snug mb-2 line-clamp-2">{ruta.title}</h3>
                     {ruta.level && (
                       <span className="inline-block font-sans text-[9px] font-bold bg-ndfm-gold/15 text-ndfm-gold border border-ndfm-gold/30 px-3 py-1 rounded-full mb-3">
                         {{"Semilla":"🌱","Raíz":"🌿","Brote":"🌾","Árbol":"🌳","Fruto":"🍇"}[ruta.level]} Nivel {ruta.level}
                       </span>
                     )}
-                    <p className="font-sans text-[13px] text-white/60 leading-relaxed mb-6 line-clamp-3">{ruta.description}</p>
+                    <p className="font-body text-xs text-calm-muted leading-relaxed mb-4 line-clamp-2">{ruta.description}</p>
                     
                     <div className="mt-auto">
                       <div className="flex items-center gap-2 mb-4">

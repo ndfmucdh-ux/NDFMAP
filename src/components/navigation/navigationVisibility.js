@@ -14,8 +14,8 @@ export function visibleNavigation(items = []) {
     const canonical = canonicalSpaceUrl(item.href);
     const path = canonical?.split('?')[0];
     const identity = ministryIdentity(item.href);
-    return { ...item, href: titles[path] ? path : canonical,
-      label: item.items ? item.label : identity?.name || titles[path] || item.label,
+    return { ...item, href: item.items && titles[path] ? path : canonical,
+      label: item.items ? item.label : canonical?.includes('area=') ? item.label : identity?.name || titles[path] || item.label,
       ...(item.items ? { items: visibleNavigation(item.items) } : {}),
       ...(item.sub ? { sub: visibleNavigation(item.sub) } : {}),
     };

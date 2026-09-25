@@ -214,7 +214,7 @@ export default function PlanesLectura() {
                     role="button" tabIndex={0} aria-label={t('plans.openPlan', { title: plan.title })}
                     onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedId(expandedId === plan.id ? null : plan.id); } }}
                     onClick={() => setExpandedId(expandedId === plan.id ? null : plan.id)}
-                    className="reading-photo-header relative h-[260px] rounded-[2rem] overflow-hidden cursor-pointer group shadow-[0_20px_60px_rgba(0,0,0,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
+                    className="reading-photo-header relative h-[180px] rounded-2xl overflow-hidden cursor-pointer group border border-calm-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
                     <img src={plan.image_url} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
                     <div className="absolute inset-0 p-6 flex flex-col justify-end">
@@ -286,7 +286,7 @@ export default function PlanesLectura() {
         )}
 
         {/* Plan Cards */}
-        <div className="space-y-5 max-w-[880px] mx-auto">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 max-w-[1200px] mx-auto">
           {filtered.length === 0 && <p role="status" className="text-center font-serif text-white/60 text-[16px] py-12">{t('plans.empty')}</p>}
           {filtered.map(plan => {
             const prog = myProgress.find(p => p.plan_id === plan.id);
@@ -296,9 +296,9 @@ export default function PlanesLectura() {
             const isDbPlan = !String(plan.id).startsWith("p");
 
             return (
-              <div key={plan.id} className={`relative rounded-[1.5rem] overflow-hidden transition-all duration-500 ${isOpen ? `${style.border} border-2 shadow-[0_16px_48px_rgba(0,0,0,0.3)]` : "border border-white/8 hover:border-white/15"}`}>
+              <div key={plan.id} className={`relative rounded-2xl overflow-hidden bg-calm-paper transition-colors ${isOpen ? 'md:col-span-2 lg:col-span-3 border-2 border-calm-sage' : 'border border-calm-line hover:border-calm-sage'}`}>
                 <AwakenWatermark />
-                <div id={`plan-${plan.id}`} role="button" tabIndex={0} aria-expanded={isOpen} aria-label={t('plans.openPlan', { title: plan.title })} className="reading-photo-header relative h-[140px] md:h-[200px] overflow-hidden cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage" onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedId(isOpen ? null : plan.id); } }} onClick={() => {
+                <div id={`plan-${plan.id}`} role="button" tabIndex={0} aria-expanded={isOpen} aria-label={t('plans.openPlan', { title: plan.title })} className="reading-photo-header relative h-[180px] overflow-hidden cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage" onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedId(isOpen ? null : plan.id); } }} onClick={() => {
                 const newId = isOpen ? null : plan.id;
                 setExpandedId(newId);
                 if (newId) setTimeout(() => document.getElementById(`plan-${plan.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
@@ -325,7 +325,7 @@ export default function PlanesLectura() {
                     </div>
                   )}
                   <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6 z-10">
-                    <h3 className="font-serif font-black text-white text-[20px] md:text-[24px] leading-tight mb-1">{plan.title}</h3>
+                    <h3 className="font-heading font-bold text-white text-[18px] leading-tight mb-1 line-clamp-2">{plan.title}</h3>
                     <p className="font-sans text-[11px] text-white/50 line-clamp-1">{plan.description}</p>
                     {prog && <div className="mt-2 max-w-[300px]"><div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="h-2 bg-white/20 rounded-full overflow-hidden"><div className="h-full bg-ndfm-gold rounded-full" style={{ width: `${pct}%` }} /></div><span className="font-sans text-[10px] text-ndfm-gold font-bold mt-1 block">{t('plans.progress', { pct: formatNumber(pct), day: prog.current_day })}</span></div>}
                     {isOpen && <div className="absolute bottom-5 right-6"><div className="w-10 h-10 rounded-full bg-ndfm-gold/20 flex items-center justify-center"><ChevronUp size={20} className="text-ndfm-gold" /></div></div>}

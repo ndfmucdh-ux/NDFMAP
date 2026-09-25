@@ -4,7 +4,7 @@ import { base44 } from "@/api/base44Client";
 import AiImageGenerator from "../AiImageGenerator";
 import ImagePositionEditor from "./ImagePositionEditor";
 
-export default function AdminHeroEditor({ pageId, current, defaults, onSave, onClose }) {
+export default function AdminHeroEditor({ pageId, current, defaults, onSave, onClose, showTag = true }) {
   const [form, setForm] = useState({
     tag: current?.tag || defaults.tag || "",
     title: current?.title || defaults.title || "",
@@ -64,10 +64,10 @@ export default function AdminHeroEditor({ pageId, current, defaults, onSave, onC
             onChange={({ posX, posY, scale }) => setForm({ ...form, image_position_x: posX, image_position_y: posY, image_scale: scale })}
           />
 
-          <div>
+          {showTag && <div>
             <label className="block text-[11px] font-sans text-white/50 uppercase tracking-wider mb-2">Etiqueta (Tag)</label>
             <input value={form.tag} onChange={e => setForm({ ...form, tag: e.target.value })} className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-[14px] text-white focus:border-ndfm-gold outline-none" />
-          </div>
+          </div>}
 
           <div>
             <label className="block text-[11px] font-sans text-white/50 uppercase tracking-wider mb-2">Título</label>

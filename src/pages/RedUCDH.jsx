@@ -75,7 +75,6 @@ export default function RedUCDH() {
   }, []);
 
   const heroImage = heroData?.image_url || HEADER_IMAGE;
-  const heroTag = "AWAKEN APOSTOLIC NETWORK";
   const heroTitle = heroData?.title || "Despierta. Equipa. Envía.";
   const heroSubtitle = heroData?.subtitle || "Una red apostólica dedicada a formar hijos, equipar líderes y extender el Reino desde Michigan hacia las naciones.";
 
@@ -84,7 +83,7 @@ export default function RedUCDH() {
       <Nav />
 
       {/* ═══ HERO ═══ */}
-      <section className="relative overflow-hidden">
+      <section className="reading-photo-header relative overflow-hidden">
         <div className="absolute inset-0">
           <img src={heroImage} alt="" className="w-full h-full object-cover"
             style={{ objectPosition: `${heroData?.image_position_x ?? 50}% ${heroData?.image_position_y ?? 35}%`, transform: (heroData?.image_scale ?? 100) !== 100 ? `scale(${heroData.image_scale / 100})` : undefined, transformOrigin: `${heroData?.image_position_x ?? 50}% ${heroData?.image_position_y ?? 35}%`, backgroundColor: '#171411' }} />
@@ -105,9 +104,6 @@ export default function RedUCDH() {
           </div>
 
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
-            <span className="inline-flex items-center gap-2 bg-ndfm-gold/15 border border-ndfm-gold/40 text-ndfm-gold font-sans text-[10px] font-black tracking-[4px] uppercase px-6 py-2 rounded-full mb-5 backdrop-blur shadow-lg">
-              {heroTag}
-            </span>
             <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(30px,7vw,68px)", lineHeight: 1 }}>
               {heroTitle.includes("de Hijos") ? <>Una Casa <span className="text-ndfm-gold">de Hijos</span></> : heroTitle}
             </h1>
@@ -122,8 +118,9 @@ export default function RedUCDH() {
       {editingHero && (
         <AdminHeroEditor
           pageId={PAGE_ID}
+          showTag={false}
           current={heroData}
-          defaults={{ image_url: HEADER_IMAGE, tag: "AWAKEN APOSTOLIC NETWORK", title: "Despierta. Equipa. Envía.", subtitle: "Una red apostólica dedicada a formar hijos, equipar líderes y extender el Reino desde Michigan hacia las naciones." }}
+          defaults={{ image_url: HEADER_IMAGE, title: "Despierta. Equipa. Envía.", subtitle: "Una red apostólica dedicada a formar hijos, equipar líderes y extender el Reino desde Michigan hacia las naciones." }}
           onSave={(updated) => { setHeroData(updated); setEditingHero(false); }}
           onClose={() => setEditingHero(false)}
         />
