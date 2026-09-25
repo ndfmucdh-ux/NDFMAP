@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import CareDialog from '@/components/pastoral/CareDialog';
 import { X, Save, Search, Plus, UserPlus, Shield, AlertTriangle, Users } from "lucide-react";
 
 const ALERT_TYPES = [
@@ -104,19 +105,19 @@ export default function PastoralAlertForm({ alert: existingAlert, onClose, onSav
   }).slice(0, 8);
 
   return (
-    <div className="fixed inset-0 z-[200] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onClick={onClose}>
-      <div className="bg-ndfm-surface border border-ndfm-gold/30 rounded-3xl w-full max-w-[600px] max-h-[92vh] overflow-y-auto shadow-2xl" onClick={e => e.stopPropagation()}>
+    <CareDialog title={isEdit ? 'Editar alerta' : 'Nueva alerta pastoral'} onClose={onClose}>
+      <div className="min-h-0 overflow-y-auto overscroll-contain">
         <div className="flex items-center justify-between p-5 border-b border-white/10 sticky top-0 bg-ndfm-surface z-10 rounded-t-3xl">
           <h3 className="font-serif font-bold text-white text-[18px] flex items-center gap-2">
             <AlertTriangle size={18} className="text-ndfm-gold" />
             {isEdit ? "Editar Alerta" : "Nueva Alerta Pastoral"}
           </h3>
-          <button onClick={onClose} className="text-white/40 hover:text-white"><X size={18} /></button>
+          <button type="button" onClick={onClose} aria-label="Cerrar alerta" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-calm-sand text-calm-ink"><X size={18} /></button>
         </div>
 
         <div className="p-5 space-y-5">
           {/* Type + Severity */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block font-sans text-[10px] text-white/40 uppercase tracking-wider mb-1.5">Tipo</label>
               <select value={form.type} onChange={e => setForm({ ...form, type: e.target.value })}
@@ -129,7 +130,7 @@ export default function PastoralAlertForm({ alert: existingAlert, onClose, onSav
               <div className="flex gap-2">
                 {SEVERITY_OPTIONS.map(s => (
                   <button key={s.value} onClick={() => setForm({ ...form, severity: s.value })}
-                    className={`flex-1 py-2 rounded-lg border text-[10px] font-bold transition-all ${form.severity === s.value ? s.color : "border-white/10 text-white/30"}`}>
+                    className={`min-h-11 flex-1 whitespace-nowrap px-2 py-2 rounded-lg border text-xs font-semibold transition-colors ${form.severity === s.value ? s.color : "border-white/10 text-white/30"}`}>
                     {s.label}
                   </button>
                 ))}
@@ -138,7 +139,7 @@ export default function PastoralAlertForm({ alert: existingAlert, onClose, onSav
           </div>
 
           {/* Main subject */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block font-sans text-[10px] text-white/40 uppercase tracking-wider mb-1.5">Miembro (Email)</label>
               <input value={form.user_email} onChange={e => setForm({ ...form, user_email: e.target.value })}
@@ -266,6 +267,6 @@ export default function PastoralAlertForm({ alert: existingAlert, onClose, onSav
           </button>
         </div>
       </div>
-    </div>
+    </CareDialog>
   );
 }

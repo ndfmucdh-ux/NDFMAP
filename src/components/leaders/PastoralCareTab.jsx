@@ -4,6 +4,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { Heart, AlertTriangle, MessageCircle, Users, Sparkles, CheckCircle2, Clock, Shield, Plus, Edit2, User } from "lucide-react";
 import { format } from "date-fns";
 import PastoralAlertForm from "../pastoral/PastoralAlertForm";
+import '@/components/pastoral/care-surfaces.css';
 
 const STATUS_STYLES = {
   pendiente: "bg-amber-500/10 text-amber-400 border-amber-500/20",
@@ -61,12 +62,12 @@ export default function PastoralCareTab() {
   const urgentAlerts = alerts.filter(a => a.severity === "urgent");
 
   return (
-    <div className="space-y-8">
+    <div className="care-surface space-y-6">
       {/* Top bar */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-serif font-bold text-white text-[20px]">Cuidado Pastoral</h2>
         <button onClick={() => { setEditingAlert(null); setShowAlertForm(true); }}
-          className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-calm-line bg-calm-paper px-5 py-2.5 font-body text-xs font-semibold text-calm-ink hover:bg-calm-sand transition-colors">
           <Plus size={14} /> Nueva Alerta
         </button>
       </div>
@@ -108,12 +109,12 @@ export default function PastoralCareTab() {
 
       {/* AI Insights */}
       <button onClick={handleAiInsights} disabled={loadingAi || peticiones.length === 0}
-        className="w-full bg-gradient-to-r from-purple-500/15 to-violet-500/15 border border-purple-500/20 rounded-2xl p-4 flex items-center justify-center gap-2 font-sans font-bold text-[13px] text-purple-300 hover:from-purple-500/25 hover:to-violet-500/25 transition-all disabled:opacity-30">
+        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-calm-line bg-calm-paper px-4 py-3 text-center font-body text-sm font-semibold text-calm-sage transition-colors hover:bg-calm-sand disabled:opacity-50 [&>svg]:shrink-0">
         {loadingAi ? <div className="w-4 h-4 border-2 border-purple-400 border-t-transparent rounded-full animate-spin" /> : <Sparkles size={18} />}
         IA: Análisis Pastoral Completo
       </button>
       {insights && (
-        <div className="bg-purple-500/5 border border-purple-500/15 rounded-2xl p-5">
+        <div className="rounded-2xl border border-calm-line bg-calm-paper p-5">
           <pre className="font-sans text-[12px] text-white/65 whitespace-pre-wrap leading-relaxed">{insights}</pre>
         </div>
       )}
@@ -143,7 +144,7 @@ export default function PastoralCareTab() {
                     </p>
                   </div>
                   <button onClick={() => { setEditingAlert(a); setShowAlertForm(true); }}
-                    className="p-2 text-white/30 hover:text-ndfm-gold transition-colors shrink-0">
+                    aria-label="Editar alerta" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-calm-sand text-calm-sage transition-colors">
                     <Edit2 size={14} />
                   </button>
                 </div>
@@ -164,7 +165,7 @@ export default function PastoralCareTab() {
                     <span className="font-sans text-[9px] text-white/25 flex items-center gap-1 mb-1.5"><Users size={9} /> Relacionados:</span>
                     <div className="space-y-1">
                       {a.related_users.map(ru => (
-                        <div key={ru.email} className="flex items-center gap-2 bg-purple-500/5 border border-purple-500/10 rounded-lg px-2.5 py-1.5">
+                        <div key={ru.email} className="flex flex-wrap items-center gap-x-2 gap-y-1 bg-calm-sand border border-calm-line rounded-lg px-2.5 py-2">
                           <p className="font-sans text-[11px] text-white/70 font-bold">{ru.name}</p>
                           <p className="font-sans text-[9px] text-white/35">{ru.email} · {ru.phone || "—"} · {ru.role}</p>
                         </div>
@@ -178,10 +179,11 @@ export default function PastoralCareTab() {
                 )}
 
                 {/* Quick status actions */}
-                <div className="flex gap-2 mt-3 pt-2 border-t border-white/5">
+                <div className="flex flex-wrap gap-2 mt-3 pt-3 border-t border-calm-line">
                   {["pendiente", "en_proceso", "resuelta"].map(s => (
                     <button key={s} onClick={() => handleStatusChange(a.id, s)}
-                      className={`font-sans text-[9px] font-bold px-3 py-1 rounded-full border transition-all ${a.status === s ? STATUS_STYLES[s] : "border-white/10 text-white/25 hover:text-white/50"}`}>
+                      aria-pressed={a.status === s}
+                      className={`min-h-11 shrink-0 whitespace-nowrap font-body text-xs font-semibold px-3 py-2 rounded-full border transition-colors ${a.status === s ? 'border-calm-sage bg-calm-sand text-calm-sage' : 'border-calm-line bg-calm-paper text-calm-muted hover:text-calm-ink'}`}>
                       {s === "pendiente" ? "Pendiente" : s === "en_proceso" ? "En Proceso" : "Resuelta"}
                     </button>
                   ))}

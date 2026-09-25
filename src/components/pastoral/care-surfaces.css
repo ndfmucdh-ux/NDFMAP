@@ -1,0 +1,17 @@
+.care-surface.care-surface { color: hsl(var(--calm-ink)); font-family: var(--font-body); color-scheme: light; }
+.care-surface.care-surface :is(.bg-ndfm-surface,.bg-ndfm-dark,.bg-ndfm-deeper) { background-color: hsl(var(--calm-paper)) !important; }
+.care-surface.care-surface :is([class*='bg-black/'],[class*='bg-white/']) { background-color: hsl(var(--calm-sand)) !important; }
+.care-surface.care-surface :is([class*='text-white'],.text-ndfm-dark) { color: hsl(var(--calm-ink)) !important; }
+.care-surface.care-surface :is([class*='text-white/2'],[class*='text-white/3'],[class*='text-white/4'],[class*='text-white/5']) { color: hsl(var(--calm-muted)) !important; }
+.care-surface.care-surface :is([class*='text-ndfm-gold'],[class*='text-blue'],[class*='text-purple'],[class*='text-violet'],[class*='text-green'],[class*='text-emerald'],[class*='text-cyan'],[class*='text-rose'],[class*='text-indigo']) { color: hsl(var(--calm-sage)) !important; }
+.care-surface.care-surface :is([class*='text-amber'],[class*='text-yellow']) { color: hsl(var(--calm-accent)) !important; }
+.care-surface.care-surface [class*='text-red'] { color: hsl(var(--destructive)) !important; }
+.care-surface.care-surface :is([class*='bg-ndfm-gold/'],[class*='bg-purple/'],[class*='bg-purple-'],[class*='bg-blue-'],[class*='bg-green-'],[class*='bg-emerald-']) { background-color: hsl(var(--calm-sand)) !important; }
+.care-surface.care-surface :is([class*='border-white'],[class*='border-ndfm-gold']) { border-color: hsl(var(--calm-line)) !important; }
+.care-surface.care-surface :is(input,textarea,select) { color: hsl(var(--calm-ink)) !important; background-color: hsl(var(--calm-paper)) !important; border-color: hsl(var(--calm-line)) !important; }
+.care-surface.care-surface :is(input,textarea)::placeholder { color: hsl(var(--calm-muted)); }
+.care-surface.care-surface :is(button,a).bg-ndfm-gold { background: hsl(var(--calm-sand)) !important; color: hsl(var(--calm-ink)) !important; box-shadow: none !important; }
+.care-surface.care-surface :is(button,a) { overflow-wrap: normal; }
+.care-surface.care-surface :is(button,a) > svg { flex-shrink: 0; }
+.care-surface.care-surface :is(h1,h2,h3,h4) { font-family: var(--font-heading); }
+.care-surface.care-surface :where(button,a,input,textarea,select):focus-visible { outline: 2px solid hsl(var(--calm-sage)); outline-offset: 3px; }

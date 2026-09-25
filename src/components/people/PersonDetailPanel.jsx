@@ -8,6 +8,7 @@ import PersonTimeline from "./PersonTimeline";
 import PersonDonationsTab from "./PersonDonationsTab";
 import PersonMentorshipTab from "./PersonMentorshipTab";
 import PersonAlertsTab from "./PersonAlertsTab";
+import CareDialog from '@/components/pastoral/CareDialog';
 
 const ROLE_LABELS = {
   admin: "Admin", user: "Miembro", pastor: "Pastor", lider: "Líder",
@@ -46,18 +47,18 @@ export default function PersonDetailPanel({ person, onClose, engagementData }) {
   const stats = engagementData?.stats;
 
   return (
-    <div className="fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm flex items-end lg:items-center justify-center" onClick={onClose}>
-      <div className="bg-ndfm-surface border-t lg:border border-ndfm-gold/20 rounded-t-3xl lg:rounded-3xl w-full max-w-[600px] max-h-[90vh] overflow-hidden flex flex-col" onClick={e => e.stopPropagation()}>
+    <CareDialog title={person.full_name || person.email || 'Perfil del miembro'} onClose={onClose}>
+      <div className="min-h-0 overflow-hidden flex flex-col">
         {/* Header with Engagement Ring */}
         <div className="bg-ndfm-surface border-b border-white/8 p-5 shrink-0">
-          <div className="flex items-center gap-4">
-            <div className="relative">
-              <div className="w-16 h-16 rounded-full bg-ndfm-gold/10 border border-ndfm-gold/30 flex items-center justify-center overflow-hidden">
+          <div className="flex items-start gap-3 sm:items-center sm:gap-4">
+            <div className="relative shrink-0">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-ndfm-gold/10 border border-ndfm-gold/30 flex items-center justify-center overflow-hidden">
                 {person.avatar_url ? <img src={person.avatar_url} className="w-full h-full object-cover" alt="" /> : <User size={24} className="text-ndfm-gold" />}
               </div>
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="font-serif font-bold text-white text-[18px] truncate">{person.full_name || "Sin nombre"}</h3>
+              <h3 className="font-heading font-bold text-calm-ink text-lg break-normal">{person.full_name || "Sin nombre"}</h3>
               <div className="flex items-center gap-2 mt-1 flex-wrap">
                 <span className="inline-block px-2 py-0.5 rounded-full font-sans text-[9px] font-bold bg-ndfm-gold/20 text-ndfm-gold">
                   {ROLE_LABELS[person.role] || person.role || "Miembro"}
@@ -73,12 +74,12 @@ export default function PersonDetailPanel({ person, onClose, engagementData }) {
             <div className="relative shrink-0">
               <EngagementRing score={score} size={64} />
             </div>
-            <button onClick={onClose} className="text-white/40 hover:text-white shrink-0 ml-1"><X size={18} /></button>
+            <button type="button" onClick={onClose} aria-label="Cerrar perfil" className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-calm-sand text-calm-ink shrink-0"><X size={18} /></button>
           </div>
 
           {/* Quick Stats */}
           {stats && (
-            <div className="grid grid-cols-4 gap-2 mt-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4">
               {[
                 { label: "Asistencias", value: stats.attendance },
                 { label: "Donaciones", value: `$${stats.totalGiven.toLocaleString()}` },
@@ -104,10 +105,10 @@ export default function PersonDetailPanel({ person, onClose, engagementData }) {
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-white/8 shrink-0">
+        <div className="flex overflow-x-auto border-b border-calm-line shrink-0" aria-label="Secciones del perfil">
           {TABS.map(t => (
-            <button key={t.id} onClick={() => setTab(t.id)}
-              className={`flex-1 py-2.5 font-sans text-[11px] font-bold transition-all relative ${tab === t.id ? "text-ndfm-gold" : "text-white/30 hover:text-white/50"}`}>
+            <button key={t.id} type="button" aria-pressed={tab === t.id} onClick={() => setTab(t.id)}
+              className={`min-h-11 flex-1 shrink-0 whitespace-nowrap px-4 py-2.5 font-body text-xs font-semibold transition-colors relative ${tab === t.id ? 'text-calm-sage bg-calm-sand' : 'text-calm-muted hover:text-calm-ink'}`}>
               {t.label}
               {tab === t.id && <div className="absolute bottom-0 left-1/4 right-1/4 h-0.5 bg-ndfm-gold rounded-full" />}
             </button>
@@ -115,7 +116,7 @@ export default function PersonDetailPanel({ person, onClose, engagementData }) {
         </div>
 
         {/* Tab Content */}
-        <div className="flex-1 overflow-y-auto p-5">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 sm:p-6">
           {loading ? (
             <div className="flex justify-center py-12"><div className="w-6 h-6 border-2 border-white/20 border-t-ndfm-gold rounded-full animate-spin" /></div>
           ) : (
@@ -128,6 +129,6 @@ export default function PersonDetailPanel({ person, onClose, engagementData }) {
           )}
         </div>
       </div>
-    </div>
+    </CareDialog>
   );
 }

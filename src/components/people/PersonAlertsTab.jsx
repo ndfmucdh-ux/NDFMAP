@@ -44,7 +44,7 @@ export default function PersonAlertsTab({ alerts, personEmail, personName, onRef
   return (
     <div className="space-y-4">
       <button onClick={() => setShowNew(true)}
-        className="w-full flex items-center justify-center gap-2 py-2.5 border border-dashed border-white/15 rounded-xl text-white/40 font-sans text-[11px] font-bold hover:border-ndfm-gold/30 hover:text-ndfm-gold transition-all">
+        className="w-full min-h-11 flex items-center justify-center gap-2 px-3 py-2.5 border border-dashed border-calm-line rounded-xl text-calm-sage font-body text-xs font-semibold hover:border-calm-sage transition-colors">
         <Plus size={12} /> Nueva Alerta Pastoral
       </button>
 
@@ -88,7 +88,7 @@ export default function PersonAlertsTab({ alerts, personEmail, personName, onRef
                   <div className="flex items-start gap-2">
                     <Icon size={14} className={`${style.color} mt-0.5 shrink-0`} />
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-0.5">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
                         <span className="font-sans text-[10px] font-bold text-white/50">{TYPE_LABELS[alert.type] || alert.type}</span>
                         <span className="font-sans text-[9px] text-white/25">
                           {alert.created_date ? formatDistanceToNow(new Date(alert.created_date), { addSuffix: true, locale: es }) : ""}
@@ -97,7 +97,7 @@ export default function PersonAlertsTab({ alerts, personEmail, personName, onRef
                       <p className="font-sans text-[12px] text-white/70">{alert.message}</p>
                     </div>
                     <button onClick={() => handleResolve(alert)} title="Marcar resuelta"
-                      className="text-white/20 hover:text-green-400 transition-colors shrink-0">
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-calm-sand text-calm-sage transition-colors shrink-0">
                       <CheckCircle2 size={16} />
                     </button>
                   </div>
