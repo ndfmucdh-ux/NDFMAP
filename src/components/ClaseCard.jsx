@@ -12,8 +12,8 @@ export default function ClaseCard({ cls, isOpen, onToggle, isCompleted, onToggle
   const dot = LEVEL_DOTS[cls.level] || LEVEL_DOTS.Fundamentos;
 
   return (
-    <article className={`group flex flex-col overflow-hidden rounded-3xl border bg-calm-paper text-calm-ink transition-colors ${isOpen ? "border-calm-sage" : "border-calm-line hover:border-calm-sage"}`}>
-      <div role="button" tabIndex={0} aria-label={`Abrir clase: ${cls.title}`} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(); } }} onClick={onToggle} className="reading-photo-header relative aspect-[16/10] cursor-pointer overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
+    <article className={`group flex flex-col overflow-hidden rounded-2xl border bg-calm-paper text-calm-ink transition-colors ${isOpen ? "border-calm-sage" : "border-calm-line hover:border-calm-sage"}`}>
+      <div role="button" tabIndex={0} aria-label={`Abrir clase: ${cls.title}`} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(); } }} onClick={onToggle} className="reading-photo-header relative h-[180px] cursor-pointer overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
         <img src={cls.image || "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1200&q=80"} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-calm-ink/50 via-transparent to-transparent" aria-hidden="true" />
         <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
@@ -22,9 +22,9 @@ export default function ClaseCard({ cls, isOpen, onToggle, isCompleted, onToggle
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-heading text-2xl font-bold leading-tight">{cls.title}</h3>
-        <div className="mt-5 flex items-center justify-between gap-4 border-t border-calm-line pt-4 font-body text-sm">
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="line-clamp-2 font-heading text-lg font-bold leading-snug">{cls.title}</h3>
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-calm-line pt-3 font-body text-xs">
           {user ? (
             <button type="button" onClick={(e) => { e.stopPropagation(); onToggleComplete && onToggleComplete(); }} className={`inline-flex min-h-11 items-center gap-1.5 text-xs ${isCompleted ? "text-calm-sage" : "text-calm-muted hover:text-calm-ink"}`}><CheckCircle2 size={14} /> {isCompleted ? "Completada" : "Marcar completada"}</button>
           ) : <span />}

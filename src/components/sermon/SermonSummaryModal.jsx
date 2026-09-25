@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 
 import {
   X, BookOpen, Play, Pause, FastForward, Share2, Upload, Wand2,
-  Loader2, FileText, Bookmark, BookmarkCheck, Star, Mail, CheckCircle2, Flame, Sparkles
+  Loader2, Bookmark, BookmarkCheck, Star, Mail, CheckCircle2, Flame, Sparkles
 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -13,6 +13,7 @@ import SermonListenButton from "../audio/SermonListenButton";
 import { isAdminRole } from "@/lib/roles";
 import ReadingDialog from '@/components/reading/ReadingDialog';
 import SermonSummarySections from '@/components/sermon/SermonSummarySections';
+import DevotionalPdfButton from '@/components/sermon/DevotionalPdfButton';
 import SermonSummaryAdminActions from '@/components/sermon/SermonSummaryAdminActions';
 import '@/components/sermon/sermon-surfaces.css';
 
@@ -119,11 +120,7 @@ export default function SermonSummaryModal({ sermon, onUpdated, onClose }) {
                   className={`flex items-center gap-1.5 border px-3 py-1.5 rounded-full font-sans text-[10px] font-bold transition-all ${emailSent ? "bg-green-500/15 border-green-500/30 text-green-400" : "bg-white/5 border-white/10 text-white/60 hover:border-ndfm-gold/30 hover:text-ndfm-gold"}`}>
                   {emailing ? <Loader2 size={12} className="animate-spin" /> : emailSent ? <><CheckCircle2 size={12} /> Enviado</> : <><Mail size={12} /> Email</>}
                 </button>
-                {sermon.pdf_url && (
-                  <a href={sermon.pdf_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 bg-white/5 border border-white/10 hover:border-ndfm-gold/30 text-white/60 hover:text-ndfm-gold px-3 py-1.5 rounded-full font-sans text-[10px] font-bold transition-all">
-                    <FileText size={12} /> PDF
-                  </a>
-                )}
+                <DevotionalPdfButton sermon={sermon} />
               </div>
 
               <SermonSummarySections htmlContent={cleanedSummary} sermonId={sermon.id} />

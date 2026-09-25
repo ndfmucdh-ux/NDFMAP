@@ -39,10 +39,10 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.45 }}
-      className={`group relative flex flex-col overflow-hidden rounded-3xl border bg-calm-paper text-calm-ink transition-colors ${isOpen ? 'border-calm-sage' : 'border-calm-line hover:border-calm-sage'}`}
+      className={`group relative flex flex-col overflow-hidden rounded-2xl border bg-calm-paper text-calm-ink transition-colors ${isOpen ? 'border-calm-sage' : 'border-calm-line hover:border-calm-sage'}`}
     >
       <AwakenWatermark />
-      <div role="button" tabIndex={0} aria-label={`${t('devotionals.read')}: ${d.title}`} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(); } }} onClick={onToggle} className="reading-photo-header relative aspect-[16/10] cursor-pointer overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
+      <div role="button" tabIndex={0} aria-label={`${t('devotionals.read')}: ${d.title}`} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(); } }} onClick={onToggle} className="reading-photo-header relative h-[180px] cursor-pointer overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
         <img src={image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-calm-ink/50 via-transparent to-transparent" aria-hidden="true" />
         <div className="absolute left-3 right-3 top-3 z-10 flex items-center justify-between gap-2">
@@ -59,11 +59,11 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
-        {d.versiculo && <p className="mb-2 font-body text-xs font-semibold uppercase tracking-[0.14em] text-calm-sage line-clamp-1">{d.versiculo}</p>}
-        <h3 className="font-heading text-2xl font-bold leading-tight">{d.title}</h3>
-        {d.subtitulo && <p className="mt-2 font-body text-sm leading-relaxed text-calm-muted line-clamp-2">{d.subtitulo}</p>}
-        <div className="mt-5 flex items-center justify-between gap-4 border-t border-calm-line pt-4 font-body text-sm">
+      <div className="flex flex-1 flex-col p-4">
+        {d.versiculo && <p className="mb-1 line-clamp-1 font-body text-[10px] font-semibold uppercase tracking-[0.14em] text-calm-sage">{d.versiculo}</p>}
+        <h3 className="font-heading text-lg font-bold leading-snug line-clamp-2">{d.title}</h3>
+        {d.subtitulo && <p className="mt-1 line-clamp-2 font-body text-xs leading-relaxed text-calm-muted">{d.subtitulo}</p>}
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-calm-line pt-3 font-body text-xs">
           {d.fecha ? <span className="inline-flex items-center gap-1.5 text-xs text-calm-muted"><Clock size={12} /> {d.fecha}</span> : <span />}
           <button type="button" onClick={onToggle} className="inline-flex min-h-11 items-center gap-1.5 underline decoration-calm-line underline-offset-4 hover:text-calm-sage">{t('devotionals.read')} <ArrowUpRight size={15} /></button>
         </div>

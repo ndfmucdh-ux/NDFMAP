@@ -158,22 +158,13 @@ export default function SermonExpandableCard({ s, idx, isAdmin, onUpdated, compa
                   <SermonListenButton sermon={s} />
                 )}
 
-                {/* PDF link */}
-                {s.pdf_url && (
-                  <a href={s.pdf_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-amber-500/8 border border-amber-500/15 rounded-xl p-3 hover:bg-amber-500/12 transition-colors">
-                    <BookOpen size={14} className="text-amber-400" />
-                    <span className="font-sans text-[11px] font-bold text-amber-300">Descargar Bosquejo (PDF)</span>
-                    <ExternalLink size={12} className="text-amber-400/40 ml-auto" />
-                  </a>
-                )}
-
                 {/* Action bar */}
                 <div className="pt-2 border-t border-white/5">
                   <ContentActionBar
                     title={s.title}
                     shareUrl={`${window.location.origin}/sermon?id=${s.id}`}
                     textContent={`${s.title} — ${s.speaker}`}
-                    pdfUrl={s.pdf_url}
+                    sermon={s}
                     emailSubject={`NDFM Sermón — ${s.title}`}
                     compact
                   />

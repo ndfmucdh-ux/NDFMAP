@@ -201,20 +201,6 @@ export default function SermonDetail() {
             </motion.div>
           )}
 
-          {/* PDF */}
-          {sermon.pdf_url && (
-            <a href={sermon.pdf_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-amber-500/8 border border-amber-500/15 rounded-2xl p-5 mb-8 hover:bg-amber-500/12 transition-colors">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/15 flex items-center justify-center shrink-0">
-                <BookOpen size={18} className="text-amber-400" />
-              </div>
-              <div>
-                <p className="font-sans text-[13px] font-bold text-amber-300">Descargar Bosquejo (PDF)</p>
-                <p className="font-sans text-[10px] text-white/40">Ver el bosquejo completo del sermón</p>
-              </div>
-              <ExternalLink size={14} className="text-amber-400/40 ml-auto" />
-            </a>
-          )}
-
           {/* Quiz */}
           {sermon.ai_summary && (
             <div className="mb-8">
@@ -233,7 +219,7 @@ export default function SermonDetail() {
               title={sermon.title}
               shareUrl={`${window.location.origin}/sermon?id=${sermon.id}`}
               textContent={`${sermon.title} — ${sermon.speaker}`}
-              pdfUrl={sermon.pdf_url}
+              sermon={sermon}
               emailSubject={`NDFM Sermón — ${sermon.title}`}
             />
           </div>

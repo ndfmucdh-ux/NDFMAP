@@ -1,15 +1,16 @@
 import { useState } from "react";
-import { Bookmark, Share2, Mail, FileText, Copy, QrCode, Check, Loader2, ExternalLink } from "lucide-react";
+import { Bookmark, Share2, Mail, Copy, QrCode, Check, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import DevotionalPdfButton from '@/components/sermon/DevotionalPdfButton';
 
 export default function ContentActionBar({
   title = "",
   shareUrl = "",
   textContent = "",
-  pdfUrl = "",
+  sermon,
   emailSubject = "",
   compact = false,
 }) {
@@ -51,7 +52,6 @@ export default function ContentActionBar({
   <h1 style="color:#D1AB5C;font-size:22px;text-align:center;margin-bottom:8px">${title}</h1>
   <div style="width:40px;height:3px;background:#D1AB5C;margin:12px auto 20px;border-radius:99px"></div>
   <div style="line-height:1.9;font-size:15px;color:rgba(255,255,255,0.8)">${textContent || title}</div>
-  ${pdfUrl ? `<div style="text-align:center;margin-top:24px"><a href="${pdfUrl}" style="display:inline-block;background:#D1AB5C;color:#171411;padding:12px 32px;border-radius:12px;font-weight:800;font-size:13px;text-decoration:none">📄 Ver PDF Completo</a></div>` : ""}
   <hr style="border-color:rgba(209,171,92,0.15);margin:28px 0"/>
   <p style="text-align:center;color:rgba(255,255,255,0.25);font-size:10px">Nación de Fe Michigan — Awaken Apostolic Network</p>
 </div>`;
@@ -105,12 +105,8 @@ export default function ContentActionBar({
         {emailing ? <Loader2 size={compact ? 10 : 12} className="animate-spin" /> : emailSent ? <><Check size={compact ? 10 : 12} /> Enviado</> : <><Mail size={compact ? 10 : 12} /> Email</>}
       </motion.button>
 
-      {/* PDF */}
-      {pdfUrl && (
-        <a href={pdfUrl} target="_blank" rel="noopener noreferrer" className={btnDefault} onClick={e => e.stopPropagation()}>
-          <FileText size={compact ? 10 : 12} /> PDF
-        </a>
-      )}
+      {/* The downloaded file is made from the published devotional, never the source document. */}
+      {sermon?.ai_summary && <DevotionalPdfButton sermon={sermon} className={btnDefault} />}
 
       {/* Copy Text */}
       <motion.button whileTap={{ scale: 0.9 }} onClick={(e) => { e.stopPropagation(); handleCopy(); }} className={copied ? btnActive : btnDefault}>

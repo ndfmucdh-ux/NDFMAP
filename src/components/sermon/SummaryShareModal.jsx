@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
-import { X, QrCode, FileDown, Share2, Copy, Check } from "lucide-react";
+import { X, QrCode, Share2, Copy, Check } from "lucide-react";
+import DevotionalPdfButton from '@/components/sermon/DevotionalPdfButton';
 
 export default function SummaryShareModal({ sermon, summaryHtml, onClose }) {
   const [copied, setCopied] = useState(false);
@@ -27,51 +28,6 @@ export default function SummaryShareModal({ sermon, summaryHtml, onClose }) {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleExportPDF = () => {
-    const win = window.open("", "_blank");
-    if (!win) return;
-    win.document.write(`
-      <!DOCTYPE html>
-      <html lang="es">
-      <head>
-        <meta charset="UTF-8">
-        <title>${shareTitle}</title>
-        <style>
-          @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@400;600;700&display=swap');
-          * { margin: 0; padding: 0; box-sizing: border-box; }
-          body { font-family: 'Playfair Display', Georgia, serif; color: #2E2A25; padding: 48px 40px; max-width: 700px; margin: 0 auto; }
-          .header { text-align: center; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 2px solid #D1AB5C; }
-          .header h1 { font-size: 24px; font-weight: 900; color: #171411; margin-bottom: 6px; }
-          .header p { font-family: 'DM Sans', sans-serif; font-size: 13px; color: #706B61; }
-          .brand { font-family: 'DM Sans', sans-serif; font-weight: 800; font-size: 10px; letter-spacing: 3px; color: #D1AB5C; text-transform: uppercase; margin-bottom: 12px; }
-          h3 { font-size: 18px; font-weight: 900; color: #D1AB5C; margin-top: 28px; margin-bottom: 12px; }
-          p { font-size: 15px; line-height: 1.85; margin-bottom: 16px; color: #3a3530; }
-          blockquote { background: #FAF5EB; border-left: 4px solid #D1AB5C; padding: 16px 20px; margin: 16px 0; border-radius: 0 12px 12px 0; font-style: italic; }
-          ul { list-style: none; padding: 0; }
-          li { padding: 10px 16px; margin-bottom: 8px; background: #FAF5EB; border-radius: 10px; font-size: 14px; font-family: 'DM Sans', sans-serif; }
-          li::before { content: '✓ '; color: #D1AB5C; font-weight: 700; }
-          .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #E0D6C2; text-align: center; font-family: 'DM Sans', sans-serif; font-size: 11px; color: #706B61; }
-          @media print { body { padding: 24px; } }
-        </style>
-      </head>
-      <body>
-        <div class="header">
-          <div class="brand">Nación de Fe Michigan</div>
-          <h1>${sermon.title}</h1>
-          <p>${sermon.speaker}${sermon.series ? ` · ${sermon.series}` : ""}${sermon.date ? ` · ${sermon.date}` : ""}</p>
-        </div>
-        ${summaryHtml}
-        <div class="footer">
-          Nación de Fe Michigan — Awaken Apostolic Network<br/>
-          ${sermonUrl}
-        </div>
-        <script>window.onload = function() { window.print(); }</script>
-      </body>
-      </html>
-    `);
-    win.document.close();
-  };
-
   return (
     <div className="fixed inset-0 z-[200] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onClick={onClose}>
       <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-6 max-w-[380px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>
@@ -89,9 +45,7 @@ export default function SummaryShareModal({ sermon, summaryHtml, onClose }) {
           </button>
 
           {/* PDF export */}
-          <button onClick={handleExportPDF} className="w-full flex items-center gap-3 bg-white/5 border border-white/10 text-white font-sans font-bold text-[13px] px-5 py-3.5 rounded-xl hover:border-ndfm-gold/30 hover:text-ndfm-gold transition-all">
-            <FileDown size={16} /> Exportar a PDF
-          </button>
+          <DevotionalPdfButton sermon={sermon} className="w-full flex min-h-11 items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-5 py-3.5 font-sans text-[13px] font-bold text-white hover:border-ndfm-gold/30 hover:text-ndfm-gold" />
 
           {/* Copy text */}
           <button onClick={handleCopy} className="w-full flex items-center gap-3 bg-white/5 border border-white/10 text-white font-sans font-bold text-[13px] px-5 py-3.5 rounded-xl hover:border-ndfm-gold/30 hover:text-ndfm-gold transition-all">
