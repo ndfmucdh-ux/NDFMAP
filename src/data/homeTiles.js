@@ -85,6 +85,22 @@ const HOME_TILES = [
     label: "Conectar", href: "/comunidad",
     image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
     imgPos: "center 35%",
+    items: [
+      { label: "Muro de Oración", href: "/oracion" },
+      { label: "Canal de Oración", href: "/canal-oracion" },
+      { label: "Círculos de Oración", href: "/circulos-oracion" },
+      { label: "Peticiones de Oración", href: "/peticiones" },
+      { label: "Noticias", href: "/noticias" },
+      { label: "Directorio", href: "/directorio" },
+      { label: "Chat Comunitario", href: "/chat" },
+      { label: "Chat Pastoral", href: "/chat-pastoral" },
+      { label: "Testimonios", href: "/testimonios" },
+      { label: "Muro de Fe", href: "/muro-de-fe" },
+      { label: "Encuestas", href: "/encuestas" },
+      { label: "Formularios", href: "/formularios" },
+      { label: "Hub de Ministerios", href: "/ministerios-hub" },
+      { label: "Voluntarios", href: "/voluntarios" },
+    ],
   },
 
   // ── Sembrar (Dar) ──

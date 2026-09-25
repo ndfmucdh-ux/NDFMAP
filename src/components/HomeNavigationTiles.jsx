@@ -31,7 +31,7 @@ export default function HomeNavigationTiles() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
           <HomeNextEventCard />
           <HomePlanProgressCard />
-          {primary.map(tile => <CalmSpaceCard key={tile.label} tile={tile} to={tile.label === 'Conectar' ? '/comunidad' : undefined} onOpen={setGroup} />)}
+          {primary.map(tile => <CalmSpaceCard key={tile.label} tile={tile} onOpen={setGroup} />)}
           {secondary.map(tile => <CalmSpaceCard key={tile.label} tile={tile} onOpen={setGroup} />)}
           <CalmSpaceCard to="/casas-de-vida" tile={{ label: 'Casas de Vida' }} />
         </div>

@@ -32,7 +32,18 @@ const navLinks = [
   {
     label: "CONECTAR",
     href: "/comunidad",
-    items: null,
+    items: [
+      { label: "Hub Conectar", href: "/comunidad" },
+      { label: "Chat Comunitario", href: "/chat" },
+      { label: "Muro de Fe", href: "/muro-de-fe" },
+      { label: "Testimonios", href: "/testimonios" },
+      { label: "Testimonios Multimedia", href: "/testimonios-multimedia" },
+      { label: "Muro de Oración", href: "/oracion" },
+      { label: "Noticias", href: "/noticias" },
+      { label: "Directorio", href: "/directorio" },
+      { label: "Casas de Vida", href: "/casas-de-vida" },
+      { label: "Voluntarios", href: "/voluntarios" },
+    ],
   },
   {
     label: "VIVIR",

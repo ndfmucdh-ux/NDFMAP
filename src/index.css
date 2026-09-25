@@ -2,6 +2,7 @@
 
 @import url('./components/remodel/remodel.css');
 @import url('./components/reading/reading-surfaces.css');
+@import url('./components/conectar/connect.css');
 
 @tailwind base;
 @tailwind components;

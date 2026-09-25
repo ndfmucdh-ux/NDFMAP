@@ -1,0 +1,19 @@
+/* Conectar — full-width photo hero in the calm identity. */
+.connect-hero { position: relative; overflow: hidden; background-color: #171411; padding: 6rem 1.5rem 3.5rem; text-align: center; }
+@media (min-width: 1024px) { .connect-hero { padding: 8rem 2.5rem 5rem; } }
+.connect-hero > .absolute > div[class*='bg-gradient'] { background: linear-gradient(180deg, rgba(23,20,17,0.3) 0%, rgba(23,20,17,0.55) 55%, rgba(23,20,17,0.85) 100%) !important; }
+.connect-hero h1 { font-family: var(--font-display) !important; font-weight: 500 !important; }
+.connect-hero .legacy-hero-copy { font-family: var(--font-body); color: rgba(250,245,235,0.88) !important; }
+.connect-ghost, .connect-back { color: #FAF5EB !important; background-color: rgba(23,20,17,0.35) !important; border-color: rgba(250,245,235,0.35) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.connect-ghost:hover, .connect-back:hover { background-color: rgba(23,20,17,0.55) !important; }
+.connect-ghost *, .connect-back * { color: inherit !important; }
+.connect-hero-tag { position: absolute; top: 1.6rem; right: 1.5rem; z-index: 20; font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(245,224,173,0.85); }
+@media (max-width: 640px) { .connect-hero-tag { display: none; } }
+
+/* Markdown articles on cream paper. */
+.connect-article :is(h1,h2,h3) { font-family: var(--font-display); color: hsl(var(--calm-ink)); font-size: 1.6rem; margin: 1.75rem 0 0.75rem; }
+.connect-article p, .connect-article li { font-family: var(--font-body); color: hsl(var(--calm-ink)); font-size: 1rem; line-height: 1.8; margin-bottom: 1rem; }
+.connect-article ul, .connect-article ol { padding-left: 1.25rem; list-style: disc; }
+.connect-article strong { color: hsl(var(--calm-sage)); }
+.connect-article blockquote { border-left: 3px solid hsl(var(--calm-sage)); background: hsl(var(--calm-sand)); padding: 1rem 1.25rem; border-radius: 0 1rem 1rem 0; margin-bottom: 1.25rem; }
+.connect-article a { color: hsl(var(--calm-sage)); text-decoration: underline; }

@@ -41,6 +41,12 @@ const MEMBER_CATEGORIES = [
     title: "Comunidad", icon: Users, color: "emerald",
     items: [
       { label: "Conectar", icon: Users, href: "/comunidad" },
+      { label: "Noticias", icon: FileText, href: "/noticias" },
+      { label: "Chat", icon: MessageSquare, href: "/chat" },
+      { label: "Oración", icon: Heart, href: "/oracion" },
+      { label: "Testimonios", icon: Award, href: "/testimonios" },
+      { label: "Muro de Fe", icon: Flame, href: "/muro-de-fe" },
+      { label: "Directorio", icon: Users, href: "/directorio" },
     ]
   },
   {

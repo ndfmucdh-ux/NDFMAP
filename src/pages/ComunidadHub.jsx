@@ -1,42 +1,80 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { Plus, ArrowUpRight } from 'lucide-react';
+import { base44 } from '@/api/base44Client';
 import SpaceFrame from '@/components/remodel/SpaceFrame';
 import { useAuth } from '@/lib/AuthContext';
 import { isAdminRole } from '@/lib/roles';
-import { useLanguage } from '@/context/LanguageContext';
+import { visibleNavigation } from '@/components/navigation/navigationVisibility';
+import ConnectHero from '@/components/conectar/ConnectHero';
+import ConnectTileCard from '@/components/conectar/ConnectTileCard';
+import ConnectTileEditor from '@/components/conectar/ConnectTileEditor';
+import { CONNECT_GROUPS, mergeSections } from '@/components/conectar/connectSections';
+import { calmEyebrow, calmHeroGhost } from '@/components/conectar/connectStyles';
+import useTx from '@/components/conectar/useTx';
 
-const ADMIN_LINKS = [
-  { label: 'Centro de administración', labelEn: 'Admin center', href: '/admin/centro' },
-  { label: 'Personas CRM', labelEn: 'People CRM', href: '/people-crm' },
-  { label: 'Chat comunitario', labelEn: 'Community chat', href: '/chat' },
-  { label: 'Testimonios', labelEn: 'Testimonies', href: '/testimonios' },
-  { label: 'Testimonios multimedia', labelEn: 'Video testimonies', href: '/testimonios-multimedia' },
-  { label: 'Muro de Fe', labelEn: 'Faith wall', href: '/muro-de-fe' },
-  { label: 'Directorio', labelEn: 'Directory', href: '/directorio' },
-  { label: 'Miembros', labelEn: 'Members', href: '/miembros' },
-  { label: 'Noticias', labelEn: 'News', href: '/noticias' },
-];
+const PAGE_ID = 'comunidad-tiles';
 
 export default function ComunidadHub() {
   const { user } = useAuth();
-  const { lang } = useLanguage();
-  const en = lang === 'en';
+  const tx = useTx();
+  const isAdmin = isAdminRole(user);
+  const [sections, setSections] = useState(mergeSections(null));
+  const [editing, setEditing] = useState(null);
+
+  useEffect(() => {
+    base44.entities.PageSetting.filter({ page_id: PAGE_ID }, '-created_date', 1).then(res => {
+      if (res[0]?.data) { try { setSections(mergeSections(JSON.parse(res[0].data))); } catch { /* keep defaults */ } }
+    }).catch(() => {});
+  }, []);
+
+  const persist = async (next) => {
+    setSections(next);
+    const existing = await base44.entities.PageSetting.filter({ page_id: PAGE_ID }, '-created_date', 1);
+    const payload = { page_id: PAGE_ID, data: JSON.stringify(next) };
+    if (existing.length) await base44.entities.PageSetting.update(existing[0].id, payload);
+    else await base44.entities.PageSetting.create(payload);
+  };
+
+  const saveTile = async (tile) => {
+    const exists = sections.some(s => s.href === editing.href && editing.href);
+    await persist(exists ? sections.map(s => (s.href === editing.href ? tile : s)) : [...sections, tile]);
+    setEditing(null);
+  };
+  const hideTile = (href) => persist(sections.map(s => (s.href === href ? { ...s, hidden: true } : s)));
+  const visible = visibleNavigation(sections.filter(s => !s.hidden));
+
   return (
-    <SpaceFrame title="La vida se comparte." titleEn="Life is meant to be shared." eyebrow="Conectar" eyebrowEn="Connect" description="Un lugar para encontrarnos y caminar juntos." descriptionEn="A place to meet and walk together.">
-      <main className="mx-auto max-w-6xl px-5 pb-20 lg:px-10">
-        <section className="rounded-3xl border border-calm-line bg-calm-paper p-7 sm:p-10">
-          <p className="font-body text-xs font-semibold uppercase tracking-widest text-calm-sage">{en ? 'Our community' : 'Nuestra comunidad'}</p>
-          <h2 className="mt-3 font-heading text-3xl text-calm-ink sm:text-4xl">{en ? 'There is a place for you here.' : 'Aquí hay un lugar para ti.'}</h2>
-          <p className="mt-4 max-w-xl font-body text-base leading-relaxed text-calm-muted">{en ? 'Get to know our church and take the first step toward connecting with others.' : 'Conoce nuestra casa y da el primer paso para conectar con otros.'}</p>
-          <Link to="/primeros-pasos" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-calm-sage px-6 py-3 font-body text-sm font-semibold text-calm-paper hover:bg-calm-ink">{en ? 'Get to know us' : 'Conócenos'} <ArrowUpRight size={16} aria-hidden="true" /></Link>
-        </section>
-        {isAdminRole(user) && <section className="mt-10" aria-labelledby="community-admin-heading">
-          <h2 id="community-admin-heading" className="font-display text-3xl text-calm-ink">{en ? 'Administration' : 'Administración'}</h2>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {ADMIN_LINKS.map(item => <Link key={item.href} to={item.href} className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-calm-line bg-calm-paper px-5 py-4 font-body text-sm font-semibold text-calm-ink hover:border-calm-sage">{en ? item.labelEn : item.label}<ArrowUpRight size={16} className="shrink-0 text-calm-sage" aria-hidden="true" /></Link>)}
-          </div>
-        </section>}
+    <SpaceFrame showHeader={false}>
+      <ConnectHero pageId="comunidad-hub" back="/home" tag={tx('Conectar', 'Connect')}
+        title={tx('La vida se comparte', 'Life is meant to be shared')}
+        subtitle={tx('Conversa, ora, celebra y encuentra tu lugar en la familia Nación de Fe.', 'Talk, pray, celebrate, and find your place in the Nación de Fe family.')}
+        image="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1800&q=80">
+        <Link to="/chat" className={calmHeroGhost}>{tx('Entrar al chat', 'Open the chat')} <ArrowUpRight size={15} /></Link>
+        <Link to="/onboarding" className={calmHeroGhost}>{tx('Soy nuevo', "I'm new")}</Link>
+      </ConnectHero>
+
+      <main className="mx-auto max-w-6xl space-y-14 px-5 py-12 lg:px-10 lg:py-16">
+        {CONNECT_GROUPS.map(group => {
+          const items = visible.filter(s => s.group === group.id);
+          if (!items.length) return null;
+          return (
+            <section key={group.id} aria-labelledby={`connect-${group.id}`}>
+              <p className={calmEyebrow}>{tx('Conectar', 'Connect')}</p>
+              <h2 id={`connect-${group.id}`} className="mt-2 font-display text-4xl text-calm-ink">{tx(group.label, group.label_en)}</h2>
+              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {items.map(s => <ConnectTileCard key={s.href} section={s} onEdit={isAdmin ? () => setEditing(s) : undefined} onHide={() => hideTile(s.href)} />)}
+              </div>
+            </section>
+          );
+        })}
+        {isAdmin && (
+          <button type="button" onClick={() => setEditing({ group: 'belong' })} className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-calm-line font-body text-sm font-semibold text-calm-muted hover:border-calm-sage hover:text-calm-sage">
+            <Plus size={16} /> {tx('Añadir sección', 'Add section')}
+          </button>
+        )}
       </main>
+      {editing && <ConnectTileEditor tile={editing} onSave={saveTile} onClose={() => setEditing(null)} />}
     </SpaceFrame>
   );
 }
