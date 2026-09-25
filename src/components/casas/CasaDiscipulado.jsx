@@ -11,7 +11,6 @@ const HARDCODED_CLASSES = [
   { id: "h4", level: "Crecimiento", title: "Adoración: El Estilo de Vida del Hijo" },
   { id: "h5", level: "Crecimiento", title: "Aprendiendo a Orar" },
   { id: "h6", level: "Crecimiento", title: "Comunión: Vivir en Familia" },
-  { id: "h7", level: "Intermedio", title: "Sanidad Interior y Física" },
   { id: "h8", level: "Intermedio", title: "Milagros y lo Sobrenatural" },
   { id: "h9", level: "Intermedio", title: "El Espíritu Santo: Tu Compañero" },
   { id: "h10", level: "Avanzado", title: "La Cruz: El Centro de Todo" },

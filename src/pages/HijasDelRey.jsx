@@ -21,7 +21,6 @@ const CONFIG = {
     { icon: Sparkles, title: "Identidad y Propósito", desc: "Descubrimos quiénes somos en el Padre, afirmando nuestra identidad y levantándonos con Poder y Gracia." },
     { icon: Users, title: "Comunidad Auténtica", desc: "No estás sola. Aquí encontrarás amigas, mentoras y hermanas que te acompañarán en cada etapa." },
     { icon: Crown, title: "Liderazgo Femenino", desc: "Equipamos mujeres para liderar con sabiduría en sus hogares, trabajos y ministerios." },
-    { icon: Heart, title: "Sanidad Interior", desc: "Espacios seguros para procesar, sanar heridas del pasado y caminar hacia la restauración." },
     { icon: Flower2, title: "Retiros de Renovación", desc: "Escapadas especiales para descansar, reconectarse con el Padre y renovar fuerzas." },
     { icon: BookOpen, title: "Estudios Bíblicos", desc: "Grupos pequeños de estudio donde profundizamos juntas en la Palabra." },
   ],
