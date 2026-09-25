@@ -20,7 +20,7 @@ export default function MinistryPageLayout({ config: c }) {
   const eyebrow = identity ? getLocalizedField(identity, 'ages') : getLocalizedField(c, 'tag');
   const pillars = c.pillars.map(item => ({ ...item, title: getLocalizedField(item, 'title'), desc: getLocalizedField(item, 'desc') }));
   return <SpaceFrame title={title} eyebrow={eyebrow} description={description} showHeader={false}>
-    <MinistryLogoHero logo={identity?.logo} title={title} eyebrow={eyebrow} description={description} />
+    <MinistryLogoHero logo={identity?.logo} image={c.heroImage || identity?.heroImage} title={title} eyebrow={eyebrow} description={description} />
     <div className="max-w-6xl mx-auto px-5 lg:px-10 pb-12 space-y-10">
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{pillars.map(item => <article key={item.title} className="rounded-2xl border border-calm-line bg-calm-paper p-6"><item.icon size={22} strokeWidth={1.5} className="text-calm-sage mb-4" /><h2 className="font-display text-2xl">{item.title}</h2><p className="text-calm-muted text-sm leading-relaxed mt-2">{item.desc}</p></article>)}</div>
       {currentCampus && <p className="text-sm text-calm-muted border-t border-calm-line pt-5">{t('common.campus')}: {currentCampus.name}{currentCampus.pastor_name ? ` · ${currentCampus.pastor_name}` : ''}</p>}

@@ -11,6 +11,7 @@ import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import { toast } from "sonner";
 import { useQueryClient } from '@tanstack/react-query';
 import MentorshipAppointments from '@/components/mentoria/MentorshipAppointments';
+import MinistryLogoHero from '@/components/ministry/MinistryLogoHero';
 
 export default function MinisterioMentores() {
   const queryClient = useQueryClient();
@@ -135,6 +136,7 @@ export default function MinisterioMentores() {
   return (
     <div className="bg-ndfm-dark min-h-screen font-serif text-white">
       <Nav />
+      <MinistryLogoHero image="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1600&q=80" title="Mentores" eyebrow="Mentoría" description="Encuentra acompañamiento personal para tus preguntas, decisiones y crecimiento espiritual." />
       <div className="max-w-6xl mx-auto px-5 py-3">{isAdmin && <button onClick={() => setShowForm(true)} className="min-h-11 rounded-full bg-ndfm-gold text-ndfm-dark px-5">Añadir mentor</button>}</div>
       <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
         <MinistryDailyQuest

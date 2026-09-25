@@ -158,7 +158,7 @@ export default function Predicadores() {
           <h2 className="font-serif font-bold text-white text-[22px]">{en ? "Our Founders" : "Nuestros Fundadores"}</h2>
           <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mt-2 rounded-full" />
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
           <PreacherTile
             name="Ap. Rafael Mojica"
             role={en ? "Apostle · Founder" : "Apóstol · Fundador"}
@@ -182,7 +182,7 @@ export default function Predicadores() {
           <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-2">{en ? "NDFM MICHIGAN PASTORS" : "PASTORES NDFM MICHIGAN"}</span>
           <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mt-1 rounded-full" />
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
           <PreacherTile
             name="Ap. Danny Soria"
             role={en ? "Apostle · Lead Pastor" : "Apóstol · Pastor Principal"}
@@ -215,7 +215,7 @@ export default function Predicadores() {
             <p className="font-serif text-white/40 text-[18px]">{en ? "No preachers have been added yet." : "Aún no hay predicadores registrados."}</p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {preachers.map(p => {
               const lower = (p.name || "").toLowerCase();
               const pageLink = Object.entries(PREACHER_PAGE_LINKS).find(([k]) => lower.includes(k))?.[1] || null;

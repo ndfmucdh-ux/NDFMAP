@@ -2,6 +2,7 @@ import { BookOpen, Heart, Users } from 'lucide-react';
 export function ageMinistryConfig(id, title, ages, isPreteen = false) {
   return {
     id, pageId: id, mobileTitle: title, title, tag: ages, tag_en: ages.replace('años', 'years'), subtitle: 'Crecemos juntos en fe y comunidad.', subtitle_en: 'Growing together in faith and community.', icon: Users,
+    heroImage: id === 'generacion-de-fe' ? 'https://images.unsplash.com/photo-1523580494112-071d16940a1c?w=1600&q=80' : 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80',
     pillars: [
       { icon: BookOpen, title: 'Fe para tu etapa', title_en: 'Faith for your season', desc: 'Lecturas y conversaciones para conocer al Padre y vivir tu fe con intención.', desc_en: 'Readings and conversations to know the Father and live your faith intentionally.' },
       { icon: Users, title: 'Amistades con propósito', title_en: 'Purposeful friendships', desc: 'Un espacio para escuchar, compartir preguntas y acompañarnos en el camino.', desc_en: 'A place to listen, share questions, and support one another along the way.' },

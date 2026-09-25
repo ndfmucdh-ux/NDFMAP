@@ -8,7 +8,7 @@ const CONFIG = {
   tag: "MINISTERIO INFANTIL",
   title: "Nación Kids",
   subtitle: "Formando la fe de los más pequeños con amor, creatividad y la Palabra del Padre.",
-  heroImage: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80",
+  heroImage: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1600&q=80",
   icon: Star,
   // Bright, playful yellow-orange theme
   accentFrom: "from-amber-400",

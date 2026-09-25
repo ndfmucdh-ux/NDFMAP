@@ -75,12 +75,12 @@ export default function MinisteriosHub() {
     <SpaceFrame title="Un lugar para cada etapa." titleEn="A place for every season." eyebrow="Ministerios" eyebrowEn="Ministries" description="Encuentra comunidad, crece en tu fe y descubre cómo puedes servir." descriptionEn="Find community, grow in faith, and discover how you can serve.">
       {isAdmin && <div className="max-w-6xl mx-auto px-5 lg:px-10"><button onClick={() => setShowForm(true)} className="min-h-11 rounded-full px-5 bg-calm-sage text-calm-paper text-sm">{lang === 'en' ? 'Add ministry' : 'Añadir ministerio'}</button></div>}
       <div className="py-8 px-5 lg:px-10 max-w-6xl mx-auto">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid sm:grid-cols-2 gap-6">
           {MINISTRY_CATALOG.map(m => {
             const record = ministerios.find(item => ministryIdentity(item.href)?.id === m.id);
             return <CalmMinistryCard key={m.id} ministry={{ ...m, description: record?.description || record?.desc || m.description, image: record?.image_url }} onEdit={isAdmin && record ? e => handleEdit(e, { ...record, name: m.name }) : undefined} />;
           })}
-          <CalmMinistryCard ministry={{ name: lang === 'en' ? 'Mentorship' : 'Mentoría', href: '/mentoria', description: 'Acompañamiento personal para tus preguntas, decisiones y crecimiento espiritual.', description_en: 'Personal support for your questions, decisions, and spiritual growth.' }} />
+          <CalmMinistryCard ministry={{ name: lang === 'en' ? 'Mentorship' : 'Mentoría', href: '/mentoria', heroImage: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1600&q=80', description: 'Acompañamiento personal para tus preguntas, decisiones y crecimiento espiritual.', description_en: 'Personal support for your questions, decisions, and spiritual growth.' }} />
           {ministerios.filter(m => !ministryIdentity(m.href) && !isHiddenDestination(m.href) && !['/mentoria', '/ministerio-mentores'].includes(m.href)).map(m => <CalmMinistryCard key={m.id} ministry={{ ...m, image: m.image_url, description: m.description || m.desc }} onEdit={isAdmin ? e => handleEdit(e, m) : undefined} onDelete={isAdmin ? e => handleDelete(e, m.id) : undefined} />)}
         </div>
         {loading && <p role="status" className="py-5 text-sm text-calm-muted">{t('common.loading')}…</p>}
