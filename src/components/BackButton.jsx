@@ -37,7 +37,7 @@ export default function BackButton({ fallback = "/home" }) {
       type="button"
       onClick={handleBack}
       aria-label={t('common.backAria')}
-      className="inline-flex items-center gap-2 font-sans text-[12px] font-semibold text-white/70 hover:text-ndfm-gold active:scale-95 transition-all duration-200"
+      className="hidden lg:inline-flex items-center gap-2 font-sans text-[12px] font-semibold text-white/70 hover:text-ndfm-gold active:scale-95 transition-all duration-200"
     >
       <ArrowLeft size={14} />
       {t('common.back')}
