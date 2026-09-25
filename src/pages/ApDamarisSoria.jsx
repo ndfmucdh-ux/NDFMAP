@@ -7,8 +7,8 @@ export default function ApDamarisSoria() {
       name="Apóstol Damaris Soria"
       role="Apóstol · Co-Pastora NDFM"
       bio="Apóstol Damaris Soria es cofundadora, junto a su esposo el Apóstol Danny Soria, de Awaken Apostolic Network y de la Awaken University – Campus Michigan, una universidad dedicada a la preparación de líderes para desarrollar una pasión inigualable por el Espíritu Santo, el Diseño de Paternidad guiado por las Sagradas Escrituras y una vida de profundas experiencias y manifestaciones sobrenaturales. Es cofundadora y co-líder de Nación de Fe Michigan Campus. Como mentora en Identidad y Carácter en la UCDH University, es reconocida como 'madre de la casa' por su amor, enseñanza y ejemplo vivo en la formación espiritual de familias y líderes. Junto a su esposo, ministra con unción en servicios, conferencias y eventos apostólicos, llevando la misma visión de establecer el Diseño del Padre, la paternidad espiritual y el Reino en la vida de cada creyente. Desarrollan ministros y los desafían a caminar en una vida victoriosa y sobrenatural."
-      profileImage="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/874ae617a_IMG_41992.JPG"
-      headerImage="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/874ae617a_IMG_41992.JPG"
+      profileImage="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b9a4ff352_GrokImage2026-09-25at65941PM.png"
+      headerImage="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b9a4ff352_GrokImage2026-09-25at65941PM.png"
       subtitle="Cofundadora de Awaken Apostolic Network · Madre Espiritual de Nación de Fe Michigan Campus"
       speakerMatchNames={["Damaris Soria", "Ap. Damaris", "Apóstol Damaris"]}
       accentColor="teal"

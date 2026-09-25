@@ -53,7 +53,7 @@ const ITEM_META = {
   "/ap-claribel-mojica": { sub: "Co-fundadora de FCD", tag: "Apóstol", img: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/54f6c87b6_MomPhoto13.jpg" },
   "/red-ucdh": { sub: "Awaken Apostolic Network", tag: "Awaken", img: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/9313090ec_Image3.jpg" },
   "/ap-danny-soria": { sub: "Fundador de Awaken", tag: "Apóstol", img: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/9313090ec_Image3.jpg" },
-  "/ap-damaris-soria": { sub: "Co-fundadora de Awaken", tag: "Apóstol", img: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/874ae617a_IMG_41992.JPG" },
+  "/ap-damaris-soria": { sub: "Co-fundadora de Awaken", tag: "Apóstol", img: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b9a4ff352_GrokImage2026-09-25at65941PM.png" },
   "/planes-lectura": { sub: "Lee la Biblia con propósito", tag: "Biblia", img: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=400&q=60" },
   "/blog-predicaciones": { sub: "Resúmenes IA, video y audio", tag: "Sermones", img: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60" },
   "/series-predicaciones": { sub: "Series por tema", tag: "Series", img: "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=400&q=60" },

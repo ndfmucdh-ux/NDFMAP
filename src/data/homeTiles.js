@@ -13,7 +13,7 @@ const HOME_TILES = [
     imgBrightness: 0.65,
     items: [
       { label: "Ap. Danny Soria", href: "/ap-danny-soria", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/9313090ec_Image3.jpg" },
-      { label: "Ap. Damaris Soria", href: "/ap-damaris-soria", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/874ae617a_IMG_41992.JPG" },
+      { label: "Ap. Damaris Soria", href: "/ap-damaris-soria", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b9a4ff352_GrokImage2026-09-25at65941PM.png" },
       { label: "Sermones Awaken", href: "/sermones-ucdh" },
       { label: "Multi-Site Awaken", href: "/multi-site-ucdh" },
       { type: "divider" },

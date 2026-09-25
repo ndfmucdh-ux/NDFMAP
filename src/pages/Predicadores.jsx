@@ -193,7 +193,7 @@ export default function Predicadores() {
           <PreacherTile
             name="Ap. Damaris Soria"
             role={en ? "Apostle · Co-Pastor" : "Apóstol · Co-Pastora"}
-            image="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/874ae617a_IMG_41992.JPG"
+            image="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b9a4ff352_GrokImage2026-09-25at65941PM.png"
             ctaLabel={en ? "View page" : "Ver página"}
             onOpen={() => { navigate("/ap-damaris-soria"); window.scrollTo(0, 0); }}
           />

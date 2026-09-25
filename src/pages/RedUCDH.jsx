@@ -52,7 +52,7 @@ const MICHIGAN_LEADERS = [
   {
     name: "Apóstol Damaris Soria",
     title: "Cofundadora de Awaken · Co-Pastora NDFM",
-    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/874ae617a_IMG_41992.JPG",
+    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b9a4ff352_GrokImage2026-09-25at65941PM.png",
     bio: "Apóstol Damaris Soria es cofundadora de la Awaken Apostolic Network y de la Awaken University – Campus Michigan. Reconocida como 'madre de la casa' por su amor, enseñanza y ejemplo vivo en la formación espiritual de familias y líderes.",
     link: "/ap-damaris-soria",
     imagePositionY: 10,

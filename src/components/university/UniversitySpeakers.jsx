@@ -1,6 +1,6 @@
 const SPEAKERS = [
   { name: "Ap. Danny Soria", role: "Director Académico", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/9313090ec_Image3.jpg" },
-  { name: "Ap. Damaris Soria", role: "Co-Directora", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/874ae617a_IMG_41992.JPG" },
+  { name: "Ap. Damaris Soria", role: "Co-Directora", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b9a4ff352_GrokImage2026-09-25at65941PM.png" },
   { name: "Ap. Rafael Mojica", role: "Mentor Invitado", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png" },
 ];
 

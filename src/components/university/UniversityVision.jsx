@@ -17,7 +17,7 @@ export default function UniversityVision() {
         <p className="font-sans text-[#764DF0] text-[14px] font-bold uppercase tracking-[2px] mb-4">Ap. Danny & Damaris Soria</p>
         <div className="flex items-center justify-center gap-4">
           <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/9313090ec_Image3.jpg" alt="Danny Soria" className="w-14 h-14 rounded-full object-cover object-top border-2 border-[#764DF0]" />
-          <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/874ae617a_IMG_41992.JPG" alt="Damaris Soria" className="w-14 h-14 rounded-full object-cover object-top border-2 border-[#764DF0]" />
+          <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b9a4ff352_GrokImage2026-09-25at65941PM.png" alt="Damaris Soria" className="w-14 h-14 rounded-full object-cover object-top border-2 border-[#764DF0]" />
         </div>
       </div>
     </section>
