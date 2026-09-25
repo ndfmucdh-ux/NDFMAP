@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { Church, ChevronRight } from "lucide-react";
 
-const NETWORK = { label: "Red Apostólica Despertar", sub: "Awaken Apostolic Network", href: "/red-ucdh", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png" };
+const NETWORK = { label: "Red Apostólica Despertar", sub: "Awaken Apostolic Network", href: "/red-ucdh", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/9313090ec_Image3.jpg" };
 
 export default function LuminaNetworkSelector() {
   const navigate = useNavigate();

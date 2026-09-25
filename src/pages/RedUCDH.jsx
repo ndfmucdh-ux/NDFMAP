@@ -45,14 +45,14 @@ const MICHIGAN_LEADERS = [
   {
     name: "Apóstol Danny Soria",
     title: "Fundador de Awaken · Pastor Principal NDFM",
-    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/45f140b21_IMG_4099.jpg",
+    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/9313090ec_Image3.jpg",
     bio: "Apóstol Danny Soria, junto con su esposa la Apóstol Damaris Soria, son los fundadores de Awaken Apostolic Network y de la Awaken University – Campus Michigan. Imparte mentoría en Liderazgo, enfocado en vivir como hijos del Padre y equipar a la iglesia para caminar en identidad, autoridad y propósito.",
     link: "/ap-danny-soria",
   },
   {
     name: "Apóstol Damaris Soria",
     title: "Cofundadora de Awaken · Co-Pastora NDFM",
-    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f0c03e8d5_ApDamarisProfilephoto16.jpg",
+    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/874ae617a_IMG_41992.JPG",
     bio: "Apóstol Damaris Soria es cofundadora de la Awaken Apostolic Network y de la Awaken University – Campus Michigan. Reconocida como 'madre de la casa' por su amor, enseñanza y ejemplo vivo en la formación espiritual de familias y líderes.",
     link: "/ap-damaris-soria",
     imagePositionY: 10,

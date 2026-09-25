@@ -186,14 +186,14 @@ export default function Predicadores() {
           <PreacherTile
             name="Ap. Danny Soria"
             role={en ? "Apostle · Lead Pastor" : "Apóstol · Pastor Principal"}
-            image="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/e0c915473_IMG_1359.JPG"
+            image="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/9313090ec_Image3.jpg"
             ctaLabel={en ? "View page" : "Ver página"}
             onOpen={() => { navigate("/ap-danny-soria"); window.scrollTo(0, 0); }}
           />
           <PreacherTile
             name="Ap. Damaris Soria"
             role={en ? "Apostle · Co-Pastor" : "Apóstol · Co-Pastora"}
-            image="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/8c9e47d61_IMG_5126.jpg"
+            image="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/874ae617a_IMG_41992.JPG"
             ctaLabel={en ? "View page" : "Ver página"}
             onOpen={() => { navigate("/ap-damaris-soria"); window.scrollTo(0, 0); }}
           />

@@ -8,12 +8,12 @@ const HOME_TILES = [
   // ── Redes Apostólicas ──
   {
     label: "Red Apostólica Despertar", href: "/red-ucdh",
-    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/fa28c407f_Me28.png",
+    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/9313090ec_Image3.jpg",
     imgPos: "center 15%",
     imgBrightness: 0.65,
     items: [
-      { label: "Ap. Danny Soria", href: "/ap-danny-soria", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/e0c915473_IMG_1359.JPG" },
-      { label: "Ap. Damaris Soria", href: "/ap-damaris-soria", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/8c9e47d61_IMG_5126.jpg" },
+      { label: "Ap. Danny Soria", href: "/ap-danny-soria", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/9313090ec_Image3.jpg" },
+      { label: "Ap. Damaris Soria", href: "/ap-damaris-soria", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/874ae617a_IMG_41992.JPG" },
       { label: "Sermones Awaken", href: "/sermones-ucdh" },
       { label: "Multi-Site Awaken", href: "/multi-site-ucdh" },
       { type: "divider" },
