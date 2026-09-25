@@ -35,17 +35,17 @@ export default function DevocionalModal({ d, onClose, setQrData }) {
     <div role="dialog" aria-modal="true" aria-label={d.title} className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6" onClick={onClose}>
       <div className="absolute inset-0 bg-[#0f131b]/80 backdrop-blur-md" />
       <div className="sanctuary-night relative flex max-h-[92dvh] w-full max-w-[760px] flex-col overflow-hidden rounded-3xl border border-calm-line bg-calm-bg font-body text-calm-ink shadow-[0_30px_90px_rgba(0,0,0,0.6)]" onClick={e => e.stopPropagation()}>
-        <div className="reading-photo-header relative h-[min(48dvh,320px)] min-h-[240px] shrink-0 overflow-hidden sm:h-[320px]">
+        <div className="reading-photo-header relative flex h-[min(48dvh,320px)] min-h-[240px] shrink-0 flex-col overflow-hidden sm:h-[320px]">
           <img src={image} alt={d.title} className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-[rgba(12,14,20,0.95)] via-[rgba(12,14,20,0.55)] to-[rgba(12,14,20,0.25)]" aria-hidden="true" />
-          <div className="absolute left-4 right-4 top-4 z-30 flex items-start justify-between gap-3 sm:left-5 sm:right-5 sm:top-5">
+          <div className="relative z-40 flex shrink-0 items-start justify-between gap-3 px-4 pt-4 sm:px-5 sm:pt-5">
             <span className="min-w-0 max-w-[calc(100%-6.5rem)] truncate rounded-full bg-[rgba(20,18,15,0.62)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur">{localizeCategory(cat, lang)}</span>
             <div className="flex shrink-0 gap-2">
               <button onClick={handleShare} aria-label={t('devotionals.shareAria')} className={iconBtn}><Share2 size={15} /></button>
-              <button onClick={onClose} aria-label={t('devotionals.closeAria')} className={iconBtn}><X size={16} /></button>
+              <button type="button" onClick={onClose} aria-label={t('devotionals.closeAria')} className={`${iconBtn} relative z-50 shrink-0`}><X size={16} /></button>
             </div>
           </div>
-          <div className="absolute bottom-0 left-0 right-0 z-10 max-h-[calc(100%-5rem)] overflow-y-auto p-5 text-white sm:p-8">
+          <div className="relative z-10 flex min-h-0 flex-1 flex-col justify-end overflow-y-auto px-5 pb-5 pt-3 text-white sm:px-8 sm:pb-8">
             {d.versiculo && <p className="mb-2 line-clamp-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#E7D9AE]"><BookOpen size={12} /> {d.versiculo}</p>}
             <h2 className="font-heading text-2xl font-bold leading-tight text-white sm:text-4xl">{d.title}</h2>
             {d.subtitulo && <p className="mt-2 text-sm text-white/75 sm:text-base">{d.subtitulo}</p>}

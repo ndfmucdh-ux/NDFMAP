@@ -88,7 +88,7 @@ export default function RetosEspirituales() {
   const filteredRetos = activeLevel ? retos.filter(r => r.level === activeLevel) : retos;
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
+    <div className="bg-calm-bg text-calm-ink min-h-screen">
       <Nav />
       <MobileHeader title="Retos Espirituales" />
 
@@ -118,12 +118,12 @@ export default function RetosEspirituales() {
           )}
         </div>
         <div className="flex gap-3 justify-center flex-wrap">
-          <button onClick={() => setActiveLevel(null)} className={`px-5 py-2.5 rounded-full font-sans text-[12px] font-bold transition-all border ${!activeLevel ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "bg-white/5 text-white/50 border-white/10 hover:border-white/30"}`}>
+          <button onClick={() => setActiveLevel(null)} className={`min-h-11 px-5 py-2.5 rounded-full font-body text-xs font-semibold transition-colors border ${!activeLevel ? "bg-calm-sage text-calm-paper border-calm-sage" : "bg-calm-paper text-calm-muted border-calm-line hover:border-calm-sage"}`}>
             Todos
           </button>
           {LEVELS.map(l => (
             <button key={l.key} onClick={() => setActiveLevel(activeLevel === l.key ? null : l.key)}
-              className={`px-5 py-2.5 rounded-full font-sans text-[12px] font-bold transition-all border flex items-center gap-2 ${activeLevel === l.key ? `bg-gradient-to-r ${l.color} text-white border-transparent shadow-lg` : `${l.bg} ${l.border} text-white/60 hover:text-white`}`}>
+              className={`min-h-11 px-5 py-2.5 rounded-full font-body text-xs font-semibold transition-colors border flex items-center gap-2 ${activeLevel === l.key ? 'bg-calm-sage text-calm-paper border-calm-sage' : 'bg-calm-paper text-calm-muted border-calm-line hover:border-calm-sage'}`}>
               {l.emoji} {l.key}
             </button>
           ))}
@@ -132,7 +132,7 @@ export default function RetosEspirituales() {
         {/* Active Retos */}
         {progresos.filter(p => p.status === "activo").length > 0 && (
           <div>
-            <h2 className="font-serif font-bold text-white text-[20px] mb-4 flex items-center gap-2"><Zap size={20} className="text-ndfm-gold" /> Mis Retos Activos</h2>
+            <h2 className="font-display text-3xl text-calm-ink mb-5 flex items-center gap-2"><Zap size={20} className="text-calm-sage" /> Mis Retos Activos</h2>
             <div className="grid md:grid-cols-2 gap-4">
               {progresos.filter(p => p.status === "activo").map(prog => {
                 const reto = retos.find(r => r.id === prog.reto_id);
@@ -141,19 +141,19 @@ export default function RetosEspirituales() {
                 const lvl = LEVELS.find(l => l.key === reto.level) || LEVELS[0];
                 return (
                   <motion.div key={prog.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-                    className={`${lvl.bg} border ${lvl.border} rounded-3xl p-5 cursor-pointer hover:scale-[1.02] transition-transform`}
+                    className="bg-calm-paper border border-calm-line rounded-2xl p-5 cursor-pointer hover:border-calm-sage transition-colors"
                     onClick={() => setActiveReto(reto)}>
                     <div className="flex items-center justify-between mb-3">
                       <span className="text-[24px]">{lvl.emoji}</span>
                       <span className={`font-sans text-[11px] font-bold px-3 py-1 rounded-full bg-gradient-to-r ${lvl.color} text-white`}>{reto.level}</span>
                     </div>
-                    <h3 className="font-serif font-bold text-white text-[17px] mb-1">{reto.title}</h3>
-                    <p className="font-sans text-[11px] text-white/40 mb-3">Día {prog.completed_days?.length || 0} de {reto.duration_days} · 🔥 Racha: {prog.streak}</p>
-                    <div className="relative h-3 bg-black/30 rounded-full overflow-hidden">
+                    <h3 className="font-heading font-bold text-calm-ink text-xl mb-1">{reto.title}</h3>
+                                         <p className="font-body text-xs text-calm-muted mb-3">Día {prog.completed_days?.length || 0} de {reto.duration_days} · 🔥 Racha: {prog.streak}</p>
+                                         <div className="relative h-3 bg-calm-sand rounded-full overflow-hidden">
                       <motion.div className={`h-full bg-gradient-to-r ${lvl.color} rounded-full`}
                         initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 1, ease: "easeOut" }} />
                     </div>
-                    <p className="font-sans text-[10px] text-white/30 mt-1 text-right">{pct}%</p>
+                    <p className="font-body text-xs text-calm-muted mt-1 text-right">{pct}%</p>
                   </motion.div>
                 );
               })}
@@ -163,14 +163,14 @@ export default function RetosEspirituales() {
 
         {/* Retos Grid */}
         <div>
-          <h2 className="font-serif font-bold text-white text-[20px] mb-4 flex items-center gap-2"><Target size={20} className="text-ndfm-gold" /> Retos Disponibles</h2>
+          <h2 className="font-display text-3xl text-calm-ink mb-5 flex items-center gap-2"><Target size={20} className="text-calm-sage" /> Retos Disponibles</h2>
           {loading ? <p role="status" className="py-8 text-calm-muted">Cargando retos…</p> : filteredRetos.length === 0 ? (
-            <div className="text-center py-16 bg-ndfm-surface rounded-3xl border border-white/5">
-              <Flame size={40} className="text-white/15 mx-auto mb-3" />
-              <p className="font-sans text-[14px] text-white/30">Próximamente nuevos retos</p>
+            <div className="text-center py-16 bg-calm-paper rounded-2xl border border-calm-line">
+                           <Flame size={40} className="text-calm-sage mx-auto mb-3" />
+                           <p className="font-body text-sm text-calm-muted">Próximamente nuevos retos</p>
             </div>
           ) : (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredRetos.map((reto, i) => {
                 const lvl = LEVELS.find(l => l.key === reto.level) || LEVELS[0];
                 const joined = !!getProgress(reto.id);
@@ -187,11 +187,11 @@ export default function RetosEspirituales() {
                       <UcdhWatermark className="absolute bottom-2 right-2" />
                     </div>
                     <div className="p-4 flex flex-col flex-1">
-                                           <h3 className="font-heading font-bold text-calm-ink text-lg leading-snug mb-2 line-clamp-2">{reto.title}</h3>
+                                           <h3 className="font-heading font-bold text-calm-ink text-xl leading-snug mb-2 line-clamp-2">{reto.title}</h3>
                       <p className="font-body text-xs text-calm-muted line-clamp-2 mb-4">{reto.description}</p>
-                      <div className="flex items-center justify-between">
-                        <span className="font-sans text-[10px] text-white/30 flex items-center gap-1"><Users size={10} /> {reto.participants_count || 0}</span>
-                        <span className="font-sans text-[10px] text-ndfm-gold flex items-center gap-1"><Award size={10} /> +{reto.points_reward || 200} pts</span>
+                      <div className="flex items-center justify-between border-t border-calm-line pt-3 mb-3">
+                         <span className="font-body text-xs text-calm-muted flex items-center gap-1"><Users size={10} /> {reto.participants_count || 0}</span>
+                        <span className="font-body text-xs text-calm-sage flex items-center gap-1"><Award size={10} /> +{reto.points_reward || 200} pts</span>
                       </div>
                       <button onClick={() => joined ? setActiveReto(reto) : handleJoin(reto)} disabled={joined && getProgress(reto.id)?.status === "completado"}
                                                className="w-full mt-auto min-h-11 rounded-xl font-body font-semibold text-xs transition-colors flex items-center justify-center gap-2 bg-calm-sage text-calm-paper disabled:opacity-60 hover:bg-calm-ink">

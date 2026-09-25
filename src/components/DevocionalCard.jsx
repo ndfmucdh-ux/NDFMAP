@@ -59,9 +59,9 @@ export default function DevocionalCard({ d, isOpen, onToggle, isAdmin, onEdit, o
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-5">
         {d.versiculo && <p className="mb-1 line-clamp-1 font-body text-[10px] font-semibold uppercase tracking-[0.14em] text-calm-sage">{d.versiculo}</p>}
-        <h3 className="font-heading text-lg font-bold leading-snug line-clamp-2">{d.title}</h3>
+        <h3 className="font-heading text-xl font-bold leading-snug line-clamp-2">{d.title}</h3>
         {d.subtitulo && <p className="mt-1 line-clamp-2 font-body text-xs leading-relaxed text-calm-muted">{d.subtitulo}</p>}
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-calm-line pt-3 font-body text-xs">
           {d.fecha ? <span className="inline-flex items-center gap-1.5 text-xs text-calm-muted"><Clock size={12} /> {d.fecha}</span> : <span />}

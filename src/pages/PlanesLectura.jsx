@@ -169,7 +169,7 @@ export default function PlanesLectura() {
   }, [allPlans.length]);
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
+    <div className="bg-calm-bg text-calm-ink min-h-screen">
       <Nav />
       <MobileHeader title="Planes de Lectura" />
 
@@ -202,9 +202,9 @@ export default function PlanesLectura() {
 
       {/* Featured Plans */}
       {featured.length > 0 && !expandedId && activeCategory === "Todos" && !searchQuery && (
-        <div className="bg-gradient-to-b from-ndfm-deeper to-ndfm-dark py-10 px-6 lg:px-20 -mt-6 relative z-10">
+        <div className="bg-calm-bg py-10 px-6 lg:px-20 relative z-10">
           <div className="max-w-[1200px] mx-auto">
-            <h2 className="font-sans text-[11px] font-bold text-ndfm-gold uppercase tracking-[3px] mb-6">✦ {t('plans.featured')}</h2>
+            <h2 className="font-body text-xs font-semibold text-calm-sage uppercase tracking-widest mb-6">{t('plans.featured')}</h2>
             <div className="grid md:grid-cols-3 gap-6">
               {featured.slice(0, 3).map((plan, i) => {
                 const prog = myProgress.find(p => p.plan_id === plan.id);
@@ -247,15 +247,15 @@ export default function PlanesLectura() {
           <div role="group" aria-label={t('reading.categoriesAria')} className="flex flex-wrap gap-2 justify-center">
             {CATEGORIES.map(cat => (
               <button key={cat} onClick={() => { setActiveCategory(cat); setExpandedId(null); }} aria-pressed={activeCategory === cat}
-                className={`min-h-11 px-4 py-2 rounded-full font-sans text-[11px] font-bold transition-all border ${activeCategory === cat ? 'bg-ndfm-gold text-ndfm-dark border-ndfm-gold' : 'bg-white/5 text-white/60 border-white/10 hover:border-ndfm-gold/50'}`}>
+                className={`min-h-11 px-4 py-2 rounded-full font-body text-xs font-semibold transition-colors border ${activeCategory === cat ? 'bg-calm-sage text-calm-paper border-calm-sage' : 'bg-calm-paper text-calm-muted border-calm-line hover:border-calm-sage'}`}>
                 {catLabel(cat)}
               </button>
             ))}
           </div>
           <div className="relative w-full md:w-auto min-w-[260px]">
-            <Search size={14} aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
+            <Search size={14} aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 text-calm-muted" />
             <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder={t('plans.searchPlaceholder')} aria-label={t('plans.searchLabel')}
-              className="w-full min-h-11 bg-white/5 border border-white/10 text-white rounded-full pl-9 pr-4 py-2 font-sans text-[12px] focus:outline-none focus:border-ndfm-gold" />
+              className="w-full min-h-11 bg-calm-paper border border-calm-line text-calm-ink placeholder:text-calm-muted rounded-full pl-9 pr-4 py-2 font-body text-sm focus:outline-none focus:border-calm-sage" />
           </div>
         </div>
 
@@ -287,7 +287,7 @@ export default function PlanesLectura() {
 
         {/* Plan Cards */}
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 max-w-[1200px] mx-auto">
-          {filtered.length === 0 && <p role="status" className="text-center font-serif text-white/60 text-[16px] py-12">{t('plans.empty')}</p>}
+          {filtered.length === 0 && <p role="status" className="text-center font-body text-calm-muted text-base py-12">{t('plans.empty')}</p>}
           {filtered.map(plan => {
             const prog = myProgress.find(p => p.plan_id === plan.id);
             const pct = prog ? Math.round((prog.completed_days.length / plan.duration_days) * 100) : 0;
@@ -324,13 +324,13 @@ export default function PlanesLectura() {
                       {isDbPlan && <button onClick={(e) => { e.stopPropagation(); handleDeleteDbPlan(plan.id); }} className="w-8 h-8 bg-red-500/80 rounded-full flex items-center justify-center text-white hover:bg-red-500 shadow-lg"><Trash2 size={13} /></button>}
                     </div>
                   )}
-                  <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6 z-10">
-                    <h3 className="font-heading font-bold text-white text-[18px] leading-tight mb-1 line-clamp-2">{plan.title}</h3>
-                    <p className="font-sans text-[11px] text-white/50 line-clamp-1">{plan.description}</p>
-                    {prog && <div className="mt-2 max-w-[300px]"><div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="h-2 bg-white/20 rounded-full overflow-hidden"><div className="h-full bg-ndfm-gold rounded-full" style={{ width: `${pct}%` }} /></div><span className="font-sans text-[10px] text-ndfm-gold font-bold mt-1 block">{t('plans.progress', { pct: formatNumber(pct), day: prog.current_day })}</span></div>}
-                    {isOpen && <div className="absolute bottom-5 right-6"><div className="w-10 h-10 rounded-full bg-ndfm-gold/20 flex items-center justify-center"><ChevronUp size={20} className="text-ndfm-gold" /></div></div>}
                   </div>
-                </div>
+                  <div className="flex flex-col gap-2 p-5">
+                    <h3 className="font-heading text-xl font-bold leading-snug text-calm-ink line-clamp-2">{plan.title}</h3>
+                    <p className="font-body text-sm text-calm-muted line-clamp-2">{plan.description}</p>
+                    {prog && <div className="mt-2"><div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="h-2 bg-calm-sand rounded-full overflow-hidden"><div className="h-full bg-calm-sage rounded-full" style={{ width: `${pct}%` }} /></div><span className="font-body text-xs text-calm-sage font-semibold mt-2 block">{t('plans.progress', { pct: formatNumber(pct), day: prog.current_day })}</span></div>}
+                    <span className="mt-auto inline-flex min-h-11 items-center gap-1.5 border-t border-calm-line pt-2 font-body text-sm font-semibold text-calm-sage">{isOpen ? t('common.close') : lang === 'en' ? 'Open plan' : 'Abrir plan'} <ChevronUp size={15} className={isOpen ? '' : 'rotate-180'} /></span>
+                  </div>
 
                 {isOpen && (
                   <div className="sanctuary-night bg-calm-bg text-calm-ink px-5 md:px-8 py-6 md:py-8">

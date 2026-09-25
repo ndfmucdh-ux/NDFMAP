@@ -366,7 +366,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
           // If specific category selected, show flat list
           if (activeCategory !== "Todos") {
             return (
-              <div className="grid gap-6 sm:grid-cols-2">
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {filteredDevos.map(d => (
                   <DevocionalCard key={d.id} d={d} isOpen={false}
                     onToggle={() => setExpandedId(d.id)}
@@ -401,7 +401,12 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
           // If no category is expanded, show category tiles
           if (!expandedId) {
             return (
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
+              <div>
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {filteredDevos.map(d => <DevocionalCard key={d.id} d={d} isOpen={false} onToggle={() => setExpandedId(d.id)} isAdmin={isAdmin} onEdit={handleEdit} onDelete={handleDelete} />)}
+                </div>
+                <h2 className="font-display text-2xl text-calm-ink mt-12 mb-5">{lang === 'en' ? 'Explore by topic' : 'Explorar por tema'}</h2>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
                 {Object.entries(groups).map(([cat, items], i) => (
                   <div key={cat} className={`relative rounded-3xl overflow-hidden group border border-calm-line hover:border-calm-sage transition-colors ${i === 0 ? 'col-span-2 h-[240px] md:h-[300px]' : 'h-[200px] md:h-[240px]'}`}>
                     <img src={CAT_IMAGES[cat] || CAT_IMAGES.General} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
@@ -418,6 +423,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                     )}
                   </div>
                 ))}
+                </div>
               </div>
             );
           }
@@ -428,7 +434,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
           const catDevos = filteredDevos.filter(d => (d.categoria || "General") === expandedCat);
 
           return (
-            <div className="grid gap-6 sm:grid-cols-2">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {catDevos.map(d => (
                 <DevocionalCard key={d.id} d={d} isOpen={false}
                   onToggle={() => setExpandedId(d.id)}

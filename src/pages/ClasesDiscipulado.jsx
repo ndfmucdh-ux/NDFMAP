@@ -236,7 +236,7 @@ export default function ClasesDiscipulado() {
         </div>
 
         {/* Cards */}
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((cls) => (
             <div key={cls.id} className="relative group/card">
               {isAdmin && (

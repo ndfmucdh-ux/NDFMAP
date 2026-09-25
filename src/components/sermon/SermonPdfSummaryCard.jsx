@@ -5,6 +5,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from '@/lib/roles';
 import SermonSummaryModal from "./SermonSummaryModal";
 import SermonSummaryAdminActions from '@/components/sermon/SermonSummaryAdminActions';
+import DevotionalPdfButton from '@/components/sermon/DevotionalPdfButton';
 import '@/components/sermon/sermon-surfaces.css';
 
 export default function SermonPdfSummaryCard({ sermon, onUpdated }) {
@@ -12,7 +13,6 @@ export default function SermonPdfSummaryCard({ sermon, onUpdated }) {
   const isAdmin = isAdminRole(user);
   const [showModal, setShowModal] = useState(false);
   const hasSummary = !!sermon.ai_summary?.trim();
-  const hasPdf = !!sermon.pdf_url;
 
   if (!hasSummary && !isAdmin) return null;
 
@@ -36,8 +36,8 @@ export default function SermonPdfSummaryCard({ sermon, onUpdated }) {
             </div>
             <div className="text-left">
               <span className="font-sans text-[13px] font-bold text-ndfm-gold block leading-tight">Resumen Devocional</span>
-              <span className="font-sans text-[10px] text-white/35">
-                {hasPdf ? "Generado desde PDF" : hasSummary ? "Toca para ver resumen" : "Sin resumen aún"}
+              <span className="font-body text-xs text-calm-muted">
+                {hasSummary ? "Leer el devocional publicado" : "Sin resumen aún"}
               </span>
             </div>
           </div>
@@ -49,6 +49,7 @@ export default function SermonPdfSummaryCard({ sermon, onUpdated }) {
           </div>
         </button>
 
+        {hasSummary && <div className="px-5 pb-4"><DevotionalPdfButton sermon={sermon} /></div>}
         {/* Admin controls */}
         {isAdmin && <div className="px-5 pb-4"><SermonSummaryAdminActions sermon={sermon} onUpdated={onUpdated} /></div>}
       </motion.div>

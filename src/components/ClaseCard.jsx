@@ -22,8 +22,8 @@ export default function ClaseCard({ cls, isOpen, onToggle, isCompleted, onToggle
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="line-clamp-2 font-heading text-lg font-bold leading-snug">{cls.title}</h3>
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="line-clamp-2 font-heading text-xl font-bold leading-snug">{cls.title}</h3>
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-calm-line pt-3 font-body text-xs">
           {user ? (
             <button type="button" onClick={(e) => { e.stopPropagation(); onToggleComplete && onToggleComplete(); }} className={`inline-flex min-h-11 items-center gap-1.5 text-xs ${isCompleted ? "text-calm-sage" : "text-calm-muted hover:text-calm-ink"}`}><CheckCircle2 size={14} /> {isCompleted ? "Completada" : "Marcar completada"}</button>

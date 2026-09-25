@@ -129,7 +129,7 @@ export default function RutasAprendizaje() {
   };
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
+    <div className="bg-calm-bg text-calm-ink min-h-screen">
       <Nav />
       <div className="legacy-page-hero relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
@@ -166,13 +166,13 @@ export default function RutasAprendizaje() {
         )}
 
         {!activeRuta ? (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {loading ? (
               <div className="col-span-full flex justify-center py-20"><div className="w-8 h-8 border-4 border-ndfm-gold border-t-transparent rounded-full animate-spin" /></div>
             ) : rutas.length === 0 ? (
-              <div className="col-span-full text-center py-20 bg-ndfm-surface rounded-3xl border border-white/5">
-                <Map size={48} className="text-white/20 mx-auto mb-4" />
-                <p className="font-serif text-[18px] text-white/50">Aún no hay rutas de aprendizaje publicadas.</p>
+              <div className="col-span-full text-center py-20 bg-calm-paper rounded-2xl border border-calm-line">
+                 <Map size={48} className="text-calm-sage mx-auto mb-4" />
+                 <p className="font-body text-lg text-calm-muted">Aún no hay rutas de aprendizaje publicadas.</p>
               </div>
             ) : rutas.map(ruta => {
               const myProg = progresos.find(p => p.ruta_id === ruta.id);
@@ -199,9 +199,9 @@ export default function RutasAprendizaje() {
                     </div>
                   )}
                   <div className="p-4 flex-1 flex flex-col">
-                    <h3 className="font-heading font-bold text-calm-ink text-lg leading-snug mb-2 line-clamp-2">{ruta.title}</h3>
+                    <h3 className="font-heading font-bold text-calm-ink text-xl leading-snug mb-2 line-clamp-2">{ruta.title}</h3>
                     {ruta.level && (
-                      <span className="inline-block font-sans text-[9px] font-bold bg-ndfm-gold/15 text-ndfm-gold border border-ndfm-gold/30 px-3 py-1 rounded-full mb-3">
+                      <span className="inline-block font-body text-xs font-semibold bg-calm-sand text-calm-sage border border-calm-line px-3 py-1 rounded-full mb-3">
                         {{"Semilla":"🌱","Raíz":"🌿","Brote":"🌾","Árbol":"🌳","Fruto":"🍇"}[ruta.level]} Nivel {ruta.level}
                       </span>
                     )}
@@ -209,17 +209,17 @@ export default function RutasAprendizaje() {
                     
                     <div className="mt-auto">
                       <div className="flex items-center gap-2 mb-4">
-                        <BookOpen size={14} className="text-white/40" />
-                        <span className="font-sans text-[12px] text-white/50">{ruta.steps.length} Pasos en total</span>
+                        <BookOpen size={14} className="text-calm-sage" />
+                                                 <span className="font-body text-xs text-calm-muted">{ruta.steps.length} Pasos en total</span>
                       </div>
 
                       {isEnrolled ? (
                         <div>
                           <div className="flex justify-between font-sans font-bold text-[11px] mb-2 uppercase tracking-wider">
-                            <span className={isCompleted ? "text-green-400" : "text-ndfm-gold"}>{isCompleted ? "Completado" : `${Math.round(percent)}% Completado`}</span>
-                            <span className="text-white/40">{myProg.completed_steps.length}/{ruta.steps.length}</span>
+                            <span className="text-calm-sage">{isCompleted ? "Completado" : `${Math.round(percent)}% Completado`}</span>
+                                                         <span className="text-calm-muted">{myProg.completed_steps.length}/{ruta.steps.length}</span>
                           </div>
-                          <div className="relative h-2 bg-white/10 rounded-full overflow-hidden mb-4">
+                          <div className="relative h-2 bg-calm-sand rounded-full overflow-hidden mb-4">
                             <div className={`absolute top-0 left-0 bottom-0 rounded-full ${isCompleted ? 'bg-green-500' : 'bg-gradient-to-r from-ndfm-gold/50 to-ndfm-gold'}`} style={{ width: `${percent}%` }} />
                           </div>
                           <button 
@@ -235,13 +235,13 @@ export default function RutasAprendizaje() {
                                 setActiveRuta(ruta);
                               }
                             }}
-                            className="w-full bg-white/5 hover:bg-white/10 text-white font-sans font-bold text-[13px] py-3 rounded-xl transition-all flex items-center justify-center gap-2 border border-white/10 group-hover:border-ndfm-gold/30"
+                            className="w-full bg-calm-paper hover:bg-calm-sand text-calm-sage font-body font-semibold text-sm min-h-11 rounded-xl transition-colors flex items-center justify-center gap-2 border border-calm-line group-hover:border-calm-sage"
                           >
                             {isCompleted ? "Descargar Certificado (PDF)" : "Continuar Ruta"} <ChevronRight size={16} />
                           </button>
                         </div>
                       ) : (
-                        <button className="w-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] py-3 rounded-xl transition-all shadow-gold hover:bg-ndfm-gold-light">
+                        <button className="w-full bg-calm-sage text-calm-paper font-body font-semibold text-sm min-h-11 rounded-xl transition-colors hover:bg-calm-ink">
                           Comenzar Ruta
                         </button>
                       )}
@@ -253,7 +253,7 @@ export default function RutasAprendizaje() {
           </div>
         ) : (
           <div className="max-w-[800px] mx-auto animate-fade-up">
-            <button onClick={() => setActiveRuta(null)} className="flex items-center gap-2 text-white/50 hover:text-ndfm-gold font-sans text-[13px] mb-8 transition-colors">
+            <button onClick={() => setActiveRuta(null)} className="flex min-h-11 items-center gap-2 text-calm-sage hover:text-calm-ink font-body text-sm mb-8 transition-colors">
                ← Volver al catálogo de rutas
             </button>
 
