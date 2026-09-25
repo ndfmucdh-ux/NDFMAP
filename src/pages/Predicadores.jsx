@@ -137,7 +137,7 @@ export default function Predicadores() {
   const handleSaved = () => { setShowForm(false); setEditPreacher(null); load(); };
 
   return (
-    <div className="bg-ndfm-dark min-h-screen flex flex-col">
+    <div className="bg-calm-bg text-calm-ink min-h-screen flex flex-col">
       <Nav />
       <MobileHeader title={en ? "Preachers" : "Predicadores"} />
       <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden shrink-0">
@@ -152,11 +152,11 @@ export default function Predicadores() {
         )}
       </div>
       {/* ═══ Founders Section ═══ */}
-      <div className="w-full max-w-[1100px] mx-auto px-4 md:px-6 pt-6 pb-4">
+      <div className="w-full max-w-[1100px] mx-auto px-4 md:px-6 pt-12 pb-6">
         <div className="text-center mb-6">
-          <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-2">{en ? "APOSTOLIC COVERING" : "COBERTURA APOSTÓLICA"}</span>
-          <h2 className="font-serif font-bold text-white text-[22px]">{en ? "Our Founders" : "Nuestros Fundadores"}</h2>
-          <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mt-2 rounded-full" />
+          <span className="inline-block font-body text-xs font-semibold tracking-[0.2em] text-calm-sage uppercase mb-2">{en ? "APOSTOLIC COVERING" : "COBERTURA APOSTÓLICA"}</span>
+          <h2 className="font-display text-calm-ink text-[32px] sm:text-[40px]">{en ? "Our Founders" : "Nuestros Fundadores"}</h2>
+          <div className="w-12 h-px bg-calm-sage mx-auto mt-3" />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
           <PreacherTile
@@ -178,9 +178,9 @@ export default function Predicadores() {
         </div>
 
         {/* NDFM Pastors */}
-        <div className="text-center mb-6 mt-6">
-          <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-2">{en ? "NDFM MICHIGAN PASTORS" : "PASTORES NDFM MICHIGAN"}</span>
-          <div className="w-8 h-0.5 bg-ndfm-gold mx-auto mt-1 rounded-full" />
+        <div className="text-center mb-8 mt-16">
+          <span className="inline-block font-body text-xs font-semibold tracking-[0.2em] text-calm-sage uppercase mb-2">{en ? "NDFM MICHIGAN PASTORS" : "PASTORES NDFM MICHIGAN"}</span>
+          <div className="w-12 h-px bg-calm-sage mx-auto mt-3" />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
           <PreacherTile
@@ -202,8 +202,8 @@ export default function Predicadores() {
 
       {/* ═══ Divider ═══ */}
       <div className="w-full max-w-[1100px] mx-auto px-4 md:px-6">
-        <div className="border-t border-white/8 my-2" />
-        <p className="text-center font-sans text-[10px] font-bold tracking-[3px] text-white/25 uppercase py-4">{en ? "PREACHERS & TEACHERS" : "PREDICADORES & MAESTROS"}</p>
+        <div className="border-t border-calm-line my-5" />
+        <p className="text-center font-body text-xs font-semibold tracking-[0.2em] text-calm-sage uppercase py-4">{en ? "PREACHERS & TEACHERS" : "PREDICADORES & MAESTROS"}</p>
       </div>
 
       <div className="flex-1 w-full max-w-[1100px] mx-auto px-4 md:px-6 pb-8">
@@ -211,8 +211,8 @@ export default function Predicadores() {
           <div className="flex justify-center py-20"><div className="w-8 h-8 border-4 border-ndfm-gold/30 border-t-ndfm-gold rounded-full animate-spin" /></div>
         ) : preachers.length === 0 ? (
           <div className="text-center py-20">
-            <Mic size={48} className="text-white/15 mx-auto mb-4" />
-            <p className="font-serif text-white/40 text-[18px]">{en ? "No preachers have been added yet." : "Aún no hay predicadores registrados."}</p>
+            <Mic size={48} className="text-calm-sage mx-auto mb-4" />
+            <p className="font-body text-calm-muted text-[18px]">{en ? "No preachers have been added yet." : "Aún no hay predicadores registrados."}</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">

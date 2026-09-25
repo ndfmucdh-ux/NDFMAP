@@ -14,13 +14,13 @@ const STATIC_MINISTRIES = [
 ];
 
 export default function MinistryGrid() {
-  const [ministries, setMinistries] = useState(MINISTRY_CATALOG.map(m => ({ ...m, image_url: m.logo })));
+  const [ministries, setMinistries] = useState(MINISTRY_CATALOG.map(m => ({ ...m, image_url: m.heroImage })));
   const [showAll, setShowAll] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
     base44.entities.Ministerio.list("-created_date", 50).then(data => {
-      setMinistries([...MINISTRY_CATALOG.map(m => ({ ...m, image_url: m.logo })), ...data.filter(m => !ministryIdentity(m.href) && !isHiddenDestination(m.href))]);
+      setMinistries([...MINISTRY_CATALOG.map(m => ({ ...m, image_url: data.find(item => ministryIdentity(item.href)?.id === m.id)?.image_url || m.heroImage })), ...data.filter(m => !ministryIdentity(m.href) && !isHiddenDestination(m.href))]);
     }).catch(() => {});
   }, []);
 
@@ -50,17 +50,15 @@ export default function MinistryGrid() {
 
         <div className="grid grid-cols-2 gap-3 relative z-10">
           {visible.map(m => (
-            <div key={m.name} onClick={() => { navigate(m.href); window.scrollTo({ top: 0 }); }}
-              className="bg-black/30 border border-white/8 hover:border-ndfm-gold/30 rounded-xl overflow-hidden cursor-pointer transition-all group">
-              <div className="relative h-[70px] md:h-[100px]">
-                <img src={m.image_url || fallbackImage} alt={m.name} className="w-full h-full object-contain" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-2.5">
-                  <p className="font-serif font-bold text-white text-[12px] leading-tight line-clamp-2 group-hover:text-ndfm-gold transition-colors">{m.name}</p>
-                  <p className="font-sans text-[9px] text-white/40 mt-0.5">{m.description}</p>
-                </div>
+            <button type="button" key={m.name} onClick={() => { navigate(m.href); window.scrollTo({ top: 0 }); }}
+              className="relative w-full min-h-[170px] md:min-h-[235px] bg-ndfm-deeper border border-white/10 hover:border-ndfm-gold/30 rounded-xl overflow-hidden text-left group">
+              <img src={m.image_url || fallbackImage} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ndfm-deeper via-ndfm-deeper/35 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-3 md:p-5">
+                <p className="font-serif font-bold text-white text-[17px] md:text-[23px] leading-tight">{m.name}</p>
+                <p className="font-sans text-[11px] text-white/85 mt-1 line-clamp-2">{m.description}</p>
               </div>
-            </div>
+            </button>
           ))}
         </div>
 

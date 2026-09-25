@@ -157,7 +157,7 @@ export default function MinisterioMentores() {
             <p className="font-serif text-white/40 text-[18px]">El directorio de mentores se está actualizando.</p>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 gap-8">
             {mentores.map((m, i) => (
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }} key={m.id} className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl overflow-hidden group hover:border-ndfm-gold/50 transition-all duration-300 shadow-xl flex flex-col">
                 {isAdmin && (
@@ -168,7 +168,7 @@ export default function MinisterioMentores() {
                 )}
                 
                 {/* Hero Image like StaffCard / Predicadores */}
-                <div className="h-[200px] relative overflow-hidden bg-gradient-to-br from-ndfm-gold/10 to-ndfm-surface">
+                <div className="aspect-[4/3] relative overflow-hidden bg-ndfm-charcoal">
                   {m.avatar_url ? (
                     <img src={m.avatar_url} alt={m.full_name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" style={{ objectPosition: `center ${m.avatar_position_y || 30}%` }} />
                   ) : (
