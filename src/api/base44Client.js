@@ -82,6 +82,9 @@ function wrapMethods(obj) {
     get(target, prop) {
       const value = target[prop];
       if (typeof value === 'function') {
+        // Realtime subscriptions return a synchronous cleanup function for useEffect.
+        // Queuing one turns that function into a Promise and crashes React on unmount.
+        if (prop === 'subscribe') return value.bind(target);
         return (...args) => withRetry(() => value.apply(target, args));
       }
       return value;
