@@ -12,6 +12,7 @@ import NewsletterSignup from "../components/newsletter/NewsletterSignup";
 import SermonQuiz from "../components/sermon/SermonQuiz";
 import SermonFavoriteButton from "../components/sermon/SermonFavoriteButton";
 import BackButton from "../components/BackButton";
+import "@/components/sermon/sermon-surfaces.css";
 
 function getYouTubeId(url) {
   if (!url) return null;
@@ -37,7 +38,7 @@ export default function SermonDetail() {
 
   if (loading) {
     return (
-      <div className="bg-ndfm-dark min-h-screen flex items-center justify-center">
+      <div className="sermon-surface bg-calm-bg text-calm-ink min-h-screen flex items-center justify-center">
         <div className="w-8 h-8 border-4 border-white/10 border-t-ndfm-gold rounded-full animate-spin" />
       </div>
     );
@@ -45,7 +46,7 @@ export default function SermonDetail() {
 
   if (!sermon) {
     return (
-      <div className="bg-ndfm-dark min-h-screen">
+      <div className="sermon-surface bg-calm-bg text-calm-ink min-h-screen">
         <Nav />
         <div className="pt-24 pb-20 px-4 text-center">
           <p className="font-serif text-white/50 text-[18px]">Sermón no encontrado.</p>
@@ -59,7 +60,7 @@ export default function SermonDetail() {
   const ytId = getYouTubeId(sermon.video_url);
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
+    <div className="sermon-surface bg-calm-bg text-calm-ink min-h-screen">
       <Nav />
 
       <div className="pt-20 lg:pt-28 pb-20 px-4 sm:px-6">
@@ -75,7 +76,7 @@ export default function SermonDetail() {
                 {sermon.series}
               </span>
             )}
-            <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(24px, 5vw, 40px)", lineHeight: 1.1 }}>
+            <h1 className="font-display font-medium text-calm-ink mb-3" style={{ fontSize: "clamp(24px, 5vw, 40px)", lineHeight: 1.1 }}>
               {sermon.title}
             </h1>
 

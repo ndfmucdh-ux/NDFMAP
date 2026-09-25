@@ -1,6 +1,5 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import BackButton from "../components/BackButton";
 import { useState, useEffect, useRef } from "react";
 import { Play, Clock, Search, X, Plus, Trash2, QrCode, Edit, BellRing, Link as LinkIcon, Wand2, Headphones } from "lucide-react";
 import SermonExpandableCard from "../components/sermons/SermonExpandableCard";
@@ -12,7 +11,8 @@ import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import EditableHeader from "../components/EditableHeader";
+import ConnectHero from "@/components/conectar/ConnectHero";
+import { calmHeroGhost } from "@/components/conectar/connectStyles";
 import InsightTriggerButton from "../components/insights/InsightTriggerButton";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import ContentSkeletonGrid from "../components/shared/ContentSkeletonGrid";
@@ -144,19 +144,9 @@ export default function BlogPredicaciones() {
     <div className="sermon-surface bg-calm-bg text-calm-ink min-h-screen">
       <Nav />
 
-      <section className="legacy-page-hero relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
-          <BackButton />
-        </div>
-        <EditableHeader 
-          pageId="blog-predicaciones"
-          defaultTag="PREDICACIONES"
-          defaultTitle="Blog de Mensajes"
-          defaultSubtitle="Mensajes que edifican, transforman y revelan el corazón del Padre."
-          defaultImage="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80"
-        />
-        <div className="relative z-10 max-w-[680px] mx-auto mt-6">
-            <div className="flex flex-wrap items-center justify-center gap-3 [&>button]:shrink-0 [&>button]:whitespace-nowrap [&>button]:min-h-11 [&_svg]:shrink-0">
+      <ConnectHero pageId="blog-predicaciones" back="/home" backLabel="Inicio" tag="Mensajes"
+        title="Blog de Mensajes" subtitle="Mensajes que edifican, transforman y revelan el corazón del Padre."
+        image="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80">
               <button onClick={() => {
                 if (!user) { toast.error("Inicia sesión para recibir notificaciones."); return; }
                 if ('Notification' in window) {
@@ -164,25 +154,23 @@ export default function BlogPredicaciones() {
                     if (p === 'granted') { base44.auth.updateMe({ push_enabled: true }); toast.success("Notificaciones Push activadas."); }
                   });
                 }
-              }} className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-sans font-bold text-[13px] px-6 py-2.5 rounded-full transition-all w-full sm:w-auto">
+              }} className={calmHeroGhost}>
                 <BellRing size={14} /> Notificarme
               </button>
-              <button onClick={() => { navigate('/audio-sermones'); window.scrollTo(0,0); }} className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-sans font-bold text-[13px] px-6 py-2.5 rounded-full transition-all w-full sm:w-auto">
+              <button onClick={() => { navigate('/audio-sermones'); window.scrollTo(0,0); }} className={calmHeroGhost}>
                 <Headphones size={14} /> Audio & Podcasts
               </button>
               {isAdmin && (
                 <>
-                  <button onClick={() => setShowAiAssistant(true)} className="flex items-center justify-center gap-2 bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/30 text-purple-300 font-sans font-bold text-[13px] px-6 py-2.5 rounded-full transition-all w-full sm:w-auto">
+                  <button onClick={() => setShowAiAssistant(true)} className={calmHeroGhost}>
                     <Wand2 size={14} /> Asistente IA
                   </button>
-                  <button onClick={() => setShowForm(true)} className="flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-2.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all w-full sm:w-auto">
+                  <button onClick={() => setShowForm(true)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-calm-paper px-5 py-2.5 font-body text-sm font-semibold text-calm-ink hover:bg-calm-sand">
                     <Plus size={14} /> Añadir Mensaje
                   </button>
                 </>
               )}
-            </div>
-        </div>
-      </section>
+      </ConnectHero>
 
       <div className="px-6 lg:px-20 max-w-[1200px] mx-auto pt-8">
         <MinistryDailyQuest

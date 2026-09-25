@@ -1,4 +1,4 @@
-/** Shared markdown renderers for class content on Sanctuary Night reading surfaces. */
+/** Shared markdown renderers for class content on cream reading surfaces. */
 export const claseMarkdownComponents = {
   blockquote: ({ children }) => <div className="mb-8 rounded-r-2xl border-l-4 border-calm-sage bg-calm-paper p-6 font-body text-calm-ink [&_p]:mb-0 [&_p]:text-calm-ink">{children}</div>,
   h3: ({ children }) => <h3 className="mb-4 mt-10 border-b border-calm-line pb-3 font-heading text-xl font-bold text-calm-sage">{String(children)}</h3>,

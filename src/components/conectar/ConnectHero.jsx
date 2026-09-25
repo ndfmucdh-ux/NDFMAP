@@ -1,11 +1,16 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import EditableHeader from '@/components/EditableHeader';
+import { useEmbeddedSpace } from '@/components/remodel/EmbeddedSpaceContext';
 import useTx from './useTx';
 
-/** Full-width photo hero shared by every Conectar page. Admins can still double-click to edit it. */
-export default function ConnectHero({ pageId, tag, title, subtitle, image, back = '/comunidad', children }) {
+/** Full-width photo hero shared by Conectar and Crecer pages. Inside a workspace tab only its actions show. */
+export default function ConnectHero({ pageId, tag, title, subtitle, image, back = '/comunidad', backLabel, children }) {
   const tx = useTx();
+  const embedded = useEmbeddedSpace();
+  if (embedded) {
+    return children ? <div className="connect-embedded-actions mx-auto flex max-w-6xl flex-wrap gap-3 px-4 pt-6 sm:px-8 lg:px-10">{children}</div> : null;
+  }
   return (
     <section className="connect-hero legacy-photo-hero">
       <EditableHeader pageId={pageId} defaultTag={tag} defaultTitle={title} defaultSubtitle={subtitle} defaultImage={image} />
@@ -14,7 +19,7 @@ export default function ConnectHero({ pageId, tag, title, subtitle, image, back 
       </div>
       {back && (
         <Link to={back} className="connect-back absolute left-5 top-5 z-20 inline-flex min-h-11 items-center gap-2 rounded-full border px-4 font-body text-sm lg:left-10">
-          <ArrowLeft size={15} aria-hidden="true" /> {tx('Conectar', 'Connect')}
+          <ArrowLeft size={15} aria-hidden="true" /> {backLabel || tx('Conectar', 'Connect')}
         </Link>
       )}
       {tag && <p className="connect-hero-tag">{tag}</p>}

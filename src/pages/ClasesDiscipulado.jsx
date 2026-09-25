@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 
-import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
-import EditableHeader from "../components/EditableHeader";
-import { BookOpen, Plus, Edit, Trash2, HelpCircle } from "lucide-react";
+import ConnectHero from "@/components/conectar/ConnectHero";
+import { Plus, Edit, Trash2, HelpCircle } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
 import { base44 } from "@/api/base44Client";
@@ -177,17 +176,10 @@ export default function ClasesDiscipulado() {
       <Nav />
       <MobileHeader title="Clases de Discipulado" />
 
-      <div className="legacy-page-hero relative mx-auto mt-4 w-[calc(100%-2rem)] max-w-6xl overflow-hidden rounded-3xl bg-calm-slate px-6 py-16 text-center lg:mt-6 lg:py-24">
-        <div className="relative z-10 max-w-[680px] mx-auto mb-4"><BackButton fallback="/" /></div>
-        <EditableHeader
-          pageId="clases-discipulado"
-          icon={BookOpen}
-          defaultTag="MATERIAL PARA LÍDERES"
-          defaultTitle="Clases de Discipulado"
-          defaultSubtitle={`${allClasses.length} clases completas ordenadas por nivel de madurez espiritual — desde nuevos creyentes hasta discipulado avanzado.`}
-          defaultImage="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&q=80"
-        />
-      </div>
+      <ConnectHero pageId="clases-discipulado" back="/home" backLabel="Inicio" tag="Discipulado"
+        title="Clases de Discipulado"
+        subtitle={`${allClasses.length} clases completas ordenadas por nivel de madurez espiritual — desde nuevos creyentes hasta discipulado avanzado.`}
+        image="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&q=80" />
 
       <div className="embedded-space pt-8 px-4 sm:px-8 lg:px-10 max-w-6xl mx-auto">
         <SmartSearchBar />

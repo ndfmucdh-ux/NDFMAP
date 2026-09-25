@@ -17,17 +17,17 @@
   background: linear-gradient(to top, hsl(var(--photo-backdrop) / 0.95), hsl(var(--photo-backdrop) / 0.45), hsl(var(--photo-backdrop) / 0.2)) !important;
 }
 /* Stored HTML can contain inline white text: bind it to the actual reading surface. */
-:is(.global-remodel,.embedded-space,.sanctuary-night) .devocional-clase-content {
+:is(.global-remodel,.embedded-space,.sanctuary-night,.calm-dialog,.sermon-surface) .devocional-clase-content {
   color: hsl(var(--calm-ink));
 }
-:is(.global-remodel,.embedded-space,.sanctuary-night) .devocional-clase-content :is(p,li,div,span,em,blockquote,ul,ol) {
+:is(.global-remodel,.embedded-space,.sanctuary-night,.calm-dialog,.sermon-surface) .devocional-clase-content :is(p,li,div,span,em,blockquote,ul,ol) {
   color: hsl(var(--calm-ink)) !important;
   -webkit-text-fill-color: currentColor;
 }
-:is(.global-remodel,.embedded-space,.sanctuary-night) .devocional-clase-content :is(h1,h2,h3,h4,h5,h6,strong,b,a) {
-  color: hsl(var(--calm-accent)) !important;
+:is(.global-remodel,.embedded-space,.sanctuary-night,.calm-dialog,.sermon-surface) .devocional-clase-content :is(h1,h2,h3,h4,h5,h6,strong,b,a) {
+  color: hsl(var(--calm-sage)) !important;
   -webkit-text-fill-color: currentColor;
 }
-:is(.global-remodel,.embedded-space,.sanctuary-night) .devocional-clase-content [style*='background'] {
+:is(.global-remodel,.embedded-space,.sanctuary-night,.calm-dialog,.sermon-surface) .devocional-clase-content [style*='background'] {
   background: transparent !important;
 }

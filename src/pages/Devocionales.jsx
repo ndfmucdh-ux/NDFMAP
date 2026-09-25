@@ -1,6 +1,5 @@
 import Nav from "../components/Nav";
 
-import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { BookOpen, Plus, X, Wand2, Bell, Search, Edit2, Save } from "lucide-react";
@@ -9,7 +8,8 @@ import { isAdminRole } from "@/lib/roles";
 import { toast } from "sonner";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
-import EditableHeader from "../components/EditableHeader";
+import ConnectHero from "@/components/conectar/ConnectHero";
+import { calmHeroGhost } from "@/components/conectar/connectStyles";
 import MobileHeader from "../components/MobileHeader";
 import AiImageGenerator from "../components/AiImageGenerator";
 import DevocionalCard from "../components/DevocionalCard";
@@ -286,31 +286,18 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
     <div className="calm-space bg-calm-bg min-h-screen flex flex-col font-body text-calm-ink">
       <Nav />
       <MobileHeader title="Devocionales" />
-      <div className="legacy-page-hero relative mx-auto mt-4 w-[calc(100%-2rem)] max-w-6xl overflow-hidden rounded-3xl bg-calm-slate px-6 py-16 text-center lg:mt-6 lg:py-24 shrink-0">
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
-          <BackButton />
-        </div>
-        <EditableHeader 
-          pageId="devocionales"
-          icon={BookOpen}
-          defaultTag="DEVOCIONAL"
-          defaultTitle="Reflexiones Diarias"
-          defaultSubtitle="Conéctate con la palabra y el corazón del Padre en todo momento."
-          defaultImage="https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=1600&q=80"
-        />
-        <div className="relative z-10 max-w-[680px] mx-auto mt-6">
-          <div className="flex justify-center gap-4 flex-wrap">
-            <button onClick={handleSubscribe} disabled={suscribing} className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-colors ${suscrito ? 'border border-white/40 text-white' : 'bg-calm-paper text-calm-ink hover:bg-calm-sand'}`}>
-              {suscribing ? <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" /> : <Bell size={16} />} {suscrito ? `✓ ${t('devotionals.subscribed')}` : t('devotionals.subscribe')}
-            </button>
-            {isAdmin && (
-              <button onClick={() => setShowForm(true)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/40 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10">
-                <Plus size={16} /> {t('devotionals.add')}
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
+      <ConnectHero pageId="devocionales" back="/home" backLabel={lang === 'en' ? 'Home' : 'Inicio'} tag={lang === 'en' ? 'Devotional' : 'Devocional'}
+        title="Reflexiones Diarias" subtitle="Conéctate con la palabra y el corazón del Padre en todo momento."
+        image="https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=1600&q=80">
+        <button onClick={handleSubscribe} disabled={suscribing} className={suscrito ? calmHeroGhost : "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-calm-paper px-6 text-sm font-semibold text-calm-ink transition-colors hover:bg-calm-sand"}>
+          {suscribing ? <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" /> : <Bell size={16} />} {suscrito ? `✓ ${t('devotionals.subscribed')}` : t('devotionals.subscribe')}
+        </button>
+        {isAdmin && (
+          <button onClick={() => setShowForm(true)} className={calmHeroGhost}>
+            <Plus size={16} /> {t('devotionals.add')}
+          </button>
+        )}
+      </ConnectHero>
 
       {/* Daily Devotional Quest */}
       <div className="embedded-space w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-10 pt-8">
