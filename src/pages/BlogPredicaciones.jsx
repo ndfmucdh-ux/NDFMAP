@@ -156,7 +156,7 @@ export default function BlogPredicaciones() {
           defaultImage="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80"
         />
         <div className="relative z-10 max-w-[680px] mx-auto mt-6">
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-3 [&>button]:shrink-0 [&>button]:whitespace-nowrap [&>button]:min-h-11 [&_svg]:shrink-0">
               <button onClick={() => {
                 if (!user) { toast.error("Inicia sesión para recibir notificaciones."); return; }
                 if ('Notification' in window) {

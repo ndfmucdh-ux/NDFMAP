@@ -41,8 +41,7 @@ export default function MobileTabBar() {
   const containerRef = useRef(null);
   const tabRefs = useRef([]);
   const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
-  const scrollPositions = useRef({});
-  const prevTabIdx = useRef(-1);
+  const lastLocations = useRef({});
 
   const tabs = isLeaderRole(user) ? [...TABS, LEADER_TAB] : TABS;
   const rawIdx = getActiveTabIdx(location.pathname);
@@ -59,13 +58,10 @@ export default function MobileTabBar() {
     setIndicator({ left: er.left - br.left, width: er.width, ready: true });
   }, [activeIdx, location.pathname]);
 
-  // Save scroll position when leaving a tab
+  // Restore the actual workspace and area, not an unrelated tab's scroll offset.
   useEffect(() => {
-    if (prevTabIdx.current >= 0 && prevTabIdx.current !== activeIdx) {
-      scrollPositions.current[prevTabIdx.current] = window.scrollY;
-    }
-    prevTabIdx.current = activeIdx;
-  }, [activeIdx]);
+    if (activeIdx >= 0) lastLocations.current[activeIdx] = location.pathname + location.search;
+  }, [activeIdx, location.pathname, location.search]);
 
   const handleTab = (tab) => {
     nativeHaptics.impact('Light');
@@ -81,15 +77,7 @@ export default function MobileTabBar() {
       return;
     }
 
-    if (activeIdx >= 0) scrollPositions.current[activeIdx] = window.scrollY;
-    navigate(tab.path);
-
-    const saved = scrollPositions.current[targetIdx];
-    if (saved > 0) {
-      requestAnimationFrame(() => window.scrollTo(0, saved));
-    } else {
-      window.scrollTo({ top: 0 });
-    }
+    navigate(lastLocations.current[targetIdx] || tab.path);
   };
 
   return (

@@ -1,0 +1,12 @@
+.sermon-surface.sermon-surface { color: hsl(var(--calm-ink)); font-family: var(--font-body); }
+.sermon-surface.sermon-surface :is(.bg-ndfm-surface,.bg-ndfm-dark,.bg-ndfm-deeper) { background: hsl(var(--calm-paper)) !important; }
+.sermon-surface.sermon-surface :is([class*='text-white'],.text-ndfm-dark) { color: hsl(var(--calm-ink)) !important; }
+.sermon-surface.sermon-surface :is([class*='text-amber'],[class*='text-ndfm-gold'],[class*='text-violet'],[class*='text-rose'],[class*='text-sky'],[class*='text-emerald']) { color: hsl(var(--calm-sage)) !important; }
+.sermon-surface.sermon-surface :is([class*='border-amber'],[class*='border-white'],[class*='border-ndfm-gold']) { border-color: hsl(var(--calm-line)) !important; }
+.sermon-surface.sermon-surface :is([class*='bg-amber'],[class*='bg-ndfm-gold'],[class*='bg-white/']) { background-color: hsl(var(--calm-sand)) !important; }
+.sermon-surface.sermon-surface :is(button,a,label) { overflow-wrap: normal; word-break: normal; }
+.sermon-surface.sermon-surface :is(button,a,label) > svg { flex-shrink: 0; }
+.sermon-surface.sermon-surface .reading-photo-header :is(span,svg,button) { color: hsl(var(--photo-foreground)) !important; }
+.sermon-surface.sermon-surface .devocional-clase-content :is(p,li,span,div,em) { color: hsl(var(--calm-ink)) !important; }
+.sermon-surface.sermon-surface .devocional-clase-content :is(h1,h2,h3,h4,strong,a) { color: hsl(var(--calm-sage)) !important; }
+.sermon-surface.sermon-surface .devocional-clase-content p { font-family: var(--font-body); font-size: 1rem; line-height: 1.7; margin-bottom: 1rem; }

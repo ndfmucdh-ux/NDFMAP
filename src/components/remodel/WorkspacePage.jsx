@@ -1,5 +1,5 @@
-import { Suspense } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Suspense, useEffect } from 'react';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import SpaceFrame from '@/components/remodel/SpaceFrame';
 import SpaceSearchButton from '@/components/remodel/SpaceSearchButton';
 import { EmbeddedSpaceContext } from '@/components/remodel/EmbeddedSpaceContext';
@@ -7,9 +7,12 @@ import { useLanguage } from '@/context/LanguageContext';
 
 export default function WorkspacePage({ title, titleEn, description, descriptionEn, tabs, defaultArea }) {
   const [params] = useSearchParams();
+  const { pathname } = useLocation();
+  const rememberedArea = sessionStorage.getItem(`awaken-area:${pathname}`);
   const { lang, t } = useLanguage();
   const localizedTabs = tabs.map(tab => ({ ...tab, label: lang === 'en' ? tab.labelEn || tab.label : tab.label, description: lang === 'en' ? tab.descriptionEn || tab.description : tab.description }));
-  const selected = localizedTabs.find(tab => tab.id === params.get('area')) || localizedTabs.find(tab => tab.id === defaultArea) || localizedTabs[0];
+  const selected = localizedTabs.find(tab => tab.id === params.get('area')) || localizedTabs.find(tab => tab.id === (defaultArea || rememberedArea)) || localizedTabs[0];
+  useEffect(() => { sessionStorage.setItem(`awaken-area:${pathname}`, selected.id); }, [pathname, selected.id]);
   const localizedTitle = lang === 'en' ? titleEn || title : title;
   const Panel = selected.component;
   const href = tab => {

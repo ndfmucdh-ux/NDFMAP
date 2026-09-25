@@ -83,11 +83,16 @@ export default function NaturalVoicePlayer({
     };
     loadVoices();
     if (window.speechSynthesis) {
-      window.speechSynthesis.onvoiceschanged = loadVoices;
+      window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
     }
     return () => {
       if (window.speechSynthesis) {
-        window.speechSynthesis.cancel();
+        window.speechSynthesis.removeEventListener('voiceschanged', loadVoices);
+        if (utterRef.current) {
+          utterRef.current.onstart = utterRef.current.onend = utterRef.current.onerror = null;
+          utterRef.current.onpause = utterRef.current.onresume = null;
+          window.speechSynthesis.cancel();
+        }
       }
     };
   }, []);
