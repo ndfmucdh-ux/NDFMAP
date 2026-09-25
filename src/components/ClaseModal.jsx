@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ReadingDialog from '@/components/reading/ReadingDialog';
 import { X, CheckCircle2, BookOpen } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import ClaseComments from "./discipulado/ClaseComments";
@@ -14,9 +15,8 @@ export default function ClaseModal({ cls, onClose, isCompleted, onToggleComplete
   const dot = LEVEL_DOTS[cls.level] || LEVEL_DOTS.Fundamentos;
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={cls.title} className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6" onClick={onClose}>
-      <div className="absolute inset-0 bg-[#0f131b]/80 backdrop-blur-md" />
-      <div className={`sanctuary-night relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-3xl border border-calm-line bg-calm-bg font-body text-calm-ink shadow-[0_30px_90px_rgba(0,0,0,0.6)] ${readingMode ? "max-w-[820px]" : "max-w-[760px]"}`} onClick={e => e.stopPropagation()}>
+    <ReadingDialog title={cls.title} onClose={onClose} className="max-w-[820px]">
+      <div className="relative flex min-h-0 w-full flex-col overflow-hidden">
         <div className={`reading-photo-header relative shrink-0 overflow-hidden ${readingMode ? "h-24" : "h-[240px] sm:h-[320px]"}`}>
           {!readingMode && <img src={cls.image || "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1200&q=80"} alt={cls.title} className="h-full w-full object-cover" />}
           <div className="absolute inset-0 bg-gradient-to-t from-calm-bg via-calm-bg/45 to-calm-bg/10" aria-hidden="true" />
@@ -24,7 +24,7 @@ export default function ClaseModal({ cls, onClose, isCompleted, onToggleComplete
             <span className="inline-flex items-center gap-2 rounded-full bg-calm-paper/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] backdrop-blur"><span className={`h-2 w-2 rounded-full ${dot}`} />{cls.level}</span>
             <div className="flex gap-2">
               <button onClick={() => setReadingMode(v => !v)} aria-pressed={readingMode} aria-label="Modo lectura" className="flex h-10 w-10 items-center justify-center rounded-full bg-calm-paper/80 text-calm-ink backdrop-blur hover:text-calm-sage"><BookOpen size={15} /></button>
-              <button onClick={onClose} aria-label="Cerrar clase" className="flex h-10 w-10 items-center justify-center rounded-full bg-calm-paper/80 text-calm-ink backdrop-blur hover:text-calm-sage"><X size={16} /></button>
+              <button type="button" onClick={e => { e.stopPropagation(); onClose(); }} aria-label="Cerrar clase" className="flex h-10 w-10 items-center justify-center rounded-full bg-calm-paper/80 text-calm-ink backdrop-blur hover:text-calm-sage"><X size={16} /></button>
             </div>
           </div>
           {!readingMode && <div className="absolute bottom-0 left-0 right-0 z-10 p-6 sm:p-8"><h2 className="font-heading text-3xl font-bold leading-tight sm:text-4xl">{cls.title}</h2></div>}
@@ -49,6 +49,6 @@ export default function ClaseModal({ cls, onClose, isCompleted, onToggleComplete
           <ClaseComments claseId={String(cls.dbId || cls.id)} />
         </div>
       </div>
-    </div>
+    </ReadingDialog>
   );
 }

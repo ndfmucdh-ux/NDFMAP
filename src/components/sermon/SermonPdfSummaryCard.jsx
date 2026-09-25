@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { BookOpen, Loader2, Upload, Wand2 } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from '@/lib/roles';
 import SermonSummaryModal from "./SermonSummaryModal";
+import SermonSummaryAdminActions from '@/components/sermon/SermonSummaryAdminActions';
+import '@/components/sermon/sermon-surfaces.css';
 
 export default function SermonPdfSummaryCard({ sermon, onUpdated }) {
   const { user } = useAuth();
@@ -20,12 +22,13 @@ export default function SermonPdfSummaryCard({ sermon, onUpdated }) {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="rounded-[1.5rem] overflow-hidden border border-amber-500/20 bg-gradient-to-b from-amber-500/5 to-transparent"
+        className="sermon-surface rounded-3xl overflow-hidden border border-calm-line bg-calm-paper"
       >
         {/* Header — opens modal */}
         <button
           onClick={() => hasSummary && setShowModal(true)}
-          className="w-full flex items-center justify-between px-5 py-4 hover:bg-amber-500/5 transition-colors"
+          disabled={!hasSummary}
+          className="w-full flex items-center justify-between gap-3 px-5 py-4 hover:bg-calm-sand transition-colors disabled:cursor-default"
         >
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-ndfm-gold/15 flex items-center justify-center">

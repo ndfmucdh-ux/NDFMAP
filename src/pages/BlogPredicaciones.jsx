@@ -141,7 +141,7 @@ export default function BlogPredicaciones() {
     .filter(s => !q || s.title.toLowerCase().includes(q) || s.speaker.toLowerCase().includes(q) || s.series?.toLowerCase().includes(q));
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
+    <div className="sermon-surface bg-calm-bg text-calm-ink min-h-screen">
       <Nav />
 
       <section className="legacy-page-hero relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">

@@ -10,3 +10,6 @@
 .sermon-surface.sermon-surface .devocional-clase-content :is(p,li,span,div,em) { color: hsl(var(--calm-ink)) !important; }
 .sermon-surface.sermon-surface .devocional-clase-content :is(h1,h2,h3,h4,strong,a) { color: hsl(var(--calm-sage)) !important; }
 .sermon-surface.sermon-surface .devocional-clase-content p { font-family: var(--font-body); font-size: 1rem; line-height: 1.7; margin-bottom: 1rem; }
+.sermon-summary-prose :is(p,li,span,em,div) { color: hsl(var(--calm-ink)) !important; }
+.sermon-summary-prose :is(strong,b,a,h1,h2,h3,h4) { color: hsl(var(--calm-sage)) !important; }
+.sermon-summary-prose [style*='background'] { background: transparent !important; }

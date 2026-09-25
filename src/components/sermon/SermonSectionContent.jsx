@@ -8,27 +8,9 @@ import { motion, AnimatePresence } from "framer-motion";
  */
 /* Text colour is inherited from the surrounding surface so the summary stays
    legible on both the dark reader and the light listing themes. */
-const PARAGRAPH_COLORS = [
-  { bg: "bg-amber-500/8", border: "border-l-amber-500/40" },
-  { bg: "bg-violet-500/8", border: "border-l-violet-500/40" },
-  { bg: "bg-emerald-500/8", border: "border-l-emerald-500/40" },
-  { bg: "bg-rose-500/8", border: "border-l-rose-500/40" },
-  { bg: "bg-sky-500/8", border: "border-l-sky-500/40" },
-  { bg: "bg-fuchsia-500/8", border: "border-l-fuchsia-500/40" },
-  { bg: "bg-teal-500/8", border: "border-l-teal-500/40" },
-  { bg: "bg-orange-500/8", border: "border-l-orange-500/40" },
-];
+const PARAGRAPH_COLORS = [{ bg: 'bg-calm-sand', border: 'border-l-calm-sage' }];
 
-const LIST_ITEM_COLORS = [
-  { bg: "bg-amber-500/10", border: "border-amber-500/25", dot: "bg-amber-400" },
-  { bg: "bg-violet-500/10", border: "border-violet-500/25", dot: "bg-violet-400" },
-  { bg: "bg-emerald-500/10", border: "border-emerald-500/25", dot: "bg-emerald-400" },
-  { bg: "bg-rose-500/10", border: "border-rose-500/25", dot: "bg-rose-400" },
-  { bg: "bg-sky-500/10", border: "border-sky-500/25", dot: "bg-sky-400" },
-  { bg: "bg-fuchsia-500/10", border: "border-fuchsia-500/25", dot: "bg-fuchsia-400" },
-  { bg: "bg-teal-500/10", border: "border-teal-500/25", dot: "bg-teal-400" },
-  { bg: "bg-orange-500/10", border: "border-orange-500/25", dot: "bg-orange-400" },
-];
+const LIST_ITEM_COLORS = [{ bg: 'bg-calm-sand', border: 'border-calm-line', dot: 'bg-calm-sage' }];
 
 /** Max visible lines before "read more" kicks in on mobile */
 const COLLAPSE_THRESHOLD = 120; // characters before we collapse
@@ -129,7 +111,7 @@ export default function SermonSectionContent({ htmlContent, sectionId, sermonId 
   if (blocks.length === 0) return null;
 
   return (
-    <div className="space-y-3">
+    <div className="sermon-summary-prose space-y-3">
       {blocks.map((block, i) => {
         const pColor = PARAGRAPH_COLORS[i % PARAGRAPH_COLORS.length];
 

@@ -74,6 +74,7 @@ export default function NaturalVoicePlayer({
   const [rate, setRate] = useState(1);
   const [voiceName, setVoiceName] = useState("");
   const utterRef = useRef(null);
+  const restartTimer = useRef(null);
 
   // Ensure voices are loaded
   useEffect(() => {
@@ -86,6 +87,7 @@ export default function NaturalVoicePlayer({
       window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
     }
     return () => {
+      clearTimeout(restartTimer.current);
       if (window.speechSynthesis) {
         window.speechSynthesis.removeEventListener('voiceschanged', loadVoices);
         if (utterRef.current) {
@@ -162,7 +164,8 @@ export default function NaturalVoicePlayer({
     // If currently playing, restart with new rate
     if (playing) {
       handleStop();
-      setTimeout(() => {
+      clearTimeout(restartTimer.current);
+      restartTimer.current = setTimeout(() => {
         const fullText = getFullText();
         const utterance = new SpeechSynthesisUtterance(fullText);
         const voice = getBestSpanishVoice();

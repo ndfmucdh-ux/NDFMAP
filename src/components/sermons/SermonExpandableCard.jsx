@@ -32,7 +32,7 @@ export default function SermonExpandableCard({ s, idx, isAdmin, onUpdated, compa
   const ytId = getYouTubeId(s.video_url);
 
   return (
-    <div className="space-y-3">
+    <div className="sermon-surface space-y-3">
       <div className="relative bg-ndfm-surface border border-white/8 rounded-2xl overflow-hidden hover:border-ndfm-gold/40 transition-[border-color] duration-300">
         <AwakenWatermark />
         {/* Collapsed header — always visible */}
@@ -43,7 +43,7 @@ export default function SermonExpandableCard({ s, idx, isAdmin, onUpdated, compa
           onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setExpanded(!expanded); } }}
           className="w-full text-left cursor-pointer"
         >
-          <div className="relative h-[180px] overflow-hidden">
+          <div className="reading-photo-header relative h-[180px] overflow-hidden">
             <img
               src={getThumb(s, idx)}
               alt={s.title}
