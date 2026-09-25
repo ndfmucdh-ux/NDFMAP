@@ -3,8 +3,11 @@ import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
 import { Shield, LayoutDashboard, Users, ShieldCheck, Award, Heart, ArrowLeft, Home, Send, ClipboardList, FileText, BarChart3, Mic, Flame, Calendar, MessageSquare, Zap, Sparkles, Mail, Building2, Wand2, FileSpreadsheet } from "lucide-react";
 import GoogleDocsPanel from "../components/admin/GoogleDocsPanel";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import AdminSidebar from "../components/admin/AdminSidebar";
+import AdminSectionSelect from '@/components/admin/AdminSectionSelect';
+import { ADMIN_NAVIGATION } from '@/components/admin/adminNavigation';
+import { useLanguage } from '@/context/LanguageContext';
 import AdminStatsGrid from "../components/admin/AdminStatsGrid";
 import AdminQuickActions from "../components/admin/AdminQuickActions";
 import RecentActivityFeed from "../components/admin/RecentActivityFeed";
@@ -35,15 +38,13 @@ import { isAdminRole, isSuperAdmin, getEffectiveRole, SUPER_ADMIN_EMAILS } from 
 
 export default function AdminCentro() {
   const { user } = useAuth();
+  const { lang } = useLanguage();
   const navigate = useNavigate();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [stats, setStats] = useState({});
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [mobileTab, setMobileTab] = useState("dashboard");
-
-  // Parse tab from URL
-  const params = new URLSearchParams(window.location.search);
+  const [params] = useSearchParams();
   const tab = params.get("tab") || "dashboard";
 
   const effectiveRole = getEffectiveRole(user);
@@ -114,7 +115,7 @@ export default function AdminCentro() {
   const allowedTabs = ROLE_TAB_ACCESS[effectiveRole] ?? null;
 
   const renderContent = () => {
-    const activeTab = tab || mobileTab;
+    const activeTab = tab;
     
     switch (activeTab) {
       case "usuarios":
@@ -182,40 +183,17 @@ export default function AdminCentro() {
     }
   };
 
-  const TABS = [
-    { key: "dashboard", label: "Dashboard", icon: LayoutDashboard, color: "from-ndfm-gold to-amber-600" },
-    { key: "usuarios", label: "Usuarios", icon: Users, color: "from-blue-500 to-indigo-600" },
-    { key: "moderacion", label: "Moderación", icon: ShieldCheck, color: "from-purple-500 to-violet-600" },
-    { key: "badges", label: "Badges", icon: Award, color: "from-emerald-500 to-teal-600" },
-    { key: "mentoria", label: "Mentoría", icon: Heart, color: "from-pink-500 to-rose-600" },
-    { key: "telegram", label: "Telegram", icon: Send, color: "from-sky-500 to-blue-600" },
-    { key: "encuestas", label: "Encuestas", icon: ClipboardList, color: "from-amber-500 to-orange-600" },
-    { key: "formularios", label: "Formularios", icon: FileText, color: "from-cyan-500 to-teal-600" },
-    { key: "reportes", label: "Reportes", icon: BarChart3, color: "from-indigo-500 to-purple-600" },
-    { key: "analisis", label: "Análisis", icon: Zap, color: "from-lime-500 to-green-600" },
-    { key: "pastoral", label: "Pastoral", icon: MessageSquare, color: "from-rose-500 to-pink-600" },
-    { key: "planificador", label: "Planificador", icon: Calendar, color: "from-teal-500 to-cyan-600" },
-    { key: "sermones_ai", label: "Sermones AI", icon: Mic, color: "from-fuchsia-500 to-purple-600" },
-    { key: "solicitudes_rol", label: "Solicitudes", icon: ShieldCheck, color: "from-yellow-500 to-amber-600" },
-    { key: "ai_reportes", label: "Reportes IA", icon: Sparkles, color: "from-purple-500 to-indigo-600" },
-    { key: "ai_contenido", label: "Contenido IA", icon: Flame, color: "from-emerald-500 to-teal-600" },
-    { key: "cuidado_pastoral", label: "Cuidado Pastoral", icon: Heart, color: "from-rose-500 to-red-600" },
-    { key: "email_logs", label: "Emails Log", icon: Mail, color: "from-sky-500 to-blue-600" },
-    { key: "contactos", label: "Contactos", icon: MessageSquare, color: "from-ndfm-gold to-amber-600" },
-    { key: "google_docs", label: "Google Docs", icon: FileSpreadsheet, color: "from-green-500 to-emerald-600" },
-    { key: "bulk_regenerate", label: "Bulk Regenerar", icon: Wand2, color: "from-orange-500 to-red-600" },
-  ];
-
-  const visibleTabs = allowedTabs ? TABS.filter(t => allowedTabs.includes(t.key)) : TABS;
+  const visibleTabs = allowedTabs ? ADMIN_NAVIGATION.filter(item => item.sidebarOnly || allowedTabs.includes(item.key)) : ADMIN_NAVIGATION;
+  const activeSection = ADMIN_NAVIGATION.find(item => item.key === tab);
 
   return (
     <div className="bg-ndfm-dark min-h-screen flex">
       {/* Desktop Sidebar */}
       <div className="hidden lg:block">
-        <AdminSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
+        <AdminSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} links={visibleTabs} />
       </div>
       
-      <main className="flex-1 overflow-y-auto">
+      <main className="min-w-0 flex-1 overflow-y-auto">
         {/* Header with Image */}
         <div className="relative">
           <div className="absolute inset-0 h-[160px] lg:h-[120px]">
@@ -244,33 +222,13 @@ export default function AdminCentro() {
           </div>
         </div>
 
-        {/* Mobile Tile Navigation */}
-        <div className="lg:hidden px-4 py-4">
-          <div className="grid grid-cols-3 gap-3">
-            {visibleTabs.map(t => {
-              const Icon = t.icon;
-              const active = (tab || "dashboard") === t.key;
-              return (
-                <button key={t.key}
-                  onClick={() => t.key === "dashboard" ? navigate("/admin/centro") : navigate(`/admin/centro?tab=${t.key}`)}
-                  className={`flex flex-col items-center gap-2 p-4 rounded-2xl border transition-all ${
-                    active ? "bg-ndfm-gold/15 border-ndfm-gold/40 shadow-lg" : "bg-ndfm-surface border-white/8 hover:border-white/15"
-                  }`}>
-                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${t.color} flex items-center justify-center shadow-md`}>
-                    <Icon size={18} className="text-white" />
-                  </div>
-                  <span className={`font-sans text-[11px] font-bold ${active ? "text-ndfm-gold" : "text-white/60"}`}>{t.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <AdminSectionSelect sections={visibleTabs} activeTab={tab} />
 
         {/* Content */}
         <div className="p-4 lg:p-8">
           {tab && tab !== "dashboard" && (
             <div className="mb-6">
-              <h2 className="font-serif font-bold text-white text-[22px]">{TABS.find(t => t.key === tab)?.label || "Dashboard"}</h2>
+              <h2 className="font-serif font-bold text-white text-[22px]">{(lang === 'en' ? activeSection?.labelEn : activeSection?.label) || 'Dashboard'}</h2>
               <div className="w-8 h-0.5 bg-ndfm-gold mt-2" />
             </div>
           )}

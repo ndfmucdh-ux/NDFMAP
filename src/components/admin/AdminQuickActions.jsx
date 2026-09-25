@@ -45,10 +45,10 @@ export default function AdminQuickActions() {
         {actions.map(a => {
           const Icon = a.icon;
           return (
-            <button key={a.label} onClick={a.onClick} className="bg-ndfm-surface border border-white/8 rounded-xl p-4 text-left hover:border-ndfm-gold/30 hover:bg-white/5 transition-all group">
+            <button key={a.label} onClick={a.onClick} className="min-w-0 rounded-xl border border-calm-line bg-calm-paper p-4 text-left text-calm-ink hover:border-calm-sage hover:bg-calm-sand transition-colors group">
               <Icon size={20} className="text-ndfm-gold mb-2 group-hover:scale-110 transition-transform" />
-              <p className="font-sans text-[12px] font-bold text-white">{a.label}</p>
-              <p className="font-sans text-[10px] text-white/40">{a.desc}</p>
+              <p className="break-normal font-body text-xs font-semibold leading-snug text-calm-ink">{a.label}</p>
+              <p className="mt-1 break-normal font-body text-xs leading-snug text-calm-muted">{a.desc}</p>
             </button>
           );
         })}

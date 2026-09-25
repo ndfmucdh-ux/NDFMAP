@@ -50,13 +50,13 @@ export default function Notificaciones() {
             <h1 className="font-serif font-black text-white text-[32px]">{lang === 'en' ? 'Notifications' : 'Notificaciones'}</h1>
             <p className="font-sans text-white/50 text-[14px]">{lang === 'en' ? 'Stay up to date with what is happening in our church.' : 'Mantente al día con lo que sucede en la iglesia.'}</p>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex shrink-0 flex-wrap items-center gap-3">
             {isAdmin && (
-              <button onClick={() => setShowAdminForm(true)} className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark px-4 py-2 rounded-full font-bold text-[12px] hover:bg-ndfm-gold-light transition-all shadow-gold">
+              <button onClick={() => setShowAdminForm(true)} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-calm-line bg-calm-paper px-4 py-2 font-body text-xs font-semibold text-calm-ink hover:bg-calm-sand transition-colors [&>svg]:shrink-0">
                 <Plus size={14} /> {lang === 'en' ? 'Create alert' : 'Crear Alerta (Push)'}
               </button>
             )}
-            <div className="w-12 h-12 bg-ndfm-surface border border-white/10 rounded-full flex items-center justify-center">
+            <div className="w-12 h-12 shrink-0 bg-ndfm-surface border border-white/10 rounded-full flex items-center justify-center">
               <Bell size={24} className="text-ndfm-gold" />
             </div>
           </div>
@@ -80,10 +80,10 @@ export default function Notificaciones() {
                 className={`p-6 rounded-2xl border transition-colors relative overflow-hidden group ${n.read ? 'bg-white/5 border-white/10' : 'bg-gradient-to-r from-[rgba(209,171,92,0.1)] to-[rgba(209,171,92,0.02)] border-[rgba(209,171,92,0.4)] shadow-[0_0_20px_rgba(209,171,92,0.1)]'}`}
               >
                 {!n.read && <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-ndfm-gold" />}
-                <div className="flex justify-between items-start mb-2 pl-2">
-                  <h3 className={`font-serif font-bold text-[18px] ${n.read ? 'text-white/70' : 'text-ndfm-gold'}`}>{n.title}</h3>
+                <div className="flex flex-wrap justify-between items-start gap-3 mb-2 pl-2">
+                  <h3 className={`min-w-0 flex-1 basis-48 font-serif font-bold text-[18px] ${n.read ? 'text-white/70' : 'text-ndfm-gold'}`}>{n.title}</h3>
                   {!n.read && (
-                    <button onClick={() => markAsRead(n.id)} className="flex items-center gap-1.5 text-ndfm-gold/60 hover:text-ndfm-gold transition-colors font-sans text-[11px] font-bold uppercase tracking-wider bg-ndfm-gold/10 px-3 py-1.5 rounded-full">
+                    <button onClick={() => markAsRead(n.id)} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-calm-line bg-calm-paper px-3 py-2 font-body text-xs font-semibold text-calm-ink hover:bg-calm-sand transition-colors [&>svg]:shrink-0">
                       <CheckCircle2 size={14} /> {lang === 'en' ? 'Mark as read' : 'Marcar Leída'}
                     </button>
                   )}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '@/lib/AuthContext';
 import { isLeaderRole } from '@/lib/roles';
 import navLinks from '@/data/navLinks';
@@ -14,7 +14,6 @@ import { localizeNavigation } from '@/i18n/translations';
 /** Calm header: back + logos on the left, desktop nav in the middle, language + avatar on the right. */
 export default function CalmHomeHeader() {
   const { user } = useAuth();
-  const { pathname } = useLocation();
   const { t, lang } = useLanguage();
   const [group, setGroup] = useState(null);
   const links = localizeNavigation(navLinks.filter(link => !link.leaderOnly || isLeaderRole(user)), lang);
@@ -25,7 +24,7 @@ export default function CalmHomeHeader() {
         <div className="flex items-center justify-between gap-3 border-b border-calm-line pb-2 lg:pb-3">
           <div className="flex min-w-0 items-center gap-1">
             <HeaderBackButton />
-            {pathname !== '/home' && <BrandLockup compact />}
+            <BrandLockup compact />
           </div>
           <nav aria-label={t('nav.main')} className="hidden lg:flex items-center gap-1">
             {links.map(link => link.items ? <button key={link.href} onClick={() => open(link)} className="min-h-11 px-3 text-xs font-semibold capitalize text-calm-ink hover:text-calm-sage">{link.label.toLocaleLowerCase(lang)}</button> : <Link key={link.href} to={link.href} className="min-h-11 px-3 inline-flex items-center text-xs font-semibold capitalize text-calm-sage">{link.label.toLocaleLowerCase(lang)}</Link>)}
