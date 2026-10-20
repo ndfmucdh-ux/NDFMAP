@@ -46,14 +46,14 @@ const MICHIGAN_LEADERS = [
     name: "Apóstol Danny Soria",
     title: "Fundador de Awaken · Pastor Principal NDFM",
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/9313090ec_Image3.jpg",
-    bio: "Apóstol Danny Soria, junto con su esposa la Apóstol Damaris Soria, son los fundadores de Awaken Apostolic Network y de la Awaken University – Campus Michigan. Imparte mentoría en Liderazgo, enfocado en vivir como hijos del Padre y equipar a la iglesia para caminar en identidad, autoridad y propósito.",
+    bio: "Apóstol Danny Soria, junto con su esposa la Apóstol Damaris Soria, son los fundadores de Awaken Apostolic Network y de la Kingdom University – Campus Michigan. Imparte mentoría en Liderazgo, enfocado en vivir como hijos del Padre y equipar a la iglesia para caminar en identidad, autoridad y propósito.",
     link: "/ap-danny-soria",
   },
   {
     name: "Apóstol Damaris Soria",
     title: "Cofundadora de Awaken · Co-Pastora NDFM",
     image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b9a4ff352_GrokImage2026-09-25at65941PM.png",
-    bio: "Apóstol Damaris Soria es cofundadora de la Awaken Apostolic Network y de la Awaken University – Campus Michigan. Reconocida como 'madre de la casa' por su amor, enseñanza y ejemplo vivo en la formación espiritual de familias y líderes.",
+    bio: "Apóstol Damaris Soria es cofundadora de la Awaken Apostolic Network y de la Kingdom University – Campus Michigan. Reconocida como 'madre de la casa' por su amor, enseñanza y ejemplo vivo en la formación espiritual de familias y líderes.",
     link: "/ap-damaris-soria",
     imagePositionY: 10,
   },
@@ -150,7 +150,7 @@ export default function RedUCDH() {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
             <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-3">PATERNIDAD Y COBERTURA APOSTÓLICA</span>
             <h2 className="font-serif font-black text-white text-[28px] md:text-[40px] leading-tight">Apóstoles y Padres Espirituales</h2>
-            <p className="font-sans text-white/40 text-[13px] mt-3 max-w-[600px] mx-auto">Fundadores de Nación de Fe Internacional y cobertura espiritual de Awaken Apostolic Network</p>
+            <p className="font-sans text-white/40 text-[13px] mt-3 max-w-[600px] mx-auto">Fundadores de Nación de Fe, FCD Apostolic Network y Cobertura Espiritual de Nación de Fe Michigan</p>
             <div className="w-12 h-1 bg-ndfm-gold mx-auto mt-4 rounded-full" />
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -167,7 +167,7 @@ export default function RedUCDH() {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
             <span className="inline-block font-sans text-[10px] font-semibold tracking-[0.2em] text-calm-sage uppercase mb-3">NACIÓN DE FE MICHIGAN CAMPUS · AWAKEN</span>
             <h2 className="font-serif font-black text-white text-[28px] md:text-[40px] leading-tight">Apóstoles Fundadores</h2>
-            <p className="font-sans text-white/40 text-[13px] mt-3 max-w-[600px] mx-auto">Padres Espirituales de Nación de Fe Michigan Campus · Fundadores de Awaken Apostolic Network y UCDH University</p>
+            <p className="font-sans text-white/40 text-[13px] mt-3 max-w-[600px] mx-auto">Padres Espirituales de Nación de Fe Michigan Campus · Fundadores de Awaken Apostolic Network y Dimensiones Apostolic School</p>
             <div className="w-12 h-1 bg-ndfm-gold mx-auto mt-4 rounded-full" />
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

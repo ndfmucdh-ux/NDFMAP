@@ -9,6 +9,7 @@ const DEFAULT_ZOOM = 8;
 
 /* Approximate geocoding for Michigan cities */
 const CITY_COORDS = {
+  "arboretum": [42.9360, -85.5355],
   "detroit": [42.3314, -83.0458],
   "grand rapids": [42.9634, -85.6681],
   "ann arbor": [42.2808, -83.7430],

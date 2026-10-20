@@ -38,7 +38,7 @@ export default function UniversityFooter() {
           <h3 className="font-sans font-bold text-white text-[16px] mb-3">Contacto</h3>
           <address className="font-sans text-white/55 text-[14px] not-italic leading-relaxed">
             Universidad: Dimensiones<br />
-            Grandville, Michigan<br />
+            1601 Arboretum Dr SE, Grand Rapids, Michigan 49546<br />
             Presencial & Online
           </address>
         </div>

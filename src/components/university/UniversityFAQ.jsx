@@ -4,7 +4,7 @@ import { Plus } from "lucide-react";
 const FAQS = [
   { q: "¿Necesito experiencia ministerial previa?", a: "No. Nuestros programas están diseñados para todos los niveles, desde nuevos creyentes hasta líderes experimentados." },
   { q: "¿Cuánto dura cada módulo?", a: "Cada módulo tiene una duración de 4 a 8 semanas, con sesiones semanales y material on-demand." },
-  { q: "¿Hay opción virtual?", a: "Sí. Ofrecemos formato presencial en Grandville, Michigan y formato 100% online a través de nuestra plataforma Moodle." },
+  { q: "¿Hay opción virtual?", a: "Sí. Ofrecemos formato presencial en Grand Rapids, Michigan y formato 100% online a través de nuestra plataforma Moodle." },
   { q: "¿Cuánto cuesta la inscripción?", a: "La mayoría de nuestros programas son gratuitos o con un donativo sugerido. Visita la página de inscripciones para detalles específicos." },
   { q: "¿Recibiré un certificado?", a: "Sí, al completar cada módulo recibirás un certificado digital de Universidad: Dimensiones." },
   { q: "¿Puedo tomarlos a mi ritmo?", a: "Los módulos on-demand están disponibles 24/7. Las sesiones en vivo tienen horarios fijos pero quedan grabadas." },

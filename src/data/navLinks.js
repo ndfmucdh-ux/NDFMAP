@@ -25,7 +25,7 @@ const navLinks = [
       { label: "Audio & Podcasts", href: "/audio-sermones" },
       { label: "Predicadores", href: "/predicadores" },
       { label: "Mentoría", href: "/mentoria" },
-      { label: "Universidad: Dimensiones", href: "/universidad" },
+      { label: "Dimensiones Apostolic School", href: "https://kingdomuniversities.com" },
       { label: "Notas Espirituales", href: "/notas" },
     ],
   },

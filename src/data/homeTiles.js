@@ -76,7 +76,7 @@ const HOME_TILES = [
       { label: "Series", href: "/series-predicaciones" },
       { label: "Mentoría", href: "/mentoria" },
       { label: "Notas Espirituales", href: "/notas" },
-      { label: "Universidad: Dimensiones", href: "/universidad" },
+      { label: "Dimensiones Apostolic School", href: "https://kingdomuniversities.com" },
     ],
   },
 

@@ -345,6 +345,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage, her
 
   const handleNavigate = useCallback((href) => {
     if (!href || isNavigatingRef.current) return;
+    if (/^https?:\/\//.test(href)) { onClose(); window.open(href, "_blank", "noopener,noreferrer"); return; }
     isNavigatingRef.current = true;
     nativeHaptics.impact('Light');
     cancelAnimationFrame(animFrame.current);

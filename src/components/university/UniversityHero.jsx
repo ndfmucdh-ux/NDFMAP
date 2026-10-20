@@ -19,7 +19,7 @@ export default function UniversityHero() {
               Formamos <strong className="text-white">hijos</strong> con identidad en Cristo, <strong className="text-white">líderes</strong> con carácter, y <strong className="text-white">ministros</strong> que transforman su ciudad.
             </p>
             <div>
-              <h4 className="font-sans font-bold text-white text-[20px]">Grandville, Michigan</h4>
+              <h4 className="font-sans font-bold text-white text-[20px]">Grand Rapids, Michigan</h4>
               <p className="font-sans text-white/85 text-[14px]">Presencial & Online</p>
             </div>
           </div>

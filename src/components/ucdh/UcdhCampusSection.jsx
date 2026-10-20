@@ -9,15 +9,15 @@ const CAMPUSES = [
     icon: Globe,
   },
   {
-    name: "Nación de Fe Michigan",
+    name: "Nación de Fe Michigan Campus",
     type: "Awaken · Campus Michigan",
-    desc: "Casa Apostólica de Avivamiento en Grandville, Michigan, bajo el liderazgo de los Apóstoles Danny y Damaris Soria.",
+    desc: "Casa Apostólica de Avivamiento en 1601 Arboretum Dr SE, Grand Rapids, Michigan 49546, bajo el liderazgo de los Apóstoles Danny y Damaris Soria.",
     icon: Church,
   },
   {
-    name: "Red Internacional",
-    type: "138 Iglesias · 15 Países",
-    desc: "Iglesias, Casas de Vida y centros de formación apostólica conectados para equipar líderes y servir a las naciones.",
+    name: "Awaken Apostolic Network",
+    type: "Red Apostólica Awaken",
+    desc: "Iglesias Awaken, Casas de Vida y centros de formación apostólica conectados para equipar líderes y servir a las naciones.",
     icon: MapPin,
   },
 ];

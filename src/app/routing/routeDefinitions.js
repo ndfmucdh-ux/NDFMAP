@@ -88,7 +88,7 @@ export const routeDefinitions = [
   { path: '/leaders-hub', page: 'LeadersHub', title: 'Leaders Hub', domain: 'leadership' },
   { path: '/campus', page: 'MultiCampus', title: 'Campuses', domain: 'campus' },
   { path: '/admin/campus-reportes', page: 'CampusReportes', title: 'Campus Reports', domain: 'admin' },
-  { path: '/universidad', page: 'UCDHUniversity', title: 'Awaken University', domain: 'education' },
+  { path: '/universidad', page: 'UCDHUniversity', title: 'Kingdom University', domain: 'education' },
   { path: '/changelog', page: 'Changelog', title: 'What’s New', domain: 'content' },
   { path: '/sermon', page: 'SermonDetail', title: 'Sermon Detail', domain: 'sermons' },
   { path: '/multi-site-ucdh', page: 'MultiSiteUCDH', title: 'Awaken Campuses', domain: 'network' },

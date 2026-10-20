@@ -7,6 +7,7 @@ const MI_CENTER = [42.5, -83.5];
 const DEFAULT_ZOOM = 8;
 
 const CITY_COORDS = {
+  "arboretum": [42.9360, -85.5355],
   "detroit": [42.3314, -83.0458], "grand rapids": [42.9634, -85.6681],
   "ann arbor": [42.2808, -83.7430], "lansing": [42.7325, -84.5555],
   "flint": [43.0125, -83.6875], "kalamazoo": [42.2917, -85.5872],
