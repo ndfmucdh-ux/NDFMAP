@@ -14,6 +14,7 @@ export default function ChatWidget() {
   const [loading, setLoading] = useState(false);
   const [initFailed, setInitFailed] = useState(false);
   const messagesEndRef = useRef(null);
+  const convRef = useRef(null);
 
   // When widget opens, restore existing conversation or create new one
   useEffect(() => {
@@ -29,8 +30,10 @@ export default function ChatWidget() {
   useEffect(() => {
     if (convId) {
       const unsub = base44.agents.subscribeToConversation(convId, (data) => {
-        setMessages(data.messages || []);
-        setLoading(false);
+        const msgs = data.messages || [];
+        setMessages(msgs);
+        const last = msgs[msgs.length - 1];
+        if (last?.role === 'assistant' && last.content) setLoading(false);
       });
       return unsub;
     }
@@ -44,6 +47,7 @@ export default function ChatWidget() {
     try {
       setLoading(true);
       const conv = await base44.agents.getConversation(id);
+      convRef.current = conv;
       setMessages(conv.messages || []);
       setLoading(false);
     } catch {
@@ -58,19 +62,15 @@ export default function ChatWidget() {
     try {
       setLoading(true);
       setInitFailed(false);
-      let userName = "";
-      try { const me = await base44.auth.me(); userName = me?.full_name || ""; } catch {}
       const conv = await base44.agents.createConversation({
         agent_name: 'app_guide',
         metadata: { name: 'Asistente de App' }
       });
+      convRef.current = conv;
       setConvId(conv.id);
       localStorage.setItem(STORAGE_KEY, conv.id);
-
-      await base44.agents.addMessage(conv, {
-        role: 'user',
-        content: userName ? `Hola, mi nombre es ${userName}` : 'Hola'
-      });
+      setMessages([{ role: 'assistant', content: '¡Bendiciones! Soy Ap Dan. ¿En qué te puedo ayudar hoy?' }]);
+      setLoading(false);
     } catch (e) {
       console.error(e);
       setLoading(false);
@@ -87,7 +87,9 @@ export default function ChatWidget() {
     setLoading(true);
     
     try {
-      const conv = await base44.agents.getConversation(convId);
+      setMessages(prev => [...prev, { role: 'user', content: text }]);
+      const conv = convRef.current?.id === convId ? convRef.current : await base44.agents.getConversation(convId);
+      convRef.current = conv;
       await base44.agents.addMessage(conv, {
         role: 'user',
         content: text

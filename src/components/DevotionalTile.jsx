@@ -13,13 +13,17 @@ export default function DevotionalTile() {
   const [isCompleting, setIsCompleting] = useState(false);
 
   useEffect(() => {
-    base44.entities.Devocional.filter({ published: true }, "-created_date", 1)
+    // One devotional per local day: day 0 = newest, then rotates back through older ones.
+    base44.entities.Devocional.filter({ published: true }, "-created_date", 60)
       .then(res => {
         if (res.length > 0) {
-          setDevocional(res[0]);
+          const now = new Date();
+          const dayNumber = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+          const pick = res[dayNumber % res.length];
+          setDevocional(pick);
           if (user) {
             const today = new Date().toISOString().split('T')[0];
-            const lastCompleted = localStorage.getItem(`dev_completed_${user.id}_${res[0].id}`);
+            const lastCompleted = localStorage.getItem(`dev_completed_${user.id}_${pick.id}`);
             if (lastCompleted === today) setCompleted(true);
           }
         }
@@ -52,17 +56,17 @@ export default function DevotionalTile() {
   const bgImage = devocional.image_url || "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1200&q=80";
 
   return (
-    <article className="relative flex h-full min-h-[22rem] flex-col justify-end overflow-hidden rounded-2xl border border-calm-line bg-calm-paper text-calm-ink">
+    <article className="relative flex h-full min-h-[14rem] sm:min-h-[16rem] flex-col justify-end overflow-hidden rounded-2xl border border-calm-line bg-calm-paper text-calm-ink">
       <img src={bgImage} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-t from-calm-bg via-calm-bg/70 to-calm-bg/10" aria-hidden="true" />
-      <div className="relative z-10 p-6 font-body">
+      <div className="relative z-10 p-5 font-body">
         <div className="mb-3 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-widest text-calm-sage">
           <span>Devocional de hoy</span>
           {streak > 0 && <span className="inline-flex items-center gap-1 text-calm-muted normal-case tracking-normal"><Flame size={12} /> {streak} días</span>}
         </div>
-        <h3 className="font-heading text-2xl font-bold leading-tight sm:text-3xl">{devocional.title}</h3>
-        {devocional.versiculo && <p className="mt-3 text-sm leading-relaxed text-calm-muted line-clamp-3">“{devocional.versiculo}”</p>}
-        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+        <h3 className="font-heading text-xl font-bold leading-tight sm:text-2xl line-clamp-2">{devocional.title}</h3>
+        {devocional.versiculo && <p className="mt-2 text-sm leading-relaxed text-calm-muted line-clamp-2">“{devocional.versiculo}”</p>}
+        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
           <button onClick={() => navigate(`/devocionales?id=${devocional.id}`)} className="inline-flex min-h-11 items-center gap-1.5 underline decoration-calm-line underline-offset-4 hover:text-calm-sage">Leer devocional <ArrowUpRight size={15} /></button>
           {completed ? (
             <span className="inline-flex min-h-11 items-center gap-1.5 text-calm-sage"><CheckCircle2 size={15} /> Completado</span>

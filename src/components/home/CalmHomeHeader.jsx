@@ -32,7 +32,7 @@ export default function CalmHomeHeader() {
           <nav aria-label={t('nav.main')} className="hidden lg:flex items-center gap-1">
             {links.map(link => link.items ? <button key={link.href} onClick={() => open(link)} className="min-h-11 px-3 text-xs font-semibold capitalize text-calm-ink hover:text-calm-sage">{link.label.toLocaleLowerCase(lang)}</button> : <Link key={link.href} to={link.href} className="min-h-11 px-3 inline-flex items-center text-xs font-semibold capitalize text-calm-sage">{link.label.toLocaleLowerCase(lang)}</Link>)}
           </nav>
-          <div className={`flex shrink-0 items-center gap-1 ${floating ? 'rounded-full bg-calm-bg/60 p-1 backdrop-blur-md' : ''}`}>
+          <div className={`header-controls flex shrink-0 items-center gap-1.5 ${floating ? 'rounded-full bg-calm-bg/60 p-1 backdrop-blur-md' : ''}`}>
             <ThemeToggle />
             <LanguageMenu />
             <HeaderAvatar />

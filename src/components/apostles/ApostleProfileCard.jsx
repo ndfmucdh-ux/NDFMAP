@@ -17,21 +17,21 @@ export default function ApostleProfileCard({ name, role, bio, image, delay = 0, 
 
       <div className="relative bg-ndfm-surface border border-white/10 group-hover:border-ndfm-gold/40 rounded-[2rem] overflow-hidden transition-all duration-500 shadow-xl group-hover:shadow-[0_20px_60px_rgba(209,171,92,0.2)]">
         {/* Image area — taller for premium feel */}
-        <div className="relative h-[460px] md:h-[500px] overflow-hidden">
+        <div className="relative aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] overflow-hidden">
           <img
             src={image}
             alt={name}
             className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-[1200ms]"
             style={{ objectPosition: `center ${imagePositionY ?? 30}%` }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-ndfm-surface/30 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-ndfm-surface to-transparent" />
           {/* Gold accent line at bottom */}
           <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-ndfm-gold/60 to-transparent" />
         </div>
 
         {/* Content */}
-        <div className="relative px-6 pt-5 pb-7 z-10">
-          <div className="bg-ndfm-surface/95 backdrop-blur-xl border border-white/10 group-hover:border-ndfm-gold/25 rounded-2xl p-6 transition-colors duration-500">
+        <div className="relative px-5 pt-4 pb-6 sm:px-6 z-10">
+          <div className="p-1 sm:p-2">
             {/* Role badge with animated icon */}
             <div className="flex items-center gap-3 mb-3">
               <AnimatedIcon icon={Crown} size={14} containerSize="w-8 h-8" gradient={color} animate={true} rounded="rounded-lg" />

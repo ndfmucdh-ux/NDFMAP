@@ -203,6 +203,15 @@ html.theme-night:has(.calm-home.sanctuary-night) { color-scheme: dark !important
 html.theme-night:has(.global-remodel), html.theme-night:has(.calm-home) { color-scheme: dark !important; }
 html.theme-night .calm-home, html.theme-night .global-remodel, html.theme-night .global-remodel main, html.theme-night .calm-header.sticky { background-color: hsl(var(--calm-bg)) !important; color: hsl(var(--calm-ink)); }
 html.theme-night .calm-dialog { color-scheme: dark; }
+/* Larger header toggles */
+.header-controls :is(button, a) { min-height: 48px !important; min-width: 48px !important; }
+.header-controls svg { width: 21px; height: 21px; }
+/* Day mode: give home cards real definition on cream */
+html:not(.theme-night) .calm-home :is(article, .calm-tile-pulse) {
+  border-color: hsl(37 20% 70%) !important;
+  box-shadow: 0 1px 2px rgb(60 45 20 / 0.08), 0 10px 28px -14px rgb(60 45 20 / 0.35);
+}
+html:not(.theme-night) .calm-home .calm-tile-pulse { background-color: hsl(40 30% 99%) !important; }
 /* Photo heroes stay dark-with-cream in both themes so titles and buttons remain readable. */
 html.theme-night :is(.calm-hero-fixed, .connect-hero, .legacy-photo-hero) {
   --calm-paper: 40 27% 97%; --calm-sand: 38 25% 89%; --calm-ink: 225 10% 10%;
