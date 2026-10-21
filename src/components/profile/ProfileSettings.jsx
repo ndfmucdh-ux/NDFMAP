@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import { toast } from "sonner";
 import { SlidersHorizontal, Smartphone } from "lucide-react";
 import { nativeBiometrics } from "@/lib/native";
 import LanguageToggle from "@/components/LanguageToggle";
@@ -51,9 +52,10 @@ export default function ProfileSettings({ user }) {
   };
 
   const enablePush = () => {
-    if (!("Notification" in window)) return;
+    if (!("Notification" in window)) { toast.error("Este dispositivo no admite notificaciones push."); return; }
     Notification.requestPermission().then(p => {
-      if (p === "granted") { setPushEnabled(true); base44.auth.updateMe({ push_enabled: true }); }
+      if (p === "granted") { setPushEnabled(true); base44.auth.updateMe({ push_enabled: true }); toast.success("Notificaciones push activadas."); }
+      else toast.error("Permiso denegado. Actívalo en la configuración de tu navegador.");
     });
   };
 

@@ -1,4 +1,5 @@
 import Nav from "../components/Nav";
+import enableAlerts from "@/lib/enableAlerts";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
@@ -86,14 +87,7 @@ export default function SeriesPredicaciones() {
         />
         <div className="relative z-10 max-w-[680px] mx-auto mt-6">
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <button onClick={() => {
-                  if (!user) { alert("Inicia sesión para recibir notificaciones."); return; }
-                  if ('Notification' in window) {
-                    Notification.requestPermission().then(p => {
-                      if (p === 'granted') { base44.auth.updateMe({ push_enabled: true }); alert("Notificaciones Push activadas para nuevas series."); }
-                    });
-                  }
-                }} className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-sans font-bold text-[13px] px-6 py-2.5 rounded-full transition-all w-full sm:w-auto">
+                <button onClick={() => enableAlerts(user, 'series')} className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-sans font-bold text-[13px] px-6 py-2.5 rounded-full transition-all w-full sm:w-auto">
                   <BellRing size={14} /> Recibir Alertas
                 </button>
                 {isAdmin && (

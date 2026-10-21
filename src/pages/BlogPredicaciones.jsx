@@ -1,6 +1,7 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import { useState, useEffect, useRef } from "react";
+import enableAlerts from "@/lib/enableAlerts";
 import { Play, Clock, Search, X, Plus, Trash2, QrCode, Edit, BellRing, Link as LinkIcon, Wand2, Headphones } from "lucide-react";
 import SermonExpandableCard from "../components/sermons/SermonExpandableCard";
 import MiniCalendarPicker from "../components/MiniCalendarPicker";
@@ -147,14 +148,7 @@ export default function BlogPredicaciones() {
       <ConnectHero pageId="blog-predicaciones" back="/home" backLabel="Inicio" tag="Mensajes"
         title="Blog de Mensajes" subtitle="Mensajes que edifican, transforman y revelan el corazón del Padre."
         image="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80">
-              <button onClick={() => {
-                if (!user) { toast.error("Inicia sesión para recibir notificaciones."); return; }
-                if ('Notification' in window) {
-                  Notification.requestPermission().then(p => {
-                    if (p === 'granted') { base44.auth.updateMe({ push_enabled: true }); toast.success("Notificaciones Push activadas."); }
-                  });
-                }
-              }} className={calmHeroGhost}>
+              <button onClick={() => enableAlerts(user, 'mensajes')} className={calmHeroGhost}>
                 <BellRing size={14} /> Notificarme
               </button>
               <button onClick={() => { navigate('/audio-sermones'); window.scrollTo(0,0); }} className={calmHeroGhost}>

@@ -11,12 +11,6 @@ import MemberDirectoryCard from "@/components/conectar/MemberDirectoryCard";
 import { calmInput, calmPrimary, calmEyebrow } from "@/components/conectar/connectStyles";
 import useTx from "@/components/conectar/useTx";
 
-const CASAS = [
-  { nombre: "Casa de Vida Norte", lider: "Familia García", dia: "Miércoles", hora: "7:00 PM", zona: "North Michigan" },
-  { nombre: "Casa de Vida Sur", lider: "Familia Rodríguez", dia: "Jueves", hora: "7:00 PM", zona: "South Michigan" },
-  { nombre: "Casa de Vida Este", lider: "Familia Martínez", dia: "Viernes", hora: "7:30 PM", zona: "East Michigan" },
-  { nombre: "Casa de Vida Oeste", lider: "Familia López", dia: "Sábado", hora: "6:00 PM", zona: "West Michigan" },
-];
 
 export default function DirectorioMiembros() {
   const { user } = useAuth();
@@ -25,10 +19,14 @@ export default function DirectorioMiembros() {
   const [directory, setDirectory] = useState({ members: [], volunteers: [] });
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [casas, setCasas] = useState([]);
 
   useEffect(() => {
     if (!user) return;
-    base44.functions.invoke("getDirectoryData", {}).then(res => setDirectory(res.data)).catch(() => {}).finally(() => setLoading(false));
+    Promise.all([
+      base44.functions.invoke("getDirectoryData", {}).then(res => setDirectory(res.data)).catch(() => {}),
+      base44.entities.CasaDeVida.list("name", 100).then(setCasas).catch(() => {}),
+    ]).finally(() => setLoading(false));
   }, [user]);
 
   const { members = [], volunteers = [] } = directory;
@@ -55,12 +53,13 @@ export default function DirectorioMiembros() {
               <div className="mt-6"><ConnectChips label={tx("Secciones", "Sections")} value={tab} onChange={setTab} options={[{ id: "grupos", label: tx("Grupos pequeños", "Small groups") }, { id: "voluntarios", label: tx("Voluntarios", "Volunteers") }, { id: "miembros", label: tx("Red de contacto", "Contacts") }]} /></div>
               <div className="mt-6">
                 {loading ? <ConnectEmpty loading /> : tab === "grupos" ? (
-                  <div className="grid gap-4 md:grid-cols-2">{CASAS.map(c => (
-                    <article key={c.nombre} className="flex gap-4 rounded-2xl border border-calm-line bg-calm-paper p-6">
+                  casas.length === 0 ? <ConnectEmpty icon={Home} title={tx("Grupos próximamente", "Groups coming soon")} /> : (
+                  <div className="grid gap-4 md:grid-cols-2">{casas.map(c => (
+                    <article key={c.id} className="flex gap-4 rounded-2xl border border-calm-line bg-calm-paper p-6">
                       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-calm-sand text-calm-sage"><Home size={19} /></span>
-                      <div className="font-body text-sm text-calm-muted"><h3 className="font-display text-2xl text-calm-ink">{c.nombre}</h3><p className="mt-1 font-semibold text-calm-sage">{tx("Líder", "Leader")}: {c.lider}</p><p className="mt-1 flex items-center gap-1.5"><MapPin size={13} /> {c.zona}</p><p>{c.dia} · {c.hora}</p></div>
+                      <div className="font-body text-sm text-calm-muted"><h3 className="font-display text-2xl text-calm-ink">{c.name}</h3>{c.leader && <p className="mt-1 font-semibold text-calm-sage">{tx("Líder", "Leader")}: {c.leader}</p>}{c.zone && <p className="mt-1 flex items-center gap-1.5"><MapPin size={13} /> {c.zone}</p>}{(c.day || c.time) && <p>{[c.day, c.time].filter(Boolean).join(" · ")}</p>}</div>
                     </article>
-                  ))}</div>
+                  ))}</div>)
                 ) : tab === "voluntarios" ? (
                   Object.keys(volByArea).length === 0 ? <ConnectEmpty icon={Users} title={tx("Aún no hay voluntarios registrados.", "No volunteers registered yet.")} /> : (
                     <div className="space-y-5">{Object.entries(volByArea).map(([area, vols]) => (
