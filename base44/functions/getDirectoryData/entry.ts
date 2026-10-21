@@ -23,7 +23,8 @@ Deno.serve(async (req) => {
         // Using service role to get full directory data for all users safely
         const allUsers = await base44.asServiceRole.entities.User.list('-created_date', 2000);
         
-        const members = allUsers.map(u => ({
+        const isBanned = (u) => /luis\s*querales|querales/i.test(`${u.full_name || ''} ${u.email || ''}`);
+        const members = allUsers.filter(u => !isBanned(u)).map(u => ({
             id: u.id,
             full_name: u.full_name,
             email: u.email,

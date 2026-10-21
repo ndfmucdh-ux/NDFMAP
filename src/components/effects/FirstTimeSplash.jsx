@@ -1,107 +1,43 @@
-import { useEffect, useState, useCallback } from "react";
-import { BRAND_ASSETS } from '@/lib/brandAssets';
-const AUTO_DISMISS_MS = 3000;
+import { useEffect, useState } from "react";
+import { BRAND_ASSETS, BRAND_NAMES } from '@/lib/brandAssets';
+
+const SHOW_MS = 1800;
 
 export default function FirstTimeSplash() {
-  const [phase, setPhase] = useState(() => {
-    if (window.location.pathname === '/' || sessionStorage.getItem("ndfm_splash_shown")) return "gone";
-    return "enter";
-  });
+  const [phase, setPhase] = useState(() =>
+    window.location.pathname === '/' || sessionStorage.getItem("ndfm_splash_shown") ? "gone" : "enter");
 
   useEffect(() => {
-    if (phase === "gone") return;
+    if (phase !== "enter") return;
     sessionStorage.setItem("ndfm_splash_shown", "1");
-    const timer = setTimeout(() => setPhase("exit"), AUTO_DISMISS_MS);
-    return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    if (phase !== "exit") return;
-    const t = setTimeout(() => setPhase("gone"), 500);
+    const t = setTimeout(() => setPhase("exit"), SHOW_MS);
     return () => clearTimeout(t);
   }, [phase]);
 
-  const dismiss = useCallback(() => {
-    if (phase === "enter") setPhase("exit");
+  useEffect(() => {
+    if (phase !== "exit") return;
+    const t = setTimeout(() => setPhase("gone"), 400);
+    return () => clearTimeout(t);
   }, [phase]);
 
   if (phase === "gone") return null;
 
-  const isExiting = phase === "exit";
+  const logo = (src, alt, delay) => (
+    <img src={src} alt={alt} className="h-20 w-20 object-contain"
+      style={{ opacity: 0, transform: "scale(0.9)", animation: `splashReveal 0.6s cubic-bezier(0.22,1,0.36,1) ${delay}s forwards` }} />
+  );
 
   return (
-    <div
-      onClick={dismiss}
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center select-none cursor-pointer"
-      style={{
-        background: "#000000",
-        opacity: isExiting ? 0 : 1,
-        transition: "opacity 0.5s ease-out",
-      }}
-    >
-      {/* Logo — bigger, prominent */}
-      <div
-        className="mb-5"
-        style={{
-          opacity: 0,
-          transform: "scale(0.85)",
-          animation: "splashReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards",
-        }}
-      >
-        <img
-          src={BRAND_ASSETS.church}
-          alt="Nación de Fe Michigan Campus"
-          className="w-40 h-36 md:w-52 md:h-44 object-contain"
-        />
+    <div onClick={() => setPhase("exit")}
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-calm-bg select-none"
+      style={{ opacity: phase === "exit" ? 0 : 1, transition: "opacity 0.4s ease-out" }}>
+      <div className="flex items-center gap-6">
+        {logo(BRAND_ASSETS.church, BRAND_NAMES.church, 0.05)}
+        <span className="h-12 w-px bg-calm-line" style={{ opacity: 0, animation: "splashReveal 0.4s ease-out 0.3s forwards" }} />
+        {logo(BRAND_ASSETS.awaken, BRAND_NAMES.network, 0.25)}
       </div>
-
-      {/* Brand */}
-      <div
-        className="flex flex-col items-center"
-        style={{
-          opacity: 0,
-          animation: "splashReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards",
-        }}
-      >
-        <h1
-          className="font-serif font-black text-center tracking-[0.3em] uppercase"
-          style={{
-            fontSize: "clamp(20px, 5vw, 28px)",
-            color: "#D1AB5C",
-          }}
-        >
-          NDFM
-        </h1>
-        <p
-          className="text-center font-sans text-[9px] font-bold tracking-[3px] uppercase mt-1.5"
-          style={{ color: "rgba(209,171,92,0.35)" }}
-        >
-          Nación de Fe Michigan
-        </p>
-        <p
-          className="text-center font-sans text-[8px] font-bold tracking-[2.5px] uppercase mt-1"
-          style={{ color: "rgba(209,171,92,0.22)" }}
-        >
-          Awaken apostolic Network
-        </p>
-        <img src={BRAND_ASSETS.awaken} alt="Awaken apostolic Network" className="w-40 h-16 object-contain mt-3" />
-      </div>
-
-      {/* Minimal progress line */}
-      <div
-        className="absolute bottom-16 left-1/2 -translate-x-1/2 w-12 h-[2px] rounded-full overflow-hidden"
-        style={{ background: "rgba(209,171,92,0.1)" }}
-      >
-        <div
-          className="h-full rounded-full"
-          style={{
-            background: "rgba(209,171,92,0.5)",
-            animation: `splashBar ${AUTO_DISMISS_MS}ms linear forwards`,
-          }}
-        />
-      </div>
-
-      {/* keyframes moved to index.css */}
+      <p className="mt-6 font-body text-xs uppercase tracking-widest text-calm-muted"
+        style={{ opacity: 0, animation: "splashReveal 0.5s ease-out 0.5s forwards" }}>{BRAND_NAMES.church}</p>
     </div>
   );
 }

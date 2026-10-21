@@ -1,7 +1,7 @@
 import { canonicalSpaceUrl } from '@/components/remodel/spaceRoutes';
 import { ministryIdentity } from '@/components/ministry/ministryCatalog';
 // Presentation-only retirement: saved records and ministry history are preserved.
-const HIDDEN_PATHS = new Set(['/red-fcd', '/directorio-fcd', '/sermones-fcd', '/tienda-fcd', '/multi-site-fcd', '/apostoles', '/ap-claribel-mojica']);
+const HIDDEN_PATHS = new Set(['/red-fcd', '/directorio-fcd', '/sermones-fcd', '/tienda-fcd', '/multi-site-fcd', '/apostoles', '/ap-claribel-mojica', '/casas-de-vida', '/multi-site-ucdh', '/multi-campus', '/casa-dashboard']);
 export function isHiddenDestination(href) {
   if (!href) return false;
   const path = String(href).split(/[?#]/)[0].replace(/\/$/, '').toLowerCase();

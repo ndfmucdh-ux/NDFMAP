@@ -25,7 +25,7 @@ export default function NetworkDirectorySearch() {
   const [networkFilter, setNetworkFilter] = useState("all");
   const [showMap, setShowMap] = useState(false);
   const q = search.toLowerCase();
-  const filtered = CHURCHES.filter(c => (!search || [c.name, c.leader, c.address].some(v => v.toLowerCase().includes(q))) && (networkFilter === "all" || c.network === networkFilter));
+  const filtered = CHURCHES.filter(c => c.network !== "FCD" && (!search || [c.name, c.leader, c.address].some(v => v.toLowerCase().includes(q))) && (networkFilter === "all" || c.network === networkFilter));
 
   return (
     <section aria-labelledby="network-directory-heading">
@@ -36,7 +36,7 @@ export default function NetworkDirectorySearch() {
           <Search size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-calm-muted" aria-hidden="true" />
           <input value={search} onChange={e => setSearch(e.target.value)} className={`${calmInput} pl-10`} aria-label={tx("Buscar iglesias", "Search churches")} placeholder={tx("Buscar por nombre, líder o ubicación…", "Search by name, leader, or location…")} />
         </div>
-        <ConnectChips label={tx("Red", "Network")} value={networkFilter} onChange={setNetworkFilter} options={[{ id: "all", label: tx("Todas", "All") }, { id: "FCD", label: "Red FCD" }, { id: "Awaken", label: tx("Red Ap. Despertar", "Awaken Network") }]} />
+        <ConnectChips label={tx("Red", "Network")} value={networkFilter} onChange={setNetworkFilter} options={[{ id: "all", label: tx("Todas", "All") }, { id: "Awaken", label: tx("Red Ap. Despertar", "Awaken Network") }]} />
       </div>
       <button type="button" onClick={() => setShowMap(!showMap)} aria-expanded={showMap} className="mt-4 inline-flex min-h-11 items-center gap-2 font-body text-sm font-semibold text-calm-sage">
         <MapPin size={15} /> {showMap ? tx("Ocultar mapa", "Hide map") : tx("Ver en mapa", "Show map")} <ChevronDown size={14} className={showMap ? "rotate-180" : ""} />

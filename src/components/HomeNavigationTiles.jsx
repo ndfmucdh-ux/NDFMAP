@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useAuth } from '@/lib/AuthContext';
 import { isLeaderRole } from '@/lib/roles';
 import HOME_TILES from '@/data/homeTiles';
+import { isHiddenDestination } from '@/components/navigation/navigationVisibility';
 import CalmSpaceCard from '@/components/home/CalmSpaceCard';
 import CalmNavigationDialog from '@/components/home/CalmNavigationDialog';
 import DevotionalTile from '@/components/DevotionalTile';
@@ -15,7 +16,7 @@ export default function HomeNavigationTiles() {
   const { user } = useAuth();
   const { t } = useLanguage();
   const [group, setGroup] = useState(null);
-  const tiles = HOME_TILES.filter(tile => !tile.leaderOnly || isLeaderRole(user)).map(tile => ({ ...tile, items: tile.items?.filter(item => !item.leaderOnly || isLeaderRole(user)) }));
+  const tiles = HOME_TILES.filter(tile => !tile.leaderOnly || isLeaderRole(user)).map(tile => ({ ...tile, items: tile.items?.filter(item => (!item.leaderOnly || isLeaderRole(user)) && !isHiddenDestination(item.href)) })).filter(tile => !isHiddenDestination(tile.href));
   const primary = PRIMARY.map(label => tiles.find(tile => tile.label === label)).filter(Boolean);
   const secondary = tiles.filter(tile => !PRIMARY.includes(tile.label) && !tile.isScripture);
   return (
