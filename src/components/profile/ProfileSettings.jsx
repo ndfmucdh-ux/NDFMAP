@@ -1,75 +1,63 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { BellRing, Globe, Lock, Smartphone, Fingerprint } from "lucide-react";
+import { SlidersHorizontal, Smartphone } from "lucide-react";
 import { nativeBiometrics } from "@/lib/native";
 import LanguageToggle from "@/components/LanguageToggle";
+import useTx from "@/components/conectar/useTx";
+import ProfileCard from "@/components/profile/calm/ProfileCard";
+import SettingRow from "@/components/profile/calm/SettingRow";
 
-/* Compact iOS-style toggle */
-function Toggle({ checked, onChange, color = "emerald" }) {
-  const onBg = {
-    emerald: "bg-emerald-500",
-    cyan: "bg-cyan-500",
-    violet: "bg-violet-500",
-    rose: "bg-rose-500",
-  }[color] || "bg-emerald-500";
-  return (
-    <button
-      type="button"
-      onClick={onChange}
-      style={{ width: 46, height: 28, minWidth: 46, minHeight: 28 }}
-      className={`rounded-full relative shrink-0 transition-colors duration-200 ${checked ? onBg : "bg-white/15"}`}
-      aria-pressed={checked}
-    >
-      <span
-        style={{
-          width: 22,
-          height: 22,
-          top: 3,
-          left: 3,
-          transform: checked ? "translateX(18px)" : "translateX(0)",
-        }}
-        className="absolute rounded-full bg-white shadow transition-transform duration-200"
-      />
-    </button>
-  );
-}
+const NOTIFICATION_PREFS = [
+  { id: "notif_eventos", es: "Nuevos eventos y retiros", en: "New events and retreats" },
+  { id: "notif_mensajes", es: "Mensajes y predicaciones", en: "Messages and sermons" },
+  { id: "notif_devocionales", es: "Devocionales diarios", en: "Daily devotionals" },
+  { id: "notif_noticias", es: "Noticias y anuncios", en: "News and announcements" },
+];
+const PRIVACY_PREFS = [
+  { id: "privacy_directory", es: "Visible en el directorio", en: "Visible in the directory", dEs: "Otros miembros pueden encontrarte", dEn: "Other members can find you" },
+  { id: "privacy_chat", es: "Permitir mensajes directos", en: "Allow direct messages", dEs: "Recibir mensajes de otros miembros", dEn: "Receive messages from other members" },
+];
 
-/* Single setting row */
-function Row({ label, desc, checked, onChange, color }) {
+function Group({ title, children }) {
   return (
-    <div className="flex items-center justify-between gap-3 py-3 px-3.5 rounded-xl bg-white/[0.03] border border-white/[0.05]">
-      <div className="min-w-0">
-        <p className="font-sans text-[13px] font-medium text-white/85 truncate">{label}</p>
-        {desc && <p className="font-sans text-[11px] text-white/35 mt-0.5 truncate">{desc}</p>}
-      </div>
-      <Toggle checked={checked} onChange={onChange} color={color} />
+    <div>
+      <p className="mb-2 px-1 font-body text-[11px] font-semibold uppercase tracking-widest text-calm-muted">{title}</p>
+      <div className="divide-y divide-calm-line overflow-hidden rounded-2xl border border-calm-line bg-calm-paper">{children}</div>
     </div>
   );
 }
 
-/* Card shell — compact */
-function Card({ icon: Icon, iconColor, title, children }) {
-  return (
-    <div className="bg-[#1C1916] border border-white/[0.07] rounded-2xl p-4 lg:p-5">
-      <h3 className="font-sans font-bold text-white text-[14px] mb-3.5 flex items-center gap-2">
-        <Icon size={16} className={iconColor} /> {title}
-      </h3>
-      {children}
-    </div>
-  );
-}
-
-function BiometricToggle({ user }) {
+export default function ProfileSettings({ user }) {
+  const tx = useTx();
+  const [prefs, setPrefs] = useState({});
+  const [pushEnabled, setPushEnabled] = useState(false);
   const [bioAvailable, setBioAvailable] = useState(false);
   const [bioEnabled, setBioEnabled] = useState(false);
 
   useEffect(() => {
     if (!user) return;
+    const initial = {};
+    [...NOTIFICATION_PREFS, ...PRIVACY_PREFS].forEach(p => { initial[p.id] = user[p.id] ?? true; });
+    setPrefs(initial);
+    setPushEnabled(!!user.push_enabled);
     nativeBiometrics.isAvailable().then(setBioAvailable);
     setBioEnabled(localStorage.getItem(`bio_enabled_${user.email}`) === "true");
   }, [user]);
 
-  const handleToggle = async () => {
+  const toggle = (id) => {
+    const next = !prefs[id];
+    setPrefs(p => ({ ...p, [id]: next }));
+    base44.auth.updateMe({ [id]: next }).catch(() => setPrefs(p => ({ ...p, [id]: !next })));
+  };
+
+  const enablePush = () => {
+    if (!("Notification" in window)) return;
+    Notification.requestPermission().then(p => {
+      if (p === "granted") { setPushEnabled(true); base44.auth.updateMe({ push_enabled: true }); }
+    });
+  };
+
+  const toggleBio = async () => {
     if (!bioEnabled) {
       const verified = await nativeBiometrics.verify("Activa Face ID / Touch ID para NDFM");
       if (!verified) return;
@@ -81,122 +69,23 @@ function BiometricToggle({ user }) {
     }
   };
 
-  if (!bioAvailable) return null;
-
   return (
-    <Card icon={Fingerprint} iconColor="text-cyan-400" title="Seguridad Biométrica">
-      <Row
-        label="Face ID / Touch ID"
-        desc="Ingreso seguro con biometría"
-        checked={bioEnabled}
-        onChange={handleToggle}
-        color="cyan"
-      />
-    </Card>
-  );
-}
-
-const NOTIFICATION_PREFS = [
-  { id: "notif_eventos", label: "Nuevos Eventos y Retiros" },
-  { id: "notif_mensajes", label: "Mensajes y Predicaciones" },
-  { id: "notif_devocionales", label: "Devocionales Diarios" },
-  { id: "notif_noticias", label: "Noticias y Anuncios" },
-];
-
-const PRIVACY_PREFS = [
-  { id: "privacy_directory", label: "Visible en directorio", desc: "Otros miembros pueden encontrarte" },
-  { id: "privacy_chat", label: "Permitir mensajes directos", desc: "Recibir mensajes de otros miembros" },
-];
-
-export default function ProfileSettings({ user }) {
-  // Local optimistic state so toggles respond instantly (the parent's user
-  // object isn't refreshed after updateMe, which made toggles look broken).
-  const [prefs, setPrefs] = useState({});
-  const [pushEnabled, setPushEnabled] = useState(false);
-
-  useEffect(() => {
-    if (!user) return;
-    const initial = {};
-    [...NOTIFICATION_PREFS, ...PRIVACY_PREFS].forEach((p) => {
-      initial[p.id] = user[p.id] ?? true;
-    });
-    setPrefs(initial);
-    setPushEnabled(!!user.push_enabled);
-  }, [user]);
-
-  const toggle = (id) => {
-    const next = !prefs[id];
-    setPrefs((p) => ({ ...p, [id]: next }));
-    base44.auth.updateMe({ [id]: next }).catch(() => {
-      // revert on failure
-      setPrefs((p) => ({ ...p, [id]: !next }));
-    });
-  };
-
-  const enablePush = () => {
-    if (!("Notification" in window)) return;
-    Notification.requestPermission().then((p) => {
-      if (p === "granted") {
-        setPushEnabled(true);
-        base44.auth.updateMe({ push_enabled: true });
-      }
-    });
-  };
-
-  return (
-    <div className="space-y-4">
-      {/* Notifications */}
-      <Card icon={BellRing} iconColor="text-violet-400" title="Notificaciones">
-        <div className="space-y-2">
-          {NOTIFICATION_PREFS.map((pref) => (
-            <Row
-              key={pref.id}
-              label={pref.label}
-              checked={prefs[pref.id] ?? true}
-              onChange={() => toggle(pref.id)}
-              color="violet"
-            />
-          ))}
-        </div>
-        <button
-          onClick={enablePush}
-          className="mt-3.5 flex items-center gap-2 w-full justify-center bg-white/[0.04] border border-white/[0.07] text-white/80 font-sans text-[12px] font-bold px-5 py-2.5 rounded-xl hover:bg-white/[0.07] transition-colors"
-        >
-          <Smartphone size={14} className={pushEnabled ? "text-emerald-400" : "text-white/40"} />
-          {pushEnabled ? "Push Activadas ✓" : "Activar Notificaciones Push"}
-        </button>
-      </Card>
-
-      {/* Privacy */}
-      <Card icon={Lock} iconColor="text-rose-400" title="Privacidad">
-        <div className="space-y-2">
-          {PRIVACY_PREFS.map((pref) => (
-            <Row
-              key={pref.id}
-              label={pref.label}
-              desc={pref.desc}
-              checked={prefs[pref.id] ?? true}
-              onChange={() => toggle(pref.id)}
-              color="rose"
-            />
-          ))}
-        </div>
-      </Card>
-
-      {/* Biometric */}
-      <BiometricToggle user={user} />
-
-      {/* Language */}
-      <LanguagePicker />
-    </div>
-  );
-}
-
-function LanguagePicker() {
-  return (
-    <Card icon={Globe} iconColor="text-sky-400" title="Idioma de la App">
-      <p className="font-sans text-[12px] text-white/40 mb-3 -mt-1">Selecciona el idioma. La traducción es automática e instantánea.</p>
-      <LanguageToggle variant="cards" />
-    </Card>
+    <ProfileCard icon={SlidersHorizontal} title={tx("Ajustes", "Settings")}>
+      <div className="space-y-5">
+        <Group title={tx("Notificaciones", "Notifications")}>
+          {NOTIFICATION_PREFS.map(p => <SettingRow key={p.id} label={tx(p.es, p.en)} checked={prefs[p.id] ?? true} onChange={() => toggle(p.id)} />)}
+          <button onClick={enablePush} disabled={pushEnabled} className="flex min-h-14 w-full items-center gap-3 px-4 text-left font-body text-[15px] text-calm-sage disabled:text-calm-muted">
+            <Smartphone size={16} /> {pushEnabled ? tx("Notificaciones push activadas", "Push notifications on") : tx("Activar notificaciones push", "Turn on push notifications")}
+          </button>
+        </Group>
+        <Group title={tx("Privacidad", "Privacy")}>
+          {PRIVACY_PREFS.map(p => <SettingRow key={p.id} label={tx(p.es, p.en)} desc={tx(p.dEs, p.dEn)} checked={prefs[p.id] ?? true} onChange={() => toggle(p.id)} />)}
+          {bioAvailable && <SettingRow label="Face ID / Touch ID" desc={tx("Ingreso seguro con biometría", "Secure sign-in with biometrics")} checked={bioEnabled} onChange={toggleBio} />}
+        </Group>
+        <Group title={tx("Idioma", "Language")}>
+          <div className="p-2"><LanguageToggle variant="cards" /></div>
+        </Group>
+      </div>
+    </ProfileCard>
   );
 }

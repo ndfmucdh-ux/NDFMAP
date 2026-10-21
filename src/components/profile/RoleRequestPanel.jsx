@@ -1,17 +1,26 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { Shield, ShieldCheck, Users, Home, Heart, MessageSquare, Send, Clock, CheckCircle2, XCircle, ChevronRight } from "lucide-react";
+import { Shield, ShieldCheck, Users, Home, Heart, MessageSquare, Send, Clock, CheckCircle2, XCircle } from "lucide-react";
 import { toast } from "sonner";
+import useTx from "@/components/conectar/useTx";
+import { calmInput, calmPrimary, calmSecondary } from "@/components/conectar/connectStyles";
+import ProfileCard from "@/components/profile/calm/ProfileCard";
 
 const ROLES = [
-  { id: "admin", label: "Administrador Completo", desc: "Acceso total al Centro de Comando, usuarios, reportes y configuración.", icon: Shield, color: "from-amber-500 to-orange-600" },
-  { id: "group_leader", label: "Líder de Grupo", desc: "Gestión de grupos pequeños, asistencia y actividades comunitarias.", icon: Users, color: "from-blue-500 to-indigo-600" },
-  { id: "casa_vida_leader", label: "Líder Casa de Vida", desc: "Administración de Casas de Vida, seguimiento de miembros y reportes.", icon: Home, color: "from-emerald-500 to-teal-600" },
-  { id: "mentor", label: "Mentor", desc: "Mentoría personalizada, sesiones de discipulado y seguimiento espiritual.", icon: Heart, color: "from-purple-500 to-violet-600" },
-  { id: "pastoral_care", label: "Cuidado Pastoral", desc: "Atención pastoral, consejería y chat pastoral confidencial.", icon: MessageSquare, color: "from-rose-500 to-pink-600" },
+  { id: "admin", es: "Administrador completo", en: "Full administrator", desEs: "Centro de comando, usuarios, reportes y configuración.", desEn: "Command center, users, reports and settings.", icon: Shield },
+  { id: "group_leader", es: "Líder de grupo", en: "Group leader", desEs: "Grupos pequeños, asistencia y actividades.", desEn: "Small groups, attendance and activities.", icon: Users },
+  { id: "casa_vida_leader", es: "Líder Casa de Vida", en: "Life House leader", desEs: "Casas de Vida, seguimiento y reportes.", desEn: "Life Houses, follow-up and reports.", icon: Home },
+  { id: "mentor", es: "Mentor", en: "Mentor", desEs: "Mentoría, discipulado y seguimiento espiritual.", desEn: "Mentoring, discipleship and spiritual follow-up.", icon: Heart },
+  { id: "pastoral_care", es: "Cuidado pastoral", en: "Pastoral care", desEs: "Atención pastoral, consejería y chat confidencial.", desEn: "Pastoral care, counseling and confidential chat.", icon: MessageSquare },
 ];
+const STATUS_UI = {
+  pending: { icon: Clock, es: "Pendiente", en: "Pending", cls: "text-calm-accent" },
+  approved: { icon: CheckCircle2, es: "Aprobada", en: "Approved", cls: "text-calm-sage" },
+  denied: { icon: XCircle, es: "Denegada", en: "Denied", cls: "text-destructive" },
+};
 
 export default function RoleRequestPanel({ user }) {
+  const tx = useTx();
   const [requests, setRequests] = useState([]);
   const [selectedRole, setSelectedRole] = useState(null);
   const [reason, setReason] = useState("");
@@ -19,12 +28,12 @@ export default function RoleRequestPanel({ user }) {
   const [showForm, setShowForm] = useState(false);
 
   useEffect(() => {
-    base44.entities.RoleRequest.filter({ user_email: user.email }, "-created_date", 10)
-      .then(setRequests).catch(() => {});
+    base44.entities.RoleRequest.filter({ user_email: user.email }, "-created_date", 10).then(setRequests).catch(() => {});
   }, [user.email]);
 
   const currentRole = user.role || "user";
-  const hasPendingRequest = requests.some(r => r.status === "pending");
+  const current = ROLES.find(r => r.id === currentRole);
+  const canRequest = !requests.some(r => r.status === "pending") && currentRole === "user";
 
   const handleSubmit = async () => {
     if (!selectedRole || !reason.trim()) return;
@@ -32,125 +41,74 @@ export default function RoleRequestPanel({ user }) {
     try {
       const res = await base44.functions.invoke("notifyRoleRequest", {
         action: "create",
-        requestData: {
-          user_email: user.email,
-          user_name: user.profile_name || user.full_name,
-          requested_role: selectedRole,
-          reason: reason.trim(),
-          status: "pending"
-        }
+        requestData: { user_email: user.email, user_name: user.profile_name || user.full_name, requested_role: selectedRole, reason: reason.trim(), status: "pending" },
       });
       if (res.data?.success) {
         setRequests([res.data.roleRequest, ...requests]);
-        setShowForm(false);
-        setSelectedRole(null);
-        setReason("");
-        toast.success("Solicitud enviada.");
-      } else {
-        toast.error("No se pudo enviar la solicitud. Intenta de nuevo.");
-      }
+        setShowForm(false); setSelectedRole(null); setReason("");
+        toast.success(tx("Solicitud enviada.", "Request sent."));
+      } else toast.error(tx("No se pudo enviar la solicitud.", "Could not send the request."));
     } catch (e) {
       console.error(e);
-      toast.error("No se pudo enviar la solicitud. Intenta de nuevo.");
+      toast.error(tx("No se pudo enviar la solicitud.", "Could not send the request."));
     }
     setSending(false);
   };
 
-  const STATUS_UI = {
-    pending: { icon: Clock, color: "text-amber-400", bg: "bg-amber-400/10 border-amber-400/20", label: "Pendiente" },
-    approved: { icon: CheckCircle2, color: "text-green-400", bg: "bg-green-400/10 border-green-400/20", label: "Aprobada" },
-    denied: { icon: XCircle, color: "text-red-400", bg: "bg-red-400/10 border-red-400/20", label: "Denegada" },
-  };
-
   return (
-    <div className="bg-black/20 border border-white/5 rounded-3xl p-6 lg:p-8">
-      <div className="flex items-center justify-between mb-6">
-        <h3 className="font-serif font-bold text-white text-[18px] flex items-center gap-2">
-          <ShieldCheck size={18} className="text-ndfm-gold" /> Nivel de Acceso
-        </h3>
-        {!hasPendingRequest && currentRole === "user" && (
-          <button onClick={() => setShowForm(!showForm)}
-            className="font-sans text-[11px] font-bold bg-ndfm-gold/15 text-ndfm-gold border border-ndfm-gold/30 px-4 py-2 rounded-full hover:bg-ndfm-gold/25 transition-colors">
-            Solicitar Rol
-          </button>
-        )}
-      </div>
+    <ProfileCard icon={ShieldCheck} eyebrow={tx("Tu rol actual", "Your current role")} title={current ? tx(current.es, current.en) : currentRole === "user" ? tx("Miembro", "Member") : currentRole}>
+      {canRequest && !showForm && (
+        <button onClick={() => setShowForm(true)} className={`${calmSecondary} w-full`}>{tx("Solicitar un rol de servicio", "Request a service role")}</button>
+      )}
 
-      {/* Current Role */}
-      <div className="flex items-center gap-4 bg-white/[0.04] border border-white/[0.08] rounded-2xl p-4 mb-5">
-        <div className="w-12 h-12 rounded-xl bg-ndfm-gold/15 border border-ndfm-gold/25 flex items-center justify-center">
-          <Shield size={20} className="text-ndfm-gold" />
-        </div>
-        <div>
-          <p className="font-sans text-[10px] font-bold text-white/40 uppercase tracking-wider">Tu rol actual</p>
-          <p className="font-sans font-bold text-white text-[15px]">
-            {ROLES.find(r => r.id === currentRole)?.label || (currentRole === "user" ? "Miembro" : currentRole)}
-          </p>
-        </div>
-      </div>
-
-      {/* Request form */}
       {showForm && (
-        <div className="space-y-4 mb-6">
-          <p className="font-sans text-[12px] text-white/50">Selecciona el rol que deseas solicitar:</p>
-          <div className="grid gap-2">
-            {ROLES.filter(r => r.id !== currentRole).map(role => {
+        <div className="space-y-3">
+          <div className="grid gap-2" role="radiogroup">
+            {ROLES.map(role => {
               const Icon = role.icon;
-              const isSelected = selectedRole === role.id;
+              const active = selectedRole === role.id;
               return (
-                <button key={role.id} onClick={() => setSelectedRole(role.id)}
-                  className={`flex items-center gap-4 p-4 rounded-2xl border text-left transition-all ${
-                    isSelected ? "bg-ndfm-gold/10 border-ndfm-gold/30" : "bg-white/[0.02] border-white/[0.06] hover:border-white/15"
-                  }`}>
-                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${role.color} flex items-center justify-center shrink-0 shadow-md`}>
-                    <Icon size={18} className="text-white" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className={`font-sans font-bold text-[13px] ${isSelected ? "text-ndfm-gold" : "text-white/80"}`}>{role.label}</p>
-                    <p className="font-sans text-[11px] text-white/40 leading-relaxed">{role.desc}</p>
-                  </div>
-                  {isSelected && <CheckCircle2 size={18} className="text-ndfm-gold shrink-0" />}
+                <button key={role.id} role="radio" aria-checked={active} onClick={() => setSelectedRole(role.id)}
+                  className={`flex min-h-14 items-center gap-3 rounded-2xl border p-3 text-left transition-colors ${active ? "border-calm-sage bg-calm-sand" : "border-calm-line bg-calm-bg hover:border-calm-sage"}`}>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-calm-paper text-calm-sage"><Icon size={16} /></span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-body text-[15px] font-semibold text-calm-ink">{tx(role.es, role.en)}</span>
+                    <span className="block font-body text-xs text-calm-muted">{tx(role.desEs, role.desEn)}</span>
+                  </span>
+                  {active && <CheckCircle2 size={18} className="shrink-0 text-calm-sage" />}
                 </button>
               );
             })}
           </div>
           {selectedRole && (
-            <>
-              <textarea
-                value={reason} onChange={e => setReason(e.target.value)}
-                placeholder="Explica brevemente por qué solicitas este rol..."
-                rows={3}
-                className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none resize-none placeholder:text-white/25"
-              />
-              <button onClick={handleSubmit} disabled={sending || !reason.trim()}
-                className="w-full py-3.5 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] hover:bg-ndfm-gold-light transition-colors disabled:opacity-40 flex items-center justify-center gap-2">
-                {sending ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin" /> : <><Send size={14} /> Enviar Solicitud</>}
-              </button>
-            </>
+            <textarea value={reason} onChange={e => setReason(e.target.value)} rows={3} className={`${calmInput} resize-none`}
+              placeholder={tx("Explica brevemente por qué solicitas este rol…", "Briefly explain why you are requesting this role…")} />
           )}
+          <div className="flex gap-2">
+            <button onClick={() => { setShowForm(false); setSelectedRole(null); }} className={`${calmSecondary} flex-1`}>{tx("Cancelar", "Cancel")}</button>
+            <button onClick={handleSubmit} disabled={sending || !selectedRole || !reason.trim()} className={`${calmPrimary} flex-1`}>
+              {sending ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-calm-paper border-t-transparent" /> : <><Send size={14} /> {tx("Enviar", "Send")}</>}
+            </button>
+          </div>
         </div>
       )}
 
-      {/* Request history */}
       {requests.length > 0 && (
-        <div className="space-y-2">
-          <p className="font-sans text-[10px] font-bold text-white/30 uppercase tracking-wider mb-3">Historial de solicitudes</p>
+        <ul className="mt-4 divide-y divide-calm-line rounded-2xl border border-calm-line bg-calm-bg">
           {requests.map(req => {
             const role = ROLES.find(r => r.id === req.requested_role);
-            const statusUI = STATUS_UI[req.status] || STATUS_UI.pending;
-            const StatusIcon = statusUI.icon;
+            const s = STATUS_UI[req.status] || STATUS_UI.pending;
+            const Icon = s.icon;
             return (
-              <div key={req.id} className={`flex items-center gap-3 p-3 rounded-xl border ${statusUI.bg}`}>
-                <StatusIcon size={16} className={statusUI.color} />
-                <div className="flex-1 min-w-0">
-                  <p className="font-sans font-semibold text-[12px] text-white/80">{role?.label || req.requested_role}</p>
-                  <p className="font-sans text-[10px] text-white/35">{statusUI.label}</p>
-                </div>
-              </div>
+              <li key={req.id} className="flex items-center gap-3 px-4 py-3">
+                <Icon size={16} className={s.cls} />
+                <span className="flex-1 font-body text-sm text-calm-ink">{role ? tx(role.es, role.en) : req.requested_role}</span>
+                <span className={`font-body text-xs font-semibold ${s.cls}`}>{tx(s.es, s.en)}</span>
+              </li>
             );
           })}
-        </div>
+        </ul>
       )}
-    </div>
+    </ProfileCard>
   );
 }
