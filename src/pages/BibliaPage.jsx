@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import Nav from "../components/Nav";
+import { applyTheme } from "@/components/home/ThemeToggle";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import BibleNavBar from "../components/bible/BibleNavBar";
@@ -132,12 +133,22 @@ export default function BibliaPage() {
   const [chapter, setChapter] = useState(1);
   const [verses, setVerses] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [themeMode, setThemeMode] = useState(() => localStorage.getItem("ndfm_bible_theme") || "light");
+  // The Bible follows the app-wide theme instead of keeping its own.
+  const [themeMode, setThemeModeState] = useState(() => localStorage.getItem("ndfm-theme") === "night" ? "dark" : "light");
+  const setThemeMode = (m) => {
+    const next = m === "dark" ? "night" : "day";
+    localStorage.setItem("ndfm-theme", next);
+    applyTheme(next);
+    window.dispatchEvent(new Event("ndfm-theme"));
+  };
+  useEffect(() => {
+    const sync = () => setThemeModeState(localStorage.getItem("ndfm-theme") === "night" ? "dark" : "light");
+    window.addEventListener("ndfm-theme", sync);
+    return () => window.removeEventListener("ndfm-theme", sync);
+  }, []);
   const [fontSize, setFontSize] = useState(() => parseInt(localStorage.getItem("ndfm_bible_fontsize") || "20"));
   
-  useEffect(() => {
-    localStorage.setItem("ndfm_bible_theme", themeMode);
-  }, [themeMode]);
+
   
   useEffect(() => {
     localStorage.setItem("ndfm_bible_fontsize", String(fontSize));

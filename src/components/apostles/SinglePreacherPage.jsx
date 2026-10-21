@@ -114,9 +114,7 @@ export default function SinglePreacherPage({
             <BackButton fallback="/predicadores" />
           </div>
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <span className="inline-flex items-center gap-2 bg-ndfm-gold/15 border border-ndfm-gold/25 text-ndfm-gold font-sans text-[10px] font-black tracking-[4px] uppercase px-6 py-2 rounded-full mb-5 backdrop-blur">
-              {heroTag}
-            </span>
+            <p className="font-sans text-[10px] font-black tracking-[4px] uppercase text-ndfm-gold mb-3">{heroTag}</p>
             <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(30px,7vw,64px)", lineHeight: 1.05 }}>
               {heroTitle}
             </h1>

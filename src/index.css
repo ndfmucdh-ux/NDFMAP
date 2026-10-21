@@ -201,8 +201,15 @@ html.theme-night:has(.calm-home.sanctuary-night)::before, html.theme-night body:
 html.theme-night:has(.calm-home.sanctuary-night) { color-scheme: dark !important; }
 /* Night: every calm/remodel surface follows the slate tokens, overriding the forced light rules. */
 html.theme-night:has(.global-remodel), html.theme-night:has(.calm-home) { color-scheme: dark !important; }
-html.theme-night .calm-home, html.theme-night .global-remodel, html.theme-night .global-remodel main, html.theme-night .calm-header { background-color: hsl(var(--calm-bg)) !important; color: hsl(var(--calm-ink)); }
+html.theme-night .calm-home, html.theme-night .global-remodel, html.theme-night .global-remodel main, html.theme-night .calm-header.sticky { background-color: hsl(var(--calm-bg)) !important; color: hsl(var(--calm-ink)); }
 html.theme-night .calm-dialog { color-scheme: dark; }
+/* Photo heroes stay dark-with-cream in both themes so titles and buttons remain readable. */
+html.theme-night :is(.calm-hero-fixed, .connect-hero, .legacy-photo-hero) {
+  --calm-paper: 40 27% 97%; --calm-sand: 38 25% 89%; --calm-ink: 225 10% 10%;
+  --calm-slate: 217 20% 22%; --calm-line: 37 15% 81%; --calm-muted: 220 10% 35%;
+}
+.connect-hero h1, .calm-hero-fixed h1, .connect-hero h2 { color: #FAF5EB !important; }
+@media (max-width: 640px) { .connect-hero { padding: 4.25rem 1.25rem 1.75rem; } .connect-hero h1 { font-size: 30px !important; } }
 /* Night reading surfaces (devotional / class modals) inherit the same tokens. */
 .sanctuary-night .clase-content :is(h3) { font-family: var(--font-heading); }
 .sanctuary-night img { color-scheme: dark; }

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 /** Full-width photo hero shared by the Crecer, Vivir and Leaders hubs. */
 export default function SpaceHero({ image, eyebrow, title, description, backLabel }) {
   return (
-    <section className="relative isolate overflow-hidden bg-calm-slate text-calm-paper">
+    <section className="calm-hero-fixed relative isolate overflow-hidden bg-calm-slate text-calm-paper">
       <img src={image} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-calm-slate via-calm-slate/65 to-calm-slate/20" />
       <div className="mx-auto flex min-h-[22rem] max-w-6xl flex-col justify-end px-5 pb-10 pt-6 sm:min-h-[28rem] lg:px-10">

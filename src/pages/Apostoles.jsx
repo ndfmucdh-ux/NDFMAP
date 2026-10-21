@@ -63,7 +63,7 @@ export default function Apostoles() {
           </div>
 
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
-            <span className="inline-flex items-center gap-2 bg-ndfm-gold/15 border border-ndfm-gold/25 text-ndfm-gold font-sans text-[10px] font-black tracking-[4px] uppercase px-6 py-2 rounded-full mb-5 backdrop-blur">
+            <span className="inline-flex items-center gap-2 text-ndfm-gold font-sans text-[10px] font-black tracking-[4px] uppercase mb-3">
               {heroTag}
             </span>
             <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(28px,6vw,56px)", lineHeight: 1.05 }}>

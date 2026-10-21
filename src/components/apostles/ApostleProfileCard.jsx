@@ -30,7 +30,7 @@ export default function ApostleProfileCard({ name, role, bio, image, delay = 0, 
         </div>
 
         {/* Content */}
-        <div className="relative -mt-16 px-6 pb-7 z-10">
+        <div className="relative px-6 pt-5 pb-7 z-10">
           <div className="bg-ndfm-surface/95 backdrop-blur-xl border border-white/10 group-hover:border-ndfm-gold/25 rounded-2xl p-6 transition-colors duration-500">
             {/* Role badge with animated icon */}
             <div className="flex items-center gap-3 mb-3">
