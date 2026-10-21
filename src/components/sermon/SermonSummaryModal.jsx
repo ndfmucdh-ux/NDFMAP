@@ -22,7 +22,6 @@ export default function SermonSummaryModal({ sermon, onUpdated, onClose }) {
   const isAdmin = isAdminRole(user);
   const [shareOpen, setShareOpen] = useState(false);
   const [bookmarked, setBookmarked] = useState(false);
-  const [pointsAwarded, setPointsAwarded] = useState(false);
   const [emailing, setEmailing] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
 
@@ -36,17 +35,6 @@ export default function SermonSummaryModal({ sermon, onUpdated, onClose }) {
       .catch(() => {});
   }, [user, sermon.id, hasSummary]);
 
-  // Award points after 3s reading
-  useEffect(() => {
-    if (!hasSummary || !user || pointsAwarded) return;
-    const timer = setTimeout(async () => {
-      const currentUser = await base44.auth.me();
-      const pts = (currentUser.faith_points || 0) + 15;
-      await base44.auth.updateMe({ faith_points: pts });
-      setPointsAwarded(true);
-    }, 3000);
-    return () => clearTimeout(timer);
-  }, [hasSummary, user, pointsAwarded]);
 
   const handleBookmark = async () => {
     if (!user) return;

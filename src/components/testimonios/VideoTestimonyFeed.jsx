@@ -39,7 +39,8 @@ export default function VideoTestimonyFeed({ user, isAdmin }) {
   const handleDelete = async (id) => { if (!confirm(tx("¿Eliminar este testimonio?", "Delete this testimony?"))) return; await base44.entities.TestimonioVideo.delete(id); loadData(); };
   const handleLike = async (video) => {
     if (!user) { toast.error(tx("Inicia sesión para dar me gusta.", "Sign in to like.")); return; }
-    await base44.entities.TestimonioVideo.update(video.id, { likes: (video.likes || 0) + 1 }); loadData();
+    const { data } = await base44.functions.invoke("toggleTestimonyLike", { kind: "video", id: video.id });
+    setVideos(prev => prev.map(v => (v.id === video.id ? { ...v, likes: data.likes, liked_by: data.liked_by } : v)));
   };
   const handleComment = async (text) => {
     await base44.entities.TestimonioComentario.create({ testimonio_id: active.id, user_name: user.full_name || user.profile_name || "Usuario", user_email: user.email, text, date: new Date().toISOString() });
@@ -62,9 +63,9 @@ export default function VideoTestimonyFeed({ user, isAdmin }) {
         <button type="button" onClick={openForm} className={`${calmPrimary} shrink-0`}><Video size={15} /> {tx("Compartir video", "Share video")}</button>
       </div>
       {loading || !visible.length
-        ? <ConnectEmpty loading={loading} icon={Video} title={tx("Aún no hay testimonios en video.", "No video testimonies yet.")} />
+        ? <ConnectEmpty loading={loading} icon={Video} title={tx("Testimonios próximamente", "Testimonies coming soon")} />
         : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{visible.map(v => (
-            <VideoTestimonyCard key={v.id} video={v} commentCount={countFor(v.id)} isAdmin={isAdmin} onOpen={() => setActive(v)} onLike={() => handleLike(v)} onApprove={() => handleApprove(v.id)} onDelete={() => handleDelete(v.id)} />
+            <VideoTestimonyCard key={v.id} video={v} commentCount={countFor(v.id)} isAdmin={isAdmin} userEmail={user?.email} onOpen={() => setActive(v)} onLike={() => handleLike(v)} onApprove={() => handleApprove(v.id)} onDelete={() => handleDelete(v.id)} />
           ))}</div>}
       {showForm && <VideoTestimonyForm onSave={handleSave} onClose={() => setShowForm(false)} />}
       {active && <VideoTestimonyViewer media={active} comments={comments.filter(c => c.testimonio_id === active.id)} user={user} onComment={handleComment} onClose={() => setActive(null)} />}

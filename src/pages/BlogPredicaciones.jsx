@@ -410,7 +410,7 @@ export default function BlogPredicaciones() {
 
       {showAiAssistant && <SermonAiAssistant onClose={() => setShowAiAssistant(false)} />}
 
-      <InsightTriggerButton contextType="sermon_browsing" contextData={activeCategory !== "Todos" ? activeCategory : ""} />
+      {isAdmin && <InsightTriggerButton contextType="sermon_browsing" contextData={activeCategory !== "Todos" ? activeCategory : ""} />}
       <Footer />
     </div>
   );

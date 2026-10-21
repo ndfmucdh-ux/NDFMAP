@@ -39,10 +39,8 @@ export default function FaithWallFeed({ user, isAdmin }) {
   };
   const handleLike = async (post) => {
     if (!requireUser()) return;
-    const already = (post.liked_by || []).includes(user.email);
-    const likedBy = already ? post.liked_by.filter(e => e !== user.email) : [...(post.liked_by || []), user.email];
-    await base44.entities.Testimonio.update(post.id, { likes: likedBy.length, liked_by: likedBy });
-    loadData();
+    const { data } = await base44.functions.invoke("toggleTestimonyLike", { kind: "text", id: post.id });
+    setPosts(prev => prev.map(p => (p.id === post.id ? { ...p, likes: data.likes, liked_by: data.liked_by } : p)));
   };
   const handleApprove = async (id) => { await base44.entities.Testimonio.update(id, { aprobado: true }); loadData(); };
   const handleDelete = async (id) => { if (!confirm(tx("¿Eliminar?", "Delete?"))) return; await base44.entities.Testimonio.delete(id); loadData(); };
@@ -62,7 +60,7 @@ export default function FaithWallFeed({ user, isAdmin }) {
         <button type="button" onClick={() => requireUser() && setShowNew(true)} className={`${calmPrimary} shrink-0`}><Plus size={15} /> {tx("Compartir testimonio", "Share testimony")}</button>
       </div>
       {loading || !filtered.length
-        ? <ConnectEmpty loading={loading} icon={Flame} title={tx("Sé el primero en compartir.", "Be the first to share.")} />
+        ? <ConnectEmpty loading={loading} icon={Flame} title={tx("Testimonios próximamente", "Testimonies coming soon")} />
         : <div className="space-y-5">{filtered.map(p => <MuroPostCard key={p.id} post={p} user={user} isAdmin={isAdmin} onLike={() => handleLike(p)} onApprove={() => handleApprove(p.id)} onDelete={() => handleDelete(p.id)} />)}</div>}
       {showNew && <MuroNewPostModal onClose={() => setShowNew(false)} onSubmit={handlePost} />}
     </div>

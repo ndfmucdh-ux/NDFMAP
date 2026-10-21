@@ -9,7 +9,6 @@ import PodcastLinks from "../components/sermon/PodcastLinks";
 import ContentActionBar from "../components/shared/ContentActionBar";
 import SermonListenButton from "../components/audio/SermonListenButton";
 import NewsletterSignup from "../components/newsletter/NewsletterSignup";
-import SermonQuiz from "../components/sermon/SermonQuiz";
 import SermonFavoriteButton from "../components/sermon/SermonFavoriteButton";
 import BackButton from "../components/BackButton";
 import "@/components/sermon/sermon-surfaces.css";
@@ -202,12 +201,6 @@ export default function SermonDetail() {
             </motion.div>
           )}
 
-          {/* Quiz */}
-          {sermon.ai_summary && (
-            <div className="mb-8">
-              <SermonQuiz sermon={sermon} />
-            </div>
-          )}
 
           {/* Newsletter */}
           <div className="mb-8">

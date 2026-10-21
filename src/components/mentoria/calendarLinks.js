@@ -1,5 +1,5 @@
 /** "Add to my calendar" helpers — each member saves sessions to their own calendar, no account linking needed. */
-const LOCATION = 'Nación de Fe Michigan, 1601 Arboretum Dr SE, Grand Rapids, MI 49546';
+const LOCATION = 'Nación de Fe Michigan, 1601 Arboretum Dr SE 304, Grand Rapids, MI 49546';
 const stamp = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
 
 export function sessionRange(date, time) {

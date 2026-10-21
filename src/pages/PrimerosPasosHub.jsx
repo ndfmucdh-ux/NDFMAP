@@ -86,7 +86,7 @@ export default function PrimerosPasosHub() {
                 <MapPin className="text-ndfm-gold" size={24} />
                 <div>
                   <p className="font-sans font-bold text-white text-[14px]">{nextClass?.location || "Nación de Fe Michigan"}</p>
-                  <p className="font-sans text-white/50 text-[12px]">1601 Arboretum Dr SE, Grand Rapids, Michigan 49546</p>
+                  <p className="font-sans text-white/50 text-[12px]">1601 Arboretum Dr SE 304, Grand Rapids, MI 49546</p>
                 </div>
               </div>
             </div>

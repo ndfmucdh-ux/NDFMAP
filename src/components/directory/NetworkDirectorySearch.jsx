@@ -8,7 +8,7 @@ import useTx from "@/components/conectar/useTx";
 
 const CHURCHES = [
   { name: "Nación de Fe — Main Campus", network: "FCD", leader: "Ap. Rafael & Claribel Mojica", address: "Kissimmee, FL", lat: 28.2920, lng: -81.4068, country: "USA" },
-  { name: "Nación de Fe Michigan", network: "Awaken", leader: "Ap. Danny & Damaris Soria", address: "1601 Arboretum Dr SE, Grand Rapids, MI 49546", lat: 42.9360, lng: -85.5355, country: "USA" },
+  { name: "Nación de Fe Michigan", network: "Awaken", leader: "Ap. Danny & Damaris Soria", address: "1601 Arboretum Dr SE 304, Grand Rapids, MI 49546", lat: 42.9360, lng: -85.5355, country: "USA" },
   { name: "Nación de Fe — Orlando", network: "FCD", leader: "Pastor Asociado", address: "Orlando, FL", lat: 28.5383, lng: -81.3792, country: "USA" },
   { name: "Nación de Fe — Tampa", network: "FCD", leader: "Pastor Regional", address: "Tampa, FL", lat: 27.9506, lng: -82.4572, country: "USA" },
   { name: "NDF — Puerto Rico", network: "FCD", leader: "Pastor Regional", address: "San Juan, PR", lat: 18.4655, lng: -66.1057, country: "Puerto Rico" },

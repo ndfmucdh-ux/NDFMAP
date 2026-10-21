@@ -3,8 +3,9 @@ import useTx from './useTx';
 
 const FALLBACK = 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&q=70';
 
-export default function VideoTestimonyCard({ video, commentCount, isAdmin, onOpen, onLike, onApprove, onDelete }) {
+export default function VideoTestimonyCard({ video, commentCount, isAdmin, userEmail, onOpen, onLike, onApprove, onDelete }) {
   const tx = useTx();
+  const liked = !!userEmail && (video.liked_by || []).includes(userEmail);
   return (
     <article className={`group flex flex-col overflow-hidden rounded-2xl border bg-calm-paper ${video.aprobado ? 'border-calm-line hover:border-calm-sage' : 'border-dashed border-calm-accent'}`}>
       <button type="button" onClick={onOpen} aria-label={`${tx('Ver', 'Watch')} ${video.title}`} className="relative block aspect-video overflow-hidden bg-calm-slate">
@@ -18,7 +19,7 @@ export default function VideoTestimonyCard({ video, commentCount, isAdmin, onOpe
         <h3 className="mt-2 line-clamp-2 font-display text-2xl leading-tight text-calm-ink">{video.title}</h3>
         <p className="mt-1 font-body text-sm text-calm-muted">{video.persona}</p>
         <div className="mt-auto flex items-center gap-4 border-t border-calm-line pt-3">
-          <button type="button" onClick={onLike} className="flex min-h-11 items-center gap-1.5 font-body text-sm font-semibold text-calm-muted hover:text-calm-accent"><Heart size={16} className={video.likes > 0 ? 'fill-current text-calm-accent' : ''} /> {video.likes || 0}</button>
+          <button type="button" onClick={onLike} aria-pressed={liked} className={`flex min-h-11 items-center gap-1.5 font-body text-sm font-semibold ${liked ? 'text-calm-accent' : 'text-calm-muted hover:text-calm-accent'}`}><Heart size={16} className={liked ? 'fill-current' : ''} /> {video.likes || 0}</button>
           <button type="button" onClick={onOpen} className="flex min-h-11 items-center gap-1.5 font-body text-sm font-semibold text-calm-muted hover:text-calm-sage"><MessageCircle size={16} /> {commentCount}</button>
           {isAdmin && (
             <div className="ml-auto flex gap-1">

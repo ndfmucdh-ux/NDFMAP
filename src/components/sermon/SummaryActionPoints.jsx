@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Flame, Trophy, Target, BookOpen, MessageCircle, ArrowRight } from "lucide-react";
+import { Flame, Target, BookOpen, MessageCircle, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -42,16 +42,7 @@ export default function SummaryActionPoints({ sermon }) {
       color: "from-blue-500/15 to-blue-500/5",
       border: "border-blue-500/20 hover:border-blue-500/40",
       iconColor: "text-blue-400",
-      onClick: () => { navigate("/muro-de-fe"); window.scrollTo(0, 0); },
-    },
-    {
-      icon: Trophy,
-      label: "Ver Mis Insignias",
-      desc: "Revisa tu progreso y logros espirituales",
-      color: "from-purple-500/15 to-purple-500/5",
-      border: "border-purple-500/20 hover:border-purple-500/40",
-      iconColor: "text-purple-400",
-      onClick: () => { navigate("/perfil"); window.scrollTo(0, 0); },
+      onClick: () => { navigate("/testimonios"); window.scrollTo(0, 0); },
     },
   ];
 
@@ -104,7 +95,7 @@ export default function SummaryActionPoints({ sermon }) {
               </div>
               <div className="flex-1 text-left">
                 <p className="font-sans text-[12px] font-bold text-white leading-tight group-hover:text-ndfm-gold transition-colors">{c.title}</p>
-                <p className="font-sans text-[9px] text-white/35">{c.duration_days} días · {c.level} · +{c.points_reward} pts</p>
+                <p className="font-sans text-[9px] text-white/35">{c.duration_days} días · {c.level}</p>
               </div>
               <ArrowRight size={14} className="text-white/20 group-hover:text-ndfm-gold transition-colors" />
             </motion.button>

@@ -14,6 +14,7 @@ const STEPS = [
   { num: "02", title: "Aprende a Orar", desc: "Orar es hablar con el Padre. Agradece, pide perdón y entrega tus preocupaciones con un corazón sincero.", icon: Heart, action: "Ver Devocionales", link: "/devocionales", hint: "Conecta a Diario" },
   { num: "03", title: "Congrégate", desc: "No fuiste diseñado para caminar solo. La iglesia es tu nueva familia espiritual. Te esperamos.", icon: Navigation, action: "Ver Horarios", link: "/calendario", hint: "Somos Familia" },
   { num: "04", title: "Conéctate con un Mentor", desc: "Permítenos acompañarte. Nuestros mentores están listos para guiarte en tus primeros pasos de fe y resolver tus dudas.", icon: UserPlus, action: "Buscar un Mentor", link: "/mentoria", hint: "Crecimiento" },
+  { num: "05", title: "Fundamentos de la Fe", desc: "Da tus primeros pasos de discipulado con las clases de Fundamentos y edifica tu vida sobre las Sagradas Escrituras.", icon: BookOpen, action: "Ir a Fundamentos", link: "/clases-discipulado", hint: "Discipulado" },
 ];
 
 export default function NuevosCreyentes() {

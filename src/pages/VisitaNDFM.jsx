@@ -103,13 +103,13 @@ export default function VisitaNDFM() {
                 height="100%"
                 frameBorder="0"
                 style={{ border: 0 }}
-                src="https://maps.google.com/maps?q=1601+Arboretum+Dr+SE,+Grand+Rapids,+MI+49546&output=embed"
+                src="https://maps.google.com/maps?q=1601+Arboretum+Dr+SE+304,+Grand+Rapids,+MI+49546&output=embed"
                 allowFullScreen
                 title="Mapa de Nación de Fe Michigan"
               />
             </div>
-            <p className="font-sans text-[14px] text-white/70 flex items-start gap-2 mb-5"><MapPin size={16} className="text-ndfm-gold shrink-0 mt-0.5" /> 1601 Arboretum Dr SE, Grand Rapids, Michigan 49546</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=1601+Arboretum+Dr+SE,+Grand+Rapids,+MI+49546" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 w-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-4 rounded-full hover:bg-ndfm-gold-light transition-all shadow-gold">
+            <p className="font-sans text-[14px] text-white/70 flex items-start gap-2 mb-5"><MapPin size={16} className="text-ndfm-gold shrink-0 mt-0.5" /> 1601 Arboretum Dr SE 304, Grand Rapids, MI 49546</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=1601+Arboretum+Dr+SE+304,+Grand+Rapids,+MI+49546" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 w-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-4 rounded-full hover:bg-ndfm-gold-light transition-all shadow-gold">
               Obtener Indicaciones <ArrowRight size={16} />
             </a>
           </div>

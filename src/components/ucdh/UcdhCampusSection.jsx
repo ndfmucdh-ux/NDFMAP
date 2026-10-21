@@ -11,7 +11,7 @@ const CAMPUSES = [
   {
     name: "Nación de Fe Michigan Campus",
     type: "Awaken · Campus Michigan",
-    desc: "Casa Apostólica de Avivamiento en 1601 Arboretum Dr SE, Grand Rapids, Michigan 49546, bajo el liderazgo de los Apóstoles Danny y Damaris Soria.",
+    desc: "Casa Apostólica de Avivamiento en 1601 Arboretum Dr SE 304, Grand Rapids, MI 49546, bajo el liderazgo de los Apóstoles Danny y Damaris Soria.",
     icon: Church,
   },
   {
