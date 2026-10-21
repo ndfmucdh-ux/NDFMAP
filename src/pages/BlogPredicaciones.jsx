@@ -252,7 +252,7 @@ export default function BlogPredicaciones() {
             )}
           </div>
           {/* Category filter */}
-          <div className="flex gap-2 flex-wrap">
+          <div className="calm-chip-strip">
             {categories.map(cat => (
               <button key={cat} onClick={() => setActiveCategory(cat)} className={`font-sans text-[11px] font-semibold px-4 py-2 rounded-full border transition-all duration-200 ${cat === activeCategory ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "text-white/55 border-white/20 hover:border-white/40"}`}>
                 {cat}

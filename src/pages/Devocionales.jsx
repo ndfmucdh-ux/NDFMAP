@@ -315,7 +315,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
       <div className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-10 py-10">
         {/* Filters and Search */}
         <div className="flex flex-col lg:flex-row items-center justify-between gap-4 mb-10">
-          <div role="group" aria-label={t('reading.categoriesAria')} className="flex flex-wrap gap-2 justify-center lg:justify-start">
+          <div role="group" aria-label={t('reading.categoriesAria')} className="calm-chip-strip">
             {CATEGORIES.map(cat => (
               <button key={cat} onClick={() => setActiveCategory(cat)} aria-pressed={activeCategory === cat}
                 className={`min-h-11 px-4 rounded-full text-xs font-semibold transition-colors border ${activeCategory === cat ? 'bg-calm-ink text-calm-paper border-calm-ink' : 'bg-calm-paper text-calm-muted border-calm-line hover:border-calm-sage hover:text-calm-ink'}`}>

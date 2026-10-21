@@ -187,6 +187,17 @@ html:has(.calm-home.sanctuary-night) { color-scheme: dark !important; }
 .sanctuary-night .clase-content :is(h3) { font-family: var(--font-heading); }
 .sanctuary-night img { color-scheme: dark; }
 
+/* Category bubbles: one swipeable row instead of wrapping lines. */
+.calm-chip-strip {
+  display: flex; flex-wrap: nowrap; gap: 0.5rem; overflow-x: auto;
+  scroll-snap-type: x proximity; scrollbar-width: none;
+  margin-inline: -1rem; padding: 0.25rem 1rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1.5rem), transparent);
+}
+.calm-chip-strip::-webkit-scrollbar { display: none; }
+.calm-chip-strip > * { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; }
+
 /* Disable tap highlight globally for native feel */
 * {
   -webkit-tap-highlight-color: transparent;

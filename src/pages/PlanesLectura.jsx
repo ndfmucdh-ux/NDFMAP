@@ -14,7 +14,9 @@ import { motion } from "framer-motion";
 import READING_PLANS from "../data/readingPlans";
 import AiImageGenerator from "../components/AiImageGenerator";
 import CategoryTileEditor from "../components/admin/CategoryTileEditor";
-import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import ConnectHero from "@/components/conectar/ConnectHero";
+import PlanFeaturedStrip from "@/components/plans/PlanFeaturedStrip";
+import PlanCategoryStrip from "@/components/plans/PlanCategoryStrip";
 import AwakenWatermark from '@/components/brand/AwakenWatermark';
 import { useLanguage } from '@/context/LanguageContext';
 import { localizeCategory, localizeLevel } from '@/i18n/translations';
@@ -173,78 +175,26 @@ export default function PlanesLectura() {
       <Nav />
       <MobileHeader title="Planes de Lectura" />
 
-      <div className="legacy-page-hero relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4"><BackButton /></div>
-        <EditableHeader pageId="planes-lectura" icon={BookOpen}
-          defaultTag="PLANES DE LECTURA" defaultTitle="Planes de Lectura Bíblica"
-          defaultSubtitle="Sumérgete en la Palabra con planes estructurados, gamificados y en comunidad."
-          defaultImage="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80" />
+      <ConnectHero pageId="planes-lectura" back="/home" backLabel={lang === 'en' ? 'Home' : 'Inicio'} tag={lang === 'en' ? 'Reading plans' : 'Planes de lectura'}
+        title="Planes de Lectura Bíblica" subtitle="Sumérgete en la Palabra con planes estructurados y en comunidad."
+        image="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80">
         {isAdmin && (
-          <div className="relative z-10 mt-6">
-            <button onClick={() => { setAdminForm({ category: "Fe", duration_days: 7, difficulty: "Principiante", points_reward: 70, featured: false }); setShowAdmin(true); }}
-              className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
-              <Plus size={16} /> {t('plans.create')}
-            </button>
-          </div>
+          <button onClick={() => { setAdminForm({ category: "Fe", duration_days: 7, difficulty: "Principiante", points_reward: 70, featured: false }); setShowAdmin(true); }}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-calm-paper px-6 text-sm font-semibold text-calm-ink hover:bg-calm-sand">
+            <Plus size={16} /> {t('plans.create')}
+          </button>
         )}
-      </div>
+      </ConnectHero>
 
-      <div className="px-6 lg:px-20 max-w-[1200px] mx-auto pt-8">
-        <MinistryDailyQuest
-          ministryId="planes-lectura"
-          questTitle="Lectura del Día"
-          questTitleEn="Today’s Reading"
-          questDescription="Completa tu lectura bíblica del plan de hoy y gana puntos"
-          questDescriptionEn="Complete today’s reading-plan passage and earn points"
-          xpReward={25}
-        />
-      </div>
-
-      {/* Featured Plans */}
-      {featured.length > 0 && !expandedId && activeCategory === "Todos" && !searchQuery && (
-        <div className="bg-calm-bg py-10 px-6 lg:px-20 relative z-10">
-          <div className="max-w-[1200px] mx-auto">
-            <h2 className="font-body text-xs font-semibold text-calm-sage uppercase tracking-widest mb-6">{t('plans.featured')}</h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {featured.slice(0, 3).map((plan, i) => {
-                const prog = myProgress.find(p => p.plan_id === plan.id);
-                const pct = prog ? Math.round((prog.completed_days.length / plan.duration_days) * 100) : 0;
-                return (
-                  <motion.div key={plan.id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.15 }}
-                    role="button" tabIndex={0} aria-label={t('plans.openPlan', { title: plan.title })}
-                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedId(expandedId === plan.id ? null : plan.id); } }}
-                    onClick={() => setExpandedId(expandedId === plan.id ? null : plan.id)}
-                    className="reading-photo-header relative h-[180px] rounded-2xl overflow-hidden cursor-pointer group border border-calm-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
-                    <img src={plan.image_url} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-                    <div className="absolute inset-0 p-6 flex flex-col justify-end">
-                      <div className="flex items-center gap-2 mb-2">
-                        <span className={`${CAT_COLORS[plan.category]?.bg} ${CAT_COLORS[plan.category]?.text} border ${CAT_COLORS[plan.category]?.border} font-sans text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-md`}>
-                          {catLabel(plan.category)}
-                        </span>
-                        <span className="bg-ndfm-gold/20 text-ndfm-gold font-sans text-[9px] font-bold px-2 py-1 rounded-full">
-                          <Trophy size={10} className="inline mr-1" aria-hidden="true" />{t('plans.points', { count: formatNumber(plan.points_reward) })}
-                        </span>
-                      </div>
-                      <h3 className="font-serif font-black text-white text-[20px] leading-tight mb-1">{plan.title}</h3>
-                      <div className="flex items-center gap-3 font-sans text-[11px] text-white/60">
-                        <span className="flex items-center gap-1"><Clock size={11} aria-hidden="true" /> {t('plans.days', { count: formatNumber(plan.duration_days) })}</span>
-                        <span className="flex items-center gap-1"><Users size={11} aria-hidden="true" /> <span className="sr-only">{t('plans.participants', { count: formatNumber(plan.participants_count) })}</span><span aria-hidden="true">{formatNumber(plan.participants_count)}</span></span>
-                      </div>
-                      {prog && <div className="mt-2"><div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="h-1.5 bg-white/20 rounded-full overflow-hidden"><div className="h-full bg-ndfm-gold rounded-full" style={{ width: `${pct}%` }} /></div></div>}
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Filters */}
       <div className="py-6 px-4 lg:px-20 max-w-[1200px] mx-auto">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
-          <div role="group" aria-label={t('reading.categoriesAria')} className="flex flex-wrap gap-2 justify-center">
+        {!expandedId && activeCategory === "Todos" && !searchQuery && (
+          <PlanFeaturedStrip plans={featured.slice(0, 6)} title={t('plans.featured')}
+            progressFor={id => myProgress.find(p => p.plan_id === id)}
+            daysLabel={n => t('plans.days', { count: formatNumber(n) })}
+            onOpen={id => setExpandedId(id)} />
+        )}
+        <div className="flex flex-col gap-4 mb-6">
+          <div role="group" aria-label={t('reading.categoriesAria')} className="calm-chip-strip">
             {CATEGORIES.map(cat => (
               <button key={cat} onClick={() => { setActiveCategory(cat); setExpandedId(null); }} aria-pressed={activeCategory === cat}
                 className={`min-h-11 px-4 py-2 rounded-full font-body text-xs font-semibold transition-colors border ${activeCategory === cat ? 'bg-calm-sage text-calm-paper border-calm-sage' : 'bg-calm-paper text-calm-muted border-calm-line hover:border-calm-sage'}`}>
@@ -252,7 +202,7 @@ export default function PlanesLectura() {
               </button>
             ))}
           </div>
-          <div className="relative w-full md:w-auto min-w-[260px]">
+          <div className="relative w-full">
             <Search size={14} aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 text-calm-muted" />
             <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder={t('plans.searchPlaceholder')} aria-label={t('plans.searchLabel')}
               className="w-full min-h-11 bg-calm-paper border border-calm-line text-calm-ink placeholder:text-calm-muted rounded-full pl-9 pr-4 py-2 font-body text-sm focus:outline-none focus:border-calm-sage" />
@@ -261,28 +211,10 @@ export default function PlanesLectura() {
 
         {/* Category Tiles when "Todos" and no expanded */}
         {activeCategory === "Todos" && !expandedId && !searchQuery && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mb-10">
-            {Object.entries(CAT_COLORS).map(([cat, style]) => {
-              const count = allPlans.filter(p => p.category === cat).length;
-              if (count === 0) return null;
-              return (
-                <div key={cat} className="reading-photo-header relative h-[120px] md:h-[140px] rounded-2xl overflow-hidden group border border-white/8 hover:border-ndfm-gold/30 transition-all">
-                 <img src={catCustomData[cat] || style.img} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                 <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/50 to-transparent" />
-                 <button type="button" onClick={() => setActiveCategory(cat)} aria-label={t('devotionals.openCategory', { category: catLabel(cat) })} className="absolute inset-0 z-10 text-left p-4 flex flex-col justify-end focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
-                   <h3 className="font-serif font-bold text-white text-[15px] leading-tight">{catLabel(cat)}</h3>
-                   <p className="font-sans text-[10px] text-white/50">{count === 1 ? t('plans.planCount', { count }) : t('plans.plansCount', { count: formatNumber(count) })}</p>
-                 </button>
-                 {isAdmin && (
-                   <button className="absolute top-2 right-2 z-20 w-7 h-7 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
-                     onClick={e => { e.stopPropagation(); setEditingCatTile(cat); }}>
-                     <Edit size={11} />
-                   </button>
-                 )}
-                </div>
-              );
-            })}
-          </div>
+          <PlanCategoryStrip title={lang === 'en' ? 'Explore by topic' : 'Explora por tema'}
+            tiles={Object.entries(CAT_COLORS).map(([cat, style]) => ({ cat, label: catLabel(cat), img: catCustomData[cat] || style.img, count: allPlans.filter(p => p.category === cat).length })).filter(x => x.count > 0)}
+            countLabel={count => count === 1 ? t('plans.planCount', { count }) : t('plans.plansCount', { count: formatNumber(count) })}
+            onPick={setActiveCategory} onEdit={isAdmin ? setEditingCatTile : null} />
         )}
 
         {/* Plan Cards */}
@@ -298,7 +230,7 @@ export default function PlanesLectura() {
             return (
               <div key={plan.id} className={`relative rounded-2xl overflow-hidden bg-calm-paper transition-colors ${isOpen ? 'md:col-span-2 lg:col-span-3 border-2 border-calm-sage' : 'border border-calm-line hover:border-calm-sage'}`}>
                 <AwakenWatermark />
-                <div id={`plan-${plan.id}`} role="button" tabIndex={0} aria-expanded={isOpen} aria-label={t('plans.openPlan', { title: plan.title })} className="reading-photo-header relative h-[180px] overflow-hidden cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage" onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedId(isOpen ? null : plan.id); } }} onClick={() => {
+                <div id={`plan-${plan.id}`} role="button" tabIndex={0} aria-expanded={isOpen} aria-label={t('plans.openPlan', { title: plan.title })} className="reading-photo-header relative h-[140px] overflow-hidden cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage" onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedId(isOpen ? null : plan.id); } }} onClick={() => {
                 const newId = isOpen ? null : plan.id;
                 setExpandedId(newId);
                 if (newId) setTimeout(() => document.getElementById(`plan-${plan.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);

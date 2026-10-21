@@ -207,7 +207,7 @@ export default function ClasesDiscipulado() {
         {user && <div className="embedded-space"><ClaseProgressBar total={allClasses.length} completed={completedIds.size} /></div>}
 
         {/* Filters */}
-        <div className="flex flex-wrap gap-2 mb-10 justify-center lg:justify-start">
+        <div className="calm-chip-strip mb-10">
           <button onClick={() => setFilterLevel("Todos")} aria-pressed={filterLevel === "Todos"} className={`min-h-11 px-4 rounded-full text-xs font-semibold border transition-colors ${filterLevel === "Todos" ? "bg-calm-ink text-calm-paper border-calm-ink" : "bg-calm-paper text-calm-muted border-calm-line hover:border-calm-sage hover:text-calm-ink"}`}>
             Todas ({allClasses.length})
           </button>
