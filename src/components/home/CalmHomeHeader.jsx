@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@/lib/AuthContext';
 import { isLeaderRole } from '@/lib/roles';
 import navLinks from '@/data/navLinks';
@@ -15,14 +15,16 @@ import { localizeNavigation } from '@/i18n/translations';
 /** Calm header: back + logos on the left, desktop nav in the middle, language + avatar on the right. */
 export default function CalmHomeHeader() {
   const { user } = useAuth();
+  const { pathname } = useLocation();
   const { t, lang } = useLanguage();
   const [group, setGroup] = useState(null);
   const links = localizeNavigation(navLinks.filter(link => !link.leaderOnly || isLeaderRole(user)), lang);
   const open = link => setGroup({ ...link, items: link.items?.filter(item => !item.leaderOnly || isLeaderRole(user)) });
+  const floating = pathname === '/home';
   return (
-    <header className="calm-header bg-calm-bg text-calm-ink font-body pt-[env(safe-area-inset-top)] sticky top-0 z-50">
+    <header className={`calm-header text-calm-ink font-body pt-[env(safe-area-inset-top)] top-0 z-50 ${floating ? 'absolute inset-x-0 bg-transparent' : 'sticky bg-calm-bg'}`}>
       <div className="max-w-6xl mx-auto px-4 lg:px-10 py-2 lg:py-3">
-        <div className="flex items-center justify-between gap-3 border-b border-calm-line pb-2 lg:pb-3">
+        <div className={`flex items-center justify-between gap-2 pb-2 lg:pb-3 ${floating ? '' : 'border-b border-calm-line'}`}>
           <div className="flex min-w-0 items-center gap-1">
             <HeaderBackButton />
             <BrandLockup compact />
@@ -30,7 +32,7 @@ export default function CalmHomeHeader() {
           <nav aria-label={t('nav.main')} className="hidden lg:flex items-center gap-1">
             {links.map(link => link.items ? <button key={link.href} onClick={() => open(link)} className="min-h-11 px-3 text-xs font-semibold capitalize text-calm-ink hover:text-calm-sage">{link.label.toLocaleLowerCase(lang)}</button> : <Link key={link.href} to={link.href} className="min-h-11 px-3 inline-flex items-center text-xs font-semibold capitalize text-calm-sage">{link.label.toLocaleLowerCase(lang)}</Link>)}
           </nav>
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className={`flex shrink-0 items-center gap-1 ${floating ? 'rounded-full bg-calm-bg/60 p-1 backdrop-blur-md' : ''}`}>
             <ThemeToggle />
             <LanguageMenu />
             <HeaderAvatar />

@@ -7,6 +7,7 @@ import LanguageToggle from "@/components/LanguageToggle";
 import useTx from "@/components/conectar/useTx";
 import ProfileCard from "@/components/profile/calm/ProfileCard";
 import SettingRow from "@/components/profile/calm/SettingRow";
+import { applyTheme } from "@/components/home/ThemeToggle";
 
 const NOTIFICATION_PREFS = [
   { id: "notif_eventos", es: "Nuevos eventos y retiros", en: "New events and retreats" },
@@ -29,6 +30,14 @@ function Group({ title, children }) {
 }
 
 export default function ProfileSettings({ user }) {
+  const [night, setNight] = useState(() => localStorage.getItem('ndfm-theme') === 'night');
+  const toggleNight = () => {
+    const next = night ? 'day' : 'night';
+    localStorage.setItem('ndfm-theme', next);
+    applyTheme(next);
+    window.dispatchEvent(new Event('ndfm-theme'));
+    setNight(!night);
+  };
   const tx = useTx();
   const [prefs, setPrefs] = useState({});
   const [pushEnabled, setPushEnabled] = useState(false);
@@ -74,6 +83,9 @@ export default function ProfileSettings({ user }) {
   return (
     <ProfileCard icon={SlidersHorizontal} title={tx("Ajustes", "Settings")}>
       <div className="space-y-5">
+        <Group title={tx("Apariencia", "Appearance")}>
+          <SettingRow label={tx("Modo oscuro", "Dark mode")} checked={night} onChange={toggleNight} />
+        </Group>
         <Group title={tx("Notificaciones", "Notifications")}>
           {NOTIFICATION_PREFS.map(p => <SettingRow key={p.id} label={tx(p.es, p.en)} checked={prefs[p.id] ?? true} onChange={() => toggle(p.id)} />)}
           <button onClick={enablePush} disabled={pushEnabled} className="flex min-h-14 w-full items-center gap-3 px-4 text-left font-body text-[15px] text-calm-sage disabled:text-calm-muted">
