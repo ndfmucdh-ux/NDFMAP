@@ -203,6 +203,13 @@ html.theme-night:has(.calm-home.sanctuary-night) { color-scheme: dark !important
 html.theme-night:has(.global-remodel), html.theme-night:has(.calm-home) { color-scheme: dark !important; }
 html.theme-night .calm-home, html.theme-night .global-remodel, html.theme-night .global-remodel main, html.theme-night .calm-header.sticky { background-color: hsl(var(--calm-bg)) !important; color: hsl(var(--calm-ink)); }
 html.theme-night .calm-dialog { color-scheme: dark; }
+/* Home hero + floating header stay dark in both themes so logos and text read clearly. */
+html .hero-dark, html.theme-day .hero-dark {
+  --calm-bg: 220 23% 12%; --calm-paper: 220 22% 17%; --calm-sand: 220 21% 20%;
+  --calm-ink: 40 38% 94%; --calm-muted: 40 12% 78%; --calm-sage: 110 14% 66%;
+  --calm-accent: 38 50% 62%; --calm-line: 218 17% 32%;
+  color-scheme: dark;
+}
 /* Larger header toggles */
 .header-controls :is(button, a) { min-height: 48px !important; min-width: 48px !important; }
 .header-controls svg { width: 21px; height: 21px; }

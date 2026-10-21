@@ -22,7 +22,7 @@ export default function CalmHomeHeader() {
   const open = link => setGroup({ ...link, items: link.items?.filter(item => !item.leaderOnly || isLeaderRole(user)) });
   const floating = pathname === '/home';
   return (
-    <header className={`calm-header text-calm-ink font-body pt-[env(safe-area-inset-top)] top-0 z-50 ${floating ? 'absolute inset-x-0 bg-transparent' : 'sticky bg-calm-bg'}`}>
+    <header className={`calm-header text-calm-ink font-body pt-[env(safe-area-inset-top)] top-0 z-50 ${floating ? 'hero-dark absolute inset-x-0 bg-transparent' : 'sticky bg-calm-bg'}`}>
       <div className="max-w-6xl mx-auto px-4 lg:px-10 py-2 lg:py-3">
         <div className={`flex items-center justify-between gap-2 pb-2 lg:pb-3 ${floating ? '' : 'border-b border-calm-line'}`}>
           <div className={`flex min-w-0 items-center gap-1 ${floating ? 'rounded-full bg-calm-bg/80 py-1 pl-1 pr-3 shadow-md backdrop-blur-md' : ''}`}>
