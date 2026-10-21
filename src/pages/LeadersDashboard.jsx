@@ -11,6 +11,7 @@ import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, Tool
 import { TrendingUp, Users, Calendar, Heart, DollarSign, BookOpen, Activity, Flame, Target, ChevronRight, Loader2, MapPin, ClipboardList, MessageSquare, Music, Tv, Footprints, Settings, FileText, Shield, Baby, BarChart3 as BarChart3Icon, Share2, Zap } from "lucide-react";
 import { useTenant } from "@/context/TenantContext";
 import MobileHeader from "../components/MobileHeader";
+import SpaceHero from "@/components/remodel/SpaceHero";
 
 const COLORS = ["#53634F", "#788673", "#A6801C", "#9E8052", "#667064", "#B7A889", "#39433A"];
 
@@ -110,24 +111,9 @@ export default function LeadersDashboard() {
       <MobileHeader title="Dashboard Líderes" />
       
       {/* Hero */}
-      <section className="relative py-16 pt-28 lg:pt-36 px-6 bg-gradient-to-b from-ndfm-deeper to-ndfm-dark">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="hidden lg:block mb-4"><BackButton fallback="/home" /></div>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <span className="font-sans text-[9px] font-semibold tracking-[0.2em] text-calm-sage uppercase mb-3 block">ESPACIO DE LIDERAZGO</span>
-            <h1 className="font-serif font-black text-white text-[28px] md:text-[42px] leading-tight mb-2">
-              Panel de <span className="text-ndfm-gold">Líderes</span>
-            </h1>
-            <p className="font-serif text-white/45 text-[14px] max-w-[500px]">Métricas, equipos y herramientas organizadas con claridad en un solo lugar.</p>
-            {currentCampus && (
-              <div className="flex items-center gap-2 mt-3 bg-ndfm-gold/10 border border-ndfm-gold/20 px-4 py-2 rounded-full w-fit">
-                <MapPin size={13} className="text-ndfm-gold" />
-                <span className="font-sans text-[11px] font-bold text-ndfm-gold">{currentCampus.name}</span>
-              </div>
-            )}
-          </motion.div>
-        </div>
-      </section>
+      <div className="mb-8">
+        <SpaceHero image="https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=1600&q=70" eyebrow="Espacio de liderazgo" title="Panel de Líderes" description={`Métricas, equipos y herramientas organizadas con claridad en un solo lugar.${currentCampus ? ` · ${currentCampus.name}` : ''}`} backLabel="Inicio" />
+      </div>
 
       {/* Quick Access Grid — All Leader Tools */}
       <div className="px-6 lg:px-20 mb-8 relative z-20">

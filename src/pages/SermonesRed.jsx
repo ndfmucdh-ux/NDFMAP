@@ -1,4 +1,5 @@
 import Nav from "../components/Nav";
+import SpaceHero from "@/components/remodel/SpaceHero";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect, useRef } from "react";
@@ -61,23 +62,7 @@ export default function SermonesRed({ network, title, subtitle, heroImage, accen
       <Nav />
 
       {/* Hero */}
-      <section className="relative py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img src={heroImage} alt="" className="w-full h-full object-cover opacity-30 mix-blend-luminosity" />
-          <div className="absolute inset-0 bg-gradient-to-b from-ndfm-dark/80 to-ndfm-dark" />
-        </div>
-        <div className="relative z-10 max-w-[680px] mx-auto">
-          <div className="hidden lg:block mb-4"><BackButton /></div>
-          <span className={`inline-block font-sans text-[10px] font-black tracking-[4px] text-${accentColor} uppercase mb-3`}>
-            {network === "fcd" ? "RED APOSTÓLICA FCD" : "AWAKEN APOSTOLIC NETWORK"} · MENSAJES
-          </span>
-          <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(28px, 6vw, 56px)", lineHeight: 1.05 }}>
-            {title}
-          </h1>
-          <div className={`w-10 h-1 bg-${accentColor} mx-auto mb-4 rounded-full`} />
-          <p className="font-serif text-white/60 text-[15px] md:text-[18px] leading-relaxed max-w-[600px] mx-auto">{subtitle}</p>
-        </div>
-      </section>
+      <SpaceHero image={heroImage} eyebrow={network === "fcd" ? "Red Apostólica FCD · Mensajes" : "Awaken Apostolic Network · Mensajes"} title={title} description={subtitle} backLabel="Inicio" />
 
       {/* Daily Quest */}
       <div className="px-6 lg:px-20 max-w-[1200px] mx-auto pt-6">
@@ -132,12 +117,13 @@ export default function SermonesRed({ network, title, subtitle, heroImage, accen
               <button onClick={() => setSearchQuery("")} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60"><X size={14} /></button>
             )}
           </div>
-          <div className="flex gap-2 flex-wrap">
+          <div className="calm-chip-strip">
             {categories.map(cat => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`font-sans text-[11px] font-semibold px-4 py-2 rounded-full border transition-all ${
+                aria-pressed={cat === activeCategory}
+                className={`min-h-11 font-sans text-[12px] font-semibold px-4 py-2 rounded-full border transition-all ${
                   cat === activeCategory ? `bg-${accentColor} text-ndfm-dark border-${accentColor}` : "text-white/55 border-white/20 hover:border-white/40"
                 }`}
               >

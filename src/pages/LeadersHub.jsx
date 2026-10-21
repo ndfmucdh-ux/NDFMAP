@@ -20,7 +20,7 @@ export default function LeadersHub() {
   const en = lang === 'en';
 
   return (
-    <SpaceFrame eyebrow="Hub de líderes" eyebrowEn="Leaders hub" title="Centro de Liderazgo" titleEn="Leadership Center"
+    <SpaceFrame image="https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=1600&q=70" eyebrow="Hub de líderes" eyebrowEn="Leaders hub" title="Centro de Liderazgo" titleEn="Leadership Center"
       description="Un espacio sereno para ministerios, cuidado pastoral y equipos." descriptionEn="A calm space for ministries, pastoral care, and teams.">
       <div className="max-w-6xl mx-auto px-5 lg:px-10 pb-12">
         <div role="tablist" aria-label={en ? 'Leaders sections' : 'Secciones de líderes'} className="space-tabs flex gap-1 p-1 mb-8 rounded-2xl bg-calm-sand overflow-x-auto">

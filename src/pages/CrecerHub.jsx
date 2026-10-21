@@ -1,3 +1,3 @@
 import WorkspacePage from '@/components/remodel/WorkspacePage';
 import { growthTabs } from '@/components/remodel/spaceTabs';
-export default function CrecerHub() { return <WorkspacePage title="Crecer, un día a la vez." titleEn="Grow, one day at a time." description="La Biblia, tus lecturas y tu aprendizaje, reunidos en un espacio para cultivar tu fe." descriptionEn="Your Bible, reading plans, and learning gathered in one place to nurture your faith." tabs={growthTabs} />; }
+export default function CrecerHub() { return <WorkspacePage title="Crecer, un día a la vez." titleEn="Grow, one day at a time." description="La Biblia, tus lecturas y tu aprendizaje, reunidos en un espacio para cultivar tu fe." descriptionEn="Your Bible, reading plans, and learning gathered in one place to nurture your faith." tabs={growthTabs} eyebrow="Crecer" eyebrowEn="Grow" image="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=70" />; }

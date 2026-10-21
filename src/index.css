@@ -181,7 +181,22 @@ body:has(.calm-dialog) .calm-mobile-nav { z-index: 40 !important; }
   --calm-slate: 220 23% 15%;
   color-scheme: dark;
 }
-html:has(.calm-home.sanctuary-night), body:has(.calm-home.sanctuary-night), #root:has(.calm-home.sanctuary-night), #main-content:has(.calm-home.sanctuary-night),
+/* User theme switch: night applies the slate tokens app-wide; day restores cream everywhere. */
+html.theme-night {
+  --calm-bg: 220 23% 15%; --calm-paper: 220 22% 19%; --calm-sand: 220 21% 22%;
+  --calm-ink: 40 38% 92%; --calm-muted: 40 9% 69%; --calm-sage: 110 10% 60%;
+  --calm-accent: 110 10% 60%; --calm-line: 218 17% 28%; --calm-slate: 220 23% 11%;
+  color-scheme: dark !important;
+}
+html.theme-night body, html.theme-night #root, html.theme-night main, html.theme-night::before, html.theme-night body::before { background-color: hsl(var(--calm-bg)) !important; }
+html.theme-day .sanctuary-night {
+  --calm-bg: 40 23% 95%; --calm-paper: 40 27% 97%; --calm-sand: 38 25% 89%;
+  --calm-ink: 225 10% 10%; --calm-muted: 220 10% 35%; --calm-sage: 113 10% 31%;
+  --calm-accent: 31 61% 35%; --calm-line: 37 15% 81%; --calm-slate: 217 20% 22%;
+  color-scheme: light;
+}
+html.theme-day:has(.calm-home.sanctuary-night), html.theme-day body:has(.calm-home.sanctuary-night), html.theme-day #root:has(.calm-home.sanctuary-night), html.theme-day #main-content:has(.calm-home.sanctuary-night) { background-color: hsl(40 23% 95%) !important; color-scheme: light !important; }
+html.theme-night:has(.calm-home.sanctuary-night), html.theme-night body:has(.calm-home.sanctuary-night), html.theme-night #root:has(.calm-home.sanctuary-night), html.theme-night #main-content:has(.calm-home.sanctuary-night),
 html:has(.calm-home.sanctuary-night)::before, body:has(.calm-home.sanctuary-night)::before { background-color: #1E2430 !important; }
 html:has(.calm-home.sanctuary-night) { color-scheme: dark !important; }
 /* Night reading surfaces (devotional / class modals) inherit the same tokens. */

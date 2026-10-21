@@ -8,6 +8,7 @@ import LanguageMenu from '@/components/i18n/LanguageMenu';
 import BrandLockup from '@/components/brand/BrandLockup';
 import HeaderBackButton from '@/components/home/HeaderBackButton';
 import HeaderAvatar from '@/components/home/HeaderAvatar';
+import ThemeToggle from '@/components/home/ThemeToggle';
 import { useLanguage } from '@/context/LanguageContext';
 import { localizeNavigation } from '@/i18n/translations';
 
@@ -30,6 +31,7 @@ export default function CalmHomeHeader() {
             {links.map(link => link.items ? <button key={link.href} onClick={() => open(link)} className="min-h-11 px-3 text-xs font-semibold capitalize text-calm-ink hover:text-calm-sage">{link.label.toLocaleLowerCase(lang)}</button> : <Link key={link.href} to={link.href} className="min-h-11 px-3 inline-flex items-center text-xs font-semibold capitalize text-calm-sage">{link.label.toLocaleLowerCase(lang)}</Link>)}
           </nav>
           <div className="flex shrink-0 items-center gap-1.5">
+            <ThemeToggle />
             <LanguageMenu />
             <HeaderAvatar />
           </div>

@@ -1,3 +1,3 @@
 import WorkspacePage from '@/components/remodel/WorkspacePage';
 import { eventTabs } from '@/components/remodel/spaceTabs';
-export default function EventosHub() { return <WorkspacePage title="La fe también se encuentra." titleEn="Faith also gathers us." description="Todos nuestros eventos, categorías e inscripciones en un solo lugar." descriptionEn="Our events, categories, and registrations gathered in one place." tabs={eventTabs} />; }
+export default function EventosHub() { return <WorkspacePage title="La fe también se encuentra." titleEn="Faith also gathers us." description="Todos nuestros eventos, categorías e inscripciones en un solo lugar." descriptionEn="Our events, categories, and registrations gathered in one place." tabs={eventTabs} eyebrow="Vivir" eyebrowEn="Live" image="https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=1600&q=70" />; }

@@ -13,9 +13,6 @@ export default function PreacherTile({ name, role, bio, image, badge, messages, 
         ) : (
           <div className="flex h-full w-full items-center justify-center font-display text-[72px] text-calm-sage">{name?.charAt(0) || '?'}</div>
         )}
-        {badge && (
-          <span className="absolute left-4 top-4 rounded-full bg-calm-slate/90 px-3 py-1 font-body text-[10px] font-semibold uppercase tracking-[0.16em] text-calm-paper">{badge}</span>
-        )}
         {onEdit && (
           <button onClick={onEdit} aria-label={`Editar ${name}`} className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-white/80 backdrop-blur">
             <Pencil size={14} />
@@ -23,6 +20,7 @@ export default function PreacherTile({ name, role, bio, image, badge, messages, 
         )}
       </div>
       <div className="p-6">
+        {badge && <p className="mb-2 font-body text-[10px] font-semibold uppercase tracking-[0.16em] text-calm-muted">{badge}</p>}
         <h3 className="font-display text-[30px] leading-tight text-calm-ink">{name}</h3>
         {role && <p className="mt-1 font-body text-xs font-semibold uppercase tracking-[0.12em] text-calm-sage">{role}</p>}
         {bio && <p className="mt-2 line-clamp-3 font-body text-sm leading-relaxed text-calm-muted">{bio}</p>}

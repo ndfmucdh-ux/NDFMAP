@@ -1,6 +1,7 @@
 import Nav from "../components/Nav";
 
 import { useState, useEffect } from "react";
+import DevocionalTopicRows from "@/components/devocionales/DevocionalTopicRows";
 import { base44 } from "@/api/base44Client";
 import { BookOpen, Plus, X, Wand2, Bell, Search, Edit2, Save } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
@@ -385,13 +386,17 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
           };
           const CAT_IMAGES = { ...DEFAULT_CAT_IMAGES, ...catCustomImages };
 
-          // If no category is expanded, show category tiles
+          return (
+            <div>
+              <DevocionalTopicRows groups={groups} catLabel={catLabel} onOpen={setExpandedId} onSeeAll={cat => { setActiveCategory(cat); window.scrollTo({ top: 0 }); }} isAdmin={isAdmin} onEdit={handleEdit} onDelete={handleDelete} lang={lang} />
+              {expandedId && <DevocionalModal d={filteredDevos.find(x => x.id === expandedId)} onClose={() => setExpandedId(null)} setQrData={setQrData} />}
+            </div>
+          );
+
+          // Legacy topic tiles (kept for admins editing category covers)
           if (!expandedId) {
             return (
               <div>
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {filteredDevos.map(d => <DevocionalCard key={d.id} d={d} isOpen={false} onToggle={() => setExpandedId(d.id)} isAdmin={isAdmin} onEdit={handleEdit} onDelete={handleDelete} />)}
-                </div>
                 <h2 className="font-display text-2xl text-calm-ink mt-12 mb-5">{lang === 'en' ? 'Explore by topic' : 'Explorar por tema'}</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
                 {Object.entries(groups).map(([cat, items], i) => (
