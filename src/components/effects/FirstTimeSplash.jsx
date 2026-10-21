@@ -5,7 +5,7 @@ const SHOW_MS = 1800;
 
 export default function FirstTimeSplash() {
   const [phase, setPhase] = useState(() =>
-    window.location.pathname === '/' || sessionStorage.getItem("ndfm_splash_shown") ? "gone" : "enter");
+    sessionStorage.getItem("ndfm_splash_shown") ? "gone" : "enter");
 
   useEffect(() => {
     if (phase !== "enter") return;
