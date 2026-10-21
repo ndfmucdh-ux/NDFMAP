@@ -9,8 +9,8 @@ import { motion } from "framer-motion";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 function LiveVideoPlayer() {
-  const ytChannelUrl = "https://www.youtube.com/@naciondefe/live";
-  const ytChannelVideos = "https://www.youtube.com/@naciondefe";
+  const ytChannelUrl = "https://www.youtube.com/@NaciondeFeMichigan/live";
+  const ytChannelVideos = "https://www.youtube.com/@NaciondeFeMichigan";
 
   return (
     <div className="aspect-video w-full bg-gradient-to-br from-ndfm-deeper to-ndfm-surface rounded-xl overflow-hidden relative border border-white/10">
@@ -132,7 +132,7 @@ export default function SistemaTransmision() {
             <Youtube size={48} className="text-red-400 mx-auto mb-4" />
             <h3 className="font-serif font-black text-white text-[28px] mb-3">¿Te Perdiste un Servicio?</h3>
             <p className="font-sans text-[15px] text-white/60 mb-6 max-w-[500px] mx-auto">Todos nuestros mensajes están disponibles en nuestro canal de YouTube. Suscríbete para no perderte ninguno.</p>
-            <a href="https://www.youtube.com/@naciondefe" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-red-600 hover:bg-red-500 text-white font-sans font-bold text-[14px] px-10 py-4 rounded-full transition-all shadow-lg">
+            <a href="https://www.youtube.com/@NaciondeFeMichigan" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-red-600 hover:bg-red-500 text-white font-sans font-bold text-[14px] px-10 py-4 rounded-full transition-all shadow-lg">
               <Youtube size={20} /> Suscribirse en YouTube
             </a>
           </div>

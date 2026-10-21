@@ -56,7 +56,7 @@ export default function Footer() {
             <p className="font-sans text-[11px] text-white/25">© {new Date().getFullYear()} Awaken Apostolic Network — Nación de Fe {campusName}</p>
             <p className="font-sans text-[9px] text-white/15 mt-1">Todos los derechos reservados.</p>
           </div>
-          <a href="https://www.youtube.com/@naciondefe" target="_blank" rel="noopener noreferrer" className="font-sans text-[11px] text-ndfm-gold/50 hover:text-ndfm-gold transition-colors">
+          <a href="https://www.youtube.com/@NaciondeFeMichigan" target="_blank" rel="noopener noreferrer" className="font-sans text-[11px] text-ndfm-gold/50 hover:text-ndfm-gold transition-colors">
             YouTube →
           </a>
         </div>

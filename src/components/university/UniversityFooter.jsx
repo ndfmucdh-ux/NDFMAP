@@ -15,7 +15,7 @@ export default function UniversityFooter() {
           </p>
           <div className="flex gap-3 mt-4">
             {[
-              { icon: "fa-brands fa-youtube", href: "https://www.youtube.com/@naciondefe" },
+              { icon: "fa-brands fa-youtube", href: "https://www.youtube.com/@NaciondeFeMichigan" },
               { icon: "fa-brands fa-instagram", href: "#" },
               { icon: "fa-brands fa-facebook", href: "#" },
             ].map((s, i) => (

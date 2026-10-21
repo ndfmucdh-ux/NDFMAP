@@ -29,7 +29,7 @@ export default function LivestreamSection() {
                 className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
                 <Radio size={14} /> Ver En Vivo
               </button>
-              <a href="https://www.youtube.com/@naciondefe" target="_blank" rel="noopener noreferrer"
+              <a href="https://www.youtube.com/@NaciondeFeMichigan" target="_blank" rel="noopener noreferrer"
                 className="flex items-center gap-2 border border-white/20 text-white/70 font-sans font-semibold text-[13px] px-6 py-3 rounded-full hover:border-white/40 transition-all">
                 <Play size={14} /> YouTube
               </a>

@@ -161,7 +161,7 @@ const HOME_TILES = [
     imgPos: "center 45%",
     items: [
       { label: "Transmisión En Vivo", href: "/transmision" },
-      { label: "YouTube", href: "https://www.youtube.com/@naciondefe" },
+      { label: "YouTube", href: "https://www.youtube.com/@NaciondeFeMichigan" },
     ],
   },
 

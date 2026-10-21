@@ -209,7 +209,7 @@ export default function GatherInGrace() {
             <Sparkles size={24} className="text-ndfm-gold/40 mx-auto mb-4" />
             <h2 className="font-serif font-black text-white text-[28px] md:text-[36px] mb-4">Cada Reunión es un<br /><span className="text-ndfm-gold">Acto de Adoración</span></h2>
             <p className="font-serif text-white/40 text-[15px] leading-relaxed mb-8">Desde conferencias hasta noches de adoración, cada evento es diseñado para conectar corazones con el Padre.</p>
-            <button onClick={() => window.open("https://www.youtube.com/@naciondefe", "_blank")} className="bg-white/10 hover:bg-white/15 border border-white/15 text-white font-sans font-bold text-[13px] px-8 py-3.5 rounded-full transition-all hover:scale-105">
+            <button onClick={() => window.open("https://www.youtube.com/@NaciondeFeMichigan", "_blank")} className="bg-white/10 hover:bg-white/15 border border-white/15 text-white font-sans font-bold text-[13px] px-8 py-3.5 rounded-full transition-all hover:scale-105">
               Ver en Vivo <ArrowRight size={14} className="inline ml-2" />
             </button>
           </motion.div>

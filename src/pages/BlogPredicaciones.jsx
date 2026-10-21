@@ -201,7 +201,7 @@ export default function BlogPredicaciones() {
                   <span className="flex items-center gap-1"><Clock size={11} />{featured.duration}</span>
                 </div>
                 <div className="flex gap-3 mt-2">
-                  <a href={featured.video_url || "https://www.youtube.com/@naciondefe"} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all w-fit">
+                  <a href={featured.video_url || "https://www.youtube.com/@NaciondeFeMichigan"} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all w-fit">
                     <Play size={14} /> Ver Mensaje
                   </a>
                   <button onClick={() => {
