@@ -28,6 +28,14 @@
       "type": "number",
       "default": 0
     },
+    "liked_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "title": "Likes por"
+    },
     "category": {
       "type": "string",
       "default": "General"
