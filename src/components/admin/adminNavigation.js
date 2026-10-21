@@ -1,5 +1,8 @@
 import { LayoutDashboard, Users, ShieldCheck, Award, Heart, Send, ClipboardList, FileText, BarChart3, Zap, MessageSquare, Calendar, Mic, Sparkles, Flame, Mail, FileSpreadsheet, Wand2, Newspaper } from 'lucide-react';
 
+// Hidden from menus only; their data is preserved.
+const RETIRED_ADMIN_TOOLS = new Set(['badges', 'muro']);
+
 export const ADMIN_NAVIGATION = [
   { key: 'dashboard', label: 'Dashboard', labelEn: 'Dashboard', icon: LayoutDashboard },
   { key: 'usuarios', label: 'Usuarios', labelEn: 'Users', icon: Users },
@@ -24,4 +27,4 @@ export const ADMIN_NAVIGATION = [
   { key: 'bulk_regenerate', label: 'Bulk Regenerar', labelEn: 'Bulk regenerate', icon: Wand2 },
   { key: 'muro', label: 'Muro de Fe', labelEn: 'Faith wall', icon: Flame, href: '/muro-de-fe', sidebarOnly: true },
   { key: 'changelog', label: 'Changelog', labelEn: 'Changelog', icon: Newspaper, href: '/changelog', sidebarOnly: true },
-].map(item => ({ ...item, href: item.href || (item.key === 'dashboard' ? '/admin/centro' : `/admin/centro?tab=${item.key}`) }));
+].filter(item => !RETIRED_ADMIN_TOOLS.has(item.key)).map(item => ({ ...item, href: item.href || (item.key === 'dashboard' ? '/admin/centro' : `/admin/centro?tab=${item.key}`) }));
