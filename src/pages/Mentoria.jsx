@@ -10,9 +10,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
 import { toast } from "sonner";
 import MentorDashboard from "../components/mentoria/MentorDashboard";
-import MentorMatchingPanel from "../components/mentoria/MentorMatchingPanel";
-import BookingPanel from "../components/mentoria/BookingPanel";
-import AiMentorMatcher from "../components/mentoria/AiMentorMatcher";
+import { Link } from "react-router-dom";
 import AiChatAssistant from "../components/mentoria/AiChatAssistant";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import AccountGate from '@/components/shared/AccountGate';
@@ -36,7 +34,6 @@ export default function Mentoria() {
   const [showSessionForm, setShowSessionForm] = useState(false);
   const [sessionData, setSessionData] = useState({ date: "", notes: "" });
   const [activeTab, setActiveTab] = useState("chat");
-  const [selectedCategories, setSelectedCategories] = useState([]);
 
   const areas = ["Crecimiento Espiritual", "Matrimonio", "Finanzas Bíblicas", "Liderazgo", "Jóvenes", "Sanidad y Restauración"];
 
@@ -129,62 +126,6 @@ export default function Mentoria() {
     } catch(e) { toast.error("Error enviando mensaje"); }
   };
 
-  const handleAiMatchAccepted = async (matchData) => {
-    setRequesting(true);
-    try {
-      const milestones = (matchData.roadmap || []).map(step => ({
-        title: step.title,
-        completed: false,
-        completed_date: "",
-      }));
-      await base44.entities.MentoriaSolicitud.create({
-        user_name: user.full_name || user.profile_name || "Usuario",
-        user_email: user.email,
-        area: matchData.suggested_area || form.area,
-        goals: form.goals,
-        status: "activa",
-        mentor_email: matchData.mentor_email,
-        mentor_name: matchData.mentor_name,
-        milestones,
-        progress_percent: 0,
-      });
-      const me = await base44.auth.me();
-      if (me) await base44.auth.updateMe({ points: (me.points || 0) + 50 });
-      toast.success("¡Match creado! Tu proceso de mentoría ha comenzado. +50 Puntos de Fe");
-      setForm({ area: "Crecimiento Espiritual", goals: "", mentor_email: "" });
-      setSelectedCategories([]);
-      loadData();
-    } catch(e) { toast.error("Error al crear el proceso."); }
-    setRequesting(false);
-  };
-
-  const handleRequest = async () => {
-    if (!form.goals.trim()) return;
-    setRequesting(true);
-    try {
-      await base44.entities.MentoriaSolicitud.create({
-        user_name: user.full_name || user.profile_name || "Usuario",
-        user_email: user.email,
-        area: form.area,
-        goals: form.goals,
-        status: form.mentor_email ? "pendiente" : "pendiente",
-        mentor_email: form.mentor_email || undefined,
-        mentor_name: form.mentor_email ? mentors.find(m => m.user_email === form.mentor_email)?.full_name : undefined
-      });
-      
-      // Ganar puntos
-      const me = await base44.auth.me();
-      if (me) {
-        await base44.auth.updateMe({ points: (me.points || 0) + 50 }); // 50 pts por solicitar mentoria
-      }
-
-      toast.success("Solicitud de mentoría enviada. ¡+50 Puntos de Fe!");
-      setForm({ area: "Crecimiento Espiritual", goals: "" });
-      loadData();
-    } catch(e) { toast.error("Error al enviar solicitud."); }
-    setRequesting(false);
-  };
-
   const handleAccept = async (id) => {
     try {
       await base44.entities.MentoriaSolicitud.update(id, {
@@ -244,55 +185,14 @@ export default function Mentoria() {
           </div>
         )}
 
-        {/* Booking Panel — full width above grid */}
-        <div className="mb-10">
-          <BookingPanel user={user} />
-        </div>
-
         <div className="grid lg:grid-cols-2 gap-10" id="mentoria-content">
           
           <div className="space-y-10">
             {!isAdmin && (
-              <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl p-8 shadow-2xl">
-                <h2 className="font-serif font-bold text-white text-[22px] mb-6 flex items-center gap-2"><UserPlus className="text-ndfm-gold"/> Solicitar Mentor</h2>
-                <div className="space-y-4">
-                  <MentorMatchingPanel
-                    mentors={mentors}
-                    selectedCategories={selectedCategories}
-                    onCategoriesChange={setSelectedCategories}
-                    selectedMentor={form.mentor_email}
-                    onMentorChange={(email) => setForm({...form, mentor_email: email})}
-                  />
-                  <div>
-                    <label className="block font-sans text-[11px] text-white/50 uppercase tracking-wider mb-2">Área Principal de Enfoque</label>
-                    <select value={form.area} onChange={e => setForm({...form, area: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold">
-                      {areas.map(a => <option key={a} value={a} className="bg-ndfm-dark">{a}</option>)}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block font-sans text-[11px] text-white/50 uppercase tracking-wider mb-2">Metas o Necesidades</label>
-                    <textarea value={form.goals} onChange={e => setForm({...form, goals: e.target.value})} placeholder="¿Qué esperas lograr con esta mentoría?..." rows={3} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold resize-none" />
-                  </div>
-                  {/* AI Matching */}
-                  <AiMentorMatcher
-                    user={user}
-                    areas={areas}
-                    goals={form.goals}
-                    selectedCategories={selectedCategories}
-                    onMatchAccepted={handleAiMatchAccepted}
-                  />
-                  
-                  <div className="flex items-center gap-3 my-2">
-                    <div className="flex-1 h-px bg-white/8" />
-                    <span className="font-sans text-[10px] text-white/25">o solicitud manual</span>
-                    <div className="flex-1 h-px bg-white/8" />
-                  </div>
-
-                  <button onClick={handleRequest} disabled={requesting || !form.goals} className="w-full py-4 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 transition-all">
-                    Enviar Solicitud Manual
-                  </button>
-                </div>
-              </div>
+              <Link to="/mentoria?area=mentores" className="flex items-center gap-3 bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl p-5">
+                <UserPlus className="text-ndfm-gold shrink-0" size={20} />
+                <span className="font-sans text-[13px] text-white/70">¿Buscas un mentor? Elige uno en <strong className="text-ndfm-gold">Mentores</strong> y propón tu primer encuentro.</span>
+              </Link>
             )}
 
             <div className="space-y-4">
@@ -324,10 +224,10 @@ export default function Mentoria() {
                     <div className="flex items-center justify-between border-t border-white/10 pt-4">
                       {s.status === 'activa' ? (
                         <p className="font-sans text-[11px] text-ndfm-gold font-bold">Mentor: {s.mentor_name}</p>
-                      ) : isAdmin ? (
+                      ) : (isAdmin || s.mentor_email === user.email) ? (
                         <button onClick={() => handleAccept(s.id)} className="font-sans text-[11px] font-bold bg-ndfm-gold text-ndfm-dark px-4 py-2 rounded-full hover:bg-ndfm-gold-light transition-colors">Aceptar como Mentor</button>
                       ) : (
-                        <p className="font-sans text-[11px] text-white/40">Esperando asignación...</p>
+                        <p className="font-sans text-[11px] text-white/40">{s.mentor_name ? `Esperando respuesta de ${s.mentor_name}…` : "Esperando asignación..."}</p>
                       )}
                       
                       {s.status === 'activa' && (

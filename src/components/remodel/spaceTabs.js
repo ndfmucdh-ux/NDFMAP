@@ -29,6 +29,6 @@ export const firstStepTabs = [
   { id: 'fe', label: 'Comenzar en la fe', labelEn: 'Begin in faith', description: 'Lecturas y pasos sencillos para tu nueva vida con el Padre.', descriptionEn: 'Simple readings and steps for your new life with the Father.', component: lazyWithRetry(() => import('@/pages/NuevosCreyentes')) },
 ];
 export const mentorshipTabs = [
-  { id: 'mentores', label: 'Encontrar acompañamiento', labelEn: 'Find support', description: 'Conoce a los mentores y solicita un encuentro.', descriptionEn: 'Meet the mentors and request a conversation.', component: lazyWithRetry(() => import('@/pages/MinisterioMentores')) },
+  { id: 'mentores', label: 'Mentores', labelEn: 'Mentors', description: 'Elige un mentor, propón un encuentro y guárdalo en tu calendario.', descriptionEn: 'Choose a mentor, propose a meeting, and save it to your calendar.', component: lazyWithRetry(() => import('@/pages/MinisterioMentores')) },
   { id: 'proceso', label: 'Mi proceso', labelEn: 'My journey', description: 'Solicitudes, conversaciones, sesiones y metas de tu mentoría.', descriptionEn: 'Requests, conversations, sessions, and goals in your mentorship journey.', component: lazyWithRetry(() => import('@/pages/Mentoria')) },
 ];
