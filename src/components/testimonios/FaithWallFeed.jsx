@@ -2,10 +2,6 @@ import { useState, useEffect } from "react";
 import { Flame, Plus, Heart, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
-import { useAuth } from "@/lib/AuthContext";
-import { isAdminRole } from "@/lib/roles";
-import SpaceFrame from "@/components/remodel/SpaceFrame";
-import ConnectHero from "@/components/conectar/ConnectHero";
 import ConnectChips from "@/components/conectar/ConnectChips";
 import ConnectStats from "@/components/conectar/ConnectStats";
 import ConnectEmpty from "@/components/conectar/ConnectEmpty";
@@ -16,10 +12,9 @@ import useTx from "@/components/conectar/useTx";
 
 const CATS = ["all", "Agradecimiento", "Sanidad", "Provisión", "Familia", "General"];
 
-export default function MuroDeFe() {
-  const { user } = useAuth();
+/** Written testimonies and gratitude posts (Testimonio entity) with Amén and comments. */
+export default function FaithWallFeed({ user, isAdmin }) {
   const tx = useTx();
-  const isAdmin = isAdminRole(user);
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showNew, setShowNew] = useState(false);
@@ -30,7 +25,7 @@ export default function MuroDeFe() {
     setPosts(isAdmin ? all : all.filter(t => t.aprobado));
     setLoading(false);
   };
-  useEffect(() => { loadData(); }, []);
+  useEffect(() => { loadData(); }, [isAdmin]);
 
   const requireUser = () => { if (!user) { base44.auth.redirectToLogin(window.location.href); return false; } return true; };
 
@@ -60,21 +55,16 @@ export default function MuroDeFe() {
   ];
 
   return (
-    <SpaceFrame showHeader={false}>
-      <ConnectHero pageId="muro-fe" tag={tx("Muro de Fe", "Faith Wall")} title={tx("Muro de Fe", "Faith Wall")}
-        subtitle={tx("Comparte tu agradecimiento y celebra lo que el Padre hace en tu vida.", "Share your gratitude and celebrate what the Father is doing in your life.")}
-        image="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1800&q=80" />
-      <main className="mx-auto max-w-3xl space-y-8 px-5 py-12">
-        <ConnectStats items={stats} />
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <ConnectChips label={tx("Categorías", "Categories")} value={filter} onChange={setFilter} options={CATS.map(c => ({ id: c, label: c === "all" ? tx("Todos", "All") : c }))} />
-          <button type="button" onClick={() => requireUser() && setShowNew(true)} className={`${calmPrimary} shrink-0`}><Plus size={15} /> {tx("Publicar", "Post")}</button>
-        </div>
-        {loading || !filtered.length
-          ? <ConnectEmpty loading={loading} icon={Flame} title={tx("Sé el primero en compartir.", "Be the first to share.")} />
-          : <div className="space-y-5">{filtered.map(p => <MuroPostCard key={p.id} post={p} user={user} isAdmin={isAdmin} onLike={() => handleLike(p)} onApprove={() => handleApprove(p.id)} onDelete={() => handleDelete(p.id)} />)}</div>}
-      </main>
+    <div className="mx-auto max-w-3xl space-y-8">
+      <ConnectStats items={stats} />
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <ConnectChips label={tx("Categorías", "Categories")} value={filter} onChange={setFilter} options={CATS.map(c => ({ id: c, label: c === "all" ? tx("Todos", "All") : c }))} />
+        <button type="button" onClick={() => requireUser() && setShowNew(true)} className={`${calmPrimary} shrink-0`}><Plus size={15} /> {tx("Compartir testimonio", "Share testimony")}</button>
+      </div>
+      {loading || !filtered.length
+        ? <ConnectEmpty loading={loading} icon={Flame} title={tx("Sé el primero en compartir.", "Be the first to share.")} />
+        : <div className="space-y-5">{filtered.map(p => <MuroPostCard key={p.id} post={p} user={user} isAdmin={isAdmin} onLike={() => handleLike(p)} onApprove={() => handleApprove(p.id)} onDelete={() => handleDelete(p.id)} />)}</div>}
       {showNew && <MuroNewPostModal onClose={() => setShowNew(false)} onSubmit={handlePost} />}
-    </SpaceFrame>
+    </div>
   );
 }

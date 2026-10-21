@@ -7,9 +7,7 @@ export const CONNECT_GROUPS = [
 
 export const DEFAULT_SECTIONS = [
   { group: 'share', label: 'Chat Comunitario', label_en: 'Community Chat', desc: 'Canales en tiempo real para oración, eventos y discipulado.', desc_en: 'Real-time channels for prayer, events, and discipleship.', href: '/chat', image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=70' },
-  { group: 'share', label: 'Muro de Fe', label_en: 'Faith Wall', desc: 'Agradece y celebra lo que el Padre hace en tu vida.', desc_en: 'Give thanks and celebrate what the Father is doing in your life.', href: '/muro-de-fe', image: 'https://images.unsplash.com/photo-1507692049790-de58290a4334?w=900&q=70' },
-  { group: 'share', label: 'Testimonios Escritos', label_en: 'Written Testimonies', desc: 'Historias reales de lo que el Padre está haciendo en nuestra comunidad.', desc_en: 'Real stories of what the Father is doing in our community.', href: '/testimonios', image: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=900&q=70' },
-  { group: 'share', label: 'Testimonios Multimedia', label_en: 'Video Testimonies', desc: 'Testimonios en video de transformación y milagros.', desc_en: 'Video testimonies of transformation and miracles.', href: '/testimonios-multimedia', image: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=900&q=70' },
+  { group: 'share', label: 'Testimonios y Muro de Fe', label_en: 'Testimonies & Faith Wall', desc: 'Celebra lo que el Padre hace, por escrito o en video.', desc_en: 'Celebrate what the Father is doing, in writing or on video.', href: '/testimonios', image: 'https://images.unsplash.com/photo-1507692049790-de58290a4334?w=900&q=70' },
   { group: 'pray', label: 'Muro de Oración', label_en: 'Prayer Wall', desc: 'Presenta tus peticiones y ora por otros.', desc_en: 'Share your requests and pray for others.', href: '/oracion', image: 'https://images.unsplash.com/photo-1476234251651-f353703a034d?w=900&q=70' },
   { group: 'pray', label: 'Canal de Oración', label_en: 'Prayer Channel', desc: 'Intercesión en vivo con la familia NDFM.', desc_en: 'Live intercession with the NDFM family.', href: '/canal-oracion', image: 'https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=900&q=70' },
   { group: 'pray', label: 'Círculos de Oración', label_en: 'Prayer Circles', desc: 'Pequeños grupos que oran con propósito.', desc_en: 'Small groups praying with purpose.', href: '/circulos-oracion', image: 'https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=900&q=70' },
@@ -25,6 +23,7 @@ export function mergeSections(saved) {
   if (!Array.isArray(saved)) return DEFAULT_SECTIONS;
   const byHref = Object.fromEntries(saved.filter(s => s?.href).map(s => [s.href, s]));
   const merged = DEFAULT_SECTIONS.map(d => ({ ...d, ...(byHref[d.href] || {}), image: byHref[d.href]?.image || d.image, group: byHref[d.href]?.group || d.group }));
-  const custom = saved.filter(s => s?.href && !DEFAULT_SECTIONS.some(d => d.href === s.href)).map(s => ({ group: 'belong', ...s }));
+  const retired = ['/muro-de-fe', '/testimonios-multimedia'];
+  const custom = saved.filter(s => s?.href && !retired.includes(s.href) && !DEFAULT_SECTIONS.some(d => d.href === s.href)).map(s => ({ group: 'belong', ...s }));
   return [...merged, ...custom];
 }

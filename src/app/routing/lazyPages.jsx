@@ -26,7 +26,6 @@ export const RegistroEventos = lazyWithRetry(() => import('@/pages/RegistroEvent
 export const PlanificadorEventos = lazyWithRetry(() => import('@/pages/PlanificadorEventos'));
 export const CheckInScanner = lazyWithRetry(() => import('@/pages/CheckInScanner'));
 export const SistemaTransmision = lazyWithRetry(() => import('@/pages/SistemaTransmision'));
-export const TestimoniosMultimedia = lazyWithRetry(() => import('@/pages/TestimoniosMultimedia'));
 export const DirectorioMiembros = lazyWithRetry(() => import('@/pages/DirectorioMiembros'));
 export const Notificaciones = lazyWithRetry(() => import('@/pages/Notificaciones'));
 export const Asistencia = lazyWithRetry(() => import('@/pages/Asistencia'));
@@ -56,7 +55,6 @@ export const PlanesLectura = lazyWithRetry(() => import('@/pages/PlanesLectura')
 export const MisDescargas = lazyWithRetry(() => import('@/pages/MisDescargas'));
 export const Encuestas = lazyWithRetry(() => import('@/pages/Encuestas'));
 export const Formularios = lazyWithRetry(() => import('@/pages/Formularios'));
-export const MuroDeFe = lazyWithRetry(() => import('@/pages/MuroDeFe'));
 export const VirtualTour = lazyWithRetry(() => import('@/pages/VirtualTour'));
 export const SermonAssistant = lazyWithRetry(() => import('@/pages/SermonAssistant'));
 export const EquipoMinisterial = lazyWithRetry(() => import('@/pages/EquipoMinisterial'));

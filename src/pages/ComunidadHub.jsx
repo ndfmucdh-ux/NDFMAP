@@ -9,6 +9,7 @@ import { visibleNavigation } from '@/components/navigation/navigationVisibility'
 import ConnectHero from '@/components/conectar/ConnectHero';
 import ConnectTileCard from '@/components/conectar/ConnectTileCard';
 import ConnectTileEditor from '@/components/conectar/ConnectTileEditor';
+import ConnectNewsStrip from '@/components/conectar/ConnectNewsStrip';
 import { CONNECT_GROUPS, mergeSections } from '@/components/conectar/connectSections';
 import { calmEyebrow, calmHeroGhost } from '@/components/conectar/connectStyles';
 import useTx from '@/components/conectar/useTx';
@@ -55,6 +56,7 @@ export default function ComunidadHub() {
       </ConnectHero>
 
       <main className="mx-auto max-w-6xl space-y-14 px-5 py-12 lg:px-10 lg:py-16">
+        <ConnectNewsStrip />
         {CONNECT_GROUPS.map(group => {
           const items = visible.filter(s => s.group === group.id);
           if (!items.length) return null;

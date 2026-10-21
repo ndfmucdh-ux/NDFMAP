@@ -4,6 +4,7 @@ export const LEGACY_SPACES = {
   '/rutas': ['/crecer', 'rutas'], '/retos': ['/crecer', 'retos'],
   '/canal-oracion': ['/oracion', 'salas'], '/circulos-oracion': ['/oracion', 'circulos'],
   '/peticiones': ['/oracion', 'peticiones'], '/muro-oracion': ['/oracion', 'peticiones'],
+  '/muro-de-fe': ['/testimonios'], '/testimonios-multimedia': ['/testimonios', 'video'],
   '/categorias-eventos': ['/calendario', 'agenda'], '/registro-eventos': ['/calendario', 'reservar'],
   '/blog-predicaciones': ['/crecer', 'mensajes'], '/series-predicaciones': ['/crecer', 'series'],
   '/mensajes-hub': ['/crecer', 'mensajes'], '/mensajes': ['/crecer', 'mensajes'],

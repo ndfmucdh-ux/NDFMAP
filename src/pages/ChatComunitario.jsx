@@ -1,6 +1,5 @@
-import { useState, useEffect, useRef } from "react";
-import { ArrowLeft, MessageCircle } from "lucide-react";
-import { format } from "date-fns";
+import { useState, useEffect } from "react";
+import { MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import Nav from "@/components/Nav";
 import SpaceFrame from "@/components/remodel/SpaceFrame";
@@ -9,9 +8,8 @@ import { isAdminRole } from "@/lib/roles";
 import { base44 } from "@/api/base44Client";
 import ConnectHero from "@/components/conectar/ConnectHero";
 import ConnectEmpty from "@/components/conectar/ConnectEmpty";
-import ChatLobby from "@/components/conectar/chat/ChatLobby";
-import ChatMessage from "@/components/conectar/chat/ChatMessage";
-import ChatComposer from "@/components/conectar/chat/ChatComposer";
+import ChatChannelList from "@/components/conectar/chat/ChatChannelList";
+import ChatRoom from "@/components/conectar/chat/ChatRoom";
 import { calmPrimary } from "@/components/conectar/connectStyles";
 import useTx from "@/components/conectar/useTx";
 
@@ -21,23 +19,33 @@ export default function ChatComunitario() {
   const isAdmin = isAdminRole(user);
   const [channel, setChannel] = useState(null);
   const [messages, setMessages] = useState([]);
+  const [previews, setPreviews] = useState({});
   const [uploading, setUploading] = useState(false);
-  const endRef = useRef(null);
 
   const loadMessages = async () => { if (channel) setMessages(await base44.entities.MensajeChat.filter({ canal: channel.id }, "created_date", 100)); };
 
+  // Latest message per channel for the list previews.
   useEffect(() => {
-    if (!channel) return undefined;
-    loadMessages();
+    if (!user) return;
+    base44.entities.MensajeChat.list("-created_date", 200).then(list => {
+      const map = {};
+      list.forEach(m => { if (!map[m.canal]) map[m.canal] = m; });
+      setPreviews(map);
+    }).catch(() => {});
+  }, [user?.email]);
+
+  useEffect(() => {
+    if (!user) return undefined;
+    if (channel) loadMessages(); else setMessages([]);
     const unsub = base44.entities.MensajeChat.subscribe((event) => {
-      if (event.type === "create" && event.data?.canal === channel.id) setMessages(prev => [...prev, event.data]);
+      if (event.type === "create" && event.data) setPreviews(p => ({ ...p, [event.data.canal]: event.data }));
+      if (!channel) return;
+      if (event.type === "create" && event.data?.canal === channel.id) setMessages(prev => prev.some(m => m.id === event.data.id) ? prev : [...prev, event.data]);
       else if (event.type === "delete") setMessages(prev => prev.filter(m => m.id !== event.id));
       else if (event.type === "update") setMessages(prev => prev.map(m => (m.id === event.id ? event.data : m)));
     });
     return unsub;
-  }, [channel?.id]);
-
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages.length]);
+  }, [channel?.id, user?.email]);
 
   const author = () => ({ canal: channel.id, user_email: user.email, user_name: user.profile_name || user.full_name, user_avatar: user.avatar_url || "", reactions: [] });
   const send = async (text, restore) => {
@@ -66,55 +74,43 @@ export default function ChatComunitario() {
     setMessages(prev => prev.filter(m => m.id !== id));
   };
 
-  if (!user || !channel) {
+  if (!user) {
     return (
       <SpaceFrame showHeader={false}>
         <ConnectHero pageId="chat-comunitario" tag={tx("Comunidad", "Community")} title={tx("Chat Comunitario", "Community Chat")}
           subtitle={tx("Conversaciones en tiempo real con la familia NDFM.", "Real-time conversations with the NDFM family.")}
           image="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1800&q=80" />
-        {user ? <ChatLobby onSelect={setChannel} /> : (
-          <main className="mx-auto max-w-3xl px-5 py-12">
-            <ConnectEmpty icon={MessageCircle} title={tx("Inicia sesión para conversar", "Sign in to chat")} text={tx("Únete a los grupos de la comunidad.", "Join the community groups.")}>
-              <button type="button" onClick={() => base44.auth.redirectToLogin(window.location.href)} className={calmPrimary}>{tx("Iniciar sesión", "Sign in")}</button>
-            </ConnectEmpty>
-          </main>
-        )}
+        <main className="mx-auto max-w-3xl px-5 py-12">
+          <ConnectEmpty icon={MessageCircle} title={tx("Inicia sesión para conversar", "Sign in to chat")} text={tx("Únete a los grupos de la comunidad.", "Join the community groups.")}>
+            <button type="button" onClick={() => base44.auth.redirectToLogin(window.location.href)} className={calmPrimary}>{tx("Iniciar sesión", "Sign in")}</button>
+          </ConnectEmpty>
+        </main>
       </SpaceFrame>
     );
   }
 
-  let lastDate = "";
-  const today = format(new Date(), "yyyy-MM-dd");
-  const yesterday = format(new Date(Date.now() - 86400000), "yyyy-MM-dd");
-
   return (
-    <div className="calm-space no-global-pad flex flex-col" style={{ height: "100dvh" }}>
+    <div className="calm-space no-global-pad flex flex-col bg-calm-bg" style={{ height: "100dvh" }}>
       <Nav />
-      <div className="flex shrink-0 items-center gap-3 border-b border-calm-line bg-calm-paper px-4 py-3">
-        <button type="button" onClick={() => setChannel(null)} aria-label={tx("Volver a grupos", "Back to groups")} className="flex h-10 w-10 items-center justify-center rounded-full text-calm-muted hover:bg-calm-sand"><ArrowLeft size={18} /></button>
-        <img src={channel.image} alt="" className="h-10 w-10 rounded-full object-cover" />
-        <div className="min-w-0"><h1 className="truncate font-heading text-base font-semibold text-calm-ink">{tx(channel.name, channel.name_en)}</h1><p className="truncate font-body text-xs text-calm-muted">{tx(channel.desc, channel.desc_en)}</p></div>
-      </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4 lg:px-6">
-        <div className="mx-auto max-w-4xl">
-          {messages.length === 0 ? (
-            <div className="py-16 text-center"><img src={channel.image} alt="" className="mx-auto mb-4 h-16 w-16 rounded-2xl object-cover" /><p className="font-display text-2xl text-calm-ink">{tx("Bienvenido a", "Welcome to")} {tx(channel.name, channel.name_en)}</p><p className="mt-1 font-body text-sm text-calm-muted">{tx("Sé el primero en enviar un mensaje.", "Be the first to send a message.")}</p></div>
-          ) : messages.map((msg, i) => {
-            const date = msg.created_date ? format(new Date(msg.created_date), "yyyy-MM-dd") : "";
-            const showDate = date !== lastDate;
-            lastDate = date;
-            const prev = messages[i - 1];
-            return (
-              <div key={msg.id || i}>
-                {showDate && date && <p className="my-4 text-center font-body text-xs uppercase tracking-widest text-calm-muted">{date === today ? tx("Hoy", "Today") : date === yesterday ? tx("Ayer", "Yesterday") : format(new Date(date), "dd MMM yyyy")}</p>}
-                <ChatMessage msg={msg} isMine={msg.user_email === user.email} sameUser={!showDate && prev?.user_email === msg.user_email} canDelete={isAdmin || msg.user_email === user.email} userEmail={user.email} onReact={react} onDelete={remove} />
+      <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 lg:px-6 lg:py-6">
+        <div className="flex min-h-0 w-full flex-1 overflow-hidden lg:rounded-3xl lg:border lg:border-calm-line lg:bg-calm-paper">
+          <aside className={`${channel ? "hidden lg:block" : "block"} w-full shrink-0 bg-calm-bg lg:w-[340px] lg:border-r lg:border-calm-line`}>
+            <ChatChannelList activeId={channel?.id} previews={previews} onSelect={setChannel} />
+          </aside>
+          <section className={`${channel ? "flex" : "hidden lg:flex"} min-w-0 flex-1`}>
+            {channel ? (
+              <ChatRoom channel={channel} messages={messages} user={user} isAdmin={isAdmin} uploading={uploading}
+                onBack={() => setChannel(null)} onSend={send} onImage={sendImage} onReact={react} onDelete={remove} />
+            ) : (
+              <div className="m-auto max-w-sm px-6 text-center">
+                <span className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-calm-sand text-calm-sage"><MessageCircle size={26} /></span>
+                <p className="font-display text-2xl text-calm-ink">{tx("Elige un grupo", "Choose a group")}</p>
+                <p className="mt-1 font-body text-sm text-calm-muted">{tx("Conversa en tiempo real con la familia NDFM.", "Talk in real time with the NDFM family.")}</p>
               </div>
-            );
-          })}
-          <div ref={endRef} />
+            )}
+          </section>
         </div>
       </div>
-      <ChatComposer channelName={tx(channel.name, channel.name_en)} uploading={uploading} onSend={send} onImage={sendImage} />
     </div>
   );
 }

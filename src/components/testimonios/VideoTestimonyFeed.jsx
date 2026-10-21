@@ -2,22 +2,17 @@ import { useState, useEffect } from "react";
 import { Video, Heart, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
-import { useAuth } from "@/lib/AuthContext";
-import { isAdminRole } from "@/lib/roles";
-import SpaceFrame from "@/components/remodel/SpaceFrame";
-import ConnectHero from "@/components/conectar/ConnectHero";
 import ConnectStats from "@/components/conectar/ConnectStats";
 import ConnectEmpty from "@/components/conectar/ConnectEmpty";
 import VideoTestimonyCard from "@/components/conectar/VideoTestimonyCard";
 import VideoTestimonyForm from "@/components/conectar/VideoTestimonyForm";
 import VideoTestimonyViewer from "@/components/conectar/VideoTestimonyViewer";
-import { calmHeroGhost } from "@/components/conectar/connectStyles";
+import { calmPrimary } from "@/components/conectar/connectStyles";
 import useTx from "@/components/conectar/useTx";
 
-export default function TestimoniosMultimedia() {
-  const { user } = useAuth();
+/** Video testimonies (TestimonioVideo entity) with likes and comments. */
+export default function VideoTestimonyFeed({ user, isAdmin }) {
   const tx = useTx();
-  const isAdmin = isAdminRole(user);
   const [videos, setVideos] = useState([]);
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -61,22 +56,18 @@ export default function TestimoniosMultimedia() {
   ];
 
   return (
-    <SpaceFrame showHeader={false}>
-      <ConnectHero pageId="testimonios-multimedia" tag={tx("Testimonios", "Testimonies")} title={tx("Testimonios Multimedia", "Video Testimonies")}
-        subtitle={tx("Historias de impacto, milagros y transformación.", "Stories of impact, miracles, and transformation.")}
-        image="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1800&q=80">
-        <button type="button" onClick={openForm} className={calmHeroGhost}><Video size={15} /> {tx("Compartir mi testimonio", "Share my testimony")}</button>
-      </ConnectHero>
-      <main className="mx-auto max-w-6xl space-y-8 px-5 py-12 lg:px-10">
-        <ConnectStats items={stats} />
-        {loading || !visible.length
-          ? <ConnectEmpty loading={loading} icon={Video} title={tx("Aún no hay testimonios multimedia.", "No video testimonies yet.")} />
-          : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{visible.map(v => (
-              <VideoTestimonyCard key={v.id} video={v} commentCount={countFor(v.id)} isAdmin={isAdmin} onOpen={() => setActive(v)} onLike={() => handleLike(v)} onApprove={() => handleApprove(v.id)} onDelete={() => handleDelete(v.id)} />
-            ))}</div>}
-      </main>
+    <div className="mx-auto max-w-6xl space-y-8">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex-1"><ConnectStats items={stats} /></div>
+        <button type="button" onClick={openForm} className={`${calmPrimary} shrink-0`}><Video size={15} /> {tx("Compartir video", "Share video")}</button>
+      </div>
+      {loading || !visible.length
+        ? <ConnectEmpty loading={loading} icon={Video} title={tx("Aún no hay testimonios en video.", "No video testimonies yet.")} />
+        : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{visible.map(v => (
+            <VideoTestimonyCard key={v.id} video={v} commentCount={countFor(v.id)} isAdmin={isAdmin} onOpen={() => setActive(v)} onLike={() => handleLike(v)} onApprove={() => handleApprove(v.id)} onDelete={() => handleDelete(v.id)} />
+          ))}</div>}
       {showForm && <VideoTestimonyForm onSave={handleSave} onClose={() => setShowForm(false)} />}
       {active && <VideoTestimonyViewer media={active} comments={comments.filter(c => c.testimonio_id === active.id)} user={user} onComment={handleComment} onClose={() => setActive(null)} />}
-    </SpaceFrame>
+    </div>
   );
 }
