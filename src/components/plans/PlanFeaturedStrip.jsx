@@ -13,7 +13,7 @@ export default function PlanFeaturedStrip({ plans, progressFor, onOpen, title, d
           return (
             <button key={plan.id} type="button" onClick={() => onOpen(plan.id)}
               className="reading-photo-header relative h-[200px] w-[260px] overflow-hidden rounded-3xl border border-calm-line text-left !whitespace-normal">
-              <img src={plan.image_url} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              <img src={plan.image_url} alt="" onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=700&q=80"; }} className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4">
                 <h3 className="font-heading text-lg font-bold leading-tight text-white line-clamp-2">{plan.title}</h3>

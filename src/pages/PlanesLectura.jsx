@@ -235,10 +235,10 @@ export default function PlanesLectura() {
                 setExpandedId(newId);
                 if (newId) setTimeout(() => document.getElementById(`plan-${plan.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
               }}>
-                  <img src={plan.image_url} alt="" className={`w-full h-full object-cover transition-transform duration-700 ${isOpen ? "scale-105" : "group-hover:scale-105"}`} />
+                  <img src={plan.image_url} alt="" onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=700&q=80"; }} className={`w-full h-full object-cover transition-transform duration-700 ${isOpen ? "scale-105" : "group-hover:scale-105"}`} />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/60 to-transparent" />
                   <div className="absolute top-4 left-4 z-10">
-                    <span className={`${style.bg} ${style.text} border ${style.border} font-sans text-[10px] font-bold uppercase tracking-[2px] px-4 py-1.5 rounded-full backdrop-blur-md`}>
+                    <span className={`bg-black/65 text-ndfm-cream border border-white/25 font-sans text-[10px] font-bold uppercase tracking-[2px] px-4 py-1.5 rounded-full backdrop-blur-md`}>
                       {catLabel(plan.category)}
                     </span>
                   </div>

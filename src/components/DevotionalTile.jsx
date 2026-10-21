@@ -56,25 +56,11 @@ export default function DevotionalTile() {
   const bgImage = devocional.image_url || "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1200&q=80";
 
   return (
-    <article className="relative flex h-full min-h-[14rem] sm:min-h-[16rem] flex-col justify-end overflow-hidden rounded-2xl border border-calm-line bg-calm-paper text-calm-ink">
-      <img src={bgImage} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-t from-calm-bg via-calm-bg/70 to-calm-bg/10" aria-hidden="true" />
-      <div className="relative z-10 p-5 font-body">
-        <div className="mb-3 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-widest text-calm-sage">
-          <span>Devocional de hoy</span>
-          {streak > 0 && <span className="inline-flex items-center gap-1 text-calm-muted normal-case tracking-normal"><Flame size={12} /> {streak} días</span>}
-        </div>
-        <h3 className="font-heading text-xl font-bold leading-tight sm:text-2xl line-clamp-2">{devocional.title}</h3>
-        {devocional.versiculo && <p className="mt-2 text-sm leading-relaxed text-calm-muted line-clamp-2">“{devocional.versiculo}”</p>}
-        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-          <button onClick={() => navigate(`/devocionales?id=${devocional.id}`)} className="inline-flex min-h-11 items-center gap-1.5 underline decoration-calm-line underline-offset-4 hover:text-calm-sage">Leer devocional <ArrowUpRight size={15} /></button>
-          {completed ? (
-            <span className="inline-flex min-h-11 items-center gap-1.5 text-calm-sage"><CheckCircle2 size={15} /> Completado</span>
-          ) : (
-            <button onClick={handleComplete} disabled={isCompleting} className="inline-flex min-h-11 items-center gap-1.5 text-calm-muted hover:text-calm-ink disabled:opacity-60">{isCompleting ? "Guardando…" : "Marcar completado"}</button>
-          )}
-        </div>
-      </div>
-    </article>
+    <button type="button" onClick={() => navigate(`/devocionales?id=${devocional.id}`)} className="relative flex aspect-[16/7] w-full flex-col justify-end overflow-hidden rounded-2xl bg-black p-5 text-left lg:aspect-auto lg:h-full">
+      <img src={bgImage} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover grayscale" style={{ objectPosition: 'center 25%' }} />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10" aria-hidden="true" />
+      <span className="relative z-10 font-body text-[11px] uppercase tracking-widest text-ndfm-gold">Devocional del día</span>
+      <h3 className="relative z-10 mt-1 font-heading text-xl font-bold leading-tight text-ndfm-cream line-clamp-2">{devocional.title}</h3>
+    </button>
   );
 }

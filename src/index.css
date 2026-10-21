@@ -165,7 +165,8 @@ html:has(.calm-home) { color-scheme: light !important; }
 /* Tab colors are self-contained and never change with the current page. */
 body:has(.calm-dialog) .calm-mobile-nav { z-index: 40 !important; }
 @media (max-width: 1023px) {
-  .calm-home { padding-bottom: calc(54px + env(safe-area-inset-bottom)); }
+  .calm-home { padding-bottom: calc(70px + env(safe-area-inset-bottom)); min-height: 0 !important; }
+  .calm-home > :last-child, .calm-home-sections > :last-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
 }
 
 /* Sanctuary Night — the home hub reuses the calm token names on a deep slate base. */
