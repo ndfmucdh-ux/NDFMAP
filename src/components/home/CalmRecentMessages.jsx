@@ -14,7 +14,7 @@ export default function CalmRecentMessages() {
   });
   return (
     <section aria-labelledby="recent-messages-heading" className="bg-calm-slate text-calm-ink font-body">
-      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 lg:px-10 lg:py-14">
+      <div className="mx-auto max-w-6xl px-5 py-6 sm:px-8 lg:px-10 lg:py-12">
         <div className="mb-4 flex items-end justify-between gap-4">
           <div>
             <p className="font-body text-[10px] font-semibold uppercase tracking-[0.22em] text-calm-sage">Una palabra para tu camino</p>

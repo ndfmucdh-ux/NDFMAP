@@ -20,18 +20,19 @@ export default function HomeNavigationTiles() {
   const primary = PRIMARY.map(label => tiles.find(tile => tile.label === label)).filter(Boolean);
   const secondary = tiles.filter(tile => !PRIMARY.includes(tile.label) && !tile.isScripture);
   return (
-    <section aria-labelledby="home-spaces-heading" className="relative mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:px-10 lg:py-16 text-calm-ink">
+    <section aria-labelledby="home-spaces-heading" className="relative mx-auto max-w-6xl px-5 py-6 sm:px-8 lg:px-10 lg:py-12 text-calm-ink">
       <MetalGoldDefs />
-      <div className="mb-6">
+      <div className="mb-4">
         <h2 id="home-spaces-heading" className="metal-title font-heading text-3xl font-bold sm:text-4xl">{t('home.spaces.title')}</h2>
         <p className="mt-1 font-body text-base text-calm-muted sm:text-lg">{t('home.spaces.subtitle')}</p>
       </div>
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <DevotionalTile />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-          <HomeNextEventCard />
           <HomePlanProgressCard />
-          {primary.map(tile => <CalmSpaceCard key={tile.label} tile={tile} onOpen={setGroup} />)}
+          {primary.map(tile => tile.label === 'Vivir'
+            ? <HomeNextEventCard key={tile.label} tile={tile} onOpen={setGroup} />
+            : <CalmSpaceCard key={tile.label} tile={tile} onOpen={setGroup} />)}
           {secondary.map(tile => <CalmSpaceCard key={tile.label} tile={tile} onOpen={setGroup} />)}
           <CalmSpaceCard to="/casas-de-vida" tile={{ label: 'Casas de Vida' }} />
         </div>
