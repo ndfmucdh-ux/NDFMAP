@@ -1,0 +1,51 @@
+{
+  "name": "NotaEspiritual",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "content": {
+      "type": "string",
+      "title": "Contenido (HTML)"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Serm\u00f3n",
+        "Devocional",
+        "Estudio B\u00edblico",
+        "Reflexi\u00f3n Personal",
+        "Profec\u00eda",
+        "Oraci\u00f3n"
+      ],
+      "default": "Reflexi\u00f3n Personal",
+      "title": "Categor\u00eda"
+    },
+    "verse": {
+      "type": "string",
+      "title": "Vers\u00edculo"
+    },
+    "pinned": {
+      "type": "boolean",
+      "default": false,
+      "title": "Fijada"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

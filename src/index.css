@@ -196,6 +196,12 @@ html:has(.calm-home.sanctuary-night) { color-scheme: dark !important; }
   mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1.5rem), transparent);
 }
 .calm-chip-strip::-webkit-scrollbar { display: none; }
+
+/* Notes editor: Quill on the calm surface */
+.calm-quill .ql-toolbar.ql-snow, .calm-quill .ql-container.ql-snow { border: 0; }
+.calm-quill .ql-toolbar.ql-snow { border-bottom: 1px solid hsl(var(--calm-line)); }
+.calm-quill .ql-editor { min-height: 40dvh; font-family: var(--font-body); font-size: 15px; line-height: 1.7; color: hsl(var(--calm-ink)); }
+.calm-quill .ql-editor.ql-blank::before { color: hsl(var(--calm-muted)); font-style: normal; }
 .calm-chip-strip > * { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; }
 
 /* Disable tap highlight globally for native feel */
