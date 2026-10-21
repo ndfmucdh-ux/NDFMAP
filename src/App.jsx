@@ -1,4 +1,5 @@
 import { Toaster } from "@/components/ui/toaster";
+import { Toaster as SonnerToaster } from "sonner";
 import { QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { AuthProvider } from '@/lib/AuthContext';
@@ -19,6 +20,7 @@ function App() {
             <DeferredChatWidget />
           </Router>
           <Toaster />
+          <SonnerToaster position="top-center" richColors visibleToasts={3} />
         </LanguageProvider>
       </QueryClientProvider>
     </AuthProvider>

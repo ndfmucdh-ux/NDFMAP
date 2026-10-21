@@ -45,9 +45,8 @@ function LiveVideoPlayer() {
 }
 
 const SCHEDULE = [
-  { day: "Domingos", time: "11:00 AM", label: "Servicio Principal", icon: Radio, color: "from-ndfm-gold to-amber-600" },
-  { day: "Miércoles", time: "7:00 PM", label: "Estudio Bíblico", icon: Play, color: "from-purple-500 to-indigo-600" },
-  { day: "Viernes", time: "8:00 PM", label: "Noche de Oración", icon: Bell, color: "from-cyan-500 to-blue-600" },
+  { day: "Domingos", time: "10:00 AM", label: "Power Sundays", icon: Radio, color: "from-ndfm-gold to-amber-600" },
+  { day: "Miércoles", time: "7:00 PM", label: "Dimensions", icon: Play, color: "from-purple-500 to-indigo-600" },
 ];
 
 export default function SistemaTransmision() {

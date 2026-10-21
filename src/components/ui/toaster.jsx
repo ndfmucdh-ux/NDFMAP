@@ -4,7 +4,8 @@ import {
   ToastClose,
   ToastDescription,
   ToastProvider,
-  ToastTitle } from
+  ToastTitle,
+  ToastViewport } from
 "@/components/ui/toast";
 
 export function Toaster() {
@@ -26,7 +27,7 @@ export function Toaster() {
           </Toast>);
 
       })}
-      
+      <ToastViewport />
     </ToastProvider>);
 
 }
