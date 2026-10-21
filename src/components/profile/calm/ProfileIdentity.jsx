@@ -1,0 +1,80 @@
+import { useState } from 'react';
+import { User, Camera, Pencil, Check, Mail, Share2 } from 'lucide-react';
+import { toast } from 'sonner';
+import { base44 } from '@/api/base44Client';
+import { useAuth } from '@/lib/AuthContext';
+import useTx from '@/components/conectar/useTx';
+
+const ROLE_LABELS = {
+  master_admin: ['Master Admin', 'Master Admin'], super_admin: ['Super Admin', 'Super Admin'], admin: ['Administrador', 'Administrator'],
+  pastor: ['Pastor', 'Pastor'], group_leader: ['Líder de Grupo', 'Group Leader'], casa_vida_leader: ['Líder Casa de Vida', 'Life House Leader'],
+  mentor: ['Mentor', 'Mentor'], pastoral_care: ['Cuidado Pastoral', 'Pastoral Care'],
+};
+
+export default function ProfileIdentity() {
+  const { user, checkAppState } = useAuth();
+  const tx = useTx();
+  const [uploading, setUploading] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [name, setName] = useState(user.profile_name || user.full_name || '');
+  const role = ROLE_LABELS[user.role] || ['Miembro', 'Member'];
+
+  const uploadAvatar = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      await base44.auth.updateMe({ avatar_url: file_url });
+      await checkAppState();
+    } catch { toast.error(tx('No se pudo subir la foto.', 'Could not upload the photo.')); }
+    setUploading(false);
+  };
+
+  const saveName = async () => {
+    if (!name.trim()) return;
+    try {
+      await base44.auth.updateMe({ profile_name: name.trim() });
+      await checkAppState();
+      setEditing(false);
+      toast.success(tx('Nombre actualizado.', 'Name updated.'));
+    } catch { toast.error(tx('No se pudo actualizar el nombre.', 'Could not update the name.')); }
+  };
+
+  const share = () => {
+    if (navigator.share) navigator.share({ title: user.full_name, url: window.location.href });
+    else { navigator.clipboard.writeText(window.location.href); toast.success(tx('¡Enlace copiado!', 'Link copied!')); }
+  };
+
+  return (
+    <section className="rounded-3xl border border-calm-line bg-calm-paper p-6 text-center">
+      <div className="relative mx-auto h-28 w-28">
+        <div className="h-full w-full overflow-hidden rounded-full border-4 border-calm-bg bg-calm-sand ring-1 ring-calm-line">
+          {user.avatar_url ? <img src={user.avatar_url} alt="" className="h-full w-full object-cover" /> : <User size={44} className="m-auto mt-7 text-calm-sage" />}
+        </div>
+        <label className="absolute -bottom-1 -right-1 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-4 border-calm-paper bg-calm-sage text-calm-paper" aria-label={tx('Cambiar foto', 'Change photo')}>
+          {uploading ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-calm-paper border-t-transparent" /> : <Camera size={16} />}
+          <input type="file" accept="image/*" className="hidden" onChange={uploadAvatar} disabled={uploading} />
+        </label>
+      </div>
+
+      {editing ? (
+        <div className="mt-4 flex items-center justify-center gap-2">
+          <input value={name} onChange={e => setName(e.target.value)} autoFocus className="min-h-11 w-full max-w-[240px] rounded-xl border border-calm-line bg-calm-bg px-4 text-center font-body text-calm-ink focus:border-calm-sage focus:outline-none" />
+          <button onClick={saveName} aria-label={tx('Guardar', 'Save')} className="flex h-11 w-11 items-center justify-center rounded-full bg-calm-sage text-calm-paper"><Check size={18} /></button>
+        </div>
+      ) : (
+        <div className="mt-4 flex items-center justify-center gap-1">
+          <h1 className="font-display text-3xl leading-tight text-calm-ink">{user.profile_name || user.full_name}</h1>
+          <button onClick={() => setEditing(true)} aria-label={tx('Editar nombre', 'Edit name')} className="flex h-10 w-10 items-center justify-center rounded-full text-calm-muted hover:text-calm-sage"><Pencil size={15} /></button>
+        </div>
+      )}
+
+      <p className="mt-1 flex items-center justify-center gap-1.5 font-body text-sm text-calm-muted"><Mail size={13} /><span className="truncate">{user.email}</span></p>
+      <div className="mt-4 flex items-center justify-center gap-2">
+        <span className="rounded-full bg-calm-sand px-4 py-1.5 font-body text-xs font-semibold text-calm-sage">{tx(...role)}</span>
+        <button onClick={share} aria-label={tx('Compartir perfil', 'Share profile')} className="flex h-9 w-9 items-center justify-center rounded-full border border-calm-line text-calm-muted hover:text-calm-sage"><Share2 size={14} /></button>
+      </div>
+    </section>
+  );
+}
