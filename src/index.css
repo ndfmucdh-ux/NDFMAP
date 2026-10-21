@@ -55,6 +55,7 @@
   html {
     scroll-behavior: auto;
     overflow-x: hidden;
+    touch-action: pan-x pan-y;
     background-color: hsl(var(--calm-bg));
     -webkit-overflow-scrolling: touch;
     /* iOS: Disable text size adjustment to prevent layout shifts */

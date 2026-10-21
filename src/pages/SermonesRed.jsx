@@ -32,9 +32,8 @@ export default function SermonesRed({ network, title, subtitle, heroImage, accen
   const ref = useRef(null);
 
   useEffect(() => {
-    base44.entities.Sermon.list("-created_date", 500).then(all => {
-      // Filter by network: only include matching network + explicitly "shared"
-      const filtered = all.filter(s => s.network === network || s.network === "shared");
+    const query = network === "fcd" ? { network: { $in: ["fcd", "shared"] } } : { network: { $ne: "fcd" } };
+    base44.entities.Sermon.filter(query, "-created_date", 500).then(filtered => {
       setSermons(filtered);
 
       const cats = new Set(["Todos"]);

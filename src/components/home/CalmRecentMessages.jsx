@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { ArrowUpRight, Play } from 'lucide-react';
+import sermonCover from '@/lib/sermonCover';
 
 const item = { hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } } };
 
@@ -29,7 +30,7 @@ export default function CalmRecentMessages() {
             {data.map(sermon => (
               <motion.div key={sermon.id} variants={item}>
                 <Link to={`/sermon?id=${encodeURIComponent(sermon.id)}`} className="group relative block aspect-square overflow-hidden rounded-2xl border border-calm-line bg-calm-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
-                  {sermon.thumbnail ? <img src={sermon.thumbnail} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /> : <div className="flex h-full items-center justify-center text-calm-muted"><Play size={28} strokeWidth={1.5} /></div>}
+                  <img src={sermonCover(sermon)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" aria-hidden="true" />
                   <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition-transform duration-300 group-hover:scale-110"><Play size={12} fill="currentColor" /></span>
                   <div className="absolute inset-x-0 bottom-0 p-3">

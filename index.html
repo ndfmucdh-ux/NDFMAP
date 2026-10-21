@@ -15,7 +15,7 @@
     <meta charset="UTF-8" />
     <link rel="preload" as="image" href="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/3ae4a295e_Avivamiento1.jpg" fetchpriority="high" />
     <link rel="icon" type="image/png" href="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/ec9b3963e_LogoNDFMichgantransparent.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#171411" />
     <meta name="color-scheme" content="dark" />
     <meta name="format-detection" content="telephone=no" />
@@ -35,8 +35,12 @@
       }
       document.documentElement.style.setProperty('-webkit-overflow-scrolling', 'touch');
       document.documentElement.style.backgroundColor = '#171411';
-      document.body.style.backgroundColor = '#171411';
+      if (document.body) document.body.style.backgroundColor = '#171411';
       document.documentElement.style.colorScheme = 'dark';
+      ['gesturestart', 'gesturechange'].forEach(function (t) {
+        document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false });
+      });
+      document.addEventListener('touchmove', function (e) { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
 
       const savedTheme = localStorage.getItem('ndfm-theme');
       const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
