@@ -44,7 +44,7 @@ export default function Apostoles() {
 
       {/* ═══════ HERO + INTEGRATED BIO ═══════ */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 lg:relative lg:inset-auto lg:h-[72vh]">
           <img src={heroImage} alt="" className="w-full h-full object-cover"
             style={{ objectPosition: `${heroPosX}% ${heroPosY}%`, transform: heroScale !== 100 ? `scale(${heroScale / 100})` : undefined, transformOrigin: `${heroPosX}% ${heroPosY}%` }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/20 via-transparent to-ndfm-dark" />
@@ -57,7 +57,7 @@ export default function Apostoles() {
           </button>
         )}
 
-        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-0 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: '60dvh' }}>
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-8 pb-0 px-4 sm:px-6 text-center flex flex-col justify-end min-h-[60dvh] lg:min-h-0">
           <div className="max-w-[800px] mx-auto mb-6">
             <BackButton fallback="/predicadores" />
           </div>

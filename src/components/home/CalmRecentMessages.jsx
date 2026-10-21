@@ -23,13 +23,13 @@ export default function CalmRecentMessages() {
           </div>
           <Link to="/blog-predicaciones" className="inline-flex min-h-11 shrink-0 items-center gap-1 text-xs underline decoration-calm-line underline-offset-4 hover:text-calm-sage sm:text-sm">Ver todos <ArrowUpRight size={14} /></Link>
         </div>
-        {isPending ? <div role="status" aria-label="Cargando mensajes" className="grid grid-cols-2 gap-3 lg:grid-cols-4">{[1, 2, 3, 4].map(i => <div key={i} className="aspect-square rounded-2xl bg-calm-paper animate-pulse motion-reduce:animate-none" />)}</div>
+        {isPending ? <div role="status" aria-label="Cargando mensajes" className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">{[1, 2, 3, 4].map(i => <div key={i} className="aspect-[4/3] rounded-xl bg-calm-paper animate-pulse motion-reduce:animate-none" />)}</div>
         : isError ? <div role="alert"><p>No pudimos cargar los mensajes.</p><button onClick={() => refetch()} className="min-h-11 underline">Intentar de nuevo</button></div>
         : !data.length ? <p className="text-calm-muted">Los próximos mensajes aparecerán aquí.</p> : (
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: '-40px' }} transition={{ staggerChildren: 0.1 }} className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: '-40px' }} transition={{ staggerChildren: 0.1 }} className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
             {data.map(sermon => (
               <motion.div key={sermon.id} variants={item}>
-                <Link to={`/sermon?id=${encodeURIComponent(sermon.id)}`} className="group relative block aspect-square overflow-hidden rounded-2xl border border-calm-line bg-calm-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
+                <Link to={`/sermon?id=${encodeURIComponent(sermon.id)}`} className="group relative block aspect-[4/3] overflow-hidden rounded-xl border border-calm-line bg-calm-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
                   <img src={sermonCover(sermon)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" aria-hidden="true" />
                   <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white ring-1 ring-white/50 backdrop-blur transition-transform duration-300 group-hover:scale-110"><Play size={12} fill="currentColor" /></span>
