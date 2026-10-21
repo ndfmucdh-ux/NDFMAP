@@ -9,9 +9,11 @@ import { Compass, Users, Calendar, MapPin, MessageSquare, ArrowRight, CheckCircl
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import { toast } from "sonner";
+import useNextWelcomeClass from "@/hooks/useNextWelcomeClass";
 
 export default function PrimerosPasosHub() {
   const { user } = useAuth();
+  const { data: nextClass } = useNextWelcomeClass();
   const [mentores, setMentores] = useState([]);
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -64,7 +66,7 @@ export default function PrimerosPasosHub() {
             <div className="absolute inset-0 bg-gradient-to-t from-ndfm-dark to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 p-8">
                <span className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[11px] uppercase tracking-wider px-3 py-1 rounded-full mb-3 inline-block">Presencial</span>
-               <h3 className="font-serif font-bold text-white text-[24px]">Próxima Clase: Este Domingo</h3>
+               <h3 className="font-serif font-bold text-white text-[24px]">{nextClass ? `Próxima clase: ${nextClass.date}` : "Próximamente"}</h3>
             </div>
           </div>
           <div className="order-1 lg:order-2 space-y-6">
@@ -76,20 +78,20 @@ export default function PrimerosPasosHub() {
               <div className="flex items-center gap-4 bg-ndfm-surface border border-white/10 p-4 rounded-2xl">
                 <Calendar className="text-ndfm-gold" size={24} />
                 <div>
-                  <p className="font-sans font-bold text-white text-[14px]">Domingos (Segundo del mes)</p>
-                  <p className="font-sans text-white/50 text-[12px]">Al finalizar el servicio de las 11:00 AM</p>
+                  <p className="font-sans font-bold text-white text-[14px]">{nextClass ? [nextClass.date, nextClass.time].filter(Boolean).join(" · ") : "Nueva clase muy pronto"}</p>
+                  <p className="font-sans text-white/50 text-[12px]">{nextClass ? nextClass.title : "Mantente atento: anunciaremos la próxima fecha aquí."}</p>
                 </div>
               </div>
               <div className="flex items-center gap-4 bg-ndfm-surface border border-white/10 p-4 rounded-2xl">
                 <MapPin className="text-ndfm-gold" size={24} />
                 <div>
-                  <p className="font-sans font-bold text-white text-[14px]">Salón de Crecimiento</p>
-                  <p className="font-sans text-white/50 text-[12px]">Campus Principal NDFM</p>
+                  <p className="font-sans font-bold text-white text-[14px]">{nextClass?.location || "Nación de Fe Michigan"}</p>
+                  <p className="font-sans text-white/50 text-[12px]">1601 Arboretum Dr SE, Grand Rapids, Michigan 49546</p>
                 </div>
               </div>
             </div>
             <button onClick={() => setShowClassForm(true)} className="mt-4 bg-ndfm-gold text-ndfm-dark px-8 py-3.5 rounded-full font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light transition-all w-full md:w-auto">
-              Inscribirme en la Clase
+              {nextClass ? "Inscribirme en la Clase" : "Avísame cuando abra"}
             </button>
           </div>
         </div>
@@ -109,11 +111,7 @@ export default function PrimerosPasosHub() {
               <input value={classForm.name} onChange={e => setClassForm({ ...classForm, name: e.target.value })} placeholder="Nombre Completo *" className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white font-sans text-[14px] outline-none focus:border-ndfm-gold" />
               <input value={classForm.email} onChange={e => setClassForm({ ...classForm, email: e.target.value })} type="email" placeholder="Correo Electrónico *" className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white font-sans text-[14px] outline-none focus:border-ndfm-gold" />
               <input value={classForm.phone} onChange={e => setClassForm({ ...classForm, phone: e.target.value })} placeholder="Teléfono" className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white font-sans text-[14px] outline-none focus:border-ndfm-gold" />
-              
-              <div>
-                <label className="block font-sans text-[11px] text-white/50 mb-1">Fecha de la clase a asistir</label>
-                <input type="date" value={classForm.date} onChange={e => setClassForm({ ...classForm, date: e.target.value })} className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white font-sans text-[14px] outline-none focus:border-ndfm-gold" />
-              </div>
+              <p className="font-sans text-[12px] text-white/50">{nextClass ? `Clase del ${nextClass.date}${nextClass.time ? ` · ${nextClass.time}` : ""}` : "Aún no hay fecha. Te avisaremos en cuanto se anuncie la próxima clase."}</p>
 
               <button 
                 onClick={async () => {
@@ -124,9 +122,9 @@ export default function PrimerosPasosHub() {
                       user_name: classForm.name,
                       user_email: classForm.email,
                       phone: classForm.phone,
-                      date: classForm.date
+                      date: nextClass?.date || ""
                     });
-                    toast.success("¡Inscripción confirmada! Te esperamos en la clase.");
+                    toast.success(nextClass ? "¡Inscripción confirmada! Te esperamos en la clase." : "¡Listo! Te avisaremos cuando se anuncie la próxima clase.");
                     setShowClassForm(false);
                     setClassForm({ name: "", email: "", phone: "", date: "" });
                   } catch(e) {

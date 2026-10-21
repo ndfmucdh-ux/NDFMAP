@@ -50,13 +50,9 @@ const HOME_TILES = [
     image: "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800&q=60",
     imgPos: "center 40%",
     items: [
-      { label: "Primeros Pasos Hub", href: "/primeros-pasos-hub" },
-      { label: "Onboarding", href: "/onboarding" },
-      { label: "Nuevos Creyentes", href: "/nuevos-creyentes" },
+      { label: "Primeros Pasos", href: "/primeros-pasos" },
       { label: "Planea Tu Visita", href: "/visita" },
-      { label: "Virtual Tour", href: "/virtual-tour" },
-      { label: "Mentoría", href: "/mentoria" },
-      { label: "Mentoría Personal", href: "/ministerio-mentores" },
+      { label: "Tour Virtual", href: "/virtual-tour" },
     ],
   },
 

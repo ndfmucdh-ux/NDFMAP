@@ -6,7 +6,6 @@ import CalmSpaceCard from '@/components/home/CalmSpaceCard';
 import CalmNavigationDialog from '@/components/home/CalmNavigationDialog';
 import DevotionalTile from '@/components/DevotionalTile';
 import HomeNextEventCard from '@/components/home/HomeNextEventCard';
-import HomePlanProgressCard from '@/components/home/HomePlanProgressCard';
 import { MetalGoldDefs } from '@/components/home/tileIcons.jsx';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -29,7 +28,6 @@ export default function HomeNavigationTiles() {
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <DevotionalTile />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-          <HomePlanProgressCard />
           {primary.map(tile => tile.label === 'Vivir'
             ? <HomeNextEventCard key={tile.label} tile={tile} onOpen={setGroup} />
             : <CalmSpaceCard key={tile.label} tile={tile} onOpen={setGroup} />)}
