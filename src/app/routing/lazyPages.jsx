@@ -81,6 +81,7 @@ export const ApClaribelMojica = lazyWithRetry(() => import('@/pages/ApClaribelMo
 export const AsistenteIA = lazyWithRetry(() => import('@/pages/AsistenteIA'));
 export const NurseryDashboard = lazyWithRetry(() => import('@/pages/NurseryDashboard'));
 export const LeadersHub = lazyWithRetry(() => import('@/pages/LeadersHub'));
+export const EncuentranosMichigan = lazyWithRetry(() => import('@/pages/EncuentranosMichigan'));
 export const MultiCampus = lazyWithRetry(() => import('@/pages/MultiCampus'));
 export const CampusReportes = lazyWithRetry(() => import('@/pages/CampusReportes'));
 export const UCDHUniversity = lazyWithRetry(() => import('@/pages/UCDHUniversity'));

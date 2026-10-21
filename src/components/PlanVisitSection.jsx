@@ -22,7 +22,7 @@ export default function PlanVisitSection() {
             <div className="flex flex-wrap gap-x-5 gap-y-2 mb-5">
               {[
                 { Icon: Calendar, text: "Power Sundays" },
-                { Icon: Clock, text: "11:00 AM" },
+                { Icon: Clock, text: "10:00 AM" },
                 { Icon: MapPin, text: "1601 Arboretum Dr SE 304, Grand Rapids, MI 49546" },
               ].map(({ Icon, text }) => (
                 <span key={text} className="flex items-center gap-1.5 text-white/60 font-sans text-[12px]">

@@ -15,7 +15,7 @@ export default function LivestreamSection() {
             <div className="flex items-center gap-2 mb-3">
               <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
               <span className="inline-flex items-center gap-1.5 bg-red-500/20 text-red-400 font-sans text-[9px] font-bold tracking-[2px] uppercase px-3 py-1.5 rounded-full border border-red-500/30">
-                <Radio size={10} /> DOMINGOS 11:00 AM
+                <Radio size={10} /> DOMINGOS 10:00 AM
               </span>
             </div>
             <h3 className="font-serif font-black text-white text-[22px] md:text-[28px] leading-tight mb-2">

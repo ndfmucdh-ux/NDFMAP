@@ -86,7 +86,7 @@ export const routeDefinitions = [
   { path: '/asistente-ia', page: 'AsistenteIA', title: 'AI Assistant', domain: 'ai' },
   { path: '/guarderia', page: 'NurseryDashboard', title: 'Nursery', domain: 'family' },
   { path: '/leaders-hub', page: 'LeadersHub', title: 'Leaders Hub', domain: 'leadership' },
-  { path: '/campus', page: 'MultiCampus', title: 'Campuses', domain: 'campus' },
+  { path: '/campus', page: 'EncuentranosMichigan', title: 'Encuéntranos en Michigan', domain: 'public' },
   { path: '/admin/campus-reportes', page: 'CampusReportes', title: 'Campus Reports', domain: 'admin' },
   { path: '/universidad', page: 'UCDHUniversity', title: 'Kingdom University', domain: 'education' },
   { path: '/changelog', page: 'Changelog', title: 'What’s New', domain: 'content' },

@@ -28,7 +28,7 @@ function LiveVideoPlayer() {
           <Play size={32} className="text-white ml-1" />
         </motion.div>
         <p className="font-serif text-white text-[20px] font-bold mb-1">Transmisión En Vivo</p>
-        <p className="font-sans text-white/50 text-[13px] mb-6 text-center px-6">Domingos 11:00 AM — Toca para abrir en YouTube</p>
+        <p className="font-sans text-white/50 text-[13px] mb-6 text-center px-6">Domingos 10:00 AM · Miércoles 7:00 PM — Toca para abrir en YouTube</p>
         <div className="flex flex-col sm:flex-row gap-3">
           <a href={ytChannelUrl} target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white font-sans font-bold text-[13px] px-7 py-3.5 rounded-full transition-all shadow-lg">

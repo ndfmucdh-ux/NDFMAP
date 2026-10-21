@@ -17,7 +17,7 @@ const DEFAULT_SLIDES = [
   {
     image_url: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/124c1223d_generated_image.png",
     title: "Ven y experimenta",
-    subtitle: "Adoración, Palabra y comunidad genuina te esperan. Domingos 11 AM.",
+    subtitle: "Adoración, Palabra y comunidad genuina te esperan. Domingos 10 AM.",
     href: "/visita",
     cta: "Planea tu visita",
   },
