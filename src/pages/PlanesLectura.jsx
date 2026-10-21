@@ -242,22 +242,18 @@ export default function PlanesLectura() {
                       {catLabel(plan.category)}
                     </span>
                   </div>
-                  <div className="absolute top-4 right-4 z-10 flex gap-2">
-                    <span className="bg-black/50 backdrop-blur-md text-white/70 font-sans text-[10px] font-bold px-3 py-1.5 rounded-full border border-white/10">
-                      <Clock size={10} className="inline mr-1" aria-hidden="true" /> {t('plans.days', { count: formatNumber(plan.duration_days) })}
-                    </span>
-                    <span className="bg-ndfm-gold/20 backdrop-blur-md text-ndfm-gold font-sans text-[10px] font-bold px-3 py-1.5 rounded-full border border-ndfm-gold/30">
-                      <Star size={10} className="inline mr-1" aria-hidden="true" /> {localizeLevel(plan.difficulty, lang)}
-                    </span>
-                  </div>
                   {isAdmin && (
-                    <div className="absolute top-14 right-4 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="absolute top-4 right-4 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                       <button onClick={(e) => { e.stopPropagation(); handleEditPlan(plan); }} className="w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg"><Edit size={13} /></button>
                       {isDbPlan && <button onClick={(e) => { e.stopPropagation(); handleDeleteDbPlan(plan.id); }} className="w-8 h-8 bg-red-500/80 rounded-full flex items-center justify-center text-white hover:bg-red-500 shadow-lg"><Trash2 size={13} /></button>}
                     </div>
                   )}
                   </div>
                   <div className="flex flex-col gap-2 p-5">
+                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-xs font-semibold text-calm-muted">
+                      <span className="inline-flex items-center gap-1"><Clock size={12} aria-hidden="true" /> {t('plans.days', { count: formatNumber(plan.duration_days) })}</span>
+                      <span className="inline-flex items-center gap-1"><Star size={12} aria-hidden="true" /> {localizeLevel(plan.difficulty, lang)}</span>
+                    </p>
                     <h3 className="font-heading text-xl font-bold leading-snug text-calm-ink line-clamp-2">{plan.title}</h3>
                     <p className="font-body text-sm text-calm-muted line-clamp-2">{plan.description}</p>
                     {prog && <div className="mt-2"><div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="h-2 bg-calm-sand rounded-full overflow-hidden"><div className="h-full bg-calm-sage rounded-full" style={{ width: `${pct}%` }} /></div><span className="font-body text-xs text-calm-sage font-semibold mt-2 block">{t('plans.progress', { pct: formatNumber(pct), day: prog.current_day })}</span></div>}
@@ -269,9 +265,6 @@ export default function PlanesLectura() {
                     {/* Action Bar */}
                     <div className="flex items-center justify-between flex-wrap gap-3 mb-6">
                       <div className="flex items-center gap-3">
-                        <span className="bg-ndfm-gold/10 text-ndfm-gold font-sans font-bold text-[11px] px-4 py-2 rounded-full flex items-center gap-1.5">
-                          <Trophy size={14} aria-hidden="true" /> {t('plans.points', { count: formatNumber(plan.points_reward) })}
-                        </span>
                         <span className="bg-white/5 text-white/60 font-sans text-[11px] px-3 py-2 rounded-full flex items-center gap-1.5">
                           <Users size={12} aria-hidden="true" /> {t('plans.participants', { count: formatNumber(plan.participants_count) })}
                         </span>
@@ -299,15 +292,6 @@ export default function PlanesLectura() {
                       <PlanDayView plan={plan} progress={prog} onCompleteDay={handleCompleteDay} />
                     )}
 
-                    {plan.badge_name && (
-                      <div className="bg-white/5 rounded-xl p-4 mt-6 flex items-center gap-4 border border-white/5">
-                        <div className="w-12 h-12 rounded-full bg-ndfm-gold/20 flex items-center justify-center text-[24px]">🏆</div>
-                        <div>
-                          <p className="font-sans text-[10px] text-white/60 uppercase tracking-wider">{t('plans.badge')}</p>
-                          <p className="font-serif font-bold text-[16px] text-ndfm-gold">{plan.badge_name}</p>
-                        </div>
-                      </div>
-                    )}
                   </div>
                 )}
               </div>
