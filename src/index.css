@@ -231,6 +231,9 @@ html.theme-night :is(.calm-hero-fixed, .connect-hero, .legacy-photo-hero) {
 .sanctuary-night .clase-content :is(h3) { font-family: var(--font-heading); }
 .sanctuary-night img { color-scheme: dark; }
 
+/* Card photos: frame toward the upper third so heads are never cropped (inline positions still win). */
+img.object-cover { object-position: center 25%; }
+
 /* Card labels: never greyed out in dark mode — cream text, pills get a solid dark backing. */
 html.theme-night span.uppercase:is([class*="text-calm-muted"], [class*="text-white/"], [class*="text-gray"], [class*="text-slate"], [class*="text-zinc"], [class*="text-stone"]) { color: hsl(var(--calm-ink)) !important; }
 html.theme-night span.rounded-full.uppercase { background-color: rgb(0 0 0 / 0.65) !important; color: #FAF5EB !important; border-color: rgb(255 255 255 / 0.25) !important; }
