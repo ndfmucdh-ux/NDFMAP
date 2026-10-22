@@ -12,7 +12,7 @@ export default function PageTransition({ children }) {
     <div
       key={location.pathname}
       data-route={location.pathname}
-      className="min-h-screen bg-transparent motion-safe:animate-[fadeIn_0.2s_ease-out] motion-reduce:animate-none"
+      className={location.pathname === '/' ? 'h-full min-h-0 no-global-pad bg-transparent' : 'min-h-screen bg-transparent motion-safe:animate-[fadeIn_0.2s_ease-out] motion-reduce:animate-none'}
     >
       {children}
     </div>

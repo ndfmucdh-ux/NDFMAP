@@ -1,3 +1,71 @@
+/* Lock only the landing route; other routes retain their normal scrolling. */
+html:has(.landing-page),
+html:has(.landing-page) body,
+html:has(.landing-page) #root {
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  background-color: #171411 !important;
+}
+html:is(.theme-night, .theme-day):has(.landing-page),
+html:has(.landing-page) body::before,
+html:has(.landing-page)::before,
+html:has(.landing-page) #main-content {
+  background-color: #171411 !important;
+}
+html:has(.landing-page) #main-content {
+  height: 100dvh;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+html:has(.landing-page) body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+}
+html:has(.landing-page) .landing-page {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  padding: 0;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+.landing-content {
+  box-sizing: border-box;
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+@media (max-width: 1023px) {
+  .landing-content { gap: clamp(1rem, 3dvh, 2rem); }
+  .landing-content > .grid {
+    flex: 1;
+    min-height: 0;
+    max-height: 62dvh;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .landing-content > .grid > div {
+    height: 100%;
+    min-height: 0;
+    padding-block: clamp(0.5rem, 2dvh, 1.5rem);
+  }
+  .landing-content > .grid img {
+    height: 100%;
+    max-height: 24dvh;
+    min-height: 0;
+  }
+  .landing-content > p { margin-top: 0; flex-shrink: 0; }
+  .landing-content > a {
+    margin-top: 0;
+    flex-shrink: 0;
+    min-height: clamp(2.75rem, 8dvh, 4rem);
+  }
+}
+
 .landing-metal-text {
   color: #e6e7e5;
   -webkit-text-stroke: 0.02em rgba(209, 171, 92, 0.85);

@@ -5,7 +5,7 @@
   "ios": {
     "allowsBackForwardNavigationGestures": true,
     "backgroundColor": "#171411",
-    "contentInset": "always",
+    "contentInset": "never",
     "scrollEnabled": true
   },
   "android": {

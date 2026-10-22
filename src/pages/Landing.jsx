@@ -8,7 +8,7 @@ export default function Landing() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(209,171,92,0.1),transparent_46%)]" aria-hidden="true" />
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ndfm-gold/60 to-transparent" aria-hidden="true" />
 
-      <section className="relative z-10 mx-auto flex h-full w-full max-w-[90rem] flex-col items-center justify-center px-6 py-12 sm:px-10 lg:px-16">
+      <section className="landing-content relative z-10 mx-auto flex h-full w-full max-w-[90rem] flex-col items-center justify-center px-6 py-12 sm:px-10 lg:px-16">
         <div className="grid w-full grid-cols-1 items-center lg:grid-cols-2">
           <div className="flex min-h-56 items-center justify-center border-b border-ndfm-gold/20 px-4 py-8 lg:min-h-80 lg:border-b-0 lg:border-r">
             <img src={BRAND_ASSETS.church} alt={BRAND_NAMES.church} className="h-48 w-full max-w-md object-contain sm:h-56 lg:h-64" fetchPriority="high" />

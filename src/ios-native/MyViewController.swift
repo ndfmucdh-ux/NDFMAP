@@ -11,6 +11,10 @@ class MyViewController: CAPBridgeViewController {
         webView?.backgroundColor = bgColor
         webView?.isOpaque = true
         webView?.scrollView.backgroundColor = bgColor
+        // Draw the page behind system safe areas; web content handles its own insets.
+        webView?.scrollView.contentInsetAdjustmentBehavior = .never
+        webView?.scrollView.contentInset = .zero
+        webView?.scrollView.scrollIndicatorInsets = .zero
         webView?.allowsBackForwardNavigationGestures = true
         
         // Also set the view background for the absolute last layer
