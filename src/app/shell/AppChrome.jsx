@@ -26,7 +26,7 @@ export default function AppChrome() {
   return (
     <TenantProvider>
       <AudioPlayerProvider>
-        <div className={isLanding ? 'w-full min-h-screen bg-ndfm-dark' : 'global-remodel w-full min-h-screen no-global-pad bg-calm-bg'}>
+        <div className={isLanding ? 'w-full no-global-pad bg-ndfm-dark' : 'global-remodel w-full min-h-screen no-global-pad bg-calm-bg'}>
           <SkipLink />
           <ProductionGuard />
           <SwipeBackGuard />
@@ -40,7 +40,7 @@ export default function AppChrome() {
             </Suspense>
           )}
           {!isLanding && <DeferredGlobalChrome placement="route" />}
-          <main id="main-content" tabIndex={-1} className={isLanding ? 'min-h-screen focus:outline-none' : 'min-h-screen no-global-pad bg-calm-bg focus:outline-none'}>
+          <main id="main-content" tabIndex={-1} className={isLanding ? 'no-global-pad bg-ndfm-dark focus:outline-none' : 'min-h-screen no-global-pad bg-calm-bg focus:outline-none'}>
             <RouteErrorBoundary>
               <Suspense fallback={<PageLoader />}>
                 <PageTransition>
