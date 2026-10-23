@@ -5,6 +5,7 @@ import { BookOpen, Bookmark, QrCode, Share, CheckCircle, MessageSquare, Heart, S
 import DevocionalPrivateNotes from "./DevocionalPrivateNotes";
 import NaturalVoicePlayer from "./NaturalVoicePlayer";
 import { toast } from "sonner";
+import useOptimisticRecords from '@/hooks/useOptimisticRecords';
 
 /* 
   Devotional content is stored as HTML (from ReactQuill). 
@@ -14,9 +15,8 @@ import { toast } from "sonner";
 export default function DevocionalExpandedContent({ d, setQrData }) {
   const { user } = useAuth();
   const [favoritos, setFavoritos] = useState([]);
-  const [comentarios, setComentarios] = useState([]);
+  const { records: comentarios, setRecords: setComentarios, createRecord: createComment, updateRecord: updateComment, isPending: sendingComment } = useOptimisticRecords('DevocionalComentario');
   const [newComment, setNewComment] = useState("");
-  const [sendingComment, setSendingComment] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
 
@@ -44,23 +44,23 @@ export default function DevocionalExpandedContent({ d, setQrData }) {
   };
 
   const handlePostComment = async () => {
-    if (!user || !newComment.trim()) return;
-    setSendingComment(true);
-    const c = await base44.entities.DevocionalComentario.create({
-      devocional_id: d.id, user_email: user.email, user_name: user.profile_name || user.full_name || "Usuario",
-      user_avatar: user.avatar_url || "", text: newComment, date: new Date().toISOString(), likes: 0, liked_by: []
+    if (!user || !newComment.trim() || sendingComment) return;
+    const draft = newComment;
+    setNewComment('');
+    const saved = await createComment({
+      devocional_id: d.id, user_email: user.email, user_name: user.profile_name || user.full_name || 'Usuario',
+      user_avatar: user.avatar_url || '', text: draft, date: new Date().toISOString(), likes: 0, liked_by: []
     });
-    setComentarios([c, ...comentarios]); setNewComment(""); setSendingComment(false);
+    if (!saved) setNewComment(current => current || draft);
   };
 
   const handleLikeComment = async (com) => {
-    if (!user) return;
+    if (!user || com._optimistic) return;
     const liked = com.liked_by?.includes(user.email);
-    const updated = await base44.entities.DevocionalComentario.update(com.id, {
-      likes: liked ? com.likes - 1 : com.likes + 1,
+    await updateComment(com.id, {
+      likes: Math.max(0, (com.likes || 0) + (liked ? -1 : 1)),
       liked_by: liked ? com.liked_by.filter(e => e !== user.email) : [...(com.liked_by || []), user.email]
     });
-    setComentarios(comentarios.map(c => c.id === com.id ? updated : c));
   };
 
   const isFav = favoritos.find(f => f.devocional_id === d.id);
@@ -185,7 +185,7 @@ export default function DevocionalExpandedContent({ d, setQrData }) {
                   <span className="font-sans text-[9px] text-white/30">{new Date(com.date).toLocaleDateString()}</span>
                 </div>
                 <p className="font-serif text-[13px] text-white/60 leading-relaxed mb-2">{com.text}</p>
-                <button onClick={() => handleLikeComment(com)} className={`flex items-center gap-1 text-[10px] font-sans font-bold transition-colors ${com.liked_by?.includes(user?.email) ? 'text-red-400' : 'text-white/30 hover:text-red-400'}`}>
+                <button disabled={com._optimistic} aria-busy={!!com._optimistic} onClick={() => handleLikeComment(com)} className={`flex items-center gap-1 text-[10px] font-sans font-bold transition-colors ${com.liked_by?.includes(user?.email) ? 'text-red-400' : 'text-white/30 hover:text-red-400'}`}>
                   <Heart size={12} className={com.liked_by?.includes(user?.email) ? 'fill-red-400' : ''} /> {com.likes > 0 ? com.likes : ''}
                 </button>
               </div>

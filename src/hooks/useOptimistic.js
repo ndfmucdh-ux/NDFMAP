@@ -1,44 +1,42 @@
-import { useState, useCallback, useRef } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 
-/**
- * Optimistic UI hook for social actions.
- *
- * Usage:
- *   const { value, isPending, trigger } = useOptimistic(initialValue, asyncFn);
- *   // trigger(optimisticValue) → immediately shows optimisticValue,
- *   // then runs asyncFn. If asyncFn throws, reverts to previous value.
- *
- * Example:
- *   const { value: count, trigger } = useOptimistic(prayer.praying_count, async (newCount) => {
- *     await base44.entities.PeticionOracion.update(prayer.id, { praying_count: newCount });
- *   });
- *   <button onClick={() => trigger(count + 1)}>🙏 {count}</button>
- */
+const apply = (change, value) => typeof change === "function" ? change(value) : change;
+
+/** Pending changes overlay confirmed state; each request commits or rolls back independently. */
 export default function useOptimistic(initialValue, asyncFn) {
-  const [value, setValue] = useState(initialValue);
-  const [isPending, setIsPending] = useState(false);
-  const prevRef = useRef(initialValue);
+  const [value, render] = useState(initialValue);
+  const [isPending, setPending] = useState(false);
+  const confirmed = useRef(initialValue);
+  const pending = useRef(new Map());
+  const publish = useCallback(() => {
+    let next = confirmed.current;
+    pending.current.forEach(change => { next = apply(change, next); });
+    render(next);
+    setPending(pending.current.size > 0);
+  }, []);
+  const setValue = useCallback(change => {
+    confirmed.current = apply(change, confirmed.current);
+    publish();
+  }, [publish]);
 
-  // Keep in sync if parent re-renders with new initial value
-  const lastInitial = useRef(initialValue);
-  if (initialValue !== lastInitial.current && !isPending) {
-    lastInitial.current = initialValue;
-    setValue(initialValue);
-    prevRef.current = initialValue;
-  }
+  useEffect(() => { setValue(initialValue); }, [initialValue, setValue]);
 
-  const trigger = useCallback(async (optimisticValue) => {
-    prevRef.current = value;
-    setValue(optimisticValue);
-    setIsPending(true);
+  const trigger = useCallback(async (change, persist = asyncFn, key = "default") => {
+    if (pending.current.has(key)) return { ok: false, skipped: true };
+    pending.current.set(key, change);
+    publish();
     try {
-      await asyncFn(optimisticValue);
-      lastInitial.current = optimisticValue;
-    } catch {
-      setValue(prevRef.current);
+      const result = await persist(apply(change, confirmed.current));
+      confirmed.current = apply(result === undefined ? change : result, confirmed.current);
+      pending.current.delete(key);
+      publish();
+      return { ok: true };
+    } catch (error) {
+      pending.current.delete(key);
+      publish();
+      return { ok: false, error };
     }
-    setIsPending(false);
-  }, [value, asyncFn]);
+  }, [asyncFn, publish]);
 
   return { value, isPending, trigger, setValue };
 }

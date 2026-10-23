@@ -9,12 +9,13 @@ import VideoTestimonyForm from "@/components/conectar/VideoTestimonyForm";
 import VideoTestimonyViewer from "@/components/conectar/VideoTestimonyViewer";
 import { calmPrimary } from "@/components/conectar/connectStyles";
 import useTx from "@/components/conectar/useTx";
+import useOptimisticRecords from '@/hooks/useOptimisticRecords';
 
 /** Video testimonies (TestimonioVideo entity) with likes and comments. */
 export default function VideoTestimonyFeed({ user, isAdmin }) {
   const tx = useTx();
-  const [videos, setVideos] = useState([]);
-  const [comments, setComments] = useState([]);
+  const { records: videos, setRecords: setVideos, updateRecord } = useOptimisticRecords('TestimonioVideo');
+  const { records: comments, setRecords: setComments, createRecord: createComment } = useOptimisticRecords('TestimonioComentario');
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [active, setActive] = useState(null);
@@ -39,12 +40,15 @@ export default function VideoTestimonyFeed({ user, isAdmin }) {
   const handleDelete = async (id) => { if (!confirm(tx("¿Eliminar este testimonio?", "Delete this testimony?"))) return; await base44.entities.TestimonioVideo.delete(id); loadData(); };
   const handleLike = async (video) => {
     if (!user) { toast.error(tx("Inicia sesión para dar me gusta.", "Sign in to like.")); return; }
-    const { data } = await base44.functions.invoke("toggleTestimonyLike", { kind: "video", id: video.id });
-    setVideos(prev => prev.map(v => (v.id === video.id ? { ...v, likes: data.likes, liked_by: data.liked_by } : v)));
+    const liked = video.liked_by?.includes(user.email);
+    await updateRecord(video.id, { likes: Math.max(0, (video.likes || 0) + (liked ? -1 : 1)), liked_by: liked ? video.liked_by.filter(email => email !== user.email) : [...(video.liked_by || []), user.email] }, async () => {
+      const { data } = await base44.functions.invoke('toggleTestimonyLike', { kind: 'video', id: video.id });
+      return { likes: data.likes, liked_by: data.liked_by };
+    });
   };
   const handleComment = async (text) => {
-    await base44.entities.TestimonioComentario.create({ testimonio_id: active.id, user_name: user.full_name || user.profile_name || "Usuario", user_email: user.email, text, date: new Date().toISOString() });
-    loadData();
+    if (!user || !active || !text.trim()) return null;
+    return createComment({ testimonio_id: active.id, user_name: user.full_name || user.profile_name || 'Usuario', user_email: user.email, text: text.trim(), date: new Date().toISOString() });
   };
   const openForm = () => { if (!user) { toast.error(tx("Inicia sesión para compartir tu testimonio.", "Sign in to share your testimony.")); return; } setShowForm(true); };
 

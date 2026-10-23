@@ -2,12 +2,12 @@ import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { MessageSquare, Send, Heart, Trash2 } from "lucide-react";
+import useOptimisticRecords from '@/hooks/useOptimisticRecords';
 
 export default function ClaseComments({ claseId }) {
   const { user, navigateToLogin } = useAuth();
-  const [comments, setComments] = useState([]);
+  const { records: comments, setRecords: setComments, createRecord: createComment, updateRecord: updateComment, isPending: sending } = useOptimisticRecords('ClaseComentario');
   const [text, setText] = useState("");
-  const [sending, setSending] = useState(false);
 
   useEffect(() => {
     base44.entities.ClaseComentario.filter({ clase_id: claseId }, "-created_date", 50)
@@ -15,29 +15,18 @@ export default function ClaseComments({ claseId }) {
   }, [claseId]);
 
   const handleSend = async () => {
-    if (!text.trim() || !user) return;
-    setSending(true);
-    const c = await base44.entities.ClaseComentario.create({
-      clase_id: claseId,
-      user_email: user.email,
-      user_name: user.full_name || user.email.split("@")[0],
-      text: text.trim(),
-    });
-    setComments(prev => [c, ...prev]);
-    setText("");
-    setSending(false);
+    if (!text.trim() || !user || sending) return;
+    const draft = text;
+    setText('');
+    const saved = await createComment({ clase_id: claseId, user_email: user.email, user_name: user.full_name || user.email.split('@')[0], text: draft.trim() });
+    if (!saved) setText(current => current || draft);
   };
 
   const handleLike = async (comment) => {
-    if (!user) return;
+    if (!user || comment._optimistic) return;
     const likedBy = comment.liked_by || [];
-    const alreadyLiked = likedBy.includes(user.email);
-    const newLikedBy = alreadyLiked ? likedBy.filter(e => e !== user.email) : [...likedBy, user.email];
-    const updated = await base44.entities.ClaseComentario.update(comment.id, {
-      liked_by: newLikedBy,
-      likes: newLikedBy.length,
-    });
-    setComments(prev => prev.map(c => c.id === comment.id ? updated : c));
+    const newLikedBy = likedBy.includes(user.email) ? likedBy.filter(e => e !== user.email) : [...likedBy, user.email];
+    await updateComment(comment.id, { liked_by: newLikedBy, likes: newLikedBy.length });
   };
 
   const handleDelete = async (id) => {
@@ -100,12 +89,12 @@ export default function ClaseComments({ claseId }) {
               </div>
               <p className="font-sans text-[13px] text-white/60 leading-relaxed mt-0.5">{c.text}</p>
               <div className="flex items-center gap-3 mt-1.5">
-                <button onClick={() => handleLike(c)} className="flex items-center gap-1 text-[11px] font-sans text-white/30 hover:text-red-400 transition-colors">
+                <button disabled={c._optimistic} aria-busy={!!c._optimistic} onClick={() => handleLike(c)} className="flex items-center gap-1 text-[11px] font-sans text-white/30 hover:text-red-400 transition-colors">
                   <Heart size={12} className={c.liked_by?.includes(user?.email) ? "fill-red-400 text-red-400" : ""} />
                   {(c.likes || 0) > 0 && c.likes}
                 </button>
                 {user && (user.email === c.user_email || user.role === "admin") && (
-                  <button onClick={() => handleDelete(c.id)} className="text-white/20 hover:text-red-400 opacity-0 group-hover/comment:opacity-100 transition-all">
+                  <button disabled={c._optimistic} onClick={() => handleDelete(c.id)} className="text-white/20 hover:text-red-400 opacity-0 group-hover/comment:opacity-100 transition-all">
                     <Trash2 size={11} />
                   </button>
                 )}

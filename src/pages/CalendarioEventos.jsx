@@ -1,6 +1,6 @@
 import PageHero from "../components/shared/PageHero";
 import { useState, useEffect, useMemo } from "react";
-import { Plus, Calendar, Search, Sparkles, Star, Clock, MapPin, Edit, Trash2 } from "lucide-react";
+import { Plus, Calendar, Search, Sparkles } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { format, parseISO, addMonths, compareAsc } from "date-fns";
 import { useAuth } from "@/lib/AuthContext";
@@ -12,7 +12,8 @@ import EventTileCard from "../components/calendar/EventTileCard";
 import EventDetailModal from "../components/calendar/EventDetailModal";
 import CalendarGridView from "../components/calendar/CalendarGridView";
 import EventFormModal from "../components/calendar/EventFormModal";
-import { motion } from "framer-motion";
+import SelectionSheet from '@/components/ui/SelectionSheet';
+
 import { toast } from "sonner";
 import { useNavigate } from 'react-router-dom';
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
@@ -152,14 +153,12 @@ export default function CalendarioEventos() {
               <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
               <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Buscar evento…" aria-label="Buscar evento" className="w-full min-h-11 pl-10 pr-4 bg-white/5 border border-white/10 rounded-full text-white font-sans text-[14px] focus:outline-none focus:border-ndfm-gold" />
             </div>
-            <select aria-label="Periodo de eventos" value={timeRange} onChange={e => setTimeRange(e.target.value)} className="min-h-11 flex-1 sm:flex-none rounded-full px-3 border border-white/10 bg-white/5 text-white font-sans text-[13px]"><option value="proximos">Próximos</option><option value="todos">Todos</option></select>
+            <SelectionSheet label="Periodo de eventos" hideLabel value={timeRange} onChange={setTimeRange} className="flex-1 sm:flex-none min-w-0" options={[{ value: 'proximos', label: 'Próximos' }, { value: 'todos', label: 'Todos' }]} />
             {view === "tiles" && (
-              <select aria-label="Categoría" value={activeCategory} onChange={e => setActiveCategory(e.target.value)} className="min-h-11 flex-1 sm:flex-none min-w-0 rounded-full border border-white/10 bg-white/5 px-3 text-white font-sans text-[13px]">
-                {CATEGORIES.map(cat => <option key={cat} value={cat}>{cat}</option>)}
-                <optgroup label="Escuelas y encuentros">
-                  <option value="escuelas_ministerios">Escuelas de ministerios</option><option value="eventos_especiales">Eventos especiales</option><option value="escuela_matrimonios">Escuela para matrimonios</option><option value="escuela_dimensiones">Escuela Dimensiones</option><option value="fellowship">Encuentros de hombres y mujeres</option><option value="meet_ministries">Conoce los ministerios</option>
-                </optgroup>
-              </select>
+              <SelectionSheet label="Categoría" hideLabel value={activeCategory} onChange={setActiveCategory} className="flex-1 sm:flex-none min-w-0" options={[
+                ...CATEGORIES.map(cat => ({ value: cat, label: cat })),
+                ...[['escuelas_ministerios', 'Escuelas de ministerios'], ['eventos_especiales', 'Eventos especiales'], ['escuela_matrimonios', 'Escuela para matrimonios'], ['escuela_dimensiones', 'Escuela Dimensiones'], ['fellowship', 'Encuentros de hombres y mujeres'], ['meet_ministries', 'Conoce los ministerios']].map(([value, label]) => ({ value, label, group: 'Escuelas y encuentros' }))
+              ]} />
             )}
           </div>
         </div>

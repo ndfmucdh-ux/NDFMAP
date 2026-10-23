@@ -1,70 +1,41 @@
-import { useEffect, useMemo, useState } from "react";
-import { Check, ChevronDown, X } from "lucide-react";
+import { useId, useState } from "react";
+import { Check, ChevronDown } from "lucide-react";
+import { Dialog, DialogTrigger, DialogPortal, DialogOverlay, DialogTitle } from "@/components/ui/dialog";
+import * as DialogPrimitive from '@radix-ui/react-dialog';
+import { X } from 'lucide-react';
 import { nativeHaptics } from "@/lib/native";
 
-export default function SelectionSheet({ label, value, onChange, options = [], placeholder = "Seleccionar", className = "" }) {
+export default function SelectionSheet({ label, value, onChange, options = [], placeholder = "Seleccionar", className = "", disabled = false, hideLabel = false }) {
   const [open, setOpen] = useState(false);
-  const selected = useMemo(() => options.find(opt => opt.value === value), [options, value]);
-
-  useEffect(() => {
-    if (!open) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = previous; };
-  }, [open]);
-
-  const handleSelect = (option) => {
-    nativeHaptics.impact("Light");
-    onChange(option.value);
-    setOpen(false);
-  };
-
+  const id = useId();
+  const selected = options.find(option => option.value === value);
   return (
-    <div className={className}>
-      {label && <label className="block font-sans text-[11px] text-white/50 uppercase tracking-wider mb-2">{label}</label>}
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="w-full flex items-center justify-between gap-3 px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none active:scale-[0.98] transition-all"
-      >
-        <span className={selected ? "text-white" : "text-white/35"}>{selected?.label || placeholder}</span>
-        <ChevronDown size={16} className="text-white/35" />
-      </button>
-
-      {open && (
-        <div className="fixed inset-0 z-[260] bg-black/65 backdrop-blur-sm lg:flex lg:items-center lg:justify-center" onClick={() => setOpen(false)}>
-          <div
-            onClick={e => e.stopPropagation()}
-            className="fixed bottom-0 left-0 right-0 bg-[#1C1916] border-t border-ndfm-gold/20 rounded-t-[2rem] max-h-[75vh] overflow-hidden shadow-[0_-24px_80px_rgba(0,0,0,0.65)] lg:static lg:w-full lg:max-w-sm lg:rounded-3xl lg:border lg:border-ndfm-gold/20"
-            style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-          >
-            <div className="flex items-center justify-between px-5 pt-4 pb-3 border-b border-white/8">
-              <div>
-                <div className="w-10 h-1 rounded-full bg-white/20 mx-auto mb-4 lg:hidden" />
-                <h3 className="font-serif font-bold text-white text-[18px]">{label || placeholder}</h3>
-              </div>
-              <button onClick={() => setOpen(false)} className="w-9 h-9 rounded-full bg-white/5 text-white/55 flex items-center justify-center active:scale-95">
-                <X size={16} />
-              </button>
-            </div>
-            <div className="overflow-y-auto p-3 max-h-[55vh]" style={{ WebkitOverflowScrolling: "touch" }}>
-              {options.map(option => (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() => handleSelect(option)}
-                  className={`w-full flex items-center justify-between gap-3 p-4 rounded-2xl text-left mb-1 active:scale-[0.98] transition-all ${
-                    option.value === value ? "bg-ndfm-gold/12 border border-ndfm-gold/25" : "bg-white/[0.035] border border-white/[0.055]"
-                  }`}
-                >
-                  <span className={`font-sans text-[14px] ${option.value === value ? "text-ndfm-gold font-bold" : "text-white/75"}`}>{option.label}</span>
-                  {option.value === value && <Check size={17} className="text-ndfm-gold" />}
-                </button>
-              ))}
-            </div>
+    <Dialog open={open} onOpenChange={setOpen}>
+      <div className={className}>
+        {label && !hideLabel && <label htmlFor={id} className="block font-body text-xs text-calm-muted mb-2">{label}</label>}
+        <DialogTrigger asChild>
+          <button id={id} type="button" disabled={disabled} aria-label={label || placeholder} className="w-full min-h-11 flex items-center justify-between gap-3 px-4 py-3 bg-calm-paper border border-calm-line rounded-xl text-calm-ink font-body text-sm disabled:opacity-50">
+            <span className="truncate">{selected?.label || placeholder}</span><ChevronDown size={16} className="shrink-0" />
+          </button>
+        </DialogTrigger>
+      </div>
+      <DialogPortal>
+        <DialogOverlay className="z-[260]" onClick={e => e.stopPropagation()} />
+        <DialogPrimitive.Content aria-describedby={undefined} onClick={e => e.stopPropagation()} className="fixed z-[261] bottom-0 inset-x-0 max-h-[80dvh] overflow-hidden rounded-t-3xl bg-calm-paper text-calm-ink border border-calm-line shadow-xl lg:bottom-auto lg:top-1/2 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 lg:-translate-y-1/2 lg:w-full lg:max-w-sm lg:rounded-3xl" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+          <div className="flex items-center justify-between p-4 border-b border-calm-line">
+            <DialogTitle className="font-heading text-lg">{label || placeholder}</DialogTitle>
+            <DialogPrimitive.Close aria-label="Cerrar / Close" className="min-h-11 min-w-11 flex items-center justify-center rounded-full bg-calm-sand"><X size={18} /></DialogPrimitive.Close>
           </div>
-        </div>
-      )}
-    </div>
+          <div className="overflow-y-auto overscroll-contain p-3 max-h-[55dvh]">
+            {options.map((option, index) => <div key={option.value}>
+              {option.group && option.group !== options[index - 1]?.group && <p className="px-4 py-2 font-body text-xs font-semibold text-calm-muted">{option.group}</p>}
+              <button type="button" aria-pressed={option.value === value} onClick={() => { nativeHaptics.impact('Light'); onChange(option.value); setOpen(false); }} className={`w-full min-h-11 flex items-center justify-between gap-3 p-4 rounded-xl text-left font-body text-sm ${option.value === value ? 'bg-calm-sand text-calm-sage font-semibold' : 'text-calm-ink hover:bg-calm-sand'}`}>
+                <span>{option.label}</span>{option.value === value && <Check size={17} className="shrink-0" />}
+              </button>
+            </div>)}
+          </div>
+        </DialogPrimitive.Content>
+      </DialogPortal>
+    </Dialog>
   );
 }

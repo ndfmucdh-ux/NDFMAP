@@ -1,5 +1,6 @@
 import { X } from "lucide-react";
 import AiImageGenerator from "../AiImageGenerator";
+import SelectionSheet from '@/components/ui/SelectionSheet';
 
 const CATEGORIES = ["Adoración", "Jóvenes", "Familia", "Celebración", "Discipulado", "Matrimonios", "General", "Breeze", "Iglesia"];
 
@@ -20,15 +21,11 @@ export default function EventFormModal({ show, formData, setFormData, editingId,
             <input value={formData.time} onChange={e => setFormData({...formData, time: e.target.value})} placeholder="Hora (ej: 7:00 PM)" className="px-4 py-3 font-sans text-[13px] text-white bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold outline-none" />
           </div>
           <input value={formData.location} onChange={e => setFormData({...formData, location: e.target.value})} placeholder="Lugar" className="w-full px-4 py-3 font-sans text-[13px] text-white bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold outline-none" />
-          <select value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] text-white bg-ndfm-surface border border-white/10 rounded-xl focus:border-ndfm-gold outline-none">
-            {CATEGORIES.map(c => <option key={c} value={c} className="bg-ndfm-dark">{c}</option>)}
-          </select>
+          <SelectionSheet label="Categoría" hideLabel value={formData.category} onChange={category => setFormData({...formData, category})} options={CATEGORIES.map(value => ({ value, label: value }))} />
           <textarea value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} placeholder="Descripción" rows={3} className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold resize-none outline-none" />
           <label className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked={formData.featured} onChange={e => setFormData({...formData, featured: e.target.checked})} className="accent-ndfm-gold w-4 h-4" /><span className="font-sans text-[13px] text-white/70">Marcar como destacado</span></label>
           <input value={formData.image_url} onChange={e => setFormData({...formData, image_url: e.target.value})} placeholder="URL de imagen" className="w-full px-4 py-3 font-sans text-[12px] text-white bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold outline-none" />
-          <select value={recurrence} onChange={e => setRecurrence(e.target.value)} disabled={!!editingId} className="w-full px-4 py-3 font-sans text-[13px] text-white bg-ndfm-surface border border-white/10 rounded-xl focus:border-ndfm-gold outline-none">
-            <option value="none">Sin repetición</option><option value="weekly">Semanal</option><option value="monthly">Mensual</option>
-          </select>
+          <SelectionSheet label="Repetición" hideLabel value={recurrence} onChange={setRecurrence} disabled={!!editingId} options={[{ value: 'none', label: 'Sin repetición' }, { value: 'weekly', label: 'Semanal' }, { value: 'monthly', label: 'Mensual' }]} />
           <input type="file" accept="image/*" onChange={e => setSelectedImage(e.target.files[0])} className="w-full text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold cursor-pointer" />
           <AiImageGenerator onImageGenerated={(url) => setFormData({...formData, image_url: url})} contextHint="church event promotional image" />
           <div className="flex gap-3 pt-2">

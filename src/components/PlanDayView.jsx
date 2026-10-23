@@ -139,9 +139,11 @@ export default function PlanDayView({ plan, progress, onCompleteDay }) {
           {progress && !progress.completed && !completedDays.includes(activeDayContent.day) && activeDayContent.day <= currentDay && !activeDayContent.isIntro && (
             <button
               onClick={() => onCompleteDay(plan, activeDayContent.day)}
+              disabled={progress._optimistic}
+              aria-busy={!!progress._optimistic}
               className="w-full mt-6 flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] py-3.5 rounded-xl shadow-gold hover:bg-ndfm-gold-light transition-all"
             >
-              <CheckCircle size={16} aria-hidden="true" /> {t('plans.completeDay', { day: activeDayContent.day })}
+              <CheckCircle size={16} aria-hidden="true" /> {progress._optimistic ? (lang === 'en' ? 'Saving…' : 'Guardando…') : t('plans.completeDay', { day: activeDayContent.day })}
             </button>
           )}
 

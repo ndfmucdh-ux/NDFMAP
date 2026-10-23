@@ -3,10 +3,16 @@ import { Send } from "lucide-react";
 import useTx from "@/components/conectar/useTx";
 import { calmInput } from "@/components/conectar/connectStyles";
 
-export default function MuroComments({ comments, loading, canComment, onSubmit }) {
+export default function MuroComments({ comments, loading, canComment, onSubmit, sending = false }) {
   const tx = useTx();
   const [text, setText] = useState("");
-  const send = async () => { if (!text.trim()) return; await onSubmit(text); setText(""); };
+  const send = async () => {
+    if (!text.trim() || sending) return;
+    const draft = text;
+    setText('');
+    const saved = await onSubmit(draft);
+    if (!saved) setText(current => current || draft);
+  };
   return (
     <div className="mt-3 space-y-3 border-t border-calm-line pt-4">
       {loading ? (
@@ -25,7 +31,7 @@ export default function MuroComments({ comments, loading, canComment, onSubmit }
       {canComment && (
         <div className="flex gap-2 pt-1">
           <input className={calmInput} value={text} onChange={e => setText(e.target.value)} onKeyDown={e => e.key === "Enter" && send()} placeholder={tx("Escribe un comentario…", "Write a comment…")} aria-label={tx("Comentario", "Comment")} />
-          <button type="button" onClick={send} disabled={!text.trim()} aria-label={tx("Enviar", "Send")} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-calm-sage text-calm-paper disabled:opacity-40"><Send size={15} /></button>
+          <button type="button" onClick={send} disabled={sending || !text.trim()} aria-busy={sending} aria-label={tx("Enviar", "Send")} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-calm-sage text-calm-paper disabled:opacity-40"><Send size={15} /></button>
         </div>
       )}
     </div>

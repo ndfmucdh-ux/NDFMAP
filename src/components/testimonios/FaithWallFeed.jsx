@@ -9,13 +9,14 @@ import MuroPostCard from "@/components/muro/MuroPostCard";
 import MuroNewPostModal from "@/components/muro/MuroNewPostModal";
 import { calmPrimary } from "@/components/conectar/connectStyles";
 import useTx from "@/components/conectar/useTx";
+import useOptimisticRecords from '@/hooks/useOptimisticRecords';
 
 const CATS = ["all", "Agradecimiento", "Sanidad", "Provisión", "Familia", "General"];
 
 /** Written testimonies and gratitude posts (Testimonio entity) with Amén and comments. */
 export default function FaithWallFeed({ user, isAdmin }) {
   const tx = useTx();
-  const [posts, setPosts] = useState([]);
+  const { records: posts, setRecords: setPosts, updateRecord } = useOptimisticRecords('Testimonio');
   const [loading, setLoading] = useState(true);
   const [showNew, setShowNew] = useState(false);
   const [filter, setFilter] = useState("all");
@@ -39,8 +40,11 @@ export default function FaithWallFeed({ user, isAdmin }) {
   };
   const handleLike = async (post) => {
     if (!requireUser()) return;
-    const { data } = await base44.functions.invoke("toggleTestimonyLike", { kind: "text", id: post.id });
-    setPosts(prev => prev.map(p => (p.id === post.id ? { ...p, likes: data.likes, liked_by: data.liked_by } : p)));
+    const liked = post.liked_by?.includes(user.email);
+    await updateRecord(post.id, { likes: Math.max(0, (post.likes || 0) + (liked ? -1 : 1)), liked_by: liked ? post.liked_by.filter(email => email !== user.email) : [...(post.liked_by || []), user.email] }, async () => {
+      const { data } = await base44.functions.invoke('toggleTestimonyLike', { kind: 'text', id: post.id });
+      return { likes: data.likes, liked_by: data.liked_by };
+    });
   };
   const handleApprove = async (id) => { await base44.entities.Testimonio.update(id, { aprobado: true }); loadData(); };
   const handleDelete = async (id) => { if (!confirm(tx("¿Eliminar?", "Delete?"))) return; await base44.entities.Testimonio.delete(id); loadData(); };

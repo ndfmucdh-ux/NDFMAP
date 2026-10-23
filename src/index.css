@@ -436,8 +436,8 @@ main {
 
 /* No page transition wrapper needed — removed to fix iOS back-swipe flash */
 
-/* App is locked to dark mode — light theme removed to prevent broken contrast. */
-html.light { color-scheme: dark !important; }
+/* Day surfaces use light browser controls; the existing night theme remains explicit. */
+html.light:not(.theme-night), html.theme-day { color-scheme: light; }
 
 /* Devocional expanded content — matches ClaseCard markdown styling for HTML content */
 .devocional-clase-content h3 {

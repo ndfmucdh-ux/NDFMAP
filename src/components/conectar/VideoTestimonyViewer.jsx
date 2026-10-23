@@ -8,7 +8,14 @@ export default function VideoTestimonyViewer({ media, comments, user, onComment,
   const tx = useTx();
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
-  const send = async () => { if (!text.trim()) return; setBusy(true); await onComment(text); setText(''); setBusy(false); };
+  const send = async () => {
+    if (!text.trim() || busy) return;
+    const draft = text;
+    setBusy(true); setText('');
+    const saved = await onComment(draft);
+    if (!saved) setText(current => current || draft);
+    setBusy(false);
+  };
   return (
     <div className="fixed inset-0 z-[200] flex flex-col bg-black/85 backdrop-blur-sm md:flex-row" onClick={onClose}>
       <VideoEmbed media={media} />

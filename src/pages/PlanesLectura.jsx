@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import BackButton from "../components/BackButton";
+
 import MobileHeader from "../components/MobileHeader";
-import EditableHeader from "../components/EditableHeader";
+
 import PlanDayView from "../components/PlanDayView";
-import { BookOpen, Users, Lock, Globe, Share, Trophy, Search, Star, Clock, ChevronUp, QrCode, Plus, Edit, Trash2, X, Save, Upload, Wand2 } from "lucide-react";
+import { Users, Lock, Globe, Share, Search, Star, Clock, ChevronUp, QrCode, Plus, Edit, Trash2, X, Save, Upload, Wand2 } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
 import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
-import { motion } from "framer-motion";
+
 import READING_PLANS from "../data/readingPlans";
 import AiImageGenerator from "../components/AiImageGenerator";
 import CategoryTileEditor from "../components/admin/CategoryTileEditor";
@@ -20,6 +20,7 @@ import PlanCategoryStrip from "@/components/plans/PlanCategoryStrip";
 import AwakenWatermark from '@/components/brand/AwakenWatermark';
 import { useLanguage } from '@/context/LanguageContext';
 import { localizeCategory, localizeLevel } from '@/i18n/translations';
+import useOptimisticRecords from '@/hooks/useOptimisticRecords';
 
 const CAT_COLORS = {
   "Oración": { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/40", img: "https://images.unsplash.com/photo-1473492201326-7c01dd7e5730?w=700&q=80" },
@@ -47,7 +48,7 @@ export default function PlanesLectura() {
   const [expandedId, setExpandedId] = useState(null);
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [searchQuery, setSearchQuery] = useState("");
-  const [myProgress, setMyProgress] = useState([]);
+  const { records: myProgress, setRecords: setMyProgress, createRecord: joinPlan } = useOptimisticRecords('PlanLecturaProgreso');
   const [qrData, setQrData] = useState(null);
   const [dbPlans, setDbPlans] = useState([]);
   const [showAdmin, setShowAdmin] = useState(false);
@@ -79,18 +80,17 @@ export default function PlanesLectura() {
     if (!user) { base44.auth.redirectToLogin(window.location.href); return; }
     const existing = myProgress.find(p => p.plan_id === plan.id);
     if (existing) return;
-    const prog = await base44.entities.PlanLecturaProgreso.create({
+    const prog = await joinPlan({
       user_email: user.email, plan_id: plan.id, plan_title: plan.title,
       current_day: 1, completed_days: [], started_date: new Date().toISOString(),
       is_private: isPrivate, friends: []
-    });
-    setMyProgress([...myProgress, prog]);
-    toast.success(t('plans.toasts.joined', { title: plan.title }));
+    }, { key: plan.id, prepend: false });
+    if (prog) toast.success(t('plans.toasts.joined', { title: plan.title }));
   };
 
   const handleCompleteDay = async (plan, dayNum) => {
     const prog = myProgress.find(p => p.plan_id === plan.id);
-    if (!prog || prog.completed_days.includes(dayNum)) return;
+    if (!prog || prog._optimistic || prog.completed_days.includes(dayNum)) return;
     const newCompleted = [...prog.completed_days, dayNum];
     const isComplete = newCompleted.length >= plan.duration_days;
     const updated = await base44.entities.PlanLecturaProgreso.update(prog.id, {

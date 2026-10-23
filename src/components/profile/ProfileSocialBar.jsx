@@ -1,16 +1,20 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
-import { Heart, UserPlus, UserCheck, Share2, MessageSquare, Send } from "lucide-react";
+import { Heart, UserPlus, UserCheck, Share2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import useOptimistic from '@/hooks/useOptimistic';
+import { toast } from 'sonner';
+
+const INITIAL_LIKES = { count: 0, liked: false };
 
 export default function ProfileSocialBar({ profileUser }) {
   const { user } = useAuth();
   const [following, setFollowing] = useState(false);
   const [followersCount, setFollowersCount] = useState(0);
   const [followingCount, setFollowingCount] = useState(0);
-  const [likesCount, setLikesCount] = useState(0);
-  const [liked, setLiked] = useState(false);
+  const { value: likeState, setValue: setLikeState, trigger: toggleLike, isPending: liking } = useOptimistic(INITIAL_LIKES);
+  const { count: likesCount, liked } = likeState;
   const [likeAnim, setLikeAnim] = useState(false);
 
   const email = profileUser?.email;
@@ -20,10 +24,10 @@ export default function ProfileSocialBar({ profileUser }) {
     if (!email) return;
     base44.entities.UserFollow.filter({ following_email: email }, "-created_date", 1000).then(r => setFollowersCount(r.length)).catch(() => {});
     base44.entities.UserFollow.filter({ follower_email: email }, "-created_date", 1000).then(r => setFollowingCount(r.length)).catch(() => {});
-    base44.entities.ProfileLike.filter({ profile_email: email }, "-created_date", 1000).then(r => {
-      setLikesCount(r.length);
-      if (myEmail) setLiked(r.some(l => l.liker_email === myEmail));
-    }).catch(() => {});
+    Promise.all([
+      base44.entities.ProfileLike.count({ profile_email: email }),
+      myEmail ? base44.entities.ProfileLike.filter({ profile_email: email, liker_email: myEmail }, '-created_date', 1) : []
+    ]).then(([count, mine]) => setLikeState({ count, liked: mine.length > 0 })).catch(() => {});
     if (myEmail && myEmail !== email) {
       base44.entities.UserFollow.filter({ follower_email: myEmail, following_email: email }, "-created_date", 1).then(r => setFollowing(r.length > 0)).catch(() => {});
     }
@@ -44,19 +48,18 @@ export default function ProfileSocialBar({ profileUser }) {
   };
 
   const handleLike = async () => {
-    if (!myEmail || myEmail === email) return;
-    if (liked) {
-      const existing = await base44.entities.ProfileLike.filter({ liker_email: myEmail, profile_email: email }, "-created_date", 1);
-      if (existing.length > 0) await base44.entities.ProfileLike.delete(existing[0].id);
-      setLiked(false);
-      setLikesCount(c => Math.max(0, c - 1));
-    } else {
-      await base44.entities.ProfileLike.create({ liker_email: myEmail, profile_email: email });
-      setLiked(true);
-      setLikesCount(c => c + 1);
-      setLikeAnim(true);
-      setTimeout(() => setLikeAnim(false), 800);
-    }
+    if (!myEmail || myEmail === email || liking) return;
+    const wasLiked = liked;
+    if (!wasLiked) { setLikeAnim(true); setTimeout(() => setLikeAnim(false), 800); }
+    const result = await toggleLike(state => ({ liked: !wasLiked, count: Math.max(0, state.count + (wasLiked ? -1 : 1)) }), async () => {
+      if (wasLiked) {
+        const existing = await base44.entities.ProfileLike.filter({ liker_email: myEmail, profile_email: email }, '-created_date', 1);
+        if (existing.length > 0) await base44.entities.ProfileLike.delete(existing[0].id);
+      } else {
+        await base44.entities.ProfileLike.create({ liker_email: myEmail, profile_email: email });
+      }
+    });
+    if (result.error) toast.error('No se pudo guardar el me gusta. Inténtalo nuevamente.');
   };
 
   const handleShare = () => {
@@ -106,6 +109,9 @@ export default function ProfileSocialBar({ profileUser }) {
           <motion.button
             whileTap={{ scale: 0.85 }}
             onClick={handleLike}
+            disabled={liking}
+            aria-busy={liking}
+            aria-pressed={liked}
             className="relative px-4 py-2.5 rounded-xl bg-white/[0.06] border border-white/[0.08] hover:bg-rose-500/15 hover:border-rose-500/30 transition-all"
           >
             <Heart size={16} className={`transition-colors ${liked ? "text-rose-400 fill-rose-400" : "text-white/50"}`} />

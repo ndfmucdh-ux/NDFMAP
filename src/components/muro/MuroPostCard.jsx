@@ -4,11 +4,12 @@ import { base44 } from "@/api/base44Client";
 import moment from "moment";
 import useTx from "@/components/conectar/useTx";
 import MuroComments from "./MuroComments";
+import useOptimisticRecords from '@/hooks/useOptimisticRecords';
 
 export default function MuroPostCard({ post, user, isAdmin, onLike, onApprove, onDelete }) {
   const tx = useTx();
   const [showComments, setShowComments] = useState(false);
-  const [comments, setComments] = useState([]);
+  const { records: comments, setRecords: setComments, createRecord: createComment, isPending: sending } = useOptimisticRecords('TestimonioComentario');
   const [loadingComments, setLoadingComments] = useState(false);
   const liked = user && (post.liked_by || []).includes(user.email);
 
@@ -19,8 +20,8 @@ export default function MuroPostCard({ post, user, isAdmin, onLike, onApprove, o
   };
   const toggleComments = () => { if (!showComments) loadComments(); setShowComments(!showComments); };
   const submitComment = async (text) => {
-    await base44.entities.TestimonioComentario.create({ testimonio_id: post.id, user_email: user.email, user_name: user.full_name || user.email, text });
-    loadComments();
+    if (!user || !text.trim()) return null;
+    return createComment({ testimonio_id: post.id, user_email: user.email, user_name: user.full_name || user.email, text: text.trim() });
   };
 
   return (
@@ -49,14 +50,14 @@ export default function MuroPostCard({ post, user, isAdmin, onLike, onApprove, o
         </div>
         <p className="font-heading text-lg leading-relaxed text-calm-ink">{post.texto}</p>
         <div className="mt-5 flex items-center gap-5 border-t border-calm-line pt-3">
-          <button type="button" onClick={onLike} aria-pressed={!!liked} className={`flex min-h-11 items-center gap-1.5 font-body text-sm font-semibold ${liked ? "text-calm-accent" : "text-calm-muted hover:text-calm-accent"}`}>
+          <button type="button" onClick={onLike} disabled={post._optimistic} aria-busy={!!post._optimistic} aria-pressed={!!liked} className={`flex min-h-11 items-center gap-1.5 font-body text-sm font-semibold ${liked ? "text-calm-accent" : "text-calm-muted hover:text-calm-accent"}`}>
             <Heart size={17} className={liked ? "fill-current" : ""} /> {post.likes || 0}
           </button>
           <button type="button" onClick={toggleComments} aria-expanded={showComments} className="flex min-h-11 items-center gap-1.5 font-body text-sm font-semibold text-calm-muted hover:text-calm-sage">
             <MessageCircle size={17} /> {tx("Comentarios", "Comments")} <ChevronDown size={14} className={showComments ? "rotate-180" : ""} />
           </button>
         </div>
-        {showComments && <MuroComments comments={comments} loading={loadingComments} canComment={!!user} onSubmit={submitComment} />}
+        {showComments && <MuroComments comments={comments} loading={loadingComments} canComment={!!user} sending={sending} onSubmit={submitComment} />}
       </div>
     </article>
   );

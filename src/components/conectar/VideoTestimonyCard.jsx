@@ -19,7 +19,7 @@ export default function VideoTestimonyCard({ video, commentCount, isAdmin, userE
         <h3 className="mt-2 line-clamp-2 font-display text-2xl leading-tight text-calm-ink">{video.title}</h3>
         <p className="mt-1 font-body text-sm text-calm-muted">{video.persona}</p>
         <div className="mt-auto flex items-center gap-4 border-t border-calm-line pt-3">
-          <button type="button" onClick={onLike} aria-pressed={liked} className={`flex min-h-11 items-center gap-1.5 font-body text-sm font-semibold ${liked ? 'text-calm-accent' : 'text-calm-muted hover:text-calm-accent'}`}><Heart size={16} className={liked ? 'fill-current' : ''} /> {video.likes || 0}</button>
+          <button type="button" onClick={onLike} disabled={video._optimistic} aria-busy={!!video._optimistic} aria-pressed={liked} className={`flex min-h-11 items-center gap-1.5 font-body text-sm font-semibold ${liked ? 'text-calm-accent' : 'text-calm-muted hover:text-calm-accent'}`}><Heart size={16} className={liked ? 'fill-current' : ''} /> {video.likes || 0}</button>
           <button type="button" onClick={onOpen} className="flex min-h-11 items-center gap-1.5 font-body text-sm font-semibold text-calm-muted hover:text-calm-sage"><MessageCircle size={16} /> {commentCount}</button>
           {isAdmin && (
             <div className="ml-auto flex gap-1">
