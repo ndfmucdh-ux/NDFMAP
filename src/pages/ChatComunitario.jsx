@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import Nav from "@/components/Nav";
@@ -22,6 +22,8 @@ export default function ChatComunitario() {
   const [previews, setPreviews] = useState({});
   const [uploading, setUploading] = useState(false);
 
+  const [reactions, setReactions] = useState([]);
+  const loadReactions = async () => { if (channel) setReactions(await base44.entities.MensajeReaccion.filter({ canal: channel.id }, "created_date", 1000)); };
   const loadMessages = async () => { if (channel) setMessages(await base44.entities.MensajeChat.filter({ canal: channel.id }, "created_date", 100)); };
 
   // Latest message per channel for the list previews.
@@ -36,7 +38,12 @@ export default function ChatComunitario() {
 
   useEffect(() => {
     if (!user) return undefined;
-    if (channel) loadMessages(); else setMessages([]);
+    if (channel) { loadMessages(); loadReactions(); } else { setMessages([]); setReactions([]); }
+    const unsubReactions = base44.entities.MensajeReaccion.subscribe((event) => {
+      if (!channel) return;
+      if (event.type === "create" && event.data?.canal === channel.id) setReactions(prev => prev.some(r => r.id === event.data.id) ? prev : [...prev, event.data]);
+      else if (event.type === "delete") setReactions(prev => prev.filter(r => r.id !== event.id));
+    });
     const unsub = base44.entities.MensajeChat.subscribe((event) => {
       if (event.type === "create" && event.data) setPreviews(p => ({ ...p, [event.data.canal]: event.data }));
       if (!channel) return;
@@ -44,10 +51,16 @@ export default function ChatComunitario() {
       else if (event.type === "delete") setMessages(prev => prev.filter(m => m.id !== event.id));
       else if (event.type === "update") setMessages(prev => prev.map(m => (m.id === event.id ? event.data : m)));
     });
-    return unsub;
+    return () => { unsub(); unsubReactions(); };
   }, [channel?.id, user?.email]);
 
-  const author = () => ({ canal: channel.id, user_email: user.email, user_name: user.profile_name || user.full_name, user_avatar: user.avatar_url || "", reactions: [] });
+  const messagesWithReactions = useMemo(() => {
+    const byMsg = {};
+    reactions.forEach(r => { (byMsg[r.mensaje_id] ||= []).push(r); });
+    return messages.map(m => ({ ...m, reactions: byMsg[m.id] || [] }));
+  }, [messages, reactions]);
+
+  const author = () => ({ canal: channel.id, user_email: user.email, user_name: user.profile_name || user.full_name, user_avatar: user.avatar_url || "" });
   const send = async (text, restore) => {
     try { await base44.entities.MensajeChat.create({ ...author(), text }); }
     catch (err) { console.error(err); restore(); toast.error(tx("No se pudo enviar el mensaje.", "Could not send the message.")); }
@@ -61,12 +74,21 @@ export default function ChatComunitario() {
     setUploading(false);
     e.target.value = "";
   };
+  // Reactions live in their own table, so members never edit someone else's message.
   const react = async (msg, emoji) => {
-    const list = [...(msg.reactions || [])];
-    const idx = list.findIndex(r => r.emoji === emoji && r.user_email === user.email);
-    if (idx >= 0) list.splice(idx, 1); else list.push({ emoji, user_email: user.email });
-    setMessages(prev => prev.map(m => (m.id === msg.id ? { ...m, reactions: list } : m)));
-    try { await base44.entities.MensajeChat.update(msg.id, { reactions: list }); } catch { loadMessages(); }
+    const mine = reactions.find(r => r.mensaje_id === msg.id && r.emoji === emoji && r.user_email === user.email);
+    try {
+      if (mine) {
+        setReactions(prev => prev.filter(r => r.id !== mine.id));
+        await base44.entities.MensajeReaccion.delete(mine.id);
+      } else {
+        const tempId = `tmp-${Date.now()}`;
+        const fields = { mensaje_id: msg.id, canal: channel.id, emoji, user_email: user.email };
+        setReactions(prev => [...prev, { id: tempId, ...fields }]);
+        const created = await base44.entities.MensajeReaccion.create(fields);
+        setReactions(prev => prev.some(r => r.id === created.id) ? prev.filter(r => r.id !== tempId) : prev.map(r => (r.id === tempId ? created : r)));
+      }
+    } catch { loadReactions(); }
   };
   const remove = async (id) => {
     if (!confirm(tx("¿Eliminar este mensaje?", "Delete this message?"))) return;

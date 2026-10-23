@@ -21,22 +21,6 @@
     "text": {
       "type": "string",
       "title": "Mensaje"
-    },
-    "reactions": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "emoji": {
-            "type": "string"
-          },
-          "user_email": {
-            "type": "string"
-          }
-        }
-      },
-      "default": [],
-      "title": "Reacciones"
     }
   },
   "required": [
@@ -46,11 +30,13 @@
     "text"
   ],
   "rls": {
+    "read": {},
     "create": {
       "data.user_email": "{{user.email}}"
     },
-    "read": {},
-    "update": {},
+    "update": {
+      "data.user_email": "{{user.email}}"
+    },
     "delete": {
       "$or": [
         {

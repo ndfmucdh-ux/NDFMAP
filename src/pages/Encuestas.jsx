@@ -41,17 +41,7 @@ export default function Encuestas() {
 
   const handleSubmit = async (encuesta, answers) => {
     try {
-      await base44.entities.RespuestaEncuesta.create({
-        encuesta_id: encuesta.id,
-        encuesta_title: encuesta.title,
-        user_email: user.email,
-        user_name: user.full_name || user.email,
-        answers,
-        date: new Date().toISOString()
-      });
-      await base44.entities.Encuesta.update(encuesta.id, {
-        responses_count: (encuesta.responses_count || 0) + 1
-      });
+      await base44.functions.invoke("submitResponse", { kind: "poll", id: encuesta.id, answers });
       setActiveEncuesta(null);
       loadData();
       toast.success("¡Gracias! Tu respuesta fue registrada.");

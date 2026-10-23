@@ -8,10 +8,10 @@ function badgeFor(points) {
   return null;
 }
 
-export default function MemberDirectoryCard({ member }) {
+export default function MemberDirectoryCard({ member, onContact, contactLabel = 'Contactar' }) {
   const pts = member.points || 0;
   const badge = badgeFor(pts);
-  const name = member.profile_name || member.full_name;
+  const name = member.profile_name || member.full_name || 'Miembro';
   return (
     <article className="rounded-2xl border border-calm-line bg-calm-paper p-5 transition-colors hover:border-calm-sage">
       <div className="flex items-center gap-4">
@@ -27,7 +27,11 @@ export default function MemberDirectoryCard({ member }) {
           </div>
         </div>
       </div>
-      <p className="mt-4 flex items-center gap-2 truncate border-t border-calm-line pt-3 font-body text-sm text-calm-muted"><Mail size={13} className="shrink-0" /> {member.email}</p>
+      {!member.is_me && onContact && (
+        <button type="button" onClick={() => onContact(member)} className="mt-4 flex w-full items-center justify-center gap-2 border-t border-calm-line pt-3 font-body text-sm font-semibold text-calm-sage hover:text-calm-accent">
+          <Mail size={14} className="shrink-0" /> {contactLabel}
+        </button>
+      )}
     </article>
   );
 }

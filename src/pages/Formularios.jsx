@@ -55,15 +55,7 @@ export default function Formularios() {
 
   const handleSubmit = async (form, data) => {
     try {
-      await base44.entities.FormularioRespuesta.create({
-        formulario_id: form.id,
-        formulario_title: form.title,
-        user_email: user.email,
-        user_name: user.full_name || user.email,
-        data,
-        status: "recibida"
-      });
-      await base44.entities.Formulario.update(form.id, { responses_count: (form.responses_count || 0) + 1 });
+      await base44.functions.invoke("submitResponse", { kind: "form", id: form.id, data });
       setActiveForm(null);
       setSuccessForm(form);
       loadData();

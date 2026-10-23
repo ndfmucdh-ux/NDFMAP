@@ -118,8 +118,7 @@ export default function Mentoria() {
         canal: `mentoria_${activeChat.id}`,
         user_email: user.email,
         user_name: user.full_name || "Usuario",
-        text: chatInput,
-        reactions: []
+        text: chatInput
       });
       setMessages([...messages, newMsg]);
       setChatInput("");

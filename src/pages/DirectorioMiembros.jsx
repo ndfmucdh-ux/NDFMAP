@@ -8,6 +8,7 @@ import ConnectHero from "@/components/conectar/ConnectHero";
 import ConnectChips from "@/components/conectar/ConnectChips";
 import ConnectEmpty from "@/components/conectar/ConnectEmpty";
 import MemberDirectoryCard from "@/components/conectar/MemberDirectoryCard";
+import ContactMemberDialog from "@/components/conectar/ContactMemberDialog";
 import { calmInput, calmPrimary, calmEyebrow } from "@/components/conectar/connectStyles";
 import useTx from "@/components/conectar/useTx";
 
@@ -20,6 +21,7 @@ export default function DirectorioMiembros() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [casas, setCasas] = useState([]);
+  const [contactTarget, setContactTarget] = useState(null);
 
   useEffect(() => {
     if (!user) return;
@@ -31,7 +33,7 @@ export default function DirectorioMiembros() {
 
   const { members = [], volunteers = [] } = directory;
   const q = search.toLowerCase();
-  const filteredMembers = members.filter(m => m.full_name?.toLowerCase().includes(q) || m.email?.toLowerCase().includes(q));
+  const filteredMembers = members.filter(m => (m.profile_name || m.full_name || "").toLowerCase().includes(q));
   const volByArea = volunteers.reduce((acc, v) => ({ ...acc, [v.area]: [...(acc[v.area] || []), v] }), {});
 
   return (
@@ -66,15 +68,16 @@ export default function DirectorioMiembros() {
                       <div key={area} className="rounded-2xl border border-calm-line bg-calm-paper p-6">
                         <h3 className="border-b border-calm-line pb-3 font-display text-2xl text-calm-ink">{area}</h3>
                         <div className="mt-4 grid gap-3 sm:grid-cols-2 md:grid-cols-3">{vols.map(v => (
-                          <div key={v.id} className="flex items-center gap-3 rounded-xl bg-calm-bg p-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-calm-sand text-calm-sage"><User size={15} /></span><div className="min-w-0 font-body"><p className="truncate text-sm font-semibold text-calm-ink">{v.voluntario_email}</p><p className="text-xs text-calm-sage">{v.status}</p></div></div>
+                          <div key={v.id} className="flex items-center gap-3 rounded-xl bg-calm-bg p-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-calm-sand text-calm-sage"><User size={15} /></span><div className="min-w-0 font-body"><p className="truncate text-sm font-semibold text-calm-ink">{v.name || tx("Voluntario", "Volunteer")}</p><p className="text-xs text-calm-sage">{v.status}</p></div></div>
                         ))}</div>
                       </div>
                     ))}</div>
                   )
                 ) : (
                   <>
-                    <div className="relative mb-6 max-w-md"><Search size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-calm-muted" /><input className={`${calmInput} pl-10`} value={search} onChange={e => setSearch(e.target.value)} aria-label={tx("Buscar miembros", "Search members")} placeholder={tx("Buscar por nombre o correo…", "Search by name or email…")} /></div>
-                    {filteredMembers.length === 0 ? <ConnectEmpty icon={Search} title={tx("No se encontraron miembros.", "No members found.")} /> : <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">{filteredMembers.map(m => <MemberDirectoryCard key={m.id} member={m} />)}</div>}
+                    <div className="relative mb-6 max-w-md"><Search size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-calm-muted" /><input className={`${calmInput} pl-10`} value={search} onChange={e => setSearch(e.target.value)} aria-label={tx("Buscar miembros", "Search members")} placeholder={tx("Buscar por nombre…", "Search by name…")} /></div>
+                    {filteredMembers.length === 0 ? <ConnectEmpty icon={Search} title={tx("No se encontraron miembros.", "No members found.")} /> : <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">{filteredMembers.map(m => <MemberDirectoryCard key={m.id} member={m} onContact={setContactTarget} contactLabel={tx("Contactar", "Contact")} />)}</div>}
+                    <ContactMemberDialog member={contactTarget} onClose={() => setContactTarget(null)} />
                   </>
                 )}
               </div>

@@ -55,7 +55,7 @@ export default function LeadersDashboard() {
       base44.entities.RegistroEvento.list("-created_date", 500),
       base44.entities.Donacion.list("-created_date", 200).catch(() => []),
       base44.entities.PastoralAlert.list("-created_date", 10).catch(() => []),
-      base44.entities.RespuestaEncuesta.list("-created_date", 200).catch(() => []),
+      base44.entities.Encuesta.list("-created_date", 200).catch(() => []),
       base44.entities.Asistencia.list("-date", 500).catch(() => []),
     ]);
 
@@ -64,7 +64,7 @@ export default function LeadersDashboard() {
     const totalDonations = donaciones.reduce((s, d) => s + (d.amount || 0), 0);
     const pendingAlerts = alerts.filter(a => a.status === "pendiente").length;
 
-    setStats({ totalMembers, totalEvents: events.length, totalDonations, totalRegistrations: registros.length, pendingAlerts, totalSurveys: encuestas.length });
+    setStats({ totalMembers, totalEvents: events.length, totalDonations, totalRegistrations: registros.length, pendingAlerts, totalSurveys: encuestas.reduce((s, e) => s + (e.responses_count || 0), 0) });
 
     // Attendance by month
     const monthMap = {};

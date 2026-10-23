@@ -30,7 +30,7 @@ export default function AnonymousPraiseWall() {
 
   const handleBless = async (praise) => {
     if (!user || praise.blessed_by?.includes(user.email)) return;
-    await base44.entities.AnonymousPraise.update(praise.id, { blessed_count: (praise.blessed_count || 0) + 1, blessed_by: [...(praise.blessed_by || []), user.email] });
+    await base44.functions.invoke("blessAnonymousPraise", { id: praise.id });
     loadPraises();
   };
 

@@ -82,8 +82,7 @@ export default function CirculosOracion() {
         canal: `circulo_${activeCircle.id}`,
         user_email: user.email,
         user_name: user.full_name || "Usuario",
-        text: circleTab === 'peticiones' ? `[Petición] ${msg.trim()}` : msg.trim(),
-        reactions: []
+        text: circleTab === 'peticiones' ? `[Petición] ${msg.trim()}` : msg.trim()
       });
       setChat([...chat, newMsg]);
       setMsg("");
