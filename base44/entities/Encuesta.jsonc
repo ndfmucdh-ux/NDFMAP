@@ -101,9 +101,6 @@
     "update": {
       "$or": [
         {
-          "data.status": "activa"
-        },
-        {
           "user_condition": {
             "role": "admin"
           }

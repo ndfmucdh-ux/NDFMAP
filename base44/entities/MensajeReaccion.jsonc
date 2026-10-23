@@ -1,0 +1,49 @@
+{
+  "name": "MensajeReaccion",
+  "type": "object",
+  "properties": {
+    "mensaje_id": {
+      "type": "string",
+      "title": "ID del mensaje"
+    },
+    "canal": {
+      "type": "string",
+      "title": "Canal"
+    },
+    "emoji": {
+      "type": "string",
+      "title": "Emoji"
+    },
+    "user_email": {
+      "type": "string",
+      "title": "Email de quien reacciona"
+    }
+  },
+  "required": [
+    "mensaje_id",
+    "canal",
+    "emoji",
+    "user_email"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "data.user_email": "{{user.email}}"
+    },
+    "update": {
+      "data.user_email": "{{user.email}}"
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
