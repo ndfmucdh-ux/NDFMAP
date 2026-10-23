@@ -15,6 +15,7 @@ export default function CalmHomeFooter() {
             <Link className="inline-flex min-h-11 items-center hover:text-calm-sage" to="/donaciones">{t('footer.give')}</Link>
             <Link className="inline-flex min-h-11 items-center hover:text-calm-sage" to="/perfil">{t('footer.profile')}</Link>
             <Link className="inline-flex min-h-11 items-center hover:text-calm-sage" to="/red-ucdh">{t('footer.network')}</Link>
+            <Link className="inline-flex min-h-11 items-center hover:text-calm-sage" to="/privacidad">{t('footer.privacy')}</Link>
           </nav>
         </div>
         <p className="mt-6 border-t border-calm-line pt-5 text-center text-xs text-calm-muted">© {new Date().getFullYear()} {BRAND_NAMES.church}. {t('footer.rights')}</p>

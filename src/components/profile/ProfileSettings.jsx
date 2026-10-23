@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { toast } from "sonner";
-import { SlidersHorizontal, Smartphone } from "lucide-react";
+import { SlidersHorizontal, Smartphone, ShieldCheck } from "lucide-react";
+import { Link } from "react-router-dom";
 import { nativeBiometrics } from "@/lib/native";
 import LanguageToggle from "@/components/LanguageToggle";
 import useTx from "@/components/conectar/useTx";
@@ -95,6 +96,7 @@ export default function ProfileSettings({ user }) {
         <Group title={tx("Privacidad", "Privacy")}>
           {PRIVACY_PREFS.map(p => <SettingRow key={p.id} label={tx(p.es, p.en)} desc={tx(p.dEs, p.dEn)} checked={prefs[p.id] ?? true} onChange={() => toggle(p.id)} />)}
           {bioAvailable && <SettingRow label="Face ID / Touch ID" desc={tx("Ingreso seguro con biometría", "Secure sign-in with biometrics")} checked={bioEnabled} onChange={toggleBio} />}
+          <Link to="/privacidad" className="flex min-h-14 w-full items-center gap-3 px-4 font-body text-[15px] text-calm-sage"><ShieldCheck size={16} /> {tx("Política de privacidad", "Privacy policy")}</Link>
         </Group>
         <Group title={tx("Idioma", "Language")}>
           <div className="p-2"><LanguageToggle variant="cards" /></div>

@@ -22,6 +22,7 @@ export default function Footer() {
     { label: "The Awaken Collective", href: "/sanctuary" },
     { label: "Mis Envíos", href: "/mis-envios" },
     { label: "Novedades", href: "/changelog" },
+    { label: "Política de Privacidad", href: "/privacidad" },
   ];
 
   if (embedded) return null;

@@ -56,6 +56,7 @@ export const MisDescargas = lazyWithRetry(() => import('@/pages/MisDescargas'));
 export const Encuestas = lazyWithRetry(() => import('@/pages/Encuestas'));
 export const Formularios = lazyWithRetry(() => import('@/pages/Formularios'));
 export const VirtualTour = lazyWithRetry(() => import('@/pages/VirtualTour'));
+export const PrivacyPolicy = lazyWithRetry(() => import('@/pages/PrivacyPolicy'));
 export const SermonAssistant = lazyWithRetry(() => import('@/pages/SermonAssistant'));
 export const EquipoMinisterial = lazyWithRetry(() => import('@/pages/EquipoMinisterial'));
 export const DirectorioTalentos = lazyWithRetry(() => import('@/pages/DirectorioTalentos'));

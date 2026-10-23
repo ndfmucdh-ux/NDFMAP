@@ -39,6 +39,9 @@ export default function Login() {
           <Link to="/register" className="text-primary font-medium hover:underline">
             Crea una
           </Link>
+          <span className="mt-3 block text-xs">
+            <Link to="/privacidad" className="hover:underline">Política de privacidad</Link>
+          </span>
         </>
       }
     >

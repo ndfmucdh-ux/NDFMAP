@@ -61,6 +61,8 @@ export const routeDefinitions = [
   { path: '/formularios', page: 'Formularios', title: 'Forms', domain: 'forms' },
   { path: '/muro-de-fe', redirectTo: '/testimonios', title: 'Faith Wall', domain: 'redirect' },
   { path: '/virtual-tour', page: 'VirtualTour', title: 'Virtual Tour', domain: 'public' },
+  { path: '/privacidad', page: 'PrivacyPolicy', title: 'Política de Privacidad', domain: 'public' },
+  { path: '/privacy', redirectTo: '/privacidad', title: 'Privacy Policy', domain: 'redirect' },
   { path: '/sermon-assistant', page: 'SermonAssistant', title: 'Sermon Assistant', domain: 'ai' },
   { path: '/equipo-ministerial', page: 'EquipoMinisterial', title: 'Ministry Team', domain: 'people' },
   { path: '/directorio-talentos', page: 'DirectorioTalentos', title: 'Talent Directory', domain: 'people' },
