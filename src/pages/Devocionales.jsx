@@ -21,6 +21,7 @@ import InsightTriggerButton from "../components/insights/InsightTriggerButton";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import { useLanguage } from "@/context/LanguageContext";
 import { localizeCategory } from "@/i18n/translations";
+import SelectionSheet from '@/components/ui/SelectionSheet';
 
 export default function Devocionales() {
   const { user } = useAuth();
@@ -469,9 +470,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                 <input value={formData.dia} onChange={e => setFormData({...formData, dia: e.target.value})} placeholder="Día (ej: Día 1)" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
                 <input type="date" value={formData.fecha} onChange={e => setFormData({...formData, fecha: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
               </div>
-              <select value={formData.categoria} onChange={e => setFormData({...formData, categoria: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] text-white bg-ndfm-surface border border-white/10 rounded-xl focus:border-ndfm-gold">
-                {CATEGORIES.filter(c => c !== "Todos").map(c => <option key={c} value={c} className="bg-ndfm-dark">{c}</option>)}
-              </select>
+              <SelectionSheet label={lang === 'en' ? 'Category' : 'Categoría'} hideLabel value={formData.categoria} onChange={categoria => setFormData(current => ({ ...current, categoria }))} options={CATEGORIES.filter(c => c !== 'Todos').map(c => ({ value: c, label: catLabel(c) }))} />
               <textarea value={formData.versiculo} onChange={e => setFormData({...formData, versiculo: e.target.value})} placeholder="Versículo Clave" rows={2} className="w-full px-4 py-3 font-serif italic text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white resize-none" />
               <div className="bg-white rounded-xl overflow-hidden text-black mb-4">
                 <div className="bg-slate-100 px-4 py-2 font-sans text-[12px] font-bold text-slate-500 border-b">Reflexión *</div>

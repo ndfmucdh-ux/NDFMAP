@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import UcdhWatermark from "../components/UcdhWatermark";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import MinistryBadges from "../components/ministry/MinistryBadges";
+import SelectionSheet from '@/components/ui/SelectionSheet';
 
 export default function CasasDeVida() {
   const { user } = useAuth();
@@ -188,9 +189,7 @@ export default function CasasDeVida() {
               <input value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder="Nombre del Grupo *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
               <textarea value={form.description} onChange={e => setForm({...form, description: e.target.value})} placeholder="Descripción" rows={2} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none resize-none" />
               <div className="grid grid-cols-2 gap-3">
-                <select value={form.day} onChange={e => setForm({...form, day: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
-                  {["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"].map(d => <option key={d} value={d}>{d}</option>)}
-                </select>
+                <SelectionSheet label="Día de reunión" hideLabel className="min-w-0" value={form.day} onChange={day => setForm(current => ({ ...current, day }))} options={["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"].map(day => ({ value: day, label: day }))} />
                 <input type="time" value={form.time} onChange={e => setForm({...form, time: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
               </div>
               <input value={form.zone} onChange={e => setForm({...form, zone: e.target.value})} placeholder="Zona / Ciudad" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />

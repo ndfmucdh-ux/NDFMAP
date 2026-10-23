@@ -21,6 +21,7 @@ import AwakenWatermark from '@/components/brand/AwakenWatermark';
 import { useLanguage } from '@/context/LanguageContext';
 import { localizeCategory, localizeLevel } from '@/i18n/translations';
 import useOptimisticRecords from '@/hooks/useOptimisticRecords';
+import SelectionSheet from '@/components/ui/SelectionSheet';
 
 const CAT_COLORS = {
   "Oración": { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/40", img: "https://images.unsplash.com/photo-1473492201326-7c01dd7e5730?w=700&q=80" },
@@ -326,14 +327,8 @@ export default function PlanesLectura() {
               <input value={adminForm.title || ""} onChange={e => setAdminForm({...adminForm, title: e.target.value})} placeholder="Título *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-serif font-bold focus:border-ndfm-gold outline-none" />
               <textarea value={adminForm.description || ""} onChange={e => setAdminForm({...adminForm, description: e.target.value})} placeholder="Descripción" rows={2} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none resize-none" />
               <div className="grid grid-cols-2 gap-3">
-                <select value={adminForm.category || "Fe"} onChange={e => setAdminForm({...adminForm, category: e.target.value})} className="px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
-                  {CATEGORIES.filter(c => c !== "Todos").map(c => <option key={c} value={c} className="bg-ndfm-dark">{c}</option>)}
-                </select>
-                <select value={adminForm.difficulty || "Principiante"} onChange={e => setAdminForm({...adminForm, difficulty: e.target.value})} className="px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
-                  <option value="Principiante" className="bg-ndfm-dark">Principiante</option>
-                  <option value="Intermedio" className="bg-ndfm-dark">Intermedio</option>
-                  <option value="Avanzado" className="bg-ndfm-dark">Avanzado</option>
-                </select>
+                <SelectionSheet label={lang === 'en' ? 'Category' : 'Categoría'} hideLabel className="min-w-0" value={adminForm.category || 'Fe'} onChange={category => setAdminForm(current => ({ ...current, category }))} options={CATEGORIES.filter(c => c !== 'Todos').map(c => ({ value: c, label: catLabel(c) }))} />
+                <SelectionSheet label={lang === 'en' ? 'Difficulty' : 'Dificultad'} hideLabel className="min-w-0" value={adminForm.difficulty || 'Principiante'} onChange={difficulty => setAdminForm(current => ({ ...current, difficulty }))} options={['Principiante', 'Intermedio', 'Avanzado'].map(level => ({ value: level, label: localizeLevel(level, lang) }))} />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <input type="number" value={adminForm.duration_days || ""} onChange={e => setAdminForm({...adminForm, duration_days: parseInt(e.target.value) || 0})} placeholder="Duración (días)" className="px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />

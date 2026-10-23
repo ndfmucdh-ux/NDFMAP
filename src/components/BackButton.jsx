@@ -12,7 +12,7 @@ import { useLanguage } from '@/context/LanguageContext';
  * We track our own "has prior page" flag because window.history.length
  * is unreliable in PWAs and WKWebView — it can include external pages.
  */
-export default function BackButton({ fallback = "/home" }) {
+export default function BackButton({ fallback = "/home", iconOnly = false }) {
   const navigate = useNavigate();
   const location = useLocation();
   const embedded = useEmbeddedSpace();
@@ -37,10 +37,10 @@ export default function BackButton({ fallback = "/home" }) {
       type="button"
       onClick={handleBack}
       aria-label={t('common.backAria')}
-      className="hidden lg:inline-flex items-center gap-2 font-sans text-[12px] font-semibold text-white/70 hover:text-ndfm-gold active:scale-95 transition-all duration-200"
+      className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-body text-xs font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-calm-sage ${iconOnly ? 'h-11 w-11 text-calm-accent hover:bg-calm-sand' : 'h-11 w-11 bg-calm-paper text-calm-ink border border-calm-line hover:bg-calm-sand lg:h-auto lg:w-auto lg:rounded-none lg:border-0 lg:bg-transparent lg:text-calm-muted lg:hover:bg-transparent lg:hover:text-calm-accent'}`}
     >
-      <ArrowLeft size={14} />
-      {t('common.back')}
+      <ArrowLeft size={22} aria-hidden="true" className={iconOnly ? '' : 'lg:h-3.5 lg:w-3.5'} />
+      {!iconOnly && <span className="hidden lg:inline">{t('common.back')}</span>}
     </button>
   );
 }
