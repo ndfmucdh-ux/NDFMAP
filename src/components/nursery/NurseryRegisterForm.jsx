@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { base44 } from "@/api/base44Client";
+import PrivateImage from "@/components/shared/PrivateImage";
 import { Baby, CheckCircle2, Upload } from "lucide-react";
 
 export default function NurseryRegisterForm({ onRefresh }) {

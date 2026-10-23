@@ -102,5 +102,203 @@
   },
   "required": [
     "title"
-  ]
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.assigned_to": "{{user.email}}"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "master_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastoral_care"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "lider"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "worship_leader"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "av_team"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "production"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "floor_manager"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "master_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastoral_care"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "lider"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "worship_leader"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "av_team"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "production"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "floor_manager"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.assigned_to": "{{user.email}}"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "master_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastor"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastoral_care"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "lider"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "worship_leader"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "av_team"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "production"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "floor_manager"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "master_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        }
+      ]
+    }
+  }
 }
