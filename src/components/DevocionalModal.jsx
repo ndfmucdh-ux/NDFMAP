@@ -2,6 +2,7 @@ import { X, Share2, BookOpen, Clock } from "lucide-react";
 import DevocionalExpandedContent from "./DevocionalExpandedContent";
 import { useLanguage } from "@/context/LanguageContext";
 import { localizeCategory } from "@/i18n/translations";
+import ModalPortal from "@/components/shared/ModalPortal";
 
 const CAT_IMAGES = {
   General: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=1200&q=80",
@@ -32,6 +33,7 @@ export default function DevocionalModal({ d, onClose, setQrData }) {
   const iconBtn = "flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(20,18,15,0.62)] text-white backdrop-blur transition-colors hover:bg-[rgba(20,18,15,0.85)]";
 
   return (
+    <ModalPortal>
     <div role="dialog" aria-modal="true" aria-label={d.title} className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6" onClick={onClose}>
       <div className="absolute inset-0 bg-black/55 backdrop-blur-sm" />
       <div className="calm-dialog relative flex max-h-[92dvh] w-full max-w-[760px] flex-col overflow-hidden rounded-3xl border border-calm-line bg-calm-bg font-body text-calm-ink shadow-[0_30px_90px_rgba(0,0,0,0.6)]" onClick={e => e.stopPropagation()}>
@@ -59,5 +61,6 @@ export default function DevocionalModal({ d, onClose, setQrData }) {
         </div>
       </div>
     </div>
+    </ModalPortal>
   );
 }

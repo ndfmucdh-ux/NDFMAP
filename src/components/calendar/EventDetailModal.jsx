@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import ModalPortal from "@/components/shared/ModalPortal";
 import { Calendar, MapPin, QrCode, X } from "lucide-react";
 import EventShareActions from '@/components/events/EventShareActions';
 import { addDays, format, parseISO, isValid } from 'date-fns';
@@ -12,6 +13,7 @@ export default function EventDetailModal({ event, registering, registeredEvents,
   const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&details=${encodeURIComponent([event.description, event.time].filter(Boolean).join('\n'))}&location=${encodeURIComponent(event.location || '')}&dates=${dates}`;
 
   return (
+    <ModalPortal>
     <div className="fixed inset-0 z-[150] bg-black/85 flex items-center justify-center p-6 backdrop-blur-sm" onClick={onClose}>
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
         className="bg-ndfm-surface border border-ndfm-gold/30 rounded-3xl max-w-[600px] w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]" onClick={e => e.stopPropagation()}>
@@ -47,5 +49,6 @@ export default function EventDetailModal({ event, registering, registeredEvents,
         </div>
       </motion.div>
     </div>
+    </ModalPortal>
   );
 }

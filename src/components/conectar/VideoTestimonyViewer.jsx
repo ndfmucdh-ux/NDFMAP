@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { X, Send } from 'lucide-react';
 import VideoEmbed from './VideoEmbed';
+import ModalPortal from '@/components/shared/ModalPortal';
 import { calmInput } from './connectStyles';
 import useTx from './useTx';
 
@@ -17,6 +18,7 @@ export default function VideoTestimonyViewer({ media, comments, user, onComment,
     setBusy(false);
   };
   return (
+    <ModalPortal>
     <div className="fixed inset-0 z-[200] flex flex-col bg-black/85 backdrop-blur-sm md:flex-row" onClick={onClose}>
       <VideoEmbed media={media} />
       <aside role="dialog" aria-label={media.title} onClick={e => e.stopPropagation()} className="calm-dialog flex h-[60vh] w-full flex-col bg-calm-paper font-body text-calm-ink md:h-full md:w-[420px]">
@@ -42,5 +44,6 @@ export default function VideoTestimonyViewer({ media, comments, user, onComment,
         </div>
       </aside>
     </div>
+    </ModalPortal>
   );
 }

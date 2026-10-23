@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
+import ModalPortal from "@/components/shared/ModalPortal";
 import { visibleNavigation } from '@/components/navigation/navigationVisibility';
 import { X, Search, BookOpen, Play, Calendar, Heart, MessageSquare, Download, Flame, ClipboardList, FileText, GraduationCap, HandHeart, Award, Mic, Church, UsersRound, Zap, Users, Home, Map, Share2, Headphones, Bot, BarChart3, ShoppingBag, Settings, Shield, Baby, Music, Tv, Footprints } from "lucide-react";
 
@@ -171,6 +172,7 @@ export default function ExploreModal({ onClose }) {
   };
 
   return (
+    <ModalPortal>
     <div className="fixed inset-0 z-[100] flex items-end justify-center" onClick={onClose}>
       <div className="absolute inset-0 bg-black/80 backdrop-blur-md" style={{ WebkitBackdropFilter: "blur(20px)" }} />
 
@@ -256,5 +258,6 @@ export default function ExploreModal({ onClose }) {
         </div>
       </div>
     </div>
+    </ModalPortal>
   );
 }

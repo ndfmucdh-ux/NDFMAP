@@ -21,7 +21,28 @@ export default function ScrollToTop() {
     activeKey = location.key;
     const target = navType === 'POP' ? positions.get(location.key) || 0 : 0;
     window.scrollTo(0, target);
-    if (target > 0) requestAnimationFrame(() => window.scrollTo(0, target));
+    if (target === 0) return undefined;
+
+    // Content loads after mount, so keep re-applying until the page is tall enough
+    // (max ~800ms) or the user starts scrolling on their own.
+    let frame;
+    let cancelled = false;
+    const started = performance.now();
+    const stop = () => { cancelled = true; };
+    window.addEventListener('touchstart', stop, { passive: true, once: true });
+    window.addEventListener('wheel', stop, { passive: true, once: true });
+    const tick = () => {
+      if (cancelled) return;
+      window.scrollTo(0, target);
+      if (Math.abs(window.scrollY - target) > 2 && performance.now() - started < 800) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      window.removeEventListener('touchstart', stop);
+      window.removeEventListener('wheel', stop);
+    };
   }, [location.key, navType]);
 
   return null;

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { X, ChevronLeft, ChevronRight, Play, Share2, Download } from "lucide-react";
+import ModalPortal from "@/components/shared/ModalPortal";
 
 export default function GalleryLightbox({ item, items, onClose }) {
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -29,6 +30,7 @@ export default function GalleryLightbox({ item, items, onClose }) {
   const hasNext = currentIdx < items.length - 1;
 
   return (
+    <ModalPortal>
     <div className="fixed inset-0 z-[200] bg-black/95 flex flex-col items-center justify-center" onClick={onClose}>
       {/* Top bar */}
       <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-4 py-4 z-10" onClick={e => e.stopPropagation()}>
@@ -95,5 +97,6 @@ export default function GalleryLightbox({ item, items, onClose }) {
         )}
       </div>
     </div>
+    </ModalPortal>
   );
 }

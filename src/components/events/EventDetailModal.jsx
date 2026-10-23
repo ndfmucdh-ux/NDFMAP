@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import ModalPortal from "@/components/shared/ModalPortal";
 import { X, Calendar, Clock, MapPin, Users, Share2, Loader2, QrCode, ExternalLink } from "lucide-react";
 import { parseISO, format } from "date-fns";
 import { toast } from "sonner";
@@ -23,6 +24,7 @@ export default function EventDetailModal({ event: ev, onClose, onRegister, isReg
   const grad = CAT_COLORS[ev.category] || CAT_COLORS.General;
 
   return (
+    <ModalPortal>
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[150] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onClick={onClose}>
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -93,5 +95,6 @@ export default function EventDetailModal({ event: ev, onClose, onRegister, isReg
         </div>
       </motion.div>
     </motion.div>
+    </ModalPortal>
   );
 }

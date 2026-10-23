@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import ModalPortal from "@/components/shared/ModalPortal";
 import { X, ShoppingBag, Heart, BookOpen, ChevronLeft, ChevronRight, Minus, Plus, Star, CreditCard } from "lucide-react";
 import PaymentMethodModal from "./PaymentMethodModal";
 
@@ -15,6 +16,7 @@ export default function ProductQuickView({ product, onClose, onAddToCart }) {
   const images = product.images?.length ? product.images : ["https://images.unsplash.com/photo-1507692049790-de58290a4334?w=800&q=80"];
 
   return (
+    <ModalPortal>
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -161,5 +163,6 @@ export default function ProductQuickView({ product, onClose, onAddToCart }) {
         )}
       </AnimatePresence>
     </motion.div>
+    </ModalPortal>
   );
 }
