@@ -133,7 +133,8 @@ Deno.serve(async (req) => {
     // Rule 2: Notify admin / form owner
     if (form.notify_email) {
       try {
-        const dataRows = Object.entries(data.data || {}).map(([k, v]) =>
+        const fileLabels = new Set((form.fields || []).filter((f) => f.type === "file").map((f) => f.label));
+        const dataRows = Object.entries(data.data || {}).map(([k, raw]) => [k, fileLabels.has(k) && raw ? "Archivo adjunto (ver en el panel)" : raw]).map(([k, v]) =>
           `<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06)">
             <span style="color:rgba(255,255,255,0.5);font-size:13px;font-family:sans-serif">${k}</span>
             <span style="color:rgba(255,255,255,0.8);font-size:13px;font-family:sans-serif;font-weight:bold">${v}</span>

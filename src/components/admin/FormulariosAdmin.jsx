@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Plus, Trash2, Eye, EyeOff, Edit2, X, Save, Users, FileText, BarChart3, ChevronDown, ChevronUp, CheckCircle, XCircle, Clock } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import FormBuilderModal from "./FormBuilderModal";
+import PrivateFileLink from "@/components/shared/PrivateFileLink";
 
 const CATEGORIES = ["Eventos", "Voluntariado", "Membresía", "Grupos", "Oración", "Mentoría", "Ministerios", "General"];
 const STATUS_STYLES = {
@@ -134,7 +135,7 @@ export default function FormulariosAdmin() {
                               {Object.entries(r.data || {}).map(([key, val]) => (
                                 <div key={key} className="bg-white/3 rounded-lg px-3 py-2">
                                   <p className="font-sans text-[10px] text-white/30 mb-0.5">{key}</p>
-                                  <p className="font-sans text-[12px] text-white/70">{String(val).startsWith("http") ? <a href={val} target="_blank" className="text-ndfm-gold underline">Ver archivo</a> : val || "—"}</p>
+                                  <p className="font-sans text-[12px] text-white/70">{String(val).startsWith("http") || f.fields?.some(fd => fd.label === key && fd.type === "file") ? <PrivateFileLink value={val} className="text-ndfm-gold underline" /> : val || "—"}</p>
                                 </div>
                               ))}
                             </div>

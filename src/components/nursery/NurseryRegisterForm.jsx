@@ -47,11 +47,11 @@ export default function NurseryRegisterForm({ onRefresh }) {
           <Upload size={14} className="text-ndfm-gold" /> <span className="font-sans text-[12px] font-bold text-white">Subir Foto</span>
           <input type="file" className="hidden" accept="image/*" onChange={async e => {
             const file = e.target.files[0]; if (!file) return;
-            const { file_url } = await base44.integrations.Core.UploadFile({ file });
-            setForm({...form, photo_url: file_url});
+            const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+            setForm({...form, photo_url: file_uri});
           }} />
         </label>
-        {form.photo_url && <img src={form.photo_url} className="w-16 h-16 rounded-xl object-cover mt-2 border border-white/10" />}
+        {form.photo_url && <PrivateImage src={form.photo_url} alt="Foto del niño" className="w-16 h-16 rounded-xl object-cover mt-2 border border-white/10" />}
       </div>
       <button type="submit" disabled={saving} className="w-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] py-3.5 rounded-xl shadow-gold disabled:opacity-40 transition-all">
         {saving ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin mx-auto" /> : "Registrar Niño"}

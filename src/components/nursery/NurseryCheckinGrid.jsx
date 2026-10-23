@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Baby, Clock, LogIn, LogOut, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { format } from "date-fns";
+import PrivateImage from "@/components/shared/PrivateImage";
 
 export default function NurseryCheckinGrid({ children, onRefresh, user }) {
   const [processing, setProcessing] = useState(null);
@@ -64,7 +65,7 @@ export default function NurseryCheckinGrid({ children, onRefresh, user }) {
                   <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse" />
                 </div>
                 <div className="w-12 h-12 rounded-full bg-emerald-500/15 flex items-center justify-center mx-auto mb-2 border border-emerald-500/20">
-                  {child.photo_url ? <img src={child.photo_url} className="w-full h-full rounded-full object-cover" /> : <Baby size={20} className="text-emerald-400" />}
+                  {child.photo_url ? <PrivateImage src={child.photo_url} className="w-full h-full rounded-full object-cover" /> : <Baby size={20} className="text-emerald-400" />}
                 </div>
                 <p className="font-sans font-bold text-white text-[13px]">{child.child_name}</p>
                 <p className="font-sans text-[10px] text-emerald-400 flex items-center justify-center gap-1 mt-1">
@@ -94,7 +95,7 @@ export default function NurseryCheckinGrid({ children, onRefresh, user }) {
             {registered.map(child => (
               <div key={child.id} className="bg-ndfm-surface border border-white/8 rounded-2xl p-4 text-center group hover:border-ndfm-gold/30 transition-all">
                 <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-2 border border-white/10">
-                  {child.photo_url ? <img src={child.photo_url} className="w-full h-full rounded-full object-cover" /> : <Baby size={20} className="text-white/30" />}
+                  {child.photo_url ? <PrivateImage src={child.photo_url} className="w-full h-full rounded-full object-cover" /> : <Baby size={20} className="text-white/30" />}
                 </div>
                 <p className="font-sans font-bold text-white/70 text-[13px]">{child.child_name}</p>
                 <p className="font-sans text-[10px] text-white/30">{child.parent_name}</p>

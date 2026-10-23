@@ -12,8 +12,8 @@ export default function TaskSubmitModal({ task, onClose, onSaved }) {
     const file = e.target.files[0];
     if (!file) return;
     setUploading(true);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
-    setFileUrl(file_url);
+    const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+    setFileUrl(file_uri);
     setUploading(false);
   };
 

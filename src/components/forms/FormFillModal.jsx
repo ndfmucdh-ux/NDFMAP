@@ -37,8 +37,8 @@ export default function FormFillModal({ form, user, onClose, onSubmit }) {
 
   const handleFileUpload = async (label, file) => {
     setUploading(true);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
-    setValue(label, file_url);
+    const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+    setValue(label, file_uri);
     setUploading(false);
   };
 
