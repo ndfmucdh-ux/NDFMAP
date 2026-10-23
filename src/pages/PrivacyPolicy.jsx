@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import SpaceFrame from "@/components/remodel/SpaceFrame";
 import { useLanguage } from "@/context/LanguageContext";
 import { POLICY_UPDATED, POLICY_INTRO, POLICY_SECTIONS, POLICY_CONTACT } from "@/data/privacyPolicy";
@@ -23,9 +22,9 @@ export default function PrivacyPolicy() {
         <section className="mt-9 rounded-2xl border border-calm-line bg-calm-paper p-5">
           <h2 className="font-heading text-xl font-bold">{contact.title}</h2>
           <p className="mt-2 text-[15px] leading-relaxed text-calm-muted">{contact.text}</p>
-          <Link to="/campus" className="mt-3 inline-flex min-h-11 items-center font-semibold text-calm-sage hover:underline">
-            {l === "en" ? "Find Us →" : "Encuéntranos →"}
-          </Link>
+          <a href={`mailto:${POLICY_CONTACT.email}`} className="mt-3 inline-flex min-h-11 items-center font-semibold text-calm-sage hover:underline">
+            {POLICY_CONTACT.email}
+          </a>
         </section>
       </article>
     </SpaceFrame>

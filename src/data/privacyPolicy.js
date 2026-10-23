@@ -116,6 +116,7 @@ export const POLICY_SECTIONS = [
 ];
 
 export const POLICY_CONTACT = {
-  es: { title: "Contacto", text: "Si tienes preguntas sobre esta política o sobre tus datos, comunícate con Nación de Fe Michigan a través de la página Encuéntranos de la app." },
-  en: { title: "Contact", text: "If you have questions about this policy or your data, contact Nación de Fe Michigan through the Find Us page in the app." },
+  email: "info@ndfmichigan.org",
+  es: { title: "Contacto", text: "Si tienes preguntas sobre esta política, o quieres pedir una copia, corrección o eliminación de tus datos, escríbenos a:" },
+  en: { title: "Contact", text: "If you have questions about this policy, or want to request a copy, correction or deletion of your data, email us at:" },
 };
