@@ -18,16 +18,19 @@ export default function DeleteAccountSection() {
     if (confirmText !== confirmWord) return;
     setDeleting(true);
     try {
-      await base44.auth.updateMe({ status: "deleted", deleted_at: new Date().toISOString() });
       await base44.functions.invoke("deleteMyAccount", {});
       await base44.auth.logout("/");
     } catch (error) {
       setDeleting(false);
-      toast({ title: en ? "We could not delete the account" : "No se pudo eliminar la cuenta", description: en ? "Please try again or contact an administrator." : "Intenta nuevamente o contacta a un administrador." });
+      const status = error?.response?.status;
+      toast({ title: en ? "We could not delete the account" : "No se pudo eliminar la cuenta", description: status === 403
+        ? (en ? "Leader and admin accounts must be removed by a super admin." : "Las cuentas de líderes y administradores deben ser eliminadas por un super admin.")
+        : (en ? "Please try again or contact an administrator." : "Intenta nuevamente o contacta a un administrador.") });
     }
   };
 
-  const close = () => { if (deleting) return; setShowConfirm(false); setConfirmText(""); };
+  const [step, setStep] = useState(1);
+  const close = () => { if (deleting) return; setShowConfirm(false); setConfirmText(""); setStep(1); };
 
   return (
     <>
@@ -43,6 +46,20 @@ export default function DeleteAccountSection() {
 
       {showConfirm && (
         <ConnectModal title={en ? "Are you sure?" : "¿Estás seguro?"} onClose={close}>
+          {step === 1 ? (
+          <div className="text-center">
+            <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-destructive/10 text-destructive"><AlertTriangle size={26} /></span>
+            <p className="mb-5 font-body text-sm leading-relaxed text-calm-muted">
+              {en ? "You will lose access to your profile, notes, progress and history. This cannot be undone." : "Perderás el acceso a tu perfil, notas, progreso e historial. Esto no se puede deshacer."}
+            </p>
+            <div className="flex gap-2">
+              <button onClick={close} className={`${calmSecondary} flex-1`}>{en ? "Cancel" : "Cancelar"}</button>
+              <button onClick={() => setStep(2)} className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-destructive px-6 font-body text-sm font-semibold text-destructive-foreground">
+                {en ? "Continue" : "Continuar"}
+              </button>
+            </div>
+          </div>
+          ) : (
           <div className="text-center">
             <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-destructive/10 text-destructive"><AlertTriangle size={26} /></span>
             <p className="mb-5 font-body text-sm leading-relaxed text-calm-muted">
@@ -59,6 +76,7 @@ export default function DeleteAccountSection() {
               </button>
             </div>
           </div>
+          )}
         </ConnectModal>
       )}
     </>

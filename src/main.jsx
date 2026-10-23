@@ -2,9 +2,9 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from '@/App.jsx'
 import '@/index.css'
-import { applyTheme } from '@/components/home/ThemeToggle'
+import { applyTheme, initialTheme } from '@/components/home/ThemeToggle'
 
-applyTheme(localStorage.getItem('ndfm-theme') || 'day');
+applyTheme(initialTheme());
 
 // Reinforce iOS swipe-back fix at JS entry point
 if ('scrollRestoration' in window.history) {

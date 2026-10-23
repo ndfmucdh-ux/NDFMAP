@@ -1,17 +1,20 @@
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigationType } from "react-router-dom";
 
 /**
- * Route-level page wrapper. Renders instantly with no fade, so iOS swipe-back
- * never reveals an empty background between screens.
+ * Route-level page wrapper. Forward navigation (PUSH/REPLACE) gets a short
+ * transform + opacity slide-in; back/forward (POP, incl. iOS swipe-back) is instant.
  */
 export default function PageTransition({ children }) {
   const location = useLocation();
+  const navType = useNavigationType();
+  const isHome = location.pathname === '/';
+  const animate = !isHome && navType !== 'POP';
 
   return (
     <div
       key={location.pathname}
       data-route={location.pathname}
-      className={location.pathname === '/' ? 'h-full min-h-0 no-global-pad bg-transparent' : 'no-global-pad bg-calm-bg'}
+      className={`${isHome ? 'h-full min-h-0 bg-transparent' : 'bg-calm-bg'} no-global-pad${animate ? ' page-enter' : ''}`}
     >
       {children}
     </div>

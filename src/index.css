@@ -332,6 +332,11 @@ canvas, pre, code, .recharts-wrapper, .recharts-surface,
   -webkit-user-modify: read-only;
 }
 
+/* Forward route entrance: compositor-only (transform + opacity), never starts fully transparent. */
+@keyframes pageEnter { from { opacity: 0.6; transform: translate3d(14px, 0, 0); } to { opacity: 1; transform: none; } }
+.page-enter { animation: pageEnter 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .page-enter { animation: none; } }
+
 /* Quick page fade-in to mask reload flash */
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
