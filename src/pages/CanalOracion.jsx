@@ -116,7 +116,7 @@ export default function CanalOracion() {
           xpReward={30}
         />
       </div>
-      <div className="flex-1 max-w-[1300px] mx-auto w-full px-4 lg:px-6 py-6 pb-[calc(90px+env(safe-area-inset-bottom))] lg:pb-10">
+      <div className="flex-1 max-w-[1300px] mx-auto w-full px-4 lg:px-6 py-6 pb-6 lg:pb-10">
         {loading ? (
           <div className="flex justify-center py-20"><div className="w-8 h-8 border-4 border-ndfm-gold/30 border-t-ndfm-gold rounded-full animate-spin" /></div>
         ) : (

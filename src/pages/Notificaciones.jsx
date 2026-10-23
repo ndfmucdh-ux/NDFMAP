@@ -43,7 +43,7 @@ export default function Notificaciones() {
   return (
     <div className="bg-ndfm-dark min-h-screen flex flex-col">
       <Nav />
-      <div className="pt-24 lg:pt-32 px-4 lg:px-6 max-w-[800px] mx-auto min-h-[600px] flex-1 w-full pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-16">
+      <div className="pt-24 lg:pt-32 px-4 lg:px-6 max-w-[800px] mx-auto min-h-[600px] flex-1 w-full pb-6 lg:pb-16">
         <BackButton />
         <div className="mt-8 flex flex-col md:flex-row md:items-center justify-between mb-8 border-b border-white/10 pb-6 gap-4">
           <div>

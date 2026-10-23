@@ -56,6 +56,7 @@
     scroll-behavior: auto;
     overflow-x: hidden;
     touch-action: pan-x pan-y;
+    overscroll-behavior: none;
     background-color: hsl(var(--calm-bg));
     -webkit-overflow-scrolling: touch;
     /* iOS: Disable text size adjustment to prevent layout shifts */
@@ -656,6 +657,13 @@ html.light:not(.theme-night), html.theme-day { color-scheme: light; }
   .min-h-screen:not(.no-global-pad) {
     padding-bottom: calc(54px + env(safe-area-inset-bottom));
   }
+  /* Only the outermost page container clears the tab bar — nested ones never stack extra space. */
+  .min-h-screen:not(.no-global-pad) :is(.min-h-screen, .calm-space),
+  :is(.calm-space, .calm-home) .min-h-screen {
+    padding-bottom: 0 !important;
+  }
+  /* Use the real visible height so pages fill the screen exactly, never taller. */
+  .min-h-screen { min-height: 100dvh; }
 
   /* ═══ Backdrop-filter perf — limit blur radius on low-end devices ═══ */
   .backdrop-blur-xl {

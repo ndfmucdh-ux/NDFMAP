@@ -130,7 +130,7 @@ export default function CampusReportes() {
         </div>
       </div>
 
-      <div className="max-w-[1200px] mx-auto px-4 lg:px-20 py-8 space-y-8 pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-16">
+      <div className="max-w-[1200px] mx-auto px-4 lg:px-20 py-8 space-y-8 pb-6 lg:pb-16">
         {/* Campus Selector */}
         <CampusSelectorBar
           campuses={campuses}

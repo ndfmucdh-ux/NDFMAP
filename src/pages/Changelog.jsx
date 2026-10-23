@@ -41,7 +41,7 @@ export default function Changelog() {
   return (
     <div className="bg-ndfm-dark min-h-screen">
       <Nav />
-      <div className="pt-24 lg:pt-28 pb-[calc(80px+env(safe-area-inset-bottom))] lg:pb-16 px-4 lg:px-20 max-w-[800px] mx-auto">
+      <div className="pt-24 lg:pt-28 pb-6 lg:pb-16 px-4 lg:px-20 max-w-[800px] mx-auto">
         <div className="mb-2"><BackButton /></div>
         <div className="flex items-center justify-between mb-8">
           <div>

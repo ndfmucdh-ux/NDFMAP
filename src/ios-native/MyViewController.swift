@@ -16,6 +16,9 @@ class MyViewController: CAPBridgeViewController {
         webView?.scrollView.contentInset = .zero
         webView?.scrollView.scrollIndicatorInsets = .zero
         webView?.allowsBackForwardNavigationGestures = true
+        // Tight, non-rubber-band scrolling: pages stop exactly at their edges.
+        webView?.scrollView.bounces = false
+        webView?.scrollView.alwaysBounceVertical = false
         
         // Also set the view background for the absolute last layer
         view.backgroundColor = bgColor

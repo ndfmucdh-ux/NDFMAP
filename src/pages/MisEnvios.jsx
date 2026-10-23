@@ -158,7 +158,7 @@ export default function MisEnvios() {
         <div className="max-w-[800px] mx-auto"><BackButton fallback="/perfil" /></div>
       </div>
 
-      <div className="max-w-[800px] mx-auto px-4 lg:px-6 py-8 pb-[calc(100px+env(safe-area-inset-bottom))] lg:pb-16">
+      <div className="max-w-[800px] mx-auto px-4 lg:px-6 py-8 pb-6 lg:pb-16">
         {/* Header */}
         <div className="mb-8">
           <h1 className="font-serif font-black text-white text-[28px] lg:text-[36px] mb-2">{lang === 'en' ? 'My Submissions' : 'Mis Envíos'}</h1>

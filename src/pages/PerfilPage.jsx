@@ -47,7 +47,7 @@ export default function PerfilPage() {
   return (
     <div className="calm-home min-h-screen bg-calm-bg font-body text-calm-ink">
       <Nav />
-      <main className="mx-auto w-full max-w-[1100px] px-4 pb-[calc(96px+env(safe-area-inset-bottom))] pt-6 lg:px-8 lg:pb-16 lg:pt-28">
+      <main className="mx-auto w-full max-w-[1100px] px-4 pb-6 pt-6 lg:px-8 lg:pb-16 lg:pt-28">
         {!user ? (
           <AccountGate
             title={tx("Crea tu perfil NDFM", "Create your NDFM profile")}

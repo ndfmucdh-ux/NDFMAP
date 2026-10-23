@@ -14,7 +14,7 @@ function App() {
     <AuthProvider>
       <QueryClientProvider client={queryClientInstance}>
         <LanguageProvider>
-          <Router>
+          <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
             <FirstTimeSplash />
             <AuthGate />
             <DeferredChatWidget />
