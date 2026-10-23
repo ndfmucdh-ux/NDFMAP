@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import { X, Save, Upload, Trash2 } from "lucide-react";
 
@@ -49,9 +50,9 @@ export default function SalaFormModal({ sala, onClose, onSaved }) {
         <div className="p-5 space-y-4">
           <input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="Nombre de la Sala *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[14px] focus:border-ndfm-gold outline-none" />
           <textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} placeholder="Descripción / propósito..." rows={2} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none resize-none" />
-          <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className="w-full px-4 py-3 bg-ndfm-surface border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+          <NativeSelect value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className="w-full px-4 py-3 bg-ndfm-surface border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
             {CATEGORIES.map(c => <option key={c} value={c} className="bg-ndfm-dark">{c}</option>)}
-          </select>
+          </NativeSelect>
           <input value={form.leader_email} onChange={e => setForm({ ...form, leader_email: e.target.value })} placeholder="Email del líder de la sala" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
           
           {/* Image */}

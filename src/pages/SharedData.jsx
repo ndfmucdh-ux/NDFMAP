@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { toast } from "sonner";
@@ -150,7 +151,7 @@ export default function SharedData() {
               placeholder="Buscar..."
               className="w-full bg-white/3 border border-white/6 rounded-xl pl-9 pr-4 py-2.5 text-white/70 font-sans text-[12px] focus:border-ndfm-gold/30 outline-none" />
           </div>
-          <select value={catFilter} onChange={e => setCatFilter(e.target.value)}
+          <NativeSelect value={catFilter} onChange={e => setCatFilter(e.target.value)}
             className="bg-white/3 border border-white/6 rounded-xl px-3 py-2.5 text-white/50 font-sans text-[11px] focus:border-ndfm-gold/30 outline-none">
             <option value="all">Todas</option>
             <option value="nota">Notas</option>
@@ -159,7 +160,7 @@ export default function SharedData() {
             <option value="reporte">Reportes</option>
             <option value="lista">Listas</option>
             <option value="otro">Otro</option>
-          </select>
+          </NativeSelect>
         </div>
 
         {/* Items */}

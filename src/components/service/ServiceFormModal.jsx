@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { X, Plus, Trash2, Library, Sparkles } from "lucide-react";
 import { format } from "date-fns";
 import DraggableRunOfShow from "./DraggableRunOfShow";
@@ -78,7 +79,7 @@ export default function ServiceFormModal({ service, selectedDate, onSave, onClos
             <div className="grid grid-cols-3 gap-3">
               <div><label className={labelClass}>Hora</label><input value={form.time} onChange={e => setForm({ ...form, time: e.target.value })} className={inputClass} /></div>
               <div><label className={labelClass}>Tipo</label>
-                <select value={form.type} onChange={e => setForm({ ...form, type: e.target.value })} className={inputClass}>
+                <NativeSelect value={form.type} onChange={e => setForm({ ...form, type: e.target.value })} className={inputClass}>
                   <option value="servicio_dominical">Dominical</option>
                   <option value="servicio_miercoles">Miércoles</option>
                   <option value="especial">Especial</option>
@@ -87,16 +88,16 @@ export default function ServiceFormModal({ service, selectedDate, onSave, onClos
                   <option value="vigilia">Vigilia</option>
                   <option value="ensayo">Ensayo</option>
                   <option value="otro">Otro</option>
-                </select>
+                </NativeSelect>
               </div>
               <div><label className={labelClass}>Estado</label>
-                <select value={form.status} onChange={e => setForm({ ...form, status: e.target.value })} className={inputClass}>
+                <NativeSelect value={form.status} onChange={e => setForm({ ...form, status: e.target.value })} className={inputClass}>
                   <option value="borrador">Borrador</option>
                   <option value="planificado">Planificado</option>
                   <option value="confirmado">Confirmado</option>
                   <option value="completado">Completado</option>
                   <option value="cancelado">Cancelado</option>
-                </select>
+                </NativeSelect>
               </div>
             </div>
             <div className="grid grid-cols-3 gap-3">
@@ -161,9 +162,9 @@ export default function ServiceFormModal({ service, selectedDate, onSave, onClos
               <label className={labelClass}>Slides / Gráficos</label>
               {(form.graphics_slides || []).map((sl, i) => (
                 <div key={i} className="flex gap-2 mb-2 items-center">
-                  <select value={sl.type || "slide"} onChange={e => { const s = [...(form.graphics_slides||[])]; s[i] = { ...s[i], type: e.target.value }; setForm({ ...form, graphics_slides: s }); }} className={`${inputClass} w-28`}>
+                  <NativeSelect value={sl.type || "slide"} onChange={e => { const s = [...(form.graphics_slides||[])]; s[i] = { ...s[i], type: e.target.value }; setForm({ ...form, graphics_slides: s }); }} className={`${inputClass} w-28`}>
                     <option value="slide">Slide</option><option value="lower_third">Lower Third</option><option value="background">Background</option><option value="countdown">Countdown</option><option value="lyrics">Lyrics</option>
-                  </select>
+                  </NativeSelect>
                   <input placeholder="Contenido" value={sl.content || ""} onChange={e => { const s = [...(form.graphics_slides||[])]; s[i] = { ...s[i], content: e.target.value }; setForm({ ...form, graphics_slides: s }); }} className={`${inputClass} flex-1`} />
                   <button onClick={() => setForm({ ...form, graphics_slides: (form.graphics_slides||[]).filter((_, j) => j !== i) })} className="text-red-400/50 hover:text-red-400"><Trash2 size={14} /></button>
                 </div>
@@ -189,9 +190,9 @@ export default function ServiceFormModal({ service, selectedDate, onSave, onClos
               {(form.media_assets || []).map((m, i) => (
                 <div key={i} className="bg-white/3 border border-white/8 rounded-xl p-3 space-y-2 mb-2">
                   <div className="flex gap-2 items-center">
-                    <select value={m.type || "video"} onChange={e => { const a = [...(form.media_assets||[])]; a[i] = { ...a[i], type: e.target.value }; setForm({ ...form, media_assets: a }); }} className={`${inputClass} w-28`}>
+                    <NativeSelect value={m.type || "video"} onChange={e => { const a = [...(form.media_assets||[])]; a[i] = { ...a[i], type: e.target.value }; setForm({ ...form, media_assets: a }); }} className={`${inputClass} w-28`}>
                       <option value="video">Video</option><option value="image">Imagen</option><option value="audio">Audio</option><option value="document">Documento</option>
-                    </select>
+                    </NativeSelect>
                     <input placeholder="URL" value={m.url || ""} onChange={e => { const a = [...(form.media_assets||[])]; a[i] = { ...a[i], url: e.target.value }; setForm({ ...form, media_assets: a }); }} className={`${inputClass} flex-1`} />
                     <button onClick={() => setForm({ ...form, media_assets: (form.media_assets||[]).filter((_, j) => j !== i) })} className="text-red-400/50 hover:text-red-400"><Trash2 size={14} /></button>
                   </div>

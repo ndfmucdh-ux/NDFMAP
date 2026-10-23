@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
@@ -350,9 +351,9 @@ export default function RutasAprendizaje() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block font-sans text-[10px] text-white/40 uppercase mb-1">Nivel que desbloquea</label>
-                  <select value={formRuta.level || "Semilla"} onChange={e => setFormRuta({...formRuta, level: e.target.value, level_order: LEVEL_NAMES.indexOf(e.target.value)})} className="w-full px-3 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px]">
+                  <NativeSelect value={formRuta.level || "Semilla"} onChange={e => setFormRuta({...formRuta, level: e.target.value, level_order: LEVEL_NAMES.indexOf(e.target.value)})} className="w-full px-3 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px]">
                     {LEVEL_NAMES.map(l => <option key={l} value={l}>{LEVEL_ICONS[l]} {l}</option>)}
-                  </select>
+                  </NativeSelect>
                 </div>
                 <div>
                   <label className="block font-sans text-[10px] text-white/40 uppercase mb-1">Puntos requeridos</label>
@@ -409,7 +410,7 @@ export default function RutasAprendizaje() {
                     const steps = [...formRuta.steps]; steps[i] = {...steps[i], description: e.target.value}; setFormRuta({...formRuta, steps});
                   }} rows={2} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[12px] mb-2 outline-none focus:border-ndfm-gold resize-none" />
                   <div className="grid grid-cols-3 gap-2">
-                    <select value={s.type} onChange={e => {
+                    <NativeSelect value={s.type} onChange={e => {
                       const steps = [...formRuta.steps]; steps[i] = {...steps[i], type: e.target.value}; setFormRuta({...formRuta, steps});
                     }} className="px-2 py-1.5 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[11px]">
                       <option value="reading">Lectura</option>
@@ -418,7 +419,7 @@ export default function RutasAprendizaje() {
                       <option value="casa_clase">Casa de Vida</option>
                       <option value="devocional">Devocional</option>
                       <option value="voluntariado">Voluntariado</option>
-                    </select>
+                    </NativeSelect>
                     <input type="number" value={s.points} onChange={e => {
                       const steps = [...formRuta.steps]; steps[i] = {...steps[i], points: parseInt(e.target.value)||10}; setFormRuta({...formRuta, steps});
                     }} className="px-2 py-1.5 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[11px] outline-none" placeholder="Pts" />
@@ -437,14 +438,14 @@ export default function RutasAprendizaje() {
               <h5 className="font-sans font-bold text-[12px] uppercase text-white/60">Añadir Nuevo Paso</h5>
               <input value={newStep.title} onChange={e => setNewStep({...newStep, title: e.target.value})} placeholder="Título del paso" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] outline-none" />
               <div className="grid grid-cols-2 gap-4">
-                <select value={newStep.type} onChange={e => setNewStep({...newStep, type: e.target.value})} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px]">
+                <NativeSelect value={newStep.type} onChange={e => setNewStep({...newStep, type: e.target.value})} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px]">
                 <option value="reading">Lectura Bíblica</option>
                 <option value="sermon">Video / Sermón</option>
                 <option value="task">Tarea Práctica</option>
                 <option value="casa_clase">Clase Casa de Vida</option>
                 <option value="devocional">Devocional</option>
                 <option value="voluntariado">Servicio Voluntario</option>
-                </select>
+                </NativeSelect>
                 <input type="number" value={newStep.points} onChange={e => setNewStep({...newStep, points: parseInt(e.target.value)||10})} placeholder="Puntos" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] outline-none" />
               </div>
               <textarea value={newStep.description} onChange={e => setNewStep({...newStep, description: e.target.value})} placeholder="Instrucciones..." rows={2} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] outline-none" />

@@ -1,4 +1,5 @@
 import Nav from "../components/Nav";
+import NativeSelect from "@/components/ui/NativeSelect";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
@@ -177,9 +178,9 @@ export default function DirectorioTalentos() {
               {/* Category dropdown */}
               <div>
                 <label className="block font-sans text-[10px] text-white/40 uppercase mb-1">Categoría de Talento</label>
-                <select value={formData.talent_category} onChange={e => setFormData({...formData, talent_category: e.target.value, talents: []})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+                <NativeSelect value={formData.talent_category} onChange={e => setFormData({...formData, talent_category: e.target.value, talents: []})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
                   {TALENT_CATEGORIES.filter(c => c !== "Todos").map(c => <option key={c} value={c}>{c}</option>)}
-                </select>
+                </NativeSelect>
               </div>
 
               {/* Talent chips */}

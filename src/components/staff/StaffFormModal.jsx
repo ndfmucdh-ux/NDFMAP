@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { X, Save, Upload, Trash2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import AiImageGenerator from "../AiImageGenerator";
@@ -104,9 +105,9 @@ export default function StaffFormModal({ member, onClose, onSaved }) {
           <input value={form.full_name} onChange={e => setForm({ ...form, full_name: e.target.value })} placeholder="Nombre Completo *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[14px] focus:border-ndfm-gold outline-none" />
           <input value={form.role} onChange={e => setForm({ ...form, role: e.target.value })} placeholder="Cargo / Título (ej: Pastor Principal)" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[14px] focus:border-ndfm-gold outline-none" />
           
-          <select value={form.team} onChange={e => setForm({ ...form, team: e.target.value })} className="w-full px-4 py-3 bg-ndfm-surface border border-white/10 rounded-xl text-white font-sans text-[14px] focus:border-ndfm-gold outline-none">
+          <NativeSelect value={form.team} onChange={e => setForm({ ...form, team: e.target.value })} className="w-full px-4 py-3 bg-ndfm-surface border border-white/10 rounded-xl text-white font-sans text-[14px] focus:border-ndfm-gold outline-none">
             {TEAMS.map(t => <option key={t} value={t} className="bg-ndfm-dark">{t}</option>)}
-          </select>
+          </NativeSelect>
 
           <textarea value={form.bio} onChange={e => setForm({ ...form, bio: e.target.value })} placeholder="Biografía breve..." rows={3} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[14px] focus:border-ndfm-gold outline-none resize-none" />
 

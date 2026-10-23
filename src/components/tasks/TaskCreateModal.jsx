@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { X, Save } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -50,34 +51,34 @@ export default function TaskCreateModal({ onClose, onSaved }) {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block font-sans text-[10px] text-white/40 uppercase tracking-wider mb-1">Tipo</label>
-              <select value={form.type} onChange={e => set("type", e.target.value)}
+              <NativeSelect value={form.type} onChange={e => set("type", e.target.value)}
                 className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-[13px] text-white focus:border-ndfm-gold outline-none">
                 <option value="tarea">Tarea</option>
                 <option value="examen">Examen</option>
                 <option value="quiz">Quiz</option>
                 <option value="trabajo">Trabajo</option>
-              </select>
+              </NativeSelect>
             </div>
             <div>
               <label className="block font-sans text-[10px] text-white/40 uppercase tracking-wider mb-1">Prioridad</label>
-              <select value={form.priority} onChange={e => set("priority", e.target.value)}
+              <NativeSelect value={form.priority} onChange={e => set("priority", e.target.value)}
                 className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-[13px] text-white focus:border-ndfm-gold outline-none">
                 <option value="baja">Baja</option>
                 <option value="media">Media</option>
                 <option value="alta">Alta</option>
                 <option value="urgente">Urgente</option>
-              </select>
+              </NativeSelect>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block font-sans text-[10px] text-white/40 uppercase tracking-wider mb-1">Ámbito</label>
-              <select value={form.scope} onChange={e => set("scope", e.target.value)}
+              <NativeSelect value={form.scope} onChange={e => set("scope", e.target.value)}
                 className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-[13px] text-white focus:border-ndfm-gold outline-none">
                 <option value="general">General</option>
                 <option value="evento">Evento</option>
                 <option value="ministerio">Ministerio</option>
-              </select>
+              </NativeSelect>
             </div>
             <div>
               <label className="block font-sans text-[10px] text-white/40 uppercase tracking-wider mb-1">Fecha Límite</label>
@@ -88,21 +89,21 @@ export default function TaskCreateModal({ onClose, onSaved }) {
           {form.scope === "evento" && (
             <div>
               <label className="block font-sans text-[10px] text-white/40 uppercase tracking-wider mb-1">Evento</label>
-              <select value={form.evento_id} onChange={e => set("evento_id", e.target.value)}
+              <NativeSelect value={form.evento_id} onChange={e => set("evento_id", e.target.value)}
                 className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-[13px] text-white focus:border-ndfm-gold outline-none">
                 <option value="">— Seleccionar —</option>
                 {events.map(ev => <option key={ev.id} value={ev.id}>{ev.title}</option>)}
-              </select>
+              </NativeSelect>
             </div>
           )}
           {form.scope === "ministerio" && (
             <div>
               <label className="block font-sans text-[10px] text-white/40 uppercase tracking-wider mb-1">Ministerio</label>
-              <select value={form.ministerio_id} onChange={e => set("ministerio_id", e.target.value)}
+              <NativeSelect value={form.ministerio_id} onChange={e => set("ministerio_id", e.target.value)}
                 className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-[13px] text-white focus:border-ndfm-gold outline-none">
                 <option value="">— Seleccionar —</option>
                 {ministries.map(m => <option key={m.id} value={m.id}>{m.name || m.title}</option>)}
-              </select>
+              </NativeSelect>
             </div>
           )}
           <div className="grid grid-cols-2 gap-3">

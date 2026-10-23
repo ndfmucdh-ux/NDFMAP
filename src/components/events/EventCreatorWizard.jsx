@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { motion } from "framer-motion";
 import { X, Sparkles, Calendar, MapPin, Clock, Users, Image, Wand2, Loader2, ChevronRight, ChevronLeft, CheckCircle2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
@@ -144,9 +145,9 @@ export default function EventCreatorWizard({ onClose, onCreated }) {
                 <input value={form.location} onChange={e => setForm({ ...form, location: e.target.value })} placeholder="Lugar" className="w-full pl-9 pr-3 py-3 font-sans text-[13px] text-white bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold outline-none" />
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className="px-4 py-3 font-sans text-[13px] text-white bg-ndfm-surface border border-white/10 rounded-xl focus:border-ndfm-gold outline-none">
+                <NativeSelect value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className="px-4 py-3 font-sans text-[13px] text-white bg-ndfm-surface border border-white/10 rounded-xl focus:border-ndfm-gold outline-none">
                   {CATEGORIES.map(c => <option key={c} value={c} className="bg-ndfm-dark">{c}</option>)}
-                </select>
+                </NativeSelect>
                 <div className="relative">
                   <Users size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-ndfm-gold/50" />
                   <input type="number" value={form.capacity} onChange={e => setForm({ ...form, capacity: parseInt(e.target.value) || 0 })} placeholder="Capacidad" className="w-full pl-9 pr-3 py-3 font-sans text-[13px] text-white bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold outline-none" />

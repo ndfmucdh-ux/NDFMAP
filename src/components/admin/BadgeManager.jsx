@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import { Award, Plus, Edit, Trash2, X, Zap, Star, BookOpen, Heart, Users, Shield, Gift } from "lucide-react";
 
@@ -132,11 +133,11 @@ export default function BadgeManager() {
               <div className="grid grid-cols-3 gap-3">
                 <div>
                   <label className="block font-sans text-[10px] text-white/40 mb-1">Categoría</label>
-                  <select value={form.category} onChange={e => setForm({...form, category: e.target.value})} className="w-full px-3 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[12px]">
+                  <NativeSelect value={form.category} onChange={e => setForm({...form, category: e.target.value})} className="w-full px-3 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[12px]">
                     {Object.entries(CATEGORY_CONFIG).map(([k, v]) => (
                       <option key={k} value={k}>{v.label}</option>
                     ))}
-                  </select>
+                  </NativeSelect>
                 </div>
                 <div>
                   <label className="block font-sans text-[10px] text-white/40 mb-1">Umbral</label>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import { Building2, Users, MapPin, Activity, BarChart3, Eye, Edit2, Trash2, X } from "lucide-react";
 
@@ -139,10 +140,10 @@ export default function CampusMasterView({ campuses, onSelectCampus, onCampusDel
                 <input value={editForm.code} onChange={e => setEditForm({...editForm, code: e.target.value.toUpperCase()})} placeholder="Código de Campus" className="w-full px-4 py-3 font-sans text-[13px] bg-black/30 border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none tracking-widest" type="password" autoComplete="off" />
                 <span className="absolute right-3 top-1/2 -translate-y-1/2 font-sans text-[9px] text-white/25">Oculto</span>
               </div>
-              <select value={editForm.status} onChange={e => setEditForm({...editForm, status: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-ndfm-surface border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none">
+              <NativeSelect value={editForm.status} onChange={e => setEditForm({...editForm, status: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-ndfm-surface border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none">
                 <option value="active">Activo</option>
                 <option value="pending">Pendiente</option>
-              </select>
+              </NativeSelect>
               <button onClick={handleSaveEdit} className="w-full py-3 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light transition-all">Guardar Cambios</button>
             </div>
           </div>

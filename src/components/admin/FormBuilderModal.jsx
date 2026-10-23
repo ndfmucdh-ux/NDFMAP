@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { X, Save, Plus, Trash2, GripVertical, Upload } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import AiImageGenerator from "../AiImageGenerator";
@@ -76,14 +77,14 @@ export default function FormBuilderModal({ initial, onSave, onClose }) {
             className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none resize-none" />
 
           <div className="grid grid-cols-2 gap-3">
-            <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className="px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+            <NativeSelect value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className="px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
               {CATEGORIES.map(c => <option key={c} value={c} className="bg-ndfm-dark">{c}</option>)}
-            </select>
-            <select value={form.status} onChange={e => setForm({ ...form, status: e.target.value })} className="px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+            </NativeSelect>
+            <NativeSelect value={form.status} onChange={e => setForm({ ...form, status: e.target.value })} className="px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
               <option value="borrador" className="bg-ndfm-dark">Borrador</option>
               <option value="activo" className="bg-ndfm-dark">Activo</option>
               <option value="cerrado" className="bg-ndfm-dark">Cerrado</option>
-            </select>
+            </NativeSelect>
           </div>
 
           {/* Image */}
@@ -117,10 +118,10 @@ export default function FormBuilderModal({ initial, onSave, onClose }) {
                 <div className="flex items-center gap-2 mb-3">
                   <GripVertical size={14} className="text-white/20" />
                   <span className="font-sans text-[11px] font-bold text-ndfm-gold">#{fi + 1}</span>
-                  <select value={field.type} onChange={e => updateField(fi, "type", e.target.value)}
+                  <NativeSelect value={field.type} onChange={e => updateField(fi, "type", e.target.value)}
                     className="px-2 py-1 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[11px] outline-none">
                     {FIELD_TYPES.map(t => <option key={t.value} value={t.value} className="bg-ndfm-dark">{t.label}</option>)}
-                  </select>
+                  </NativeSelect>
                   <label className="flex items-center gap-1 ml-auto font-sans text-[10px] text-white/30 cursor-pointer">
                     <input type="checkbox" checked={field.required} onChange={e => updateField(fi, "required", e.target.checked)} className="rounded" /> Requerido
                   </label>

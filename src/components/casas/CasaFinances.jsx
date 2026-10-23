@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import { Plus, X, TrendingUp, TrendingDown, DollarSign } from "lucide-react";
 import { toast } from "sonner";
@@ -92,13 +93,13 @@ export default function CasaFinances({ casa, user }) {
             </div>
             <div className="space-y-3">
               <input type="date" value={form.date} onChange={e => setForm({...form, date: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
-              <select value={form.type} onChange={e => setForm({...form, type: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+              <NativeSelect value={form.type} onChange={e => setForm({...form, type: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
                 <option value="ofrenda">Ofrenda</option>
                 <option value="diezmo">Diezmo</option>
                 <option value="donacion">Donación</option>
                 <option value="gasto">Gasto</option>
                 <option value="otro">Otro</option>
-              </select>
+              </NativeSelect>
               <input type="number" step="0.01" value={form.amount} onChange={e => setForm({...form, amount: e.target.value})} placeholder="Monto ($) *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
               <input value={form.description} onChange={e => setForm({...form, description: e.target.value})} placeholder="Descripción" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
               <button onClick={handleAdd} disabled={saving || !form.amount} className="w-full py-3 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] rounded-xl disabled:opacity-40">{saving ? "Guardando..." : "Registrar"}</button>

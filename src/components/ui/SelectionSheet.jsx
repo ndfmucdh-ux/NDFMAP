@@ -5,16 +5,17 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import { nativeHaptics } from "@/lib/native";
 
-export default function SelectionSheet({ label, value, onChange, options = [], placeholder = "Seleccionar", className = "", disabled = false, hideLabel = false }) {
+export default function SelectionSheet({ label, value, onChange, options = [], placeholder = "Seleccionar", className = "", disabled = false, hideLabel = false, triggerClassName, id: idProp, ...triggerProps }) {
   const [open, setOpen] = useState(false);
-  const id = useId();
+  const generatedId = useId();
+  const id = idProp || generatedId;
   const selected = options.find(option => option.value === value);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <div className={className}>
         {label && !hideLabel && <label htmlFor={id} className="block font-body text-xs text-calm-muted mb-2">{label}</label>}
         <DialogTrigger asChild>
-          <button id={id} type="button" disabled={disabled} aria-label={label || placeholder} className="w-full min-h-11 flex items-center justify-between gap-3 px-4 py-3 bg-calm-paper border border-calm-line rounded-xl text-calm-ink font-body text-sm disabled:opacity-50">
+          <button id={id} type="button" disabled={disabled} aria-label={label || placeholder} aria-haspopup="dialog" {...triggerProps} className={triggerClassName ? `min-h-11 flex items-center justify-between gap-2 text-left disabled:opacity-50 ${triggerClassName}` : "w-full min-h-11 flex items-center justify-between gap-3 px-4 py-3 bg-calm-paper border border-calm-line rounded-xl text-calm-ink font-body text-sm disabled:opacity-50"}>
             <span className="truncate">{selected?.label || placeholder}</span><ChevronDown size={16} className="shrink-0" />
           </button>
         </DialogTrigger>

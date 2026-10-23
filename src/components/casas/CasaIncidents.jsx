@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import { Plus, X, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
@@ -64,11 +65,11 @@ export default function CasaIncidents({ casa, user }) {
                   <span className="font-sans font-bold text-white text-[13px]">{TYPE_LABELS[inc.type]}</span>
                   <span className={`font-sans text-[9px] font-bold px-2 py-0.5 rounded-full border ${SEV_COLORS[inc.severity]}`}>{inc.severity}</span>
                 </div>
-                <select value={inc.status} onChange={e => updateStatus(inc, e.target.value)} className="bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[10px] px-2 py-1 focus:border-ndfm-gold outline-none">
+                <NativeSelect value={inc.status} onChange={e => updateStatus(inc, e.target.value)} className="bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[10px] px-2 py-1 focus:border-ndfm-gold outline-none">
                   <option value="abierto">Abierto</option>
                   <option value="en_proceso">En Proceso</option>
                   <option value="cerrado">Cerrado</option>
-                </select>
+                </NativeSelect>
               </div>
               <p className="font-sans text-white/60 text-[12px] mb-1">{inc.description}</p>
               {inc.persons_involved && <p className="font-sans text-[10px] text-white/30">Involucrados: {inc.persons_involved}</p>}
@@ -89,15 +90,15 @@ export default function CasaIncidents({ casa, user }) {
             <div className="space-y-3">
               <input type="date" value={form.date} onChange={e => setForm({...form, date: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
               <div className="grid grid-cols-2 gap-3">
-                <select value={form.type} onChange={e => setForm({...form, type: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+                <NativeSelect value={form.type} onChange={e => setForm({...form, type: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
                   {Object.entries(TYPE_LABELS).map(([k,v]) => <option key={k} value={k}>{v}</option>)}
-                </select>
-                <select value={form.severity} onChange={e => setForm({...form, severity: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+                </NativeSelect>
+                <NativeSelect value={form.severity} onChange={e => setForm({...form, severity: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
                   <option value="baja">Baja</option>
                   <option value="media">Media</option>
                   <option value="alta">Alta</option>
                   <option value="critica">Crítica</option>
-                </select>
+                </NativeSelect>
               </div>
               <textarea value={form.description} onChange={e => setForm({...form, description: e.target.value})} placeholder="Descripción detallada *" rows={3} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none resize-none" />
               <input value={form.persons_involved} onChange={e => setForm({...form, persons_involved: e.target.value})} placeholder="Personas involucradas" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />

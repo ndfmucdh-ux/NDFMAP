@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import { Sparkles, Send, Wand2, X, Loader2, CheckCircle } from "lucide-react";
 
@@ -76,23 +77,23 @@ export default function AiEmailComposer({ onClose }) {
               {/* Department */}
               <div>
                 <label className="block font-sans text-[10px] text-white/40 uppercase tracking-wider mb-1.5">Departamento</label>
-                <select value={department} onChange={e => setDepartment(e.target.value)}
+                <NativeSelect value={department} onChange={e => setDepartment(e.target.value)}
                   className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
                   {DEPARTMENTS.map(d => <option key={d} value={d}>{d}</option>)}
-                </select>
+                </NativeSelect>
               </div>
 
               {/* Language */}
               <div>
                 <label className="block font-sans text-[10px] text-white/40 uppercase tracking-wider mb-1.5">Idioma</label>
-                <select value={language} onChange={e => setLanguage(e.target.value)}
+                <NativeSelect value={language} onChange={e => setLanguage(e.target.value)}
                   className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
                   <option value="español">Español</option>
                   <option value="English">English</option>
                   <option value="Português">Português</option>
                   <option value="Français">Français</option>
                   <option value="Kreyòl Ayisyen">Kreyòl</option>
-                </select>
+                </NativeSelect>
               </div>
 
               {/* Purpose */}

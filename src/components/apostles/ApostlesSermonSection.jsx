@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { Plus, X, Search, Upload, FileText } from "lucide-react";
@@ -101,11 +102,11 @@ export default function ApostlesSermonSection() {
             </div>
             <div className="space-y-4">
               <input value={formData.title} onChange={e => setFormData({ ...formData, title: e.target.value })} placeholder="Título *" className="w-full px-4 py-3 font-sans text-[13px] bg-black/30 border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none" />
-              <select value={formData.speaker} onChange={e => setFormData({ ...formData, speaker: e.target.value })} className="w-full px-4 py-3 font-sans text-[13px] bg-ndfm-surface border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none">
+              <NativeSelect value={formData.speaker} onChange={e => setFormData({ ...formData, speaker: e.target.value })} className="w-full px-4 py-3 font-sans text-[13px] bg-ndfm-surface border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none">
                 <option value="">Predicador *</option>
                 <option value="Ap. Rafael Mojica">Ap. Rafael Mojica</option>
                 <option value="Ap. Claribel Mojica">Ap. Claribel Mojica</option>
-              </select>
+              </NativeSelect>
               <input value={formData.series} onChange={e => setFormData({ ...formData, series: e.target.value })} placeholder="Serie" className="w-full px-4 py-3 font-sans text-[13px] bg-black/30 border border-white/10 rounded-xl text-white focus:border-ndfm-gold outline-none" />
               <div className="grid grid-cols-2 gap-3">
                 <MiniCalendarPicker value={formData.date} onChange={d => setFormData({ ...formData, date: d })} label="Fecha" />

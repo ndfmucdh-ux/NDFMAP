@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import { Utensils, Moon, Baby as BabyIcon, AlertTriangle, MessageCircle } from "lucide-react";
 import { format } from "date-fns";
@@ -45,11 +46,11 @@ export default function NurseryActivityLog({ children, logs, user, onRefresh }) 
       {/* Quick log form */}
       <div className="bg-ndfm-surface border border-white/8 rounded-3xl p-6">
         <h3 className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[3px] mb-4">REGISTRAR ACTIVIDAD</h3>
-        <select value={selectedChild} onChange={e => setSelectedChild(e.target.value)}
+        <NativeSelect value={selectedChild} onChange={e => setSelectedChild(e.target.value)}
           className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-[13px] mb-3 focus:border-ndfm-gold outline-none">
           <option value="">Seleccionar niño...</option>
           {checkedIn.map(c => <option key={c.id} value={c.id}>{c.child_name}</option>)}
-        </select>
+        </NativeSelect>
         <div className="grid grid-cols-5 gap-2 mb-3">
           {ACTIVITY_TYPES.map(t => {
             const Icon = t.icon;

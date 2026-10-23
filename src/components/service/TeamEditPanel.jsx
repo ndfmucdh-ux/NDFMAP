@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { Save, RefreshCw, X, Plus, Trash2 } from "lucide-react";
@@ -98,9 +99,9 @@ export default function TeamEditPanel({ service, teamView, accentColor = "blue",
                 <label className={labelClass}>Slides / Gráficos</label>
                 {(form.graphics_slides || []).map((sl, i) => (
                   <div key={i} className="flex gap-2 mb-2 items-start">
-                    <select value={sl.type || "slide"} onChange={e => { const s = [...(form.graphics_slides||[])]; s[i] = { ...s[i], type: e.target.value }; setForm({ ...form, graphics_slides: s }); }} className={`${inputClass} w-28`}>
+                    <NativeSelect value={sl.type || "slide"} onChange={e => { const s = [...(form.graphics_slides||[])]; s[i] = { ...s[i], type: e.target.value }; setForm({ ...form, graphics_slides: s }); }} className={`${inputClass} w-28`}>
                       <option value="slide">Slide</option><option value="lower_third">Lower Third</option><option value="background">Background</option><option value="countdown">Countdown</option><option value="lyrics">Lyrics</option>
-                    </select>
+                    </NativeSelect>
                     <input placeholder="Contenido" value={sl.content || ""} onChange={e => { const s = [...(form.graphics_slides||[])]; s[i] = { ...s[i], content: e.target.value }; setForm({ ...form, graphics_slides: s }); }} className={`${inputClass} flex-1`} />
                     <button onClick={() => setForm({ ...form, graphics_slides: (form.graphics_slides||[]).filter((_, j) => j !== i) })} className="text-red-400/50 hover:text-red-400 mt-2"><Trash2 size={14} /></button>
                   </div>

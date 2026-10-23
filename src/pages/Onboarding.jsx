@@ -1,4 +1,5 @@
 import Nav from "../components/Nav";
+import NativeSelect from "@/components/ui/NativeSelect";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState } from "react";
@@ -159,10 +160,10 @@ export default function Onboarding() {
                     
                     <div className="pt-2">
                       <label className="block font-sans text-[12px] font-bold text-white/60 mb-3 ml-1">¿En qué área te gustaría servir? (Opcional)</label>
-                      <select value={form.department} onChange={e => setForm({...form, department: e.target.value})} className="w-full px-5 py-4 font-sans text-[14px] text-white bg-black/30 border border-white/10 rounded-2xl focus:outline-none focus:border-ndfm-gold transition-all appearance-none cursor-pointer">
+                      <NativeSelect value={form.department} onChange={e => setForm({...form, department: e.target.value})} className="w-full px-5 py-4 font-sans text-[14px] text-white bg-black/30 border border-white/10 rounded-2xl focus:outline-none focus:border-ndfm-gold transition-all appearance-none cursor-pointer">
                         <option value="" disabled>Selecciona un ministerio...</option>
                         {DEPARTMENTS.map(d => <option key={d} value={d} className="bg-ndfm-dark text-white">{d}</option>)}
-                      </select>
+                      </NativeSelect>
                     </div>
 
                     <div className="pt-2">

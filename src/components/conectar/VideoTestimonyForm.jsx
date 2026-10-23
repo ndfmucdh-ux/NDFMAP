@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import NativeSelect from "@/components/ui/NativeSelect";
 import { Video, Upload } from 'lucide-react';
 import { toast } from 'sonner';
 import { base44 } from '@/api/base44Client';
@@ -28,9 +29,9 @@ export default function VideoTestimonyForm({ onSave, onClose }) {
         <label className="block font-body text-xs text-calm-muted">{tx('Enlace del video (YouTube, Vimeo, Google Drive) *', 'Video link (YouTube, Vimeo, Google Drive) *')}
           <span className="relative mt-1 block"><Video size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-calm-muted" /><input className={`${calmInput} pl-9`} value={form.video_url} onChange={e => set('video_url', e.target.value)} placeholder="https://" /></span>
         </label>
-        <select className={calmInput} value={form.category} onChange={e => set('category', e.target.value)} aria-label={tx('Categoría', 'Category')}>
+        <NativeSelect className={calmInput} value={form.category} onChange={e => set('category', e.target.value)} aria-label={tx('Categoría', 'Category')}>
           {CATS.map(([es, en]) => <option key={es} value={es}>{tx(es, en)}</option>)}
-        </select>
+        </NativeSelect>
         {form.thumbnail && <img src={form.thumbnail} alt="" className="h-32 w-full rounded-xl object-cover" />}
         <label className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-calm-line font-body text-sm text-calm-muted hover:border-calm-sage">
           <Upload size={15} /> {tx('Imagen de portada (opcional)', 'Cover image (optional)')}

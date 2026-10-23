@@ -1,4 +1,5 @@
 import Nav from "../components/Nav";
+import NativeSelect from "@/components/ui/NativeSelect";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import { useState, useEffect } from "react";
@@ -104,10 +105,10 @@ export default function RegistroEventos() {
                 
                 <div>
                   <label className="block font-sans text-[11px] text-ndfm-gold uppercase font-bold tracking-wider mb-2">Selecciona el Evento</label>
-                  <select value={selectedEvent?.id || ""} onChange={e => handleEventChange(e.target.value)} className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all cursor-pointer">
+                  <NativeSelect value={selectedEvent?.id || ""} onChange={e => handleEventChange(e.target.value)} className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all cursor-pointer">
                     <option value="" className="bg-ndfm-dark text-white/50">-- Elige un evento --</option>
                     {eventos.map(e => <option key={e.id} value={e.id} className="bg-ndfm-dark">{e.title} ({e.date})</option>)}
-                  </select>
+                  </NativeSelect>
                 </div>
 
                 {selectedEvent && (
@@ -127,9 +128,9 @@ export default function RegistroEventos() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <input value={form.nombre} onChange={e => setForm({...form, nombre: e.target.value})} placeholder="Nombre completo *" className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
                   <div>
-                    <select value={form.personas} onChange={e => setForm({...form, personas: parseInt(e.target.value)})} className="w-full px-4 py-3 font-sans text-[13px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all">
+                    <NativeSelect value={form.personas} onChange={e => setForm({...form, personas: parseInt(e.target.value)})} className="w-full px-4 py-3 font-sans text-[13px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all">
                       {[1,2,3,4,5,6,7,8,9,10].map(n => <option key={n} value={n} className="bg-ndfm-dark">{n} {n === 1 ? 'persona' : 'personas'}</option>)}
-                    </select>
+                    </NativeSelect>
                   </div>
                 </div>
 

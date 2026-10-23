@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import Nav from "../components/Nav";
@@ -64,12 +65,12 @@ export default function Changelog() {
             <input value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} placeholder="Título" className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
             <textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} placeholder="Descripción" rows={3} className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-[13px] focus:border-ndfm-gold outline-none resize-none" />
             <div className="flex gap-3">
-              <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className="bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-[13px]">
+              <NativeSelect value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className="bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-[13px]">
                 <option value="feature">Nueva función</option>
                 <option value="improvement">Mejora</option>
                 <option value="fix">Corrección</option>
                 <option value="announcement">Anuncio</option>
-              </select>
+              </NativeSelect>
               <input value={form.version} onChange={e => setForm({ ...form, version: e.target.value })} placeholder="v2.5" className="w-24 bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
               <input type="date" value={form.date} onChange={e => setForm({ ...form, date: e.target.value })} className="bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white font-sans text-[13px]" />
             </div>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import NativeSelect from "@/components/ui/NativeSelect";
 import { Upload, Save } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import AiImageGenerator from '@/components/AiImageGenerator';
@@ -22,9 +23,9 @@ export default function ConnectTileEditor({ tile, onSave, onClose }) {
         <textarea className={calmInput} rows={2} value={form.desc || ''} onChange={e => set('desc', e.target.value)} placeholder={tx('Descripción (español)', 'Description (Spanish)')} />
         <textarea className={calmInput} rows={2} value={form.desc_en || ''} onChange={e => set('desc_en', e.target.value)} placeholder={tx('Descripción (inglés)', 'Description (English)')} />
         <input className={calmInput} value={form.href || ''} onChange={e => set('href', e.target.value)} placeholder="/chat" />
-        <select className={calmInput} value={form.group || 'belong'} onChange={e => set('group', e.target.value)}>
+        <NativeSelect className={calmInput} value={form.group || 'belong'} onChange={e => set('group', e.target.value)}>
           {CONNECT_GROUPS.map(g => <option key={g.id} value={g.id}>{tx(g.label, g.label_en)}</option>)}
-        </select>
+        </NativeSelect>
         {form.image && <img src={form.image} alt="" className="h-28 w-full rounded-xl object-cover" />}
         <label className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-calm-line font-body text-sm text-calm-muted hover:border-calm-sage">
           <Upload size={15} /> {tx('Subir imagen', 'Upload image')}

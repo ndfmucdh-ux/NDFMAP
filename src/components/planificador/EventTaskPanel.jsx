@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { Plus, Check, Trash2, AlertCircle, Clock } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
@@ -59,12 +60,12 @@ export default function EventTaskPanel({ eventoId, isAdmin }) {
           <div className="grid grid-cols-2 gap-3">
             <input value={form.assigned_name} onChange={e => setForm({ ...form, assigned_name: e.target.value })} placeholder="Asignado a"
               className="w-full px-3 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[12px] focus:border-ndfm-gold outline-none" />
-            <select value={form.priority} onChange={e => setForm({ ...form, priority: e.target.value })}
+            <NativeSelect value={form.priority} onChange={e => setForm({ ...form, priority: e.target.value })}
               className="w-full px-3 py-2.5 bg-ndfm-dark border border-white/10 rounded-xl text-white font-sans text-[12px] focus:border-ndfm-gold outline-none">
               <option value="baja">Baja</option>
               <option value="media">Media</option>
               <option value="alta">Alta</option>
-            </select>
+            </NativeSelect>
           </div>
           <input type="date" value={form.due_date} onChange={e => setForm({ ...form, due_date: e.target.value })}
             className="w-full px-3 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[12px] focus:border-ndfm-gold outline-none" />

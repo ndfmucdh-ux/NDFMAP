@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { Send, X, Users, Filter, AlertCircle } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { toast } from "sonner";
@@ -109,10 +110,10 @@ export default function PushSegmentForm({ onClose, onSent, user }) {
           {/* Type */}
           <div>
             <label className="block font-sans text-[11px] font-bold text-white/40 uppercase tracking-wider mb-2">Tipo</label>
-            <select value={form.type} onChange={e => setForm({ ...form, type: e.target.value })}
+            <NativeSelect value={form.type} onChange={e => setForm({ ...form, type: e.target.value })}
               className="w-full px-4 py-3 bg-ndfm-dark border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
               {TYPES.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
-            </select>
+            </NativeSelect>
           </div>
 
           {/* Title */}

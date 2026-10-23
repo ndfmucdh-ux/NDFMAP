@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
@@ -148,9 +149,9 @@ export default function CentroDescargas() {
             </div>
             <div className="space-y-4">
               <input value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} placeholder="Título del documento *" className="w-full px-4 py-3 font-serif text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
-              <select value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-ndfm-surface border border-white/10 rounded-xl focus:border-ndfm-gold text-white">
+              <NativeSelect value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-ndfm-surface border border-white/10 rounded-xl focus:border-ndfm-gold text-white">
                 {categories.filter(c => c !== "Todos").map(c => <option key={c} value={c}>{c}</option>)}
-              </select>
+              </NativeSelect>
               <textarea value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} placeholder="Descripción breve" rows={3} className="w-full px-4 py-3 font-serif text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white resize-none" />
               
               <div className="pt-2">

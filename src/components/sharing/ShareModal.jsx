@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { X, Send, UserPlus, Eye, Edit2, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
@@ -52,14 +53,14 @@ export default function ShareModal({ item, onClose, onUpdated }) {
                 placeholder="nombre@email.com"
                 className="flex-1 bg-black/30 border border-white/10 rounded-xl px-3 py-2.5 text-white font-sans text-[13px] focus:border-ndfm-gold outline-none"
               />
-              <select
+              <NativeSelect
                 value={role}
                 onChange={e => setRole(e.target.value)}
                 className="bg-black/30 border border-white/10 rounded-xl px-2 py-2.5 text-white/70 font-sans text-[12px] focus:border-ndfm-gold outline-none"
               >
                 <option value="viewer">Viewer</option>
                 <option value="editor">Editor</option>
-              </select>
+              </NativeSelect>
             </div>
             <textarea
               value={message}

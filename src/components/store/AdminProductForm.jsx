@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import { X, Save, Upload, Plus, Trash2, Loader2 } from "lucide-react";
 
@@ -135,9 +136,9 @@ export default function AdminProductForm({ product, onSave, onClose }) {
               <input value={form.name} onChange={e => set("name", e.target.value)} className={inputCls} placeholder="Nombre del producto" />
             </Field>
             <Field label="Categoría *">
-              <select value={form.category} onChange={e => set("category", e.target.value)} className={inputCls + " bg-ndfm-surface"}>
+              <NativeSelect value={form.category} onChange={e => set("category", e.target.value)} className={inputCls + " bg-ndfm-surface"}>
                 {CATEGORIES.map(c => <option key={c.key} value={c.key}>{c.label}</option>)}
-              </select>
+              </NativeSelect>
             </Field>
           </div>
 

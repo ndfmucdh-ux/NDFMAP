@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import { Plus, Trash2, UserCheck, X } from "lucide-react";
 import { toast } from "sonner";
@@ -92,11 +93,11 @@ export default function CasaMembers({ casa }) {
               <input value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder="Nombre completo *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
               <input value={form.email} onChange={e => setForm({...form, email: e.target.value})} placeholder="Email" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
               <input value={form.phone} onChange={e => setForm({...form, phone: e.target.value})} placeholder="Teléfono" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
-              <select value={form.role} onChange={e => setForm({...form, role: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+              <NativeSelect value={form.role} onChange={e => setForm({...form, role: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
                 <option value="miembro">Miembro</option>
                 <option value="co-lider">Co-Líder</option>
                 <option value="visitante">Visitante</option>
-              </select>
+              </NativeSelect>
               <button onClick={handleAdd} disabled={saving || !form.name} className="w-full py-3 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] rounded-xl disabled:opacity-40">{saving ? "Guardando..." : "Agregar"}</button>
             </div>
           </div>

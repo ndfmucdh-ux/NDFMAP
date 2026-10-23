@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import { Sparkles, Loader2, Download, FileText, X, BarChart3, Eye } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
@@ -65,27 +66,27 @@ export default function AiReportGenerator() {
         </div>
 
         <div className="grid grid-cols-2 gap-3 mb-3">
-          <select value={type} onChange={e => { setType(e.target.value); setScopeId(""); }}
+          <NativeSelect value={type} onChange={e => { setType(e.target.value); setScopeId(""); }}
             className="px-3 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none focus:border-purple-500">
             <option value="global" className="bg-ndfm-dark">Global (toda la iglesia)</option>
             <option value="casa_vida" className="bg-ndfm-dark">Casa de Vida específica</option>
             <option value="usuario" className="bg-ndfm-dark">Usuario específico</option>
             <option value="ministerio" className="bg-ndfm-dark">Ministerio</option>
             <option value="personalizado" className="bg-ndfm-dark">Personalizado</option>
-          </select>
+          </NativeSelect>
           {type === 'casa_vida' && (
-            <select value={scopeId} onChange={e => setScopeId(e.target.value)}
+            <NativeSelect value={scopeId} onChange={e => setScopeId(e.target.value)}
               className="px-3 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none focus:border-purple-500">
               <option value="">Seleccionar Casa...</option>
               {casas.map(c => <option key={c.id} value={c.id} className="bg-ndfm-dark">{c.name}</option>)}
-            </select>
+            </NativeSelect>
           )}
           {type === 'usuario' && (
-            <select value={scopeId} onChange={e => setScopeId(e.target.value)}
+            <NativeSelect value={scopeId} onChange={e => setScopeId(e.target.value)}
               className="px-3 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none focus:border-purple-500">
               <option value="">Seleccionar Usuario...</option>
               {users.map(u => <option key={u.id} value={u.email} className="bg-ndfm-dark">{u.full_name || u.email}</option>)}
-            </select>
+            </NativeSelect>
           )}
         </div>
 

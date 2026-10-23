@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { Plus, BarChart3, Trash2, Eye, EyeOff, Edit2, X, Save, Users } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import EncuestaResultsPanel from "./EncuestaResultsPanel";
@@ -136,14 +137,14 @@ export default function EncuestasAdmin() {
               <textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} placeholder="Descripción (opcional)" rows={2} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none resize-none" />
               
               <div className="flex gap-3">
-                <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className="flex-1 px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+                <NativeSelect value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className="flex-1 px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
                   {CATEGORIES.map(c => <option key={c} value={c} className="bg-ndfm-dark">{c}</option>)}
-                </select>
-                <select value={form.status} onChange={e => setForm({ ...form, status: e.target.value })} className="flex-1 px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+                </NativeSelect>
+                <NativeSelect value={form.status} onChange={e => setForm({ ...form, status: e.target.value })} className="flex-1 px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
                   <option value="borrador" className="bg-ndfm-dark">Borrador</option>
                   <option value="activa" className="bg-ndfm-dark">Activa</option>
                   <option value="cerrada" className="bg-ndfm-dark">Cerrada</option>
-                </select>
+                </NativeSelect>
               </div>
 
               <div className="border-t border-white/10 pt-4">
@@ -152,9 +153,9 @@ export default function EncuestasAdmin() {
                   <div key={qi} className="bg-black/20 border border-white/5 rounded-xl p-4 mb-3">
                     <div className="flex items-center gap-2 mb-3">
                       <span className="font-sans text-[11px] font-bold text-ndfm-gold">P{qi + 1}</span>
-                      <select value={q.type} onChange={e => updateQuestion(qi, "type", e.target.value)} className="px-3 py-1.5 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[11px] outline-none">
+                      <NativeSelect value={q.type} onChange={e => updateQuestion(qi, "type", e.target.value)} className="px-3 py-1.5 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[11px] outline-none">
                         {Q_TYPES.map(t => <option key={t.value} value={t.value} className="bg-ndfm-dark">{t.label}</option>)}
-                      </select>
+                      </NativeSelect>
                       {form.questions.length > 1 && <button onClick={() => removeQuestion(qi)} className="ml-auto text-red-400 hover:text-red-300"><Trash2 size={14} /></button>}
                     </div>
                     <input value={q.text} onChange={e => updateQuestion(qi, "text", e.target.value)} placeholder="Texto de la pregunta *" className="w-full px-3 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none mb-2" />

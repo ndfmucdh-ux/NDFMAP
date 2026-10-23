@@ -1,4 +1,5 @@
 import Nav from "../components/Nav";
+import NativeSelect from "@/components/ui/NativeSelect";
 import Footer from "../components/Footer";
 import { useState, useEffect, useRef } from "react";
 import enableAlerts from "@/lib/enableAlerts";
@@ -300,11 +301,11 @@ export default function BlogPredicaciones() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="relative w-full">
                   {preachers.length > 0 ? (
-                    <select value={formData.speaker} onChange={e => setFormData({...formData, speaker: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white appearance-none">
+                    <NativeSelect value={formData.speaker} onChange={e => setFormData({...formData, speaker: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white appearance-none">
                       <option value="" className="bg-ndfm-dark text-white/50">Predicador *</option>
                       {preachers.map(p => <option key={p.id} value={p.name} className="bg-ndfm-dark">{p.name}</option>)}
                       <option value="__custom" className="bg-ndfm-dark">+ Escribir otro...</option>
-                    </select>
+                    </NativeSelect>
                   ) : (
                     <input value={formData.speaker} onChange={e => setFormData({...formData, speaker: e.target.value})} placeholder="Predicador *" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
                   )}

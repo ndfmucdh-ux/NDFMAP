@@ -1,4 +1,5 @@
 import PageHero from "../components/shared/PageHero";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { useState, useEffect, useMemo } from "react";
 import { Send, Heart, Flame, BookOpen, HandHeart, Sparkles } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -160,11 +161,11 @@ export default function SistemaOracion() {
                     <input type="checkbox" checked={form.anonimo} onChange={e => setForm({...form, anonimo: e.target.checked})} className="w-5 h-5 accent-ndfm-gold rounded cursor-pointer" />
                     <span className="font-sans font-bold text-[13px] text-white/80">Anónimo</span>
                   </label>
-                  <select value={form.privacy || "publica"} onChange={e => setForm({...form, privacy: e.target.value})} className="flex-1 px-4 py-4 font-sans text-[13px] text-white bg-white/5 border border-white/5 rounded-xl focus:outline-none focus:border-ndfm-gold">
+                  <NativeSelect value={form.privacy || "publica"} onChange={e => setForm({...form, privacy: e.target.value})} className="flex-1 px-4 py-4 font-sans text-[13px] text-white bg-white/5 border border-white/5 rounded-xl focus:outline-none focus:border-ndfm-gold">
                     <option value="publica" className="bg-ndfm-dark">🌍 Pública</option>
                     <option value="lideres" className="bg-ndfm-dark">🔒 Solo Líderes</option>
                     <option value="privada" className="bg-ndfm-dark">🤫 Privada</option>
-                  </select>
+                  </NativeSelect>
                 </div>
                 <button onClick={handleSubmit} disabled={sending || !form.texto} className="flex items-center justify-center gap-3 bg-gradient-to-r from-ndfm-gold to-ndfm-gold-light text-ndfm-dark font-sans font-black text-[15px] uppercase tracking-wider px-8 py-4 w-full rounded-2xl shadow-[0_10px_30px_rgba(209,171,92,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-40 mt-4 group">
                   {sent ? "¡Elevada al Padre!" : sending ? "Enviando..." : <><Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" /> Enviar Petición</>}

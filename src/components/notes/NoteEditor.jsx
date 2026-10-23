@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import NativeSelect from "@/components/ui/NativeSelect";
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { Pin, Trash2 } from 'lucide-react';
@@ -36,7 +37,7 @@ export default function NoteEditor({ note, onClose }) {
       <div className="space-y-3">
         <input value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} placeholder="Título de tu nota" className="w-full border-0 bg-transparent font-heading text-2xl font-bold text-calm-ink placeholder:text-calm-line focus:outline-none" />
         <div className="grid grid-cols-2 gap-2">
-          <select aria-label="Categoría" value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className={calmInput}>{NOTE_CATEGORIES.map(c => <option key={c}>{c}</option>)}</select>
+          <NativeSelect aria-label="Categoría" value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className={calmInput}>{NOTE_CATEGORIES.map(c => <option key={c}>{c}</option>)}</NativeSelect>
           <input value={form.verse} onChange={e => setForm({ ...form, verse: e.target.value })} placeholder="Versículo (Juan 3:16)" className={calmInput} />
         </div>
         <div className="calm-quill overflow-hidden rounded-xl border border-calm-line bg-calm-bg">

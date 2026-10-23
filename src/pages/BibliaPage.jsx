@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import Nav from "../components/Nav";
 import { applyTheme } from "@/components/home/ThemeToggle";
 import BackButton from "../components/BackButton";
@@ -791,13 +792,13 @@ export default function BibliaPage() {
                                   {t('bible.shareVerse', { verse: v.verse })}
                                 </button>
                                 <div className="flex gap-2 mt-1.5">
-                                  <select value={copyEndVerse || ''} onChange={e => setCopyEndVerse(e.target.value)} aria-label={t('bible.toVerse')}
+                                  <NativeSelect value={copyEndVerse || ''} onChange={e => setCopyEndVerse(e.target.value)} aria-label={t('bible.toVerse')}
                                     className={`flex-1 min-h-11 px-2 py-1.5 text-[12px] border rounded-lg ${isDark ? 'bg-black/50 border-white/20 text-white' : 'bg-white border-gray-200'}`}>
                                     <option value="">{t('bible.toVerse')}</option>
                                     {verses.filter(vv => parseInt(vv.verse) >= parseInt(v.verse)).map(vv => (
                                       <option key={vv.verse} value={vv.verse} className={isDark ? 'bg-[#1C1916]' : ''}>v.{vv.verse}</option>
                                     ))}
-                                  </select>
+                                  </NativeSelect>
                                   <button onClick={() => handleShareModal(v, copyEndVerse)} disabled={!copyEndVerse} className="min-h-11 bg-ndfm-gold text-ndfm-dark px-3 py-1.5 rounded-lg font-bold text-[11px] disabled:opacity-50">{t('common.ok')}</button>
                                 </div>
                               </div>

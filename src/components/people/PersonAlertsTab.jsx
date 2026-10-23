@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import { AlertTriangle, Bell, CheckCircle2, Info, Plus, X } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
@@ -55,16 +56,16 @@ export default function PersonAlertsTab({ alerts, personEmail, personName, onRef
             <button onClick={() => setShowNew(false)}><X size={14} className="text-white/30" /></button>
           </div>
           <div className="grid grid-cols-2 gap-2">
-            <select value={newAlert.type} onChange={e => setNewAlert({ ...newAlert, type: e.target.value })}
+            <NativeSelect value={newAlert.type} onChange={e => setNewAlert({ ...newAlert, type: e.target.value })}
               className="bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-white font-sans text-[12px] focus:outline-none">
               {Object.entries(TYPE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-            </select>
-            <select value={newAlert.severity} onChange={e => setNewAlert({ ...newAlert, severity: e.target.value })}
+            </NativeSelect>
+            <NativeSelect value={newAlert.severity} onChange={e => setNewAlert({ ...newAlert, severity: e.target.value })}
               className="bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-white font-sans text-[12px] focus:outline-none">
               <option value="info">Info</option>
               <option value="warning">Warning</option>
               <option value="urgent">Urgente</option>
-            </select>
+            </NativeSelect>
           </div>
           <textarea value={newAlert.message} onChange={e => setNewAlert({ ...newAlert, message: e.target.value })}
             placeholder="Describe la alerta..." rows={2}

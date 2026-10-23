@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import { X, Plus, Trash2, Wand2, Loader2 } from "lucide-react";
 import AiImageGenerator from "../AiImageGenerator";
@@ -92,9 +93,9 @@ Genera EXACTAMENTE ${form.duration_days} tareas numeradas del día 1 al ${form.d
           <div className="grid grid-cols-3 gap-3">
             <div>
               <label className="block font-sans text-[10px] text-white/40 mb-1">Nivel</label>
-              <select value={form.level} onChange={e => setForm({ ...form, level: e.target.value })} className="w-full px-3 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[12px] focus:border-ndfm-gold outline-none">
+              <NativeSelect value={form.level} onChange={e => setForm({ ...form, level: e.target.value })} className="w-full px-3 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[12px] focus:border-ndfm-gold outline-none">
                 {LEVELS.map(l => <option key={l.key} value={l.key} className="bg-ndfm-dark">{l.emoji} {l.key}</option>)}
-              </select>
+              </NativeSelect>
             </div>
             <div>
               <label className="block font-sans text-[10px] text-white/40 mb-1">Días</label>

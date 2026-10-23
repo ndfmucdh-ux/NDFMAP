@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -111,9 +112,9 @@ export default function QuickAccessSection() {
               
               <div>
                 <label className="block font-sans text-[10px] text-white/50 mb-1">Ícono</label>
-                <select value={formData.icon} onChange={e => setFormData({ ...formData, icon: e.target.value })} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+                <NativeSelect value={formData.icon} onChange={e => setFormData({ ...formData, icon: e.target.value })} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
                   {Object.keys(ICON_MAP).map(k => <option key={k} value={k}>{k}</option>)}
-                </select>
+                </NativeSelect>
               </div>
 
               <button onClick={handleSave} disabled={!formData.label || !formData.href} className="w-full py-3.5 mt-4 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 transition-all">

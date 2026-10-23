@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { X, Save, Loader2, Plus } from "lucide-react";
 
 export default function CreateItemModal({ item, onSave, onClose }) {
@@ -39,7 +40,7 @@ export default function CreateItemModal({ item, onSave, onClose }) {
 
           <div>
             <label className="font-sans text-[10px] font-bold text-white/40 uppercase tracking-wider mb-1 block">Categoría</label>
-            <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value })}
+            <NativeSelect value={form.category} onChange={e => setForm({ ...form, category: e.target.value })}
               className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white/70 font-sans text-[13px] focus:border-ndfm-gold outline-none">
               <option value="nota">Nota</option>
               <option value="devocional">Devocional</option>
@@ -47,7 +48,7 @@ export default function CreateItemModal({ item, onSave, onClose }) {
               <option value="reporte">Reporte</option>
               <option value="lista">Lista</option>
               <option value="otro">Otro</option>
-            </select>
+            </NativeSelect>
           </div>
 
           <div>

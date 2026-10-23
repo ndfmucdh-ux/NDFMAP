@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { Play, Heart, Bookmark, Download, Filter, BookOpen, Music, Video, Star, Search, X, Edit, Trash2 } from "lucide-react";
 import PageHero from "../components/shared/PageHero";
 import AnimatedSection from "../components/shared/AnimatedSection";
@@ -174,9 +175,9 @@ export default function BibliotecaMultimedia() {
           </div>
           
           <div className="flex w-full lg:w-auto gap-4">
-            <select value={categoryFilter} onChange={e => setCategoryFilter(e.target.value)} className="px-4 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+            <NativeSelect value={categoryFilter} onChange={e => setCategoryFilter(e.target.value)} className="px-4 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
               {categories.map(c => <option key={c} value={c} className="bg-ndfm-dark">{c}</option>)}
-            </select>
+            </NativeSelect>
             <div className="relative flex-1 lg:w-64">
               <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
               <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar..." className="w-full pl-9 pr-4 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
@@ -307,14 +308,14 @@ export default function BibliotecaMultimedia() {
               <input value={form.title} onChange={e => setForm({...form, title: e.target.value})} placeholder="Título *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-serif focus:border-ndfm-gold outline-none" />
               
               <div className="grid grid-cols-2 gap-3">
-                <select value={form.type} onChange={e => setForm({...form, type: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+                <NativeSelect value={form.type} onChange={e => setForm({...form, type: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
                   <option value="predicacion">Predicación</option>
                   <option value="curso">Curso</option>
                   <option value="musica">Música</option>
-                </select>
-                <select value={form.category} onChange={e => setForm({...form, category: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+                </NativeSelect>
+                <NativeSelect value={form.category} onChange={e => setForm({...form, category: e.target.value})} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
                   {categories.filter(c=>c!=='Todos').map(c => <option key={c} value={c}>{c}</option>)}
-                </select>
+                </NativeSelect>
               </div>
 
               <input value={form.ministry} onChange={e => setForm({...form, ministry: e.target.value})} placeholder="Ministerio (Ej: SuperKids, Matrimonios)" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { X, Send, ChevronLeft, ChevronRight, Upload, CheckCircle2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
@@ -68,10 +69,10 @@ export default function FormFillModal({ form, user, onClose, onSubmit }) {
         )}
 
         {field.type === "select" && (
-          <select value={val} onChange={e => setValue(field.label, e.target.value)} className={`${base} bg-ndfm-surface`}>
+          <NativeSelect value={val} onChange={e => setValue(field.label, e.target.value)} className={`${base} bg-ndfm-surface`}>
             <option value="" className="bg-ndfm-dark">{field.placeholder || "Selecciona..."}</option>
             {(field.options || []).map(o => <option key={o} value={o} className="bg-ndfm-dark">{o}</option>)}
-          </select>
+          </NativeSelect>
         )}
 
         {field.type === "radio" && (

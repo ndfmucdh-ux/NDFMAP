@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import CareDialog from '@/components/pastoral/CareDialog';
 import { X, Save, Search, Plus, UserPlus, Shield, AlertTriangle, Users } from "lucide-react";
@@ -120,10 +121,10 @@ export default function PastoralAlertForm({ alert: existingAlert, onClose, onSav
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block font-sans text-[10px] text-white/40 uppercase tracking-wider mb-1.5">Tipo</label>
-              <select value={form.type} onChange={e => setForm({ ...form, type: e.target.value })}
+              <NativeSelect value={form.type} onChange={e => setForm({ ...form, type: e.target.value })}
                 className="w-full px-3 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none">
                 {ALERT_TYPES.map(t => <option key={t.value} value={t.value} className="bg-ndfm-dark">{t.label}</option>)}
-              </select>
+              </NativeSelect>
             </div>
             <div>
               <label className="block font-sans text-[10px] text-white/40 uppercase tracking-wider mb-1.5">Severidad</label>

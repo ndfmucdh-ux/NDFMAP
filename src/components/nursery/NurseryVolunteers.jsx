@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NativeSelect from "@/components/ui/NativeSelect";
 import { base44 } from "@/api/base44Client";
 import { Users, ShieldCheck, Plus, X, Sparkles, User } from "lucide-react";
 
@@ -48,12 +49,12 @@ export default function NurseryVolunteers({ volunteers, isAdmin, onRefresh }) {
           </div>
           <div className="grid grid-cols-3 gap-3">
             <input value={form.phone} onChange={e => setForm({...form, phone: e.target.value})} placeholder="Teléfono" className="bg-black/30 border border-white/10 rounded-xl px-4 py-2.5 text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
-            <select value={form.role} onChange={e => setForm({...form, role: e.target.value})} className="bg-black/30 border border-white/10 rounded-xl px-4 py-2.5 text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+            <NativeSelect value={form.role} onChange={e => setForm({...form, role: e.target.value})} className="bg-black/30 border border-white/10 rounded-xl px-4 py-2.5 text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
               <option value="lead">Líder</option><option value="caregiver">Cuidador</option><option value="greeter">Recepción</option><option value="substitute">Sustituto</option>
-            </select>
-            <select value={form.schedule_day} onChange={e => setForm({...form, schedule_day: e.target.value})} className="bg-black/30 border border-white/10 rounded-xl px-4 py-2.5 text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
+            </NativeSelect>
+            <NativeSelect value={form.schedule_day} onChange={e => setForm({...form, schedule_day: e.target.value})} className="bg-black/30 border border-white/10 rounded-xl px-4 py-2.5 text-white font-sans text-[13px] focus:border-ndfm-gold outline-none">
               <option value="Domingo">Domingo</option><option value="Miércoles">Miércoles</option><option value="Sábado">Sábado</option>
-            </select>
+            </NativeSelect>
           </div>
           <div className="flex gap-2">
             <button onClick={handleSave} className="flex-1 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] py-2.5 rounded-xl">Guardar</button>

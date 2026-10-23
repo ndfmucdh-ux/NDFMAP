@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import NativeSelect from "@/components/ui/NativeSelect";
 import { format } from 'date-fns';
 import { toast } from 'sonner';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -37,7 +38,7 @@ export default function MentorRequestModal({ mentor, user, onClose }) {
     <ConnectModal title={`Caminar con ${mentor.full_name}`} onClose={onClose}>
       <div className="space-y-4">
         <label className="block text-xs font-semibold text-calm-muted">Área de enfoque
-          <select value={form.area} onChange={e => setForm({ ...form, area: e.target.value })} className={`${calmInput} mt-1`}>{AREAS.map(a => <option key={a}>{a}</option>)}</select>
+          <NativeSelect value={form.area} onChange={e => setForm({ ...form, area: e.target.value })} className={`${calmInput} mt-1`}>{AREAS.map(a => <option key={a}>{a}</option>)}</NativeSelect>
         </label>
         <label className="block text-xs font-semibold text-calm-muted">¿Qué te gustaría lograr?
           <textarea rows={3} value={form.goals} onChange={e => setForm({ ...form, goals: e.target.value })} placeholder="Cuéntale brevemente a tu mentor…" className={`${calmInput} mt-1 resize-none`} />
