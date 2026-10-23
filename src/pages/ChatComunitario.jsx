@@ -69,7 +69,7 @@ export default function ChatComunitario() {
     const file = e.target.files[0];
     if (!file) return;
     setUploading(true);
-    try { const { file_url } = await base44.integrations.Core.UploadFile({ file }); await base44.entities.MensajeChat.create({ ...author(), text: `📷 [Imagen](${file_url})` }); }
+    try { const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file }); await base44.entities.MensajeChat.create({ ...author(), text: `📷 [Imagen](${file_uri})` }); }
     catch (err) { console.error(err); toast.error(tx("No se pudo enviar la imagen.", "Could not send the image.")); }
     setUploading(false);
     e.target.value = "";

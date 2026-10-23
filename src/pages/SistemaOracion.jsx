@@ -2,7 +2,7 @@ import PageHero from "../components/shared/PageHero";
 import NativeSelect from "@/components/ui/NativeSelect";
 import { useState, useEffect, useMemo } from "react";
 import { Send, Heart, Flame, BookOpen, HandHeart, Sparkles } from "lucide-react";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import SelectionSheet from "@/components/ui/SelectionSheet";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
@@ -151,10 +151,8 @@ export default function SistemaOracion() {
               <p className="font-sans text-ndfm-gold font-bold text-[12px] tracking-wider uppercase mb-8">Escribe tu petición aquí</p>
               <div className="space-y-5 relative z-10">
                 <input value={form.nombre} onChange={e => setForm({...form, nombre: e.target.value})} placeholder="Tu nombre (Opcional)" className="w-full px-5 py-4 font-serif text-[15px] text-white bg-black/30 border border-white/10 rounded-2xl focus:outline-none focus:border-ndfm-gold transition-all placeholder:text-white/30" />
-                <Select value={form.categoria} onValueChange={val => setForm({...form, categoria: val})}>
-                  <SelectTrigger className="w-full px-5 py-7 font-sans text-[14px] text-white bg-black/30 border border-white/10 rounded-2xl shadow-none"><SelectValue placeholder="Categoría" /></SelectTrigger>
-                  <SelectContent>{CATEGORIAS.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
-                </Select>
+                <SelectionSheet label="Categoría" hideLabel placeholder="Categoría" value={form.categoria} onChange={val => setForm({...form, categoria: val})} options={CATEGORIAS.map(c => ({ value: c, label: c }))}
+                  triggerClassName="w-full px-5 py-4 font-sans text-[14px] text-white bg-black/30 border border-white/10 rounded-2xl" />
                 <textarea value={form.texto} onChange={e => setForm({...form, texto: e.target.value})} placeholder="Detalla tu petición de oración..." rows={4} className="w-full px-5 py-4 font-serif text-[15px] text-white bg-black/30 border border-white/10 rounded-2xl focus:outline-none focus:border-ndfm-gold transition-all resize-none placeholder:text-white/30" />
                 <div className="flex gap-3">
                   <label className="flex-1 flex items-center gap-3 cursor-pointer bg-white/5 p-4 rounded-xl hover:bg-white/10 transition-colors border border-white/5">

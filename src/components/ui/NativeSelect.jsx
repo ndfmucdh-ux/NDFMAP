@@ -34,6 +34,9 @@ export default function NativeSelect({ value, onChange, children, className = ""
   const look = classes.filter(c => !isLayout(c));
   const handleChange = (next) => onChange?.({ target: { value: next, name }, currentTarget: { value: next, name } });
   return (
+    <>
+    {/* Mirror input keeps native form behavior: `required` validation and `name` in form submissions. */}
+    {(required || name) && <input type="text" className="sr-only" tabIndex={-1} aria-hidden="true" name={name} required={required} value={current} onChange={() => {}} />}
     <SelectionSheet
       {...rest}
       label={ariaLabel}
@@ -43,9 +46,9 @@ export default function NativeSelect({ value, onChange, children, className = ""
       options={options}
       placeholder={placeholderOption?.label || placeholder || "Seleccionar"}
       disabled={disabled}
-      aria-required={required || undefined}
       className={layout.join(" ")}
       triggerClassName={`w-full ${look.join(" ") || "px-4 py-3 bg-calm-paper border border-calm-line rounded-xl text-calm-ink font-body text-sm"}`}
     />
+    </>
   );
 }

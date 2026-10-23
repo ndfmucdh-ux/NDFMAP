@@ -1,5 +1,6 @@
 import Nav from "../components/Nav";
 import NativeSelect from "@/components/ui/NativeSelect";
+import PrivateImage from "@/components/shared/PrivateImage";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
@@ -200,13 +201,13 @@ export default function DirectorioTalentos() {
               {/* Photo */}
               <div>
                 <label className="block font-sans text-[10px] text-white/40 uppercase mb-2">Foto</label>
-                {formData.avatar_url && <img src={formData.avatar_url} className="w-16 h-16 rounded-full object-cover mb-2 border border-white/10" />}
+                {formData.avatar_url && <PrivateImage src={formData.avatar_url} alt="" className="w-16 h-16 rounded-full object-cover mb-2 border border-white/10" />}
                 <label className="flex items-center justify-center gap-2 w-full bg-black/30 border border-white/15 rounded-xl py-3 cursor-pointer hover:bg-white/5">
                   <Upload size={14} className="text-ndfm-gold" /> <span className="font-sans text-[12px] font-bold text-white">Subir Foto</span>
                   <input type="file" className="hidden" accept="image/*" onChange={async (e) => {
                     const file = e.target.files[0]; if (!file) return;
-                    const { file_url } = await base44.integrations.Core.UploadFile({ file });
-                    setFormData({...formData, avatar_url: file_url});
+                    const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+                    setFormData({...formData, avatar_url: file_uri});
                   }} />
                 </label>
                 <AiImageGenerator onImageGenerated={(url) => setFormData({...formData, avatar_url: url})} contextHint="professional portrait" />

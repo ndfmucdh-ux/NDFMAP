@@ -11,12 +11,13 @@ import { base44 } from "@/api/base44Client";
 import EditableHeader from "../components/EditableHeader";
 import MobileHeader from "../components/MobileHeader";
 import VolunteerTabs from "@/components/volunteers/VolunteerTabs";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import SelectionSheet from "@/components/ui/SelectionSheet";
 
 const inputClass = "w-full px-4 py-3 bg-calm-paper border border-calm-line rounded-xl text-calm-ink font-sans text-[13px] focus:outline-none focus:border-calm-sage";
-const selectTriggerClass = "min-h-11 rounded-xl bg-calm-paper border-calm-line text-calm-ink font-sans text-[13px]";
+const selectTriggerClass = "border " + "min-h-11 rounded-xl bg-calm-paper border-calm-line text-calm-ink font-sans text-[13px]";
 
 const AREAS = ["Ujieres", "Media", "Alabanza", "SuperKids", "Seguridad", "Cafetería"];
+const AREA_OPTIONS = AREAS.map(a => ({ value: a, label: a }));
 
 export default function PanelVoluntarios() {
   const { user } = useAuth();
@@ -305,10 +306,7 @@ export default function PanelVoluntarios() {
                     <p className="font-sans text-[13px] text-calm-muted/50 mt-1">Conoce a los miembros y líderes de este ministerio.</p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Select value={selectedTeam} onValueChange={setSelectedTeam}>
-                      <SelectTrigger aria-label="Equipo" className={`${selectTriggerClass} w-44`}><SelectValue /></SelectTrigger>
-                      <SelectContent className="border-calm-line bg-calm-paper font-body text-calm-ink">{AREAS.map(a => <SelectItem key={a} value={a}>{a}</SelectItem>)}</SelectContent>
-                    </Select>
+                    <SelectionSheet label="Equipo" hideLabel value={selectedTeam} onChange={setSelectedTeam} options={AREA_OPTIONS} className="w-44" triggerClassName={`${selectTriggerClass} w-full px-3`} />
                     {isLeader && (
                       <button onClick={() => setShowMemberForm(true)} className="bg-calm-sand/10 hover:bg-calm-sand/20 text-calm-ink p-2 rounded-full transition-colors"><Plus size={18}/></button>
                     )}
@@ -366,10 +364,7 @@ export default function PanelVoluntarios() {
                   <div className="space-y-4">
                     <div>
                       <label className="block font-sans text-[11px] font-bold text-calm-muted/50 uppercase tracking-wider mb-2">Ministerio / Área</label>
-                      <Select value={formAdmin.area} onValueChange={v => setFormAdmin({...formAdmin, area: v})}>
-                        <SelectTrigger aria-label="Ministerio / Área" className={`${selectTriggerClass} w-full`}><SelectValue /></SelectTrigger>
-                        <SelectContent className="border-calm-line bg-calm-paper font-body text-calm-ink">{AREAS.map(a => <SelectItem key={a} value={a}>{a}</SelectItem>)}</SelectContent>
-                      </Select>
+                      <SelectionSheet label="Ministerio / Área" hideLabel value={formAdmin.area} onChange={v => setFormAdmin({...formAdmin, area: v})} options={AREA_OPTIONS} triggerClassName={`${selectTriggerClass} w-full px-3`} />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>

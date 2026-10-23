@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import NativeSelect from "@/components/ui/NativeSelect";
+import PrivateImage from "@/components/shared/PrivateImage";
 import { Video, Upload } from 'lucide-react';
 import { toast } from 'sonner';
 import { base44 } from '@/api/base44Client';
@@ -17,7 +18,7 @@ export default function VideoTestimonyForm({ onSave, onClose }) {
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
   const upload = async (file) => {
     setBusy(true);
-    try { const { file_url } = await base44.integrations.Core.UploadFile({ file }); set('thumbnail', file_url); }
+    try { const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file }); set('thumbnail', file_uri); }
     catch { toast.error(tx('Error subiendo foto', 'Could not upload photo')); }
     setBusy(false);
   };
@@ -32,7 +33,7 @@ export default function VideoTestimonyForm({ onSave, onClose }) {
         <NativeSelect className={calmInput} value={form.category} onChange={e => set('category', e.target.value)} aria-label={tx('Categoría', 'Category')}>
           {CATS.map(([es, en]) => <option key={es} value={es}>{tx(es, en)}</option>)}
         </NativeSelect>
-        {form.thumbnail && <img src={form.thumbnail} alt="" className="h-32 w-full rounded-xl object-cover" />}
+        {form.thumbnail && <PrivateImage src={form.thumbnail} alt="" className="h-32 w-full rounded-xl object-cover" />}
         <label className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-calm-line font-body text-sm text-calm-muted hover:border-calm-sage">
           <Upload size={15} /> {tx('Imagen de portada (opcional)', 'Cover image (optional)')}
           <input type="file" accept="image/*" className="hidden" onChange={e => e.target.files[0] && upload(e.target.files[0])} />

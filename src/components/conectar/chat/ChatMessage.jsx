@@ -2,10 +2,11 @@ import { User, Trash2, Smile } from "lucide-react";
 import { format } from "date-fns";
 import { QUICK_REACTIONS } from "./chatChannels";
 import useTx from "@/components/conectar/useTx";
+import ChatImage from "./ChatImage";
 
 function renderContent(text) {
-  const img = text.match(/📷 \[Imagen\]\((https?:\/\/[^)]+)\)/);
-  if (img) return <img src={img[1]} alt="" className="mt-1 max-w-[260px] cursor-pointer rounded-xl" onClick={() => window.open(img[1], "_blank")} />;
+  const img = text.match(/📷 \[Imagen\]\(([^)\s]+)\)/);
+  if (img) return <ChatImage src={img[1]} />;
   return text.split(/(@[a-zA-ZáéíóúñÁÉÍÓÚÑ0-9_ ]+)/g).map((p, i) => p.startsWith("@") ? <span key={i} className="font-semibold underline decoration-dotted">{p}</span> : <span key={i}>{p}</span>);
 }
 

@@ -4,6 +4,7 @@ import { base44 } from "@/api/base44Client";
 import moment from "moment";
 import useTx from "@/components/conectar/useTx";
 import MuroComments from "./MuroComments";
+import PrivateImage from "@/components/shared/PrivateImage";
 import useOptimisticRecords from '@/hooks/useOptimisticRecords';
 
 export default function MuroPostCard({ post, user, isAdmin, onLike, onApprove, onDelete }) {
@@ -31,7 +32,7 @@ export default function MuroPostCard({ post, user, isAdmin, onLike, onApprove, o
           <Shield size={13} /> {tx("Pendiente de aprobación", "Pending approval")}
         </div>
       )}
-      {post.image_url && <img src={post.image_url} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />}
+      {post.image_url && <PrivateImage src={post.image_url} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />}
       <div className="p-5 sm:p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">

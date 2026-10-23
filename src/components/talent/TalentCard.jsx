@@ -1,4 +1,5 @@
 import { Mail, Clock } from "lucide-react";
+import PrivateImage from "@/components/shared/PrivateImage";
 
 const CAT_ICONS = {
   Musical: "🎵", Media: "📸", "A/V": "🎬", "Artes Creativas": "🎨",
@@ -13,7 +14,7 @@ export default function TalentCard({ t, onContact, isAdmin, onEdit }) {
       {/* Image / Avatar */}
       <div className="h-[160px] relative overflow-hidden bg-gradient-to-br from-ndfm-gold/10 to-ndfm-surface">
         {t.avatar_url ? (
-          <img src={t.avatar_url} alt={t.user_name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" style={{ objectPosition: `center ${posY}%` }} />
+          <PrivateImage src={t.avatar_url} alt={t.user_name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" style={{ objectPosition: `center ${posY}%` }} />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <span className="text-[64px] font-serif font-black text-ndfm-gold/20">{(t.user_name || "?")[0].toUpperCase()}</span>

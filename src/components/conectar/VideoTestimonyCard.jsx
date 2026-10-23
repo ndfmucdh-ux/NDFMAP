@@ -1,5 +1,6 @@
 import { Play, Heart, MessageCircle, CheckCircle, Trash2 } from 'lucide-react';
 import useTx from './useTx';
+import PrivateImage from '@/components/shared/PrivateImage';
 
 const FALLBACK = 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&q=70';
 
@@ -9,7 +10,7 @@ export default function VideoTestimonyCard({ video, commentCount, isAdmin, userE
   return (
     <article className={`group flex flex-col overflow-hidden rounded-2xl border bg-calm-paper ${video.aprobado ? 'border-calm-line hover:border-calm-sage' : 'border-dashed border-calm-accent'}`}>
       <button type="button" onClick={onOpen} aria-label={`${tx('Ver', 'Watch')} ${video.title}`} className="relative block aspect-video overflow-hidden bg-calm-slate">
-        <img src={video.thumbnail || FALLBACK} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <PrivateImage src={video.thumbnail} fallback={FALLBACK} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <span className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
         <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-calm-paper text-calm-sage shadow-lg"><Play size={20} className="ml-1" /></span>
         {!video.aprobado && <span className="absolute right-3 top-3 rounded-full bg-calm-paper px-3 py-1 font-body text-xs font-semibold text-calm-accent">{tx('Pendiente', 'Pending')}</span>}

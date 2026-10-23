@@ -1,4 +1,5 @@
 import { useState } from "react";
+import PrivateImage from "@/components/shared/PrivateImage";
 import { X, Send, Image } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import ConnectModal from "@/components/conectar/ConnectModal";
@@ -18,8 +19,8 @@ export default function MuroNewPostModal({ onClose, onSubmit }) {
 
   const handleImage = async (file) => {
     setUploading(true);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
-    setImageUrl(file_url);
+    const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+    setImageUrl(file_uri);
     setUploading(false);
   };
   const handleSubmit = async () => {
@@ -37,7 +38,7 @@ export default function MuroNewPostModal({ onClose, onSubmit }) {
           placeholder={tx("Da gracias, comparte un milagro…", "Give thanks, share a miracle…")} />
         {imageUrl ? (
           <div className="relative">
-            <img src={imageUrl} alt="" className="h-36 w-full rounded-xl object-cover" />
+            <PrivateImage src={imageUrl} alt="" className="h-36 w-full rounded-xl object-cover" />
             <button type="button" onClick={() => setImageUrl("")} aria-label={tx("Quitar imagen", "Remove image")} className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-calm-paper text-calm-ink"><X size={15} /></button>
           </div>
         ) : (
