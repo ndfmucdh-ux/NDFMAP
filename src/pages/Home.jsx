@@ -22,7 +22,7 @@ const HomeEditMode = lazyWithRetry(() => import("../components/HomeEditMode"));
 const BattlePassCrown = lazyWithRetry(() => import("../components/BattlePassCrown"));
 const FusionEventsBanner = lazyWithRetry(() => import("../components/fusion/FusionEventsBanner"));
 const EventsTile = lazyWithRetry(() => import("../components/EventsTile"));
-const SermonsTile = lazyWithRetry(() => import("@/components/home/CalmRecentMessages"));
+const SermonsTile = lazyWithRetry(() => import("@/components/home/HomeClipsSection"));
 const LeaderDashboard = lazyWithRetry(() => import("../components/dashboard/LeaderDashboard"));
 const SECTION_MAP = {
   battlepass: BattlePassCrown,

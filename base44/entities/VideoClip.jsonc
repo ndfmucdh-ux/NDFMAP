@@ -1,0 +1,123 @@
+{
+  "name": "VideoClip",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "speaker": {
+      "type": "string",
+      "title": "Predicador"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Fe",
+        "Prop\u00f3sito",
+        "Sanidad",
+        "Familia",
+        "Liderazgo",
+        "General"
+      ],
+      "default": "General",
+      "title": "Categor\u00eda"
+    },
+    "video_url": {
+      "type": "string",
+      "title": "Video URL"
+    },
+    "thumbnail_url": {
+      "type": "string",
+      "title": "Portada URL"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false,
+      "title": "Destacado"
+    },
+    "published": {
+      "type": "boolean",
+      "default": true,
+      "title": "Publicado"
+    }
+  },
+  "required": [
+    "title",
+    "video_url"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "master_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastor"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "master_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "pastor"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "master_admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "super_admin"
+          }
+        }
+      ]
+    }
+  }
+}

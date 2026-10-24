@@ -16,6 +16,7 @@ export const routeDefinitions = [
   { path: '/galeria', page: 'Galeria', title: 'Gallery', domain: 'media' },
   { path: '/testimonios', page: 'Testimonios', title: 'Testimonies', domain: 'community' },
   { path: '/blog-predicaciones', page: 'BlogPredicaciones', title: 'Sermon Blog', domain: 'sermons' },
+  { path: '/clips', page: 'ClipsMedia', title: 'Clips', domain: 'media' },
   { path: '/series-predicaciones', page: 'SeriesPredicaciones', title: 'Sermon Series', domain: 'sermons' },
   { path: '/predicadores', page: 'Predicadores', title: 'Preachers', domain: 'sermons' },
   { path: '/oracion', page: 'SistemaOracion', title: 'Prayer System', domain: 'prayer' },
