@@ -24,8 +24,8 @@ html:has(.calm-space) { color-scheme: light !important; }
 .embedded-space :is(.-mt-6, .-mt-10) { margin-top: 0; }
 .embedded-space .sticky { top: 0; }
 /* Keep captions over photographs and full-screen dark backdrops readable. */
-.embedded-space .relative:not(.reading-photo-header):has(> img) :is(.absolute, .absolute *) { color: hsl(var(--calm-paper)) !important; }
-.embedded-space .relative:not(.reading-photo-header):has(> img) button { color: hsl(var(--calm-ink)) !important; }
+.embedded-space .relative:not(.reading-photo-header):has(> img) :is(.absolute, .absolute *) { color: hsl(var(--photo-foreground)) !important; }
+.embedded-space .relative:not(.reading-photo-header):has(> img) button:not(.absolute *) { color: hsl(var(--calm-ink)) !important; }
 .embedded-space .fixed > div:not(.absolute) { background: hsl(var(--calm-paper)) !important; }
 .embedded-space .devocional-clase-content :is(p,li,span) { color: hsl(var(--calm-ink)); }
 .embedded-space .devocional-clase-content :is(h3,strong,a) { color: hsl(var(--calm-sage)); }
@@ -48,8 +48,8 @@ html:has(.calm-space) { color-scheme: light !important; }
 .global-remodel :is(input,textarea)::placeholder { color: hsl(var(--calm-muted)) !important; }
 .global-remodel :is(.bg-black\/10,.bg-black\/20,.bg-black\/30,.bg-black\/40,.bg-white\/3,.bg-white\/5,.bg-white\/10) { background-color: hsl(var(--calm-sand) / 0.65) !important; }
 .global-remodel [class*='shadow'] { box-shadow: none !important; }
-.global-remodel .relative:not(.reading-photo-header):has(> img) :is(.absolute,.absolute *) { color: hsl(var(--calm-paper)) !important; }
-.global-remodel .relative:not(.reading-photo-header):has(> img) button { color: hsl(var(--calm-ink)) !important; }
+.global-remodel .relative:not(.reading-photo-header):has(> img) :is(.absolute,.absolute *) { color: hsl(var(--photo-foreground)) !important; }
+.global-remodel .relative:not(.reading-photo-header):has(> img) button:not(.absolute *) { color: hsl(var(--calm-ink)) !important; }
 .global-remodel :is(h1,h2,h3,h4) { font-family: var(--font-display); }
 .global-remodel .font-black { font-weight: 600; }
 /* Legacy gold CTAs become the calm ink primary; gold tints become sand. */

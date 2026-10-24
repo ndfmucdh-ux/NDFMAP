@@ -8,6 +8,7 @@ import { queryClientInstance } from '@/lib/query-client';
 import FirstTimeSplash from '@/components/effects/FirstTimeSplash';
 import AuthGate from '@/app/shell/AuthGate';
 import DeferredChatWidget from '@/app/shell/DeferredChatWidget';
+import OverlayDismiss from '@/app/shell/OverlayDismiss';
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
             <FirstTimeSplash />
             <AuthGate />
             <DeferredChatWidget />
+            <OverlayDismiss />
           </Router>
           <Toaster />
           <SonnerToaster position="top-center" richColors visibleToasts={3} />

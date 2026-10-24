@@ -44,7 +44,7 @@ export default function SermonPdfSummaryCard({ sermon, onUpdated }) {
           <div className="flex items-center gap-2">
 
             {hasSummary && (
-              <span className="font-sans text-[9px] text-ndfm-gold/60 bg-ndfm-gold/10 px-2 py-0.5 rounded-full">Abrir</span>
+              <span className="inline-flex min-h-10 items-center rounded-full bg-calm-ink px-5 font-body text-sm font-semibold text-calm-paper">Abrir</span>
             )}
           </div>
         </button>
