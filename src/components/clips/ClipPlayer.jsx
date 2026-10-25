@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Share2, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import ModalPortal from '@/components/shared/ModalPortal';
-import { clipShareUrl } from './clipConfig';
+import { clipShareUrl, trackClip } from './clipConfig';
 
 const roundBtn = 'flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/20 backdrop-blur transition-colors hover:bg-white/20 disabled:opacity-30';
 
@@ -11,6 +11,8 @@ const roundBtn = 'flex h-11 w-11 items-center justify-center rounded-full bg-whi
 export default function ClipPlayer({ clips, index, onChange, onClose, canDelete, onDelete }) {
   const clip = clips[index];
   const go = (d) => { const n = index + d; if (n >= 0 && n < clips.length) onChange(n); };
+
+  useEffect(() => { if (clip) trackClip(clip, 'view'); }, [clip?.id]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -24,6 +26,7 @@ export default function ClipPlayer({ clips, index, onChange, onClose, canDelete,
 
   const share = async () => {
     const url = clipShareUrl(clip);
+    trackClip(clip, 'share');
     if (navigator.share) return navigator.share({ title: clip.title, url }).catch(() => {});
     await navigator.clipboard.writeText(url);
     toast.success('Enlace copiado');

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Plus, Film } from 'lucide-react';
+import { Plus, Film, Heart } from 'lucide-react';
 import { toast } from 'sonner';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
@@ -12,7 +12,8 @@ import { calmHeroGhost } from '@/components/conectar/connectStyles';
 import ClipsGrid from '@/components/clips/ClipsGrid';
 import ClipPlayer from '@/components/clips/ClipPlayer';
 import ClipUploadForm from '@/components/clips/ClipUploadForm';
-import { CLIP_CATEGORIES } from '@/components/clips/clipConfig';
+import { CLIP_CATEGORIES, SAVED_TAB } from '@/components/clips/clipConfig';
+import useClipFavorites from '@/components/clips/useClipFavorites';
 
 export default function ClipsMedia() {
   const { user } = useAuth();
@@ -22,9 +23,16 @@ export default function ClipsMedia() {
   const [openIndex, setOpenIndex] = useState(null);
   const [showForm, setShowForm] = useState(false);
 
+  const { savedIds, isSaved, toggle } = useClipFavorites(user);
+  const savedTab = category === SAVED_TAB;
+
   const { data: clips = [], isPending } = useQuery({
-    queryKey: ['video-clips', category],
-    queryFn: () => base44.entities.VideoClip.filter(category === 'Todos' ? { published: true } : { published: true, category }, '-created_date', 100),
+    queryKey: ['video-clips', category, savedTab ? savedIds : null],
+    queryFn: () => {
+      if (savedTab && !savedIds.length) return [];
+      const query = savedTab ? { published: true, id: { $in: savedIds } } : category === 'Todos' ? { published: true } : { published: true, category };
+      return base44.entities.VideoClip.filter(query, '-created_date', 100);
+    },
   });
 
   useEffect(() => {
@@ -54,9 +62,12 @@ export default function ClipsMedia() {
 
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-8 lg:px-10 lg:py-10">
         <div className="calm-chip-strip mb-5" role="tablist" aria-label="Categorías">
-          {['Todos', ...CLIP_CATEGORIES].map(c => (
+          {['Todos', SAVED_TAB, ...CLIP_CATEGORIES].map(c => (
             <button key={c} role="tab" aria-selected={category === c} onClick={() => setCategory(c)}
-              className={`min-h-10 rounded-full border px-4 text-sm font-semibold transition-colors ${category === c ? 'border-calm-sage bg-calm-sage text-calm-paper' : 'border-calm-line bg-calm-paper text-calm-ink hover:border-calm-sage'}`}>{c}</button>
+              className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors ${category === c ? 'border-calm-sage bg-calm-sage text-calm-paper' : 'border-calm-line bg-calm-paper text-calm-ink hover:border-calm-sage'}`}>
+              {c === SAVED_TAB && <Heart size={14} className={category === c ? 'fill-current' : ''} />}
+              {c}{c === SAVED_TAB && savedIds.length > 0 && ` (${savedIds.length})`}
+            </button>
           ))}
         </div>
 
@@ -67,17 +78,17 @@ export default function ClipsMedia() {
         ) : !clips.length ? (
           <div className="flex flex-col items-center gap-3 rounded-2xl border border-calm-line bg-calm-paper px-6 py-16 text-center">
             <Film size={28} className="text-calm-sage" />
-            <h2 className="font-heading text-xl font-bold">Aún no hay clips aquí</h2>
-            <p className="text-sm text-calm-muted">Los nuevos clips aparecerán en esta sección.</p>
+            <h2 className="font-heading text-xl font-bold">{savedTab ? 'Aún no tienes clips guardados' : 'Aún no hay clips aquí'}</h2>
+            <p className="text-sm text-calm-muted">{savedTab ? 'Toca el corazón en cualquier clip para guardarlo en tu lista.' : 'Los nuevos clips aparecerán en esta sección.'}</p>
           </div>
         ) : (
-          <ClipsGrid key={category} clips={clips} onOpen={(clip) => setOpenIndex(clips.findIndex(c => c.id === clip.id))} />
+          <ClipsGrid key={category} clips={clips} onOpen={(clip) => setOpenIndex(clips.findIndex(c => c.id === clip.id))} isSaved={isSaved} onToggleSave={toggle} />
         )}
       </main>
 
       <Footer />
       {openIndex !== null && (
-        <ClipPlayer clips={clips} index={openIndex} onChange={setOpenIndex} onClose={() => setOpenIndex(null)} canDelete={isAdmin} onDelete={handleDelete} />
+        <ClipPlayer clips={clips} index={openIndex} onChange={setOpenIndex} onClose={() => { setOpenIndex(null); refresh(); }} canDelete={isAdmin} onDelete={handleDelete} />
       )}
       {showForm && <ClipUploadForm onClose={() => setShowForm(false)} onSaved={() => { setShowForm(false); toast.success('Clip publicado'); refresh(); }} />}
     </div>

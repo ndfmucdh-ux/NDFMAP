@@ -44,6 +44,16 @@
       "type": "boolean",
       "default": true,
       "title": "Publicado"
+    },
+    "views": {
+      "type": "number",
+      "default": 0,
+      "title": "Vistas"
+    },
+    "shares": {
+      "type": "number",
+      "default": 0,
+      "title": "Compartidos"
     }
   },
   "required": [
