@@ -1,5 +1,8 @@
-import AppLoadingSkeleton from "@/components/shared/AppLoadingSkeleton";
-
+/** Route loading state: stays inside the persistent shell (header/tab bar remain) on the page surface. */
 export default function PageLoader() {
-  return <AppLoadingSkeleton label="Cargando página" />;
+  return (
+    <div className="min-h-[100dvh] bg-calm-bg" role="status" aria-busy="true">
+      <span className="sr-only">Cargando página</span>
+    </div>
+  );
 }

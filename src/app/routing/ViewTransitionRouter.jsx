@@ -1,0 +1,53 @@
+import { startTransition, useLayoutEffect, useRef, useState } from 'react';
+import { Router } from 'react-router-dom';
+import { createBrowserHistory } from '@remix-run/router';
+
+// Remember whether the browser already animated the last back/forward (iOS/Android
+// edge swipe). Registered at module load so it runs before the router's own listener.
+let lastPopHadUATransition = true;
+window.addEventListener('popstate', (e) => {
+  lastPopHadUATransition = e.hasUAVisualTransition !== false;
+}, true);
+
+const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Drop-in BrowserRouter replacement: every route change (navigate, Link, Navigate,
+ * back/forward) goes through the View Transitions API, so the old screen stays painted
+ * until the new one has committed — no blank frame in between. Swipe gestures that the
+ * browser already animated are rendered instantly (a second animation is what flashes).
+ */
+export default function ViewTransitionRouter({ children, future }) {
+  const historyRef = useRef(null);
+  if (!historyRef.current) historyRef.current = createBrowserHistory({ v5Compat: true });
+  const history = historyRef.current;
+  const [state, setState] = useState({ action: history.action, location: history.location });
+  const pendingCommit = useRef(null);
+
+  useLayoutEffect(() => history.listen(({ action, location }) => {
+    const update = () => startTransition(() => setState({ action, location }));
+    const skip = typeof document.startViewTransition !== 'function'
+      || reducedMotion()
+      || (action === 'POP' && lastPopHadUATransition);
+    if (skip) { update(); return; }
+
+    const vt = document.startViewTransition(() => new Promise((resolve) => {
+      pendingCommit.current = resolve;
+      window.setTimeout(resolve, 1200); // never freeze the screen on a slow page load
+      update();
+    }));
+    vt.finished.catch(() => {});
+  }), [history]);
+
+  // New route committed to the DOM — let the transition capture it.
+  useLayoutEffect(() => {
+    pendingCommit.current?.();
+    pendingCommit.current = null;
+  }, [state]);
+
+  return (
+    <Router navigator={history} location={state.location} navigationType={state.action} future={future}>
+      {children}
+    </Router>
+  );
+}

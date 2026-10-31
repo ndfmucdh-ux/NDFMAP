@@ -19,7 +19,7 @@ export default function AuthGate() {
   }, [isLoadingPublicSettings, isLoadingAuth]);
 
   if (isLoadingPublicSettings || isLoadingAuth) {
-    return showSpinner ? <AppLoadingSkeleton label="Preparando Nación de Fe Michigan" /> : <div className="fixed inset-0 bg-ndfm-dark" aria-hidden="true" />;
+    return showSpinner ? <AppLoadingSkeleton label="Preparando Nación de Fe Michigan" /> : <div className={`fixed inset-0 ${window.location.pathname === '/' ? 'bg-ndfm-dark' : 'bg-calm-bg'}`} aria-hidden="true" />;
   }
 
   if (authError?.type === 'user_not_registered') return <UserNotRegisteredError />;

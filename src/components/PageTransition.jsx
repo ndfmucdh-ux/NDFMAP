@@ -8,7 +8,8 @@ export default function PageTransition({ children }) {
   const location = useLocation();
   const navType = useNavigationType();
   const isHome = location.pathname === '/';
-  const animate = !isHome && navType !== 'POP';
+  // Browsers with View Transitions animate the whole screen already; never double-animate.
+  const animate = !isHome && navType !== 'POP' && typeof document.startViewTransition !== 'function';
 
   return (
     <div

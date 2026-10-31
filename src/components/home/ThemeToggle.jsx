@@ -5,12 +5,15 @@ const KEY = 'ndfm-theme';
 // Solid page colour per theme: the iOS web view paints this behind the page during
 // swipe-back, so it must match the theme instead of falling back to white/black.
 const SURFACE = { night: '#1E2430', day: '#EFECE7' };
+const LANDING_SURFACE = '#171411';
 export const applyTheme = (mode) => {
   const night = mode === 'night';
   const html = document.documentElement;
+  const surface = window.location.pathname === '/' ? LANDING_SURFACE : SURFACE[night ? 'night' : 'day'];
   html.classList.remove('theme-day', 'theme-night');
   html.classList.add(night ? 'theme-night' : 'theme-day');
-  html.style.backgroundColor = SURFACE[night ? 'night' : 'day'];
+  html.style.setProperty('--app-bg', surface);
+  html.style.backgroundColor = surface;
   html.style.colorScheme = night ? 'dark' : 'light';
   if (document.body) document.body.style.backgroundColor = html.style.backgroundColor;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', html.style.backgroundColor);

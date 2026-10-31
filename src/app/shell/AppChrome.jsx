@@ -1,4 +1,5 @@
-import { Suspense } from 'react';
+import { Suspense, useLayoutEffect } from 'react';
+import { applyTheme, initialTheme } from '@/components/home/ThemeToggle';
 import { useLocation } from 'react-router-dom';
 import lazyWithRetry from '@/lib/lazyWithRetry';
 import { TenantProvider } from '@/context/TenantContext';
@@ -23,6 +24,8 @@ const DiagnosticsLayer = import.meta.env.DEV
 export default function AppChrome() {
   const pathname = useLocation().pathname;
   const isLanding = pathname === '/';
+  // Keep the page surface (html bg, status-bar colour) in sync with landing vs app.
+  useLayoutEffect(() => { applyTheme(initialTheme()); }, [isLanding]);
   return (
     <TenantProvider>
       <AudioPlayerProvider>
