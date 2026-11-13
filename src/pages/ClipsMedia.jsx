@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Plus, Film, Heart } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Plus, Film, Heart, MonitorPlay } from 'lucide-react';
 import { toast } from 'sonner';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
@@ -57,6 +58,7 @@ export default function ClipsMedia() {
       <ConnectHero pageId="clips" back="/home" backLabel="Inicio" tag="Clips"
         title="Clips de Mensajes" subtitle="Momentos poderosos de la predicación, para ver, guardar y compartir."
         image="https://images.unsplash.com/photo-1478147427282-58a87a120781?w=1600&q=80">
+        <Link to="/videos" className={calmHeroGhost}><MonitorPlay size={14} /> Videos del canal</Link>
         {isAdmin && <button onClick={() => setShowForm(true)} className={calmHeroGhost}><Plus size={14} /> Subir clip</button>}
       </ConnectHero>
 

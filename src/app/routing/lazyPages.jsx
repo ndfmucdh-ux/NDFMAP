@@ -15,6 +15,8 @@ export const Galeria = lazyWithRetry(() => import('@/pages/Galeria'));
 export const Testimonios = lazyWithRetry(() => import('@/pages/Testimonios'));
 export const BlogPredicaciones = lazyWithRetry(() => import('@/pages/BlogPredicaciones'));
 export const ClipsMedia = lazyWithRetry(() => import('@/pages/ClipsMedia'));
+export const ChannelVideos = lazyWithRetry(() => import('@/pages/ChannelVideos'));
+export const AdminGoogleForms = lazyWithRetry(() => import('@/pages/AdminGoogleForms'));
 export const SeriesPredicaciones = lazyWithRetry(() => import('@/pages/SeriesPredicaciones'));
 export const Predicadores = lazyWithRetry(() => import('@/pages/Predicadores'));
 export const SistemaOracion = lazyWithRetry(() => import('@/pages/SistemaOracion'));

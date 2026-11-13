@@ -1,0 +1,73 @@
+{
+  "name": "ChannelVideo",
+  "type": "object",
+  "properties": {
+    "video_id": {
+      "type": "string",
+      "title": "ID del video"
+    },
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descripci\u00f3n"
+    },
+    "thumbnail_url": {
+      "type": "string",
+      "title": "Portada"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Publicado"
+    },
+    "views": {
+      "type": "number",
+      "default": 0,
+      "title": "Vistas"
+    },
+    "likes": {
+      "type": "number",
+      "default": 0,
+      "title": "Me gusta"
+    },
+    "comments": {
+      "type": "number",
+      "default": 0,
+      "title": "Comentarios"
+    },
+    "duration": {
+      "type": "string",
+      "title": "Duraci\u00f3n (ISO)"
+    },
+    "hidden": {
+      "type": "boolean",
+      "default": false,
+      "title": "Oculto"
+    }
+  },
+  "required": [
+    "video_id",
+    "title"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
