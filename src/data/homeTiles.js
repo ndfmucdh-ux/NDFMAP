@@ -165,6 +165,17 @@ const HOME_TILES = [
     ],
   },
 
+  // ── Media ──
+  {
+    label: "Media", href: "/clips",
+    image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&q=60",
+    imgPos: "center 45%",
+    items: [
+      { label: "Clips", href: "/clips" },
+      { label: "Videos del Canal", href: "/videos" },
+    ],
+  },
+
   // ── Scripture ──
   {
     label: "Jeremías 29:11", href: null, isScripture: true,

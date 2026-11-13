@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, Play, Film } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
 export default function HomeHeroActions() {
@@ -8,5 +8,6 @@ export default function HomeHeroActions() {
   return <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-3 px-5 pt-4 pb-1 font-body sm:flex sm:gap-4 sm:px-8 lg:px-10">
     <Link to="/onboarding" className={button}><span className="break-normal">{t('home.hero.visit')}</span><ArrowRight size={15} className="shrink-0" /></Link>
     <Link to="/blog-predicaciones" className={button}><Play size={14} className="shrink-0 text-calm-sage" /><span className="break-normal">{t('home.hero.message')}</span></Link>
+    <Link to="/clips" className={`${button} col-span-2 sm:col-span-1`}><Film size={14} className="shrink-0 text-calm-sage" /><span className="break-normal">Media</span></Link>
   </div>;
 }
