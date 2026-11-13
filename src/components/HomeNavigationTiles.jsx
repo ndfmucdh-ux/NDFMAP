@@ -28,7 +28,7 @@ export default function HomeNavigationTiles() {
       </div>
       <div className="grid gap-3 sm:gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <DevotionalTile />
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:[&:first-child]:col-span-2 md:[&:first-child]:grid-cols-3">
           {primary.map(tile => tile.label === 'Vivir'
             ? <HomeNextEventCard key={tile.label} tile={tile} onOpen={setGroup} />
             : <CalmSpaceCard key={tile.label} tile={tile} onOpen={setGroup} />)}
