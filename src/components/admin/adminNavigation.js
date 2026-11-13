@@ -27,6 +27,8 @@ export const ADMIN_NAVIGATION = [
   { key: 'bulk_regenerate', label: 'Bulk Regenerar', labelEn: 'Bulk regenerate', icon: Wand2 },
   { key: 'muro', label: 'Muro de Fe', labelEn: 'Faith wall', icon: Flame, href: '/muro-de-fe', sidebarOnly: true },
   { key: 'google_forms', label: 'Google Forms', labelEn: 'Google Forms', icon: FileText, href: '/admin/formularios-google', sidebarOnly: true },
+  { key: 'classroom', label: 'Classroom', labelEn: 'Classroom', icon: Award, href: '/admin/classroom', sidebarOnly: true },
+  { key: 'facebook', label: 'Facebook', labelEn: 'Facebook', icon: Users, href: '/admin/facebook', sidebarOnly: true },
   { key: 'canal_videos', label: 'Videos del Canal', labelEn: 'Channel videos', icon: Mic, href: '/videos', sidebarOnly: true },
   { key: 'changelog', label: 'Changelog', labelEn: 'Changelog', icon: Newspaper, href: '/changelog', sidebarOnly: true },
 ].filter(item => !RETIRED_ADMIN_TOOLS.has(item.key)).map(item => ({ ...item, href: item.href || (item.key === 'dashboard' ? '/admin/centro' : `/admin/centro?tab=${item.key}`) }));

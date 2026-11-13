@@ -19,6 +19,8 @@ export const routeDefinitions = [
   { path: '/clips', page: 'ClipsMedia', title: 'Clips', domain: 'media' },
   { path: '/videos', page: 'ChannelVideos', title: 'Videos del Canal', domain: 'media' },
   { path: '/admin/formularios-google', page: 'AdminGoogleForms', title: 'Respuestas de Formularios', domain: 'admin' },
+  { path: '/admin/classroom', page: 'AdminClassroom', title: 'Google Classroom', domain: 'admin' },
+  { path: '/admin/facebook', page: 'AdminFacebook', title: 'Páginas de Facebook', domain: 'admin' },
   { path: '/series-predicaciones', page: 'SeriesPredicaciones', title: 'Sermon Series', domain: 'sermons' },
   { path: '/predicadores', page: 'Predicadores', title: 'Preachers', domain: 'sermons' },
   { path: '/oracion', page: 'SistemaOracion', title: 'Prayer System', domain: 'prayer' },
