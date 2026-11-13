@@ -2,7 +2,6 @@
   "type": "googletasks",
   "scopes": [
     "https://www.googleapis.com/auth/tasks",
-    "https://www.googleapis.com/auth/userinfo.email",
-    "email"
+    "https://www.googleapis.com/auth/userinfo.email"
   ]
 }
