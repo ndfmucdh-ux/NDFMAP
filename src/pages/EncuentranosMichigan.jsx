@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, Clock, Navigation, Phone, Youtube, Compass } from 'lucide-react';
 import ConnectHero from '@/components/conectar/ConnectHero';
 import useTx from '@/components/conectar/useTx';
+import TripPlanner from '@/components/trip/TripPlanner';
 import { calmCard, calmPrimary, calmSecondary, calmEyebrow } from '@/components/conectar/connectStyles';
 
 const ADDRESS = '1601 Arboretum Dr SE 304, Grand Rapids, MI 49546';
@@ -36,6 +37,7 @@ export default function EncuentranosMichigan() {
             ))}
           </ul>
         </section>
+        <TripPlanner />
         <section className={`${calmCard} overflow-hidden`}>
           <iframe title="Mapa" src={`https://www.google.com/maps?q=${encodeURIComponent(ADDRESS)}&output=embed`} className="h-72 w-full border-0" loading="lazy" />
         </section>
