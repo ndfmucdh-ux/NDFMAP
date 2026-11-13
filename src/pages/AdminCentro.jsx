@@ -189,11 +189,11 @@ export default function AdminCentro() {
   return (
     <div className="bg-ndfm-dark min-h-screen flex">
       {/* Desktop Sidebar */}
-      <div className="hidden lg:block">
+      <div className="hidden md:block">
         <AdminSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} links={visibleTabs} />
       </div>
       
-      <main className="min-w-0 flex-1 overflow-y-auto">
+      <main className="min-w-0 flex-1">
         {/* Header with Image */}
         <div className="relative">
           <div className="absolute inset-0 h-[160px] lg:h-[120px]">

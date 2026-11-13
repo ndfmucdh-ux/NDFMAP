@@ -56,7 +56,7 @@ export default function DevotionalTile() {
   const bgImage = devocional.image_url || "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1200&q=80";
 
   return (
-    <button type="button" onClick={() => navigate(`/devocionales?id=${devocional.id}`)} className="relative flex aspect-[16/7] w-full flex-col justify-end overflow-hidden rounded-2xl bg-black p-5 text-left lg:aspect-auto lg:h-full">
+    <button type="button" onClick={() => navigate(`/devocionales?id=${devocional.id}`)} className="relative flex aspect-[16/7] w-full flex-col justify-end overflow-hidden rounded-2xl bg-black p-5 text-left md:aspect-auto md:h-full">
       <img src={bgImage} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover grayscale" style={{ objectPosition: 'center 25%' }} />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10" aria-hidden="true" />
       <span className="relative z-10 font-body text-[11px] uppercase tracking-widest text-ndfm-gold">Devocional del día</span>

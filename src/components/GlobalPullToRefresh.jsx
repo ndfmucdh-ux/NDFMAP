@@ -19,7 +19,7 @@ export default function GlobalPullToRefresh() {
   const activeRef = useRef(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 1023px)");
+    const mq = window.matchMedia("(max-width: 767px)");
     const apply = () => setIsMobile(mq.matches);
     apply();
     mq.addEventListener("change", apply);
@@ -94,7 +94,7 @@ export default function GlobalPullToRefresh() {
   return (
     <div
       aria-hidden={!visible}
-      className="lg:hidden fixed left-0 right-0 z-[60] flex justify-center pointer-events-none"
+      className="md:hidden fixed left-0 right-0 z-[60] flex justify-center pointer-events-none"
       style={{
         top: `calc(env(safe-area-inset-top) + ${refreshing ? 16 : pull * 0.5}px)`,
         opacity: visible ? 1 : 0,

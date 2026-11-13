@@ -54,9 +54,8 @@
 
   html {
     scroll-behavior: auto;
-    overflow-x: hidden;
+    overflow-x: clip;
     touch-action: pan-x pan-y;
-    overscroll-behavior: none;
     background-color: hsl(var(--calm-bg));
     -webkit-overflow-scrolling: touch;
     /* iOS: Disable text size adjustment to prevent layout shifts */
@@ -69,8 +68,7 @@
     font-family: 'Playfair Display', Georgia, serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
-    overscroll-behavior: none;
+    overflow-x: clip;
     width: 100%;
     max-width: 100%;
     background-color: hsl(var(--calm-bg));
@@ -165,7 +163,7 @@ html:has(.calm-home) { color-scheme: light !important; }
 }
 /* Tab colors are self-contained and never change with the current page. */
 body:has(.calm-dialog) .calm-mobile-nav { z-index: 40 !important; }
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
   .calm-home { padding-bottom: calc(70px + env(safe-area-inset-bottom)); min-height: 0 !important; }
   .calm-home > :last-child, .calm-home-sections > :last-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
 }
@@ -258,9 +256,9 @@ html.theme-night span.rounded-full.uppercase { background-color: rgb(0 0 0 / 0.6
 .calm-chip-strip > * :is(p, h1, h2, h3, h4, span, div) { white-space: normal; overflow-wrap: anywhere; }
 .calm-chip-strip :is(article, [class*="rounded-2xl"], [class*="rounded-3xl"]) { overflow: hidden; contain: paint; }
 .calm-chip-strip > * :is(img, video) { max-width: 100%; }
-/* Every in-page scroll area stays inside its box and never rubber-bands. */
+/* Keep horizontal strips contained; only modal dialogs trap vertical overscroll. */
 .overflow-x-auto, .overflow-x-scroll { overflow-y: hidden; overscroll-behavior-x: contain; }
-.overflow-y-auto, .overflow-y-scroll, .overflow-auto { overscroll-behavior: contain; }
+:is([role="dialog"], [aria-modal="true"], .calm-dialog) :is(.overflow-y-auto, .overflow-y-scroll, .overflow-auto) { overscroll-behavior: contain; }
 
 /* Notes editor: Quill on the calm surface */
 .calm-quill .ql-toolbar.ql-snow, .calm-quill .ql-container.ql-snow { border: 0; }
@@ -604,12 +602,12 @@ html.light:not(.theme-night), html.theme-day { color-scheme: light; }
   transform: none;
 }
 
-/* Mobile Optimizations for App Store (Only applies to Mobile/Tablet) */
-@media (max-width: 1024px) {
+/* Mobile Optimizations for App Store (Only applies to phones below md: 768px) */
+@media (max-width: 767px) {
   /* Fix background gaps: ensure root div fills viewport with the app background */
   #root {
     min-height: 100dvh;
-    overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
   }
   

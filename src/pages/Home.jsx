@@ -102,7 +102,7 @@ export default function Home() {
   };
 
   return (
-    <div className="calm-home sanctuary-night bg-calm-bg text-calm-ink overflow-x-hidden min-h-screen no-global-pad font-body">
+    <div className="calm-home sanctuary-night bg-calm-bg text-calm-ink overflow-x-clip min-h-screen no-global-pad font-body">
       <Nav />
       <Hero />
       <HomeHeroActions />

@@ -7,7 +7,7 @@ export default function AdminSectionSelect({ sections, activeTab }) {
   const { lang } = useLanguage();
   const options = sections.filter(section => !section.sidebarOnly);
   const selected = options.find(section => section.key === activeTab);
-  return <div className="px-4 py-3 lg:hidden">
+  return <div className="px-4 py-3 md:hidden">
     <label htmlFor="admin-section" className="mb-2 block font-body text-xs font-semibold text-calm-muted">{lang === 'en' ? 'Administration section' : 'Sección de administración'}</label>
     <Select value={selected?.key || ''} onValueChange={key => { const section = options.find(item => item.key === key); if (section) navigate(section.href); }}>
       <SelectTrigger id="admin-section" className="min-h-11 w-full border-calm-line bg-calm-paper font-body text-calm-ink"><SelectValue placeholder={lang === 'en' ? 'Choose a section' : 'Elegir sección'} /></SelectTrigger>

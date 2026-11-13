@@ -9,7 +9,7 @@ export default function AdminSidebar({ collapsed, onToggle, links = ADMIN_NAVIGA
   const currentPath = location.pathname + location.search;
 
   return (
-    <aside className={`${collapsed ? 'w-[68px]' : 'w-[224px]'} bg-calm-paper text-calm-ink border-r border-calm-line flex flex-col transition-[width] duration-200 motion-reduce:transition-none shrink-0 hidden lg:flex`}>
+    <aside className={`${collapsed ? 'w-[68px]' : 'w-[224px]'} sticky top-0 h-screen bg-calm-paper text-calm-ink border-r border-calm-line flex flex-col transition-[width] duration-200 motion-reduce:transition-none shrink-0 hidden md:flex`}>
       <div className="p-4 flex items-center justify-between border-b border-white/10">
         {!collapsed && (
           <div className="flex items-center gap-2">
