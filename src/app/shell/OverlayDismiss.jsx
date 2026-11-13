@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { findTopOverlay, closeButtonReachable, closeOverlay } from '@/lib/overlayDismiss';
 import useSwipeDownDismiss from '@/hooks/useSwipeDownDismiss';
+import { releaseStaleLock } from '@/lib/scrollLock';
 
 /**
  * App-wide safety net so nobody gets stuck in an open card: every pop-up can be
@@ -19,6 +20,7 @@ export default function OverlayDismiss() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const top = findTopOverlay();
+        if (!top) releaseStaleLock();
         setOverlay(top);
         setShowButton(!!top && !closeButtonReachable(top));
       });

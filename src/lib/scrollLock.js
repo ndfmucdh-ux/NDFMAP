@@ -21,7 +21,16 @@ export function lockScroll() {
   };
 }
 
-/** Safety net: if no pop-up holds a lock, make sure the page can scroll. */
+/**
+ * Safety net: when no pop-up is actually open, undo any scroll freeze left behind —
+ * ours, or the one the menu dialogs leave on <body> when the page changes while
+ * they are closing (that one blocks the mouse wheel and taps).
+ */
 export function releaseStaleLock() {
-  if (locks === 0) apply(false);
+  if (locks > 0) return;
+  if (document.querySelector('[role="dialog"], [aria-modal="true"]')) return;
+  apply(false);
+  const body = document.body;
+  if (body.hasAttribute('data-scroll-locked')) body.removeAttribute('data-scroll-locked');
+  if (body.style.pointerEvents === 'none') body.style.pointerEvents = '';
 }
