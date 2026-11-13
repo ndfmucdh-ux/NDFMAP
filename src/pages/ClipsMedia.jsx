@@ -31,8 +31,8 @@ export default function ClipsMedia() {
     queryKey: ['video-clips', category, savedTab ? savedIds : null],
     queryFn: () => {
       if (savedTab && !savedIds.length) return [];
-      const query = savedTab ? { published: true, id: { $in: savedIds } } : category === 'Todos' ? { published: true } : { published: true, category };
-      return base44.entities.VideoClip.filter(query, '-created_date', 100);
+      const payload = savedTab ? { ids: savedIds } : category === 'Todos' ? {} : { category };
+      return base44.functions.invoke('listClips', payload).then(res => res.data.clips);
     },
   });
 

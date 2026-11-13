@@ -9,7 +9,7 @@ import { clipItem } from '@/components/clips/clipConfig';
 export default function HomeClipsSection() {
   const { data = [], isPending } = useQuery({
     queryKey: ['home-clips'],
-    queryFn: () => base44.entities.VideoClip.filter({ published: true }, '-created_date', 4),
+    queryFn: () => base44.functions.invoke('listClips', { limit: 4 }).then(res => res.data.clips),
     staleTime: 300000,
   });
   return (
