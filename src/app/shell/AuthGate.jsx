@@ -1,12 +1,20 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useAuth } from '@/lib/AuthContext';
 import { isSuperAdmin } from '@/lib/roles';
 import PendingApprovalScreen from '@/components/approval/PendingApprovalScreen';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import AppChrome from './AppChrome';
 import AppLoadingSkeleton from '@/components/shared/AppLoadingSkeleton';
+import Unsubscribe from '@/pages/Unsubscribe';
 
 export default function AuthGate() {
+  const { pathname } = useLocation();
+  if (pathname === '/unsubscribe') return <Unsubscribe />;
+  return <GatedApp />;
+}
+
+function GatedApp() {
   const { user, isLoadingAuth, isLoadingPublicSettings, authError } = useAuth();
   const [showSpinner, setShowSpinner] = useState(false);
 
