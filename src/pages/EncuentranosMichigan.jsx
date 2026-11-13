@@ -3,6 +3,7 @@ import { MapPin, Clock, Navigation, Phone, Youtube, Compass } from 'lucide-react
 import ConnectHero from '@/components/conectar/ConnectHero';
 import useTx from '@/components/conectar/useTx';
 import TripPlanner from '@/components/trip/TripPlanner';
+import CampusLocations from '@/components/campus/CampusLocations';
 import { calmCard, calmPrimary, calmSecondary, calmEyebrow } from '@/components/conectar/connectStyles';
 
 const ADDRESS = '1601 Arboretum Dr SE 304, Grand Rapids, MI 49546';
@@ -38,9 +39,7 @@ export default function EncuentranosMichigan() {
           </ul>
         </section>
         <TripPlanner />
-        <section className={`${calmCard} overflow-hidden`}>
-          <iframe title="Mapa" src={`https://www.google.com/maps?q=${encodeURIComponent(ADDRESS)}&output=embed`} className="h-72 w-full border-0" loading="lazy" />
-        </section>
+        <CampusLocations />
         <div className="flex flex-wrap gap-3">
           <Link to="/transmision" className={calmSecondary}><Youtube size={16} />{tx('Ver en vivo', 'Watch live')}</Link>
           <Link to="/visita" className={calmSecondary}><Phone size={16} />{tx('Planear mi visita', 'Plan my visit')}</Link>
