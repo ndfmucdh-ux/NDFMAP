@@ -48,7 +48,7 @@ export function buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl
 </style></head><body>
 <div class="outer">
 <div class="container">
-  <div class="hero" style="background-image:url('${bgImage || "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=1200&q=80"}')">
+  <div class="hero" style="background-image:url('${bgImage || "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1200&q=80"}')">
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <img src="${LOGO_URL}" alt="NDFM" class="logo"/>

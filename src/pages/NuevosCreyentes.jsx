@@ -36,7 +36,7 @@ export default function NuevosCreyentes() {
           defaultTag="TUS PRIMEROS PASOS"
           defaultTitle="Bienvenido a La Familia"
           defaultSubtitle="Has tomado la mejor decisión de tu vida. Ahora queremos acompañarte a descubrir tu nueva identidad en el Padre."
-          defaultImage="https://images.unsplash.com/photo-1511895426328-dc8714191011?w=1800&q=80"
+          defaultImage="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=1800&q=80"
         />
       </div>
 

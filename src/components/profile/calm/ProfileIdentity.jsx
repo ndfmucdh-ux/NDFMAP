@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import useTx from '@/components/conectar/useTx';
+import AvatarCropper from '@/components/profile/avatar/AvatarCropper';
 
 const ROLE_LABELS = {
   master_admin: ['Master Admin', 'Master Admin'], super_admin: ['Super Admin', 'Super Admin'], admin: ['Administrador', 'Administrator'],
@@ -19,14 +20,21 @@ export default function ProfileIdentity() {
   const [name, setName] = useState(user.profile_name || user.full_name || '');
   const role = ROLE_LABELS[user.role] || ['Miembro', 'Member'];
 
-  const uploadAvatar = async (e) => {
+  const [pickedFile, setPickedFile] = useState(null);
+
+  const pickAvatar = (e) => {
     const file = e.target.files?.[0];
-    if (!file) return;
+    e.target.value = '';
+    if (file) setPickedFile(file);
+  };
+
+  const uploadAvatar = async (file) => {
     setUploading(true);
     try {
       const { file_url } = await base44.integrations.Core.UploadFile({ file });
       await base44.auth.updateMe({ avatar_url: file_url });
       await checkAppState();
+      setPickedFile(null);
     } catch { toast.error(tx('No se pudo subir la foto.', 'Could not upload the photo.')); }
     setUploading(false);
   };
@@ -54,9 +62,10 @@ export default function ProfileIdentity() {
         </div>
         <label className="absolute -bottom-1 -right-1 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-4 border-calm-paper bg-calm-sage text-calm-paper" aria-label={tx('Cambiar foto', 'Change photo')}>
           {uploading ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-calm-paper border-t-transparent" /> : <Camera size={16} />}
-          <input type="file" accept="image/*" className="hidden" onChange={uploadAvatar} disabled={uploading} />
+          <input type="file" accept="image/*" className="hidden" onChange={pickAvatar} disabled={uploading} />
         </label>
       </div>
+      {pickedFile && <AvatarCropper file={pickedFile} saving={uploading} onCancel={() => setPickedFile(null)} onSave={uploadAvatar} />}
 
       {editing ? (
         <div className="mt-4 flex items-center justify-center gap-2">

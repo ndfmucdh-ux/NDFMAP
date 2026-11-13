@@ -30,7 +30,7 @@ Deno.serve(async (req) => {
     const cacheRows = await base44.asServiceRole.entities.TranslationCache.filter({
       target_lang: target,
       source_text: { $in: unique },
-    });
+    }, undefined, 500);
     const cacheMap = {};
     for (const row of cacheRows) cacheMap[row.source_text] = row.translated_text;
 
@@ -50,7 +50,8 @@ Deno.serve(async (req) => {
           prompt:
             `You are a professional UI translator for a church/faith mobile app. ` +
             `Translate each numbered line from Spanish to ${langName}. ` +
-            `Keep it natural, concise, and appropriate for buttons/labels/headings. ` +
+            `Short lines are buttons/labels/headings: keep them natural and concise. ` +
+            `Longer lines are devotional or Bible text: translate them faithfully and completely, never summarize. ` +
             `Preserve emojis, numbers, names of people, and brand names (NDFM, UCDH, FCD) unchanged. ` +
             `Do NOT add explanations. Return ONLY a JSON array of strings in the exact same order.\n\n${numbered}`,
           response_json_schema: {

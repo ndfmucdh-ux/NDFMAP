@@ -9,7 +9,7 @@ import { isHiddenDestination } from '@/components/navigation/navigationVisibilit
 const STATIC_MINISTRIES = [
   { name: "SuperKids", href: "/superkids", image_url: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80", description: "Ministerio infantil" },
   { name: "YouthVerse", href: "/youthverse", image_url: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80", description: "Ministerio juvenil" },
-  { name: "Hijas del Rey", href: "/hijas-del-rey", image_url: "https://images.unsplash.com/photo-1511895426328-dc8714191011?w=700&q=80", description: "Mujeres" },
+  { name: "Hijas del Rey", href: "/hijas-del-rey", image_url: "https://images.unsplash.com/photo-1609220136736-443140cffec6?w=700&q=80", description: "Mujeres" },
   { name: "Hijos del Rey", href: "/hijos-del-rey", image_url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80", description: "Hombres" },
 ];
 

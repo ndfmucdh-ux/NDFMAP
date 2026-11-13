@@ -24,7 +24,7 @@ import useOptimisticRecords from '@/hooks/useOptimisticRecords';
 import SelectionSheet from '@/components/ui/SelectionSheet';
 
 const CAT_COLORS = {
-  "Oración": { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/40", img: "https://images.unsplash.com/photo-1473492201326-7c01dd7e5730?w=700&q=80" },
+  "Oración": { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/40", img: "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=700&q=80" },
   "Biblia Completa": { bg: "bg-amber-500/10", text: "text-amber-400", border: "border-amber-500/40", img: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=700&q=80" },
   "Libros Bíblicos": { bg: "bg-sky-500/10", text: "text-sky-400", border: "border-sky-500/40", img: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=700&q=80" },
   "Fe": { bg: "bg-emerald-500/10", text: "text-emerald-400", border: "border-emerald-500/40", img: "https://images.unsplash.com/photo-1533000759938-aa0ba70beceb?w=700&q=80" },
@@ -36,7 +36,7 @@ const CAT_COLORS = {
   "Comunidad": { bg: "bg-orange-500/10", text: "text-orange-400", border: "border-orange-500/40", img: "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=700&q=80" },
   "Avivamiento": { bg: "bg-rose-500/10", text: "text-rose-400", border: "border-rose-500/40", img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=700&q=80" },
   "Reino": { bg: "bg-yellow-500/10", text: "text-yellow-400", border: "border-yellow-500/40", img: "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=700&q=80" },
-  "In House Ministers": { bg: "bg-teal-500/10", text: "text-teal-400", border: "border-teal-500/40", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=700&q=80" },
+  "In House Ministers": { bg: "bg-teal-500/10", text: "text-teal-400", border: "border-teal-500/40", img: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=700&q=80" },
 };
 
 const CATEGORIES = ["Todos", ...Object.keys(CAT_COLORS)];

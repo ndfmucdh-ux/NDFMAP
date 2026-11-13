@@ -290,7 +290,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
       <MobileHeader title="Devocionales" />
       <ConnectHero pageId="devocionales" back="/home" backLabel={lang === 'en' ? 'Home' : 'Inicio'} tag={lang === 'en' ? 'Devotional' : 'Devocional'}
         title="Reflexiones Diarias" subtitle="Conéctate con la palabra y el corazón del Padre en todo momento."
-        image="https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=1600&q=80">
+        image="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80">
         <button onClick={handleSubscribe} disabled={suscribing} className={suscrito ? calmHeroGhost : "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-calm-paper px-6 text-sm font-semibold text-calm-ink transition-colors hover:bg-calm-sand"}>
           {suscribing ? <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" /> : <Bell size={16} />} {suscrito ? `✓ ${t('devotionals.subscribed')}` : t('devotionals.subscribe')}
         </button>
@@ -378,12 +378,12 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
             General: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=700&q=80",
             Fe: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=700&q=80",
             Esperanza: "https://images.unsplash.com/photo-1445445290350-18a3b86e0b5a?w=700&q=80",
-            Liderazgo: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=700&q=80",
+            Liderazgo: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=700&q=80",
             Matrimonios: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=700&q=80",
             "Jóvenes": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80",
             "Propósito": "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80",
             Sanidad: "https://images.unsplash.com/photo-1508963493744-76fce69379c0?w=700&q=80",
-            "In House Ministers": "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=700&q=80",
+            "In House Ministers": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=700&q=80",
           };
           const CAT_IMAGES = { ...DEFAULT_CAT_IMAGES, ...catCustomImages };
 

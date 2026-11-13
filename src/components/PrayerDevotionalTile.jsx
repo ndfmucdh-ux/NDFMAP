@@ -42,7 +42,7 @@ export default function PrayerDevotionalTile() {
           onClick={() => go(devocional ? `/devocionales?id=${devocional.id}` : "/devocionales")}
           className="relative rounded-2xl overflow-hidden border border-[rgba(209,171,92,0.2)] h-[160px] md:h-[200px] group text-left"
         >
-          <img src={devocional?.image_url || "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=600&q=80"} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <img src={devocional?.image_url || "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=600&q=80"} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20" />
           <div className="relative z-10 flex flex-col justify-end h-full p-4">
             <div className="flex items-center gap-1.5 mb-2">

@@ -288,7 +288,7 @@ export default function BibliotecaMultimedia() {
             <button onClick={closeVideo} className="p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors"><X size={20} /></button>
           </div>
           <div className="w-full max-w-[1000px] aspect-video bg-black rounded-2xl border border-white/10 overflow-hidden shadow-2xl flex items-center justify-center relative">
-            <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1511895426328-dc8714191011?w=1200&q=80')] bg-cover bg-center opacity-30" />
+            <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1609220136736-443140cffec6?w=1200&q=80')] bg-cover bg-center opacity-30" />
             <a href={activeVideo.video_url} target="_blank" rel="noopener noreferrer" className="z-10 bg-ndfm-gold text-ndfm-dark font-sans font-bold px-8 py-4 rounded-full flex items-center gap-3 hover:scale-105 transition-transform shadow-gold">
               <Play size={20} /> Reproducir Contenido
             </a>

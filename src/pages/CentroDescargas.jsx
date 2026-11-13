@@ -79,7 +79,7 @@ export default function CentroDescargas() {
           defaultTag="RECURSOS"
           defaultTitle="Centro de Descargas"
           defaultSubtitle="Materiales, guías y recursos para tu crecimiento espiritual y el de tu familia."
-          defaultImage="https://images.unsplash.com/photo-1511895426328-dc8714191011?w=1600&q=80"
+          defaultImage="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=1600&q=80"
         />
         <div className="relative z-10 max-w-[680px] mx-auto mt-6">
             {isAdmin && (

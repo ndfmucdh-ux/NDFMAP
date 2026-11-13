@@ -8,7 +8,7 @@ const ES_MONTHS_SHORT = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","
 const STATIC = [
   { id: "s1", title: "Noche de Adoración", category: "Adoración", date: "2026-04-12", time: "7:00 PM", location: "Santuario Principal", featured: true, image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80" },
   { id: "s2", title: "Retiro de Jóvenes NDFM", category: "Jóvenes", date: "2026-04-19", time: "Sábado todo el día", location: "Camp Lake Michigan", featured: true, image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80" },
-  { id: "s3", title: "Conferencia de Familia", category: "Familia", date: "2026-04-26", time: "10:00 AM", location: "Salón Multiusos", featured: true, image: "https://images.unsplash.com/photo-1511895426328-dc8714191011?w=700&q=80" },
+  { id: "s3", title: "Conferencia de Familia", category: "Familia", date: "2026-04-26", time: "10:00 AM", location: "Salón Multiusos", featured: true, image: "https://images.unsplash.com/photo-1609220136736-443140cffec6?w=700&q=80" },
 ];
 
 export default function EventsSection() {

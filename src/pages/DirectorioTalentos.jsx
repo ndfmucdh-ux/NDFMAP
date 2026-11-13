@@ -96,7 +96,7 @@ export default function DirectorioTalentos() {
       <MobileHeader title="Directorio de Talentos" />
       <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4"><BackButton /></div>
-        <EditableHeader pageId="directorio-talentos" icon={Zap} defaultTag="SERVICIO Y COMUNIDAD" defaultTitle="Directorio de Talentos" defaultSubtitle="Descubre los dones de nuestra comunidad y únete a un equipo de servicio." defaultImage="https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=1600&q=80" />
+        <EditableHeader pageId="directorio-talentos" icon={Zap} defaultTag="SERVICIO Y COMUNIDAD" defaultTitle="Directorio de Talentos" defaultSubtitle="Descubre los dones de nuestra comunidad y únete a un equipo de servicio." defaultImage="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=1600&q=80" />
         {(isAdmin || user) && (
           <div className="relative z-10 mt-6">
             <button onClick={() => { setFormData({ user_name: user?.full_name || "", user_email: user?.email || "", talent_category: "Musical", talents: [], bio: "", availability: "", avatar_url: user?.avatar_url || "" }); setShowForm(true); }} className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold"><Plus size={16} /> Registrar Talento</button>

@@ -8,7 +8,7 @@ const CONFIG = {
   tag: "MINISTERIO DE MUJERES",
   title: "K-Women",
   subtitle: "Mujeres que conocen su identidad, caminan en su llamado divino y transforman su entorno.",
-  heroImage: "https://images.unsplash.com/photo-1522881113653-999335ffcd66?w=1600&q=80",
+  heroImage: "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=1600&q=80",
   icon: Crown,
   // Elegant rose-pink theme for feminine grace
   accentFrom: "from-rose-400",

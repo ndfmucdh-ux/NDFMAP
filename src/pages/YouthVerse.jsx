@@ -8,7 +8,7 @@ const CONFIG = {
   tag: "MINISTERIO JUVENIL",
   title: "Next Gen",
   subtitle: "Una generación de jóvenes apasionados por el Padre, listos para impactar su mundo y vivir en identidad.",
-  heroImage: "https://images.unsplash.com/photo-1523580494112-071d16940a1c?w=1600&q=80",
+  heroImage: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=1600&q=80",
   icon: Flame,
   // Electric blue-cyan theme for energy
   accentFrom: "from-cyan-400",

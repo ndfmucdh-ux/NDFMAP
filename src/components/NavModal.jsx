@@ -33,7 +33,7 @@ const HERO_IMAGES = {
   "La Biblia": "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
   "Planea Tu Visita": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
   "Oración": "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=800&q=60",
-  "Devocional": "https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=800&q=60",
+  "Devocional": "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
   "CRECER": "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60",
   "CONECTAR": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=60",
   "VIVIR": "https://images.unsplash.com/photo-1478147427282-58a87a120781?w=800&q=60",
@@ -45,7 +45,7 @@ const HERO_IMAGES = {
 const ITEM_META = {
   "/transmision": { sub: "En vivo cada domingo", tag: "En Vivo", img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&q=60" },
   "/virtual-tour": { sub: "Conoce nuestras instalaciones", tag: "Experiencia", img: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=400&q=60" },
-  "/equipo-ministerial": { sub: "Pastores y líderes", tag: "Liderazgo", img: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=400&q=60" },
+  "/equipo-ministerial": { sub: "Pastores y líderes", tag: "Liderazgo", img: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400&q=60" },
   "/directorio-talentos": { sub: "Dones y talentos", tag: "Comunidad", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=60" },
   "/red-fcd": { sub: "Fuente de Cielos Abiertos", tag: "Red FCD", img: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png" },
   "/directorio-fcd": { sub: "Campus y líderes FCD", tag: "Directorio", img: "https://images.unsplash.com/photo-1577495508048-b635879837f1?w=400&q=60" },

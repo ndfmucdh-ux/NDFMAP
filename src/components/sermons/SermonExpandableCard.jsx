@@ -14,7 +14,7 @@ const FALLBACK_THUMBNAILS = [
   "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=700&q=80",
   "https://images.unsplash.com/photo-1560439514-4e9645039924?w=700&q=80",
   "https://images.unsplash.com/photo-1508963493744-76fce69379c0?w=700&q=80",
-  "https://images.unsplash.com/photo-1447023029613-de35ab17c54e?w=700&q=80",
+  "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=700&q=80",
 ];
 
 function getThumb(s, idx) {

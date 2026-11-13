@@ -57,7 +57,7 @@ export default function NurseryDashboard() {
           defaultTag="GUARDERÍA AWAKEN"
           defaultTitle="Guardería en Vivo"
           defaultSubtitle="Check-in seguro, seguimiento de actividad y comunicación con padres en tiempo real."
-          defaultImage="https://images.unsplash.com/photo-1587654780401-74e7ecf63929?w=1600&q=80"
+          defaultImage="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=1600&q=80"
         />
       </div>
 

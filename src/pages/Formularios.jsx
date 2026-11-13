@@ -22,8 +22,8 @@ const CAT_IMAGES = {
   Membresía: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80",
   Grupos: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80",
   Oración: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80",
-  Mentoría: "https://images.unsplash.com/photo-1529070538774-1acc8baf8b28?w=700&q=80",
-  Ministerios: "https://images.unsplash.com/photo-1511895426328-dc8714191011?w=700&q=80",
+  Mentoría: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=700&q=80",
+  Ministerios: "https://images.unsplash.com/photo-1609220136736-443140cffec6?w=700&q=80",
   General: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80",
 };
 
