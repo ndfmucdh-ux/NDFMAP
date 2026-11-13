@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import NavModalCard from "./NavModalCard";
+import { lockScroll } from "@/lib/scrollLock";
 import { nativeHaptics } from "@/lib/native";
 import { visibleNavigation } from '@/components/navigation/navigationVisibility';
 
@@ -253,15 +254,7 @@ export default function NavModal({ isOpen, onClose, label, items, heroImage, her
   /* ── Scroll lock — simple overflow:hidden (no position:fixed = no iOS scroll-jump) ── */
   useEffect(() => {
     if (!isOpen) return;
-    const html = document.documentElement;
-    const b = document.body;
-    const prev = { htmlOv: html.style.overflow, bodyOv: b.style.overflow };
-    html.style.overflow = "hidden";
-    b.style.overflow = "hidden";
-    return () => {
-      html.style.overflow = prev.htmlOv;
-      b.style.overflow = prev.bodyOv;
-    };
+    return lockScroll();
   }, [isOpen]);
 
   /* ── Touch handlers — handle always responds, even mid-animation ── */

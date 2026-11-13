@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Maximize2, X, ChevronLeft, ChevronRight, Moon, BookOpen } from "lucide-react";
+import { lockScroll } from "@/lib/scrollLock";
 
 export default function BibleImmersiveMode({ verses, bookName, chapter, totalChapters, onChapterChange, isDark }) {
   const [active, setActive] = useState(false);
@@ -10,8 +11,7 @@ export default function BibleImmersiveMode({ verses, bookName, chapter, totalCha
 
   useEffect(() => {
     if (!active) return;
-    document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = ""; };
+    return lockScroll();
   }, [active]);
 
   // Navigate chapters without leaving immersive mode

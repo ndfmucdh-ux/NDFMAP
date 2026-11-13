@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { nativeHaptics } from "@/lib/native";
+import { lockScroll } from "@/lib/scrollLock";
 
 /**
  * Mobile-friendly Action Sheet select replacement.
@@ -18,9 +19,7 @@ export default function MobileActionSheet({ value, onChange, options = [], place
   // Lock body scroll when open on mobile
   useEffect(() => {
     if (!open || !isMobile) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = prev; };
+    return lockScroll();
   }, [open, isMobile]);
 
   const selected = options.find(o => o.value === value);

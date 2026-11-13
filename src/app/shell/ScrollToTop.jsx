@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
+import { releaseStaleLock } from '@/lib/scrollLock';
 
 // Scroll position per history entry, so swiping back lands where the user left.
 const positions = new Map();
@@ -19,6 +20,7 @@ export default function ScrollToTop() {
   // Before paint: new screens start at the top, back/forward restores the old spot.
   useLayoutEffect(() => {
     activeKey = location.key;
+    releaseStaleLock();
     const target = navType === 'POP' ? positions.get(location.key) || 0 : 0;
     window.scrollTo(0, target);
     if (target === 0) return undefined;

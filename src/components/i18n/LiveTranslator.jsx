@@ -47,6 +47,7 @@ export default function LiveTranslator() {
   const tracked = useRef(new Map());
   const cache = useRef(loadCache());
   const pending = useRef(false);
+  const failed = useRef(new Set());
 
   useEffect(() => {
     if (lang !== 'en') {
@@ -69,7 +70,8 @@ export default function LiveTranslator() {
         const text = (node.nodeValue || '').trim();
         const known = tracked.current.get(node);
         // New node, or React replaced the text we translated with fresh Spanish.
-        const fresh = !known || (text !== known.shown && text !== known.source);
+        const waiting = known && !known.shown && !cache.current[known.source] && !failed.current.has(known.source);
+        const fresh = !known || waiting || (text !== known.shown && text !== known.source);
         if (fresh && isTranslatable(text) && !shouldSkip(node)) nodes.push(node);
         node = walker.nextNode();
       }
@@ -105,18 +107,15 @@ export default function LiveTranslator() {
       try {
         const res = await base44.functions.invoke('translateBatch', { texts: batch, target: 'en' });
         const out = res?.data?.translations || [];
-        batch.forEach((source, i) => { if (out[i]) cache.current[source] = out[i]; });
+        batch.forEach((source, i) => { if (out[i]) cache.current[source] = out[i]; else failed.current.add(source); });
         saveCache(cache.current);
         if (active) nodes.forEach(apply);
       } catch {
-        /* leave Spanish in place if the translator is unavailable */
+        // Leave Spanish in place if the translator is unavailable; don't retry these.
+        batch.forEach(source => failed.current.add(source));
       } finally {
         pending.current = false;
-        if (active && needed.length > batch.length) {
-          // Let the remaining strings be picked up on the next pass.
-          nodes.forEach(node => { if (!tracked.current.get(node)?.shown) tracked.current.delete(node); });
-          setTimeout(run, 200);
-        }
+        if (active && needed.length > batch.length) setTimeout(run, 200);
       }
     };
 
