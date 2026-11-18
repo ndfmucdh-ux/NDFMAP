@@ -7,6 +7,7 @@ import HomeHeroActions from '@/components/home/HomeHeroActions';
 import HomeUpcomingEvents from '@/components/home/HomeUpcomingEvents';
 import HomeVerseSection from '@/components/home/HomeVerseSection';
 import HomeForYouSection from '@/components/home/HomeForYouSection';
+import HomeBelovedVerses from '@/components/home/HomeBelovedVerses';
 import Footer from "../components/Footer";
 import HomeSectionWrapper from "../components/HomeSectionWrapper";
 import HomeSectionFallback from "../components/home/HomeSectionFallback";
@@ -111,6 +112,7 @@ export default function Home() {
       <HomeHeroActions />
       <HomeVerseSection />
       <HomeForYouSection />
+      <HomeBelovedVerses />
       <Suspense fallback={null}>
         <LiveAlertBanner />
       </Suspense>

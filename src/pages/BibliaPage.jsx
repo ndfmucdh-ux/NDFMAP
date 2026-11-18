@@ -44,7 +44,6 @@ import BibleGrowthDashboard from "../components/bible/BibleGrowthDashboard";
 import BibleMapExplorer from "../components/bible/BibleMapExplorer";
 import BibleSocialStudy from "../components/bible/BibleSocialStudy";
 import BibleQuiz from "../components/bible/BibleQuiz";
-import BibleVerseMemorizer from "../components/bible/BibleVerseMemorizer";
 import BibleImmersiveMode from "../components/bible/BibleImmersiveMode";
 import PrayerJournal from "../components/bible/PrayerJournal";
 import BibleKeys from "../components/bible/BibleKeys";
@@ -835,7 +834,7 @@ export default function BibliaPage() {
               <BibleQuiz bookName={book.name} chapter={chapter} isDark={isDark} bgCard={bgCard} />
 
               {/* Verse Memorizer — Step 10 */}
-              <BibleVerseMemorizer isDark={isDark} bgCard={bgCard} />
+              <a href={`/estudio?tab=memorizar&book=${book.id}&chapter=${chapter}`} className="card-soft flex min-h-12 items-center justify-center px-4 font-body text-sm font-semibold text-calm-ink">Memorizar este capítulo en el Centro de estudio →</a>
 
               {/* Prayer Journal — Step 11 */}
               <PrayerJournal isDark={isDark} bgCard={bgCard} />

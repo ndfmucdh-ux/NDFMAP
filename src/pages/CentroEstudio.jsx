@@ -9,6 +9,11 @@ import { BIBLE_BOOKS, getTranslatedBookName } from '@/lib/veritasBibleData';
 import StudyPassagePicker from '@/components/study/StudyPassagePicker';
 import StudyResult from '@/components/study/StudyResult';
 
+import StudySplitView from '@/components/study/StudySplitView';
+import StudyMemorize from '@/components/study/StudyMemorize';
+import StudyFlashcards from '@/components/study/StudyFlashcards';
+
+const TABS = [['analisis', 'Análisis', 'Analysis'], ['lado', 'Lado a lado', 'Side by side'], ['memorizar', 'Memorizar', 'Memorize'], ['tarjetas', 'Tarjetas', 'Flashcards']];
 const DEPTHS = [['overview', 'Resumen', 'Overview'], ['deep', 'A fondo', 'In depth']];
 
 /** Study a chapter: pick a passage and get an AI study, then jump into the reader. */
@@ -16,8 +21,9 @@ export default function CentroEstudio() {
   const tx = useTx();
   const { lang } = useLanguage();
   const q = new URLSearchParams(window.location.search);
-  const [book, setBook] = useState(q.get('book') || 'John');
+  const [book, setBook] = useState(BIBLE_BOOKS.find((b) => String(b.num) === q.get('book'))?.name || q.get('book') || 'John');
   const [chapter, setChapter] = useState(Number(q.get('chapter')) || 1);
+  const [tab, setTab] = useState(q.get('tab') || 'analisis');
   const [depth, setDepth] = useState('overview');
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -47,16 +53,24 @@ export default function CentroEstudio() {
           <p className="mt-1 font-body text-sm text-calm-muted">{tx('Elige un pasaje y estúdialo con resumen, referencias y preguntas.', 'Pick a passage and study it with an overview, references and questions.')}</p>
         </header>
         <StudyPassagePicker book={book} chapter={chapter} lang={lang} onChange={(b, c) => { setBook(b); setChapter(c); setData(null); }} />
-        <div role="group" className="calm-chip-strip">
-          {DEPTHS.map(([id, es, en]) => (
-            <button key={id} type="button" aria-pressed={depth === id} onClick={() => setDepth(id)} className={`min-h-11 rounded-full border px-4 font-body text-xs font-semibold ${depth === id ? 'border-calm-accent bg-calm-accent text-calm-paper' : 'border-calm-line bg-calm-paper text-calm-ink'}`}>{tx(es, en)}</button>
-          ))}
+        <div role="tablist" className="calm-chip-strip">
+          {TABS.map(([id, es, en]) => <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`min-h-11 rounded-full border px-4 font-body text-xs font-semibold ${tab === id ? 'border-calm-accent bg-calm-accent text-calm-paper' : 'border-calm-line bg-calm-paper text-calm-ink'}`}>{tx(es, en)}</button>)}
         </div>
-        <div className="grid grid-cols-2 gap-2">
-          <button type="button" onClick={study} disabled={loading} className="btn-primary"><Sparkles className="h-4 w-4" /> {tx('Estudiar', 'Study')}</button>
-          <Link to={`/biblia?book=${bookNum}&chapter=${chapter}`} className="btn-secondary"><BookOpen className="h-4 w-4" /> {tx('Leer', 'Read')} {getTranslatedBookName(book, lang)} {chapter}</Link>
-        </div>
-        <StudyResult loading={loading} data={data} tx={tx} />
+        {tab === 'analisis' && <>
+          <div role="group" className="calm-chip-strip">
+            {DEPTHS.map(([id, es, en]) => (
+              <button key={id} type="button" aria-pressed={depth === id} onClick={() => setDepth(id)} className={`min-h-11 rounded-full border px-4 font-body text-xs font-semibold ${depth === id ? 'border-calm-accent bg-calm-accent text-calm-paper' : 'border-calm-line bg-calm-paper text-calm-ink'}`}>{tx(es, en)}</button>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" onClick={study} disabled={loading} className="btn-primary"><Sparkles className="h-4 w-4" /> {tx('Estudiar', 'Study')}</button>
+            <Link to={`/biblia?book=${bookNum}&chapter=${chapter}`} className="btn-secondary"><BookOpen className="h-4 w-4" /> {tx('Leer', 'Read')} {getTranslatedBookName(book, lang)} {chapter}</Link>
+          </div>
+          <StudyResult loading={loading} data={data} tx={tx} />
+        </>}
+        {tab === 'lado' && <StudySplitView bookNum={bookNum} chapter={chapter} />}
+        {tab === 'memorizar' && <StudyMemorize bookNum={bookNum} chapter={chapter} tx={tx} />}
+        {tab === 'tarjetas' && <StudyFlashcards tx={tx} />}
       </div>
     </div>
   );
