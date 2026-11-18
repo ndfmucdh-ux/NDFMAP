@@ -25,6 +25,7 @@ const SPACE_PAGES = {
   '/k-womens': lazyWithRetry(() => import('@/pages/HijasDelRey')),
   '/para-ti/:category': lazyWithRetry(() => import('@/pages/ParaTi')),
   '/descubrir': lazyWithRetry(() => import('@/pages/Descubrir')),
+  '/estudio': lazyWithRetry(() => import('@/pages/CentroEstudio')),
 };
 
 export default function AppRoutes() {

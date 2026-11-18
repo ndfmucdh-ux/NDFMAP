@@ -3,6 +3,8 @@ import { User, NotebookPen, Download, FolderDown, Bell, Send, Settings, Church, 
 /** Groups shown in the "Más" hub. `access`: undefined = everyone, 'leader' = leadership roles, 'admin' = admins only. */
 export const MAS_SECTIONS = [
   { id: 'explorar', label: 'Explorar', labelEn: 'Explore', items: [
+    { href: '/descubrir', icon: Sparkles, label: 'Descubrir', labelEn: 'Discover', desc: 'Versículos para cada etapa de tu vida.', descEn: 'Verses for every season of life.' },
+    { href: '/estudio', icon: NotebookPen, label: 'Centro de estudio', labelEn: 'Study center', desc: 'Estudia un pasaje a fondo.', descEn: 'Study a passage in depth.' },
     { href: '/oracion', icon: HeartHandshake, label: 'Orar', labelEn: 'Pray', desc: 'Peticiones, salas y círculos de oración.', descEn: 'Requests, rooms, and prayer circles.' },
     { href: '/mensajes', icon: Sparkles, label: 'Mensajes', labelEn: 'Messages', desc: 'Predicaciones y series para ver y escuchar.', descEn: 'Sermons and series to watch and listen to.' },
   ] },

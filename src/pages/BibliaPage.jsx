@@ -377,6 +377,14 @@ export default function BibliaPage() {
     return () => { clearTimeout(scroll); clearTimeout(clear); };
   }, [loading, verses, chapter]);
 
+  // Changing chapter (or book) always starts the new text at the top, unless a deep link targets a verse.
+  const firstLoad = useRef(true);
+  useEffect(() => {
+    const deepLinked = firstLoad.current && new URLSearchParams(window.location.search).get('verse');
+    firstLoad.current = false;
+    if (!deepLinked) window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [book.id, chapter]);
+
   const scrollToVerse = (verseNum) => {
     setShowVersesSelector(false);
     const el = verseRefs.current[verseNum];
@@ -395,10 +403,8 @@ export default function BibliaPage() {
 
   return (
     <div data-reader-theme={themeMode} className={`bible-page ${bgMain} min-h-screen font-serif ${textMain} transition-colors duration-500`}>
-      <Nav />
-      
       {/* Slim reader bar (Veritas style): no hero, just the tools */}
-      <ReaderTopBar title={`${book.name} ${chapter}`}>
+      <ReaderTopBar>
         <button onClick={() => setThemeMode(isDark ? "light" : "dark")} aria-label={isDark ? t('bible.light') : t('bible.dark')} className="flex h-11 w-11 items-center justify-center rounded-full border border-calm-line bg-calm-paper text-calm-ink">
           {isDark ? <Sun size={16} /> : <Moon size={16} />}
         </button>

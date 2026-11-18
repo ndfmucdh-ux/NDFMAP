@@ -9,10 +9,11 @@ import { calmInput, calmPrimary, calmHeroGhost } from '@/components/conectar/con
 import NoteCard from '@/components/notes/NoteCard';
 import NoteEditor from '@/components/notes/NoteEditor';
 import BibleNotesList from '@/components/notes/BibleNotesList';
+import SavedVersesList from '@/components/notes/SavedVersesList';
 import { NOTE_CATEGORIES, stripHtml } from '@/components/notes/noteCategories';
 import useSpiritualNotes from '@/hooks/useSpiritualNotes';
 
-const FILTERS = ['Todas', ...NOTE_CATEGORIES, 'Biblia'];
+const FILTERS = ['Todas', ...NOTE_CATEGORIES, 'Biblia', 'Guardados', 'Resaltados'];
 
 export default function NotasPage() {
   const { user } = useAuth();
@@ -43,7 +44,8 @@ export default function NotasPage() {
             {FILTERS.map(f => <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f} className={`min-h-10 rounded-full border px-4 text-sm ${filter === f ? 'border-calm-sage bg-calm-sage text-calm-paper' : 'border-calm-line bg-calm-paper text-calm-muted'}`}>{f}</button>)}
           </div>
           <section className="mt-6">
-            {filter === 'Biblia' ? <BibleNotesList user={user} search={search} />
+            {filter === 'Guardados' || filter === 'Resaltados' ? <SavedVersesList user={user} mode={filter === 'Guardados' ? 'saved' : 'highlights'} search={search} />
+              : filter === 'Biblia' ? <BibleNotesList user={user} search={search} />
               : isPending ? <p role="status" className="text-sm text-calm-muted">Cargando tus notas…</p>
               : !visible.length ? (
                 <div className="rounded-2xl border border-dashed border-calm-line p-10 text-center">
