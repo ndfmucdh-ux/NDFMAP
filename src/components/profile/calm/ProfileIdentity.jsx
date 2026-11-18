@@ -55,12 +55,12 @@ export default function ProfileIdentity() {
   };
 
   return (
-    <section className="relative z-10 -mt-16 px-6 pb-6 text-center sm:-mt-20">
-      <div className="relative mx-auto h-32 w-32 sm:h-40 sm:w-40">
-        <div className="h-full w-full overflow-hidden rounded-full border-4 border-calm-paper bg-calm-sand shadow-lg ring-1 ring-calm-line">
-          {user.avatar_url ? <img src={user.avatar_url} alt="" className="h-full w-full object-cover" /> : <User size={56} className="m-auto mt-9 text-calm-sage sm:mt-12" />}
+    <section className="relative z-10 -mt-12 px-6 pb-6 text-center sm:-mt-14">
+      <div className="relative mx-auto h-24 w-24 sm:h-28 sm:w-28">
+        <div className="relative h-full w-full overflow-hidden rounded-full border-4 border-calm-paper bg-calm-sand shadow-lg ring-1 ring-calm-line">
+          {user.avatar_url ? <img src={user.avatar_url} alt="" className="absolute inset-0 block h-full w-full max-w-none object-cover" style={{ objectPosition: 'center' }} /> : <div className="flex h-full w-full items-center justify-center"><User size={40} className="text-calm-sage" /></div>}
         </div>
-        <label className="absolute bottom-0 right-0 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-4 border-calm-paper bg-calm-sage text-calm-paper" aria-label={tx('Cambiar foto', 'Change photo')}>
+        <label className="absolute bottom-0 right-0 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-4 border-calm-paper bg-calm-sage text-calm-paper" aria-label={tx('Cambiar foto', 'Change photo')}>
           {uploading ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-calm-paper border-t-transparent" /> : <Camera size={16} />}
           <input type="file" accept="image/*" className="hidden" onChange={pickAvatar} disabled={uploading} />
         </label>

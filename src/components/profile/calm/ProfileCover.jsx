@@ -44,7 +44,7 @@ export default function ProfileCover() {
   };
 
   return (
-    <div className="relative h-44 w-full overflow-hidden bg-calm-sand sm:h-56 lg:h-64">
+    <div className="relative h-28 w-full overflow-hidden bg-calm-sand sm:h-40 lg:h-44">
       <div className="absolute inset-0 bg-gradient-to-br from-calm-sage/40 via-calm-sand to-calm-paper" aria-hidden="true" />
       {cover && <PrivateImage src={cover} alt="" className="absolute inset-0 h-full w-full object-cover" />}
       <div className="absolute right-3 top-3 flex gap-2">
