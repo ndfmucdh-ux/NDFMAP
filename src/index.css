@@ -24,6 +24,26 @@
   --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+/* Semantic theme palette: components read these instead of hardcoded white/black. */
+:root, [data-theme="light"] {
+  --bg: #EFECE7; --bg-subtle: #F6F3EE; --surface: #FAF7F2; --surface-elevated: #FFFFFF; --surface-hover: #E9E4DB;
+  --border: #CFC7B8;
+  --text: #16181F; --text-secondary: #3A404C; --text-muted: #4B5260;
+  --text-on-primary: #FFFFFF; --text-on-image: #FFFFFF; --text-on-image-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  --primary: #3B4A38; --primary-hover: #2E3A2C; --accent: #7A4A18;
+  --success: #16A34A; --warning: #B45309; --danger: #DC2626;
+}
+[data-theme="dark"] {
+  --bg: #1E2430; --bg-subtle: #232A38; --surface: #283042; --surface-elevated: #2F3850; --surface-hover: #364058;
+  --border: #3F4A62;
+  --text: #F7F3EA; --text-secondary: #D6D3CB; --text-muted: #AEB2BC;
+  --text-on-primary: #FFFFFF; --text-on-image: #FFFFFF; --text-on-image-shadow: 0 1px 4px rgba(0,0,0,0.8);
+  --primary: #9CAF98; --primary-hover: #B3C4AF; --accent: #D9B26A;
+  --success: #22C55E; --warning: #FBBF24; --danger: #F87171;
+}
+.text-on-image { color: var(--text-on-image); text-shadow: var(--text-on-image-shadow); }
+.text-on-primary { color: var(--text-on-primary); }
+
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -611,14 +631,7 @@ html.light:not(.theme-night), html.theme-day { color-scheme: light; }
     width: 100%;
   }
   
-  /* Accessibility: Ensure minimum contrast (4.5:1) for Apple HIG on mobile */
-  .text-white\/35, .text-white\/40 {
-    color: rgba(255, 255, 255, 0.65) !important;
-  }
-  .text-white\/50 {
-    color: rgba(255, 255, 255, 0.7) !important;
-  }
-  
+
   /* Reduce vertical gaps between Home page sections on mobile */
   .home-sections > section,
   .home-sections > div {

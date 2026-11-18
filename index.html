@@ -17,7 +17,10 @@
         var html = document.documentElement;
         var saved = null;
         try { saved = localStorage.getItem('ndfm-theme'); } catch (e) {}
-        var night = saved ? saved === 'night' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var mode = saved === 'night' || saved === 'day' ? saved : 'system';
+        var night = mode === 'system' ? !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) : mode === 'night';
+        html.setAttribute('data-theme', night ? 'dark' : 'light');
+        html.setAttribute('data-theme-mode', mode);
         var bg = location.pathname === '/' ? '#171411' : (night ? '#1E2430' : '#EFECE7');
         html.classList.add(night ? 'theme-night' : 'theme-day');
         html.style.setProperty('--app-bg', bg);
