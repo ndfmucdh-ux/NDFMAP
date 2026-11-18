@@ -14,6 +14,7 @@ import AppRoutes from '@/app/routing/AppRoutes';
 import DeferredGlobalChrome from './DeferredGlobalChrome';
 import DeferredAccessibilityAutoRepair from './DeferredAccessibilityAutoRepair';
 import PageLoader from './PageLoader';
+import DesktopSideNav from '@/components/navigation/DesktopSideNav';
 import ScrollToTop from './ScrollToTop';
 import LiveTranslator from '@/components/i18n/LiveTranslator';
 
@@ -29,7 +30,8 @@ export default function AppChrome() {
   return (
     <TenantProvider>
       <AudioPlayerProvider>
-        <div className={isLanding ? 'w-full no-global-pad bg-ndfm-dark' : 'global-remodel w-full min-h-screen no-global-pad bg-calm-bg'}>
+        <div className={isLanding ? 'w-full no-global-pad bg-ndfm-dark' : 'global-remodel w-full min-h-screen no-global-pad bg-calm-bg lg:pl-56'}>
+          {!isLanding && <DesktopSideNav />}
           <SkipLink />
           <ProductionGuard />
           <SwipeBackGuard />

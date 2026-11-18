@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
 
 @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap');
 @import url('./components/remodel/remodel.css');
 @import url('./components/reading/reading-surfaces.css');
 @import url('./components/conectar/connect.css');
@@ -21,6 +22,7 @@
   --calm-accent: 21 43% 59%;
   --calm-line: 36 18% 89%;
   --calm-slate: 217 20% 22%;
+  --calm-gold: 33 50% 36%;
   --font-heading: 'Playfair Display', Georgia, serif;
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -182,7 +184,7 @@ html:has(.calm-home) { color-scheme: light !important; }
 }
 /* ═══ Tab bar — frosted glass that follows the theme, sage accent ═══ */
 .calm-mobile-nav {
-  --tab-metal: var(--calm-sage);
+  --tab-metal: var(--calm-gold);
   --tab-paper: var(--calm-paper);
   --tab-bg: var(--calm-paper);
   --tab-muted: var(--calm-muted);
@@ -244,6 +246,7 @@ html.theme-night {
   --calm-bg: 30 8% 10%; --calm-paper: 30 7% 16%; --calm-sand: 30 6% 20%;
   --calm-ink: 33 31% 94%; --calm-muted: 37 7% 61%; --calm-sage: 128 16% 60%;
   --calm-accent: 21 51% 65%; --calm-line: 34 6% 23%; --calm-slate: 30 8% 8%;
+  --calm-gold: 36 40% 62%;
   color-scheme: dark !important;
 }
 html.theme-night body, html.theme-night #root, html.theme-night main, html.theme-night::before, html.theme-night body::before { background-color: hsl(var(--calm-bg)) !important; }

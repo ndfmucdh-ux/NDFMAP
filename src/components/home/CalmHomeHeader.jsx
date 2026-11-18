@@ -17,9 +17,9 @@ export default function CalmHomeHeader() {
         <div className={`flex items-center justify-between gap-2 pb-2 md:pb-3 ${floating ? '' : 'border-b border-calm-line'}`}>
           <div className={`flex min-w-0 items-center gap-1 ${floating ? 'rounded-full bg-calm-bg/80 py-1 pl-1 pr-3 shadow-md backdrop-blur-md' : ''}`}>
             <HeaderBackButton />
-            <BrandLockup compact />
+            <span className="lg:hidden"><BrandLockup compact /></span>
           </div>
-          <nav aria-label={t('nav.main')} className={`hidden lg:flex items-center gap-0.5 ${floating ? 'rounded-full bg-calm-bg/80 p-1 shadow-md backdrop-blur-md' : ''}`}>
+          <nav aria-label={t('nav.main')} className={`hidden items-center gap-0.5 ${floating ? 'rounded-full bg-calm-bg/80 p-1 shadow-md backdrop-blur-md' : ''}`}>
             {MAIN_SECTIONS.map((s, i) => (
               <Link key={s.key} to={s.path} aria-current={i === active ? 'page' : undefined}
                 className={`inline-flex min-h-10 items-center rounded-full px-3.5 font-display text-[17px] font-semibold transition-colors duration-200 ${i === active ? 'bg-calm-sage text-calm-paper' : 'text-calm-ink hover:bg-calm-sand hover:text-calm-sage'}`}>

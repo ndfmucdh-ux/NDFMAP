@@ -52,6 +52,7 @@ module.exports = {
             heading: ['var(--font-heading)'],
             display: ['var(--font-display)'],
             body: ['var(--font-body)'],
+            cinzel: ['Cinzel', 'Cormorant Garamond', 'Georgia', 'serif'],
   			serif: ['Playfair Display', 'Georgia', 'Times New Roman', 'serif'],
   			sans: ['DM Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
   		},
