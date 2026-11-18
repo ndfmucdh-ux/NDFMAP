@@ -47,10 +47,10 @@ html:has(.calm-space) { color-scheme: light !important; }
 .global-remodel :is(input,textarea,select) { color: hsl(var(--calm-ink)) !important; background-color: hsl(var(--calm-paper)) !important; border-color: hsl(var(--calm-line)) !important; }
 .global-remodel :is(input,textarea)::placeholder { color: hsl(var(--calm-muted)) !important; }
 .global-remodel :is(.bg-black\/10,.bg-black\/20,.bg-black\/30,.bg-black\/40,.bg-white\/3,.bg-white\/5,.bg-white\/10) { background-color: hsl(var(--calm-sand) / 0.65) !important; }
-.global-remodel [class*='shadow'] { box-shadow: none !important; }
+.global-remodel [class*='shadow'] { box-shadow: var(--shadow) !important; }
 .global-remodel .relative:not(.reading-photo-header):has(> img) :is(.absolute,.absolute *) { color: hsl(var(--photo-foreground)) !important; }
 .global-remodel .relative:not(.reading-photo-header):has(> img) button:not(.absolute *) { color: hsl(var(--calm-ink)) !important; }
-.global-remodel :is(h1,h2,h3,h4) { font-family: var(--font-display); }
+.global-remodel :is(h1,h2,h3,h4) { font-family: 'Cinzel', var(--font-display), Georgia, serif; font-weight: 500; letter-spacing: 0.005em; }
 .global-remodel .font-black { font-weight: 600; }
 /* Legacy gold CTAs become the calm ink primary; gold tints become sand. */
 .global-remodel :is(button, a):is(.bg-ndfm-gold, [class*='from-ndfm-gold']):not(:disabled) { background: hsl(var(--calm-ink)) !important; color: hsl(var(--calm-paper)) !important; border-color: transparent !important; }
