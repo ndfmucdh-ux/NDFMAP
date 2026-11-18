@@ -23,6 +23,7 @@ const SPACE_PAGES = {
   '/next-level': lazyWithRetry(() => import('@/pages/NextLevel')),
   '/k-mens': lazyWithRetry(() => import('@/pages/HijosDelRey')),
   '/k-womens': lazyWithRetry(() => import('@/pages/HijasDelRey')),
+  '/para-ti/:category': lazyWithRetry(() => import('@/pages/ParaTi')),
 };
 
 export default function AppRoutes() {
