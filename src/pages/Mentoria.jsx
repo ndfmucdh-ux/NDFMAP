@@ -142,7 +142,7 @@ export default function Mentoria() {
 
   if (!user) {
     return (
-      <div className="bg-ndfm-dark min-h-screen text-center py-48">
+      <div className="bg-calm-bg text-calm-ink min-h-screen text-center py-48">
          <Nav />
          <AccountGate title="Tu proceso de mentoría" message="Inicia sesión para ver tus solicitudes, conversaciones y metas." />
          <Footer />
@@ -151,7 +151,7 @@ export default function Mentoria() {
   }
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
+    <div className="bg-calm-bg text-calm-ink min-h-screen">
       <Nav />
       <div className="legacy-page-hero relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
@@ -188,49 +188,49 @@ export default function Mentoria() {
           
           <div className="space-y-10">
             {!isAdmin && (
-              <Link to="/mentoria?area=mentores" className="flex items-center gap-3 bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-2xl p-5">
-                <UserPlus className="text-ndfm-gold shrink-0" size={20} />
-                <span className="font-sans text-[13px] text-white/70">¿Buscas un mentor? Elige uno en <strong className="text-ndfm-gold">Mentores</strong> y propón tu primer encuentro.</span>
+              <Link to="/mentoria?area=mentores" className="flex items-center gap-3 bg-calm-paper border border-calm-line rounded-2xl p-5">
+                <UserPlus className="text-calm-sage shrink-0" size={20} />
+                <span className="font-sans text-[13px] text-calm-muted">¿Buscas un mentor? Elige uno en <strong className="text-calm-sage">Mentores</strong> y propón tu primer encuentro.</span>
               </Link>
             )}
 
             <div className="space-y-4">
-              <h3 className="font-serif font-bold text-white text-[20px] mb-4 flex items-center gap-2">
-                <Shield className="text-ndfm-gold" size={18} />
+              <h3 className="font-serif font-bold text-calm-ink text-[20px] mb-4 flex items-center gap-2">
+                <Shield className="text-calm-sage" size={18} />
                 {isAdmin ? "Solicitudes de Miembros (Admin)" : "Mis Procesos de Mentoría"}
               </h3>
               {loading ? (
-                 <div className="animate-pulse space-y-4"><div className="h-32 bg-white/5 rounded-2xl" /></div>
+                 <div className="animate-pulse space-y-4"><div className="h-32 bg-calm-sand/60 rounded-2xl" /></div>
               ) : solicitudes.length === 0 ? (
-                <div className="bg-black/20 border border-white/5 rounded-2xl p-8 text-center">
-                  <BookOpen size={32} className="text-white/20 mx-auto mb-3" />
-                  <p className="text-white/50 text-[14px]">No hay procesos de mentoría activos.</p>
+                <div className="bg-calm-sand/60 border border-calm-line rounded-2xl p-8 text-center">
+                  <BookOpen size={32} className="text-calm-muted mx-auto mb-3" />
+                  <p className="text-calm-muted text-[14px]">No hay procesos de mentoría activos.</p>
                 </div>
               ) : (
                 solicitudes.map(s => (
-                  <div key={s.id} className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-2xl p-6 group">
+                  <div key={s.id} className="bg-calm-paper border border-calm-line rounded-2xl p-6 group">
                     <div className="flex justify-between items-start mb-3">
                       <div>
-                        <span className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-wider bg-ndfm-gold/10 px-3 py-1 rounded-full">{s.area}</span>
-                        <h4 className="font-serif font-bold text-white text-[16px] mt-3">Mentoreado: {s.user_name}</h4>
+                        <span className="font-sans text-[10px] font-bold text-calm-sage uppercase tracking-wider bg-calm-sage/10 px-3 py-1 rounded-full">{s.area}</span>
+                        <h4 className="font-serif font-bold text-calm-ink text-[16px] mt-3">Mentoreado: {s.user_name}</h4>
                       </div>
-                      <span className={`font-sans text-[10px] font-bold px-2 py-1 rounded uppercase ${s.status === 'activa' ? 'bg-green-500/20 text-green-400' : 'bg-yellow-500/20 text-yellow-400'}`}>
+                      <span className={`font-sans text-[10px] font-bold px-2 py-1 rounded uppercase ${s.status === 'activa' ? 'bg-green-500/20 text-green-700' : 'bg-yellow-500/20 text-yellow-700'}`}>
                         {s.status}
                       </span>
                     </div>
-                    <p className="font-sans text-[12px] text-white/60 mb-4 bg-black/20 p-3 rounded-lg border border-white/5 italic">"{s.goals}"</p>
+                    <p className="font-sans text-[12px] text-calm-muted mb-4 bg-calm-sand/60 p-3 rounded-lg border border-calm-line italic">"{s.goals}"</p>
                     
-                    <div className="flex items-center justify-between border-t border-white/10 pt-4">
+                    <div className="flex items-center justify-between border-t border-calm-line pt-4">
                       {s.status === 'activa' ? (
-                        <p className="font-sans text-[11px] text-ndfm-gold font-bold">Mentor: {s.mentor_name}</p>
+                        <p className="font-sans text-[11px] text-calm-sage font-bold">Mentor: {s.mentor_name}</p>
                       ) : (isAdmin || s.mentor_email === user.email) ? (
-                        <button onClick={() => handleAccept(s.id)} className="font-sans text-[11px] font-bold bg-ndfm-gold text-ndfm-dark px-4 py-2 rounded-full hover:bg-ndfm-gold-light transition-colors">Aceptar como Mentor</button>
+                        <button onClick={() => handleAccept(s.id)} className="font-sans text-[11px] font-bold bg-calm-sage text-calm-paper px-4 py-2 rounded-full hover:bg-calm-ink transition-colors">Aceptar como Mentor</button>
                       ) : (
-                        <p className="font-sans text-[11px] text-white/40">{s.mentor_name ? `Esperando respuesta de ${s.mentor_name}…` : "Esperando asignación..."}</p>
+                        <p className="font-sans text-[11px] text-calm-muted">{s.mentor_name ? `Esperando respuesta de ${s.mentor_name}…` : "Esperando asignación..."}</p>
                       )}
                       
                       {s.status === 'activa' && (
-                         <button onClick={() => loadChat(s)} className="flex items-center gap-1 font-sans text-[11px] font-bold text-white/50 hover:text-white border border-white/20 px-3 py-1.5 rounded-full transition-colors">
+                         <button onClick={() => loadChat(s)} className="flex items-center gap-1 font-sans text-[11px] font-bold text-calm-muted hover:text-calm-ink border border-calm-line px-3 py-1.5 rounded-full transition-colors">
                            <MessageCircle size={12}/> Abrir Espacio
                          </button>
                       )}
@@ -242,37 +242,37 @@ export default function Mentoria() {
           </div>
 
           {/* Right Panel: Chat / Sessions */}
-          <div className="bg-ndfm-surface border border-white/10 rounded-3xl overflow-hidden flex flex-col relative shadow-2xl h-[600px] md:h-[700px] lg:h-auto">
+          <div className="bg-calm-paper border border-calm-line rounded-3xl overflow-hidden flex flex-col relative shadow-2xl h-[600px] md:h-[700px] lg:h-auto">
             {activeChat ? (
               <>
-                <div className="p-6 border-b border-white/10 bg-black/20 flex items-center justify-between shrink-0">
+                <div className="p-6 border-b border-calm-line bg-calm-sand/60 flex items-center justify-between shrink-0">
                   <div>
-                    <h2 className="font-serif font-bold text-white text-[18px]">Espacio de Mentoría</h2>
-                    <p className="font-sans text-[12px] text-ndfm-gold mt-1">Mentor: {activeChat.mentor_name} | Aprendiz: {activeChat.user_name}</p>
+                    <h2 className="font-serif font-bold text-calm-ink text-[18px]">Espacio de Mentoría</h2>
+                    <p className="font-sans text-[12px] text-calm-sage mt-1">Mentor: {activeChat.mentor_name} | Aprendiz: {activeChat.user_name}</p>
                   </div>
-                  <button onClick={() => setActiveChat(null)} className="p-2 bg-white/5 rounded-full text-white/50 hover:text-white hover:bg-white/10 transition-colors">
+                  <button onClick={() => setActiveChat(null)} className="p-2 bg-calm-sand/60 rounded-full text-calm-muted hover:text-calm-ink hover:bg-calm-sand transition-colors">
                     <X size={16} />
                   </button>
                 </div>
                 
-                <div className="flex border-b border-white/5 shrink-0 bg-black/10">
-                  <button onClick={() => setActiveTab('chat')} className={`flex-1 py-3 text-[12px] font-bold font-sans transition-colors ${activeTab === 'chat' ? 'text-ndfm-gold border-b-2 border-ndfm-gold' : 'text-white/40 hover:text-white'}`}>Chat Privado</button>
-                  <button onClick={() => setActiveTab('sessions')} className={`flex-1 py-3 text-[12px] font-bold font-sans transition-colors ${activeTab === 'sessions' ? 'text-ndfm-gold border-b-2 border-ndfm-gold' : 'text-white/40 hover:text-white'}`}>Sesiones</button>
-                  <button onClick={() => setActiveTab('tareas')} className={`flex-1 py-3 text-[12px] font-bold font-sans transition-colors ${activeTab === 'tareas' ? 'text-ndfm-gold border-b-2 border-ndfm-gold' : 'text-white/40 hover:text-white'}`}>Metas y Tareas</button>
+                <div className="flex border-b border-calm-line shrink-0 bg-black/10">
+                  <button onClick={() => setActiveTab('chat')} className={`flex-1 py-3 text-[12px] font-bold font-sans transition-colors ${activeTab === 'chat' ? 'text-calm-sage border-b-2 border-calm-sage' : 'text-calm-muted hover:text-calm-ink'}`}>Chat Privado</button>
+                  <button onClick={() => setActiveTab('sessions')} className={`flex-1 py-3 text-[12px] font-bold font-sans transition-colors ${activeTab === 'sessions' ? 'text-calm-sage border-b-2 border-calm-sage' : 'text-calm-muted hover:text-calm-ink'}`}>Sesiones</button>
+                  <button onClick={() => setActiveTab('tareas')} className={`flex-1 py-3 text-[12px] font-bold font-sans transition-colors ${activeTab === 'tareas' ? 'text-calm-sage border-b-2 border-calm-sage' : 'text-calm-muted hover:text-calm-ink'}`}>Metas y Tareas</button>
                 </div>
 
                 {activeTab === 'chat' ? (
                   <>
                     <div className="flex-1 p-6 overflow-y-auto space-y-4 custom-scrollbar bg-gradient-to-b from-transparent to-black/10">
                       {messages.length === 0 ? (
-                    <p className="text-white/30 text-[13px] text-center mt-10">Envía el primer mensaje para comenzar la mentoría.</p>
+                    <p className="text-calm-muted text-[13px] text-center mt-10">Envía el primer mensaje para comenzar la mentoría.</p>
                   ) : (
                     messages.map(m => {
                       const isMe = m.user_email === user.email;
                       return (
                         <div key={m.id} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
-                           <span className="font-sans text-[10px] text-white/30 mb-1 px-1">{isMe ? 'Tú' : m.user_name}</span>
-                           <div className={`px-4 py-3 rounded-2xl max-w-[85%] font-serif text-[14px] leading-relaxed ${isMe ? 'bg-ndfm-gold text-ndfm-dark rounded-br-sm' : 'bg-white/10 text-white rounded-bl-sm border border-white/5'}`}>
+                           <span className="font-sans text-[10px] text-calm-muted mb-1 px-1">{isMe ? 'Tú' : m.user_name}</span>
+                           <div className={`px-4 py-3 rounded-2xl max-w-[85%] font-serif text-[14px] leading-relaxed ${isMe ? 'bg-calm-sage text-calm-paper rounded-br-sm' : 'bg-calm-sand text-calm-ink rounded-bl-sm border border-calm-line'}`}>
                              {m.text}
                            </div>
                         </div>
@@ -281,16 +281,16 @@ export default function Mentoria() {
                   )}
                 </div>
                 
-                <div className="p-4 border-t border-white/10 bg-black/20 shrink-0 space-y-2">
+                <div className="p-4 border-t border-calm-line bg-calm-sand/60 shrink-0 space-y-2">
                   <AiChatAssistant
                     solicitud={activeChat}
                     messages={messages}
                     sessions={sessions}
                     userEmail={user.email}
                   />
-                  <div className="flex items-center gap-2 bg-ndfm-dark border border-white/10 rounded-full p-1.5 pl-4 focus-within:border-ndfm-gold transition-colors">
-                    <input value={chatInput} onChange={e => setChatInput(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSendMsg()} placeholder="Escribe un mensaje..." className="flex-1 bg-transparent text-[14px] font-serif text-white focus:outline-none placeholder:text-white/30" />
-                    <button onClick={handleSendMsg} disabled={!chatInput.trim()} className="w-10 h-10 rounded-full bg-ndfm-gold flex items-center justify-center text-ndfm-dark hover:bg-ndfm-gold-light disabled:opacity-50 shrink-0 transition-colors">
+                  <div className="flex items-center gap-2 bg-calm-bg border border-calm-line rounded-full p-1.5 pl-4 focus-within:border-calm-sage transition-colors">
+                    <input value={chatInput} onChange={e => setChatInput(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSendMsg()} placeholder="Escribe un mensaje..." className="flex-1 bg-transparent text-[14px] font-serif text-calm-ink focus:outline-none placeholder:text-calm-muted" />
+                    <button onClick={handleSendMsg} disabled={!chatInput.trim()} className="w-10 h-10 rounded-full bg-calm-sage flex items-center justify-center text-calm-paper hover:bg-calm-ink disabled:opacity-50 shrink-0 transition-colors">
                       <Send size={16} className="ml-0.5" />
                     </button>
                   </div>
@@ -299,68 +299,68 @@ export default function Mentoria() {
                 ) : activeTab === 'sessions' ? (
                   <div className="flex-1 p-6 overflow-y-auto space-y-4 custom-scrollbar bg-gradient-to-b from-transparent to-black/10">
                     <div className="flex justify-between items-center mb-4">
-                      <h3 className="font-serif font-bold text-white">Sesiones de Mentoría</h3>
+                      <h3 className="font-serif font-bold text-calm-ink">Sesiones de Mentoría</h3>
                       {(isAdmin || user.email === activeChat.mentor_email) && (
-                        <button onClick={() => setShowSessionForm(!showSessionForm)} className="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full font-sans text-[11px] font-bold transition-colors">Registrar Sesión</button>
+                        <button onClick={() => setShowSessionForm(!showSessionForm)} className="bg-calm-sand hover:bg-calm-sand text-calm-ink px-4 py-2 rounded-full font-sans text-[11px] font-bold transition-colors">Registrar Sesión</button>
                       )}
                     </div>
 
                     {showSessionForm && (
-                      <div className="bg-black/30 p-4 rounded-xl border border-ndfm-gold/30 mb-6">
-                        <input type="date" value={sessionData.date} onChange={e => setSessionData({...sessionData, date: e.target.value})} className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white font-sans text-[12px] mb-3 focus:outline-none focus:border-ndfm-gold" />
-                        <textarea value={sessionData.notes} onChange={e => setSessionData({...sessionData, notes: e.target.value})} placeholder="Notas y progreso de la sesión..." rows="3" className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white font-sans text-[12px] mb-3 focus:outline-none focus:border-ndfm-gold resize-none" />
+                      <div className="bg-calm-sand/60 p-4 rounded-xl border border-calm-sage/30 mb-6">
+                        <input type="date" value={sessionData.date} onChange={e => setSessionData({...sessionData, date: e.target.value})} className="w-full bg-calm-sand/60 border border-calm-line rounded-lg px-3 py-2 text-calm-ink font-sans text-[12px] mb-3 focus:outline-none focus:border-calm-sage" />
+                        <textarea value={sessionData.notes} onChange={e => setSessionData({...sessionData, notes: e.target.value})} placeholder="Notas y progreso de la sesión..." rows="3" className="w-full bg-calm-sand/60 border border-calm-line rounded-lg px-3 py-2 text-calm-ink font-sans text-[12px] mb-3 focus:outline-none focus:border-calm-sage resize-none" />
                         <div className="flex justify-end gap-2">
-                          <button onClick={() => setShowSessionForm(false)} className="text-white/50 text-[11px] hover:text-white px-3 py-2">Cancelar</button>
-                          <button onClick={handleAddSession} disabled={!sessionData.date} className="bg-ndfm-gold text-ndfm-dark px-4 py-2 rounded-lg font-bold text-[11px]">Guardar</button>
+                          <button onClick={() => setShowSessionForm(false)} className="text-calm-muted text-[11px] hover:text-calm-ink px-3 py-2">Cancelar</button>
+                          <button onClick={handleAddSession} disabled={!sessionData.date} className="bg-calm-sage text-calm-paper px-4 py-2 rounded-lg font-bold text-[11px]">Guardar</button>
                         </div>
                       </div>
                     )}
 
                     {sessions.length === 0 ? (
-                      <p className="text-white/30 text-[13px] text-center mt-10">No hay sesiones registradas.</p>
+                      <p className="text-calm-muted text-[13px] text-center mt-10">No hay sesiones registradas.</p>
                     ) : (
                       sessions.map(sess => (
-                        <div key={sess.id} className="bg-white/5 border border-white/10 p-4 rounded-xl">
-                          <p className="font-sans font-bold text-ndfm-gold text-[11px] mb-2">{new Date(sess.date).toLocaleDateString()}</p>
-                          <p className="font-serif text-[14px] text-white/80 leading-relaxed">{sess.notes}</p>
+                        <div key={sess.id} className="bg-calm-sand/60 border border-calm-line p-4 rounded-xl">
+                          <p className="font-sans font-bold text-calm-sage text-[11px] mb-2">{new Date(sess.date).toLocaleDateString()}</p>
+                          <p className="font-serif text-[14px] text-calm-ink leading-relaxed">{sess.notes}</p>
                         </div>
                       ))
                     )}
                   </div>
                 ) : activeTab === 'tareas' ? (
                   <div className="flex-1 p-6 overflow-y-auto space-y-4 custom-scrollbar bg-gradient-to-b from-transparent to-black/10">
-                    <div className="flex items-center gap-3 bg-black/20 p-4 rounded-xl border border-white/5 mb-6">
-                      <Target className="text-ndfm-gold" size={24} />
+                    <div className="flex items-center gap-3 bg-calm-sand/60 p-4 rounded-xl border border-calm-line mb-6">
+                      <Target className="text-calm-sage" size={24} />
                       <div>
-                        <h4 className="font-serif font-bold text-white text-[16px]">Seguimiento Espiritual</h4>
-                        <p className="font-sans text-[12px] text-white/50">Crea y completa las metas para tu crecimiento personal.</p>
+                        <h4 className="font-serif font-bold text-calm-ink text-[16px]">Seguimiento Espiritual</h4>
+                        <p className="font-sans text-[12px] text-calm-muted">Crea y completa las metas para tu crecimiento personal.</p>
                       </div>
                     </div>
                     
                     <div className="flex gap-2 mb-6">
-                      <input value={newTask} onChange={e => setNewTask(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleAddTask()} placeholder="Añadir una nueva meta o tarea..." className="flex-1 px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold" />
-                      <button onClick={handleAddTask} disabled={!newTask.trim()} className="px-5 py-2.5 bg-ndfm-gold text-ndfm-dark rounded-xl font-bold font-sans text-[13px] hover:bg-ndfm-gold-light disabled:opacity-50">Añadir</button>
+                      <input value={newTask} onChange={e => setNewTask(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleAddTask()} placeholder="Añadir una nueva meta o tarea..." className="flex-1 px-4 py-2.5 bg-calm-sand/60 border border-calm-line rounded-xl text-calm-ink font-sans text-[13px] focus:outline-none focus:border-calm-sage" />
+                      <button onClick={handleAddTask} disabled={!newTask.trim()} className="px-5 py-2.5 bg-calm-sage text-calm-paper rounded-xl font-bold font-sans text-[13px] hover:bg-calm-ink disabled:opacity-50">Añadir</button>
                     </div>
 
                     <div className="space-y-3">
                       {tasks.map(t => (
-                        <div key={t.id} onClick={() => toggleTask(t)} className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-colors ${t.completed ? 'bg-green-500/10 border-green-500/20' : 'bg-white/5 border-white/10 hover:border-ndfm-gold/30'}`}>
-                           <div className={`w-6 h-6 rounded-full flex items-center justify-center border-2 shrink-0 ${t.completed ? 'bg-green-500 border-green-500' : 'border-white/20'}`}>
-                             {t.completed && <CheckSquare size={14} className="text-white" />}
+                        <div key={t.id} onClick={() => toggleTask(t)} className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-colors ${t.completed ? 'bg-green-500/10 border-green-500/20' : 'bg-calm-sand/60 border-calm-line hover:border-calm-sage/30'}`}>
+                           <div className={`w-6 h-6 rounded-full flex items-center justify-center border-2 shrink-0 ${t.completed ? 'bg-green-500 border-green-500' : 'border-calm-line'}`}>
+                             {t.completed && <CheckSquare size={14} className="text-on-primary" />}
                            </div>
-                           <p className={`font-serif text-[15px] flex-1 ${t.completed ? 'text-green-400/70 line-through' : 'text-white'}`}>{t.title}</p>
+                           <p className={`font-serif text-[15px] flex-1 ${t.completed ? 'text-green-700/70 line-through' : 'text-calm-ink'}`}>{t.title}</p>
                         </div>
                       ))}
-                      {tasks.length === 0 && <p className="text-white/30 text-[13px] text-center py-6">No has definido ninguna meta todavía.</p>}
+                      {tasks.length === 0 && <p className="text-calm-muted text-[13px] text-center py-6">No has definido ninguna meta todavía.</p>}
                     </div>
                   </div>
                 ) : null}
               </>
             ) : (
               <div className="flex-1 flex flex-col items-center justify-center p-10 text-center opacity-50">
-                <MessageCircle size={64} className="text-white/20 mb-4" />
-                <h3 className="font-serif font-bold text-white text-[22px] mb-2">Sala de Mentoría</h3>
-                <p className="font-sans text-[13px] text-white/50">Selecciona un proceso de mentoría activo para conversar en privado con tu mentor o aprendiz.</p>
+                <MessageCircle size={64} className="text-calm-muted mb-4" />
+                <h3 className="font-serif font-bold text-calm-ink text-[22px] mb-2">Sala de Mentoría</h3>
+                <p className="font-sans text-[13px] text-calm-muted">Selecciona un proceso de mentoría activo para conversar en privado con tu mentor o aprendiz.</p>
               </div>
             )}
           </div>

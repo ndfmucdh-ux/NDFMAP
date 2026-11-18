@@ -160,7 +160,7 @@ export default function RutasAprendizaje() {
       <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">
         {isAdmin && !activeRuta && (
           <div className="mb-8 flex justify-end">
-            <button onClick={() => setShowAdminForm(true)} className="bg-white/10 hover:bg-ndfm-gold hover:text-ndfm-dark text-white px-6 py-2.5 rounded-full font-sans font-bold text-[13px] flex items-center gap-2 transition-colors">
+            <button onClick={() => setShowAdminForm(true)} className="bg-calm-sand hover:bg-calm-sage hover:text-calm-paper text-calm-ink px-6 py-2.5 rounded-full font-sans font-bold text-[13px] flex items-center gap-2 transition-colors">
               <Plus size={16} /> Crear Nueva Ruta
             </button>
           </div>
@@ -169,7 +169,7 @@ export default function RutasAprendizaje() {
         {!activeRuta ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {loading ? (
-              <div className="col-span-full flex justify-center py-20"><div className="w-8 h-8 border-4 border-ndfm-gold border-t-transparent rounded-full animate-spin" /></div>
+              <div className="col-span-full flex justify-center py-20"><div className="w-8 h-8 border-4 border-calm-sage border-t-transparent rounded-full animate-spin" /></div>
             ) : rutas.length === 0 ? (
               <div className="col-span-full text-center py-20 bg-calm-paper rounded-2xl border border-calm-line">
                  <Map size={48} className="text-calm-sage mx-auto mb-4" />
@@ -186,14 +186,14 @@ export default function RutasAprendizaje() {
                   {(
                     <div className="reading-photo-header h-[180px] relative overflow-hidden bg-calm-slate">
                       <img src={ruta.image_url || "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=700&q=80"} alt="" className="w-full h-full object-cover opacity-80" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                       {isEnrolled && (
-                        <div className="absolute top-4 right-4 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[10px] uppercase px-3 py-1 rounded-full shadow-lg z-10">
+                        <div className="absolute top-4 right-4 bg-calm-sage text-calm-paper font-sans font-bold text-[10px] uppercase px-3 py-1 rounded-full shadow-lg z-10">
                           En Progreso
                         </div>
                       )}
                       {isAdmin && (
-                        <button onClick={(e) => { e.stopPropagation(); handleEditRuta(ruta); }} className="absolute top-4 left-4 bg-black/60 hover:bg-ndfm-gold text-white hover:text-ndfm-dark font-sans font-bold p-2 rounded-full shadow-lg z-10 transition-colors">
+                        <button onClick={(e) => { e.stopPropagation(); handleEditRuta(ruta); }} className="absolute top-4 left-4 bg-black/60 hover:bg-calm-sage text-on-image hover:text-calm-paper font-sans font-bold p-2 rounded-full shadow-lg z-10 transition-colors">
                           <Edit size={14} />
                         </button>
                       )}
@@ -221,7 +221,7 @@ export default function RutasAprendizaje() {
                                                          <span className="text-calm-muted">{myProg.completed_steps.length}/{ruta.steps.length}</span>
                           </div>
                           <div className="relative h-2 bg-calm-sand rounded-full overflow-hidden mb-4">
-                            <div className={`absolute top-0 left-0 bottom-0 rounded-full ${isCompleted ? 'bg-green-500' : 'bg-gradient-to-r from-ndfm-gold/50 to-ndfm-gold'}`} style={{ width: `${percent}%` }} />
+                            <div className={`absolute top-0 left-0 bottom-0 rounded-full ${isCompleted ? 'bg-green-500' : 'bg-gradient-to-r from-calm-sage/50 to-calm-sage'}`} style={{ width: `${percent}%` }} />
                           </div>
                           <button 
                             onClick={async (e) => {
@@ -258,24 +258,24 @@ export default function RutasAprendizaje() {
                ← Volver al catálogo de rutas
             </button>
 
-            <div className="bg-gradient-to-br from-ndfm-surface via-[#1E1B17] to-[#1A1714] rounded-[2.5rem] p-8 md:p-12 border border-[rgba(209,171,92,0.25)] shadow-[0_20px_60px_rgba(0,0,0,0.5)] mb-12 relative overflow-hidden">
-              <div className="absolute right-0 top-0 w-64 h-64 bg-ndfm-gold/5 rounded-full blur-3xl" />
+            <div className="bg-calm-paper rounded-[2.5rem] p-8 md:p-12 border border-calm-line shadow-lg mb-12 relative overflow-hidden">
+              <div className="absolute right-0 top-0 w-64 h-64 bg-calm-sage/5 rounded-full blur-3xl" />
               <div className="relative z-10">
-                <span className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[3px] bg-ndfm-gold/10 px-4 py-1.5 rounded-full mb-4 inline-block">RUTA ACTIVA</span>
-                <h2 className="font-serif font-black text-white text-[36px] md:text-[44px] mb-4 leading-tight">{activeRuta.title}</h2>
-                <p className="font-serif text-white/70 text-[18px] leading-relaxed max-w-[600px] mb-8">{activeRuta.description}</p>
+                <span className="font-sans text-[10px] font-bold text-calm-sage uppercase tracking-[3px] bg-calm-sage/10 px-4 py-1.5 rounded-full mb-4 inline-block">RUTA ACTIVA</span>
+                <h2 className="font-serif font-black text-calm-ink text-[36px] md:text-[44px] mb-4 leading-tight">{activeRuta.title}</h2>
+                <p className="font-serif text-calm-muted text-[18px] leading-relaxed max-w-[600px] mb-8">{activeRuta.description}</p>
                 
                 {(() => {
                   const myProg = progresos.find(p => p.ruta_id === activeRuta.id);
                   const percent = myProg ? (myProg.completed_steps.length / activeRuta.steps.length) * 100 : 0;
                   return (
-                    <div className="bg-black/30 rounded-2xl p-6 border border-white/5">
+                    <div className="bg-calm-sand/60 rounded-2xl p-6 border border-calm-line">
                       <div className="flex justify-between items-end mb-3">
-                         <span className="font-sans font-bold text-[13px] text-white">Tu Progreso</span>
-                         <span className="font-serif font-black text-ndfm-gold text-[24px] leading-none">{Math.round(percent)}%</span>
+                         <span className="font-sans font-bold text-[13px] text-calm-ink">Tu Progreso</span>
+                         <span className="font-serif font-black text-calm-sage text-[24px] leading-none">{Math.round(percent)}%</span>
                       </div>
-                      <div className="relative h-3 bg-white/10 rounded-full overflow-hidden">
-                        <div className="absolute top-0 left-0 bottom-0 bg-gradient-to-r from-ndfm-gold/50 to-ndfm-gold rounded-full transition-all duration-1000" style={{ width: `${percent}%` }} />
+                      <div className="relative h-3 bg-calm-sand rounded-full overflow-hidden">
+                        <div className="absolute top-0 left-0 bottom-0 bg-gradient-to-r from-calm-sage/50 to-calm-sage rounded-full transition-all duration-1000" style={{ width: `${percent}%` }} />
                       </div>
                     </div>
                   );
@@ -283,7 +283,7 @@ export default function RutasAprendizaje() {
               </div>
             </div>
 
-            <div className="space-y-6 relative before:absolute before:inset-0 before:ml-7 md:before:ml-[2.25rem] before:-translate-x-px md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-ndfm-gold before:via-ndfm-gold/30 before:to-transparent">
+            <div className="space-y-6 relative before:absolute before:inset-0 before:ml-7 md:before:ml-[2.25rem] before:-translate-x-px md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-calm-sage before:via-calm-sage/30 before:to-transparent">
               {activeRuta.steps.map((step, index) => {
                 const myProg = progresos.find(p => p.ruta_id === activeRuta.id);
                 const isCompleted = myProg?.completed_steps.includes(index);
@@ -291,42 +291,42 @@ export default function RutasAprendizaje() {
                 
                 return (
                   <div key={index} className="relative flex items-start gap-6">
-                    <div className={`w-14 h-14 rounded-full flex items-center justify-center shrink-0 z-10 shadow-lg border-4 border-ndfm-dark transition-colors duration-500 ${isCompleted ? 'bg-green-500 text-white' : isLocked ? 'bg-white/10 text-white/30' : 'bg-ndfm-gold text-ndfm-dark'}`}>
+                    <div className={`w-14 h-14 rounded-full flex items-center justify-center shrink-0 z-10 shadow-lg border-4 border-calm-bg transition-colors duration-500 ${isCompleted ? 'bg-green-500 text-on-primary' : isLocked ? 'bg-calm-sand text-calm-muted' : 'bg-calm-sage text-calm-paper'}`}>
                        {isCompleted ? <CheckCircle size={20} /> : isLocked ? <Lock size={20} /> : getIconForType(step.type)}
                     </div>
                     
-                    <div className={`flex-1 bg-ndfm-surface border ${isCompleted ? 'border-green-500/30 shadow-[0_8px_24px_rgba(34,197,94,0.08)]' : isLocked ? 'border-white/5 opacity-60' : 'border-ndfm-gold/40 shadow-[0_10px_30px_rgba(209,171,92,0.1)]'} rounded-3xl p-6 md:p-8 transition-all hover:translate-y-[-2px]`}>
+                    <div className={`flex-1 bg-calm-paper border ${isCompleted ? 'border-green-500/30 shadow-[0_8px_24px_rgba(34,197,94,0.08)]' : isLocked ? 'border-calm-line opacity-60' : 'border-calm-sage/40 shadow-[0_10px_30px_rgba(209,171,92,0.1)]'} rounded-3xl p-6 md:p-8 transition-all hover:translate-y-[-2px]`}>
                       <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
-                        <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-ndfm-gold">Paso {index + 1}</span>
-                        <span className="font-sans text-[10px] font-bold bg-white/5 px-3 py-1 rounded-full text-white/50 flex items-center gap-1">
+                        <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-calm-sage">Paso {index + 1}</span>
+                        <span className="font-sans text-[10px] font-bold bg-calm-sand/60 px-3 py-1 rounded-full text-calm-muted flex items-center gap-1">
                           +{step.points || 10} Pts
                         </span>
                       </div>
                       
-                      <h4 className="font-serif font-bold text-white text-[20px] mb-3">{step.title}</h4>
+                      <h4 className="font-serif font-bold text-calm-ink text-[20px] mb-3">{step.title}</h4>
                       {step.bible_verse && (
-                        <div className="bg-ndfm-gold/5 border border-ndfm-gold/20 rounded-xl p-4 mb-4">
-                          <p className="font-serif text-[14px] text-ndfm-gold italic leading-relaxed">📖 {step.bible_verse}</p>
+                        <div className="bg-calm-sage/5 border border-calm-sage/20 rounded-xl p-4 mb-4">
+                          <p className="font-serif text-[14px] text-calm-sage italic leading-relaxed">📖 {step.bible_verse}</p>
                         </div>
                       )}
-                      <p className="font-sans text-[14px] text-white/60 mb-6 leading-relaxed">{step.description}</p>
+                      <p className="font-sans text-[14px] text-calm-muted mb-6 leading-relaxed">{step.description}</p>
                       
                       {step.url && !isLocked && (
-                        <div className="bg-black/20 p-4 rounded-2xl border border-white/5 mb-6 flex items-center gap-3">
-                          <PlayCircle className="text-ndfm-gold" size={24} />
-                          <a href={step.url} target="_blank" rel="noopener noreferrer" className="font-sans font-bold text-[13px] text-white hover:text-ndfm-gold underline transition-colors">
+                        <div className="bg-calm-sand/60 p-4 rounded-2xl border border-calm-line mb-6 flex items-center gap-3">
+                          <PlayCircle className="text-calm-sage" size={24} />
+                          <a href={step.url} target="_blank" rel="noopener noreferrer" className="font-sans font-bold text-[13px] text-calm-ink hover:text-calm-sage underline transition-colors">
                             Acceder al Material de Estudio
                           </a>
                         </div>
                       )}
                       
                       {!isLocked && !isCompleted && (
-                        <button onClick={() => handleCompleteStep(index, step.points || 10)} className="bg-white/5 hover:bg-green-500 hover:text-white border border-white/10 hover:border-green-500 text-white/80 font-sans font-bold text-[13px] px-6 py-3 rounded-xl transition-all flex items-center gap-2">
+                        <button onClick={() => handleCompleteStep(index, step.points || 10)} className="bg-calm-sand/60 hover:bg-green-600 hover:text-on-primary border border-calm-line hover:border-green-600 text-calm-ink font-sans font-bold text-[13px] px-6 py-3 rounded-xl transition-all flex items-center gap-2">
                           <CheckCircle size={16} /> Marcar como completado
                         </button>
                       )}
                       {isCompleted && (
-                        <div className="inline-flex items-center gap-2 text-green-400 font-sans font-bold text-[12px] bg-green-500/10 px-4 py-2 rounded-lg">
+                        <div className="inline-flex items-center gap-2 text-green-700 font-sans font-bold text-[12px] bg-green-500/10 px-4 py-2 rounded-lg">
                           <CheckCircle size={14} /> Completado
                         </div>
                       )}
@@ -341,31 +341,31 @@ export default function RutasAprendizaje() {
 
       {/* Admin Form Modal */}
       {showAdminForm && (
-        <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setShowAdminForm(false)}>
-          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[600px] w-full shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar" onClick={e => e.stopPropagation()}>
-            <h3 className="font-serif font-bold text-white text-[22px] mb-6">{editingId ? "Editar" : "Crear"} Ruta de Aprendizaje</h3>
+        <div className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setShowAdminForm(false)}>
+          <div className="bg-calm-paper border border-calm-line rounded-3xl p-8 max-w-[600px] w-full shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar" onClick={e => e.stopPropagation()}>
+            <h3 className="font-serif font-bold text-calm-ink text-[22px] mb-6">{editingId ? "Editar" : "Crear"} Ruta de Aprendizaje</h3>
             
-            <div className="space-y-4 mb-8 border-b border-white/10 pb-8">
-              <input value={formRuta.title} onChange={e => setFormRuta({...formRuta, title: e.target.value})} placeholder="Título de la Ruta" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-serif focus:border-ndfm-gold outline-none" />
-              <textarea value={formRuta.description} onChange={e => setFormRuta({...formRuta, description: e.target.value})} placeholder="Descripción..." rows={3} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold resize-none outline-none" />
+            <div className="space-y-4 mb-8 border-b border-calm-line pb-8">
+              <input value={formRuta.title} onChange={e => setFormRuta({...formRuta, title: e.target.value})} placeholder="Título de la Ruta" className="w-full px-4 py-3 bg-calm-sand/60 border border-calm-line rounded-xl text-calm-ink font-serif focus:border-calm-sage outline-none" />
+              <textarea value={formRuta.description} onChange={e => setFormRuta({...formRuta, description: e.target.value})} placeholder="Descripción..." rows={3} className="w-full px-4 py-3 bg-calm-sand/60 border border-calm-line rounded-xl text-calm-ink font-sans text-[13px] focus:border-calm-sage resize-none outline-none" />
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-sans text-[10px] text-white/40 uppercase mb-1">Nivel que desbloquea</label>
-                  <NativeSelect value={formRuta.level || "Semilla"} onChange={e => setFormRuta({...formRuta, level: e.target.value, level_order: LEVEL_NAMES.indexOf(e.target.value)})} className="w-full px-3 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px]">
+                  <label className="block font-sans text-[10px] text-calm-muted uppercase mb-1">Nivel que desbloquea</label>
+                  <NativeSelect value={formRuta.level || "Semilla"} onChange={e => setFormRuta({...formRuta, level: e.target.value, level_order: LEVEL_NAMES.indexOf(e.target.value)})} className="w-full px-3 py-2.5 bg-calm-sand/60 border border-calm-line rounded-xl text-calm-ink font-sans text-[13px]">
                     {LEVEL_NAMES.map(l => <option key={l} value={l}>{LEVEL_ICONS[l]} {l}</option>)}
                   </NativeSelect>
                 </div>
                 <div>
-                  <label className="block font-sans text-[10px] text-white/40 uppercase mb-1">Puntos requeridos</label>
-                  <input type="number" value={formRuta.points_required || 0} onChange={e => setFormRuta({...formRuta, points_required: parseInt(e.target.value) || 0})} className="w-full px-3 py-2.5 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] outline-none" />
+                  <label className="block font-sans text-[10px] text-calm-muted uppercase mb-1">Puntos requeridos</label>
+                  <input type="number" value={formRuta.points_required || 0} onChange={e => setFormRuta({...formRuta, points_required: parseInt(e.target.value) || 0})} className="w-full px-3 py-2.5 bg-calm-sand/60 border border-calm-line rounded-xl text-calm-ink font-sans text-[13px] outline-none" />
                 </div>
               </div>
               <div>
-                <label className="block font-sans text-[11px] text-white/50 uppercase tracking-wider mb-2">Imagen de Portada</label>
-                {formRuta.image_url && <img src={formRuta.image_url} className="w-full h-32 object-cover rounded-xl mb-3 border border-white/10" />}
-                <label className="flex items-center justify-center gap-2 w-full bg-black/40 border border-white/20 rounded-xl py-3 cursor-pointer hover:bg-white/5 transition-colors">
-                  <Upload size={16} className="text-ndfm-gold" />
-                  <span className="font-sans text-[13px] font-bold text-white">Subir Imagen de Portada</span>
+                <label className="block font-sans text-[11px] text-calm-muted uppercase tracking-wider mb-2">Imagen de Portada</label>
+                {formRuta.image_url && <img src={formRuta.image_url} className="w-full h-32 object-cover rounded-xl mb-3 border border-calm-line" />}
+                <label className="flex items-center justify-center gap-2 w-full bg-calm-sand/60 border border-calm-line rounded-xl py-3 cursor-pointer hover:bg-calm-sand/60 transition-colors">
+                  <Upload size={16} className="text-calm-sage" />
+                  <span className="font-sans text-[13px] font-bold text-calm-ink">Subir Imagen de Portada</span>
                   <input type="file" className="hidden" accept="image/*" onChange={async (e) => {
                     const file = e.target.files[0];
                     if (!file) return;
@@ -379,40 +379,40 @@ export default function RutasAprendizaje() {
               </div>
             </div>
 
-            <h4 className="font-serif font-bold text-ndfm-gold text-[18px] mb-4">Pasos de la Ruta ({formRuta.steps.length})</h4>
+            <h4 className="font-serif font-bold text-calm-sage text-[18px] mb-4">Pasos de la Ruta ({formRuta.steps.length})</h4>
             <div className="space-y-3 mb-8">
               {formRuta.steps.map((s, i) => (
-                <div key={i} className="bg-black/20 p-4 rounded-xl border border-white/10 group/step">
+                <div key={i} className="bg-calm-sand/60 p-4 rounded-xl border border-calm-line group/step">
                   <div className="flex items-start justify-between gap-3 mb-2">
                     <div className="flex items-center gap-2">
-                      <GripVertical size={14} className="text-white/20" />
-                      <span className="font-sans font-bold text-[11px] text-ndfm-gold uppercase">Paso {i+1} — {s.type}</span>
+                      <GripVertical size={14} className="text-calm-muted" />
+                      <span className="font-sans font-bold text-[11px] text-calm-sage uppercase">Paso {i+1} — {s.type}</span>
                     </div>
                     <div className="flex gap-1">
                       <button onClick={() => {
                         const steps = [...formRuta.steps];
                         if (i > 0) { [steps[i-1], steps[i]] = [steps[i], steps[i-1]]; setFormRuta({...formRuta, steps}); }
-                      }} className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/40 hover:text-white text-[10px] font-bold">↑</button>
+                      }} className="p-1.5 rounded-lg bg-calm-sand/60 hover:bg-calm-sand text-calm-muted hover:text-calm-ink text-[10px] font-bold">↑</button>
                       <button onClick={() => {
                         const steps = [...formRuta.steps];
                         if (i < steps.length-1) { [steps[i], steps[i+1]] = [steps[i+1], steps[i]]; setFormRuta({...formRuta, steps}); }
-                      }} className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/40 hover:text-white text-[10px] font-bold">↓</button>
+                      }} className="p-1.5 rounded-lg bg-calm-sand/60 hover:bg-calm-sand text-calm-muted hover:text-calm-ink text-[10px] font-bold">↓</button>
                       <button onClick={() => {
                         if (!confirm('¿Eliminar este paso?')) return;
                         setFormRuta({...formRuta, steps: formRuta.steps.filter((_, idx) => idx !== i)});
-                      }} className="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/30 text-red-400"><Trash2 size={12}/></button>
+                      }} className="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/30 text-red-600"><Trash2 size={12}/></button>
                     </div>
                   </div>
                   <input value={s.title} onChange={e => {
                     const steps = [...formRuta.steps]; steps[i] = {...steps[i], title: e.target.value}; setFormRuta({...formRuta, steps});
-                  }} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] mb-2 outline-none focus:border-ndfm-gold" />
+                  }} className="w-full px-3 py-2 bg-calm-sand/60 border border-calm-line rounded-lg text-calm-ink font-sans text-[13px] mb-2 outline-none focus:border-calm-sage" />
                   <textarea value={s.description} onChange={e => {
                     const steps = [...formRuta.steps]; steps[i] = {...steps[i], description: e.target.value}; setFormRuta({...formRuta, steps});
-                  }} rows={2} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[12px] mb-2 outline-none focus:border-ndfm-gold resize-none" />
+                  }} rows={2} className="w-full px-3 py-2 bg-calm-sand/60 border border-calm-line rounded-lg text-calm-ink font-sans text-[12px] mb-2 outline-none focus:border-calm-sage resize-none" />
                   <div className="grid grid-cols-3 gap-2">
                     <NativeSelect value={s.type} onChange={e => {
                       const steps = [...formRuta.steps]; steps[i] = {...steps[i], type: e.target.value}; setFormRuta({...formRuta, steps});
-                    }} className="px-2 py-1.5 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[11px]">
+                    }} className="px-2 py-1.5 bg-calm-sand/60 border border-calm-line rounded-lg text-calm-ink font-sans text-[11px]">
                       <option value="reading">Lectura</option>
                       <option value="sermon">Video</option>
                       <option value="task">Tarea</option>
@@ -422,23 +422,23 @@ export default function RutasAprendizaje() {
                     </NativeSelect>
                     <input type="number" value={s.points} onChange={e => {
                       const steps = [...formRuta.steps]; steps[i] = {...steps[i], points: parseInt(e.target.value)||10}; setFormRuta({...formRuta, steps});
-                    }} className="px-2 py-1.5 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[11px] outline-none" placeholder="Pts" />
+                    }} className="px-2 py-1.5 bg-calm-sand/60 border border-calm-line rounded-lg text-calm-ink font-sans text-[11px] outline-none" placeholder="Pts" />
                     <input value={s.url || ''} onChange={e => {
                       const steps = [...formRuta.steps]; steps[i] = {...steps[i], url: e.target.value}; setFormRuta({...formRuta, steps});
-                    }} className="px-2 py-1.5 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[11px] outline-none" placeholder="URL recurso" />
+                    }} className="px-2 py-1.5 bg-calm-sand/60 border border-calm-line rounded-lg text-calm-ink font-sans text-[11px] outline-none" placeholder="URL recurso" />
                   </div>
                   <input value={s.bible_verse || ''} onChange={e => {
                     const steps = [...formRuta.steps]; steps[i] = {...steps[i], bible_verse: e.target.value}; setFormRuta({...formRuta, steps});
-                  }} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[11px] outline-none mt-2 focus:border-ndfm-gold" placeholder="📖 Versículo Bíblico (Ej: Romanos 8:28)" />
+                  }} className="w-full px-3 py-2 bg-calm-sand/60 border border-calm-line rounded-lg text-calm-ink font-sans text-[11px] outline-none mt-2 focus:border-calm-sage" placeholder="📖 Versículo Bíblico (Ej: Romanos 8:28)" />
                 </div>
               ))}
             </div>
 
-            <div className="bg-white/5 p-5 rounded-2xl border border-white/10 space-y-4 mb-8">
-              <h5 className="font-sans font-bold text-[12px] uppercase text-white/60">Añadir Nuevo Paso</h5>
-              <input value={newStep.title} onChange={e => setNewStep({...newStep, title: e.target.value})} placeholder="Título del paso" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] outline-none" />
+            <div className="bg-calm-sand/60 p-5 rounded-2xl border border-calm-line space-y-4 mb-8">
+              <h5 className="font-sans font-bold text-[12px] uppercase text-calm-muted">Añadir Nuevo Paso</h5>
+              <input value={newStep.title} onChange={e => setNewStep({...newStep, title: e.target.value})} placeholder="Título del paso" className="w-full px-3 py-2 bg-calm-sand/60 border border-calm-line rounded-lg text-calm-ink font-sans text-[13px] outline-none" />
               <div className="grid grid-cols-2 gap-4">
-                <NativeSelect value={newStep.type} onChange={e => setNewStep({...newStep, type: e.target.value})} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px]">
+                <NativeSelect value={newStep.type} onChange={e => setNewStep({...newStep, type: e.target.value})} className="w-full px-3 py-2 bg-calm-sand/60 border border-calm-line rounded-lg text-calm-ink font-sans text-[13px]">
                 <option value="reading">Lectura Bíblica</option>
                 <option value="sermon">Video / Sermón</option>
                 <option value="task">Tarea Práctica</option>
@@ -446,15 +446,15 @@ export default function RutasAprendizaje() {
                 <option value="devocional">Devocional</option>
                 <option value="voluntariado">Servicio Voluntario</option>
                 </NativeSelect>
-                <input type="number" value={newStep.points} onChange={e => setNewStep({...newStep, points: parseInt(e.target.value)||10})} placeholder="Puntos" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] outline-none" />
+                <input type="number" value={newStep.points} onChange={e => setNewStep({...newStep, points: parseInt(e.target.value)||10})} placeholder="Puntos" className="w-full px-3 py-2 bg-calm-sand/60 border border-calm-line rounded-lg text-calm-ink font-sans text-[13px] outline-none" />
               </div>
-              <textarea value={newStep.description} onChange={e => setNewStep({...newStep, description: e.target.value})} placeholder="Instrucciones..." rows={2} className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] outline-none" />
-              <input value={newStep.url} onChange={e => setNewStep({...newStep, url: e.target.value})} placeholder="URL del recurso (opcional)" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] outline-none" />
-              <input value={newStep.bible_verse} onChange={e => setNewStep({...newStep, bible_verse: e.target.value})} placeholder="Versículo Bíblico (Ej: Romanos 8:28)" className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] outline-none" />
-              <button onClick={handleAddStep} className="w-full bg-white/10 hover:bg-white/20 text-white font-bold text-[12px] py-2 rounded-lg transition-colors">Añadir a la secuencia</button>
+              <textarea value={newStep.description} onChange={e => setNewStep({...newStep, description: e.target.value})} placeholder="Instrucciones..." rows={2} className="w-full px-3 py-2 bg-calm-sand/60 border border-calm-line rounded-lg text-calm-ink font-sans text-[13px] outline-none" />
+              <input value={newStep.url} onChange={e => setNewStep({...newStep, url: e.target.value})} placeholder="URL del recurso (opcional)" className="w-full px-3 py-2 bg-calm-sand/60 border border-calm-line rounded-lg text-calm-ink font-sans text-[13px] outline-none" />
+              <input value={newStep.bible_verse} onChange={e => setNewStep({...newStep, bible_verse: e.target.value})} placeholder="Versículo Bíblico (Ej: Romanos 8:28)" className="w-full px-3 py-2 bg-calm-sand/60 border border-calm-line rounded-lg text-calm-ink font-sans text-[13px] outline-none" />
+              <button onClick={handleAddStep} className="w-full bg-calm-sand hover:bg-calm-sand text-calm-ink font-bold text-[12px] py-2 rounded-lg transition-colors">Añadir a la secuencia</button>
             </div>
 
-            <button onClick={handleCreateRuta} className="w-full py-4 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] rounded-xl hover:bg-ndfm-gold-light transition-colors">
+            <button onClick={handleCreateRuta} className="w-full py-4 bg-calm-sage text-calm-paper font-sans font-bold text-[14px] rounded-xl hover:bg-calm-ink transition-colors">
               Guardar y Publicar Ruta
             </button>
           </div>

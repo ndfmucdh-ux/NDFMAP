@@ -178,47 +178,47 @@ export default function BlogPredicaciones() {
 
       {/* Featured */}
       {featured && !q && !seriesFilter && activeCategory === 'Todos' && (
-        <section className="py-14 px-6 lg:px-20 bg-ndfm-deeper">
+        <section className="py-14 px-6 lg:px-20 bg-calm-sand">
           <div className="max-w-[1200px] mx-auto">
-            <span className="block font-sans text-[10px] font-bold tracking-[3px] text-ndfm-gold uppercase mb-6">MENSAJE DESTACADO</span>
-            <div className="grid lg:grid-cols-2 gap-8 bg-ndfm-surface border border-[rgba(209,171,92,0.25)] rounded-3xl overflow-hidden relative">
+            <span className="block font-sans text-[10px] font-bold tracking-[3px] text-calm-sage uppercase mb-6">MENSAJE DESTACADO</span>
+            <div className="grid lg:grid-cols-2 gap-8 bg-calm-paper border border-calm-line rounded-3xl overflow-hidden relative">
               <AwakenWatermark />
               <div className="relative h-[280px] lg:h-auto overflow-hidden group">
                 <img src={getSermonThumb(featured, 0)} alt={featured.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                 <div className="absolute inset-0 bg-[rgba(15,13,11,0.4)]" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-full bg-ndfm-gold/90 flex items-center justify-center shadow-gold">
-                    <Play size={24} className="text-ndfm-dark ml-0.5" />
+                  <div className="w-16 h-16 rounded-full bg-calm-sage/90 flex items-center justify-center shadow-gold">
+                    <Play size={24} className="text-calm-paper ml-0.5" />
                   </div>
                 </div>
               </div>
               <div className="p-8 flex flex-col justify-center">
-                <span className="inline-block font-sans text-[9px] font-bold text-ndfm-gold bg-ndfm-gold/10 px-3 py-1 rounded-full mb-3">{featured.series}</span>
-                <h3 className="font-serif font-bold text-white text-[26px] mb-2 leading-tight">{featured.title}</h3>
-                <p className="font-sans font-bold text-ndfm-gold text-[13px] mb-1">{featured.speaker}</p>
-                <div className="flex items-center gap-3 text-white/40 font-sans text-[12px] mb-6">
+                <span className="inline-block font-sans text-[9px] font-bold text-calm-sage bg-calm-sage/10 px-3 py-1 rounded-full mb-3">{featured.series}</span>
+                <h3 className="font-serif font-bold text-calm-ink text-[26px] mb-2 leading-tight">{featured.title}</h3>
+                <p className="font-sans font-bold text-calm-sage text-[13px] mb-1">{featured.speaker}</p>
+                <div className="flex items-center gap-3 text-calm-muted font-sans text-[12px] mb-6">
                   <span>{featured.date}</span>
                   <span>·</span>
                   <span className="flex items-center gap-1"><Clock size={11} />{featured.duration}</span>
                 </div>
                 <div className="flex gap-3 mt-2">
-                  <a href={featured.video_url || "https://www.youtube.com/@NaciondeFeMichigan"} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all w-fit">
+                  <a href={featured.video_url || "https://www.youtube.com/@NaciondeFeMichigan"} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-calm-sage text-calm-paper font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-calm-ink transition-all w-fit">
                     <Play size={14} /> Ver Mensaje
                   </a>
                   <button onClick={() => {
                     const url = `${window.location.origin}/blog-predicaciones?sermon=${featured.id}`;
                     setQrData({ url, title: featured.title });
-                  }} className="inline-flex items-center justify-center w-12 h-12 bg-white/5 border border-white/10 text-white rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark hover:border-ndfm-gold transition-all">
+                  }} className="inline-flex items-center justify-center w-12 h-12 bg-calm-sand/60 border border-calm-line text-calm-ink rounded-full hover:bg-calm-sage hover:text-calm-paper hover:border-calm-sage transition-all">
                     <QrCode size={18} />
                   </button>
                 </div>
               </div>
               {isAdmin && (
                 <div className="absolute top-4 right-4 flex gap-2">
-                  <button onClick={() => handleEdit(featured)} className="bg-white/80 text-ndfm-dark p-2 rounded-full hover:bg-white transition-colors">
+                  <button onClick={() => handleEdit(featured)} className="bg-calm-paper text-calm-ink p-2 rounded-full hover:bg-calm-sand transition-colors">
                     <Edit size={14} />
                   </button>
-                  <button onClick={() => handleDelete(featured.id)} className="bg-red-500/80 text-white p-2 rounded-full hover:bg-red-500 transition-colors">
+                  <button onClick={() => handleDelete(featured.id)} className="bg-red-500/80 text-on-primary p-2 rounded-full hover:bg-red-500 transition-colors">
                     <Trash2 size={14} />
                   </button>
                 </div>
@@ -229,19 +229,19 @@ export default function BlogPredicaciones() {
       )}
 
       {/* Search + Filter */}
-      <div className="px-6 lg:px-20 py-6 bg-ndfm-dark border-b border-white/5">
+      <div className="px-6 lg:px-20 py-6 bg-calm-bg border-b border-calm-line">
         <div className="max-w-[1200px] mx-auto space-y-4">
           {/* Search bar */}
           <div className="relative">
-            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" />
+            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-calm-muted" />
             <input
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Buscar por título, predicador o serie..."
-              className="w-full pl-11 pr-10 py-3 font-serif text-[14px] text-white bg-ndfm-surface border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all"
+              className="w-full pl-11 pr-10 py-3 font-serif text-[14px] text-calm-ink bg-calm-paper border border-calm-line rounded-xl focus:outline-none focus:border-calm-sage transition-all"
             />
             {searchQuery && (
-              <button onClick={() => setSearchQuery("")} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60 transition-colors">
+              <button onClick={() => setSearchQuery("")} className="absolute right-4 top-1/2 -translate-y-1/2 text-calm-muted hover:text-calm-ink transition-colors">
                 <X size={14} />
               </button>
             )}
@@ -249,7 +249,7 @@ export default function BlogPredicaciones() {
           {/* Category filter */}
           <div className="calm-chip-strip">
             {categories.map(cat => (
-              <button key={cat} onClick={() => setActiveCategory(cat)} className={`font-sans text-[11px] font-semibold px-4 py-2 rounded-full border transition-all duration-200 ${cat === activeCategory ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "text-white/55 border-white/20 hover:border-white/40"}`}>
+              <button key={cat} onClick={() => setActiveCategory(cat)} className={`font-sans text-[11px] font-semibold px-4 py-2 rounded-full border transition-all duration-200 ${cat === activeCategory ? "bg-calm-sage text-calm-paper border-calm-sage" : "text-calm-muted border-calm-line hover:border-calm-sage"}`}>
                 {cat}
               </button>
             ))}
@@ -257,11 +257,11 @@ export default function BlogPredicaciones() {
         </div>
       </div>
 
-      <section ref={ref} className="py-14 px-6 lg:px-20 bg-ndfm-dark">
+      <section ref={ref} className="py-14 px-6 lg:px-20 bg-calm-bg">
         <div className="max-w-[1200px] mx-auto">
           {searchQuery && (
-            <p className="font-sans text-[13px] text-white/40 mb-6">
-              {filtered.length} resultado{filtered.length !== 1 ? "s" : ""} para "<span className="text-ndfm-gold">{searchQuery}</span>"
+            <p className="font-sans text-[13px] text-calm-muted mb-6">
+              {filtered.length} resultado{filtered.length !== 1 ? "s" : ""} para "<span className="text-calm-sage">{searchQuery}</span>"
             </p>
           )}
           {loading ? <ContentSkeletonGrid count={6} /> : <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -277,9 +277,9 @@ export default function BlogPredicaciones() {
             ))}
             {filtered.length === 0 && (
               <div className="col-span-3 text-center py-16">
-                <Search size={40} className="text-white/15 mx-auto mb-4" />
-                <p className="font-serif text-white/35 text-[18px]">No se encontraron mensajes.</p>
-                <button onClick={() => { setSearchQuery(""); setActiveCategory("Todos"); }} className="mt-3 font-sans text-[12px] text-ndfm-gold hover:underline">Limpiar búsqueda</button>
+                <Search size={40} className="text-calm-muted mx-auto mb-4" />
+                <p className="font-serif text-calm-muted text-[18px]">No se encontraron mensajes.</p>
+                <button onClick={() => { setSearchQuery(""); setActiveCategory("Todos"); }} className="mt-3 font-sans text-[12px] text-calm-sage hover:underline">Limpiar búsqueda</button>
               </div>
             )}
           </div>}
@@ -287,44 +287,44 @@ export default function BlogPredicaciones() {
       </section>
 
       {showForm && (
-        <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6" onClick={() => setShowForm(false)}>
-          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[600px] w-full shadow-2xl max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-6" onClick={() => setShowForm(false)}>
+          <div className="bg-calm-paper border border-calm-line rounded-3xl p-8 max-w-[600px] w-full shadow-2xl max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
-              <h3 className="font-serif font-bold text-white text-[20px]">Añadir Mensaje</h3>
-              <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button>
+              <h3 className="font-serif font-bold text-calm-ink text-[20px]">Añadir Mensaje</h3>
+              <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-calm-sand text-calm-muted"><X size={18}/></button>
             </div>
             <div className="space-y-4">
-              <p className="font-sans text-[11px] text-white/50 mb-2 -mt-2">Puedes pegar enlaces de YouTube o Google Drive para videos.</p>
-              <input value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} placeholder="Título *" className="w-full px-4 py-3 font-serif text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+              <p className="font-sans text-[11px] text-calm-muted mb-2 -mt-2">Puedes pegar enlaces de YouTube o Google Drive para videos.</p>
+              <input value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} placeholder="Título *" className="w-full px-4 py-3 font-serif text-[14px] bg-calm-sand/60 border border-calm-line rounded-xl focus:border-calm-sage text-calm-ink" />
               
               {/* Predicador dropdown */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="relative w-full">
                   {preachers.length > 0 ? (
-                    <NativeSelect value={formData.speaker} onChange={e => setFormData({...formData, speaker: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white appearance-none">
-                      <option value="" className="bg-ndfm-dark text-white/50">Predicador *</option>
-                      {preachers.map(p => <option key={p.id} value={p.name} className="bg-ndfm-dark">{p.name}</option>)}
-                      <option value="__custom" className="bg-ndfm-dark">+ Escribir otro...</option>
+                    <NativeSelect value={formData.speaker} onChange={e => setFormData({...formData, speaker: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-calm-sand/60 border border-calm-line rounded-xl focus:border-calm-sage text-calm-ink appearance-none">
+                      <option value="" className="bg-calm-bg text-calm-muted">Predicador *</option>
+                      {preachers.map(p => <option key={p.id} value={p.name} className="bg-calm-bg">{p.name}</option>)}
+                      <option value="__custom" className="bg-calm-bg">+ Escribir otro...</option>
                     </NativeSelect>
                   ) : (
-                    <input value={formData.speaker} onChange={e => setFormData({...formData, speaker: e.target.value})} placeholder="Predicador *" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                    <input value={formData.speaker} onChange={e => setFormData({...formData, speaker: e.target.value})} placeholder="Predicador *" className="w-full px-4 py-3 font-sans text-[13px] bg-calm-sand/60 border border-calm-line rounded-xl focus:border-calm-sage text-calm-ink" />
                   )}
                   {formData.speaker === "__custom" && (
-                    <input autoFocus value="" onChange={e => setFormData({...formData, speaker: e.target.value})} placeholder="Nombre del predicador" className="w-full mt-2 px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                    <input autoFocus value="" onChange={e => setFormData({...formData, speaker: e.target.value})} placeholder="Nombre del predicador" className="w-full mt-2 px-4 py-3 font-sans text-[13px] bg-calm-sand/60 border border-calm-line rounded-xl focus:border-calm-sage text-calm-ink" />
                   )}
                 </div>
-                <input value={formData.series} onChange={e => setFormData({...formData, series: e.target.value})} placeholder="Serie" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                <input value={formData.series} onChange={e => setFormData({...formData, series: e.target.value})} placeholder="Serie" className="w-full px-4 py-3 font-sans text-[13px] bg-calm-sand/60 border border-calm-line rounded-xl focus:border-calm-sage text-calm-ink" />
               </div>
               
               {/* Date with mini calendar + Duration */}
               <div className="grid grid-cols-2 gap-4">
                 <MiniCalendarPicker value={formData.date} onChange={(d) => setFormData({...formData, date: d})} label="Fecha" />
-                <input value={formData.duration} onChange={e => setFormData({...formData, duration: e.target.value})} placeholder="Duración (ej: 52 min)" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                <input value={formData.duration} onChange={e => setFormData({...formData, duration: e.target.value})} placeholder="Duración (ej: 52 min)" className="w-full px-4 py-3 font-sans text-[13px] bg-calm-sand/60 border border-calm-line rounded-xl focus:border-calm-sage text-calm-ink" />
               </div>
               
               {/* Category */}
               <div className="relative w-full">
-                <input list="categories-list" value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} placeholder="Categoría (escribe o selecciona) *" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                <input list="categories-list" value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} placeholder="Categoría (escribe o selecciona) *" className="w-full px-4 py-3 font-sans text-[13px] bg-calm-sand/60 border border-calm-line rounded-xl focus:border-calm-sage text-calm-ink" />
                 <datalist id="categories-list">
                   {categories.filter(c => c !== "Todos").map(c => <option key={c} value={c} />)}
                 </datalist>
@@ -333,24 +333,24 @@ export default function BlogPredicaciones() {
               {/* Video URL — YouTube or Google Drive */}
               <div className="space-y-2">
                 <div className="relative w-full">
-                  <input value={formData.video_url} onChange={e => setFormData({...formData, video_url: e.target.value})} placeholder="URL del Video (YouTube o Google Drive) *" className="w-full pl-4 pr-10 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
-                  <LinkIcon size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-ndfm-gold/50" />
+                  <input value={formData.video_url} onChange={e => setFormData({...formData, video_url: e.target.value})} placeholder="URL del Video (YouTube o Google Drive) *" className="w-full pl-4 pr-10 py-3 font-sans text-[13px] bg-calm-sand/60 border border-calm-line rounded-xl focus:border-calm-sage text-calm-ink" />
+                  <LinkIcon size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-calm-sage/50" />
                 </div>
-                <p className="font-sans text-[10px] text-white/30 pl-1">Soporta: youtube.com, youtu.be, drive.google.com/file/...</p>
+                <p className="font-sans text-[10px] text-calm-muted pl-1">Soporta: youtube.com, youtu.be, drive.google.com/file/...</p>
               </div>
               
               {/* Audio & Podcast URLs */}
               <div className="space-y-3 pt-2">
-                <p className="font-sans text-[11px] font-bold text-white/40 uppercase tracking-wider flex items-center gap-2"><Headphones size={12}/> Audio & Podcasts</p>
-                <input value={formData.audio_url} onChange={e => setFormData({...formData, audio_url: e.target.value})} placeholder="URL del Audio (MP3)" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                <p className="font-sans text-[11px] font-bold text-calm-muted uppercase tracking-wider flex items-center gap-2"><Headphones size={12}/> Audio & Podcasts</p>
+                <input value={formData.audio_url} onChange={e => setFormData({...formData, audio_url: e.target.value})} placeholder="URL del Audio (MP3)" className="w-full px-4 py-3 font-sans text-[13px] bg-calm-sand/60 border border-calm-line rounded-xl focus:border-calm-sage text-calm-ink" />
                 <div className="grid grid-cols-2 gap-3">
-                  <input value={formData.apple_podcast_url} onChange={e => setFormData({...formData, apple_podcast_url: e.target.value})} placeholder="Apple Podcasts URL" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
-                  <input value={formData.spotify_url} onChange={e => setFormData({...formData, spotify_url: e.target.value})} placeholder="Spotify URL" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                  <input value={formData.apple_podcast_url} onChange={e => setFormData({...formData, apple_podcast_url: e.target.value})} placeholder="Apple Podcasts URL" className="w-full px-4 py-3 font-sans text-[13px] bg-calm-sand/60 border border-calm-line rounded-xl focus:border-calm-sage text-calm-ink" />
+                  <input value={formData.spotify_url} onChange={e => setFormData({...formData, spotify_url: e.target.value})} placeholder="Spotify URL" className="w-full px-4 py-3 font-sans text-[13px] bg-calm-sand/60 border border-calm-line rounded-xl focus:border-calm-sage text-calm-ink" />
                 </div>
               </div>
               
               <div className="space-y-2">
-                <label className="block font-sans text-[12px] text-white/50">Subir Miniatura (opcional)</label>
+                <label className="block font-sans text-[12px] text-calm-muted">Subir Miniatura (opcional)</label>
                 <input type="file" accept="image/*" onChange={async (e) => {
                   const file = e.target.files[0];
                   if (!file) return;
@@ -362,20 +362,20 @@ export default function BlogPredicaciones() {
                     alert("Error subiendo imagen");
                   }
                   setSaving(false);
-                }} className="w-full text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold hover:file:bg-ndfm-gold/30 cursor-pointer" />
+                }} className="w-full text-[13px] text-calm-muted file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-calm-sage/20 file:text-calm-sage hover:file:bg-calm-sage/30 cursor-pointer" />
               </div>
               {formData.thumbnail && <img src={formData.thumbnail} alt="Miniatura" className="h-20 rounded-lg object-cover" />}
               <AiImageGenerator onImageGenerated={(url) => setFormData({...formData, thumbnail: url})} contextHint="sermon/preaching thumbnail image" />
               
               <label className="flex items-center gap-2 cursor-pointer mt-4 group">
-                <div className={`w-5 h-5 rounded border ${formData.featured ? 'bg-ndfm-gold border-ndfm-gold' : 'border-white/30 group-hover:border-ndfm-gold'} flex items-center justify-center transition-colors`}>
-                  {formData.featured && <svg className="w-3 h-3 text-ndfm-dark" viewBox="0 0 12 12" fill="none"><path d="M10 3L4.5 8.5L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}
+                <div className={`w-5 h-5 rounded border ${formData.featured ? 'bg-calm-sage border-calm-sage' : 'border-calm-line group-hover:border-calm-sage'} flex items-center justify-center transition-colors`}>
+                  {formData.featured && <svg className="w-3 h-3 text-calm-paper" viewBox="0 0 12 12" fill="none"><path d="M10 3L4.5 8.5L2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}
                 </div>
-                <span className="font-sans text-[13px] text-white/70">Marcar como Destacado (solo puede haber uno)</span>
+                <span className="font-sans text-[13px] text-calm-muted">Marcar como Destacado (solo puede haber uno)</span>
                 <input type="checkbox" className="hidden" checked={formData.featured} onChange={e => setFormData({...formData, featured: e.target.checked})} />
               </label>
 
-              <button onClick={handleSave} disabled={saving || !formData.title || !formData.speaker || !formData.video_url} className="w-full py-3 mt-4 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40">
+              <button onClick={handleSave} disabled={saving || !formData.title || !formData.speaker || !formData.video_url} className="w-full py-3 mt-4 rounded-full bg-calm-sage text-calm-paper font-sans font-bold text-[13px] shadow-gold hover:bg-calm-ink disabled:opacity-40">
                 {saving ? "Guardando..." : formData.id ? "Guardar Cambios" : "Publicar Mensaje y Notificar"}
               </button>
             </div>
@@ -384,18 +384,18 @@ export default function BlogPredicaciones() {
       )}
 
       {qrData && (
-        <div className="fixed inset-0 z-[200] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setQrData(null)}>
-          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[320px] w-full text-center shadow-2xl" onClick={e => e.stopPropagation()}>
-            <h3 className="font-serif font-bold text-white text-[18px] mb-2">{qrData.title}</h3>
-            <p className="font-sans text-[12px] text-white/50 mb-6">Escanea o comparte este código</p>
+        <div className="fixed inset-0 z-[200] bg-black/70 flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setQrData(null)}>
+          <div className="bg-calm-paper border border-calm-line rounded-3xl p-8 max-w-[320px] w-full text-center shadow-2xl" onClick={e => e.stopPropagation()}>
+            <h3 className="font-serif font-bold text-calm-ink text-[18px] mb-2">{qrData.title}</h3>
+            <p className="font-sans text-[12px] text-calm-muted mb-6">Escanea o comparte este código</p>
             <div className="bg-white p-4 rounded-2xl inline-block mx-auto mb-6 shadow-lg">
               <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData.url)}`} alt="QR" className="w-[180px] h-[180px] object-contain" />
             </div>
             <div className="flex flex-col gap-3">
-              <button onClick={() => { navigator.clipboard.writeText(qrData.url); toast.success("Enlace copiado"); }} className="w-full bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/30 hover:bg-ndfm-gold hover:text-ndfm-dark font-sans font-bold text-[13px] py-2.5 rounded-full transition-all">
+              <button onClick={() => { navigator.clipboard.writeText(qrData.url); toast.success("Enlace copiado"); }} className="w-full bg-calm-sage/10 text-calm-sage border border-calm-sage/30 hover:bg-calm-sage hover:text-calm-paper font-sans font-bold text-[13px] py-2.5 rounded-full transition-all">
                 Copiar Enlace
               </button>
-              <button onClick={() => setQrData(null)} className="w-full text-white/40 hover:text-white font-sans text-[12px] py-2 transition-colors">
+              <button onClick={() => setQrData(null)} className="w-full text-calm-muted hover:text-calm-ink font-sans text-[12px] py-2 transition-colors">
                 Cerrar
               </button>
             </div>
