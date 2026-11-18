@@ -93,15 +93,15 @@ export default function Asistencia() {
 
   if (!user) {
     return (
-      <div className="bg-ndfm-dark min-h-screen">
+      <div className="bg-calm-bg text-calm-ink min-h-screen">
         <Nav />
         <div className="py-48 px-6 text-center max-w-[600px] mx-auto">
-          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="w-24 h-24 rounded-full bg-ndfm-gold/10 flex items-center justify-center mx-auto mb-6 border border-ndfm-gold/20">
-            <Shield size={40} className="text-ndfm-gold" />
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="w-24 h-24 rounded-full bg-calm-sage/10 flex items-center justify-center mx-auto mb-6 border border-calm-sage/20">
+            <Shield size={40} className="text-calm-sage" />
           </motion.div>
-          <h2 className="font-serif font-black text-white text-[28px] mb-4">Registro de Asistencia</h2>
-          <p className="font-serif text-white/50 text-[16px] mb-8">Debes iniciar sesión para registrar tu asistencia.</p>
-          <button onClick={() => base44.auth.redirectToLogin(window.location.href)} className="bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark font-sans font-bold text-[14px] px-8 py-3.5 rounded-full shadow-gold hover:shadow-gold-lg hover:scale-[1.03] active:scale-[0.97] transition-all">Iniciar Sesión</button>
+          <h2 className="font-serif font-black text-calm-ink text-[28px] mb-4">Registro de Asistencia</h2>
+          <p className="font-serif text-calm-muted text-[16px] mb-8">Debes iniciar sesión para registrar tu asistencia.</p>
+          <button onClick={() => base44.auth.redirectToLogin(window.location.href)} className="bg-calm-sage text-calm-paper font-sans font-bold text-[14px] px-8 py-3.5 rounded-full shadow-gold hover:shadow-gold-lg hover:scale-[1.03] active:scale-[0.97] transition-all">Iniciar Sesión</button>
         </div>
         <Footer />
       </div>
@@ -109,7 +109,7 @@ export default function Asistencia() {
   }
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
+    <div className="bg-calm-bg text-calm-ink min-h-screen">
       <PageHero
         pageId="asistencia" icon={CalendarCheck} tag="CONTROL DE ASISTENCIA" title="Registro de Asistencia"
         subtitle="Marca tu presencia, gana puntos y mantente conectado con la comunidad."
@@ -143,7 +143,7 @@ export default function Asistencia() {
               { id: "dashboard", label: "Dashboard", icon: BarChart3 },
             ] : []),
           ].map(t => (
-            <button key={t.id} onClick={() => setTab(t.id)} className={`flex items-center gap-2 font-sans text-[12px] font-bold px-5 py-2.5 rounded-full border transition-all ${tab === t.id ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "text-white/50 border-white/15 hover:border-white/30"}`}>
+            <button key={t.id} onClick={() => setTab(t.id)} className={`flex items-center gap-2 font-sans text-[12px] font-bold px-5 py-2.5 rounded-full border transition-all ${tab === t.id ? "bg-calm-sage text-calm-paper border-calm-sage" : "text-calm-muted border-white/15 hover:border-white/30"}`}>
               <t.icon size={14} /> {t.label}
             </button>
           ))}
@@ -154,7 +154,7 @@ export default function Asistencia() {
           {justRegistered && (
             <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}
               className="mb-6 bg-green-500/15 border border-green-500/30 rounded-2xl p-5 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center shrink-0"><CheckCircle size={24} className="text-white" /></div>
+              <div className="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center shrink-0"><CheckCircle size={24} className="text-on-primary" /></div>
               <div>
                 <p className="font-serif font-bold text-green-400 text-[16px]">¡Asistencia Registrada!</p>
                 <p className="font-sans text-[12px] text-green-400/70">{justRegistered} — +20 Puntos de Fe</p>
@@ -169,31 +169,31 @@ export default function Asistencia() {
           <div>
             {/* Search */}
             <div className="relative mb-6">
-              <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" />
-              <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Buscar evento..." className="w-full pl-11 pr-4 py-3 bg-ndfm-surface border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
+              <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-calm-muted" />
+              <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Buscar evento..." className="w-full pl-11 pr-4 py-3 bg-calm-paper border border-calm-line rounded-xl text-calm-ink font-sans text-[13px] focus:border-calm-sage outline-none" />
             </div>
 
             <div className="space-y-4">
               {filteredEventos.length === 0 ? (
-                <div className="text-center py-16 bg-ndfm-surface rounded-2xl border border-white/5">
-                  <CalendarCheck size={40} className="text-white/15 mx-auto mb-4" />
-                  <p className="font-serif text-white/40">No hay eventos próximos disponibles.</p>
+                <div className="text-center py-16 bg-calm-paper rounded-2xl border border-calm-line">
+                  <CalendarCheck size={40} className="text-calm-muted mx-auto mb-4" />
+                  <p className="font-serif text-calm-muted">No hay eventos próximos disponibles.</p>
                 </div>
               ) : filteredEventos.map((e, i) => {
                 const today = getTodayLocal();
                 const asistio = asistencia.find(a => a.event_name === e.title && a.date === today);
                 return (
                   <motion.div key={e.id} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}
-                    className={`bg-ndfm-surface border rounded-2xl overflow-hidden transition-all ${asistio ? "border-green-500/30" : "border-white/8 hover:border-ndfm-gold/30"}`}>
+                    className={`bg-calm-paper border rounded-2xl overflow-hidden transition-all ${asistio ? "border-green-500/30" : "border-calm-line hover:border-calm-sage/30"}`}>
                     <div className="flex gap-5 p-5 items-center">
                       {/* Date Badge */}
-                      <div className="bg-ndfm-gold/10 border border-ndfm-gold/20 rounded-2xl p-3 text-center min-w-[64px] shrink-0">
-                        <p className="font-sans text-[9px] font-bold text-ndfm-gold uppercase">{e.date?.split('-')[1] ? ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][parseInt(e.date.split('-')[1])-1] : ''}</p>
-                        <p className="font-serif font-black text-white text-[24px] leading-none">{e.date?.split('-')[2]}</p>
+                      <div className="bg-calm-sage/10 border border-calm-sage/20 rounded-2xl p-3 text-center min-w-[64px] shrink-0">
+                        <p className="font-sans text-[9px] font-bold text-calm-sage uppercase">{e.date?.split('-')[1] ? ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][parseInt(e.date.split('-')[1])-1] : ''}</p>
+                        <p className="font-serif font-black text-calm-ink text-[24px] leading-none">{e.date?.split('-')[2]}</p>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h3 className="font-serif font-bold text-white text-[17px] mb-1 truncate">{e.title}</h3>
-                        <div className="flex items-center gap-3 font-sans text-[11px] text-white/40">
+                        <h3 className="font-serif font-bold text-calm-ink text-[17px] mb-1 truncate">{e.title}</h3>
+                        <div className="flex items-center gap-3 font-sans text-[11px] text-calm-muted">
                           {e.time && <span className="flex items-center gap-1"><Clock size={11} /> {e.time}</span>}
                           {e.location && <span className="flex items-center gap-1"><MapPin size={11} /> {e.location}</span>}
                         </div>
@@ -204,12 +204,12 @@ export default function Asistencia() {
                             <CheckCircle size={16} /> Registrado
                           </div>
                         ) : (
-                          <button onClick={() => registrar(e)} disabled={saving} className="flex items-center gap-2 bg-ndfm-gold hover:bg-ndfm-gold-light text-ndfm-dark font-sans font-bold text-[12px] px-5 py-2.5 rounded-xl transition-all shadow-gold disabled:opacity-50">
+                          <button onClick={() => registrar(e)} disabled={saving} className="flex items-center gap-2 bg-calm-sage hover:bg-calm-ink text-calm-paper font-sans font-bold text-[12px] px-5 py-2.5 rounded-xl transition-all shadow-gold disabled:opacity-50">
                             <CalendarCheck size={14} /> Registrar
                           </button>
                         )}
                         {isAdmin && (
-                          <button onClick={() => setScanningEvent(e)} className="flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white/60 border border-white/10 font-sans font-bold text-[10px] px-4 py-2 rounded-xl transition-all">
+                          <button onClick={() => setScanningEvent(e)} className="flex items-center justify-center gap-2 bg-calm-sand/60 hover:bg-calm-sand text-calm-muted border border-calm-line font-sans font-bold text-[10px] px-4 py-2 rounded-xl transition-all">
                             <QrCode size={12} /> Escanear QR
                           </button>
                         )}
@@ -220,7 +220,7 @@ export default function Asistencia() {
                             setEventQR({ ...res.data, eventName: e.title });
                             setGeneratingQR(null);
                           }} disabled={generatingQR === e.id}
-                            className="flex items-center justify-center gap-2 bg-ndfm-gold/10 hover:bg-ndfm-gold/20 text-ndfm-gold border border-ndfm-gold/20 font-sans font-bold text-[10px] px-4 py-2 rounded-xl transition-all disabled:opacity-40">
+                            className="flex items-center justify-center gap-2 bg-calm-sage/10 hover:bg-calm-sage/20 text-calm-sage border border-calm-sage/20 font-sans font-bold text-[10px] px-4 py-2 rounded-xl transition-all disabled:opacity-40">
                             {generatingQR === e.id ? <Loader2 size={12} className="animate-spin" /> : <QrCode size={12} />} Generar QR
                           </button>
                         )}
@@ -236,14 +236,14 @@ export default function Asistencia() {
         {/* QR Modal */}
         {eventQR && (
           <div className="fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setEventQR(null)}>
-            <div className="bg-ndfm-surface border border-ndfm-gold/30 rounded-3xl p-6 w-full max-w-[380px] text-center" onClick={e => e.stopPropagation()}>
-              <p className="font-sans text-[9px] text-ndfm-gold font-bold uppercase tracking-[3px] mb-2">QR DINÁMICO</p>
-              <h3 className="font-serif font-bold text-white text-[18px] mb-4">{eventQR.eventName}</h3>
-              <img src={eventQR.qr_url} alt="QR" className="w-48 h-48 mx-auto rounded-xl border border-white/10 mb-4" />
-              <p className="font-sans text-[10px] text-white/40 mb-4">Generado: {new Date(eventQR.generated_at).toLocaleString()}</p>
+            <div className="bg-calm-paper border border-calm-sage/30 rounded-3xl p-6 w-full max-w-[380px] text-center" onClick={e => e.stopPropagation()}>
+              <p className="font-sans text-[9px] text-calm-sage font-bold uppercase tracking-[3px] mb-2">QR DINÁMICO</p>
+              <h3 className="font-serif font-bold text-calm-ink text-[18px] mb-4">{eventQR.eventName}</h3>
+              <img src={eventQR.qr_url} alt="QR" className="w-48 h-48 mx-auto rounded-xl border border-calm-line mb-4" />
+              <p className="font-sans text-[10px] text-calm-muted mb-4">Generado: {new Date(eventQR.generated_at).toLocaleString()}</p>
               <div className="flex gap-2">
-                <button onClick={() => window.open(eventQR.qr_url, '_blank')} className="flex-1 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] py-2.5 rounded-xl">Descargar</button>
-                <button onClick={() => setEventQR(null)} className="flex-1 bg-white/10 text-white font-sans font-bold text-[12px] py-2.5 rounded-xl">Cerrar</button>
+                <button onClick={() => window.open(eventQR.qr_url, '_blank')} className="flex-1 bg-calm-sage text-calm-paper font-sans font-bold text-[12px] py-2.5 rounded-xl">Descargar</button>
+                <button onClick={() => setEventQR(null)} className="flex-1 bg-calm-sand text-calm-ink font-sans font-bold text-[12px] py-2.5 rounded-xl">Cerrar</button>
               </div>
             </div>
           </div>
@@ -255,7 +255,7 @@ export default function Asistencia() {
           <div className="text-center py-8">
             <button
               onClick={() => { navigate("/asistencia-dashboard"); window.scrollTo(0, 0); }}
-              className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all"
+              className="bg-calm-sage text-calm-paper font-sans font-bold text-[13px] px-6 py-3 rounded-full shadow-gold hover:bg-calm-ink transition-all"
             >
               <BarChart3 size={16} className="inline mr-2" />
               Abrir Dashboard Completo
@@ -265,23 +265,23 @@ export default function Asistencia() {
 
         {tab === "historial" && (
           <div>
-            <h2 className="font-serif font-bold text-white text-[20px] mb-6 flex items-center gap-2"><Clock className="text-ndfm-gold" size={20} /> Historial de Asistencia</h2>
+            <h2 className="font-serif font-bold text-calm-ink text-[20px] mb-6 flex items-center gap-2"><Clock className="text-calm-sage" size={20} /> Historial de Asistencia</h2>
             {asistencia.length === 0 ? (
-              <div className="text-center py-16 bg-ndfm-surface rounded-2xl border border-white/5">
-                <Clock size={40} className="text-white/15 mx-auto mb-4" />
-                <p className="font-serif text-white/40">Aún no tienes registros de asistencia.</p>
+              <div className="text-center py-16 bg-calm-paper rounded-2xl border border-calm-line">
+                <Clock size={40} className="text-calm-muted mx-auto mb-4" />
+                <p className="font-serif text-calm-muted">Aún no tienes registros de asistencia.</p>
               </div>
             ) : (
               <div className="space-y-3">
                 {asistencia.map((a, i) => (
                   <motion.div key={a.id || i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}
-                    className="flex items-center gap-4 bg-ndfm-surface border border-white/5 rounded-xl p-4 hover:border-ndfm-gold/20 transition-all">
+                    className="flex items-center gap-4 bg-calm-paper border border-calm-line rounded-xl p-4 hover:border-calm-sage/20 transition-all">
                     <div className="w-10 h-10 rounded-full bg-green-500/15 flex items-center justify-center shrink-0">
                       <CheckCircle size={18} className="text-green-400" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-serif font-bold text-white text-[14px] truncate">{a.event_name}</p>
-                      <p className="font-sans text-[11px] text-white/40">{a.date}</p>
+                      <p className="font-serif font-bold text-calm-ink text-[14px] truncate">{a.event_name}</p>
+                      <p className="font-sans text-[11px] text-calm-muted">{a.date}</p>
                     </div>
                     <span className="font-sans text-[10px] font-bold text-green-400 bg-green-500/10 px-3 py-1 rounded-full uppercase tracking-wider shrink-0">Presente</span>
                   </motion.div>

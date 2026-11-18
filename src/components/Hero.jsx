@@ -12,9 +12,9 @@ export default function Hero() {
   const words = t('home.hero.line1').split(' ');
 
   return (
-    <section id="inicio" className="hero-dark relative isolate flex min-h-[30vh] items-end overflow-hidden text-calm-ink sm:min-h-[48vh] md:min-h-[58vh] lg:min-h-[64vh]">
+    <section id="inicio" className="hero-dark relative isolate flex min-h-[30vh] items-end overflow-hidden text-calm-ink sm:min-h-[36vh] md:min-h-[38vh] lg:min-h-[64vh]">
       <HeroBackdrop alt={t('home.hero.imageAlt')} />
-      <motion.div variants={stagger} initial="hidden" animate="show" className="relative mx-auto w-full max-w-6xl px-5 pb-5 pt-28 sm:px-8 sm:pb-10 sm:pt-32 lg:px-10 lg:pb-16">
+      <motion.div variants={stagger} initial="hidden" animate="show" className="relative mx-auto w-full max-w-6xl px-5 pb-5 pt-28 sm:px-8 sm:pb-8 sm:pt-28 lg:px-10 lg:pb-16 lg:pt-32">
         <h1 className="sr-only">{words.join(' ')}</h1>
 
 
