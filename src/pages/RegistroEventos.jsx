@@ -77,7 +77,7 @@ export default function RegistroEventos() {
   };
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
+    <div className="bg-calm-bg min-h-screen">
       <Nav />
       <div className="pt-4 px-6 max-w-[600px] mx-auto">
         <MinistryDailyQuest
@@ -88,37 +88,37 @@ export default function RegistroEventos() {
         />
       </div>
       <div className="py-16 px-6 lg:px-20 max-w-[600px] mx-auto">
-        <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.2)] rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+        <div className="bg-calm-paper border border-[rgba(209,171,92,0.2)] rounded-3xl p-8 shadow-2xl relative overflow-hidden">
           {sent ? (
             <div className="text-center py-8">
-              <CheckCircle size={48} className="text-ndfm-gold mx-auto mb-4" />
-              <h3 className="font-serif font-bold text-white text-[22px] mb-2">Tu inscripción quedó registrada.</h3>
-              <p className="font-serif text-white/60 text-[15px] mb-6">Gracias por participar. Nuestro equipo tiene los datos de tu inscripción.</p>
-              <button onClick={() => { setSent(false); setForm({...form, evento: "", evento_id: "", evento_date: "", personas: 1, notas: "", status: "registrado"}); }} className="text-ndfm-gold font-sans font-bold text-[13px] hover:underline">Hacer otra reservación</button>
+              <CheckCircle size={48} className="text-calm-accent mx-auto mb-4" />
+              <h3 className="font-serif font-bold text-calm-ink text-[22px] mb-2">Tu inscripción quedó registrada.</h3>
+              <p className="font-serif text-calm-muted text-[15px] mb-6">Gracias por participar. Nuestro equipo tiene los datos de tu inscripción.</p>
+              <button onClick={() => { setSent(false); setForm({...form, evento: "", evento_id: "", evento_date: "", personas: 1, notas: "", status: "registrado"}); }} className="text-calm-accent font-sans font-bold text-[13px] hover:underline">Hacer otra reservación</button>
             </div>
           ) : loading ? (
-            <div className="flex justify-center p-10"><div className="w-8 h-8 border-4 border-ndfm-gold border-t-transparent rounded-full animate-spin"/></div>
+            <div className="flex justify-center p-10"><div className="w-8 h-8 border-4 border-calm-accent border-t-transparent rounded-full animate-spin"/></div>
           ) : (
             <>
-              <h2 className="font-serif font-bold text-white text-[20px] mb-6">Detalles de la Reserva</h2>
+              <h2 className="font-serif font-bold text-calm-ink text-[20px] mb-6">Detalles de la Reserva</h2>
               <div className="space-y-4">
                 
                 <div>
-                  <label className="block font-sans text-[11px] text-ndfm-gold uppercase font-bold tracking-wider mb-2">Selecciona el Evento</label>
-                  <NativeSelect value={selectedEvent?.id || ""} onChange={e => handleEventChange(e.target.value)} className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all cursor-pointer">
-                    <option value="" className="bg-ndfm-dark text-white/50">-- Elige un evento --</option>
-                    {eventos.map(e => <option key={e.id} value={e.id} className="bg-ndfm-dark">{e.title} ({e.date})</option>)}
+                  <label className="block font-sans text-[11px] text-calm-accent uppercase font-bold tracking-wider mb-2">Selecciona el Evento</label>
+                  <NativeSelect value={selectedEvent?.id || ""} onChange={e => handleEventChange(e.target.value)} className="w-full px-4 py-3 font-serif text-[14px] text-calm-ink bg-calm-sand border border-calm-line rounded-xl focus:outline-none focus:border-calm-accent transition-all cursor-pointer">
+                    <option value="" className="bg-calm-bg text-calm-muted">-- Elige un evento --</option>
+                    {eventos.map(e => <option key={e.id} value={e.id} className="bg-calm-bg">{e.title} ({e.date})</option>)}
                   </NativeSelect>
                 </div>
 
                 {selectedEvent && (
-                  <div className={`p-4 rounded-xl flex items-start gap-3 border ${isFull ? 'bg-red-500/10 border-red-500/30' : 'bg-ndfm-gold/10 border-ndfm-gold/30'}`}>
-                    <Info size={18} className={isFull ? "text-red-400 mt-0.5" : "text-ndfm-gold mt-0.5"} />
+                  <div className={`p-4 rounded-xl flex items-start gap-3 border ${isFull ? 'bg-red-500/10 border-red-500/30' : 'bg-calm-accent/10 border-calm-accent/40'}`}>
+                    <Info size={18} className={isFull ? "text-red-400 mt-0.5" : "text-calm-accent mt-0.5"} />
                     <div>
-                      <p className={`font-sans font-bold text-[13px] ${isFull ? 'text-red-400' : 'text-ndfm-gold'}`}>
+                      <p className={`font-sans font-bold text-[13px] ${isFull ? 'text-red-400' : 'text-calm-accent'}`}>
                         {isFull ? 'Cupo completo' : 'Información del encuentro'}
                       </p>
-                      <p className="font-sans text-[11px] text-white/60 mt-1">
+                      <p className="font-sans text-[11px] text-calm-muted mt-1">
                         {capacity ? `Capacidad publicada: ${capacity} personas.` : 'Consulta con nuestro equipo si necesitas ayuda para asistir.'}
                       </p>
                     </div>
@@ -126,27 +126,27 @@ export default function RegistroEventos() {
                 )}
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <input value={form.nombre} onChange={e => setForm({...form, nombre: e.target.value})} placeholder="Nombre completo *" className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
+                  <input value={form.nombre} onChange={e => setForm({...form, nombre: e.target.value})} placeholder="Nombre completo *" className="w-full px-4 py-3 font-serif text-[14px] text-calm-ink bg-calm-sand border border-calm-line rounded-xl focus:outline-none focus:border-calm-accent transition-all" />
                   <div>
-                    <NativeSelect value={form.personas} onChange={e => setForm({...form, personas: parseInt(e.target.value)})} className="w-full px-4 py-3 font-sans text-[13px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all">
-                      {[1,2,3,4,5,6,7,8,9,10].map(n => <option key={n} value={n} className="bg-ndfm-dark">{n} {n === 1 ? 'persona' : 'personas'}</option>)}
+                    <NativeSelect value={form.personas} onChange={e => setForm({...form, personas: parseInt(e.target.value)})} className="w-full px-4 py-3 font-sans text-[13px] text-calm-ink bg-calm-sand border border-calm-line rounded-xl focus:outline-none focus:border-calm-accent transition-all">
+                      {[1,2,3,4,5,6,7,8,9,10].map(n => <option key={n} value={n} className="bg-calm-bg">{n} {n === 1 ? 'persona' : 'personas'}</option>)}
                     </NativeSelect>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <input value={form.email} onChange={e => setForm({...form, email: e.target.value})} placeholder="Email *" type="email" className="w-full px-4 py-3 font-sans text-[13px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
-                  <input value={form.telefono} onChange={e => setForm({...form, telefono: e.target.value})} placeholder="Teléfono" className="w-full px-4 py-3 font-sans text-[13px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all" />
+                  <input value={form.email} onChange={e => setForm({...form, email: e.target.value})} placeholder="Email *" type="email" className="w-full px-4 py-3 font-sans text-[13px] text-calm-ink bg-calm-sand border border-calm-line rounded-xl focus:outline-none focus:border-calm-accent transition-all" />
+                  <input value={form.telefono} onChange={e => setForm({...form, telefono: e.target.value})} placeholder="Teléfono" className="w-full px-4 py-3 font-sans text-[13px] text-calm-ink bg-calm-sand border border-calm-line rounded-xl focus:outline-none focus:border-calm-accent transition-all" />
                 </div>
                 
-                <textarea value={form.notas} onChange={e => setForm({...form, notas: e.target.value})} placeholder="Notas especiales (Ej: Necesito acceso para silla de ruedas)" rows={2} className="w-full px-4 py-3 font-serif text-[14px] text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-ndfm-gold transition-all resize-none" />
+                <textarea value={form.notas} onChange={e => setForm({...form, notas: e.target.value})} placeholder="Notas especiales (Ej: Necesito acceso para silla de ruedas)" rows={2} className="w-full px-4 py-3 font-serif text-[14px] text-calm-ink bg-calm-sand border border-calm-line rounded-xl focus:outline-none focus:border-calm-accent transition-all resize-none" />
                 
                 {error && <p role="alert" className="text-destructive text-sm">{error}</p>}
                 {!eventos.length && <p className="text-calm-muted text-sm">No hay encuentros disponibles para inscripción.</p>}
                 <button 
                   onClick={handleSubmit} 
                   disabled={submitting || !form.nombre || !form.email || !selectedEvent || isFull} 
-                  className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] px-8 py-4 rounded-xl shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-40 w-full justify-center mt-4"
+                  className="flex items-center gap-2 bg-ndfm-gold text-calm-paper font-sans font-bold text-[14px] px-8 py-4 rounded-xl shadow-gold hover:bg-ndfm-gold-light transition-all disabled:opacity-40 w-full justify-center mt-4"
                 >
                   <Calendar size={16} /> {submitting ? 'Guardando…' : 'Enviar inscripción'}
                 </button>
