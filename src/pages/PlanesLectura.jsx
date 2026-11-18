@@ -12,6 +12,8 @@ import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
 
 import READING_PLANS from "../data/readingPlans";
+import { AUDIENCE_PLANS } from "@/data/audiencePlans";
+import PlanAudienceChips from "@/components/plans/PlanAudienceChips";
 import AiImageGenerator from "../components/AiImageGenerator";
 import CategoryTileEditor from "../components/admin/CategoryTileEditor";
 import ConnectHero from "@/components/conectar/ConnectHero";
@@ -48,6 +50,7 @@ export default function PlanesLectura() {
   const isAdmin = isAdminRole(user);
   const [expandedId, setExpandedId] = useState(null);
   const [activeCategory, setActiveCategory] = useState("Todos");
+  const [audience, setAudience] = useState(() => new URLSearchParams(window.location.search).get('cat') || 'all');
   const [searchQuery, setSearchQuery] = useState("");
   const [statusTab, setStatusTab] = useState('all');
   const { records: myProgress, setRecords: setMyProgress, createRecord: joinPlan } = useOptimisticRecords('PlanLecturaProgreso');
@@ -70,7 +73,7 @@ export default function PlanesLectura() {
   }, [user]);
 
   // Merge static + DB plans
-  const allPlans = [...READING_PLANS, ...dbPlans.map(p => ({
+  const allPlans = [...READING_PLANS, ...AUDIENCE_PLANS.filter(p => p.lang === (lang === 'en' ? 'en' : 'es')), ...dbPlans.map(p => ({
     id: p.id, title: p.title, category: p.category, duration_days: p.duration_days,
     difficulty: p.difficulty, points_reward: p.points_reward || 100, badge_name: p.badge_name || "",
     featured: p.featured, participants_count: p.participants_count || 0,
@@ -154,7 +157,7 @@ export default function PlanesLectura() {
   };
 
   const filtered = allPlans.filter(p => {
-    const catMatch = activeCategory === "Todos" || p.category === activeCategory;
+    const catMatch = (activeCategory === "Todos" || p.category === activeCategory) && (audience === 'all' || p.audience === audience);
     const q = searchQuery.toLowerCase();
     const searchMatch = !searchQuery || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
     const prog = myProgress.find(x => x.plan_id === p.id);
@@ -205,6 +208,7 @@ export default function PlanesLectura() {
                 className={`-mb-px min-h-11 shrink-0 whitespace-nowrap border-b-2 px-1 font-body text-sm font-semibold ${statusTab === k ? 'border-calm-sage text-calm-ink' : 'border-transparent text-calm-muted'}`}>{lang === 'en' ? en : es}</button>
             ))}
           </div>
+          <PlanAudienceChips value={audience} onChange={setAudience} lang={lang} />
           <div role="group" aria-label={t('reading.categoriesAria')} className="calm-chip-strip">
             {CATEGORIES.map(cat => (
               <button key={cat} onClick={() => { setActiveCategory(cat); setExpandedId(null); }} aria-pressed={activeCategory === cat}

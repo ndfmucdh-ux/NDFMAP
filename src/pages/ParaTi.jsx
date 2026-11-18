@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
-import { BookOpen, ChevronLeft, ChevronRight } from 'lucide-react';
+import { BookOpen, ChevronLeft, ChevronRight, NotebookPen } from 'lucide-react';
+import ForYouActionButton from '@/components/foryou/ForYouActionButton';
+import { saveKeyVerseNote } from '@/components/foryou/forYouActions';
 import useTx from '@/components/conectar/useTx';
 import { useLanguage } from '@/context/LanguageContext';
 import { FOR_YOU_META } from '@/lib/forYouMeta';
@@ -34,11 +36,19 @@ export default function ParaTi() {
           <p className="mt-3 font-body text-sm leading-relaxed text-calm-muted">{text.intro}</p>
           <p className="mt-2 font-body text-xs text-calm-muted">{done.length}/{meta.themes.length} {tx('temas completados', 'themes completed')}</p>
         </header>
-        <Link to={readHref(meta.key)} className="card-soft block p-4">
-          <p className="font-body text-[11px] uppercase tracking-[0.16em] text-calm-accent">{tx('Versículo clave', 'Key verse')}</p>
-          <p className="mt-2 font-display text-lg italic leading-snug text-calm-ink">“{text.keyText}”</p>
-          <p className="mt-2 font-cinzel text-sm text-calm-accent">{localRef(meta.key, lang)}</p>
-        </Link>
+        <div className="card-soft p-4">
+          <Link to={readHref(meta.key)} className="block">
+            <p className="font-body text-[11px] uppercase tracking-[0.16em] text-calm-accent">{tx('Versículo clave', 'Key verse')}</p>
+            <p className="mt-2 font-display text-lg italic leading-snug text-calm-ink">“{text.keyText}”</p>
+            <p className="mt-2 font-cinzel text-sm text-calm-accent">{localRef(meta.key, lang)}</p>
+          </Link>
+          <ForYouActionButton
+            action={() => saveKeyVerseNote(meta.key, text.keyText, localRef(meta.key, lang))}
+            doneMessage={tx('Guardado en tus notas', 'Saved to your notes')}
+            className="btn-secondary mt-3 min-h-11 w-full">
+            <NotebookPen className="h-4 w-4" /> {tx('Guardar como nota', 'Save as note')}
+          </ForYouActionButton>
+        </div>
         <div className="space-y-3">
           {meta.themes.map((theme, i) => (
             <ForYouThemeCard key={`${category}-${i}`} theme={theme} copy={text.themes[i] || ['', '', '', '']}
@@ -52,7 +62,7 @@ export default function ParaTi() {
             <ul className="mt-2 space-y-2">{text.qs.map((q) => <li key={q} className="font-body text-sm text-calm-ink">• {q}</li>)}</ul>
           </div>
         )}
-        <Link to="/planes-lectura" className="card-soft flex min-h-14 items-center gap-3 p-4">
+        <Link to={`/planes-lectura?cat=${meta.planCat}`} className="card-soft flex min-h-14 items-center gap-3 p-4">
           <BookOpen className="h-5 w-5 text-calm-accent" />
           <span className="flex-1 font-cinzel text-sm font-semibold text-calm-ink">{tx('Planes de lectura', 'Reading plans')}</span>
           <ChevronRight className="h-4 w-4 text-calm-muted" />

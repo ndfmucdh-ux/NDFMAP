@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, ChevronRight, Check } from 'lucide-react';
+import { BookOpen, ChevronRight, Check, HeartHandshake } from 'lucide-react';
+import ForYouActionButton from '@/components/foryou/ForYouActionButton';
+import { savePrayerAbout } from '@/components/foryou/forYouActions';
 import useTx from '@/components/conectar/useTx';
 import { useLanguage } from '@/context/LanguageContext';
 import { localRef, readHref, photoUrl } from '@/components/foryou/forYouUtils';
@@ -47,9 +49,17 @@ export default function ForYouThemeCard({ theme, copy, isOpen, isDone, onToggle,
             <div className="rounded-xl border border-white/15 bg-white/10 p-3"><p className={eyebrow} style={{ color: GOLD }}>{tx('Para practicar', 'Practice')}</p><p className="mt-1 text-sm leading-snug">{practice}</p></div>
             <div><p className={`${eyebrow} mb-1.5`} style={{ color: GOLD }}>{tx('Pasajes', 'Passages')}</p><PassageLinks refs={theme.verses} lang={lang} /></div>
             {theme.cross?.length > 0 && <div><p className={`${eyebrow} mb-1.5`} style={{ color: GOLD }}>{tx('Referencias cruzadas', 'Cross references')}</p><PassageLinks refs={theme.cross} lang={lang} /></div>}
-            <button type="button" onClick={onDone} aria-pressed={isDone} className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full font-cinzel text-xs font-semibold" style={isDone ? { background: GOLD, color: '#141414' } : { border: `1px solid ${GOLD}`, color: GOLD }}>
-              <Check className="h-4 w-4" /> {isDone ? tx('Completado', 'Done') : tx('Marcar como hecho', 'Mark as done')}
-            </button>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" onClick={onDone} aria-pressed={isDone} className="flex min-h-11 items-center justify-center gap-1.5 rounded-full font-cinzel text-xs font-semibold" style={isDone ? { background: GOLD, color: '#141414' } : { border: `1px solid ${GOLD}`, color: GOLD }}>
+                <Check className="h-4 w-4" /> {isDone ? tx('Completado', 'Done') : tx('Marcar como hecho', 'Mark as done')}
+              </button>
+              <ForYouActionButton
+                action={() => savePrayerAbout(label, theme.verses[0], localRef(theme.verses[0], lang), tx('Señor, ayúdame a vivir esto', 'Lord, help me live this out'))}
+                doneMessage={tx('Guardado en tu diario de oración', 'Saved to your prayer journal')}
+                className="flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-white/15 font-cinzel text-xs font-semibold text-white">
+                <HeartHandshake className="h-4 w-4" /> {tx('Orar sobre esto', 'Pray about this')}
+              </ForYouActionButton>
+            </div>
           </div>
         )}
       </div>
