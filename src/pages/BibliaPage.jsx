@@ -5,6 +5,7 @@ import { initialTheme, setThemeMode as saveAppTheme } from "@/components/home/Th
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import BibleNavBar from "../components/bible/BibleNavBar";
+import BibleReadingBar from "@/components/bible/BibleReadingBar";
 import VerseActionSheet from "../components/bible/VerseActionSheet";
 import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X, Share2, Sun, Moon, ArrowLeftRight, Link2, Languages, Image } from "lucide-react";
 import ReadingControls from "../components/bible/ReadingControls";
@@ -412,10 +413,10 @@ export default function BibliaPage() {
       </div>
 
       <div className="max-w-[1400px] mx-auto px-3 lg:px-8 py-4 lg:py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-8">
           
           {/* Left Sidebar - Controls (hidden on mobile — BibleNavBar replaces it) */}
-          <div className="hidden lg:block lg:col-span-3 space-y-6">
+          <div className="hidden md:block md:col-span-5 lg:col-span-3 space-y-6 md:max-h-[calc(100dvh-6rem)] md:overflow-y-auto md:sticky md:top-20 md:self-start">
             <div className={`flex gap-1 p-1.5 rounded-2xl relative z-20 bg-calm-sand border border-calm-line`}>
               <button onClick={() => setActiveSidebarTab("read")} className={`flex-1 py-2.5 font-sans font-bold text-[12px] rounded-xl transition-all ${activeSidebarTab === "read" ? "bg-calm-sage text-calm-paper shadow-lg" : "text-calm-muted hover:text-calm-sage hover:bg-calm-paper"}`}>{t('bible.tabs.read')}</button>
               <button onClick={() => setActiveSidebarTab("saved")} className={`flex-1 py-2.5 font-sans font-bold text-[12px] rounded-xl transition-all ${activeSidebarTab === "saved" ? "bg-calm-sage text-calm-paper shadow-lg" : "text-calm-muted hover:text-calm-sage hover:bg-calm-paper"}`}>{t('bible.tabs.saved')}</button>
@@ -635,7 +636,7 @@ export default function BibliaPage() {
           </div>
 
           {/* Main Reading Area */}
-          <div className="lg:col-span-9">
+          <div className="md:col-span-7 lg:col-span-9 pb-20 lg:pb-0">
             {/* Continue Reading Banner */}
             <BibleContinueReading
               currentBookId={book.id}
@@ -649,7 +650,7 @@ export default function BibliaPage() {
             />
 
             {/* Mobile-only compact navigation bar */}
-            <div className="lg:hidden">
+            <div className="md:hidden">
               <BibleNavBar
                 version={version}
                 versions={VERSIONS}
@@ -904,6 +905,14 @@ export default function BibliaPage() {
 
         </div>
       </div>
+
+      <BibleReadingBar
+        book={book}
+        chapter={chapter}
+        loading={loading}
+        onPrev={() => { setChapter(c => Math.max(1, c - 1)); setVerses([]); }}
+        onNext={() => { setChapter(c => Math.min(book.chapters, c + 1)); setVerses([]); }}
+      />
 
       {/* Word Study Modal */}
       <AnimatePresence>
