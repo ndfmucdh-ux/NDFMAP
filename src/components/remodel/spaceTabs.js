@@ -6,8 +6,6 @@ export const growthTabs = [
   { id: 'clases', label: 'Discipulado', labelEn: 'Discipleship', description: 'Lecciones por nivel, preguntas y conversaciones para seguir creciendo.', descriptionEn: 'Level-based lessons, questions, and conversations to keep growing.', component: lazyWithRetry(() => import('@/pages/ClasesDiscipulado')) },
   { id: 'rutas', label: 'Rutas', labelEn: 'Paths', description: 'Un recorrido guiado, paso a paso, con tu progreso guardado.', descriptionEn: 'A guided, step-by-step journey with saved progress.', component: lazyWithRetry(() => import('@/pages/RutasAprendizaje')) },
   { id: 'retos', label: 'Retos', labelEn: 'Challenges', description: 'Pequeñas prácticas para vivir tu fe con constancia.', descriptionEn: 'Small practices for living your faith consistently.', component: lazyWithRetry(() => import('@/pages/RetosEspirituales')) },
-  { id: 'mensajes', label: 'Mensajes', labelEn: 'Messages', description: 'Escucha mensajes y guarda lo que quieres volver a visitar.', descriptionEn: 'Listen to messages and save what you want to revisit.', component: lazyWithRetry(() => import('@/pages/BlogPredicaciones')) },
-  { id: 'series', label: 'Series', labelEn: 'Series', description: 'Sigue una enseñanza de principio a fin.', descriptionEn: 'Follow a teaching series from beginning to end.', component: lazyWithRetry(() => import('@/pages/SeriesPredicaciones')) },
 ];
 export const prayerTabs = [
   { id: 'peticiones', label: 'Peticiones y respuestas', labelEn: 'Requests and answers', description: 'Comparte una petición, acompaña a otros y da gracias por las respuestas.', descriptionEn: 'Share a request, support others, and give thanks for answered prayers.', component: lazyWithRetry(() => import('@/pages/SistemaOracion')) },
