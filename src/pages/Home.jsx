@@ -4,6 +4,7 @@ import lazyWithRetry from "@/lib/lazyWithRetry";
 import Nav from "../components/Nav";
 import Hero from "../components/Hero";
 import HomeHeroActions from '@/components/home/HomeHeroActions';
+import HomeUpcomingEvents from '@/components/home/HomeUpcomingEvents';
 import Footer from "../components/Footer";
 import HomeSectionWrapper from "../components/HomeSectionWrapper";
 import HomeSectionFallback from "../components/home/HomeSectionFallback";
@@ -106,6 +107,7 @@ export default function Home() {
       <Nav />
       <Hero />
       <HomeHeroActions />
+      <HomeUpcomingEvents />
       <Suspense fallback={null}>
         <LiveAlertBanner />
       </Suspense>

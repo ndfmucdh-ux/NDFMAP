@@ -1,52 +1,47 @@
 import { motion } from "framer-motion";
-import { Clock, MapPin, Edit, Trash2, QrCode } from "lucide-react";
+import { Clock, MapPin, Edit, Trash2, QrCode, ArrowRight } from "lucide-react";
 import { parseISO } from "date-fns";
 
-const ES_MONTHS = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const MONTHS = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
+const DAYS = ["DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"];
 
-export default function EventTileCard({ ev, i, isAdmin, registering, registeredEvents, onSelect, onRegister, onEdit, onDelete, onQr, catColors }) {
+/** Event card: date block (sage), serif title, details, and a photo on the right. */
+export default function EventTileCard({ ev, i, isAdmin, registering, registeredEvents, onSelect, onRegister, onEdit, onDelete, onQr }) {
   let d;
   try { d = parseISO(ev.date); } catch { d = new Date(); }
-  const catGrad = catColors[ev.category] || catColors.General;
   const registered = registeredEvents.includes(ev.id);
+  const editable = isAdmin && !String(ev.id).startsWith("s") && !String(ev.id).startsWith("breeze_");
 
   return (
-    <motion.div key={ev.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06, duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+    <motion.article initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * 0.05, duration: 0.4 }}
       onClick={() => onSelect(ev)}
-      className="group bg-calm-paper text-calm-ink border border-calm-line rounded-[1.75rem] overflow-hidden cursor-pointer hover:border-calm-sage transition-colors duration-300 relative">
-      <div className="relative h-[210px] overflow-hidden">
-        <img src={ev.image_url || ev.image || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-[1.2s] ease-out" style={{ objectPosition: 'center 30%' }} />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-        {/* Date badge sits on the photo, so it is dark with light text (same as the other photo captions) */}
-        <div className="absolute top-5 left-5 bg-black/60 backdrop-blur-md border border-white/25 rounded-2xl p-3.5 text-center min-w-[64px]">
-          <p className="font-sans text-[9px] font-bold text-on-image uppercase leading-none tracking-wider">{ES_MONTHS[d.getMonth()]?.slice(0,3)}</p>
-          <p className="font-serif font-black text-on-image text-[28px] leading-none mt-1">{d.getDate()}</p>
-        </div>
-        <div className={`absolute top-5 right-5 bg-gradient-to-r ${catGrad} text-on-image font-sans text-[9px] font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full`}>
-          {ev.category}
-        </div>
-        {isAdmin && !String(ev.id).startsWith("s") && !String(ev.id).startsWith("breeze_") && (
-          <div className="absolute bottom-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity z-10">
-            <button aria-label="Editar evento" onClick={(e) => { e.stopPropagation(); onEdit(ev); }} className="w-9 h-9 bg-black/60 border border-white/25 rounded-full flex items-center justify-center text-on-image hover:bg-black/80"><Edit size={14}/></button>
-            <button aria-label="Eliminar evento" onClick={(e) => { e.stopPropagation(); onDelete(ev.id); }} className="w-9 h-9 bg-red-600 rounded-full flex items-center justify-center text-on-primary hover:bg-red-700"><Trash2 size={14}/></button>
-          </div>
-        )}
+      className="group card-soft relative flex cursor-pointer flex-col gap-4 p-4 sm:flex-row sm:items-stretch sm:p-5">
+      <div className="flex w-full shrink-0 flex-row items-center justify-between overflow-hidden rounded-xl bg-calm-sand sm:w-24 sm:flex-col sm:justify-start">
+        <p className="w-full bg-calm-sage px-3 py-1.5 text-center font-body text-[11px] font-semibold uppercase tracking-widest text-calm-paper">{DAYS[d.getDay()]}</p>
+        <p className="px-3 font-display text-4xl leading-none text-calm-ink sm:py-3 sm:text-5xl">{d.getDate()}</p>
+        <p className="px-3 pb-2 font-body text-[11px] font-medium uppercase tracking-widest text-calm-muted sm:pb-3">{MONTHS[d.getMonth()]}</p>
       </div>
-      <div className="p-7">
-        <h3 className="font-serif font-bold text-calm-ink text-[19px] mb-4 group-hover:text-calm-sage transition-colors duration-300 leading-tight">{ev.title}</h3>
-        <div className="space-y-3 mb-5">
-          {ev.time && <p className="flex items-center gap-2.5 font-sans text-[12px] text-calm-muted"><Clock size={13} className="text-calm-sage shrink-0" /> {ev.time}</p>}
-          {ev.location && <p className="flex items-center gap-2.5 font-sans text-[12px] text-calm-muted"><MapPin size={13} className="text-calm-sage shrink-0" /> {ev.location}</p>}
+      <div className="min-w-0 flex-1 sm:border-l sm:border-calm-line sm:pl-5">
+        <p className="font-body text-[11px] font-semibold uppercase tracking-widest text-calm-sage">{ev.category || "Evento"}</p>
+        <h3 className="mt-1 font-display text-2xl leading-tight text-calm-ink">{ev.title}</h3>
+        {ev.description && <p className="mt-2 line-clamp-2 font-body text-sm leading-relaxed text-calm-muted">{ev.description}</p>}
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-body text-[13px] text-calm-muted">
+          {ev.time && <span className="flex items-center gap-1.5"><Clock size={14} className="text-calm-sage" />{ev.time}</span>}
+          {ev.location && <span className="flex items-center gap-1.5"><MapPin size={14} className="text-calm-sage" />{ev.location}</span>}
         </div>
-        {ev.description && <p className="font-sans text-[13px] text-calm-muted line-clamp-2 leading-[1.7]">{ev.description}</p>}
-        <div className="mt-6 pt-5 border-t border-calm-line flex items-center justify-between">
+        <div className="mt-4 flex flex-wrap items-center gap-2">
           <button onClick={(e) => { e.stopPropagation(); onRegister(ev); }} disabled={registering === ev.id || registered}
-            className={`font-sans text-[12px] font-bold px-5 min-h-11 rounded-full transition-colors duration-300 ${registered ? 'bg-calm-sand text-calm-sage border border-calm-sage' : 'bg-calm-sage text-calm-paper hover:bg-calm-ink'}`}>
-            {registering === ev.id ? '...' : registered ? '✓ Registrado' : 'Registrarme'}
+            className={`${registered ? "btn-secondary" : "btn-primary"} !min-h-11 !px-5 !text-[13px]`}>
+            {registering === ev.id ? "..." : registered ? "✓ Registrado" : <>Registrarme <ArrowRight size={14} /></>}
           </button>
-          <button aria-label="QR Check-In" onClick={(e) => { e.stopPropagation(); onQr(ev); }} className="min-h-11 min-w-11 flex items-center justify-center text-calm-muted hover:text-calm-sage transition-colors rounded-xl hover:bg-calm-sand" title="QR Check-In"><QrCode size={16}/></button>
+          <button aria-label="QR Check-In" title="QR Check-In" onClick={(e) => { e.stopPropagation(); onQr(ev); }} className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-calm-muted hover:bg-calm-sand hover:text-calm-sage"><QrCode size={16} /></button>
+          {editable && <>
+            <button aria-label="Editar evento" onClick={(e) => { e.stopPropagation(); onEdit(ev); }} className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-calm-muted hover:bg-calm-sand hover:text-calm-sage"><Edit size={16} /></button>
+            <button aria-label="Eliminar evento" onClick={(e) => { e.stopPropagation(); onDelete(ev.id); }} className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-red-600 hover:bg-calm-sand"><Trash2 size={16} /></button>
+          </>}
         </div>
       </div>
-    </motion.div>
+      {(ev.image_url || ev.image) && <img src={ev.image_url || ev.image} alt="" loading="lazy" className="h-40 w-full shrink-0 rounded-xl object-cover sm:h-auto sm:w-44" />}
+    </motion.article>
   );
 }
