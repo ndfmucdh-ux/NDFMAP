@@ -143,7 +143,7 @@ export default function Asistencia() {
               { id: "dashboard", label: "Dashboard", icon: BarChart3 },
             ] : []),
           ].map(t => (
-            <button key={t.id} onClick={() => setTab(t.id)} className={`flex items-center gap-2 font-sans text-[12px] font-bold px-5 py-2.5 rounded-full border transition-all ${tab === t.id ? "bg-calm-sage text-calm-paper border-calm-sage" : "text-calm-muted border-white/15 hover:border-white/30"}`}>
+            <button key={t.id} onClick={() => setTab(t.id)} className={`flex items-center gap-2 font-sans text-[12px] font-bold px-5 py-2.5 rounded-full border transition-all ${tab === t.id ? "bg-calm-sage text-calm-paper border-calm-sage" : "text-calm-muted border-calm-line hover:border-calm-sage"}`}>
               <t.icon size={14} /> {t.label}
             </button>
           ))}
