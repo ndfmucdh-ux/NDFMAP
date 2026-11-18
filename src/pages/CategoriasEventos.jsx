@@ -100,9 +100,9 @@ export default function CategoriasEventos() {
                     <div className="flex flex-col lg:flex-row">
                       <div className="lg:w-[200px] h-[140px] lg:h-auto relative shrink-0">
                         <img src={ev.image_url || catInfo.image} alt="" className="w-full h-full object-cover" />
-                        <div className="absolute top-3 left-3 bg-white/95 rounded-xl px-2 py-1 text-center min-w-[44px]">
-                          <p className="font-sans text-[8px] font-bold text-ndfm-gold-deep uppercase">{format(d, "MMM", { locale: en ? enUS : es })}</p>
-                          <p className="font-serif font-black text-ndfm-dark text-[20px] leading-none">{format(d, "d")}</p>
+                        <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md border border-white/25 rounded-xl px-2 py-1 text-center min-w-[44px]">
+                          <p className="font-sans text-[8px] font-bold text-on-image uppercase">{format(d, "MMM", { locale: en ? enUS : es })}</p>
+                          <p className="font-serif font-black text-on-image text-[20px] leading-none">{format(d, "d")}</p>
                         </div>
                       </div>
                       <div className="flex-1 p-5">

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import NativeSelect from "@/components/ui/NativeSelect";
 import Nav from "../components/Nav";
-import { applyTheme } from "@/components/home/ThemeToggle";
+import { initialTheme, setThemeMode as saveAppTheme } from "@/components/home/ThemeToggle";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import BibleNavBar from "../components/bible/BibleNavBar";
@@ -135,15 +135,10 @@ export default function BibliaPage() {
   const [verses, setVerses] = useState([]);
   const [loading, setLoading] = useState(false);
   // The Bible follows the app-wide theme instead of keeping its own.
-  const [themeMode, setThemeModeState] = useState(() => localStorage.getItem("ndfm-theme") === "night" ? "dark" : "light");
-  const setThemeMode = (m) => {
-    const next = m === "dark" ? "night" : "day";
-    localStorage.setItem("ndfm-theme", next);
-    applyTheme(next);
-    window.dispatchEvent(new Event("ndfm-theme"));
-  };
+  const [themeMode, setThemeModeState] = useState(() => initialTheme() === "night" ? "dark" : "light");
+  const setThemeMode = (m) => saveAppTheme(m === "dark" ? "night" : "day");
   useEffect(() => {
-    const sync = () => setThemeModeState(localStorage.getItem("ndfm-theme") === "night" ? "dark" : "light");
+    const sync = () => setThemeModeState(initialTheme() === "night" ? "dark" : "light");
     window.addEventListener("ndfm-theme", sync);
     return () => window.removeEventListener("ndfm-theme", sync);
   }, []);
@@ -375,11 +370,12 @@ export default function BibliaPage() {
   };
   
   const isDark = themeMode === "dark";
-  const bgMain = isDark ? "bg-ndfm-dark" : "bg-calm-bg";
-  const textMain = isDark ? "text-[#E0D6C2]" : "text-[#2E2A25]";
-  const bgCard = isDark ? "bg-[#211F1A] border-[#D1AB5C]/20" : "bg-white border-[#E0D6C2]/30";
-  const bgInput = isDark ? "bg-[#1C1916] border-[#D1AB5C]/30 text-white" : "bg-[#F5F0E6] border-[#E0D6C2] text-[#2E2A25]";
-  const verseHover = isDark ? "hover:bg-[#2A261F]" : "hover:bg-[#F9F7F2]";
+  // Reader surfaces use the shared theme tokens, so text stays readable in light, dark and system modes.
+  const bgMain = "bg-calm-bg";
+  const textMain = "text-calm-ink";
+  const bgCard = "bg-calm-paper border-calm-line";
+  const bgInput = "bg-calm-bg border-calm-line text-calm-ink";
+  const verseHover = "hover:bg-calm-sand";
 
   return (
     <div data-reader-theme={themeMode} className={`bible-page ${bgMain} min-h-screen font-serif ${textMain} transition-colors duration-500`}>
@@ -407,8 +403,8 @@ export default function BibliaPage() {
           />
         </div>
         <div className="relative z-10 max-w-[680px] mx-auto mt-3 lg:mt-6 flex flex-wrap justify-center gap-3">
-          <button onClick={() => setThemeMode(isDark ? "light" : "dark")} className="flex min-h-11 items-center gap-2 bg-gradient-to-r from-white/10 to-white/5 backdrop-blur-md border border-ndfm-gold/30 px-4 lg:px-5 rounded-full text-white font-sans text-[12px] font-bold hover:from-ndfm-gold/20 hover:to-amber-500/10 hover:border-ndfm-gold/50 transition-all">
-            {isDark ? <Sun size={14} className="text-ndfm-gold" /> : <Moon size={14} className="text-ndfm-gold" />}
+          <button onClick={() => setThemeMode(isDark ? "light" : "dark")} className="flex min-h-11 items-center gap-2 bg-black/45 backdrop-blur-md border border-white/30 px-4 lg:px-5 rounded-full text-on-image font-sans text-[12px] font-bold hover:bg-black/60 transition-colors">
+            {isDark ? <Sun size={14} className="text-on-image" /> : <Moon size={14} className="text-on-image" />}
             {isDark ? t('bible.light') : t('bible.dark')}
           </button>
           <ReadingControls fontSize={fontSize} setFontSize={setFontSize} themeMode={themeMode} setThemeMode={setThemeMode} isDark={isDark} />
@@ -420,21 +416,21 @@ export default function BibliaPage() {
           
           {/* Left Sidebar - Controls (hidden on mobile — BibleNavBar replaces it) */}
           <div className="hidden lg:block lg:col-span-3 space-y-6">
-            <div className={`flex gap-1 p-1.5 rounded-2xl relative z-20 ${isDark ? 'bg-gradient-to-r from-[#1E1920] to-[#1C1916] border border-white/8' : 'bg-gray-100 border border-gray-200'}`}>
-              <button onClick={() => setActiveSidebarTab("read")} className={`flex-1 py-2.5 font-sans font-bold text-[12px] rounded-xl transition-all ${activeSidebarTab === "read" ? "bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark shadow-gold" : isDark ? "text-white/50 hover:text-ndfm-gold hover:bg-white/5" : "text-gray-500 hover:text-ndfm-gold hover:bg-white"}`}>{t('bible.tabs.read')}</button>
-              <button onClick={() => setActiveSidebarTab("saved")} className={`flex-1 py-2.5 font-sans font-bold text-[12px] rounded-xl transition-all ${activeSidebarTab === "saved" ? "bg-gradient-to-r from-violet-500 to-purple-500 text-white shadow-lg" : isDark ? "text-white/50 hover:text-violet-400 hover:bg-white/5" : "text-gray-500 hover:text-violet-500 hover:bg-white"}`}>{t('bible.tabs.saved')}</button>
-              <button onClick={() => setActiveSidebarTab("notes")} className={`flex-1 py-2.5 font-sans font-bold text-[12px] rounded-xl transition-all ${activeSidebarTab === "notes" ? "bg-gradient-to-r from-sky-500 to-blue-500 text-white shadow-lg" : isDark ? "text-white/50 hover:text-sky-400 hover:bg-white/5" : "text-gray-500 hover:text-sky-500 hover:bg-white"}`}>{t('bible.tabs.notes')}</button>
+            <div className={`flex gap-1 p-1.5 rounded-2xl relative z-20 bg-calm-sand border border-calm-line`}>
+              <button onClick={() => setActiveSidebarTab("read")} className={`flex-1 py-2.5 font-sans font-bold text-[12px] rounded-xl transition-all ${activeSidebarTab === "read" ? "bg-calm-sage text-calm-paper shadow-lg" : "text-calm-muted hover:text-calm-sage hover:bg-calm-paper"}`}>{t('bible.tabs.read')}</button>
+              <button onClick={() => setActiveSidebarTab("saved")} className={`flex-1 py-2.5 font-sans font-bold text-[12px] rounded-xl transition-all ${activeSidebarTab === "saved" ? "bg-calm-sage text-calm-paper shadow-lg" : "text-calm-muted hover:text-calm-sage hover:bg-calm-paper"}`}>{t('bible.tabs.saved')}</button>
+              <button onClick={() => setActiveSidebarTab("notes")} className={`flex-1 py-2.5 font-sans font-bold text-[12px] rounded-xl transition-all ${activeSidebarTab === "notes" ? "bg-calm-sage text-calm-paper shadow-lg" : "text-calm-muted hover:text-calm-sage hover:bg-calm-paper"}`}>{t('bible.tabs.notes')}</button>
             </div>
 
             {activeSidebarTab === "read" && (
               <>
                 {/* ═══ 1. Navigation (Book/Chapter) — FIRST ═══ */}
-                <div className={`rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border transition-colors relative z-10 ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-violet-500/15 shadow-[0_0_20px_rgba(139,92,246,0.06)]' : 'bg-white border-violet-200/40 shadow-lg'}`}>
+                <div className={`rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border transition-colors relative z-10 bg-calm-paper border-calm-line shadow-lg`}>
                   <label className="font-sans text-[11px] font-bold text-violet-400 uppercase tracking-wider mb-3 block">{t('bible.navigation')}</label>
                   
                   <button 
                     onClick={() => { setShowBooks(!showBooks); setShowChapters(false); setShowVersesSelector(false); }}
-                    className={`w-full flex items-center justify-between ${bgInput} hover:border-[#A6801C] font-serif font-bold text-[15px] px-4 py-3 rounded-xl transition-all mb-3`}
+                    className={`w-full flex items-center justify-between ${bgInput} hover:border-calm-sage font-serif font-bold text-[15px] px-4 py-3 rounded-xl transition-all mb-3`}
                   >
                     {book.name}
                     <ChevronRight size={18} className={`text-violet-400 transition-transform ${showBooks ? 'rotate-90' : ''}`} />
@@ -451,7 +447,7 @@ export default function BibliaPage() {
                             <button 
                               key={b.id} 
                               onClick={() => { setBook(b); setChapter(1); setShowBooks(false); setVerses([]); }}
-                              className={`w-full text-left px-4 py-2 rounded-lg font-serif text-[14px] transition-colors border ${book.id === b.id ? 'bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark font-bold border-ndfm-gold/50' : isDark ? `bg-gradient-to-r ${BK_COLORS[bkc]} to-transparent text-white/70 hover:text-white` : `bg-gradient-to-r ${BK_COLORS[bkc]} to-transparent text-[#4A4641]`}`}
+                              className={`w-full text-left px-4 py-2 rounded-lg font-serif text-[14px] transition-colors border ${book.id === b.id ? 'bg-calm-sage text-calm-paper font-bold border-calm-sage' : 'bg-calm-bg border-calm-line text-calm-ink hover:bg-calm-sand'}`}
                             >
                               {b.name}
                             </button>
@@ -464,7 +460,7 @@ export default function BibliaPage() {
 
                   <button 
                     onClick={() => { setShowChapters(!showChapters); setShowBooks(false); setShowVersesSelector(false); }}
-                    className={`w-full flex items-center justify-between ${bgInput} hover:border-[#A6801C] font-serif font-bold text-[15px] px-4 py-3 rounded-xl transition-all mb-3`}
+                    className={`w-full flex items-center justify-between ${bgInput} hover:border-calm-sage font-serif font-bold text-[15px] px-4 py-3 rounded-xl transition-all mb-3`}
                   >
                     {t('bible.chapter')} {chapter}
                     <ChevronRight size={18} className={`text-amber-400 transition-transform ${showChapters ? 'rotate-90' : ''}`} />
@@ -480,7 +476,7 @@ export default function BibliaPage() {
                               const cc = CH_COLORS[i % CH_COLORS.length];
                               return (
                                 <button key={i} onClick={() => { setChapter(i + 1); setShowChapters(false); setVerses([]); }}
-                                  className={`aspect-square flex items-center justify-center rounded-md font-sans font-bold text-[13px] transition-colors border ${chapter === i + 1 ? 'bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark shadow-md border-ndfm-gold/50' : isDark ? `bg-gradient-to-br ${cc} to-transparent hover:border-amber-400/30 text-white/80` : `bg-gradient-to-br ${cc} to-transparent text-[#4A4641]`}`}>
+                                  className={`aspect-square flex items-center justify-center rounded-md font-sans font-bold text-[13px] transition-colors border ${chapter === i + 1 ? 'bg-calm-sage text-calm-paper shadow-md border-calm-sage' : 'bg-calm-bg border-calm-line text-calm-ink hover:bg-calm-sand'}`}>
                                   {i + 1}
                                 </button>
                               );
@@ -493,7 +489,7 @@ export default function BibliaPage() {
 
                   <button 
                     onClick={() => { setShowVersesSelector(!showVersesSelector); setShowBooks(false); setShowChapters(false); }}
-                    className={`w-full flex items-center justify-between ${bgInput} hover:border-[#A6801C] font-serif font-bold text-[15px] px-4 py-3 rounded-xl transition-all`}
+                    className={`w-full flex items-center justify-between ${bgInput} hover:border-calm-sage font-serif font-bold text-[15px] px-4 py-3 rounded-xl transition-all`}
                     disabled={loading || verses.length === 0}
                   >
                     {t('bible.goToVerse')}
@@ -510,7 +506,7 @@ export default function BibliaPage() {
                               const vc = VS_COLORS[vi % VS_COLORS.length];
                               return (
                                 <button key={v.verse} onClick={() => scrollToVerse(v.verse)}
-                                  className={`aspect-square flex items-center justify-center rounded-md font-sans font-bold text-[13px] transition-colors border ${isDark ? `bg-gradient-to-br ${vc} to-transparent hover:bg-sky-500 hover:text-white text-white/80` : `bg-gradient-to-br ${vc} to-transparent hover:bg-sky-500 hover:text-white text-[#4A4641]`}`}>
+                                  className={`aspect-square flex items-center justify-center rounded-md font-sans font-bold text-[13px] transition-colors border bg-calm-bg border-calm-line text-calm-ink hover:bg-calm-sage hover:text-calm-paper`}>
                                   {v.verse}
                                 </button>
                               );
@@ -525,20 +521,20 @@ export default function BibliaPage() {
                 {/* ═══ 2. Version Selector — Button opens modal ═══ */}
                 <button
                   onClick={() => setShowVersionModal(true)}
-                  className={`w-full flex items-center justify-between p-4 rounded-3xl border transition-all hover:scale-[1.02] ${isDark ? 'bg-gradient-to-r from-ndfm-gold/15 to-transparent border-ndfm-gold/25' : 'bg-gradient-to-r from-[#F5E0AD]/40 to-white border-[#D1AB5C]/25'}`}
+                  className={`w-full flex items-center justify-between p-4 rounded-3xl border transition-all hover:scale-[1.02] bg-calm-paper border-calm-line`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-ndfm-gold text-ndfm-dark flex items-center justify-center font-sans font-black text-[11px] shadow-gold shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-calm-sage text-calm-paper flex items-center justify-center font-sans font-black text-[11px] shadow-lg shrink-0">
                       {version.slice(0, 3)}
                     </div>
                     <div className="text-left">
-                      <p className={`font-serif font-bold text-[14px] ${isDark ? 'text-white' : 'text-[#2E2A25]'}`}>
+                      <p className={`font-serif font-bold text-[14px] text-calm-ink`}>
                         {VERSIONS.find(v => v.id === version)?.name || version}
                       </p>
-                      <p className={`font-sans text-[10px] ${isDark ? 'text-white/40' : 'text-gray-400'}`}>{t('bible.changeVersion')}</p>
+                      <p className={`font-sans text-[10px] text-calm-muted`}>{t('bible.changeVersion')}</p>
                     </div>
                   </div>
-                  <ChevronRight size={18} className="text-ndfm-gold/50" />
+                  <ChevronRight size={18} className="text-calm-sage/50" />
                 </button>
 
                 {/* ═══ 3. Bible Search ═══ */}
@@ -572,7 +568,7 @@ export default function BibliaPage() {
 
             {activeSidebarTab === "notes" && (
               <>
-              <div className={`rounded-3xl p-6 shadow-sm border transition-colors max-h-[60vh] overflow-y-auto custom-scrollbar ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-sky-500/15 shadow-[0_0_20px_rgba(14,165,233,0.06)]' : 'bg-white border-sky-200/40 shadow-lg'}`}>
+              <div className={`rounded-3xl p-6 shadow-sm border transition-colors max-h-[60vh] overflow-y-auto custom-scrollbar bg-calm-paper border-calm-line shadow-lg`}>
                 <h3 className="font-serif font-bold text-[18px] mb-4 flex items-center gap-2"><MessageSquare size={18} className="text-sky-400"/> {t('bible.notesTitle')}</h3>
                 {personalNotes.length === 0 ? (
                   <p className="text-[13px] text-gray-500 font-sans">{t('bible.notesEmpty')}</p>
@@ -581,12 +577,12 @@ export default function BibliaPage() {
                     {personalNotes.map(n => {
                       const bName = BOOKS.find(x => x.id === n.book_id)?.name || "Libro";
                       return (
-                        <div key={n.id} className={`p-4 rounded-xl border ${isDark ? 'bg-white/5 border-white/10' : 'bg-yellow-50 border-yellow-200'}`}>
+                        <div key={n.id} className={`p-4 rounded-xl border bg-calm-sand/60 border-calm-line`}>
                           <div className="flex justify-between items-start mb-2">
-                            <span className="font-sans text-[11px] font-bold text-ndfm-gold uppercase tracking-wider">{bName} {n.chapter}:{n.verse}</span>
+                            <span className="font-sans text-[11px] font-bold text-calm-sage uppercase tracking-wider">{bName} {n.chapter}:{n.verse}</span>
                             <button onClick={() => deleteNote(n.id)} aria-label={t('bible.deleteNote')} className="min-h-11 min-w-11 flex items-center justify-center text-red-400 hover:text-red-500"><X size={14}/></button>
                           </div>
-                          <p className={`font-sans text-[13px] ${isDark ? 'text-white/80' : 'text-gray-800'}`}>{n.text}</p>
+                          <p className={`font-sans text-[13px] text-calm-ink`}>{n.text}</p>
                           <span className="block mt-2 font-sans text-[9px] text-gray-400">{n.date && !isNaN(new Date(n.date)) ? formatDate(n.date, { dateStyle: 'medium' }) : ''}</span>
                         </div>
                       )
@@ -594,13 +590,13 @@ export default function BibliaPage() {
                   </div>
                 )}
               </div>
-              <div className={`rounded-3xl p-6 shadow-sm border transition-colors mt-6 ${isDark ? 'bg-gradient-to-br from-[#1E1920] to-[#1C1916] border-indigo-500/15 shadow-[0_0_20px_rgba(99,102,241,0.06)]' : 'bg-white border-indigo-200/40 shadow-lg'}`}>
+              <div className={`rounded-3xl p-6 shadow-sm border transition-colors mt-6 bg-calm-paper border-calm-line shadow-lg`}>
                 <h3 className="font-serif font-bold text-[15px] mb-3 flex items-center gap-2"><BookOpen size={16} className="text-indigo-400"/> {t('bible.dictionaries')}</h3>
                 <div className="flex flex-col gap-2.5">
-                  <a href="https://www.biblia.es/diccionario-biblico/" target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 text-[12px] font-sans font-bold hover:text-ndfm-gold transition-colors ${isDark ? 'text-white/70' : 'text-gray-600'}`}>📖 Diccionario Bíblico (Español) →</a>
-                  <a href="https://www.gotquestions.org/Espanol/" target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 text-[12px] font-sans font-bold hover:text-ndfm-gold transition-colors ${isDark ? 'text-white/70' : 'text-gray-600'}`}>❓ Preguntas Bíblicas (Español) →</a>
-                  <a href="https://www.biblestudytools.com/dictionary/" target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 text-[12px] font-sans font-bold hover:text-ndfm-gold transition-colors ${isDark ? 'text-white/70' : 'text-gray-600'}`}>📘 Bible Dictionary (English) →</a>
-                  <a href="https://biblesdk.com/docs" target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 text-[12px] font-sans font-bold hover:text-ndfm-gold transition-colors ${isDark ? 'text-white/70' : 'text-gray-600'}`}>🔍 Strong's Concordance (English) →</a>
+                  <a href="https://www.biblia.es/diccionario-biblico/" target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 text-[12px] font-sans font-bold hover:text-calm-sage transition-colors text-calm-muted`}>📖 Diccionario Bíblico (Español) →</a>
+                  <a href="https://www.gotquestions.org/Espanol/" target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 text-[12px] font-sans font-bold hover:text-calm-sage transition-colors text-calm-muted`}>❓ Preguntas Bíblicas (Español) →</a>
+                  <a href="https://www.biblestudytools.com/dictionary/" target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 text-[12px] font-sans font-bold hover:text-calm-sage transition-colors text-calm-muted`}>📘 Bible Dictionary (English) →</a>
+                  <a href="https://biblesdk.com/docs" target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 text-[12px] font-sans font-bold hover:text-calm-sage transition-colors text-calm-muted`}>🔍 Strong's Concordance (English) →</a>
                 </div>
               </div>
               </>
@@ -668,19 +664,19 @@ export default function BibliaPage() {
             </div>
 
             {/* ═══ THE BIBLE TEXT — immediately after continue reading ═══ */}
-            <div className={`rounded-2xl md:rounded-[2.5rem] p-4 md:p-14 shadow-2xl border min-h-[70vh] transition-colors relative ${isDark ? 'bg-gradient-to-br from-[#1E1920] via-[#1C1916] to-[#171411] border-ndfm-gold/15 shadow-[0_0_40px_rgba(209,171,92,0.06)]' : 'bg-white border-[#E0D6C2]/30 shadow-lg'}`}>
+            <div className={`rounded-2xl md:rounded-[2.5rem] p-4 md:p-14 shadow-2xl border min-h-[70vh] transition-colors relative bg-calm-paper border-calm-line shadow-lg`}>
               
               <div className="text-center mb-6 md:mb-10">
                 <div className="flex items-center justify-center gap-3 md:gap-4">
-                  <button disabled={chapter === 1 || loading} aria-label={t('bible.previousChapter')} onClick={() => { setChapter(c => Math.max(1, c - 1)); setVerses([]); }} className={`w-11 h-11 rounded-full flex items-center justify-center transition-all ${isDark ? 'bg-white/5 hover:bg-white/10 text-white/60' : 'bg-black/5 hover:bg-black/10 text-black/50'} disabled:opacity-30`}>
+                  <button disabled={chapter === 1 || loading} aria-label={t('bible.previousChapter')} onClick={() => { setChapter(c => Math.max(1, c - 1)); setVerses([]); }} className={`w-11 h-11 rounded-full flex items-center justify-center transition-all bg-calm-sand hover:bg-calm-line text-calm-muted disabled:opacity-30`}>
                     <ChevronRight size={18} className="rotate-180" />
                   </button>
-                  <h2 className="font-serif font-black text-[28px] md:text-[56px] leading-none">{book.name} <span className="text-ndfm-gold">{chapter}</span></h2>
-                  <button disabled={chapter === book.chapters || loading} aria-label={t('bible.nextChapter')} onClick={() => { setChapter(c => Math.min(book.chapters, c + 1)); setVerses([]); }} className={`w-11 h-11 rounded-full flex items-center justify-center transition-all ${isDark ? 'bg-white/5 hover:bg-white/10 text-white/60' : 'bg-black/5 hover:bg-black/10 text-black/50'} disabled:opacity-30`}>
+                  <h2 className="font-serif font-black text-[28px] md:text-[56px] leading-none">{book.name} <span className="text-calm-sage">{chapter}</span></h2>
+                  <button disabled={chapter === book.chapters || loading} aria-label={t('bible.nextChapter')} onClick={() => { setChapter(c => Math.min(book.chapters, c + 1)); setVerses([]); }} className={`w-11 h-11 rounded-full flex items-center justify-center transition-all bg-calm-sand hover:bg-calm-line text-calm-muted disabled:opacity-30`}>
                     <ChevronRight size={18} />
                   </button>
                 </div>
-                <div className="w-12 md:w-16 h-1 bg-[#D1AB5C] mx-auto rounded-full mt-3" />
+                <div className="w-12 md:w-16 h-1 bg-calm-sage mx-auto rounded-full mt-3" />
               </div>
 
               {/* Audio Player + AI Chapter Summary + Immersive Mode */}
@@ -698,12 +694,12 @@ export default function BibliaPage() {
               {!loading && verses.length > 0 && <BibleScrollingVerseIndicator verses={verses} verseRefs={verseRefs} isDark={isDark} />}
 
               {loading ? (
-                <div role="status" className="flex flex-col items-center justify-center py-20 text-[#A6801C]">
+                <div role="status" className="flex flex-col items-center justify-center py-20 text-calm-sage">
                   <Loader2 size={40} className="animate-spin mb-4" />
                   <p className="font-sans text-[13px] font-bold tracking-wider uppercase">{t('bible.loading')}</p>
                 </div>
               ) : verses.length === 0 ? (
-                <div role="alert" className="text-center py-20 text-[#A09B92]">
+                <div role="alert" className="text-center py-20 text-calm-muted">
                   <BookOpen size={48} className="mx-auto mb-4 opacity-50" />
                   <p className="font-serif text-[18px]">{t('bible.loadError')}</p>
                   <button onClick={() => setReloadKey(k => k + 1)} className="mt-5 inline-flex min-h-11 items-center rounded-full bg-calm-sage px-6 text-sm font-sans text-calm-paper">{t('common.retry')}</button>
@@ -748,7 +744,7 @@ export default function BibliaPage() {
                       className={`relative rounded-lg py-1.5 pl-3 pr-11 md:px-5 md:pr-12 transition-all duration-300 border ${currentStyle} select-none`}
                     >
                         <div className="flex gap-3 md:gap-4 items-start">
-                          <span className={`font-sans font-bold text-[12px] pt-[3px] md:pt-1 w-5 md:w-6 text-right shrink-0 ${isHigh ? '' : 'text-[#A09B92]'}`}>
+                          <span className={`font-sans font-bold text-[12px] pt-[3px] md:pt-1 w-5 md:w-6 text-right shrink-0 ${isHigh ? '' : 'text-calm-muted'}`}>
                             {v.verse}
                           </span>
                           <div className="flex-1">
@@ -768,7 +764,7 @@ export default function BibliaPage() {
                           onClick={(e) => { e.stopPropagation(); setActiveVerseMenu(isMenuOpen ? null : v.verse); setShowCopyMenu(null); }}
                           aria-label={t('bible.actions.menu', { verse: v.verse })}
                           aria-expanded={isMenuOpen}
-                          className={`absolute right-0 top-1 w-11 h-11 rounded-full flex items-center justify-center transition-all z-10 ${isMenuOpen ? 'text-ndfm-gold rotate-45' : isDark ? 'text-white/40 active:text-white/70' : 'text-black/35 active:text-black/60'}`}
+                          className={`absolute right-0 top-1 w-11 h-11 rounded-full flex items-center justify-center transition-all z-10 ${isMenuOpen ? 'text-calm-sage rotate-45' : 'text-calm-muted active:text-calm-ink'}`}
                         >
                           <Plus size={16} strokeWidth={2} />
                         </button>
@@ -787,19 +783,19 @@ export default function BibliaPage() {
                               onImage={() => { setImageVerse({ verseNum: v.verse, text: v.text }); setActiveVerseMenu(null); }}
                               onShare={() => setShowCopyMenu(showCopyMenu === v.verse ? null : v.verse)} />
                             {showCopyMenu === v.verse && (
-                              <div className={`mt-2 rounded-2xl border p-2 ${isDark ? 'bg-[#211F1A] border-white/10' : 'bg-white border-[#E0D6C2]'}`}>
-                                <button onClick={() => handleShareModal(v, v.verse)} className={`w-full text-left px-3 py-2 text-[13px] font-sans rounded-lg ${isDark ? 'text-white/80 hover:bg-white/10' : 'text-gray-700 hover:bg-gray-50'}`}>
+                              <div className={`mt-2 rounded-2xl border p-2 bg-calm-paper border-calm-line`}>
+                                <button onClick={() => handleShareModal(v, v.verse)} className={`w-full text-left px-3 py-2 text-[13px] font-sans rounded-lg text-calm-ink hover:bg-calm-sand`}>
                                   {t('bible.shareVerse', { verse: v.verse })}
                                 </button>
                                 <div className="flex gap-2 mt-1.5">
                                   <NativeSelect value={copyEndVerse || ''} onChange={e => setCopyEndVerse(e.target.value)} aria-label={t('bible.toVerse')}
-                                    className={`flex-1 min-h-11 px-2 py-1.5 text-[12px] border rounded-lg ${isDark ? 'bg-black/50 border-white/20 text-white' : 'bg-white border-gray-200'}`}>
+                                    className={`flex-1 min-h-11 px-2 py-1.5 text-[12px] border rounded-lg bg-calm-bg border-calm-line text-calm-ink`}>
                                     <option value="">{t('bible.toVerse')}</option>
                                     {verses.filter(vv => parseInt(vv.verse) >= parseInt(v.verse)).map(vv => (
-                                      <option key={vv.verse} value={vv.verse} className={isDark ? 'bg-[#1C1916]' : ''}>v.{vv.verse}</option>
+                                      <option key={vv.verse} value={vv.verse} className="bg-calm-paper">v.{vv.verse}</option>
                                     ))}
                                   </NativeSelect>
-                                  <button onClick={() => handleShareModal(v, copyEndVerse)} disabled={!copyEndVerse} className="min-h-11 bg-ndfm-gold text-ndfm-dark px-3 py-1.5 rounded-lg font-bold text-[11px] disabled:opacity-50">{t('common.ok')}</button>
+                                  <button onClick={() => handleShareModal(v, copyEndVerse)} disabled={!copyEndVerse} className="min-h-11 bg-calm-sage text-calm-paper px-3 py-1.5 rounded-lg font-bold text-[11px] disabled:opacity-50">{t('common.ok')}</button>
                                 </div>
                               </div>
                             )}
@@ -810,8 +806,8 @@ export default function BibliaPage() {
                         <AnimatePresence>
                           {noteForm?.verse === v.verse && (
                             <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mt-4 flex gap-2">
-                              <input autoFocus value={noteForm.text} onChange={e => setNoteForm({...noteForm, text: e.target.value})} onKeyDown={e => e.key === 'Enter' && handleSaveNote()} aria-label={t('bible.actions.note')} placeholder={t('bible.notePlaceholder')} className={`flex-1 min-h-11 px-4 py-2 rounded-xl text-[13px] font-sans border outline-none ${isDark ? 'bg-black/40 border-white/20 text-white focus:border-ndfm-gold' : 'bg-white border-[#E0D6C2] focus:border-[#A6801C]'}`} />
-                              <button onClick={handleSaveNote} disabled={!noteForm.text.trim()} className="min-h-11 bg-ndfm-gold text-ndfm-dark px-4 py-2 rounded-xl font-bold font-sans text-[12px] disabled:opacity-50">{t('bible.saveNote')}</button>
+                              <input autoFocus value={noteForm.text} onChange={e => setNoteForm({...noteForm, text: e.target.value})} onKeyDown={e => e.key === 'Enter' && handleSaveNote()} aria-label={t('bible.actions.note')} placeholder={t('bible.notePlaceholder')} className={`flex-1 min-h-11 px-4 py-2 rounded-xl text-[13px] font-sans border outline-none bg-calm-bg border-calm-line text-calm-ink focus:border-calm-sage`} />
+                              <button onClick={handleSaveNote} disabled={!noteForm.text.trim()} className="min-h-11 bg-calm-sage text-calm-paper px-4 py-2 rounded-xl font-bold font-sans text-[12px] disabled:opacity-50">{t('bible.saveNote')}</button>
                             </motion.div>
                           )}
                         </AnimatePresence>
@@ -850,12 +846,12 @@ export default function BibliaPage() {
               <a href="https://bolls.life" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm text-calm-sage mt-5">{t('bible.source', { version })}</a>
 
               {/* Navigation Footer */}
-              <div className={`mt-16 pt-8 border-t ${isDark ? 'border-white/10' : 'border-[#E0D6C2]/50'} flex items-center justify-between max-w-[800px] mx-auto flex-wrap gap-4`}>
+              <div className={`mt-16 pt-8 border-t border-calm-line flex items-center justify-between max-w-[800px] mx-auto flex-wrap gap-4`}>
                 <button 
                   disabled={chapter === 1 || loading}
                   onClick={() => { setChapter(c => Math.max(1, c - 1)); setVerses([]); window.scrollTo({ top: 300, behavior: 'smooth' }); }}
                   aria-label={t('bible.previousChapter')}
-                  className="min-h-11 font-sans font-bold text-[12px] md:text-[13px] text-[#A6801C] uppercase tracking-wider flex items-center gap-1.5 md:gap-2 hover:opacity-70 disabled:opacity-30 transition-opacity"
+                  className="min-h-11 font-sans font-bold text-[12px] md:text-[13px] text-calm-sage uppercase tracking-wider flex items-center gap-1.5 md:gap-2 hover:opacity-70 disabled:opacity-30 transition-opacity"
                 >
                   <ChevronRight size={18} className="rotate-180" /> <span className="hidden sm:inline">{t('bible.previous')}</span>
                 </button>
@@ -894,7 +890,7 @@ export default function BibliaPage() {
                   disabled={chapter === book.chapters || loading}
                   onClick={() => { setChapter(c => Math.min(book.chapters, c + 1)); setVerses([]); window.scrollTo({ top: 300, behavior: 'smooth' }); }}
                   aria-label={t('bible.nextChapter')}
-                  className="min-h-11 font-sans font-bold text-[12px] md:text-[13px] text-[#A6801C] uppercase tracking-wider flex items-center gap-1.5 md:gap-2 hover:opacity-70 disabled:opacity-30 transition-opacity"
+                  className="min-h-11 font-sans font-bold text-[12px] md:text-[13px] text-calm-sage uppercase tracking-wider flex items-center gap-1.5 md:gap-2 hover:opacity-70 disabled:opacity-30 transition-opacity"
                 >
                   <span className="hidden sm:inline">{t('bible.next')}</span> <ChevronRight size={18} />
                 </button>
@@ -980,11 +976,11 @@ export default function BibliaPage() {
       )}
 
       {qrData && (
-        <div className="fixed inset-0 z-[200] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setQrData(null)}>
-          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[400px] w-full text-center shadow-2xl overflow-hidden relative" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 z-[200] bg-black/70 flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setQrData(null)}>
+          <div className="bg-calm-paper text-calm-ink border border-calm-line rounded-3xl p-8 max-w-[400px] w-full text-center shadow-2xl overflow-hidden relative" onClick={e => e.stopPropagation()}>
             <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=600&q=80')] bg-cover opacity-10 mix-blend-overlay"></div>
-            <h3 className="font-serif font-black text-ndfm-gold text-[22px] mb-2 relative z-10">{qrData.title}</h3>
-            <p className="font-serif text-[16px] text-white/90 mb-6 italic relative z-10">"{qrData.text}"</p>
+            <h3 className="font-serif font-black text-calm-sage text-[22px] mb-2 relative z-10">{qrData.title}</h3>
+            <p className="font-serif text-[16px] text-calm-ink mb-6 italic relative z-10">"{qrData.text}"</p>
             <div className="bg-white p-4 rounded-2xl inline-block mx-auto mb-6 shadow-lg relative z-10">
               <div className="relative">
                 <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData.url)}&margin=1`} alt="QR" className="w-[180px] h-[180px] object-contain" />
@@ -1007,10 +1003,10 @@ export default function BibliaPage() {
                   <Share2 size={16} /> {t('bible.shareCta')}
                 </button>
               )}
-              <button onClick={() => { navigator.clipboard.writeText(`"${qrData.fullText}"\n— ${qrData.title}\n${qrData.url}`); toast.success(t('bible.copied')); }} className="w-full min-h-11 bg-ndfm-gold text-ndfm-dark hover:bg-ndfm-gold-light font-sans font-bold text-[13px] py-3 rounded-full transition-all shadow-gold">
+              <button onClick={() => { navigator.clipboard.writeText(`"${qrData.fullText}"\n— ${qrData.title}\n${qrData.url}`); toast.success(t('bible.copied')); }} className="w-full min-h-11 bg-calm-sage text-calm-paper hover:bg-calm-ink font-sans font-bold text-[13px] py-3 rounded-full transition-all shadow-lg">
                 {t('bible.copyTextLink')}
               </button>
-              <button onClick={() => setQrData(null)} className="w-full min-h-11 text-white/60 hover:text-white font-sans text-[12px] py-2 transition-colors">
+              <button onClick={() => setQrData(null)} className="w-full min-h-11 text-calm-muted hover:text-calm-ink font-sans text-[12px] py-2 transition-colors">
                 {t('common.close')}
               </button>
             </div>

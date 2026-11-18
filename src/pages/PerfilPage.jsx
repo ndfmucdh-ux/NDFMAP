@@ -20,6 +20,7 @@ import ProfileSettings from "../components/profile/ProfileSettings";
 import DeleteAccountSection from "../components/profile/DeleteAccountSection";
 import ExploreModal from "../components/profile/ExploreModal";
 import ProfileIdentity from "@/components/profile/calm/ProfileIdentity";
+import ProfileCover from "@/components/profile/calm/ProfileCover";
 import ProfileShortcuts from "@/components/profile/calm/ProfileShortcuts";
 import KingdomProgressCard from "@/components/profile/calm/KingdomProgressCard";
 import SavedLibraryCard from "@/components/profile/calm/SavedLibraryCard";
@@ -54,9 +55,13 @@ export default function PerfilPage() {
             message={tx("Inicia sesión o crea una cuenta gratis para ver tu perfil, tu progreso y tus eventos.", "Sign in or create a free account to view your profile, progress and events.")}
           />
         ) : (
+          <>
+          <section className="mb-5 overflow-hidden rounded-3xl border border-calm-line bg-calm-paper lg:mb-6">
+            <ProfileCover />
+            <ProfileIdentity />
+          </section>
           <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
             <aside className="space-y-5 lg:col-span-4">
-              <ProfileIdentity />
               <EventCheckinQR user={user} />
               <ProfileShortcuts onExplore={() => setShowExplore(true)} />
               <FamilyCard email={user.email} />
@@ -84,6 +89,7 @@ export default function PerfilPage() {
               </div>
             </div>
           </div>
+          </>
         )}
       </main>
       {showExplore && <ExploreModal onClose={() => setShowExplore(false)} />}

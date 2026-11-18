@@ -40,9 +40,9 @@ export default function EventSpotlight({ events, onSelect, onRegister, isRegiste
                   <img src={ev.image_url || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800&q=80"} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-black/40 to-transparent" />
                   {/* Date Badge */}
-                  <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md rounded-2xl p-3 text-center shadow-xl min-w-[56px]">
-                    <p className="font-sans text-[9px] font-black text-ndfm-gold-deep uppercase leading-none">{ES_MONTHS_SHORT[d.getMonth()]}</p>
-                    <p className="font-serif font-black text-ndfm-dark text-[28px] leading-none mt-0.5">{d.getDate()}</p>
+                  <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-md border border-white/25 rounded-2xl p-3 text-center min-w-[56px]">
+                    <p className="font-sans text-[9px] font-black text-on-image uppercase leading-none">{ES_MONTHS_SHORT[d.getMonth()]}</p>
+                    <p className="font-serif font-black text-on-image text-[28px] leading-none mt-0.5">{d.getDate()}</p>
                   </div>
                   <div className={`absolute top-4 right-4 bg-gradient-to-r ${grad} text-white font-sans text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-lg`}>
                     {ev.category || "General"}

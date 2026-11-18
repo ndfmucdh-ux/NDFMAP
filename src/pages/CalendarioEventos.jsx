@@ -61,7 +61,17 @@ export default function CalendarioEventos() {
     }
   }, [user]);
 
-  const allEvents = useMemo(() => [...entityEvents, ...breezeEvents], [entityEvents, breezeEvents]);
+  // One card per event: the same event can arrive from the database, the live Breeze feed and the realtime
+  // subscription, so repeats (same id, or same title + date + time) are dropped.
+  const allEvents = useMemo(() => {
+    const seen = new Set();
+    return [...entityEvents, ...breezeEvents].filter(e => {
+      const key = `${(e.title || '').trim().toLowerCase()}|${e.date}|${(e.time || '').trim().toLowerCase()}`;
+      if (seen.has(e.id) || seen.has(key)) return false;
+      seen.add(e.id); seen.add(key);
+      return true;
+    });
+  }, [entityEvents, breezeEvents]);
 
   useEffect(() => {
     setRegisteredEvents(allEvents.filter(event => registrationRecords.some(record => record.evento_id ? record.evento_id === event.id : record.evento === event.title)).map(event => event.id));
@@ -96,7 +106,7 @@ export default function CalendarioEventos() {
   const upcoming = filtered.filter(e => timeRange === 'todos' || (e.date || '') >= today);
 
   const handleSave = async () => {
-    if (!formData.title || !formData.date) return;
+    if (saving || !formData.title || !formData.date) return;
     setSaving(true);
     let finalImageUrl = formData.image_url;
     if (selectedImage) {
@@ -116,7 +126,7 @@ export default function CalendarioEventos() {
       }
       const created = [];
       for (const evData of eventsToCreate) { created.push(await base44.entities.Evento.create(evData)); }
-      setEntityEvents(prev => [...created, ...prev]);
+      setEntityEvents(prev => [...created, ...prev.filter(e => !created.some(c => c.id === e.id))]);
     }
     setShowForm(false); setFormData(EMPTY_FORM); setEditingId(null); setSelectedImage(null); setRecurrence("none"); setSaving(false);
   };
@@ -125,7 +135,7 @@ export default function CalendarioEventos() {
   const openEdit = (ev) => { setEditingId(ev.id); setFormData({ title: ev.title||"", description: ev.description||"", date: ev.date||"", time: ev.time||"", location: ev.location||"", category: ev.category||"General", image_url: ev.image_url||ev.image||"", featured: ev.featured||false }); setRecurrence("none"); setSelectedImage(null); setShowForm(true); };
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
+    <div className="bg-calm-bg text-calm-ink min-h-screen">
       <PageHero pageId="calendario-eventos" icon={Calendar} tag="PRÓXIMOS EVENTOS" title="Calendario de Eventos" subtitle="Únete a lo que el Padre está haciendo en nuestra comunidad." image="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&q=80" mobileTitle="Calendario" />
 
       <div className="px-6 lg:px-20 max-w-[1200px] mx-auto pt-8 -mb-4 relative z-10">
@@ -133,25 +143,25 @@ export default function CalendarioEventos() {
       </div>
 
       {/* Controls Bar */}
-      <div className="bg-ndfm-dark py-4 px-4 lg:px-20 border-b border-white/5 sticky top-0 lg:top-[72px] z-30">
+      <div className="bg-calm-bg py-4 px-4 lg:px-20 border-b border-calm-line sticky top-0 lg:top-[72px] z-30">
         <div className="max-w-[1200px] mx-auto space-y-3">
           <div className="flex items-center gap-3">
-            <div role="tablist" className="flex flex-1 sm:flex-none gap-1 p-1 rounded-2xl bg-white/5">
+            <div role="tablist" className="flex flex-1 sm:flex-none gap-1 p-1 rounded-2xl bg-calm-sand/60">
               {[{ id: "tiles", label: "Eventos" }, { id: "calendar", label: "Calendario" }].map(v => (
-                <button key={v.id} role="tab" aria-selected={view === v.id} onClick={() => setView(v.id)} className={`flex-1 sm:flex-none min-h-11 px-5 rounded-xl font-sans text-[13px] font-semibold transition-colors ${view === v.id ? "bg-ndfm-gold text-ndfm-dark" : "text-white/60"}`}>{v.label}</button>
+                <button key={v.id} role="tab" aria-selected={view === v.id} onClick={() => setView(v.id)} className={`flex-1 sm:flex-none min-h-11 px-5 rounded-xl font-sans text-[13px] font-semibold transition-colors ${view === v.id ? "bg-calm-sage text-calm-paper" : "text-calm-muted"}`}>{v.label}</button>
               ))}
             </div>
             {isAdmin && (
               <div className="flex gap-2 ml-auto">
-                <button onClick={() => setShowAiCreator(true)} aria-label="Crear evento con IA" className="min-h-11 min-w-11 rounded-full border border-white/15 text-white/70 flex items-center justify-center"><Sparkles size={16} /></button>
-                <button onClick={() => setShowForm(true)} aria-label="Agregar evento" className="min-h-11 min-w-11 rounded-full bg-ndfm-gold text-ndfm-dark flex items-center justify-center"><Plus size={18} /></button>
+                <button onClick={() => setShowAiCreator(true)} aria-label="Crear evento con IA" className="min-h-11 min-w-11 rounded-full border border-calm-line text-calm-muted flex items-center justify-center"><Sparkles size={16} /></button>
+                <button onClick={() => setShowForm(true)} aria-label="Agregar evento" className="min-h-11 min-w-11 rounded-full bg-calm-sage text-calm-paper flex items-center justify-center"><Plus size={18} /></button>
               </div>
             )}
           </div>
           <div className="flex flex-wrap gap-2">
             <div className="relative basis-full sm:basis-auto sm:flex-1 min-w-0">
-              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
-              <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Buscar evento…" aria-label="Buscar evento" className="w-full min-h-11 pl-10 pr-4 bg-white/5 border border-white/10 rounded-full text-white font-sans text-[14px] focus:outline-none focus:border-ndfm-gold" />
+              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-calm-muted" />
+              <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Buscar evento…" aria-label="Buscar evento" className="w-full min-h-11 pl-10 pr-4 bg-calm-paper border border-calm-line rounded-full text-calm-ink font-sans text-[14px] focus:outline-none focus:border-calm-sage" />
             </div>
             <SelectionSheet label="Periodo de eventos" hideLabel value={timeRange} onChange={setTimeRange} className="flex-1 sm:flex-none min-w-0" options={[{ value: 'proximos', label: 'Próximos' }, { value: 'todos', label: 'Todos' }]} />
             {view === "tiles" && (
@@ -168,9 +178,9 @@ export default function CalendarioEventos() {
       {view === "tiles" && (
         <div className="py-8 lg:py-16 px-4 lg:px-20">
           <div className="max-w-[1200px] mx-auto">
-            {loadError && <p role="alert" className="text-red-300 text-sm pb-4">{loadError}</p>}
-            {loading ? <p role="status" className="text-white/60 py-10 text-center font-sans text-sm">Cargando encuentros…</p> : upcoming.length === 0 ? (
-              <div className="text-center py-20"><Calendar size={40} className="text-white/25 mx-auto mb-4" /><p className="font-serif text-white/60 text-[17px]">Aún no hay eventos programados.</p></div>
+            {loadError && <p role="alert" className="text-red-600 text-sm pb-4">{loadError}</p>}
+            {loading ? <p role="status" className="text-calm-muted py-10 text-center font-sans text-sm">Cargando encuentros…</p> : upcoming.length === 0 ? (
+              <div className="text-center py-20"><Calendar size={40} className="text-calm-muted mx-auto mb-4" /><p className="font-serif text-calm-muted text-[17px]">Aún no hay eventos programados.</p></div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-8">
                 {upcoming.map((ev, i) => (

@@ -12,15 +12,15 @@ const ROLE_LABELS = {
   mentor: ['Mentor', 'Mentor'], pastoral_care: ['Cuidado Pastoral', 'Pastoral Care'],
 };
 
+/** Large centered avatar that overlaps the cover, with name, email, role and share. */
 export default function ProfileIdentity() {
   const { user, checkAppState } = useAuth();
   const tx = useTx();
   const [uploading, setUploading] = useState(false);
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(user.profile_name || user.full_name || '');
-  const role = ROLE_LABELS[user.role] || ['Miembro', 'Member'];
-
   const [pickedFile, setPickedFile] = useState(null);
+  const role = ROLE_LABELS[user.role] || ['Miembro', 'Member'];
 
   const pickAvatar = (e) => {
     const file = e.target.files?.[0];
@@ -55,12 +55,12 @@ export default function ProfileIdentity() {
   };
 
   return (
-    <section className="rounded-3xl border border-calm-line bg-calm-paper p-6 text-center">
-      <div className="relative mx-auto h-28 w-28">
-        <div className="h-full w-full overflow-hidden rounded-full border-4 border-calm-bg bg-calm-sand ring-1 ring-calm-line">
-          {user.avatar_url ? <img src={user.avatar_url} alt="" className="h-full w-full object-cover" /> : <User size={44} className="m-auto mt-7 text-calm-sage" />}
+    <section className="relative z-10 -mt-16 px-6 pb-6 text-center sm:-mt-20">
+      <div className="relative mx-auto h-32 w-32 sm:h-40 sm:w-40">
+        <div className="h-full w-full overflow-hidden rounded-full border-4 border-calm-paper bg-calm-sand shadow-lg ring-1 ring-calm-line">
+          {user.avatar_url ? <img src={user.avatar_url} alt="" className="h-full w-full object-cover" /> : <User size={56} className="m-auto mt-9 text-calm-sage sm:mt-12" />}
         </div>
-        <label className="absolute -bottom-1 -right-1 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-4 border-calm-paper bg-calm-sage text-calm-paper" aria-label={tx('Cambiar foto', 'Change photo')}>
+        <label className="absolute bottom-0 right-0 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-4 border-calm-paper bg-calm-sage text-calm-paper" aria-label={tx('Cambiar foto', 'Change photo')}>
           {uploading ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-calm-paper border-t-transparent" /> : <Camera size={16} />}
           <input type="file" accept="image/*" className="hidden" onChange={pickAvatar} disabled={uploading} />
         </label>
@@ -74,7 +74,7 @@ export default function ProfileIdentity() {
         </div>
       ) : (
         <div className="mt-4 flex items-center justify-center gap-1">
-          <h1 className="font-display text-3xl leading-tight text-calm-ink">{user.profile_name || user.full_name}</h1>
+          <h1 className="font-display text-3xl leading-tight text-calm-ink sm:text-4xl">{user.profile_name || user.full_name}</h1>
           <button onClick={() => setEditing(true)} aria-label={tx('Editar nombre', 'Edit name')} className="flex h-10 w-10 items-center justify-center rounded-full text-calm-muted hover:text-calm-sage"><Pencil size={15} /></button>
         </div>
       )}

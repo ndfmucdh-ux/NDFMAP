@@ -239,14 +239,14 @@ export default function PlanesLectura() {
                   <img src={plan.image_url} alt="" onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=700&q=80"; }} className={`w-full h-full object-cover transition-transform duration-700 ${isOpen ? "scale-105" : "group-hover:scale-105"}`} />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/60 to-transparent" />
                   <div className="absolute top-4 left-4 z-10">
-                    <span className={`bg-black/65 text-ndfm-cream border border-white/25 font-sans text-[10px] font-bold uppercase tracking-[2px] px-4 py-1.5 rounded-full backdrop-blur-md`}>
+                    <span className={`bg-black/65 text-on-image border border-white/25 font-sans text-[10px] font-bold uppercase tracking-[2px] px-4 py-1.5 rounded-full backdrop-blur-md`}>
                       {catLabel(plan.category)}
                     </span>
                   </div>
                   {isAdmin && (
                     <div className="absolute top-4 right-4 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button onClick={(e) => { e.stopPropagation(); handleEditPlan(plan); }} className="w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg"><Edit size={13} /></button>
-                      {isDbPlan && <button onClick={(e) => { e.stopPropagation(); handleDeleteDbPlan(plan.id); }} className="w-8 h-8 bg-red-500/80 rounded-full flex items-center justify-center text-white hover:bg-red-500 shadow-lg"><Trash2 size={13} /></button>}
+                      <button onClick={(e) => { e.stopPropagation(); handleEditPlan(plan); }} className="w-8 h-8 bg-calm-paper border border-calm-line rounded-full flex items-center justify-center text-calm-ink hover:bg-calm-sand shadow-lg"><Edit size={13} /></button>
+                      {isDbPlan && <button onClick={(e) => { e.stopPropagation(); handleDeleteDbPlan(plan.id); }} className="w-8 h-8 bg-red-500/80 rounded-full flex items-center justify-center text-on-primary hover:bg-red-500 shadow-lg"><Trash2 size={13} /></button>}
                     </div>
                   )}
                   </div>
@@ -266,26 +266,26 @@ export default function PlanesLectura() {
                     {/* Action Bar */}
                     <div className="flex items-center justify-between flex-wrap gap-3 mb-6">
                       <div className="flex items-center gap-3">
-                        <span className="bg-white/5 text-white/60 font-sans text-[11px] px-3 py-2 rounded-full flex items-center gap-1.5">
+                        <span className="bg-calm-sand/60 text-calm-muted font-sans text-[11px] px-3 py-2 rounded-full flex items-center gap-1.5">
                           <Users size={12} aria-hidden="true" /> {t('plans.participants', { count: formatNumber(plan.participants_count) })}
                         </span>
                       </div>
                       <div className="flex gap-2">
-                        <button onClick={() => setQrData({ url: `${window.location.origin}/planes-lectura?id=${plan.id}`, title: plan.title })} aria-label={t('plans.qrAria')} className="min-h-11 min-w-11 flex items-center justify-center bg-white/5 text-white/60 hover:text-ndfm-gold border border-white/10 rounded-full"><QrCode size={16} /></button>
+                        <button onClick={() => setQrData({ url: `${window.location.origin}/planes-lectura?id=${plan.id}`, title: plan.title })} aria-label={t('plans.qrAria')} className="min-h-11 min-w-11 flex items-center justify-center bg-calm-sand/60 text-calm-muted hover:text-calm-sage border border-calm-line rounded-full"><QrCode size={16} /></button>
                         <button onClick={() => {
                           if (navigator.share) navigator.share({ title: plan.title, url: `${window.location.origin}/planes-lectura?id=${plan.id}` }).catch(() => {});
                           else { navigator.clipboard.writeText(`${window.location.origin}/planes-lectura?id=${plan.id}`); toast.success(t('plans.toasts.linkCopied')); }
-                        }} aria-label={t('plans.shareAria')} className="min-h-11 min-w-11 flex items-center justify-center bg-white/5 text-white/60 hover:text-ndfm-gold border border-white/10 rounded-full"><Share size={16} /></button>
+                        }} aria-label={t('plans.shareAria')} className="min-h-11 min-w-11 flex items-center justify-center bg-calm-sand/60 text-calm-muted hover:text-calm-sage border border-calm-line rounded-full"><Share size={16} /></button>
                       </div>
                     </div>
 
                     {/* Join or Interactive Day View */}
                     {!prog ? (
                       <div className="flex flex-col sm:flex-row gap-3 mb-6">
-                        <button onClick={() => handleJoinPlan(plan, false)} className="flex-1 flex items-center justify-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] py-3.5 rounded-full shadow-gold hover:bg-ndfm-gold-light transition-all">
+                        <button onClick={() => handleJoinPlan(plan, false)} className="flex-1 flex items-center justify-center gap-2 bg-calm-sage text-calm-paper font-sans font-bold text-[13px] py-3.5 rounded-full shadow-lg hover:bg-calm-ink transition-all">
                           <Globe size={16} aria-hidden="true" /> {t('plans.start')}
                         </button>
-                        <button onClick={() => handleJoinPlan(plan, true)} className="flex-1 flex items-center justify-center gap-2 bg-white/5 text-white/70 font-sans font-bold text-[13px] py-3.5 rounded-full border border-white/15 hover:border-ndfm-gold/40 transition-all">
+                        <button onClick={() => handleJoinPlan(plan, true)} className="flex-1 flex items-center justify-center gap-2 bg-calm-sand/60 text-calm-muted font-sans font-bold text-[13px] py-3.5 rounded-full border border-calm-line hover:border-calm-sage/40 transition-all">
                           <Lock size={16} aria-hidden="true" /> {t('plans.private')}
                         </button>
                       </div>
@@ -303,43 +303,43 @@ export default function PlanesLectura() {
 
       {/* QR Modal */}
       {qrData && (
-        <div className="fixed inset-0 z-[200] bg-black/85 flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setQrData(null)}>
-          <div className="bg-ndfm-surface border border-ndfm-gold/30 rounded-3xl p-8 max-w-[320px] w-full text-center shadow-2xl" onClick={e => e.stopPropagation()}>
-            <h3 className="font-serif font-bold text-white text-[18px] mb-2">{qrData.title}</h3>
-            <p className="font-sans text-[12px] text-white/50 mb-4">{t('common.scanToShare')}</p>
+        <div className="fixed inset-0 z-[200] bg-black/70 flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setQrData(null)}>
+          <div className="bg-calm-paper text-calm-ink border border-calm-line rounded-3xl p-8 max-w-[320px] w-full text-center shadow-2xl" onClick={e => e.stopPropagation()}>
+            <h3 className="font-serif font-bold text-calm-ink text-[18px] mb-2">{qrData.title}</h3>
+            <p className="font-sans text-[12px] text-calm-muted mb-4">{t('common.scanToShare')}</p>
             <div className="bg-white p-4 rounded-2xl inline-block mx-auto mb-6 shadow-lg">
               <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData.url)}`} alt="QR" className="w-[180px] h-[180px]" />
             </div>
-            <button onClick={() => setQrData(null)} className="w-full min-h-11 bg-ndfm-gold/10 text-ndfm-gold hover:bg-ndfm-gold hover:text-ndfm-dark font-sans font-bold text-[13px] py-2.5 rounded-full transition-all">{t('common.close')}</button>
+            <button onClick={() => setQrData(null)} className="w-full min-h-11 bg-calm-sand text-calm-sage hover:bg-calm-sage hover:text-calm-paper font-sans font-bold text-[13px] py-2.5 rounded-full transition-all">{t('common.close')}</button>
           </div>
         </div>
       )}
 
       {/* Admin Form */}
       {showAdmin && (
-        <div className="fixed inset-0 z-[100] bg-black/85 flex items-center justify-center p-4 backdrop-blur-sm" onClick={() => setShowAdmin(false)}>
-          <div className="bg-ndfm-surface border border-ndfm-gold/30 rounded-3xl p-6 max-w-[600px] w-full shadow-2xl max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-4 backdrop-blur-sm" onClick={() => setShowAdmin(false)}>
+          <div className="bg-calm-paper text-calm-ink border border-calm-line rounded-3xl p-6 max-w-[600px] w-full shadow-2xl max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
             <div className="flex justify-between items-center mb-6">
-              <h3 className="font-serif font-bold text-white text-[20px]">{adminForm.id ? "Editar" : "Crear"} Plan</h3>
-              <button onClick={() => setShowAdmin(false)} className="text-white/40 hover:text-white"><X size={20} /></button>
+              <h3 className="font-serif font-bold text-calm-ink text-[20px]">{adminForm.id ? "Editar" : "Crear"} Plan</h3>
+              <button onClick={() => setShowAdmin(false)} className="text-calm-muted hover:text-calm-ink"><X size={20} /></button>
             </div>
             <div className="space-y-4">
-              <input value={adminForm.title || ""} onChange={e => setAdminForm({...adminForm, title: e.target.value})} placeholder="Título *" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-serif font-bold focus:border-ndfm-gold outline-none" />
-              <textarea value={adminForm.description || ""} onChange={e => setAdminForm({...adminForm, description: e.target.value})} placeholder="Descripción" rows={2} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none resize-none" />
+              <input value={adminForm.title || ""} onChange={e => setAdminForm({...adminForm, title: e.target.value})} placeholder="Título *" className="w-full px-4 py-3 bg-calm-bg border border-calm-line rounded-xl text-calm-ink font-serif font-bold focus:border-calm-sage outline-none" />
+              <textarea value={adminForm.description || ""} onChange={e => setAdminForm({...adminForm, description: e.target.value})} placeholder="Descripción" rows={2} className="w-full px-4 py-3 bg-calm-bg border border-calm-line rounded-xl text-calm-ink font-sans text-[13px] focus:border-calm-sage outline-none resize-none" />
               <div className="grid grid-cols-2 gap-3">
                 <SelectionSheet label={lang === 'en' ? 'Category' : 'Categoría'} hideLabel className="min-w-0" value={adminForm.category || 'Fe'} onChange={category => setAdminForm(current => ({ ...current, category }))} options={CATEGORIES.filter(c => c !== 'Todos').map(c => ({ value: c, label: catLabel(c) }))} />
                 <SelectionSheet label={lang === 'en' ? 'Difficulty' : 'Dificultad'} hideLabel className="min-w-0" value={adminForm.difficulty || 'Principiante'} onChange={difficulty => setAdminForm(current => ({ ...current, difficulty }))} options={['Principiante', 'Intermedio', 'Avanzado'].map(level => ({ value: level, label: localizeLevel(level, lang) }))} />
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <input type="number" value={adminForm.duration_days || ""} onChange={e => setAdminForm({...adminForm, duration_days: parseInt(e.target.value) || 0})} placeholder="Duración (días)" className="px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
-                <input type="number" value={adminForm.points_reward || ""} onChange={e => setAdminForm({...adminForm, points_reward: parseInt(e.target.value) || 0})} placeholder="Puntos" className="px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
+                <input type="number" value={adminForm.duration_days || ""} onChange={e => setAdminForm({...adminForm, duration_days: parseInt(e.target.value) || 0})} placeholder="Duración (días)" className="px-4 py-3 bg-calm-bg border border-calm-line rounded-xl text-calm-ink font-sans text-[13px] focus:border-calm-sage outline-none" />
+                <input type="number" value={adminForm.points_reward || ""} onChange={e => setAdminForm({...adminForm, points_reward: parseInt(e.target.value) || 0})} placeholder="Puntos" className="px-4 py-3 bg-calm-bg border border-calm-line rounded-xl text-calm-ink font-sans text-[13px] focus:border-calm-sage outline-none" />
               </div>
-              <input value={adminForm.badge_name || ""} onChange={e => setAdminForm({...adminForm, badge_name: e.target.value})} placeholder="Nombre del Badge" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:border-ndfm-gold outline-none" />
+              <input value={adminForm.badge_name || ""} onChange={e => setAdminForm({...adminForm, badge_name: e.target.value})} placeholder="Nombre del Badge" className="w-full px-4 py-3 bg-calm-bg border border-calm-line rounded-xl text-calm-ink font-sans text-[13px] focus:border-calm-sage outline-none" />
               <div>
-                <label className="block font-sans text-[11px] text-white/50 mb-2">Imagen</label>
-                {adminForm.image_url && <img src={adminForm.image_url} className="h-24 w-full object-cover rounded-xl mb-3 border border-white/10" />}
-                <label className="flex items-center justify-center gap-2 w-full bg-black/30 border border-white/15 rounded-xl py-3 cursor-pointer hover:bg-white/5">
-                  <Upload size={14} className="text-ndfm-gold" /> <span className="font-sans text-[12px] font-bold text-white">Subir Imagen</span>
+                <label className="block font-sans text-[11px] text-calm-muted mb-2">Imagen</label>
+                {adminForm.image_url && <img src={adminForm.image_url} className="h-24 w-full object-cover rounded-xl mb-3 border border-calm-line" />}
+                <label className="flex items-center justify-center gap-2 w-full bg-calm-sand/60 border border-calm-line rounded-xl py-3 cursor-pointer hover:bg-calm-sand/60">
+                  <Upload size={14} className="text-calm-sage" /> <span className="font-sans text-[12px] font-bold text-calm-ink">Subir Imagen</span>
                   <input type="file" className="hidden" accept="image/*" onChange={async (e) => {
                     const file = e.target.files[0]; if (!file) return;
                     const { file_url } = await base44.integrations.Core.UploadFile({ file });
@@ -349,12 +349,12 @@ export default function PlanesLectura() {
                 <AiImageGenerator onImageGenerated={(url) => setAdminForm({...adminForm, image_url: url})} contextHint="reading plan cover for church" />
               </div>
               <div>
-                <label className="block font-sans text-[11px] text-white/50 mb-2">Contenido (Markdown)</label>
-                <textarea value={adminForm.content || ""} onChange={e => setAdminForm({...adminForm, content: e.target.value})} rows={8} placeholder="### Día 1 — Título&#10;Contenido del día..." className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-mono text-[12px] focus:border-ndfm-gold outline-none resize-y" />
+                <label className="block font-sans text-[11px] text-calm-muted mb-2">Contenido (Markdown)</label>
+                <textarea value={adminForm.content || ""} onChange={e => setAdminForm({...adminForm, content: e.target.value})} rows={8} placeholder="### Día 1 — Título&#10;Contenido del día..." className="w-full px-4 py-3 bg-calm-bg border border-calm-line rounded-xl text-calm-ink font-mono text-[12px] focus:border-calm-sage outline-none resize-y" />
               </div>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" checked={adminForm.featured || false} onChange={e => setAdminForm({...adminForm, featured: e.target.checked})} className="rounded" />
-                <span className="font-sans text-[13px] text-white/70">Destacado</span>
+                <span className="font-sans text-[13px] text-calm-muted">Destacado</span>
               </label>
               <button onClick={async () => {
                 if (!adminForm.title) return;
@@ -384,8 +384,8 @@ Escribe todo en español.`,
                 {saving ? <div className="w-4 h-4 border-2 border-purple-300 border-t-transparent rounded-full animate-spin" /> : <><Wand2 size={15} /> Generar Contenido con IA</>}
               </button>
               {adminForm.id && (
-                <button onClick={handleSaveDbPlan} disabled={saving || !adminForm.title} className="w-full py-3.5 mt-2 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 flex items-center justify-center gap-2">
-                  {saving ? <div className="w-4 h-4 border-2 border-ndfm-dark border-t-transparent rounded-full animate-spin" /> : <><Save size={16} /> Guardar Cambios</>}
+                <button onClick={handleSaveDbPlan} disabled={saving || !adminForm.title} className="w-full py-3.5 mt-2 rounded-xl bg-calm-sage text-calm-paper font-sans font-bold text-[14px] shadow-lg hover:bg-calm-ink disabled:opacity-40 flex items-center justify-center gap-2">
+                  {saving ? <div className="w-4 h-4 border-2 border-calm-paper border-t-transparent rounded-full animate-spin" /> : <><Save size={16} /> Guardar Cambios</>}
                 </button>
               )}
               <button onClick={async () => {
@@ -397,8 +397,8 @@ Escribe todo en español.`,
                   base44.entities.PlanLectura.list("-created_date", 100).then(setDbPlans);
                 } catch(e) { toast.error("Error creando plan"); }
                 setSaving(false);
-              }} disabled={saving || !adminForm.title} className="w-full py-3.5 mt-2 rounded-xl bg-white/10 text-white border border-white/15 font-sans font-bold text-[14px] hover:bg-white/15 disabled:opacity-40 flex items-center justify-center gap-2">
-                {saving ? <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <><Plus size={16} /> Crear como Nuevo Plan</>}
+              }} disabled={saving || !adminForm.title} className="w-full py-3.5 mt-2 rounded-xl bg-calm-sand text-calm-ink border border-calm-line font-sans font-bold text-[14px] hover:bg-white/15 disabled:opacity-40 flex items-center justify-center gap-2">
+                {saving ? <div className="w-4 h-4 border-2 border-on-primary border-t-transparent rounded-full animate-spin" /> : <><Plus size={16} /> Crear como Nuevo Plan</>}
               </button>
             </div>
           </div>

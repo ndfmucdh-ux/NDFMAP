@@ -440,38 +440,38 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
       </div>
 
       {showForm && (
-        <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-4 backdrop-blur-sm" onClick={() => setShowForm(false)}>
-          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-6 md:p-8 max-w-[800px] w-full shadow-2xl max-h-[95vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-4 backdrop-blur-sm" onClick={() => setShowForm(false)}>
+          <div className="bg-calm-paper text-calm-ink border border-calm-line rounded-3xl p-6 md:p-8 max-w-[800px] w-full shadow-2xl max-h-[95vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
-              <h3 className="font-serif font-bold text-white text-[22px]">Crear Devocional Enriquecido</h3>
+              <h3 className="font-serif font-bold text-calm-ink text-[22px]">Crear Devocional Enriquecido</h3>
               <div className="flex items-center gap-3">
-                <label className={`flex items-center gap-2 ${extracting ? 'bg-purple-500/50' : 'bg-purple-500'} hover:bg-purple-400 text-white font-sans font-bold text-[12px] px-4 py-2 rounded-full cursor-pointer transition-colors shadow-lg`}>
-                  {extracting ? <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <Wand2 size={14} />}
+                <label className={`flex items-center gap-2 ${extracting ? 'bg-purple-500/50' : 'bg-purple-500'} hover:bg-purple-400 text-on-primary font-sans font-bold text-[12px] px-4 py-2 rounded-full cursor-pointer transition-colors shadow-lg`}>
+                  {extracting ? <div className="w-3 h-3 border-2 border-on-primary border-t-transparent rounded-full animate-spin" /> : <Wand2 size={14} />}
                   {extracting ? "Analizando..." : "Subida IA (Bulk)"}
                   <input type="file" multiple accept=".txt,.pdf,.docx,.doc,.md,.markdown,.json,.html,.csv,.rtf" onChange={handleExtractFromDocument} disabled={extracting} className="hidden" />
                 </label>
-                <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button>
+                <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-calm-sand text-calm-muted"><X size={18}/></button>
               </div>
             </div>
             <div className="space-y-5">
-              <div className="bg-black/20 rounded-2xl p-6 border border-white/5 text-center">
-                <label className="block font-sans text-[12px] text-white/50 mb-3">Portada del Devocional</label>
+              <div className="bg-calm-sand/60 rounded-2xl p-6 border border-calm-line text-center">
+                <label className="block font-sans text-[12px] text-calm-muted mb-3">Portada del Devocional</label>
                 <input type="file" accept="image/*" onChange={async (e) => {
                   const file = e.target.files[0]; if (!file) return; setSaving(true);
                   try { const { file_url } = await base44.integrations.Core.UploadFile({ file }); setFormData({...formData, image_url: file_url}); } catch(err) { console.error(err); toast.error("Error al subir la imagen."); }
                   setSaving(false);
-                }} className="mx-auto block text-[13px] text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-ndfm-gold/20 file:text-ndfm-gold cursor-pointer" />
+                }} className="mx-auto block text-[13px] text-calm-muted file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[12px] file:font-sans file:font-bold file:bg-calm-sage/20 file:text-calm-sage cursor-pointer" />
                 {formData.image_url && <img src={formData.image_url} alt="" className="mt-4 h-32 rounded-xl object-cover mx-auto shadow-lg" />}
                 <AiImageGenerator onImageGenerated={(url) => setFormData({...formData, image_url: url})} contextHint="devotional cover, spiritual and warm" />
               </div>
-              <input value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} placeholder="Título *" className="w-full px-4 py-3.5 font-serif text-[18px] font-bold bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
-              <input value={formData.subtitulo} onChange={e => setFormData({...formData, subtitulo: e.target.value})} placeholder="Subtítulo" className="w-full px-4 py-3 font-serif text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+              <input value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} placeholder="Título *" className="w-full px-4 py-3.5 font-serif text-[18px] font-bold bg-calm-bg border border-calm-line rounded-xl focus:border-calm-sage text-calm-ink" />
+              <input value={formData.subtitulo} onChange={e => setFormData({...formData, subtitulo: e.target.value})} placeholder="Subtítulo" className="w-full px-4 py-3 font-serif text-[14px] bg-calm-bg border border-calm-line rounded-xl focus:border-calm-sage text-calm-ink" />
               <div className="grid grid-cols-2 gap-4">
-                <input value={formData.dia} onChange={e => setFormData({...formData, dia: e.target.value})} placeholder="Día (ej: Día 1)" className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
-                <input type="date" value={formData.fecha} onChange={e => setFormData({...formData, fecha: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white" />
+                <input value={formData.dia} onChange={e => setFormData({...formData, dia: e.target.value})} placeholder="Día (ej: Día 1)" className="w-full px-4 py-3 font-sans text-[13px] bg-calm-bg border border-calm-line rounded-xl focus:border-calm-sage text-calm-ink" />
+                <input type="date" value={formData.fecha} onChange={e => setFormData({...formData, fecha: e.target.value})} className="w-full px-4 py-3 font-sans text-[13px] bg-calm-bg border border-calm-line rounded-xl focus:border-calm-sage text-calm-ink" />
               </div>
               <SelectionSheet label={lang === 'en' ? 'Category' : 'Categoría'} hideLabel value={formData.categoria} onChange={categoria => setFormData(current => ({ ...current, categoria }))} options={CATEGORIES.filter(c => c !== 'Todos').map(c => ({ value: c, label: catLabel(c) }))} />
-              <textarea value={formData.versiculo} onChange={e => setFormData({...formData, versiculo: e.target.value})} placeholder="Versículo Clave" rows={2} className="w-full px-4 py-3 font-serif italic text-[14px] bg-white/5 border border-white/10 rounded-xl focus:border-ndfm-gold text-white resize-none" />
+              <textarea value={formData.versiculo} onChange={e => setFormData({...formData, versiculo: e.target.value})} placeholder="Versículo Clave" rows={2} className="w-full px-4 py-3 font-serif italic text-[14px] bg-calm-bg border border-calm-line rounded-xl focus:border-calm-sage text-calm-ink resize-none" />
               <div className="bg-white rounded-xl overflow-hidden text-black mb-4">
                 <div className="bg-slate-100 px-4 py-2 font-sans text-[12px] font-bold text-slate-500 border-b">Reflexión *</div>
                 <ReactQuill theme="snow" value={formData.reflexion} onChange={val => setFormData({...formData, reflexion: val})} modules={quillModules} className="h-[200px] border-none" />
@@ -482,7 +482,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
               </div>
               <div className="pt-10 space-y-3">
                 {formData.id && (
-                  <button onClick={handleSave} disabled={saving || !formData.title || !formData.reflexion} className="w-full py-4 rounded-full bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 flex items-center justify-center gap-2">
+                  <button onClick={handleSave} disabled={saving || !formData.title || !formData.reflexion} className="w-full py-4 rounded-full bg-calm-sage text-calm-paper font-sans font-bold text-[14px] shadow-lg hover:bg-calm-ink disabled:opacity-40 flex items-center justify-center gap-2">
                     {saving ? "Guardando..." : <><Save size={16} /> Guardar Cambios</>}
                   </button>
                 )}
@@ -501,7 +501,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
                     toast.error("Error al crear el devocional. Intenta de nuevo.");
                   }
                   setSaving(false);
-                }} disabled={saving || !formData.title || !formData.reflexion} className={`w-full py-4 rounded-full font-sans font-bold text-[14px] disabled:opacity-40 flex items-center justify-center gap-2 ${formData.id ? "bg-white/10 text-white border border-white/15 hover:bg-white/15" : "bg-ndfm-gold text-ndfm-dark shadow-gold hover:bg-ndfm-gold-light"}`}>
+                }} disabled={saving || !formData.title || !formData.reflexion} className={`w-full py-4 rounded-full font-sans font-bold text-[14px] disabled:opacity-40 flex items-center justify-center gap-2 ${formData.id ? "bg-calm-sand text-calm-ink border border-calm-line hover:bg-calm-sand/80" : "bg-calm-sage text-calm-paper shadow-lg hover:bg-calm-ink"}`}>
                   {saving ? "Creando..." : <><Plus size={16} /> Crear Nuevo Devocional</>}
                 </button>
               </div>
@@ -511,14 +511,14 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
       )}
 
       {qrData && (
-        <div className="fixed inset-0 z-[200] bg-black/85 flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setQrData(null)}>
-          <div className="bg-ndfm-surface border border-ndfm-gold/30 rounded-3xl p-8 max-w-[320px] w-full text-center shadow-2xl" onClick={e => e.stopPropagation()}>
-            <h3 className="font-serif font-bold text-white text-[18px] mb-2">{qrData.title}</h3>
-            <p className="font-sans text-[12px] text-white/50 mb-6">{t('common.scanToShare')}</p>
+        <div className="fixed inset-0 z-[200] bg-black/70 flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setQrData(null)}>
+          <div className="bg-calm-paper text-calm-ink border border-calm-line rounded-3xl p-8 max-w-[320px] w-full text-center shadow-2xl" onClick={e => e.stopPropagation()}>
+            <h3 className="font-serif font-bold text-calm-ink text-[18px] mb-2">{qrData.title}</h3>
+            <p className="font-sans text-[12px] text-calm-muted mb-6">{t('common.scanToShare')}</p>
             <div className="bg-white p-4 rounded-2xl inline-block mx-auto mb-6 shadow-lg">
               <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData.url)}`} alt="QR" className="w-[180px] h-[180px] object-contain" />
             </div>
-            <button onClick={() => setQrData(null)} className="w-full min-h-11 bg-ndfm-gold/10 text-ndfm-gold hover:bg-ndfm-gold hover:text-ndfm-dark font-sans font-bold text-[13px] py-2.5 rounded-full transition-all">{t('common.close')}</button>
+            <button onClick={() => setQrData(null)} className="w-full min-h-11 bg-calm-sand text-calm-sage hover:bg-calm-sage hover:text-calm-paper font-sans font-bold text-[13px] py-2.5 rounded-full transition-all">{t('common.close')}</button>
           </div>
         </div>
       )}
