@@ -49,6 +49,7 @@ export default function PlanesLectura() {
   const [expandedId, setExpandedId] = useState(null);
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [searchQuery, setSearchQuery] = useState("");
+  const [statusTab, setStatusTab] = useState('all');
   const { records: myProgress, setRecords: setMyProgress, createRecord: joinPlan } = useOptimisticRecords('PlanLecturaProgreso');
   const [qrData, setQrData] = useState(null);
   const [dbPlans, setDbPlans] = useState([]);
@@ -156,7 +157,10 @@ export default function PlanesLectura() {
     const catMatch = activeCategory === "Todos" || p.category === activeCategory;
     const q = searchQuery.toLowerCase();
     const searchMatch = !searchQuery || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
-    return catMatch && searchMatch;
+    const prog = myProgress.find(x => x.plan_id === p.id);
+    const done = prog && prog.completed_days.length >= p.duration_days;
+    const statusMatch = statusTab === 'all' || (statusTab === 'progress' && prog && !done) || (statusTab === 'done' && done) || (statusTab === 'new' && !prog);
+    return catMatch && searchMatch && statusMatch;
   });
 
   const featured = allPlans.filter(p => p.featured);
@@ -195,6 +199,12 @@ export default function PlanesLectura() {
             onOpen={id => setExpandedId(id)} />
         )}
         <div className="flex flex-col gap-4 mb-6">
+          <div role="tablist" className="flex gap-6 overflow-x-auto border-b border-calm-line">
+            {[['all', 'Todos los planes', 'All plans'], ['progress', 'En progreso', 'In progress'], ['done', 'Completados', 'Completed'], ['new', 'Sin empezar', 'Not started']].map(([k, es, en]) => (
+              <button key={k} role="tab" aria-selected={statusTab === k} onClick={() => { setStatusTab(k); setExpandedId(null); }}
+                className={`-mb-px min-h-11 shrink-0 whitespace-nowrap border-b-2 px-1 font-body text-sm font-semibold ${statusTab === k ? 'border-calm-sage text-calm-ink' : 'border-transparent text-calm-muted'}`}>{lang === 'en' ? en : es}</button>
+            ))}
+          </div>
           <div role="group" aria-label={t('reading.categoriesAria')} className="calm-chip-strip">
             {CATEGORIES.map(cat => (
               <button key={cat} onClick={() => { setActiveCategory(cat); setExpandedId(null); }} aria-pressed={activeCategory === cat}
@@ -229,8 +239,7 @@ export default function PlanesLectura() {
             const isDbPlan = !String(plan.id).startsWith("p");
 
             return (
-              <div key={plan.id} className={`relative rounded-2xl overflow-hidden bg-calm-paper transition-colors ${isOpen ? 'md:col-span-2 lg:col-span-3 border-2 border-calm-sage' : 'border border-calm-line hover:border-calm-sage'}`}>
-                <AwakenWatermark />
+              <div key={plan.id} className={`card-soft relative overflow-hidden transition-colors ${isOpen ? 'md:col-span-2 lg:col-span-3 !border-calm-sage' : 'hover:!border-calm-sage'}`}>
                 <div id={`plan-${plan.id}`} role="button" tabIndex={0} aria-expanded={isOpen} aria-label={t('plans.openPlan', { title: plan.title })} className="reading-photo-header relative h-[140px] overflow-hidden cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage" onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedId(isOpen ? null : plan.id); } }} onClick={() => {
                 const newId = isOpen ? null : plan.id;
                 setExpandedId(newId);
@@ -255,7 +264,7 @@ export default function PlanesLectura() {
                       <span className="inline-flex items-center gap-1"><Clock size={12} aria-hidden="true" /> {t('plans.days', { count: formatNumber(plan.duration_days) })}</span>
                       <span className="inline-flex items-center gap-1"><Star size={12} aria-hidden="true" /> {localizeLevel(plan.difficulty, lang)}</span>
                     </p>
-                    <h3 className="font-heading text-xl font-bold leading-snug text-calm-ink line-clamp-2">{plan.title}</h3>
+                    <h3 className="font-display text-2xl font-medium leading-tight text-calm-ink line-clamp-2">{plan.title}</h3>
                     <p className="font-body text-sm text-calm-muted line-clamp-2">{plan.description}</p>
                     {prog && <div className="mt-2"><div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="h-2 bg-calm-sand rounded-full overflow-hidden"><div className="h-full bg-calm-sage rounded-full" style={{ width: `${pct}%` }} /></div><span className="font-body text-xs text-calm-sage font-semibold mt-2 block">{t('plans.progress', { pct: formatNumber(pct), day: prog.current_day })}</span></div>}
                     <span className="mt-auto inline-flex min-h-11 items-center gap-1.5 border-t border-calm-line pt-2 font-body text-sm font-semibold text-calm-sage">{isOpen ? t('common.close') : lang === 'en' ? 'Open plan' : 'Abrir plan'} <ChevronUp size={15} className={isOpen ? '' : 'rotate-180'} /></span>

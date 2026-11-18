@@ -406,11 +406,7 @@ canvas, pre, code, .recharts-wrapper, .recharts-surface,
 
 /* Safety net for overlays still rendered inline: while one is open, no ancestor may
    create a containing block (transform/filter/contain/will-change), so it stays on screen. */
-#root :has(.fixed.inset-0) {
-  transform: none !important; filter: none !important; contain: none !important;
-  will-change: auto !important; perspective: none !important; animation: none !important;
-  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
-}
+/* (removed: a global :has() selector forced a full style recalculation on every DOM change) */
 
 /* Quick page fade-in to mask reload flash */
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -421,10 +417,7 @@ main {
   background-color: hsl(var(--calm-bg));
 }
 /* Ensure fixed elements don't jank during iOS rubber-banding */
-.fixed:not([class*="bottom-0"]) {
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
+
 /* Prevent text selection on interactive elements during swipe gestures */
 [role="button"], button, a {
   -webkit-touch-callout: none;
@@ -643,9 +636,7 @@ html.light:not(.theme-night), html.theme-day { color-scheme: light; }
   transition: height 0.15s cubic-bezier(0.2, 0, 0, 1) !important;
 }
 /* Smooth reorder transition for non-dragged siblings */
-[data-rfd-draggable-id]:not([style*="position: fixed"]) {
-  transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1) !important;
-}
+
 /* GPU-accelerated dragging element */
 [style*="position: fixed"][data-rfd-draggable-id] {
   transition: none !important;
