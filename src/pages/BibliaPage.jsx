@@ -664,19 +664,22 @@ export default function BibliaPage() {
             </div>
 
             {/* ═══ THE BIBLE TEXT — immediately after continue reading ═══ */}
-            <div className={`rounded-2xl md:rounded-[2.5rem] p-4 md:p-14 shadow-2xl border min-h-[70vh] transition-colors relative bg-calm-paper border-calm-line shadow-lg`}>
+            <div className="card-soft relative min-h-[70vh] p-4 md:p-14">
               
               <div className="text-center mb-6 md:mb-10">
                 <div className="flex items-center justify-center gap-3 md:gap-4">
                   <button disabled={chapter === 1 || loading} aria-label={t('bible.previousChapter')} onClick={() => { setChapter(c => Math.max(1, c - 1)); setVerses([]); }} className={`w-11 h-11 rounded-full flex items-center justify-center transition-all bg-calm-sand hover:bg-calm-line text-calm-muted disabled:opacity-30`}>
                     <ChevronRight size={18} className="rotate-180" />
                   </button>
-                  <h2 className="font-serif font-black text-[28px] md:text-[56px] leading-none">{book.name} <span className="text-calm-sage">{chapter}</span></h2>
+                  <div className="min-w-0">
+                    <p className="font-body text-[11px] font-semibold uppercase tracking-[0.3em] text-calm-accent">— {t('bible.chapter') === 'bible.chapter' ? 'Capítulo' : t('bible.chapter')} {chapter} —</p>
+                    <h2 className="mt-1 font-display text-[36px] font-medium leading-none text-calm-ink md:text-[60px]">{book.name}</h2>
+                  </div>
                   <button disabled={chapter === book.chapters || loading} aria-label={t('bible.nextChapter')} onClick={() => { setChapter(c => Math.min(book.chapters, c + 1)); setVerses([]); }} className={`w-11 h-11 rounded-full flex items-center justify-center transition-all bg-calm-sand hover:bg-calm-line text-calm-muted disabled:opacity-30`}>
                     <ChevronRight size={18} />
                   </button>
                 </div>
-                <div className="w-12 md:w-16 h-1 bg-calm-sage mx-auto rounded-full mt-3" />
+                <div className="mx-auto mt-4 flex w-40 items-center gap-2" aria-hidden="true"><span className="h-px flex-1 bg-calm-accent/50" /><span className="h-1.5 w-1.5 rotate-45 bg-calm-accent" /><span className="h-px flex-1 bg-calm-accent/50" /></div>
               </div>
 
               {/* Audio Player + AI Chapter Summary + Immersive Mode */}
@@ -705,7 +708,7 @@ export default function BibliaPage() {
                   <button onClick={() => setReloadKey(k => k + 1)} className="mt-5 inline-flex min-h-11 items-center rounded-full bg-calm-sage px-6 text-sm font-sans text-calm-paper">{t('common.retry')}</button>
                 </div>
               ) : (
-                <div id="bible-reading-area" lang={VERSIONS.find(v => v.id === version)?.lang || 'es'} className="max-w-[800px] mx-auto space-y-0">
+                <div id="bible-reading-area" lang={VERSIONS.find(v => v.id === version)?.lang || 'es'} className="max-w-[680px] mx-auto space-y-1">
                   {verses.map((v) => {
                     const id = `${version}-${book.id}-${chapter}-${v.verse}`;
                     const hlColor = highlighted[id];
@@ -744,11 +747,11 @@ export default function BibliaPage() {
                       className={`relative rounded-lg py-1.5 pl-3 pr-11 md:px-5 md:pr-12 transition-all duration-300 border ${currentStyle} select-none`}
                     >
                         <div className="flex gap-3 md:gap-4 items-start">
-                          <span className={`font-sans font-bold text-[12px] pt-[3px] md:pt-1 w-5 md:w-6 text-right shrink-0 ${isHigh ? '' : 'text-calm-muted'}`}>
+                          <span className={`font-body font-semibold text-[11px] pt-2 w-5 md:w-6 text-right shrink-0 ${isHigh ? '' : 'text-calm-accent'}`}>
                             {v.verse}
                           </span>
                           <div className="flex-1">
-                            <p className={`font-serif leading-relaxed ${isHigh ? 'font-medium' : ''}`} style={{ fontSize: `${fontSize}px` }}>
+                            <p className={`leading-[1.85] ${isHigh ? 'font-medium' : ''}`} style={{ fontSize: `${fontSize}px`, fontFamily: "'Source Serif 4', Georgia, serif" }}>
                               {v.text}
                             </p>
                             

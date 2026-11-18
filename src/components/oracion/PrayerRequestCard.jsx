@@ -6,19 +6,19 @@ export default function PrayerRequestCard({ p, i, user, isAdmin, tab, notifyingI
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}
-      className="bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl p-6 md:p-8 flex gap-5 items-start hover:border-[rgba(209,171,92,0.4)] hover:shadow-[0_10px_40px_rgba(0,0,0,0.3)] transition-all group"
+      className="card-soft flex items-start gap-5 p-5 md:p-7"
     >
       <div className="flex-1">
         <div className="flex flex-wrap items-center gap-3 mb-4">
-          <span className="font-sans font-black text-ndfm-dark text-[10px] uppercase tracking-widest bg-ndfm-gold px-3 py-1 rounded-full shadow-md">{p.categoria}</span>
-          {p.privacy && p.privacy !== "publica" && <span className="font-sans text-[9px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-white/40 border border-white/10">{p.privacy === "lideres" ? "🔒 Líderes" : "🤫 Privada"}</span>}
+          <span className="whitespace-nowrap font-body font-semibold text-calm-paper text-[11px] uppercase tracking-widest bg-calm-sage px-3 py-1 rounded-full">{p.categoria}</span>
+          {p.privacy && p.privacy !== "publica" && <span className="font-sans text-[9px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap bg-calm-sand text-calm-muted border border-calm-line">{p.privacy === "lideres" ? "🔒 Líderes" : "🤫 Privada"}</span>}
           {p.assigned_intercessor && <span className="font-sans text-[9px] font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-400 border border-purple-500/20">🙏 Intercesor asignado</span>}
-          <span className="font-sans font-bold text-[13px] text-white/80 flex items-center gap-2">
-            <Users size={14} className="text-white/40" /> {p.anonimo ? "Hermano(a) en Cristo" : p.nombre || "Hermano(a) en Cristo"}
+          <span className="font-body font-semibold text-[13px] text-calm-ink flex items-center gap-2">
+            <Users size={14} className="text-calm-sage" /> {p.anonimo ? "Hermano(a) en Cristo" : p.nombre || "Hermano(a) en Cristo"}
           </span>
-          {p.created_date && <span className="font-sans text-[11px] text-white/30 md:ml-auto">{new Date(p.created_date).toLocaleDateString()}</span>}
+          {p.created_date && <span className="font-body text-[12px] text-calm-muted md:ml-auto">{new Date(p.created_date).toLocaleDateString()}</span>}
         </div>
-        <p className="font-serif text-white/90 text-[16px] md:text-[18px] leading-relaxed mb-4 italic">"{p.texto}"</p>
+        <p className="font-display text-calm-ink text-[20px] md:text-[22px] leading-relaxed mb-4">"{p.texto}"</p>
       </div>
 
       <div className="flex flex-col gap-2 shrink-0">
@@ -26,9 +26,9 @@ export default function PrayerRequestCard({ p, i, user, isAdmin, tab, notifyingI
           onClick={() => onPray(p)}
           aria-label="Estoy orando por esta petición"
           aria-pressed={!!user && p.praying_by?.includes(user.email)}
-          className={`flex flex-col items-center justify-center gap-2 w-[72px] h-[72px] rounded-2xl transition-all shadow-lg border ${p.praying_count > 0 ? 'bg-ndfm-gold/10 border-ndfm-gold/40 text-ndfm-gold' : 'bg-black/30 border-white/10 text-white/40 hover:bg-ndfm-gold/10 hover:border-ndfm-gold/40 hover:text-ndfm-gold'}`}
+          className={`flex flex-col items-center justify-center gap-2 w-[72px] h-[72px] rounded-2xl transition-all shadow-lg border ${p.praying_count > 0 ? 'bg-calm-sage/15 border-calm-sage text-calm-sage' : 'bg-calm-sand border-calm-line text-calm-muted hover:bg-ndfm-gold/10 hover:border-ndfm-gold/40 hover:text-ndfm-gold'}`}
         >
-          <Heart size={24} className={p.praying_count > 0 ? "fill-ndfm-gold" : ""} />
+          <Heart size={24} className={p.praying_count > 0 ? "fill-calm-sage" : ""} />
           <span className="font-sans text-[13px] font-black">{p.praying_count || 0}</span>
         </button>
 

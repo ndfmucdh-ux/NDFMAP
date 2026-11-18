@@ -11,6 +11,9 @@ export const MAIN_SECTIONS = [
   { key: 'more', path: '/mas', icon: LayoutGrid, routes: ['/mas', '/perfil', '/notas', '/descargas', '/mis-descargas', '/suscripciones', '/notificaciones', '/mis-envios', '/changelog', '/ministerios-hub', '/donaciones', '/sanctuary', '/admin', '/leaders-dashboard', '/leaders-hub', '/lumina', '/tareas', '/people-crm', '/chat-pastoral', '/equipo-ministerial', '/panel-voluntarios', '/guarderia', '/service-planner', '/av-team', '/production-team', '/floor-managers', '/nacion-kids', '/next-gen', '/next-level', '/generacion-de-fe', '/k-mens', '/k-womens', '/matrimonios', '/red-ucdh', '/apostoles', '/ap-danny-soria', '/ap-damaris-soria'] },
 ];
 
+/** The phone tab bar shows five tabs; Orar and Mensajes live under "Más" there. */
+export const MOBILE_SECTIONS = MAIN_SECTIONS.filter(s => ['home', 'grow', 'connect', 'events', 'more'].includes(s.key));
+
 /** Index of the section that owns this path, or -1. */
 export function activeSectionIndex(pathname) {
   return MAIN_SECTIONS.findIndex(s => s.routes.some(r => pathname === r || pathname.startsWith(r + '/')));

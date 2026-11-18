@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
-import { MAIN_SECTIONS, activeSectionIndex } from "@/data/mainSections";
+import { MAIN_SECTIONS, MOBILE_SECTIONS, activeSectionIndex } from "@/data/mainSections";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import SearchModal from "./SearchModal";
@@ -20,8 +20,10 @@ export default function MobileTabBar() {
   const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
   const lastLocations = useRef({});
 
-  const tabs = MAIN_SECTIONS;
-  const activeIdx = activeSectionIndex(location.pathname);
+  const tabs = MOBILE_SECTIONS;
+  const section = MAIN_SECTIONS[activeSectionIndex(location.pathname)];
+  const activeKey = section ? (tabs.some(t => t.key === section.key) ? section.key : 'more') : null;
+  const activeIdx = activeKey ? tabs.findIndex(t => t.key === activeKey) : -1;
 
   /* Indicator position */
   useLayoutEffect(() => {

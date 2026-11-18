@@ -1,4 +1,4 @@
-import { Users, Radio, Settings, Trash2 } from "lucide-react";
+import { Users, Settings, Trash2 } from "lucide-react";
 
 const CATEGORY_IMAGES = {
   "Intercesión General": "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=600&q=80",
@@ -11,57 +11,33 @@ const CATEGORY_IMAGES = {
   "Emergencia": "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=600&q=80",
 };
 
+/** Prayer room card: soft surface, photo on top, serif title. */
 export default function SalaCard({ sala, onJoin, onEdit, onDelete, isAdmin, isActive }) {
   const activeCount = sala.active_users?.length || 0;
   const img = sala.image_url || CATEGORY_IMAGES[sala.category] || CATEGORY_IMAGES["Intercesión General"];
 
   return (
-    <div
-      onClick={() => onJoin(sala)}
-      className={`relative rounded-2xl overflow-hidden cursor-pointer group transition-all duration-300 border ${isActive ? 'border-ndfm-gold shadow-gold' : 'border-white/10 hover:border-ndfm-gold/40'} bg-ndfm-surface shadow-lg`}
-    >
-      <div className="relative h-[100px] overflow-hidden">
-        <img src={img} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-black/40 to-transparent" />
+    <article onClick={() => onJoin(sala)} className={`card-soft group relative cursor-pointer overflow-hidden transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none ${isActive ? 'ring-2 ring-calm-sage' : ''}`}>
+      <div className="relative h-32 overflow-hidden">
+        <img src={img} alt="" className="h-full w-full object-cover" />
         {activeCount > 0 && (
-          <div className="absolute top-2 left-2 flex items-center gap-1 bg-green-500/90 text-white font-sans text-[9px] font-bold pl-1 pr-2.5 py-0.5 rounded-full shadow-lg">
-            {/* Show up to 3 user avatars */}
-            <div className="flex -space-x-1.5 mr-1">
-              {(sala.active_users || []).slice(0, 3).map((u, i) => (
-                u.avatar ? (
-                  <img key={u.email} src={u.avatar} alt="" className="w-4 h-4 rounded-full object-cover border border-white/80" style={{ zIndex: 3 - i }} />
-                ) : (
-                  <div key={u.email || i} className="w-4 h-4 rounded-full bg-ndfm-gold/80 flex items-center justify-center border border-white/80 text-[6px] font-bold text-ndfm-dark" style={{ zIndex: 3 - i }}>
-                    {u.name?.charAt(0)}
-                  </div>
-                )
-              ))}
-            </div>
-            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-            {activeCount} orando
-          </div>
+          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-calm-paper/95 px-3 py-1 font-body text-[11px] font-semibold text-calm-sage shadow-sm">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-calm-sage" />{activeCount} orando
+          </span>
         )}
-        <div className="absolute top-2 right-2 bg-black/60 backdrop-blur-sm text-ndfm-gold font-sans text-[8px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">
-          {sala.category}
-        </div>
+        <span className="absolute right-3 top-3 max-w-[60%] truncate whitespace-nowrap rounded-full bg-calm-paper/95 px-3 py-1 font-body text-[11px] font-semibold uppercase tracking-wider text-calm-ink shadow-sm">{sala.category}</span>
         {isAdmin && (
-          <div className="absolute bottom-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-            <button onClick={(e) => { e.stopPropagation(); onEdit(sala); }} className="w-6 h-6 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white">
-              <Settings size={10} />
-            </button>
-            <button onClick={(e) => { e.stopPropagation(); onDelete(sala); }} className="w-6 h-6 bg-red-500/80 rounded-full flex items-center justify-center text-white hover:bg-red-500">
-              <Trash2 size={10} />
-            </button>
+          <div className="absolute bottom-2 right-2 z-10 flex gap-1.5 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+            <button aria-label="Editar sala" onClick={(e) => { e.stopPropagation(); onEdit(sala); }} className="flex h-9 w-9 items-center justify-center rounded-full bg-calm-paper text-calm-ink shadow"><Settings size={14} /></button>
+            <button aria-label="Eliminar sala" onClick={(e) => { e.stopPropagation(); onDelete(sala); }} className="flex h-9 w-9 items-center justify-center rounded-full bg-red-600 text-white shadow"><Trash2 size={14} /></button>
           </div>
         )}
       </div>
-      <div className="p-4">
-        <h3 className="font-serif font-bold text-white text-[15px] leading-tight mb-1 group-hover:text-ndfm-gold transition-colors">{sala.name}</h3>
-        {sala.description && <p className="font-sans text-white/40 text-[11px] line-clamp-2 mb-2">{sala.description}</p>}
-        <div className="flex items-center gap-2 text-white/30 font-sans text-[10px]">
-          <Users size={11} /> {activeCount} intercesores activos
-        </div>
+      <div className="p-5">
+        <h3 className="font-display text-2xl leading-tight text-calm-ink">{sala.name}</h3>
+        {sala.description && <p className="mt-1.5 line-clamp-2 font-body text-sm leading-relaxed text-calm-muted">{sala.description}</p>}
+        <p className="mt-3 flex items-center gap-2 font-body text-[13px] text-calm-muted"><Users size={14} className="text-calm-sage" />{activeCount} intercesores activos</p>
       </div>
-    </div>
+    </article>
   );
 }

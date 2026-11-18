@@ -6,7 +6,6 @@ import SermonPdfSummaryCard from "../sermon/SermonPdfSummaryCard";
 import ContentActionBar from "../shared/ContentActionBar";
 import SermonListenButton from "../audio/SermonListenButton";
 import SermonFavoriteButton from "../sermon/SermonFavoriteButton";
-import AwakenWatermark from '@/components/brand/AwakenWatermark';
 
 const FALLBACK_THUMBNAILS = [
   "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700&q=80",
@@ -17,9 +16,7 @@ const FALLBACK_THUMBNAILS = [
   "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=700&q=80",
 ];
 
-function getThumb(s, idx) {
-  return s.thumbnail || FALLBACK_THUMBNAILS[idx % FALLBACK_THUMBNAILS.length];
-}
+const getThumb = (s, idx) => s.thumbnail || FALLBACK_THUMBNAILS[idx % FALLBACK_THUMBNAILS.length];
 
 function getYouTubeId(url) {
   if (!url) return null;
@@ -27,155 +24,75 @@ function getYouTubeId(url) {
   return m ? m[1] : null;
 }
 
+const pill = "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-calm-line bg-calm-sand px-3 py-1 font-body text-[12px] text-calm-muted";
+
+/** Message card: photo with play button, serif title, expands to video, audio and tools. */
 export default function SermonExpandableCard({ s, idx, isAdmin, onUpdated, compact }) {
   const [expanded, setExpanded] = useState(false);
   const ytId = getYouTubeId(s.video_url);
+  const toggle = () => setExpanded(v => !v);
 
   return (
-    <div className="sermon-surface space-y-3">
-      <div className="relative bg-ndfm-surface border border-white/8 rounded-2xl overflow-hidden hover:border-ndfm-gold/40 transition-[border-color] duration-300">
-        <AwakenWatermark />
-        {/* Collapsed header — always visible */}
-        <div
-          role="button"
-          tabIndex={0}
-          onClick={() => setExpanded(!expanded)}
-          onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setExpanded(!expanded); } }}
-          className="w-full text-left cursor-pointer"
-        >
-          <div className="reading-photo-header relative h-[180px] overflow-hidden">
-            <img
-              src={getThumb(s, idx)}
-              alt={s.title}
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover"
-              style={{ backgroundColor: "#171411" }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-            <div className="absolute top-2 right-2 z-10" onClick={e => e.stopPropagation()}>
-              <SermonFavoriteButton sermonId={s.id} />
-            </div>
-            {s.featured && (
-              <span className="absolute top-2 left-2 bg-ndfm-gold/90 text-ndfm-dark font-sans text-[8px] font-black px-2 py-0.5 rounded-full flex items-center gap-1">
-                <Star size={8} /> DESTACADO
-              </span>
-            )}
-            {s.duration && (
-              <span className="absolute bottom-2 right-2 bg-black/70 text-white/70 font-sans text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                <Clock size={8} />{s.duration}
-              </span>
-            )}
-            {s.series && (
-              <span className="absolute bottom-2 left-2 bg-black/60 backdrop-blur-sm text-ndfm-gold font-sans text-[8px] font-bold px-2 py-0.5 rounded-full border border-ndfm-gold/20">
-                {s.series}
-              </span>
-            )}
-            {/* Expand indicator */}
-            <div className="absolute bottom-2 left-1/2 -translate-x-1/2">
-              <ChevronDown size={18} className={`text-white/50 transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
-            </div>
+    <div className="space-y-3">
+      <div className="card-soft overflow-hidden">
+        <div role="button" tabIndex={0} aria-expanded={expanded} onClick={toggle}
+          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }}
+          className="w-full cursor-pointer text-left">
+          <div className="relative aspect-[16/10] overflow-hidden">
+            <img src={getThumb(s, idx)} alt={s.title} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+            <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-calm-accent text-white shadow-lg"><Play size={22} className="ml-0.5" fill="currentColor" /></span>
+            <div className="absolute right-3 top-3 z-10" onClick={e => e.stopPropagation()}><SermonFavoriteButton sermonId={s.id} /></div>
+            {s.featured && <span className={`${pill} absolute left-3 top-3 !bg-calm-paper text-calm-ink`}><Star size={12} className="text-calm-accent" />Destacado</span>}
+            {s.duration && <span className={`${pill} absolute bottom-3 right-3 !bg-calm-paper text-calm-ink`}><Clock size={12} />{s.duration}</span>}
           </div>
-          <div className="p-4 pb-3">
-            <span className="block font-sans text-[9px] font-bold text-ndfm-gold uppercase tracking-wider mb-1">{s.series || s.category}</span>
-            <h4 className="font-serif font-bold text-white text-[15px] leading-tight mb-1">{s.title}</h4>
-            {!compact && <p className="font-sans text-ndfm-gold text-[11px] font-semibold mb-0.5">{s.speaker}</p>}
-            <p className="font-sans text-white/30 text-[10px]">{s.date}</p>
+          <div className="flex items-start gap-3 p-5">
+            <div className="min-w-0 flex-1">
+              <p className="font-body text-[11px] font-semibold uppercase tracking-widest text-calm-accent">{s.series || s.category}</p>
+              <h4 className="mt-1 font-display text-2xl leading-tight text-calm-ink">{s.title}</h4>
+              {!compact && s.speaker && <p className="mt-2 font-body text-sm text-calm-ink">{s.speaker}</p>}
+              {s.date && <p className="mt-0.5 flex items-center gap-1.5 font-body text-[13px] text-calm-muted"><Calendar size={13} />{s.date}</p>}
+            </div>
+            <ChevronDown size={20} className={`mt-1 shrink-0 text-calm-muted transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
           </div>
         </div>
 
-        {/* Expanded content — inline */}
         <AnimatePresence>
           {expanded && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="overflow-hidden"
-            >
-              <div className="px-4 pb-5 space-y-4">
-                {/* Meta pills */}
+            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
+              <div className="space-y-4 px-5 pb-5">
                 <div className="flex flex-wrap items-center gap-2">
-                  {s.speaker && (
-                    <span className="flex items-center gap-1 font-sans text-[10px] text-ndfm-gold bg-ndfm-gold/10 border border-ndfm-gold/20 px-2.5 py-1 rounded-full">
-                      <User size={10} /> {s.speaker}
-                    </span>
-                  )}
-                  {s.date && (
-                    <span className="flex items-center gap-1 font-sans text-[10px] text-white/50 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full">
-                      <Calendar size={10} /> {s.date}
-                    </span>
-                  )}
-                  {s.category && (
-                    <span className="flex items-center gap-1 font-sans text-[10px] text-white/50 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full">
-                      <BookOpen size={10} /> {s.category}
-                    </span>
-                  )}
+                  {s.speaker && <span className={pill}><User size={12} />{s.speaker}</span>}
+                  {s.date && <span className={pill}><Calendar size={12} />{s.date}</span>}
+                  {s.category && <span className={pill}><BookOpen size={12} />{s.category}</span>}
                 </div>
-
-                {/* YouTube embed */}
                 {ytId && (
-                  <div className="rounded-xl overflow-hidden border border-white/10" style={{ paddingBottom: "56.25%", position: "relative" }}>
-                    <iframe
-                      src={`https://www.youtube.com/embed/${ytId}`}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="absolute inset-0 w-full h-full"
-                    />
+                  <div className="relative overflow-hidden rounded-xl border border-calm-line" style={{ paddingBottom: "56.25%" }}>
+                    <iframe title={s.title} src={`https://www.youtube.com/embed/${ytId}`} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen className="absolute inset-0 h-full w-full" />
                   </div>
                 )}
-
-                {/* Non-YouTube video link */}
                 {s.video_url && !ytId && (
-                  <a href={s.video_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-3 hover:border-ndfm-gold/30 transition-colors group">
-                    <div className="w-9 h-9 rounded-lg bg-ndfm-gold/15 flex items-center justify-center shrink-0">
-                      <Play size={14} className="text-ndfm-gold ml-0.5" />
-                    </div>
-                    <span className="font-sans text-[12px] font-bold text-white group-hover:text-ndfm-gold transition-colors">Ver Video</span>
-                    <ExternalLink size={12} className="text-white/20 ml-auto" />
+                  <a href={s.video_url} target="_blank" rel="noopener noreferrer" className="group flex min-h-12 items-center gap-3 rounded-xl border border-calm-line bg-calm-sand p-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-calm-sage text-calm-paper"><Play size={14} className="ml-0.5" /></span>
+                    <span className="font-body text-sm font-semibold text-calm-ink">Ver video</span>
+                    <ExternalLink size={14} className="ml-auto text-calm-muted" />
                   </a>
                 )}
-
-                {/* Audio */}
                 {s.audio_url && (
-                  <div className="bg-white/5 border border-white/10 rounded-xl p-3">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Headphones size={14} className="text-amber-400" />
-                      <span className="font-sans text-[11px] font-bold text-white">Audio</span>
-                    </div>
-                    <audio controls className="w-full" preload="metadata" style={{ height: 36 }}>
-                      <source src={s.audio_url} type="audio/mpeg" />
-                    </audio>
+                  <div className="rounded-xl border border-calm-line bg-calm-sand p-3">
+                    <p className="mb-2 flex items-center gap-2 font-body text-sm font-semibold text-calm-ink"><Headphones size={15} className="text-calm-sage" />Audio</p>
+                    <audio controls className="w-full" preload="metadata" style={{ height: 36 }}><source src={s.audio_url} type="audio/mpeg" /></audio>
                   </div>
                 )}
-
-                {/* Podcast links */}
                 <PodcastLinks applePodcastUrl={s.apple_podcast_url} spotifyUrl={s.spotify_url} className="mt-1" />
-
-                {/* AI Listen button */}
-                {s.ai_summary && (
-                  <SermonListenButton sermon={s} />
-                )}
-
-                {/* Action bar */}
-                <div className="pt-2 border-t border-white/5">
-                  <ContentActionBar
-                    title={s.title}
-                    shareUrl={`${window.location.origin}/sermon?id=${s.id}`}
-                    textContent={`${s.title} — ${s.speaker}`}
-                    sermon={s}
-                    emailSubject={`NDFM Sermón — ${s.title}`}
-                    compact
-                  />
+                {s.ai_summary && <SermonListenButton sermon={s} />}
+                <div className="border-t border-calm-line pt-3">
+                  <ContentActionBar title={s.title} shareUrl={`${window.location.origin}/sermon?id=${s.id}`} textContent={`${s.title} — ${s.speaker}`} sermon={s} emailSubject={`NDFM Sermón — ${s.title}`} compact />
                 </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
-
-      {/* Summary card — always below, expands independently */}
       <SermonPdfSummaryCard sermon={s} isAdmin={isAdmin} onUpdated={onUpdated} />
     </div>
   );

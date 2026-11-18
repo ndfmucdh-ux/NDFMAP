@@ -15,7 +15,7 @@ export default function EventTileCard({ ev, i, isAdmin, registering, registeredE
   return (
     <motion.article initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * 0.05, duration: 0.4 }}
       onClick={() => onSelect(ev)}
-      className="group card-soft relative flex cursor-pointer flex-col gap-4 p-4 sm:flex-row sm:items-stretch sm:p-5">
+      className="group card-soft relative flex min-w-0 cursor-pointer flex-col gap-4 overflow-hidden p-4 sm:flex-row sm:items-stretch sm:p-5">
       <div className="flex w-full shrink-0 flex-row items-center justify-between overflow-hidden rounded-xl bg-calm-sand sm:w-24 sm:flex-col sm:justify-start">
         <p className="w-full bg-calm-sage px-3 py-1.5 text-center font-body text-[11px] font-semibold uppercase tracking-widest text-calm-paper">{DAYS[d.getDay()]}</p>
         <p className="px-3 font-display text-4xl leading-none text-calm-ink sm:py-3 sm:text-5xl">{d.getDate()}</p>
@@ -41,7 +41,7 @@ export default function EventTileCard({ ev, i, isAdmin, registering, registeredE
           </>}
         </div>
       </div>
-      {(ev.image_url || ev.image) && <img src={ev.image_url || ev.image} alt="" loading="lazy" className="h-40 w-full shrink-0 rounded-xl object-cover sm:h-auto sm:w-44" />}
+      {(ev.image_url || ev.image) && <img src={ev.image_url || ev.image} alt="" loading="lazy" className="aspect-[16/9] w-full shrink-0 rounded-xl object-cover sm:aspect-auto sm:h-auto sm:min-h-[8rem] sm:w-44 sm:max-w-[34%]" />}
     </motion.article>
   );
 }

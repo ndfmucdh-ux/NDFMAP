@@ -107,7 +107,6 @@ export default function Home() {
       <Nav />
       <Hero />
       <HomeHeroActions />
-      <HomeUpcomingEvents />
       <Suspense fallback={null}>
         <LiveAlertBanner />
       </Suspense>
@@ -139,6 +138,7 @@ export default function Home() {
       </div>
 
       {!sectionOrder.includes('sermons') && <Suspense fallback={<HomeSectionFallback />}><SermonsTile /></Suspense>}
+      <HomeUpcomingEvents />
       <Footer />
       {editMode && (
         <Suspense fallback={null}>

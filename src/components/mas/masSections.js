@@ -2,6 +2,10 @@ import { User, NotebookPen, Download, FolderDown, Bell, Send, Settings, Church, 
 
 /** Groups shown in the "Más" hub. `access`: undefined = everyone, 'leader' = leadership roles, 'admin' = admins only. */
 export const MAS_SECTIONS = [
+  { id: 'explorar', label: 'Explorar', labelEn: 'Explore', items: [
+    { href: '/oracion', icon: HeartHandshake, label: 'Orar', labelEn: 'Pray', desc: 'Peticiones, salas y círculos de oración.', descEn: 'Requests, rooms, and prayer circles.' },
+    { href: '/mensajes', icon: Sparkles, label: 'Mensajes', labelEn: 'Messages', desc: 'Predicaciones y series para ver y escuchar.', descEn: 'Sermons and series to watch and listen to.' },
+  ] },
   { id: 'cuenta', label: 'Tu cuenta', labelEn: 'Your account', items: [
     { href: '/perfil', icon: User, label: 'Perfil', labelEn: 'Profile', desc: 'Tu foto, datos y familia.', descEn: 'Your photo, details, and family.' },
     { href: '/perfil', icon: Settings, label: 'Configuración', labelEn: 'Settings', desc: 'Tema, idioma y privacidad.', descEn: 'Theme, language, and privacy.' },
