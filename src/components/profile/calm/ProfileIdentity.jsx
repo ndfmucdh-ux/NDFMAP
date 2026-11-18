@@ -20,6 +20,7 @@ export default function ProfileIdentity() {
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(user.profile_name || user.full_name || '');
   const [pickedFile, setPickedFile] = useState(null);
+  const onPhoto = !!user.cover_uri;
   const role = ROLE_LABELS[user.role] || ['Miembro', 'Member'];
 
   const pickAvatar = (e) => {
@@ -55,7 +56,7 @@ export default function ProfileIdentity() {
   };
 
   return (
-    <section className="relative z-10 -mt-12 px-6 pb-6 text-center sm:-mt-14">
+    <section className="relative z-10 px-6 pb-6 pt-16 text-center">
       <div className="relative mx-auto h-24 w-24 sm:h-28 sm:w-28">
         <div className="relative h-full w-full overflow-hidden rounded-full border-4 border-calm-paper bg-calm-sand shadow-lg ring-1 ring-calm-line">
           {user.avatar_url ? <img src={user.avatar_url} alt="" className="absolute inset-0 block h-full w-full max-w-none object-cover" style={{ objectPosition: 'center' }} /> : <div className="flex h-full w-full items-center justify-center"><User size={40} className="text-calm-sage" /></div>}
@@ -74,15 +75,15 @@ export default function ProfileIdentity() {
         </div>
       ) : (
         <div className="mt-4 flex items-center justify-center gap-1">
-          <h1 className="font-display text-3xl leading-tight text-calm-ink sm:text-4xl">{user.profile_name || user.full_name}</h1>
-          <button onClick={() => setEditing(true)} aria-label={tx('Editar nombre', 'Edit name')} className="flex h-10 w-10 items-center justify-center rounded-full text-calm-muted hover:text-calm-sage"><Pencil size={15} /></button>
+          <h1 className={`font-display text-3xl leading-tight sm:text-4xl ${onPhoto ? 'text-on-image' : 'text-calm-ink'}`}>{user.profile_name || user.full_name}</h1>
+          <button onClick={() => setEditing(true)} aria-label={tx('Editar nombre', 'Edit name')} className={`flex h-10 w-10 items-center justify-center rounded-full hover:text-calm-sage ${onPhoto ? 'text-on-image' : 'text-calm-muted'}`}><Pencil size={15} /></button>
         </div>
       )}
 
-      <p className="mt-1 flex items-center justify-center gap-1.5 font-body text-sm text-calm-muted"><Mail size={13} /><span className="truncate">{user.email}</span></p>
+      <p className={`mt-1 flex items-center justify-center gap-1.5 font-body text-sm ${onPhoto ? 'text-on-image' : 'text-calm-muted'}`}><Mail size={13} /><span className="truncate">{user.email}</span></p>
       <div className="mt-4 flex items-center justify-center gap-2">
         <span className="rounded-full bg-calm-sand px-4 py-1.5 font-body text-xs font-semibold text-calm-sage">{tx(...role)}</span>
-        <button onClick={share} aria-label={tx('Compartir perfil', 'Share profile')} className="flex h-9 w-9 items-center justify-center rounded-full border border-calm-line text-calm-muted hover:text-calm-sage"><Share2 size={14} /></button>
+        <button onClick={share} aria-label={tx('Compartir perfil', 'Share profile')} className={`flex h-9 w-9 items-center justify-center rounded-full border ${onPhoto ? 'border-white/50 bg-black/40 text-on-image' : 'border-calm-line text-calm-muted hover:text-calm-sage'}`}><Share2 size={14} /></button>
       </div>
     </section>
   );

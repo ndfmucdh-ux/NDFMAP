@@ -56,7 +56,7 @@ export default function PerfilPage() {
           />
         ) : (
           <>
-          <section className="mb-5 overflow-hidden rounded-3xl border border-calm-line bg-calm-paper lg:mb-6">
+          <section className="relative mb-5 overflow-hidden rounded-3xl border border-calm-line bg-calm-paper lg:mb-6">
             <ProfileCover />
             <ProfileIdentity />
           </section>

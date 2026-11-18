@@ -44,10 +44,11 @@ export default function ProfileCover() {
   };
 
   return (
-    <div className="relative h-28 w-full overflow-hidden bg-calm-sand sm:h-40 lg:h-44">
-      <div className="absolute inset-0 bg-gradient-to-br from-calm-sage/40 via-calm-sand to-calm-paper" aria-hidden="true" />
+    <div className="absolute inset-0 overflow-hidden">
+      {!cover && <div className="absolute inset-0 bg-gradient-to-br from-calm-sage/40 via-calm-sand to-calm-paper" aria-hidden="true" />}
       {cover && <PrivateImage src={cover} alt="" className="absolute inset-0 h-full w-full object-cover" />}
-      <div className="absolute right-3 top-3 flex gap-2">
+      {cover && <div className="absolute inset-0 bg-black/45" aria-hidden="true" />}
+      <div className="absolute right-3 top-3 z-10 flex gap-2">
         <button type="button" onClick={() => input.current?.click()} disabled={busy} className={btn}>
           {busy ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" /> : <Camera size={15} />}
           {cover ? tx('Cambiar portada', 'Change cover') : tx('Añadir portada', 'Add cover')}
