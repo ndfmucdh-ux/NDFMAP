@@ -16,6 +16,7 @@ const SPACE_PAGES = {
   '/mensajes': lazyWithRetry(() => import('@/pages/MensajesPage')),
   '/primeros-pasos': lazyWithRetry(() => import('@/pages/PrimerosPasosPage')),
   '/mentoria': lazyWithRetry(() => import('@/pages/MentoriaHub')),
+  '/mas': lazyWithRetry(() => import('@/pages/MasHub')),
   '/nacion-kids': lazyWithRetry(() => import('@/pages/SuperKids')),
   '/next-gen': lazyWithRetry(() => import('@/pages/YouthVerse')),
   '/generacion-de-fe': lazyWithRetry(() => import('@/pages/GeneracionDeFe')),

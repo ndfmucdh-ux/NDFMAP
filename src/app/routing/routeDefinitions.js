@@ -3,6 +3,9 @@ import { isHiddenDestination } from '@/components/navigation/navigationVisibilit
 export const routeDefinitions = [
   { path: '/', page: 'Landing', title: 'Nación de Fe Michigan Campus', domain: 'public' },
   { path: '/home', page: 'Home', title: 'Inicio', domain: 'public' },
+  { path: '/conectar', redirectTo: '/comunidad', title: 'Conectar', domain: 'redirect' },
+  { path: '/orar', redirectTo: '/oracion', title: 'Orar', domain: 'redirect' },
+  { path: '/eventos', redirectTo: '/calendario', title: 'Eventos', domain: 'redirect' },
   { path: '/calendario', page: 'CalendarioEventos', title: 'Calendar', domain: 'events' },
   { path: '/peticiones', page: 'PeticionesOracion', title: 'Prayer Requests', domain: 'prayer' },
   { path: '/biblia', page: 'BibliaPage', title: 'Bible', domain: 'discipleship' },

@@ -1,35 +1,12 @@
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
-import { Home, CalendarDays, User, Sprout, Shield } from "lucide-react";
+import { MAIN_SECTIONS, activeSectionIndex } from "@/data/mainSections";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
-import { isLeaderRole } from "@/lib/roles";
 import SearchModal from "./SearchModal";
 import { nativeHaptics } from "@/lib/native";
 import { useLanguage } from '@/context/LanguageContext';
 
-/* Five tabs maximum: Casas lives inside Crecer, and Conectar lives inside Vivir. */
-const TABS = [
-  { key: 'home', path: '/home', icon: Home },
-  { key: 'grow', path: '/crecer', icon: Sprout },
-  { key: 'live', path: '/calendario', icon: CalendarDays },
-  { key: 'profile', path: '/perfil', icon: User },
-];
-const LEADER_TAB = { key: 'leaders', path: '/leaders-dashboard', icon: Shield };
-const LEADER_ROUTES = ["/leaders-dashboard","/leaders-hub","/lumina","/tareas","/people-crm","/chat-pastoral","/equipo-ministerial","/panel-voluntarios","/guarderia","/service-planner","/av-team","/production-team","/floor-managers","/admin","/campus"];
-
-const GROW_ROUTES = ["/crecer","/biblia","/planes-lectura","/devocionales","/clases-discipulado","/rutas","/retos","/mensajes","/blog-predicaciones","/series-predicaciones","/predicadores","/audio-sermones","/sermon","/mensajes-hub","/mentoria","/universidad","/biblioteca","/casas-de-vida","/casa-dashboard","/primeros-pasos","/nuevos-creyentes"];
-const LIVE_ROUTES = ["/calendario","/categorias-eventos","/gather","/checkin","/checkin-event","/registro-eventos","/galeria","/transmision","/red-ucdh","/sermones-ucdh","/multi-site-ucdh","/comunidad","/nacion-kids","/next-gen","/next-level","/generacion-de-fe","/k-mens","/k-womens","/noticias","/chat","/testimonios","/muro-de-fe","/directorio","/oracion","/circulos-oracion","/ministerios-hub","/voluntarios","/donaciones","/sanctuary","/canal-oracion","/peticiones"];
-const PROFILE_ROUTES = ["/perfil","/notas","/mis-descargas","/suscripciones","/mis-envios","/notificaciones","/changelog","/encuestas","/formularios"];
-
-function getActiveTabIdx(pathname) {
-  if (pathname === "/home") return 0;
-  const match = list => list.some(route => pathname.startsWith(route));
-  if (match(LEADER_ROUTES)) return 4;
-  if (match(GROW_ROUTES)) return 1;
-  if (match(LIVE_ROUTES)) return 2;
-  if (match(PROFILE_ROUTES)) return 3;
-  return -1;
-}
+/* Seven main sections; leadership and admin tools live inside "Más". */
 
 export default function MobileTabBar() {
   const navigate = useNavigate();
@@ -43,9 +20,8 @@ export default function MobileTabBar() {
   const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
   const lastLocations = useRef({});
 
-  const tabs = isLeaderRole(user) ? [...TABS, LEADER_TAB] : TABS;
-  const rawIdx = getActiveTabIdx(location.pathname);
-  const activeIdx = rawIdx >= tabs.length ? -1 : rawIdx;
+  const tabs = MAIN_SECTIONS;
+  const activeIdx = activeSectionIndex(location.pathname);
 
   /* Indicator position */
   useLayoutEffect(() => {
@@ -127,7 +103,7 @@ export default function MobileTabBar() {
                 style={{ height: "100%", WebkitTapHighlightColor: "transparent" }}
               >
                 <Icon
-                  size={isActive ? 25 : 22}
+                  size={isActive ? 23 : 21}
                   strokeWidth={isActive ? 1.9 : 1.4}
                   className="transition-[color,transform] duration-200 motion-reduce:transition-none"
                 />

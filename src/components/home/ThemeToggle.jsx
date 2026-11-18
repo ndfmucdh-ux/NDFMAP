@@ -5,7 +5,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 const KEY = 'ndfm-theme';
 // Solid page colour per theme: the iOS web view paints this behind the page during
 // swipe-back, so it must match the theme instead of falling back to white/black.
-const SURFACE = { night: '#1E2430', day: '#EFECE7' };
+const SURFACE = { night: '#1C1A18', day: '#F8F5F0' };
 const LANDING_SURFACE = '#171411';
 const systemIsDark = () => !!window.matchMedia?.('(prefers-color-scheme: dark)').matches;
 

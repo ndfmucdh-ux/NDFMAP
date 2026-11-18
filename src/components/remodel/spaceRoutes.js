@@ -6,8 +6,8 @@ export const LEGACY_SPACES = {
   '/peticiones': ['/oracion', 'peticiones'], '/muro-oracion': ['/oracion', 'peticiones'],
   '/muro-de-fe': ['/testimonios'], '/testimonios-multimedia': ['/testimonios', 'video'],
   '/categorias-eventos': ['/calendario', 'agenda'], '/registro-eventos': ['/calendario', 'reservar'],
-  '/blog-predicaciones': ['/crecer', 'mensajes'], '/series-predicaciones': ['/crecer', 'series'],
-  '/mensajes-hub': ['/crecer', 'mensajes'], '/mensajes': ['/crecer', 'mensajes'],
+  '/blog-predicaciones': ['/mensajes', 'mensajes'], '/series-predicaciones': ['/mensajes', 'series'],
+  '/mensajes-hub': ['/mensajes', 'mensajes'],
   '/primeros-pasos-hub': ['/primeros-pasos', 'clase'], '/onboarding': ['/primeros-pasos', 'bienvenida'],
   '/nuevos-creyentes': ['/primeros-pasos', 'fe'], '/ministerio-mentores': ['/mentoria', 'mentores'],
   '/superkids': ['/nacion-kids'], '/youthverse': ['/next-gen'],
@@ -22,5 +22,5 @@ export function canonicalSpaceUrl(href) {
   if (mapping[1]) url.searchParams.set('area', mapping[1]);
   return url.pathname + url.search + url.hash;
 }
-export const CALM_ROUTES = ['/home', '/comunidad', '/crecer', '/oracion', '/calendario', '/mensajes', '/primeros-pasos', '/mentoria', '/ministerios-hub', '/nacion-kids', '/generacion-de-fe', '/next-gen', '/next-level', '/k-mens', '/k-womens', '/matrimonios', '/red-ucdh', '/multi-site-ucdh', '/leaders-dashboard', '/leaders-hub'];
+export const CALM_ROUTES = ['/home', '/mas', '/comunidad', '/crecer', '/oracion', '/calendario', '/mensajes', '/primeros-pasos', '/mentoria', '/ministerios-hub', '/nacion-kids', '/generacion-de-fe', '/next-gen', '/next-level', '/k-mens', '/k-womens', '/matrimonios', '/red-ucdh', '/multi-site-ucdh', '/leaders-dashboard', '/leaders-hub'];
 export const isCalmRoute = pathname => CALM_ROUTES.includes(pathname);

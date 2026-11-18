@@ -9,15 +9,16 @@
 @tailwind utilities;
 
 /* Stage-one palette: scoped surfaces keep unmigrated pages readable. */
+/* Calm tokens (HSL channels) mirror the design palette below: light values here, dark in html.theme-night. */
 :root, .dark {
-  --calm-bg: 40 20% 92%;
-  --calm-paper: 40 25% 97%;
-  --calm-sand: 38 22% 85%;
-  --calm-ink: 225 15% 8%;
-  --calm-muted: 220 12% 24%;
-  --calm-sage: 113 16% 23%;
-  --calm-accent: 31 66% 27%;
-  --calm-line: 37 16% 68%;
+  --calm-bg: 36 38% 96%;
+  --calm-paper: 0 0% 100%;
+  --calm-sand: 33 27% 94%;
+  --calm-ink: 0 0% 16%;
+  --calm-muted: 0 0% 36%;
+  --calm-sage: 128 14% 54%;
+  --calm-accent: 21 43% 59%;
+  --calm-line: 36 18% 89%;
   --calm-slate: 217 20% 22%;
   --font-heading: 'Playfair Display', Georgia, serif;
   --font-display: 'Cormorant Garamond', Georgia, serif;
@@ -26,20 +27,42 @@
 
 /* Semantic theme palette: components read these instead of hardcoded white/black. */
 :root, [data-theme="light"] {
-  --bg: #EFECE7; --bg-subtle: #F6F3EE; --surface: #FAF7F2; --surface-elevated: #FFFFFF; --surface-hover: #E9E4DB;
-  --border: #CFC7B8;
-  --text: #16181F; --text-secondary: #3A404C; --text-muted: #4B5260;
+  --bg: #F8F5F0; --bg-subtle: #F3EFEA; --surface: #FFFFFF; --surface-elevated: #FFFFFF; --surface-hover: #FAF8F5;
+  --border: #E8E4DE;
+  --text: #2A2A2A; --text-secondary: #5C5C5C; --text-muted: #8A8680;
+  --accent: #7A9A7E; --accent-hover: #6A8A6E; --on-accent: #FFFFFF;
+  --highlight: #C48A6A; --highlight-hover: #B47A5A; --on-highlight: #FFFFFF;
+  --shadow: 0 4px 20px rgba(42,42,42,0.06); --radius: 16px;
   --text-on-primary: #FFFFFF; --text-on-image: #FFFFFF; --text-on-image-shadow: 0 1px 3px rgba(0,0,0,0.6);
-  --primary: #3B4A38; --primary-hover: #2E3A2C; --accent: #7A4A18;
+  --primary: var(--accent); --primary-hover: var(--accent-hover);
   --success: #16A34A; --warning: #B45309; --danger: #DC2626;
 }
 [data-theme="dark"] {
-  --bg: #1E2430; --bg-subtle: #232A38; --surface: #283042; --surface-elevated: #2F3850; --surface-hover: #364058;
-  --border: #3F4A62;
-  --text: #F7F3EA; --text-secondary: #D6D3CB; --text-muted: #AEB2BC;
+  --bg: #1C1A18; --bg-subtle: #242220; --surface: #2C2926; --surface-elevated: #363330; --surface-hover: #363330;
+  --border: #3F3C38;
+  --text: #F5F1EC; --text-secondary: #D5D0C8; --text-muted: #A39E96;
+  --accent: #8AAA8E; --accent-hover: #9ABA9E; --on-accent: #1C1A18;
+  --highlight: #D49A7A; --highlight-hover: #E0AA8A; --on-highlight: #1C1A18;
+  --shadow: 0 4px 24px rgba(0,0,0,0.35); --radius: 16px;
   --text-on-primary: #FFFFFF; --text-on-image: #FFFFFF; --text-on-image-shadow: 0 1px 4px rgba(0,0,0,0.8);
-  --primary: #9CAF98; --primary-hover: #B3C4AF; --accent: #D9B26A;
+  --primary: var(--accent); --primary-hover: var(--accent-hover);
   --success: #22C55E; --warning: #FBBF24; --danger: #F87171;
+}
+
+/* Design-system building blocks: primary (sage), high emphasis (terracotta), secondary (outline), ghost, soft card. */
+@layer components {
+  .btn-primary, .btn-highlight, .btn-secondary, .btn-ghost {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-body text-sm font-semibold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] motion-reduce:transition-none;
+  }
+  .btn-primary { background-color: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { background-color: var(--accent-hover); }
+  .btn-highlight { background-color: var(--highlight); color: var(--on-highlight); }
+  .btn-highlight:hover { background-color: var(--highlight-hover); }
+  .btn-secondary { background-color: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-ghost { background-color: transparent; color: var(--text); }
+  .btn-ghost:hover { background-color: var(--surface-hover); }
+  .card-soft { background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
 }
 .text-on-image { color: var(--text-on-image); text-shadow: var(--text-on-image-shadow); }
 
@@ -156,13 +179,12 @@ html:has(.calm-home) { color-scheme: light !important; }
 .calm-home :where(a, button):focus-visible, .calm-dialog :where(a, button):focus-visible {
   outline-color: hsl(var(--calm-sage));
 }
-/* ═══ Tab bar — frosted glass extension of the page, metallic accents ═══ */
+/* ═══ Tab bar — frosted glass that follows the theme, sage accent ═══ */
 .calm-mobile-nav {
-  --tab-metal: 38 45% 62%;
-  --tab-paper: 220 22% 22%;
-  --tab-bg: 220 23% 15%;
-  --tab-muted: 40 9% 72%;
-  color-scheme: dark;
+  --tab-metal: var(--calm-sage);
+  --tab-paper: var(--calm-paper);
+  --tab-bg: var(--calm-paper);
+  --tab-muted: var(--calm-muted);
   background:
     linear-gradient(to bottom, hsl(var(--tab-paper) / 0.86), hsl(var(--tab-bg) / 0.96)) !important;
   backdrop-filter: blur(24px) saturate(170%) !important;
@@ -187,7 +209,7 @@ html:has(.calm-home) { color-scheme: light !important; }
   filter: drop-shadow(0 1px 4px hsl(var(--tab-metal) / 0.4));
 }
 .calm-mobile-nav button[aria-current='page'] span { color: hsl(var(--tab-metal)) !important; }
-.calm-mobile-nav button span { font-size: 0.6875rem !important; letter-spacing: 0.01em; }
+.calm-mobile-nav button span { font-size: 0.625rem !important; letter-spacing: 0; white-space: nowrap; }
 .calm-mobile-nav button:active svg { transform: scale(0.92); }
 /* Active pill sits behind the icon so the bar reads as one surface, not a strip */
 .calm-tab-glow {
@@ -205,34 +227,34 @@ body:has(.calm-dialog) .calm-mobile-nav { z-index: 40 !important; }
 
 /* Sanctuary Night — the home hub reuses the calm token names on a deep slate base. */
 .sanctuary-night {
-  --calm-bg: 220 23% 15%;
-  --calm-paper: 220 22% 19%;
-  --calm-sand: 220 21% 22%;
-  --calm-ink: 40 38% 92%;
-  --calm-muted: 40 9% 69%;
-  --calm-sage: 110 10% 60%;
-  --calm-accent: 110 10% 60%;
-  --calm-line: 218 17% 28%;
-  --calm-slate: 220 23% 15%;
+  --calm-bg: 30 8% 10%;
+  --calm-paper: 30 7% 16%;
+  --calm-sand: 30 6% 20%;
+  --calm-ink: 33 31% 94%;
+  --calm-muted: 37 7% 61%;
+  --calm-sage: 128 16% 60%;
+  --calm-accent: 21 51% 65%;
+  --calm-line: 34 6% 23%;
+  --calm-slate: 30 8% 8%;
   color-scheme: dark;
 }
 /* User theme switch: night applies the slate tokens app-wide; day restores cream everywhere. */
 html.theme-night {
-  --calm-bg: 220 23% 15%; --calm-paper: 220 22% 19%; --calm-sand: 220 21% 22%;
-  --calm-ink: 40 38% 92%; --calm-muted: 40 9% 69%; --calm-sage: 110 10% 60%;
-  --calm-accent: 110 10% 60%; --calm-line: 218 17% 28%; --calm-slate: 220 23% 11%;
+  --calm-bg: 30 8% 10%; --calm-paper: 30 7% 16%; --calm-sand: 30 6% 20%;
+  --calm-ink: 33 31% 94%; --calm-muted: 37 7% 61%; --calm-sage: 128 16% 60%;
+  --calm-accent: 21 51% 65%; --calm-line: 34 6% 23%; --calm-slate: 30 8% 8%;
   color-scheme: dark !important;
 }
 html.theme-night body, html.theme-night #root, html.theme-night main, html.theme-night::before, html.theme-night body::before { background-color: hsl(var(--calm-bg)) !important; }
 html.theme-day .sanctuary-night {
-  --calm-bg: 40 20% 92%; --calm-paper: 40 25% 97%; --calm-sand: 38 22% 85%;
-  --calm-ink: 225 15% 8%; --calm-muted: 220 12% 24%; --calm-sage: 113 16% 23%;
-  --calm-accent: 31 66% 27%; --calm-line: 37 16% 68%; --calm-slate: 217 20% 22%;
+  --calm-bg: 36 38% 96%; --calm-paper: 0 0% 100%; --calm-sand: 33 27% 94%;
+  --calm-ink: 0 0% 16%; --calm-muted: 0 0% 36%; --calm-sage: 128 14% 54%;
+  --calm-accent: 21 43% 59%; --calm-line: 36 18% 89%; --calm-slate: 217 20% 22%;
   color-scheme: light;
 }
-html.theme-day:has(.calm-home.sanctuary-night), html.theme-day body:has(.calm-home.sanctuary-night), html.theme-day #root:has(.calm-home.sanctuary-night), html.theme-day #main-content:has(.calm-home.sanctuary-night) { background-color: hsl(40 23% 95%) !important; color-scheme: light !important; }
+html.theme-day:has(.calm-home.sanctuary-night), html.theme-day body:has(.calm-home.sanctuary-night), html.theme-day #root:has(.calm-home.sanctuary-night), html.theme-day #main-content:has(.calm-home.sanctuary-night) { background-color: #F8F5F0 !important; color-scheme: light !important; }
 html.theme-night:has(.calm-home.sanctuary-night), html.theme-night body:has(.calm-home.sanctuary-night), html.theme-night #root:has(.calm-home.sanctuary-night), html.theme-night #main-content:has(.calm-home.sanctuary-night),
-html.theme-night:has(.calm-home.sanctuary-night)::before, html.theme-night body:has(.calm-home.sanctuary-night)::before { background-color: #1E2430 !important; }
+html.theme-night:has(.calm-home.sanctuary-night)::before, html.theme-night body:has(.calm-home.sanctuary-night)::before { background-color: #1C1A18 !important; }
 html.theme-night:has(.calm-home.sanctuary-night) { color-scheme: dark !important; }
 /* Night: every calm/remodel surface follows the slate tokens, overriding the forced light rules. */
 html.theme-night:has(.global-remodel), html.theme-night:has(.calm-home) { color-scheme: dark !important; }
