@@ -36,7 +36,7 @@ const DAILY_VERSES = [
   { ref: "Salmos 139:14", text: "Te alabaré; porque formidables, maravillosas son tus obras." },
 ];
 
-function getTodayVerse() {
+export function getTodayVerse() {
   const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
   return DAILY_VERSES[dayOfYear % DAILY_VERSES.length];
 }

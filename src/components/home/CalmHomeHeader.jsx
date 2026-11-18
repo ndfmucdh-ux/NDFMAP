@@ -22,7 +22,7 @@ export default function CalmHomeHeader() {
           <nav aria-label={t('nav.main')} className={`hidden lg:flex items-center gap-0.5 ${floating ? 'rounded-full bg-calm-bg/80 p-1 shadow-md backdrop-blur-md' : ''}`}>
             {MAIN_SECTIONS.map((s, i) => (
               <Link key={s.key} to={s.path} aria-current={i === active ? 'page' : undefined}
-                className={`inline-flex min-h-10 items-center rounded-full px-3.5 text-[13px] font-medium transition-colors duration-200 ${i === active ? 'bg-calm-sage text-calm-paper' : 'text-calm-ink hover:bg-calm-sand hover:text-calm-sage'}`}>
+                className={`inline-flex min-h-10 items-center rounded-full px-3.5 font-display text-[17px] font-semibold transition-colors duration-200 ${i === active ? 'bg-calm-sage text-calm-paper' : 'text-calm-ink hover:bg-calm-sand hover:text-calm-sage'}`}>
                 {t(`nav.groups.${s.key}`)}
               </Link>
             ))}
