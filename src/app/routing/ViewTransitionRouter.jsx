@@ -31,11 +31,15 @@ export default function ViewTransitionRouter({ children, future }) {
       || (action === 'POP' && lastPopHadUATransition);
     if (skip) { update(); return; }
 
+    pendingCommit.current?.(); // release a previous transition still waiting for its commit
     const vt = document.startViewTransition(() => new Promise((resolve) => {
       pendingCommit.current = resolve;
       window.setTimeout(resolve, 1200); // never freeze the screen on a slow page load
       update();
     }));
+    // A newer navigation skips this transition on purpose; its promises reject with AbortError.
+    vt.ready.catch(() => {});
+    vt.updateCallbackDone.catch(() => {});
     vt.finished.catch(() => {});
   }), [history]);
 
