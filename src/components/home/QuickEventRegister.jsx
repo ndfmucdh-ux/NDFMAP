@@ -53,7 +53,7 @@ export default function QuickEventRegister({ event, onClose }) {
     return (
       <div className="absolute inset-0 z-20 bg-black/80 backdrop-blur-sm rounded-[1.25rem] flex flex-col items-center justify-center p-4 animate-[fadeIn_0.2s_ease-out]">
         <CheckCircle2 size={32} className="text-green-400 mb-2" />
-        <p className="font-sans font-bold text-white text-[13px]">¡Registrado!</p>
+        <p className="font-sans font-bold text-on-image text-[13px]">¡Registrado!</p>
         <p className="font-sans text-white/50 text-[10px] mt-1">Te esperamos</p>
       </div>
     );
@@ -68,7 +68,7 @@ export default function QuickEventRegister({ event, onClose }) {
         <X size={16} />
       </button>
       <UserPlus size={22} className="text-ndfm-gold mb-2" />
-      <p className="font-sans font-bold text-white text-[13px] mb-1">{event.title}</p>
+      <p className="font-sans font-bold text-on-image text-[13px] mb-1">{event.title}</p>
       <p className="font-sans text-white/40 text-[10px] mb-3">Confirma tu asistencia</p>
 
       <div className="flex items-center gap-3 mb-4">
@@ -78,7 +78,7 @@ export default function QuickEventRegister({ event, onClose }) {
             onClick={() => setPersonas(Math.max(1, personas - 1))}
             className="w-7 h-7 flex items-center justify-center text-white/60 hover:text-white font-bold text-[14px]"
           >−</button>
-          <span className="w-6 text-center font-sans font-bold text-white text-[13px]">{personas}</span>
+          <span className="w-6 text-center font-sans font-bold text-on-image text-[13px]">{personas}</span>
           <button
             onClick={() => setPersonas(Math.min(10, personas + 1))}
             className="w-7 h-7 flex items-center justify-center text-white/60 hover:text-white font-bold text-[14px]"

@@ -19,6 +19,8 @@ module.exports = {
             'calm-accent': 'hsl(var(--calm-accent))',
             'calm-line': 'hsl(var(--calm-line))',
             'calm-slate': 'hsl(var(--calm-slate))',
+            'on-image': 'var(--text-on-image)',
+            'on-primary': 'var(--text-on-primary)',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: { DEFAULT: 'hsl(var(--card))', foreground: 'hsl(var(--card-foreground))' },

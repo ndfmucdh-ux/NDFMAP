@@ -32,9 +32,9 @@ export default function CalmRecentMessages() {
                 <Link to={`/sermon?id=${encodeURIComponent(sermon.id)}`} className="group relative block aspect-[4/3] overflow-hidden rounded-xl border border-calm-line bg-calm-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
                   <img src={sermonCover(sermon)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" aria-hidden="true" />
-                  <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white ring-1 ring-white/50 backdrop-blur transition-transform duration-300 group-hover:scale-110"><Play size={12} fill="currentColor" /></span>
+                  <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-on-image ring-1 ring-white/50 backdrop-blur transition-transform duration-300 group-hover:scale-110"><Play size={12} fill="currentColor" /></span>
                   <div className="absolute inset-x-0 bottom-0 p-3">
-                    <h3 className="font-heading text-[13px] font-bold leading-snug text-white line-clamp-2 sm:text-[15px]">{sermon.title}</h3>
+                    <h3 className="font-heading text-[13px] font-bold leading-snug text-on-image line-clamp-2 sm:text-[15px]">{sermon.title}</h3>
                     <p className="mt-0.5 truncate text-[10px] text-white/75 sm:text-[11px]">{[sermon.speaker, sermon.duration].filter(Boolean).join(' · ')}</p>
                   </div>
                 </Link>

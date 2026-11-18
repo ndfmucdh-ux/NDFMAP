@@ -31,8 +31,8 @@ export default function HomeClipsSection() {
                 <Link to={`/clips?clip=${encodeURIComponent(clip.id)}`} className="group relative block aspect-[9/14] overflow-hidden rounded-2xl border border-calm-line bg-calm-slate">
                   <video src={`${clip.video_url}#t=0.5`} muted playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" aria-hidden="true" />
-                  <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white ring-1 ring-white/40 backdrop-blur"><Play size={13} fill="currentColor" /></span>
-                  <h3 className="absolute inset-x-0 bottom-0 p-3 font-heading text-[14px] font-bold leading-snug text-white line-clamp-2 sm:text-[15px]">{clip.title}</h3>
+                  <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-on-image ring-1 ring-white/40 backdrop-blur"><Play size={13} fill="currentColor" /></span>
+                  <h3 className="absolute inset-x-0 bottom-0 p-3 font-heading text-[14px] font-bold leading-snug text-on-image line-clamp-2 sm:text-[15px]">{clip.title}</h3>
                 </Link>
               </motion.div>
             ))}

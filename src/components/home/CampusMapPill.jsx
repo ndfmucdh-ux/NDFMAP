@@ -27,7 +27,7 @@ export default function CampusMapPill() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
         <div className="relative z-10 flex items-center h-full px-5 gap-4">
           <div className="flex-1 min-w-0">
-            <span className="font-sans font-bold text-white text-[17px] tracking-wide block truncate">
+            <span className="font-sans font-bold text-on-image text-[17px] tracking-wide block truncate">
               Encuéntranos en Michigan
             </span>
             <span className="font-sans text-[11px] text-white/30 tracking-wide block mt-0.5">
