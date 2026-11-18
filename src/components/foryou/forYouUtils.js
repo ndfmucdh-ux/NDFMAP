@@ -17,9 +17,12 @@ export const localRef = (ref, lang) => {
 
 /** Opens the Bible reader on the passage's book and chapter. */
 export const readHref = (ref) => {
-  const { book, chapter } = parseRef(ref);
+  const { book, chapter, cv } = parseRef(ref);
   const id = BIBLE_BOOKS.find((b) => b.name === book)?.num || 1;
-  return `/biblia?book=${id}&chapter=${chapter}`;
+  const range = cv.includes(':') ? cv.split(':')[1].split(',')[0] : '';
+  const [from, to] = range.split('-');
+  const verse = from ? `&verse=${from}&to=${to || from}` : '';
+  return `/biblia?book=${id}&chapter=${chapter}${verse}`;
 };
 
 export const photoUrl = (id) => SEMANTIC_IMAGES.find((i) => i.id === id)?.url;

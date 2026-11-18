@@ -362,6 +362,20 @@ export default function BibliaPage() {
     saveLastRead(book.id, book.name, chapter, version);
   }, [version, book.id, chapter, reloadKey]);
 
+  // Deep link (?verse=4&to=7): scroll to the passage and flash it briefly once the chapter has loaded.
+  const [flash, setFlash] = useState(null);
+  useEffect(() => {
+    if (loading || verses.length === 0) return;
+    const q = new URLSearchParams(window.location.search);
+    const from = parseInt(q.get('verse'));
+    if (!from || Number(q.get('chapter')) !== chapter) return;
+    const to = parseInt(q.get('to')) || from;
+    setFlash({ from, to });
+    const scroll = setTimeout(() => verseRefs.current[from]?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+    const clear = setTimeout(() => setFlash(null), 3500);
+    return () => { clearTimeout(scroll); clearTimeout(clear); };
+  }, [loading, verses, chapter]);
+
   const scrollToVerse = (verseNum) => {
     setShowVersesSelector(false);
     const el = verseRefs.current[verseNum];
@@ -745,7 +759,7 @@ export default function BibliaPage() {
                       layout
                       key={v.verse}
                       ref={el => verseRefs.current[v.verse] = el}
-                      className={`relative rounded-lg py-1.5 pl-3 pr-11 md:px-5 md:pr-12 transition-all duration-300 border ${currentStyle} select-none`}
+                      className={`relative rounded-lg py-1.5 pl-3 pr-11 md:px-5 md:pr-12 transition-all duration-700 border ${currentStyle} select-none ${flash && v.verse >= flash.from && v.verse <= flash.to ? 'ring-2 ring-calm-accent bg-calm-accent/20' : ''}`}
                     >
                         <div className="flex gap-3 md:gap-4 items-start">
                           <span className={`font-body font-semibold text-[11px] pt-2 w-5 md:w-6 text-right shrink-0 ${isHigh ? '' : 'text-calm-accent'}`}>
