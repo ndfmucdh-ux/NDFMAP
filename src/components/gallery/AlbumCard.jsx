@@ -9,12 +9,8 @@ export default function AlbumCard({ name, photos, onClick, index }) {
   return (
     <button
       onClick={onClick}
-      className="relative group cursor-pointer rounded-[1.5rem] overflow-hidden aspect-[4/3] flex flex-col justify-end text-left active:scale-[0.97] transition-transform w-full"
-      style={{
-        border: "1px solid rgba(255,255,255,0.08)",
-        boxShadow: "0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.04)",
-        animationDelay: `${index * 60}ms`,
-      }}
+      className="relative group cursor-pointer rounded-[1.5rem] overflow-hidden aspect-[4/3] flex flex-col justify-end text-left active:scale-[0.97] transition-transform w-full border border-calm-line shadow-lg"
+      style={{ animationDelay: `${index * 60}ms` }}
     >
       {/* Stacked covers effect */}
       {secondCover && (
@@ -32,8 +28,8 @@ export default function AlbumCard({ name, photos, onClick, index }) {
             style={{ objectPosition: 'center 30%' }}
           />
         ) : (
-          <div className="w-full h-full bg-ndfm-surface flex items-center justify-center">
-            <ImageIcon size={32} className="text-white/10" />
+          <div className="w-full h-full bg-calm-paper flex items-center justify-center">
+            <ImageIcon size={32} className="text-calm-muted" />
           </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/5 group-hover:from-black/75 transition-colors" />
@@ -41,14 +37,14 @@ export default function AlbumCard({ name, photos, onClick, index }) {
 
       <div className="relative z-10 p-5">
         <div className="flex items-center gap-2 mb-1.5">
-          <div className="w-6 h-6 rounded-lg bg-ndfm-gold/20 flex items-center justify-center">
-            <Folder size={12} className="text-ndfm-gold" />
+          <div className="w-6 h-6 rounded-lg bg-black/40 flex items-center justify-center">
+            <Folder size={12} className="text-on-image" />
           </div>
-          <span className="font-sans text-[10px] font-bold tracking-wider text-ndfm-gold/80 uppercase">
+          <span className="font-sans text-[10px] font-bold tracking-wider text-on-image uppercase">
             {count} {videoCount > 0 ? `· ${videoCount} videos` : "fotos"}
           </span>
         </div>
-        <h3 className="font-serif font-bold text-[20px] text-white leading-tight group-hover:text-ndfm-gold transition-colors">
+        <h3 className="font-serif font-bold text-[20px] text-on-image leading-tight group-hover:underline">
           {name}
         </h3>
       </div>

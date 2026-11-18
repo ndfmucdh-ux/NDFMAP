@@ -42,6 +42,21 @@
   --success: #22C55E; --warning: #FBBF24; --danger: #F87171;
 }
 .text-on-image { color: var(--text-on-image); text-shadow: var(--text-on-image-shadow); }
+
+/* Theme switch: a short colour fade, only while the class is present (added by the toggle). */
+html.theme-transition, html.theme-transition *, html.theme-transition *::before, html.theme-transition *::after {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, fill 0.2s ease, stroke 0.2s ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transition, html.theme-transition *, html.theme-transition *::before, html.theme-transition *::after { transition: none !important; }
+}
+
+/* Phones and tablets behave like an app: no rubber-band page drag, no zoom-on-focus, rails never drift vertically. */
+@media (max-width: 1023px) {
+  html, body { overscroll-behavior-y: none; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select { font-size: 16px; }
+  .overflow-x-auto, .overflow-x-scroll, .calm-chip-strip { overflow-y: hidden; overscroll-behavior: contain; touch-action: pan-x; }
+}
 .text-on-primary { color: var(--text-on-primary); }
 
 @layer base {
@@ -183,7 +198,7 @@ html:has(.calm-home) { color-scheme: light !important; }
 }
 /* Tab colors are self-contained and never change with the current page. */
 body:has(.calm-dialog) .calm-mobile-nav { z-index: 40 !important; }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .calm-home { padding-bottom: calc(70px + env(safe-area-inset-bottom)); min-height: 0 !important; }
   .calm-home > :last-child, .calm-home-sections > :last-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
 }
@@ -623,7 +638,7 @@ html.light:not(.theme-night), html.theme-day { color-scheme: light; }
 }
 
 /* Mobile Optimizations for App Store (Only applies to phones below md: 768px) */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   /* Fix background gaps: ensure root div fills viewport with the app background */
   #root {
     min-height: 100dvh;

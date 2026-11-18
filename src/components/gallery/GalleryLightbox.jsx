@@ -1,6 +1,9 @@
 import { useState, useEffect, useCallback } from "react";
-import { X, ChevronLeft, ChevronRight, Play, Share2, Download } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Share2 } from "lucide-react";
 import ModalPortal from "@/components/shared/ModalPortal";
+
+// The lightbox is always a dark viewing room: text and controls use the on-image tokens.
+const ctrl = "rounded-full bg-[rgba(255,255,255,0.12)] hover:bg-[rgba(255,255,255,0.24)] transition-colors";
 
 export default function GalleryLightbox({ item, items, onClose }) {
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -33,18 +36,18 @@ export default function GalleryLightbox({ item, items, onClose }) {
     <ModalPortal>
     <div className="fixed inset-0 z-[200] bg-black/95 flex flex-col items-center justify-center" onClick={onClose}>
       {/* Top bar */}
-      <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-4 py-4 z-10" onClick={e => e.stopPropagation()}>
+      <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-4 py-4 pt-[max(1rem,env(safe-area-inset-top))] z-10" onClick={e => e.stopPropagation()}>
         <div className="flex items-center gap-3">
-          <span className="font-sans text-[12px] text-white/40">{currentIdx + 1} / {items.length}</span>
+          <span className="font-sans text-[12px] text-on-image opacity-70">{currentIdx + 1} / {items.length}</span>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={() => {
+          <button aria-label="Compartir" onClick={() => {
             if (navigator.share) navigator.share({ title: current.title, url: current.image_url });
-          }} className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 transition-colors">
-            <Share2 size={16} className="text-white/70" />
+          }} className={`p-2.5 ${ctrl}`}>
+            <Share2 size={16} className="text-on-image" />
           </button>
-          <button onClick={onClose} className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 transition-colors">
-            <X size={16} className="text-white/70" />
+          <button aria-label="Cerrar" onClick={onClose} className={`p-2.5 ${ctrl}`}>
+            <X size={16} className="text-on-image" />
           </button>
         </div>
       </div>
@@ -52,18 +55,20 @@ export default function GalleryLightbox({ item, items, onClose }) {
       {/* Nav arrows */}
       {hasPrev && (
         <button
+          aria-label="Anterior"
           onClick={e => { e.stopPropagation(); setCurrentIdx(i => i - 1); }}
-          className="absolute left-3 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-black/40 hover:bg-black/60 transition-colors backdrop-blur-sm"
+          className={`absolute left-3 top-1/2 -translate-y-1/2 z-10 p-3 backdrop-blur-sm ${ctrl}`}
         >
-          <ChevronLeft size={24} className="text-white/80" />
+          <ChevronLeft size={24} className="text-on-image" />
         </button>
       )}
       {hasNext && (
         <button
+          aria-label="Siguiente"
           onClick={e => { e.stopPropagation(); setCurrentIdx(i => i + 1); }}
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-black/40 hover:bg-black/60 transition-colors backdrop-blur-sm"
+          className={`absolute right-3 top-1/2 -translate-y-1/2 z-10 p-3 backdrop-blur-sm ${ctrl}`}
         >
-          <ChevronRight size={24} className="text-white/80" />
+          <ChevronRight size={24} className="text-on-image" />
         </button>
       )}
 
@@ -75,6 +80,7 @@ export default function GalleryLightbox({ item, items, onClose }) {
             src={current.image_url}
             controls
             autoPlay
+            playsInline
             className="max-w-full max-h-[75vh] object-contain rounded-2xl"
           />
         ) : (
@@ -88,10 +94,10 @@ export default function GalleryLightbox({ item, items, onClose }) {
       </div>
 
       {/* Caption */}
-      <div className="absolute bottom-6 left-0 right-0 text-center px-4" onClick={e => e.stopPropagation()}>
-        {current.title && <h3 className="font-serif font-bold text-white text-[18px] mb-1">{current.title}</h3>}
+      <div className="absolute bottom-6 left-0 right-0 text-center px-4 pb-[env(safe-area-inset-bottom)]" onClick={e => e.stopPropagation()}>
+        {current.title && <h3 className="font-serif font-bold text-on-image text-[18px] mb-1">{current.title}</h3>}
         {current.category && (
-          <span className="inline-block bg-ndfm-gold/20 text-ndfm-gold font-sans font-bold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">
+          <span className="inline-block bg-[rgba(255,255,255,0.15)] text-on-image font-sans font-bold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">
             {current.category}
           </span>
         )}

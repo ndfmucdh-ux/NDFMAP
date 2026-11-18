@@ -37,6 +37,10 @@ export const applyTheme = (mode) => {
 
 /** Save a mode ('day' | 'night' | 'system') and apply it everywhere. */
 export const setThemeMode = (mode) => {
+  const html = document.documentElement;
+  html.classList.add('theme-transition');
+  clearTimeout(window.__ndfmThemeFade);
+  window.__ndfmThemeFade = setTimeout(() => html.classList.remove('theme-transition'), 300);
   if (mode === 'system') localStorage.removeItem(KEY);
   else localStorage.setItem(KEY, mode);
   applyTheme(initialTheme());

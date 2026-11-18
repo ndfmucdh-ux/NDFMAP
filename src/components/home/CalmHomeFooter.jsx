@@ -6,7 +6,7 @@ import BrandLockup from '@/components/brand/BrandLockup';
 export default function CalmHomeFooter() {
   const { t } = useLanguage();
   return (
-    <footer className="hidden border-t border-calm-line bg-calm-bg font-body text-calm-ink md:block">
+    <footer className="hidden border-t border-calm-line bg-calm-bg font-body text-calm-ink lg:block">
       <div className="mx-auto max-w-6xl px-10 py-8">
         <div className="flex flex-wrap items-center justify-between gap-8">
           <BrandLockup compact />

@@ -21,8 +21,8 @@ export default function PageHero({ pageId, icon, tag, tagEn, title, titleEn, sub
       <MobileHeader title={copy(mobileTitle || title, mobileTitleEn || titleEn)} />
       <div className="legacy-photo-hero relative overflow-hidden">
         {/* Ambient gradient orbs — pure CSS, no JS animation loops */}
-        <div className="absolute top-20 -left-20 w-[400px] h-[400px] rounded-full bg-ndfm-gold/[0.06] blur-[100px] hidden lg:block" />
-        <div className="absolute bottom-0 -right-20 w-[300px] h-[300px] rounded-full bg-amber-500/[0.05] blur-[80px] hidden lg:block" />
+        <div className="absolute top-20 -left-20 w-[400px] h-[400px] rounded-full bg-calm-sage/[0.08] blur-[100px] hidden lg:block" />
+        <div className="absolute bottom-0 -right-20 w-[300px] h-[300px] rounded-full bg-calm-accent/[0.06] blur-[80px] hidden lg:block" />
 
         <div className="legacy-page-hero relative z-10 py-28 pt-36 px-6 text-center">
           <div className="max-w-[680px] mx-auto hidden lg:block mb-4">
@@ -40,7 +40,7 @@ export default function PageHero({ pageId, icon, tag, tagEn, title, titleEn, sub
         </div>
 
         {/* Bottom accent line */}
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ndfm-gold/20 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-calm-sage/30 to-transparent" />
       </div>
     </>
   );

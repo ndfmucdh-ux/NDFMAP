@@ -97,11 +97,11 @@ body:has(.calm-dialog) .calm-header, body:has([role='dialog'][data-state='open']
 /* Legacy photo heroes keep a dark backdrop so their titles stay legible on the light theme. */
 :is(.global-remodel, .embedded-space, .calm-space) .bg-ndfm-deeper:has(> .absolute img) { background-color: #171411 !important; }
 :is(.global-remodel, .embedded-space, .calm-space) .bg-ndfm-deeper:has(> .absolute img) :is(h1, h2, p, span, a):not([class*='text-ndfm-gold']) { color: #FAF5EB !important; }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   /* The calm header is sticky, so legacy offsets for the old fixed nav leave empty bands on phones. */
   .global-remodel #main-content :is([class*=' pt-24'], [class^='pt-24'], [class*=' pt-28'], [class^='pt-28'], [class*=' pt-32'], [class^='pt-32'], [class*=' pt-36'], [class^='pt-36']):not(.legacy-page-hero):not(.connect-hero):not(:has(> .absolute img)) { padding-top: 1.5rem !important; }
   .global-remodel :is(.py-16, .py-20, .py-24):not(.legacy-page-hero):not(.connect-hero) { padding-top: 2.5rem; padding-bottom: 2.5rem; }
   .global-remodel .rounded-3xl.p-8, .global-remodel .rounded-\[2rem\].p-8 { padding: 1.5rem; }
 }
-@media (max-width: 767px) { .calm-space { padding-bottom: calc(70px + env(safe-area-inset-bottom)); } .embedded-space .lg\:px-20 { padding-left: 1rem; padding-right: 1rem; } .brand-lockup > span { max-width: 12rem; } }
+@media (max-width: 1023px) { .calm-space { padding-bottom: calc(70px + env(safe-area-inset-bottom)); } .embedded-space .lg\:px-20 { padding-left: 1rem; padding-right: 1rem; } .brand-lockup > span { max-width: 12rem; } }
 @media (prefers-reduced-motion: reduce) { .calm-space *, .embedded-space * { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; } }
