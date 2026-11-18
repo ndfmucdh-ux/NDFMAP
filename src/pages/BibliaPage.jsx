@@ -5,6 +5,7 @@ import { initialTheme, setThemeMode as saveAppTheme } from "@/components/home/Th
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import BibleNavBar from "../components/bible/BibleNavBar";
+import ReaderTopBar from "@/components/bible/ReaderTopBar";
 import BibleReadingBar from "@/components/bible/BibleReadingBar";
 import VerseActionSheet from "../components/bible/VerseActionSheet";
 import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X, Share2, Sun, Moon, ArrowLeftRight, Link2, Languages, Image } from "lucide-react";
@@ -396,35 +397,13 @@ export default function BibliaPage() {
     <div data-reader-theme={themeMode} className={`bible-page ${bgMain} min-h-screen font-serif ${textMain} transition-colors duration-500`}>
       <Nav />
       
-      {/* Hero Header — compact on mobile with small photo */}
-      <MobileHeader title="Biblia Interactiva" />
-      <div className="legacy-page-hero relative bg-ndfm-deeper py-10 pt-20 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
-        {/* Small hero photo — visible on mobile */}
-        <div className="absolute inset-0 lg:hidden">
-          <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60" alt="" className="w-full h-full object-cover" style={{ filter: "brightness(0.25) saturate(1.2)" }} />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-ndfm-deeper/80 to-ndfm-deeper" />
-        </div>
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
-          <BackButton />
-        </div>
-        <div className="hidden lg:block">
-          <EditableHeader 
-            pageId="bibliapage"
-            icon={BookOpen}
-            defaultTag="Las Escrituras del Padre"
-            defaultTitle="Biblia Interactiva"
-            defaultSubtitle="Sumérgete en las escrituras, resalta lo que te hable, guarda tus favoritos y toma notas directamente sobre la Palabra."
-            defaultImage="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80"
-          />
-        </div>
-        <div className="relative z-10 max-w-[680px] mx-auto mt-3 lg:mt-6 flex flex-wrap justify-center gap-3">
-          <button onClick={() => setThemeMode(isDark ? "light" : "dark")} className="flex min-h-11 items-center gap-2 bg-black/45 backdrop-blur-md border border-white/30 px-4 lg:px-5 rounded-full text-on-image font-sans text-[12px] font-bold hover:bg-black/60 transition-colors">
-            {isDark ? <Sun size={14} className="text-on-image" /> : <Moon size={14} className="text-on-image" />}
-            {isDark ? t('bible.light') : t('bible.dark')}
-          </button>
-          <ReadingControls fontSize={fontSize} setFontSize={setFontSize} themeMode={themeMode} setThemeMode={setThemeMode} isDark={isDark} />
-        </div>
-      </div>
+      {/* Slim reader bar (Veritas style): no hero, just the tools */}
+      <ReaderTopBar title={`${book.name} ${chapter}`}>
+        <button onClick={() => setThemeMode(isDark ? "light" : "dark")} aria-label={isDark ? t('bible.light') : t('bible.dark')} className="flex h-11 w-11 items-center justify-center rounded-full border border-calm-line bg-calm-paper text-calm-ink">
+          {isDark ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
+        <ReadingControls fontSize={fontSize} setFontSize={setFontSize} themeMode={themeMode} setThemeMode={setThemeMode} isDark={isDark} />
+      </ReaderTopBar>
 
       <div className="max-w-[1400px] mx-auto px-3 lg:px-8 py-4 lg:py-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-8">

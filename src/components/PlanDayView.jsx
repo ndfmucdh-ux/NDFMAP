@@ -4,6 +4,8 @@ import { Lock, CheckCircle, ChevronRight, BookOpen } from "lucide-react";
 import NaturalVoicePlayer from "./NaturalVoicePlayer";
 import PlanVerseInsights from "./reading/PlanVerseInsights";
 import { useLanguage } from "@/context/LanguageContext";
+import { Link } from "react-router-dom";
+import { linkifyReadings } from "@/components/reading/linkifyReadings";
 
 function parseDays(content, totalDays) {
   // Split content by day markers (### Día X, **Día X:**, Día X:, etc.)
@@ -64,6 +66,9 @@ export default function PlanDayView({ plan, progress, onCompleteDay }) {
       </li>
     ),
     hr: () => <div className="my-6 border-t border-white/8" />,
+    a: ({ href, children }) => href?.startsWith('/')
+      ? <Link to={href} className="inline-flex min-h-11 items-center rounded-full bg-ndfm-gold/15 px-3 font-sans text-[13px] font-bold text-ndfm-gold underline-offset-2 hover:underline">{children}</Link>
+      : <a href={href} target="_blank" rel="noopener noreferrer" className="text-ndfm-gold underline">{children}</a>,
   };
 
   return (
@@ -129,7 +134,7 @@ export default function PlanDayView({ plan, progress, onCompleteDay }) {
           {lang === 'en' && <p className="mb-4 rounded-xl border border-white/10 bg-white/5 px-4 py-2 font-sans text-[11px] text-white/60">{t('reading.sourceNotice')}</p>}
           <div lang="es">
             <ReactMarkdown components={mdComponents}>
-              {activeDayContent.content}
+              {linkifyReadings(activeDayContent.content)}
             </ReactMarkdown>
           </div>
 
