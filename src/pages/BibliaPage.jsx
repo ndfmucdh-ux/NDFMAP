@@ -5,6 +5,7 @@ import { initialTheme, setThemeMode as saveAppTheme } from "@/components/home/Th
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import BibleNavBar from "../components/bible/BibleNavBar";
+import BookPickerSheet from "../components/bible/BookPickerSheet";
 import ReaderTopBar from "@/components/bible/ReaderTopBar";
 import BibleReadingBar from "@/components/bible/BibleReadingBar";
 import VerseActionSheet from "../components/bible/VerseActionSheet";
@@ -125,7 +126,8 @@ const BOOKS = [
 
 export default function BibliaPage() {
   const navigate = useNavigate();
-  const { t, formatDate } = useLanguage();
+  const { t, formatDate, lang } = useLanguage();
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [version, setVersion] = useState(() => {
     const requested = new URLSearchParams(window.location.search).get('version');
@@ -410,6 +412,8 @@ export default function BibliaPage() {
         <ReadingControls fontSize={fontSize} setFontSize={setFontSize} themeMode={themeMode} setThemeMode={setThemeMode} isDark={isDark} />
       </ReaderTopBar>
 
+      <BookPickerSheet open={pickerOpen} onClose={() => setPickerOpen(false)} books={BOOKS} book={book} chapter={chapter} lang={lang}
+        onPick={(b, ch) => { setBook(b); setChapter(ch); setVerses([]); }} />
       <div className="max-w-[1400px] mx-auto px-3 lg:px-8 py-4 lg:py-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-8">
           
@@ -428,7 +432,7 @@ export default function BibliaPage() {
                   <label className="font-sans text-[11px] font-bold text-violet-400 uppercase tracking-wider mb-3 block">{t('bible.navigation')}</label>
                   
                   <button 
-                    onClick={() => { setShowBooks(!showBooks); setShowChapters(false); setShowVersesSelector(false); }}
+                    onClick={() => { setPickerOpen(true); setShowChapters(false); setShowVersesSelector(false); }}
                     className={`w-full flex items-center justify-between ${bgInput} hover:border-calm-sage font-serif font-bold text-[15px] px-4 py-3 rounded-xl transition-all mb-3`}
                   >
                     {book.name}
@@ -656,6 +660,7 @@ export default function BibliaPage() {
                   <div className="min-w-0">
                     <p className="font-body text-[11px] font-semibold uppercase tracking-[0.3em] text-calm-accent">— {t('bible.chapter') === 'bible.chapter' ? 'Capítulo' : t('bible.chapter')} {chapter} —</p>
                     <h2 className="mt-1 font-display text-[36px] font-medium leading-[1.2] pb-1 text-calm-ink md:text-[60px]">{book.name}</h2>
+                    <p className="mt-1 font-body text-[12px] tracking-wide text-calm-muted">{version}{verses.length > 0 ? ` · ${verses.length} ${lang === 'en' ? 'verses' : 'versículos'}` : ''}</p>
                   </div>
                   <button disabled={chapter === book.chapters || loading} aria-label={t('bible.nextChapter')} onClick={() => { setChapter(c => Math.min(book.chapters, c + 1)); setVerses([]); }} className={`w-11 h-11 rounded-full flex items-center justify-center transition-all bg-calm-sand hover:bg-calm-line text-calm-muted disabled:opacity-30`}>
                     <ChevronRight size={18} />

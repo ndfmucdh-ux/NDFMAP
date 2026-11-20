@@ -20,6 +20,7 @@ module.exports = {
             'calm-accent': 'hsl(var(--calm-accent))',
             'calm-line': 'hsl(var(--calm-line))',
             'calm-slate': 'hsl(var(--calm-slate))',
+            'calm-gold': 'hsl(var(--calm-gold) / <alpha-value>)',
             'on-image': 'var(--text-on-image)',
             'on-primary': 'var(--text-on-primary)',
   			/* Shared UI components read the global theme palette (index.css), so they follow light/dark. */
