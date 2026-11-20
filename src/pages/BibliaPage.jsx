@@ -725,7 +725,9 @@ export default function BibliaPage() {
                     <div 
                       key={v.verse}
                       ref={el => verseRefs.current[v.verse] = el}
-                      className={`relative rounded-lg py-1.5 pl-3 pr-11 md:px-5 md:pr-12 transition-colors duration-150 border ${currentStyle} select-none ${flash && v.verse >= flash.from && v.verse <= flash.to ? 'ring-2 ring-calm-accent bg-calm-accent/20' : ''}`}
+                      onClick={() => { setActiveVerseMenu(isMenuOpen ? null : v.verse); setShowCopyMenu(null); }}
+                      aria-expanded={isMenuOpen}
+                      className={`relative cursor-pointer rounded-lg py-1.5 px-3 md:px-5 transition-colors duration-150 border ${currentStyle} select-none ${flash && v.verse >= flash.from && v.verse <= flash.to ? 'ring-2 ring-calm-accent bg-calm-accent/20' : ''}`}
                     >
                         <div className="flex gap-3 md:gap-4 items-start">
                           <span className={`font-body font-semibold text-[11px] pt-2 w-5 md:w-6 text-right shrink-0 ${isHigh ? '' : 'text-calm-accent'}`}>
@@ -744,18 +746,9 @@ export default function BibliaPage() {
                         </div>
 
                         {/* Tap-to-open verse action button — subtle, appears on right edge */}
-                        <button
-                          onClick={(e) => { e.stopPropagation(); setActiveVerseMenu(isMenuOpen ? null : v.verse); setShowCopyMenu(null); }}
-                          aria-label={t('bible.actions.menu', { verse: v.verse })}
-                          aria-expanded={isMenuOpen}
-                          className={`absolute right-0 top-1 w-11 h-11 rounded-full flex items-center justify-center z-10 ${isMenuOpen ? 'text-calm-sage' : 'text-calm-muted active:text-calm-ink'}`}
-                        >
-                          <Plus size={16} strokeWidth={2} />
-                        </button>
-
-                        {/* Verse actions toolbar — only visible on explicit tap */}
+                        {/* Verse actions toolbar — tap anywhere on the verse to toggle */}
                         {isMenuOpen && (
-                          <div className="w-full overflow-hidden">
+                          <div className="w-full overflow-hidden" onClick={e => e.stopPropagation()}>
                             <VerseActionSheet t={t} isDark={isDark} isSaved={isSaved} hlColor={hlColor} noteOpen={noteForm?.verse === v.verse}
                               onHighlight={(c) => saveHighlight(id, c)}
                               onSave={() => toggleSaveVerse(v)}
@@ -789,7 +782,7 @@ export default function BibliaPage() {
                         {/* Note Input Inline */}
                         <AnimatePresence>
                           {noteForm?.verse === v.verse && (
-                            <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mt-4 flex gap-2">
+                            <motion.div onClick={e => e.stopPropagation()} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.1 }} className="mt-2 flex gap-2">
                               <input autoFocus value={noteForm.text} onChange={e => setNoteForm({...noteForm, text: e.target.value})} onKeyDown={e => e.key === 'Enter' && handleSaveNote()} aria-label={t('bible.actions.note')} placeholder={t('bible.notePlaceholder')} className={`flex-1 min-h-11 px-4 py-2 rounded-xl text-[13px] font-sans border outline-none bg-calm-bg border-calm-line text-calm-ink focus:border-calm-sage`} />
                               <button onClick={handleSaveNote} disabled={!noteForm.text.trim()} className="min-h-11 bg-calm-sage text-calm-paper px-4 py-2 rounded-xl font-bold font-sans text-[12px] disabled:opacity-50">{t('bible.saveNote')}</button>
                             </motion.div>

@@ -24,10 +24,10 @@ export default function HomeVerseSection() {
       <p className="mt-3 font-body text-base text-calm-muted">{tx('Gracia y paz para ti.', 'Grace and peace to you.')}</p>
 
       <article className="relative mt-6 overflow-hidden rounded-3xl bg-[#1c1a18] text-center shadow-soft">
-        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=70" alt="" className="absolute inset-0 h-full w-full object-cover opacity-45" />
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=70" alt="" className="absolute inset-0 h-full w-full animate-ken-burns object-cover opacity-45 motion-reduce:animate-none" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#1c1a18]/90 via-[#1c1a18]/50 to-[#1c1a18]/30" />
-        <div className="relative px-6 py-9 sm:px-12 sm:py-12">
-          <p className="inline-flex items-center gap-2 font-body text-[11px] font-semibold uppercase tracking-[0.25em] text-[#E8D9B5]"><Sun size={15} />{tx('Versículo del día', 'Verse of the day')}</p>
+        <div className="relative animate-fade-up px-6 py-8 motion-reduce:animate-none sm:px-12 sm:py-12">
+          <p className="inline-flex items-center gap-2 font-body text-[11px] font-semibold uppercase tracking-[0.25em] text-[#E8D9B5]"><Sun size={15} className="animate-pulse motion-reduce:animate-none" />{tx('Versículo del día', 'Verse of the day')}</p>
           <p className="mt-5 font-display text-2xl leading-snug text-[#FAF5EB] sm:text-4xl">{verse.text}</p>
           <div className="mx-auto mt-6 flex max-w-sm items-center gap-3" aria-hidden="true"><span className="h-px flex-1 bg-[#D9B972]/60" /><span className="font-display text-lg text-[#D9B972]">{verse.ref}</span><span className="h-px flex-1 bg-[#D9B972]/60" /></div>
           <Link to="/crecer?area=biblia" className="mt-6 inline-flex min-h-11 items-center gap-1 rounded-full border border-[#D9B972] px-6 font-body text-sm font-medium text-[#F0DFB0] hover:bg-[#D9B972]/15">{tx('Leer más', 'Read more')}<ChevronRight size={16} /></Link>

@@ -32,7 +32,7 @@ export const SEMANTIC_IMAGES = [
   { id: "dove",       label: "Dove",       url: "https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=800&q=80" },
   { id: "waterfall",  label: "Waterfall",  url: "https://images.unsplash.com/photo-1548182294-b8c6b0e0e451?w=800&q=80" },
   { id: "chapel",     label: "Chapel",     url: "https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?w=800&q=80" },
-  { id: "lily",       label: "Lily",       url: "https://images.unsplash.com/photo-1490750967868-88df5691cc3c?w=800&q=80" },
+  { id: "lily",       label: "Lily",       url: "https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=800&q=80" },
 ];
 
 export const LOGO_URL = "https://media.base44.com/images/public/69f67135f4b5e8717434ca7b/6a1ac5ac1_IMG_1831.jpeg";
