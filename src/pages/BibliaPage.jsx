@@ -23,7 +23,7 @@ import { toast } from "sonner";
 import confetti from "canvas-confetti";
 import FavoriteVersesPanel from "../components/FavoriteVersesPanel";
 import OfflineDownload, { getOfflineChapter } from "../components/bible/OfflineDownload";
-import InsightTriggerButton from "../components/insights/InsightTriggerButton";
+import InsightContext from "../components/insights/InsightContext";
 import BibleHeroVerse from "../components/bible/BibleHeroVerse";
 import BibleReadingStreak from "../components/bible/BibleReadingStreak";
 import BibleLifeTopics from "../components/bible/BibleLifeTopics";
@@ -1004,7 +1004,7 @@ export default function BibliaPage() {
         </div>
       )}
       
-      <InsightTriggerButton contextType="bible_reading" contextData={`${book.name} ${chapter}`} />
+      <InsightContext contextType="bible_reading" contextData={`${book.name} ${chapter}`} />
     </div>
   );
 }

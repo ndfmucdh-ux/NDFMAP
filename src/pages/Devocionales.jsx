@@ -17,7 +17,7 @@ import DevocionalCard from "../components/DevocionalCard";
 import DevocionalExpandedContent from "../components/DevocionalExpandedContent";
 import DevocionalModal from "../components/DevocionalModal";
 import CategoryTileEditor from "../components/admin/CategoryTileEditor";
-import InsightTriggerButton from "../components/insights/InsightTriggerButton";
+import InsightContext from "../components/insights/InsightContext";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import { useLanguage } from "@/context/LanguageContext";
 import { localizeCategory } from "@/i18n/translations";
@@ -539,7 +539,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
         />
       )}
 
-      <InsightTriggerButton contextType="devotional_reading" contextData={expandedId ? devocionales.find(d => d.id === expandedId)?.title : "browsing"} />
+      <InsightContext contextType="devotional_reading" contextData={expandedId ? devocionales.find(d => d.id === expandedId)?.title : "browsing"} />
     </div>
   );
 }

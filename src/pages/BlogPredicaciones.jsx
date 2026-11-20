@@ -15,7 +15,7 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import ConnectHero from "@/components/conectar/ConnectHero";
 import { calmHeroGhost } from "@/components/conectar/connectStyles";
-import InsightTriggerButton from "../components/insights/InsightTriggerButton";
+import InsightContext from "../components/insights/InsightContext";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import ContentSkeletonGrid from "../components/shared/ContentSkeletonGrid";
 import AwakenWatermark from '@/components/brand/AwakenWatermark';
@@ -405,7 +405,7 @@ export default function BlogPredicaciones() {
 
       {showAiAssistant && <SermonAiAssistant onClose={() => setShowAiAssistant(false)} />}
 
-      {isAdmin && <InsightTriggerButton contextType="sermon_browsing" contextData={activeCategory !== "Todos" ? activeCategory : ""} />}
+      {<InsightContext contextType="sermon_browsing" contextData={activeCategory !== "Todos" ? activeCategory : ""} />}
       <Footer />
     </div>
   );
