@@ -23,6 +23,7 @@ class MyViewController: CAPBridgeViewController {
         view.backgroundColor = color
         webView?.backgroundColor = color
         webView?.scrollView.backgroundColor = color
+        if #available(iOS 15.0, *) { webView?.underPageBackgroundColor = color }
     }
 
     override func viewDidLoad() {
@@ -39,6 +40,8 @@ class MyViewController: CAPBridgeViewController {
         
         webView?.backgroundColor = bgColor
         webView?.isOpaque = true
+        // The layer WebKit paints behind and beside the page during the swipe-back gesture (defaults to white).
+        if #available(iOS 15.0, *) { webView?.underPageBackgroundColor = bgColor }
         webView?.scrollView.backgroundColor = bgColor
         // Draw the page behind system safe areas; web content handles its own insets.
         webView?.scrollView.contentInsetAdjustmentBehavior = .never
