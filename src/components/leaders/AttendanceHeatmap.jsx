@@ -43,7 +43,7 @@ export default function AttendanceHeatmap() {
           {data.map(m => (
             <li key={m.id} className="grid grid-cols-[minmax(0,7rem)_1fr_auto] items-center gap-3">
               <span className="font-body text-sm text-calm-ink truncate">{m.label}</span>
-              <div className="h-2 rounded-full bg-calm-sand overflow-hidden"><div className="h-full rounded-full bg-calm-sage" style={{ width: `${m.pct}%` }} /></div>
+              <div className="h-2 rounded-full bg-calm-sand overflow-hidden"><div className="h-full rounded-full bg-[#D9B972]" style={{ width: `${m.pct}%` }} /></div>
               <span className="font-body text-xs text-calm-muted tabular-nums w-8 text-right">{m.count}</span>
             </li>
           ))}

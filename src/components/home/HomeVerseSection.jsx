@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Sun, ChevronRight, BookOpen, Map, Heart, Leaf, Share2 } from 'lucide-react';
-import useGreeting from './useGreeting';
+import { Sun, ChevronRight, BookOpen, Map, Heart, Share2 } from 'lucide-react';
 import { getTodayVerse } from '@/components/bible/VerseOfTheDay';
 import useTx from '@/components/conectar/useTx';
 import { verseLinkFromRef } from '@/lib/verseLink';
@@ -16,7 +15,6 @@ const TILES = [
 export default function HomeVerseSection() {
   const tx = useTx();
   const verse = getTodayVerse();
-  const { greeting, name } = useGreeting();
   const share = () => {
     const text = `“${verse.text}” — ${verse.ref}`;
     if (navigator.share) navigator.share({ text }).catch(() => {});
@@ -24,10 +22,7 @@ export default function HomeVerseSection() {
   };
   return (
     <section aria-label={tx('Tu día en la Palabra', 'Your day in the Word')} className="mx-auto max-w-4xl px-5 py-8 lg:px-10">
-      <h2 className="font-display text-4xl font-medium normal-case leading-[1.05] tracking-normal text-calm-ink sm:text-5xl">{greeting}<br /><span className="inline-flex items-center gap-2 text-calm-gold">{name}<Leaf size={20} className="opacity-70" /></span></h2>
-      <p className="metal-title mt-3 font-body text-base">{tx('Gracia y paz para ti.', 'Grace and peace to you.')}</p>
-
-      <article className={`${CARD} mt-6 rounded-3xl text-center`}>
+      <article className={`${CARD} rounded-3xl text-center`}>
         <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=70" alt="" className={`${PHOTO} animate-ken-burns motion-reduce:animate-none`} />
         <div className={SHADE} />
         <div className="relative px-6 py-8 sm:px-12 sm:py-12">

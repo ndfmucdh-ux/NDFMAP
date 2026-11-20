@@ -6,6 +6,9 @@ import { isAdminRole } from "@/lib/roles";
 import { Plus, Search, Pencil, Trash2, ArrowLeft, Upload, X, Save, Eye, EyeOff, Star, StarOff } from "lucide-react";
 import { toast } from "sonner";
 import AdminProductForm from "@/components/store/AdminProductForm";
+import SpaceFrame from "@/components/remodel/SpaceFrame";
+import SelectionSheet from "@/components/ui/SelectionSheet";
+import AdminAddButton from "@/components/shared/AdminAddButton";
 
 const CATEGORIES = [
   { key: "all", label: "Todos" },
@@ -101,49 +104,19 @@ export default function AdminTienda() {
   };
 
   return (
-    <div className="min-h-screen bg-ndfm-dark p-4 sm:p-8">
-      <div className="max-w-[1100px] mx-auto">
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-8">
-          <button onClick={() => navigate(-1)} className="text-white/40 hover:text-ndfm-gold"><ArrowLeft size={20} /></button>
-          <div className="flex-1">
-            <h1 className="font-serif font-bold text-white text-[24px] sm:text-[32px]">Administrar Tienda</h1>
-            <p className="font-sans text-white/40 text-[12px]">{products.length} productos en catálogo</p>
+    <SpaceFrame image="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1600&q=70" eyebrow="Administración" eyebrowEn="Administration" title="Administrar Tienda" titleEn="Manage Store"
+      description={`${products.length} productos en catálogo`} descriptionEn={`${products.length} products in catalog`}>
+      <div className="mx-auto max-w-3xl px-4 pb-10">
+        <div className="mb-4 flex items-center gap-2">
+          <div className="relative min-w-0 flex-1">
+            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-calm-muted" />
+            <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar productos..." aria-label="Buscar productos"
+              className="min-h-11 w-full rounded-full border border-calm-line bg-calm-paper pl-10 pr-4 text-sm text-calm-ink placeholder:text-calm-muted focus:border-[#D9B972] focus:outline-none" />
           </div>
-          <button
-            onClick={() => setEditProduct({})}
-            className="flex items-center gap-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] px-5 py-3 rounded-xl shadow-gold hover:bg-ndfm-gold-light transition-all"
-          >
-            <Plus size={14} /> Nuevo Producto
-          </button>
-        </div>
-
-        {/* Filters */}
-        <div className="flex flex-col sm:flex-row gap-3 mb-6">
-          <div className="relative flex-1">
-            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/25" />
-            <input
-              value={search}
-              onChange={e => setSearch(e.target.value)}
-              placeholder="Buscar productos..."
-              className="w-full pl-9 pr-4 py-3 font-sans text-[13px] text-white bg-ndfm-surface border border-white/10 rounded-xl focus:border-ndfm-gold/40 outline-none"
-            />
-          </div>
-          <div className="flex gap-2 overflow-x-auto no-scrollbar">
-            {CATEGORIES.map(c => (
-              <button
-                key={c.key}
-                onClick={() => setCatFilter(c.key)}
-                className={`shrink-0 px-4 py-2.5 rounded-xl font-sans text-[11px] font-bold border transition-all ${
-                  catFilter === c.key
-                    ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold"
-                    : "bg-white/5 border-white/10 text-white/40 hover:text-white/60"
-                }`}
-              >
-                {c.label}
-              </button>
-            ))}
-          </div>
+          <SelectionSheet label="Categoría" value={catFilter} onChange={setCatFilter} className="shrink-0"
+            options={CATEGORIES.map(c => ({ value: c.key, label: c.label }))}
+            triggerClassName={`max-w-[9rem] rounded-full border px-4 text-xs font-semibold ${catFilter === "all" ? "border-calm-line bg-calm-paper text-calm-ink" : "border-[#D9B972] bg-[#D9B972] text-[#1c1a18]"}`} />
+          <AdminAddButton label="Nuevo producto" actions={[{ label: "Nuevo producto", onClick: () => setEditProduct({}) }]} />
         </div>
 
         {/* Products table/grid */}
@@ -159,7 +132,7 @@ export default function AdminTienda() {
         ) : (
           <div className="space-y-2">
             {filtered.map(p => (
-              <div key={p.id} className="flex items-center gap-4 bg-ndfm-surface border border-white/5 rounded-2xl p-3 hover:border-white/10 transition-colors group">
+              <div key={p.id} className="gold-glow relative flex items-center gap-3 bg-[#0d0c0b] border border-[#D9B972]/30 rounded-2xl p-3 group">
                 <img
                   src={p.images?.[0] || "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=100&q=60"}
                   alt={p.name}
@@ -209,6 +182,6 @@ export default function AdminTienda() {
           onClose={() => setEditProduct(null)}
         />
       )}
-    </div>
+    </SpaceFrame>
   );
 }

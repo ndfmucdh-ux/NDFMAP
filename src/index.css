@@ -804,6 +804,15 @@ html:has(.global-remodel) { color-scheme: light !important; }
 .text-green-300, .text-green-400, .text-green-500, .text-green-600, .text-green-700,
 .text-emerald-300, .text-emerald-400, .text-emerald-500, .text-emerald-600, .text-emerald-700 { color: #D9B972; }
 .border-calm-sage, .border-green-500, .border-emerald-500 { border-color: rgba(217,185,114,0.6); }
+/* Dark admin and legacy panels get the same gold glow as every other card. */
+:is([class*="bg-ndfm-surface"], [class*="bg-ndfm-charcoal"]):is([class*="rounded-2xl"], [class*="rounded-3xl"], [class*="rounded-xl"]) { position: relative; border-color: rgba(217,185,114,0.3); }
+:is([class*="bg-ndfm-surface"], [class*="bg-ndfm-charcoal"]):is([class*="rounded-2xl"], [class*="rounded-3xl"], [class*="rounded-xl"])::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 2;
+  background: conic-gradient(from var(--glow-a), transparent 0deg, transparent 240deg, rgba(209,171,92,0.35) 285deg, #E3B54F 330deg, rgba(209,171,92,0.35) 352deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: goldGlowSpin 7s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { :is([class*="bg-ndfm-surface"], [class*="bg-ndfm-charcoal"])::after { animation: none; } }
 @media (max-width: 640px) {
   /* Landing safe-area spacing belongs to its inner content, not its full-bleed background. */
   .brand-lockup > span > span:first-child { font-size: 1.05rem; }
