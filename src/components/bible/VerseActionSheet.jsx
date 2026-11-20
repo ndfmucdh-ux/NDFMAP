@@ -23,7 +23,7 @@ export default function VerseActionSheet({ t, isDark, isSaved, hlColor, noteOpen
     <div className={`mt-2 w-full rounded-2xl border p-2 ${isDark ? 'bg-[#211F1A] border-white/10' : 'bg-white border-[#E0D6C2]'}`}>
       <div className="flex flex-wrap justify-center gap-1">
         {actions.map(a => (
-          <button key={a.label} onClick={a.onClick} title={a.label} aria-label={a.label} aria-pressed={a.active} className={`min-h-11 min-w-11 flex items-center justify-center rounded-xl transition-colors ${a.active ? 'text-ndfm-gold bg-ndfm-gold/15' : idle} active:bg-ndfm-gold/10`}>
+          <button key={a.label} onClick={a.onClick} title={a.label} aria-label={a.label} aria-pressed={a.active} className={`min-h-11 min-w-11 flex items-center justify-center rounded-xl ${a.active ? 'text-ndfm-gold bg-ndfm-gold/15' : idle} active:bg-ndfm-gold/10`}>
             <a.icon size={17} className={a.fill && a.active ? 'fill-current' : ''} />
           </button>
         ))}

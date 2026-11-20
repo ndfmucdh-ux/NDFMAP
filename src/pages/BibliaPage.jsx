@@ -486,35 +486,11 @@ export default function BibliaPage() {
                     )}
                   </AnimatePresence>
 
-                  <button 
-                    onClick={() => { setShowVersesSelector(!showVersesSelector); setShowBooks(false); setShowChapters(false); }}
-                    className={`w-full flex items-center justify-between ${bgInput} hover:border-calm-sage font-serif font-bold text-[15px] px-4 py-3 rounded-xl transition-all`}
-                    disabled={loading || verses.length === 0}
-                  >
-                    {t('bible.goToVerse')}
-                    <List size={18} className={`text-sky-400 transition-transform ${showVersesSelector ? 'rotate-180' : ''}`} />
-                  </button>
-
-                  <AnimatePresence>
-                    {showVersesSelector && !loading && verses.length > 0 && (
-                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden mt-3">
-                        <div className="grid grid-cols-6 md:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[180px] overflow-y-auto pr-2 custom-scrollbar">
-                          {(() => {
-                            const VS_COLORS = ["from-sky-500/10 border-sky-500/15", "from-teal-500/10 border-teal-500/15", "from-cyan-500/10 border-cyan-500/15", "from-blue-500/10 border-blue-500/15", "from-indigo-500/10 border-indigo-500/15"];
-                            return verses.map((v, vi) => {
-                              const vc = VS_COLORS[vi % VS_COLORS.length];
-                              return (
-                                <button key={v.verse} onClick={() => scrollToVerse(v.verse)}
-                                  className={`aspect-square flex items-center justify-center rounded-md font-sans font-bold text-[13px] transition-colors border bg-calm-bg border-calm-line text-calm-ink hover:bg-calm-sage hover:text-calm-paper`}>
-                                  {v.verse}
-                                </button>
-                              );
-                            });
-                          })()}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  <NativeSelect value="" onChange={e => e.target.value && scrollToVerse(e.target.value)} disabled={loading || verses.length === 0} aria-label={t('bible.goToVerse')}
+                    className={`w-full ${bgInput} font-serif font-bold text-[15px] px-4 py-3 rounded-xl`}>
+                    <option value="">{t('bible.goToVerse')}</option>
+                    {verses.map(v => <option key={v.verse} value={v.verse}>{t('bible.verse') !== 'bible.verse' ? t('bible.verse') : 'Versículo'} {v.verse}</option>)}
+                  </NativeSelect>
                 </div>
 
                 {/* ═══ 2. Version Selector — Button opens modal ═══ */}
@@ -660,6 +636,13 @@ export default function BibliaPage() {
                 onChapterChange={(ch) => { setChapter(ch); setVerses([]); }}
                 isDark={isDark}
               />
+              {verses.length > 0 && (
+                <NativeSelect value="" onChange={e => e.target.value && scrollToVerse(e.target.value)} aria-label={t('bible.goToVerse')}
+                  className="mb-4 w-full min-h-11 rounded-xl border border-calm-line bg-calm-paper px-4 font-body text-sm text-calm-ink">
+                  <option value="">{t('bible.goToVerse')}</option>
+                  {verses.map(v => <option key={v.verse} value={v.verse}>Versículo {v.verse}</option>)}
+                </NativeSelect>
+              )}
             </div>
 
             {/* ═══ THE BIBLE TEXT — immediately after continue reading ═══ */}
@@ -739,11 +722,10 @@ export default function BibliaPage() {
                     
                     const isMenuOpen = activeVerseMenu === v.verse || showCopyMenu === v.verse;
                     return (
-                    <motion.div 
-                      layout
+                    <div 
                       key={v.verse}
                       ref={el => verseRefs.current[v.verse] = el}
-                      className={`relative rounded-lg py-1.5 pl-3 pr-11 md:px-5 md:pr-12 transition-all duration-700 border ${currentStyle} select-none ${flash && v.verse >= flash.from && v.verse <= flash.to ? 'ring-2 ring-calm-accent bg-calm-accent/20' : ''}`}
+                      className={`relative rounded-lg py-1.5 pl-3 pr-11 md:px-5 md:pr-12 transition-colors duration-150 border ${currentStyle} select-none ${flash && v.verse >= flash.from && v.verse <= flash.to ? 'ring-2 ring-calm-accent bg-calm-accent/20' : ''}`}
                     >
                         <div className="flex gap-3 md:gap-4 items-start">
                           <span className={`font-body font-semibold text-[11px] pt-2 w-5 md:w-6 text-right shrink-0 ${isHigh ? '' : 'text-calm-accent'}`}>
@@ -766,7 +748,7 @@ export default function BibliaPage() {
                           onClick={(e) => { e.stopPropagation(); setActiveVerseMenu(isMenuOpen ? null : v.verse); setShowCopyMenu(null); }}
                           aria-label={t('bible.actions.menu', { verse: v.verse })}
                           aria-expanded={isMenuOpen}
-                          className={`absolute right-0 top-1 w-11 h-11 rounded-full flex items-center justify-center transition-all z-10 ${isMenuOpen ? 'text-calm-sage rotate-45' : 'text-calm-muted active:text-calm-ink'}`}
+                          className={`absolute right-0 top-1 w-11 h-11 rounded-full flex items-center justify-center z-10 ${isMenuOpen ? 'text-calm-sage' : 'text-calm-muted active:text-calm-ink'}`}
                         >
                           <Plus size={16} strokeWidth={2} />
                         </button>
@@ -814,7 +796,7 @@ export default function BibliaPage() {
                           )}
                         </AnimatePresence>
                         
-                      </motion.div>
+                      </div>
                     );
                   })}
                 </div>
