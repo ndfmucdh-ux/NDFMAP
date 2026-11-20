@@ -8,7 +8,7 @@ export const LEGACY_SPACES = {
   '/categorias-eventos': ['/calendario', 'agenda'], '/registro-eventos': ['/calendario', 'reservar'],
   '/blog-predicaciones': ['/mensajes', 'mensajes'], '/series-predicaciones': ['/mensajes', 'series'],
   '/mensajes-hub': ['/mensajes', 'mensajes'],
-  '/primeros-pasos-hub': ['/primeros-pasos', 'clase'], '/onboarding': ['/primeros-pasos', 'bienvenida'],
+  '/primeros-pasos-hub': ['/primeros-pasos', 'clase'], '/onboarding': ['/primeros-pasos', 'bienvenida'], '/visita': ['/primeros-pasos', 'bienvenida'],
   '/nuevos-creyentes': ['/primeros-pasos', 'fe'], '/ministerio-mentores': ['/mentoria', 'mentores'],
   '/superkids': ['/nacion-kids'], '/youthverse': ['/next-gen'],
   '/hijos-del-rey': ['/k-mens'], '/hijas-del-rey': ['/k-womens'],

@@ -24,9 +24,9 @@ export const messageTabs = [
   { id: 'series', label: 'Por serie', labelEn: 'By series', description: 'Sigue una enseñanza de principio a fin.', descriptionEn: 'Follow a teaching series from beginning to end.', component: lazyWithRetry(() => import('@/pages/SeriesPredicaciones')) },
 ];
 export const firstStepTabs = [
-  { id: 'bienvenida', label: 'Soy nuevo', labelEn: 'I’m new', description: 'Conoce nuestra casa y dinos cómo podemos acompañarte.', descriptionEn: 'Meet our church and tell us how we can support you.', component: lazyWithRetry(() => import('@/pages/Onboarding')) },
-  { id: 'clase', label: 'Clase de bienvenida', labelEn: 'Welcome class', description: 'Conoce nuestra visión e inscríbete a Primeros Pasos.', descriptionEn: 'Learn our vision and register for First Steps.', component: lazyWithRetry(() => import('@/pages/PrimerosPasosHub')) },
-  { id: 'fe', label: 'Comenzar en la fe', labelEn: 'Begin in faith', description: 'Lecturas y pasos sencillos para tu nueva vida con el Padre.', descriptionEn: 'Simple readings and steps for your new life with the Father.', component: lazyWithRetry(() => import('@/pages/NuevosCreyentes')) },
+  { id: 'bienvenida', label: 'Planea tu visita', labelEn: 'Plan your visit', description: 'Horarios, ubicación y cómo podemos acompañarte.', descriptionEn: 'Schedule, location and how we can support you.', component: lazyWithRetry(() => import('@/components/firststeps/VisitTab')) },
+  { id: 'clase', label: 'Clase de bienvenida', labelEn: 'Welcome class', description: 'Conoce nuestra visión e inscríbete a Primeros Pasos.', descriptionEn: 'Learn our vision and register for First Steps.', component: lazyWithRetry(() => import('@/components/firststeps/WelcomeClassTab')) },
+  { id: 'fe', label: 'Comenzar en la fe', labelEn: 'Begin in faith', description: 'Lecturas y pasos sencillos para tu nueva vida con el Padre.', descriptionEn: 'Simple readings and steps for your new life with the Father.', component: lazyWithRetry(() => import('@/components/firststeps/FaithTab')) },
 ];
 export const mentorshipTabs = [
   { id: 'mentores', label: 'Mentores', labelEn: 'Mentors', description: 'Elige un mentor, propón un encuentro y guárdalo en tu calendario.', descriptionEn: 'Choose a mentor, propose a meeting, and save it to your calendar.', component: lazyWithRetry(() => import('@/pages/MinisterioMentores')) },
