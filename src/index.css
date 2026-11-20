@@ -799,6 +799,11 @@ html:has(.global-remodel) { color-scheme: light !important; }
 .global-remodel [class*="border-white"], .global-remodel [class*="border-ndfm-gold"] { border-color: hsl(var(--calm-line)) !important; }
 .global-remodel :where(a,button,input,textarea,select):focus-visible { outline-color: hsl(var(--calm-sage)); }
 .global-remodel .fixed.inset-0.bg-black\/85, .global-remodel .fixed.inset-0.bg-black\/70 { background-color: rgb(0 0 0 / 0.65) !important; }
+/* Words and lines never read green: sage and green text become the Veritas gold. */
+.text-calm-sage, .hover\:text-calm-sage:hover, .group:hover .group-hover\:text-calm-sage { color: hsl(var(--calm-gold)); }
+.text-green-300, .text-green-400, .text-green-500, .text-green-600, .text-green-700,
+.text-emerald-300, .text-emerald-400, .text-emerald-500, .text-emerald-600, .text-emerald-700 { color: #D9B972; }
+.border-calm-sage, .border-green-500, .border-emerald-500 { border-color: rgba(217,185,114,0.6); }
 @media (max-width: 640px) {
   /* Landing safe-area spacing belongs to its inner content, not its full-bleed background. */
   .brand-lockup > span > span:first-child { font-size: 1.05rem; }

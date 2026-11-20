@@ -8,7 +8,7 @@ import { isAdminRole } from "@/lib/roles";
 import PaymentMethodModal from "../components/store/PaymentMethodModal";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import ConnectHero from "@/components/conectar/ConnectHero";
+import SpaceHero from "@/components/remodel/SpaceHero";
 import StoreToolbar from "../components/store/StoreToolbar";
 import ProductCard from "../components/store/ProductCard";
 import ProductQuickView from "../components/store/ProductQuickView";
@@ -88,9 +88,8 @@ export default function SanctuaryCollective() {
       )}
 
       {/* ═══ IMMERSIVE HERO ═══ */}
-      <ConnectHero mono pageId="sanctuary-store" tag="FAITH · PURPOSE · BEAUTY" title="Awaken Collective Store"
-        subtitle="Donde la fe se encuentra con la belleza. Cada compra apoya al ministerio."
-        image="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1600&q=80" />
+      <SpaceHero image="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1600&q=70" eyebrow="Faith · Purpose · Beauty" title="Awaken Collective Store"
+        description="Donde la fe se encuentra con la belleza. Cada compra apoya al ministerio." />
 
       {/* ═══ FEATURED ═══ */}
       {featured.length > 0 && (
@@ -107,7 +106,7 @@ export default function SanctuaryCollective() {
       )}
 
       {/* ═══ BOOKS ═══ */}
-<div className="bg-ndfm-deeper mt-6"><BookShowcase accent="gold" /></div>
+<div className="mt-6"><BookShowcase accent="gold" compact /></div>
 
       {/* ═══ SHOP ALL ═══ */}
       <section ref={shopRef} className="px-4 py-6 md:px-6">

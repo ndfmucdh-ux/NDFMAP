@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import lazyWithRetry from "@/lib/lazyWithRetry";
 import Nav from "../components/Nav";
 import Hero from "../components/Hero";
-import HomeHeroActions from '@/components/home/HomeHeroActions';
 import HomeUpcomingEvents from '@/components/home/HomeUpcomingEvents';
 import HomeVerseSection from '@/components/home/HomeVerseSection';
 import HomeForYouSection from '@/components/home/HomeForYouSection';
@@ -112,7 +111,6 @@ export default function Home() {
     <div className="calm-home sanctuary-night bg-calm-bg text-calm-ink overflow-x-clip min-h-screen no-global-pad font-body">
       <Nav />
       <Hero />
-      <HomeHeroActions />
       <HomeVerseSection />
       <HomeRecentRead />
       <HomeForYouSection />

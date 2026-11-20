@@ -20,7 +20,7 @@ export const MAS_SECTIONS = [
   ] },
   { id: 'iglesia', label: 'Iglesia', labelEn: 'Church', items: [
     { href: '/ministerios-hub', icon: Church, label: 'Ministerios', labelEn: 'Ministries', desc: 'Encuentra dónde servir y crecer.', descEn: 'Find where to serve and grow.' },
-    { href: '/donaciones', icon: HeartHandshake, label: 'Donaciones', labelEn: 'Giving', desc: 'Siembra en la obra.', descEn: 'Sow into the ministry.' },
+    { href: '/donaciones', icon: HeartHandshake, label: 'Siembras', labelEn: 'Sow a Seed', desc: 'Siembra en la obra.', descEn: 'Sow into the ministry.' },
     { href: '/sanctuary', icon: ShoppingBag, label: 'Tienda', labelEn: 'Store', desc: 'The Awaken Collective.', descEn: 'The Awaken Collective.' },
     { href: '/changelog', icon: Sparkles, label: 'Novedades', labelEn: 'What’s new', desc: 'Lo último de la app.', descEn: 'The latest in the app.' },
   ] },

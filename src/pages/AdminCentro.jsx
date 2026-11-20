@@ -1,25 +1,23 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { base44 } from "@/api/base44Client";
-import { Shield, LayoutDashboard, Users, ShieldCheck, Award, Heart, ArrowLeft, Home, Send, ClipboardList, FileText, BarChart3, Mic, Flame, Calendar, MessageSquare, Zap, Sparkles, Mail, Building2, Wand2, FileSpreadsheet } from "lucide-react";
-import GoogleDocsPanel from "../components/admin/GoogleDocsPanel";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import AdminSidebar from "../components/admin/AdminSidebar";
-import AdminSectionSelect from '@/components/admin/AdminSectionSelect';
-import { ADMIN_NAVIGATION } from '@/components/admin/adminNavigation';
+import { Shield, ArrowUpRight } from "lucide-react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import SpaceFrame from "@/components/remodel/SpaceFrame";
+import AdminToolPicker from "@/components/admin/AdminToolPicker";
+import { ADMIN_GROUPS, visibleGroups, groupOfTool } from "@/components/admin/adminNavigation";
 import { useLanguage } from '@/context/LanguageContext';
+import GoogleDocsPanel from "../components/admin/GoogleDocsPanel";
 import AdminStatsGrid from "../components/admin/AdminStatsGrid";
 import AdminQuickActions from "../components/admin/AdminQuickActions";
 import RecentActivityFeed from "../components/admin/RecentActivityFeed";
 import UserManagement from "../components/admin/UserManagement";
 import ModerationPanel from "../components/admin/ModerationPanel";
-import BadgeManager from "../components/admin/BadgeManager";
 import LeaderHealthDashboard from "../components/admin/LeaderHealthDashboard";
 import TelegramPanel from "../components/admin/TelegramPanel";
 import EncuestasAdmin from "../components/admin/EncuestasAdmin";
 import FormulariosAdmin from "../components/admin/FormulariosAdmin";
 import AdminReportsVisual from "../components/admin/AdminReportsVisual";
-import AdminReportes from "./AdminReportes";
 import AdminPastoral from "./AdminPastoral";
 import AdminAnalisis from "./AdminAnalisis";
 import PlanificadorEventos from "./PlanificadorEventos";
@@ -34,32 +32,34 @@ import EmailLogViewer from "../components/admin/EmailLogViewer";
 import DataExportPanel from "../components/admin/DataExportPanel";
 import ContactInbox from "../components/admin/ContactInbox";
 import BulkRegenerate from "./BulkRegenerate";
-import { isAdminRole, isSuperAdmin, getEffectiveRole, SUPER_ADMIN_EMAILS } from "@/lib/roles";
+import { getEffectiveRole } from "@/lib/roles";
+
+const ALLOWED_ROLES_LIST = ['master_admin', 'admin', 'super_admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care'];
+const ROLE_TAB_ACCESS = {
+  super_admin: null, master_admin: null, admin: null,
+  group_leader: ['dashboard', 'mentoria', 'encuestas', 'reportes'],
+  casa_vida_leader: ['dashboard', 'mentoria', 'reportes'],
+  mentor: ['dashboard', 'mentoria'],
+  pastoral_care: ['dashboard', 'pastoral', 'mentoria'],
+};
+const HERO = "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=70";
 
 export default function AdminCentro() {
   const { user } = useAuth();
   const { lang } = useLanguage();
+  const en = lang === 'en';
   const navigate = useNavigate();
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [stats, setStats] = useState({});
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [params] = useSearchParams();
   const tab = params.get("tab") || "dashboard";
-
   const effectiveRole = getEffectiveRole(user);
-  const ALLOWED_ROLES_LIST = ['master_admin', 'admin', 'super_admin', 'group_leader', 'casa_vida_leader', 'mentor', 'pastoral_care'];
 
   const loadData = async () => {
-    // Load users separately to avoid silent failures in Promise.allSettled
     let userList = [];
-    try {
-      userList = await base44.entities.User.list("-created_date", 500);
-    } catch (e) {
-      console.error("Failed to load users:", e);
-    }
+    try { userList = await base44.entities.User.list("-created_date", 500); } catch (e) { console.error("Failed to load users:", e); }
     setUsers(userList);
-
     const results = await Promise.allSettled([
       base44.entities.Asistencia.list("-created_date", 500),
       base44.entities.PeticionOracion.list("-created_date", 200),
@@ -70,16 +70,7 @@ export default function AdminCentro() {
       base44.entities.UserBadge.list("-created_date", 500),
     ]);
     const vals = results.map(r => r.status === 'fulfilled' ? r.value : []);
-    setStats({
-      users: userList.length,
-      asistencia: vals[0].length,
-      peticiones: vals[1].length,
-      voluntarios: vals[2].length,
-      casas: vals[3].length,
-      testimonios: vals[4].length,
-      devocionales: vals[5].length,
-      badges: vals[6].length,
-    });
+    setStats({ users: userList.length, asistencia: vals[0].length, peticiones: vals[1].length, voluntarios: vals[2].length, casas: vals[3].length, testimonios: vals[4].length, devocionales: vals[5].length, badges: vals[6].length });
     setLoading(false);
   };
 
@@ -90,156 +81,78 @@ export default function AdminCentro() {
 
   if (!user || !ALLOWED_ROLES_LIST.includes(effectiveRole)) {
     return (
-      <div className="bg-ndfm-dark min-h-screen flex items-center justify-center p-6">
-        <div className="text-center">
-          <Shield size={56} className="text-red-500/50 mx-auto mb-6" />
-          <h2 className="font-serif font-black text-white text-[28px] mb-4">Acceso Denegado</h2>
-          <p className="font-serif text-white/60 text-[16px] mb-8">Necesitas un rol de liderazgo para acceder.</p>
-          <button onClick={() => navigate("/")} className="bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[13px] px-6 py-3 rounded-full">Volver al Inicio</button>
+      <SpaceFrame image={HERO} eyebrow="Administración" eyebrowEn="Administration" title="Acceso restringido" titleEn="Restricted access">
+        <div className="mx-auto max-w-md px-4 pb-12 text-center">
+          <Shield size={40} className="mx-auto mb-4 text-calm-gold" />
+          <p className="mb-6 text-calm-muted">{en ? 'You need a leadership role to open this area.' : 'Necesitas un rol de liderazgo para entrar a esta área.'}</p>
+          <button onClick={() => navigate("/")} className="btn-primary">{en ? 'Back to home' : 'Volver al inicio'}</button>
         </div>
-      </div>
+      </SpaceFrame>
     );
   }
 
-  // Role-based tab filtering
-  const ROLE_TAB_ACCESS = {
-    super_admin: null, // full access to everything
-    master_admin: null,
-    admin: null,
-    group_leader: ['dashboard', 'mentoria', 'encuestas', 'reportes'],
-    casa_vida_leader: ['dashboard', 'mentoria', 'reportes'],
-    mentor: ['dashboard', 'mentoria'],
-    pastoral_care: ['dashboard', 'pastoral', 'mentoria'],
-  };
-  
-  const allowedTabs = ROLE_TAB_ACCESS[effectiveRole] ?? null;
+  const groups = visibleGroups(ROLE_TAB_ACCESS[effectiveRole] ?? null).filter(g => g.key !== 'conexiones');
+  const connections = ADMIN_GROUPS.find(g => g.key === 'conexiones').tools;
+  const activeTool = groupOfTool(tab)?.tools.find(t => t.key === tab);
 
   const renderContent = () => {
-    const activeTab = tab;
-    
-    switch (activeTab) {
-      case "usuarios":
-        return <UserManagement users={users} onRefresh={loadData} />;
-      case "moderacion":
-        return <ModerationPanel />;
-      case "badges":
-        return <BadgeManager />;
-      case "mentoria":
-        return <LeaderHealthDashboard />;
-      case "telegram":
-        return <TelegramPanel />;
-      case "encuestas":
-        return <EncuestasAdmin />;
-      case "formularios":
-        return <FormulariosAdmin />;
-      case "reportes":
-        return <div className="space-y-8"><AdminReportsVisual /><DataExportPanel /></div>;
-      case "analisis":
-        return <AdminAnalisis embedded />;
-      case "pastoral":
-        return <AdminPastoral embedded />;
-      case "cuidado_pastoral":
-        return <PastoralCareReport />;
-      case "email_logs":
-        return <EmailLogViewer />;
-      case "contactos":
-        return <ContactInbox />;
-      case "google_docs":
-        return <GoogleDocsPanel />;
-      case "bulk_regenerate":
-        return <BulkRegenerate embedded />;
-      case "planificador":
-        return <PlanificadorEventos embedded />;
-      case "sermones_ai":
-        return <SermonAssistant embedded />;
-      case "solicitudes_rol":
-        return <RoleRequestsAdmin />;
-      case "ai_reportes":
-        return <AiReportGenerator />;
-      case "ai_contenido":
-        return (
-          <div className="space-y-8">
-            <AiContentGenerator />
-            <TestEmailSender />
-          </div>
-        );
+    switch (tab) {
+      case "usuarios": return <UserManagement users={users} onRefresh={loadData} />;
+      case "moderacion": return <ModerationPanel />;
+      case "mentoria": return <LeaderHealthDashboard />;
+      case "telegram": return <TelegramPanel />;
+      case "encuestas": return <EncuestasAdmin />;
+      case "formularios": return <FormulariosAdmin />;
+      case "reportes": return <div className="space-y-8"><AdminReportsVisual /><DataExportPanel /></div>;
+      case "analisis": return <AdminAnalisis embedded />;
+      case "pastoral": return <AdminPastoral embedded />;
+      case "cuidado_pastoral": return <PastoralCareReport />;
+      case "email_logs": return <EmailLogViewer />;
+      case "contactos": return <ContactInbox />;
+      case "google_docs": return <GoogleDocsPanel />;
+      case "bulk_regenerate": return <BulkRegenerate embedded />;
+      case "planificador": return <PlanificadorEventos embedded />;
+      case "sermones_ai": return <SermonAssistant embedded />;
+      case "solicitudes_rol": return <RoleRequestsAdmin />;
+      case "ai_reportes": return <AiReportGenerator />;
+      case "ai_contenido": return <div className="space-y-8"><AiContentGenerator /><TestEmailSender /></div>;
       default:
         return (
-          <div className="space-y-8">
+          <div className="space-y-6">
             <AdminStatsGrid stats={stats} />
-            <div className="grid lg:grid-cols-3 gap-6">
-              <div className="lg:col-span-2 space-y-6">
-                <AdminQuickActions />
-                <UpcomingServicesWidget />
-              </div>
-              <div className="space-y-6">
-                <GivingSummaryWidget />
-                <WorkflowCardsWidget />
-                <RecentActivityFeed />
-              </div>
+            <div className="grid gap-6 lg:grid-cols-3">
+              <div className="space-y-6 lg:col-span-2"><AdminQuickActions /><UpcomingServicesWidget /></div>
+              <div className="space-y-6"><GivingSummaryWidget /><WorkflowCardsWidget /><RecentActivityFeed /></div>
             </div>
           </div>
         );
     }
   };
 
-  const visibleTabs = allowedTabs ? ADMIN_NAVIGATION.filter(item => item.sidebarOnly || allowedTabs.includes(item.key)) : ADMIN_NAVIGATION;
-  const activeSection = ADMIN_NAVIGATION.find(item => item.key === tab);
-
   return (
-    <div className="bg-ndfm-dark min-h-screen flex">
-      {/* Desktop Sidebar */}
-      <div className="hidden md:block">
-        <AdminSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} links={visibleTabs} />
-      </div>
-      
-      <main className="min-w-0 flex-1">
-        {/* Header with Image */}
-        <div className="relative">
-          <div className="absolute inset-0 h-[160px] lg:h-[120px]">
-            <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-30" />
-            <div className="absolute inset-0 bg-gradient-to-b from-ndfm-dark/60 to-ndfm-dark" />
-          </div>
-          <div className="relative z-10 px-6 pt-6 pb-4" style={{ paddingTop: "calc(env(safe-area-inset-top) + 16px)" }}>
-            <div className="flex items-center gap-3 mb-3">
-              <button onClick={() => navigate(-1)} className="w-9 h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white/70 hover:text-ndfm-gold transition-colors">
-                <ArrowLeft size={16} />
-              </button>
-              <button onClick={() => navigate("/")} className="w-9 h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white/70 hover:text-ndfm-gold transition-colors">
-                <Home size={16} />
-              </button>
-            </div>
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="font-sans text-[10px] font-bold text-ndfm-gold uppercase tracking-[3px] mb-1">ADMINISTRACIÓN</p>
-                <h1 className="font-serif font-black text-white text-[22px] lg:text-[28px]">Centro de Comando</h1>
-                <p className="font-sans text-[12px] text-white/50 mt-1">Bienvenido, {user.full_name || "Admin"} <span className="text-ndfm-gold/40">({effectiveRole})</span></p>
-              </div>
-              <div className="w-10 h-10 rounded-full bg-ndfm-gold/20 border border-ndfm-gold/40 flex items-center justify-center overflow-hidden">
-                {user.avatar_url ? <img src={user.avatar_url} className="w-full h-full object-cover" /> : <Shield size={16} className="text-ndfm-gold" />}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <AdminSectionSelect sections={visibleTabs} activeTab={tab} />
-
-        {/* Content */}
-        <div className="p-4 lg:p-8">
-          {tab && tab !== "dashboard" && (
-            <div className="mb-6">
-              <h2 className="font-serif font-bold text-white text-[22px]">{(lang === 'en' ? activeSection?.labelEn : activeSection?.label) || 'Dashboard'}</h2>
-              <div className="w-8 h-0.5 bg-ndfm-gold mt-2" />
-            </div>
-          )}
-          
+    <SpaceFrame image={HERO} eyebrow="Administración" eyebrowEn="Administration" title="Centro de Administración" titleEn="Admin Center"
+      description={user.full_name ? `${en ? 'Welcome' : 'Bienvenido'}, ${user.full_name}` : undefined}>
+      <AdminToolPicker groups={groups} tab={tab} />
+      <div className="mx-auto max-w-6xl px-4 pb-10 lg:px-10">
+        {tab !== "dashboard" && activeTool && <h2 className="mb-3 font-display text-2xl text-calm-ink">{en ? activeTool.labelEn : activeTool.label}</h2>}
+        <div className="gold-glow relative rounded-2xl border border-[#D9B972]/30 bg-ndfm-dark p-3 text-white lg:p-6">
           {loading ? (
-            <div className="flex justify-center items-center h-60">
-              <div className="w-10 h-10 border-4 border-white/20 border-t-ndfm-gold rounded-full animate-spin" />
-            </div>
+            <div className="flex h-60 items-center justify-center"><div className="h-10 w-10 animate-spin rounded-full border-4 border-white/20 border-t-[#D9B972]" /></div>
           ) : renderContent()}
         </div>
-      </main>
-    </div>
+        {tab === "dashboard" && !loading && (
+          <div className="mt-6">
+            <h2 className="mb-3 font-display text-xl text-calm-ink">{en ? 'Connections' : 'Conexiones'}</h2>
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+              {connections.map(c => (
+                <Link key={c.key} to={c.href} className="gold-glow relative flex min-h-14 items-center justify-between gap-2 rounded-2xl border border-[#D9B972]/30 bg-calm-paper px-3 py-3 text-sm font-semibold text-calm-ink">
+                  <span>{en ? c.labelEn : c.label}</span><ArrowUpRight size={14} className="shrink-0 text-calm-gold" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </SpaceFrame>
   );
 }

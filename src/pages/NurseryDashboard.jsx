@@ -1,30 +1,28 @@
 import { useState, useEffect } from "react";
-import Nav from "../components/Nav";
-import Footer from "../components/Footer";
-import BackButton from "../components/BackButton";
-import MobileHeader from "../components/MobileHeader";
-import EditableHeader from "../components/EditableHeader";
+import SpaceFrame from "@/components/remodel/SpaceFrame";
+import SelectionSheet from "@/components/ui/SelectionSheet";
 import { useAuth } from "@/lib/AuthContext";
 import { isLeaderRole } from "@/lib/roles";
+import { useLanguage } from "@/context/LanguageContext";
 import { base44 } from "@/api/base44Client";
-import { Baby, LogIn, ClipboardList, Users, UserPlus, Brain } from "lucide-react";
 import NurseryCheckinGrid from "../components/nursery/NurseryCheckinGrid";
 import NurseryActivityLog from "../components/nursery/NurseryActivityLog";
 import NurseryVolunteers from "../components/nursery/NurseryVolunteers";
 import NurseryRegisterForm from "../components/nursery/NurseryRegisterForm";
 import NurseryAiSummary from "../components/nursery/NurseryAiSummary";
-import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 const TABS = [
-  { id: "checkin", label: "Check-in", icon: LogIn },
-  { id: "activity", label: "Actividad", icon: ClipboardList },
-  { id: "ai_watch", label: "IA Vigilancia", icon: Brain },
-  { id: "volunteers", label: "Voluntarios", icon: Users },
-  { id: "register", label: "Registrar", icon: UserPlus },
+  { value: "checkin", es: "Check-in", en: "Check-in" },
+  { value: "activity", es: "Actividad", en: "Activity" },
+  { value: "ai_watch", es: "IA Vigilancia", en: "AI watch" },
+  { value: "volunteers", es: "Voluntarios", en: "Volunteers" },
+  { value: "register", es: "Registrar", en: "Register" },
 ];
 
 export default function NurseryDashboard() {
   const { user } = useAuth();
+  const { lang } = useLanguage();
+  const tx = (es, en) => (lang === "en" ? en : es);
   const isAdmin = isLeaderRole(user);
   const [tab, setTab] = useState("checkin");
   const [children, setChildren] = useState([]);
@@ -41,65 +39,30 @@ export default function NurseryDashboard() {
     setChildren(ch); setLogs(lg); setVolunteers(vol);
     setLoading(false);
   };
-
   useEffect(() => { loadData(); }, []);
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
-      <Nav />
-      <MobileHeader title="Guardería" />
-
-      <div className="relative bg-ndfm-deeper py-20 pt-28 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4"><BackButton /></div>
-        <EditableHeader
-          pageId="nursery-dashboard"
-          icon={Baby}
-          defaultTag="GUARDERÍA AWAKEN"
-          defaultTitle="Guardería en Vivo"
-          defaultSubtitle="Check-in seguro, seguimiento de actividad y comunicación con padres en tiempo real."
-          defaultImage="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=1600&q=80"
-        />
-      </div>
-
-      <div className="max-w-[1200px] mx-auto px-4 lg:px-20 pt-8">
-        <MinistryDailyQuest
-          ministryId="nursery"
-          questTitle="Cuidado con Amor"
-          questDescription="Registra la actividad de un niño en la guardería hoy"
-          xpReward={25}
-        />
-      </div>
-
-      <div className="max-w-[1200px] mx-auto px-4 lg:px-20 py-8">
-        {/* Tabs */}
-        <div className="flex gap-1 overflow-x-auto pb-4 mb-6 -mx-1 px-1">
-          {TABS.map(t => {
-            const Icon = t.icon;
-            return (
-              <button key={t.id} onClick={() => setTab(t.id)}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-sans text-[12px] font-bold transition-all whitespace-nowrap border ${
-                  tab === t.id ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "bg-white/3 text-white/50 border-white/8 hover:border-white/20"
-                }`}>
-                <Icon size={14} /> {t.label}
-              </button>
-            );
-          })}
+    <SpaceFrame image="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=1600&q=70" eyebrow="Guardería Awaken" eyebrowEn="Awaken Nursery" title="Guardería" titleEn="Nursery">
+      <div className="mx-auto max-w-5xl px-4 pb-10 lg:px-10">
+        <div className="mb-3">
+          <SelectionSheet label={tx("Sección", "Section")} value={tab} onChange={setTab} className="w-full"
+            options={TABS.map(t => ({ value: t.value, label: tx(t.es, t.en) }))}
+            triggerClassName="w-full rounded-full border border-[#D9B972]/60 bg-calm-paper px-4 text-sm font-semibold text-calm-ink" />
         </div>
-
-        {loading ? (
-          <div className="flex justify-center py-20"><div className="w-8 h-8 border-4 border-white/10 border-t-ndfm-gold rounded-full animate-spin" /></div>
-        ) : (
-          <>
-            {tab === "checkin" && <NurseryCheckinGrid children={children} onRefresh={loadData} user={user} />}
-            {tab === "activity" && <NurseryActivityLog children={children} logs={logs} user={user} onRefresh={loadData} />}
-            {tab === "ai_watch" && <NurseryAiSummary children={children} logs={logs} user={user} />}
-            {tab === "volunteers" && <NurseryVolunteers volunteers={volunteers} isAdmin={isAdmin} onRefresh={loadData} />}
-            {tab === "register" && <NurseryRegisterForm onRefresh={loadData} />}
-          </>
-        )}
+        <div className="gold-glow relative rounded-2xl border border-[#D9B972]/30 bg-ndfm-dark p-3 text-white">
+          {loading ? (
+            <div className="flex justify-center py-16"><div className="h-8 w-8 animate-spin rounded-full border-4 border-white/10 border-t-[#D9B972]" /></div>
+          ) : (
+            <>
+              {tab === "checkin" && <NurseryCheckinGrid children={children} onRefresh={loadData} user={user} />}
+              {tab === "activity" && <NurseryActivityLog children={children} logs={logs} user={user} onRefresh={loadData} />}
+              {tab === "ai_watch" && <NurseryAiSummary children={children} logs={logs} user={user} />}
+              {tab === "volunteers" && <NurseryVolunteers volunteers={volunteers} isAdmin={isAdmin} onRefresh={loadData} />}
+              {tab === "register" && <NurseryRegisterForm onRefresh={loadData} />}
+            </>
+          )}
+        </div>
       </div>
-
-      <Footer />
-    </div>
+    </SpaceFrame>
   );
 }

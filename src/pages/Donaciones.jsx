@@ -1,276 +1,75 @@
 import { useState, useEffect } from "react";
-import { Heart, FileText, Download, DollarSign, Calendar, Lock, ArrowRight, ShieldCheck, CreditCard, HandHeart, Target, Sparkles } from "lucide-react";
-import DonacionesAnalytics from "../components/admin/DonacionesAnalytics";
+import { ArrowUpRight, Landmark, Target } from "lucide-react";
 import { base44 } from "@/api/base44Client";
-import { useAuth } from "@/lib/AuthContext";
-import { isAdminRole } from "@/lib/roles";
-import { motion } from "framer-motion";
-import { toast } from "sonner";
-import ConnectHero from "@/components/conectar/ConnectHero";
-import Nav from "../components/Nav";
-import AnimatedSection from "../components/shared/AnimatedSection";
-import GlassCard from "../components/shared/GlassCard";
-import StatsRow from "../components/shared/StatsRow";
-import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
+import { useLanguage } from "@/context/LanguageContext";
+import SpaceFrame from "@/components/remodel/SpaceFrame";
+import GlassCard from "@/components/shared/GlassCard";
+
+const GIVE_URL = "https://app.autobooks.co/pay/nacion-de-fe-una-casa-de-hijos";
+const BANK_LOGO = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b97d02512_uuid873CAAE0-C908-4CAA-8513-11EA4C50DBF9code001library1type1mode1loctruecaptrue.jpeg";
+const HERO = "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=70";
 
 export default function Donaciones() {
-  const { user } = useAuth();
+  const { lang } = useLanguage();
+  const tx = (es, en) => (lang === "en" ? en : es);
   const [proyectos, setProyectos] = useState([]);
-  const [donaciones, setDonaciones] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [downloadingId, setDownloadingId] = useState(null);
 
   useEffect(() => {
-    const fetchFinances = async () => {
-      const [proj] = await Promise.all([base44.entities.ProyectoFinanciero.list("-created_date", 50)]);
-      setProyectos(proj);
-      if (user) {
-        const userDonations = await base44.entities.Donacion.filter({ user_email: user.email }, "-date", 50);
-        setDonaciones(userDonations);
-      }
-      setLoading(false);
-    };
-    fetchFinances();
-  }, [user]);
+    base44.entities.ProyectoFinanciero.list("-created_date", 50).then(setProyectos).catch(() => setProyectos([]));
+  }, []);
 
-  const handleDownloadPDF = async (donacionId) => {
-    setDownloadingId(donacionId);
-    try {
-      const response = await base44.functions.invoke("getDonationReceipt", { donacionId });
-      const blob = new Blob([response.data], { type: 'application/pdf' });
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = `comprobante_siembra_${donacionId}.pdf`;
-      document.body.appendChild(a); a.click();
-      window.URL.revokeObjectURL(url); document.body.removeChild(a);
-    } catch(e) { toast.error("Error descargando el comprobante."); }
-    setDownloadingId(null);
-  };
-
-  const [simAmount, setSimAmount] = useState("");
-  const [simProject, setSimProject] = useState(null);
-
-  const handleSimulateDonation = async () => {
-    const amountNum = parseFloat(simAmount);
-    if (!amountNum || isNaN(amountNum)) return;
-    try {
-      const newDonation = await base44.entities.Donacion.create({
-        user_name: user.full_name || "Usuario", user_email: user.email, amount: amountNum,
-        date: new Date().toISOString(), project_id: simProject?.id || null, project_name: simProject?.name || null, status: "completada"
-      });
-      if (simProject) await base44.entities.ProyectoFinanciero.update(simProject.id, { raised_amount: (simProject.raised_amount || 0) + amountNum });
-      setDonaciones([newDonation, ...donaciones]);
-      setSimAmount(""); setSimProject(null);
-      toast.success("¡Siembra procesada con éxito! Gracias por tu generosidad.");
-    } catch (e) {
-      console.error(e);
-      toast.error("No se pudo procesar la siembra. Intenta de nuevo.");
-    }
-  };
-
-  const totalDonado = donaciones.reduce((acc, curr) => acc + curr.amount, 0);
-
-  // Online giving uses the existing Mercantile link.
+  const bank = [
+    { label: tx("Cuenta", "Account name"), value: "Nacion De Fe Una Casa De Hijos" },
+    { label: tx("Banco", "Bank"), value: "Mercantile Bank of Michigan" },
+    { label: "Routing", value: "072413735" },
+    { label: tx("Número de cuenta", "Account number"), value: tx("Contactar oficina", "Contact the office") },
+  ];
 
   return (
-    <div className="bg-calm-bg text-calm-ink min-h-screen">
-      <Nav />
-      <ConnectHero mono pageId="donaciones" tag="GENEROSIDAD" title="Siembras"
-        subtitle="Tu generosidad hace posible que el mensaje de esperanza alcance a más personas y naciones."
-        image="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80" />
+    <SpaceFrame image={HERO} eyebrow="Nación de Fe" eyebrowEn="Nación de Fe" title="Siembras" titleEn="Sow a Seed"
+      description="Tu generosidad lleva esperanza a más personas y naciones." descriptionEn="Your generosity carries hope to more people and nations.">
+      <div className="mx-auto max-w-3xl space-y-4 px-4 pb-10">
+        <a href={GIVE_URL} target="_blank" rel="noopener noreferrer" className="gold-glow relative flex h-24 items-center justify-center overflow-hidden rounded-2xl border border-[#D9B972]/40 bg-white">
+          <img src={BANK_LOGO} alt="Mercantile Bank" className="h-[75%] object-contain" />
+          <span className="absolute bottom-2 right-3 flex items-center gap-1 text-[11px] font-semibold text-calm-gold">{tx("Sembrar en línea", "Give online")} <ArrowUpRight size={12} /></span>
+        </a>
 
-      <div className="py-6 px-4 lg:px-20 max-w-[1200px] mx-auto">
-        {isAdminRole(user) && <div className="mb-12"><DonacionesAnalytics /></div>}
-
-        {/* Impact Banner */}
-        {user && (
-          <AnimatedSection>
-            <GlassCard glow className="p-8 mb-12 relative">
-              <div className="absolute -top-10 -right-10 w-48 h-48 bg-calm-sage/[0.08] rounded-full blur-[100px]" />
-              <div className="flex flex-col md:flex-row items-center gap-8 relative z-10">
-                <div className="flex-1">
-                  <h2 className="font-serif font-bold text-calm-ink text-[24px] mb-2 flex items-center gap-3">
-                    <Sparkles size={20} className="text-calm-sage" /> Mi Impacto Global
-                  </h2>
-                  <p className="font-sans text-[13px] text-calm-muted mb-6">Gracias a tus aportes regulares, estamos sosteniendo ministerios, orfanatos y misiones alrededor del mundo.</p>
-                  {donaciones.length > 0 && (
-                  <button onClick={() => toast.info("Función de reporte anual próximamente.")} className="bg-calm-sand/60 hover:bg-calm-sand border border-calm-line text-calm-ink font-sans font-bold text-[13px] px-6 py-3 rounded-full flex items-center gap-2 transition-all hover:border-calm-sage/20">
-                      <Download size={16} className="text-calm-sage" /> Reporte Anual de Impuestos
-                    </button>
-                  )}
-                </div>
-                <div className="w-full md:w-auto bg-calm-sand/60 border border-calm-line rounded-2xl p-6 text-center shrink-0 backdrop-blur-sm">
-                  <p className="font-sans text-[10px] font-bold text-calm-muted uppercase tracking-[2px] mb-2">Sembrado este año</p>
-                  <p className="font-serif font-black text-calm-sage text-[36px]">${totalDonado.toLocaleString()}</p>
-                  <p className="font-sans text-[11px] text-green-700 mt-2 flex items-center justify-center gap-1"><ShieldCheck size={11}/> Deducible de Impuestos</p>
-                </div>
+        <GlassCard className="p-4">
+          <h2 className="mb-3 flex items-center gap-2 font-display text-xl text-calm-ink"><Landmark size={18} className="text-calm-gold" />{tx("Transferencia bancaria", "Bank transfer")}</h2>
+          <div className="grid grid-cols-2 gap-2">
+            {bank.map(b => (
+              <div key={b.label} className="rounded-xl border border-calm-line bg-calm-sand/60 p-2.5">
+                <p className="text-[9px] uppercase tracking-[0.12em] text-calm-muted">{b.label}</p>
+                <p className="mt-0.5 break-words text-[12px] font-semibold text-calm-ink">{b.value}</p>
               </div>
-            </GlassCard>
-          </AnimatedSection>
-        )}
-
-        <div className="grid lg:grid-cols-12 gap-10">
-          {/* Left: Payment & Projects */}
-          <div className="lg:col-span-7 space-y-12">
-            <AnimatedSection delay={0.1}>
-              <h2 className="font-serif font-bold text-calm-ink text-[22px] mb-6 flex items-center gap-3">
-                <CreditCard className="text-calm-sage" size={22} /> Sembrar en Línea
-              </h2>
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 gap-4">
-                  <motion.a whileHover={{ scale: 1.03, y: -4 }} whileTap={{ scale: 0.98 }}
-                    href="https://app.autobooks.co/pay/nacion-de-fe-una-casa-de-hijos" target="_blank" rel="noopener noreferrer"
-                    className="relative h-28 bg-white rounded-3xl overflow-hidden flex items-center justify-center group border border-calm-sage/10 shadow-lg hover:shadow-[0_12px_40px_rgba(209,171,92,0.15)] transition-shadow">
-                    <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b97d02512_uuid873CAAE0-C908-4CAA-8513-11EA4C50DBF9code001library1type1mode1loctruecaptrue.jpeg" alt="Mercantile Bank" className="w-[80%] h-[80%] object-contain" />
-                  </motion.a>
-
-                </div>
-              </div>
-
-              {/* Bank Transfer */}
-              <GlassCard className="mt-6 p-6">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-14 h-14 bg-white rounded-xl overflow-hidden flex items-center justify-center shrink-0 p-1.5">
-                    <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b97d02512_uuid873CAAE0-C908-4CAA-8513-11EA4C50DBF9code001library1type1mode1loctruecaptrue.jpeg" alt="Mercantile Bank" className="w-full h-full object-contain" />
-                  </div>
-                  <div>
-                    <h3 className="font-serif font-bold text-calm-ink text-[16px]">Transferencia Bancaria</h3>
-                    <p className="font-sans text-[11px] text-calm-muted">Mercantile Bank — Nación de Fe Michigan</p>
-                  </div>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[12px]">
-                  {[
-                    { label: "Nombre de la Cuenta", value: "Nacion De Fe Una Casa De Hijos" },
-                    { label: "Banco", value: "Mercantile Bank of Michigan" },
-                    { label: "Routing Number", value: "072413735", gold: true },
-                    { label: "Account Number", value: "Contactar oficina", gold: true },
-                  ].map(item => (
-                    <div key={item.label} className="bg-calm-sand/60 border border-calm-line rounded-xl p-3">
-                      <p className="font-sans text-calm-muted text-[9px] uppercase tracking-[1px] mb-1">{item.label}</p>
-                      <p className={`font-sans font-bold ${item.gold ? "text-calm-sage tracking-wider" : "text-calm-ink"}`}>{item.value}</p>
-                    </div>
-                  ))}
-                </div>
-                <p className="font-sans text-[10px] text-calm-muted mt-3 text-center">Para obtener el número de cuenta completo, comunícate con la oficina de la iglesia.</p>
-              </GlassCard>
-            </AnimatedSection>
-
-            {/* Projects */}
-            <AnimatedSection delay={0.2}>
-              <h2 className="font-serif font-bold text-calm-ink text-[22px] mb-6 flex items-center gap-3">
-                <Target className="text-calm-sage" size={22} /> Proyectos del Reino
-              </h2>
-              <div className="space-y-5">
-                {proyectos.length === 0 ? (
-                  <p className="text-calm-muted text-[14px]">No hay proyectos financieros activos en este momento.</p>
-                ) : proyectos.map((p, i) => {
-                  const percent = Math.min((p.raised_amount / p.target_amount) * 100, 100).toFixed(1);
-                  return (
-                    <AnimatedSection key={p.id} delay={i * 0.08}>
-                      <GlassCard className="p-6 group">
-                        <div className="flex flex-col md:flex-row gap-6">
-                          {p.image_url && (
-                            <div className="w-full md:w-32 h-32 rounded-2xl bg-black overflow-hidden shrink-0">
-                              <img src={p.image_url} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                            </div>
-                          )}
-                          <div className="flex-1">
-                            <h3 className="font-serif font-bold text-calm-ink text-[18px] mb-2 group-hover:text-calm-sage transition-colors">{p.name}</h3>
-                            <p className="font-sans text-[13px] text-calm-muted mb-4">{p.description}</p>
-                            <div className="flex justify-between font-sans font-bold text-[12px] mb-2">
-                              <span className="text-calm-ink">${p.raised_amount?.toLocaleString()}</span>
-                              <span className="text-calm-sage">Meta: ${p.target_amount?.toLocaleString()}</span>
-                            </div>
-                            <div className="relative h-2 bg-calm-sand rounded-full overflow-hidden mb-4">
-                              <motion.div initial={{ width: 0 }} whileInView={{ width: `${percent}%` }} viewport={{ once: true }} transition={{ duration: 1.2, ease: "easeOut" }}
-                                className="absolute top-0 left-0 bottom-0 bg-gradient-to-r from-calm-sage/60 to-calm-sage rounded-full" />
-                            </div>
-                            <button onClick={() => { if (!user) { toast.error("Inicia sesión para sembrar"); return; } setSimProject(p); }} className="text-[11px] font-sans font-bold bg-calm-sage/10 text-calm-sage hover:bg-calm-sage hover:text-calm-paper px-5 py-2.5 rounded-full transition-all border border-calm-sage/20 flex items-center gap-1 hover:scale-[1.03] active:scale-[0.97]">
-                              Sembrar <ArrowRight size={12} />
-                            </button>
-                          </div>
-                        </div>
-                      </GlassCard>
-                    </AnimatedSection>
-                  );
-                })}
-              </div>
-            </AnimatedSection>
+            ))}
           </div>
+        </GlassCard>
 
-          {/* Right: History */}
-          <div className="lg:col-span-5">
-            <AnimatedSection delay={0.15} direction="right">
-              <GlassCard glow className="p-8 min-h-[500px] flex flex-col relative">
-                <div className="absolute top-0 right-0 p-6 opacity-[0.03]"><FileText size={100} /></div>
-                <h2 className="font-serif font-bold text-calm-ink text-[20px] mb-2 flex items-center gap-3 relative z-10">
-                  <FileText className="text-calm-sage" size={20} /> Historial de Siembras
-                </h2>
-                <p className="font-sans text-[12px] text-calm-muted mb-8 relative z-10">Comprobantes deducibles de impuestos automáticos.</p>
-                {!user ? (
-                  <div className="flex-1 flex flex-col items-center justify-center text-center">
-                    <Lock size={40} className="text-calm-muted mb-3" />
-                    <p className="text-calm-muted text-[14px] font-serif">Inicia sesión para ver tu historial.</p>
-                  </div>
-                ) : donaciones.length === 0 ? (
-                  <div className="flex-1 flex flex-col items-center justify-center text-center">
-                    <DollarSign size={40} className="text-calm-muted mb-3" />
-                    <p className="text-calm-muted text-[14px] font-serif">Aún no tienes siembras registradas.</p>
-                  </div>
-                ) : (
-                  <div className="flex-1 overflow-y-auto pr-2 space-y-3">
-                    {donaciones.map((d, i) => (
-                      <motion.div key={d.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}
-                        className="bg-calm-sand/60 border border-calm-line rounded-2xl p-5 hover:border-calm-sage/20 transition-all group">
-                        <div className="flex justify-between items-start mb-3">
-                          <div>
-                            <p className="font-serif font-bold text-calm-ink text-[16px]">${d.amount?.toFixed(2)} USD</p>
-                            <p className="font-sans text-[11px] text-calm-sage tracking-wider uppercase mt-1">{d.project_name || "Ofrenda General"}</p>
-                          </div>
-                          <div className="text-right">
-                            <p className="font-sans text-[10px] text-calm-muted flex items-center gap-1 justify-end"><Calendar size={10} /> {new Date(d.date).toLocaleDateString()}</p>
-                            <span className="font-sans text-[9px] font-bold text-green-700 bg-green-500/10 px-2 py-0.5 rounded mt-1 inline-block uppercase">{d.status}</span>
-                          </div>
-                        </div>
-                        <button onClick={() => handleDownloadPDF(d.id)} disabled={downloadingId === d.id}
-                          className="w-full mt-2 flex items-center justify-center gap-2 font-sans font-bold text-[11px] bg-calm-sand/60 hover:bg-calm-sand text-calm-ink py-2.5 rounded-xl transition-all border border-calm-line group-hover:border-calm-sage/15">
-                          {downloadingId === d.id ? <div className="w-3 h-3 border-2 border-calm-sage border-t-transparent rounded-full animate-spin" /> : <Download size={13} className="text-calm-sage" />}
-                          {downloadingId === d.id ? "Generando..." : "Descargar Comprobante PDF"}
-                        </button>
-                      </motion.div>
-                    ))}
-                  </div>
-                )}
-              </GlassCard>
-            </AnimatedSection>
-          </div>
-        </div>
-
-        {/* Simulate Donation Modal */}
-        {simProject && (
-          <div className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setSimProject(null)}>
-            <div className="bg-calm-paper border border-calm-line rounded-3xl p-6 max-w-[400px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>
-              <h3 className="font-serif font-bold text-calm-ink text-[20px] mb-2">Sembrar en {simProject.name}</h3>
-              <p className="font-sans text-[12px] text-calm-muted mb-6">Simulación de pasarela de pago</p>
-              <input type="number" value={simAmount} onChange={e => setSimAmount(e.target.value)} placeholder="Monto a sembrar (USD)" className="w-full px-4 py-3 bg-calm-sand/60 border border-calm-line rounded-xl text-calm-ink font-sans text-[14px] focus:border-calm-sage outline-none mb-4" />
-              <div className="flex gap-3">
-                <button onClick={() => setSimProject(null)} className="flex-1 py-3 rounded-xl bg-calm-sand/60 text-calm-muted font-sans font-bold text-[13px] border border-calm-line">Cancelar</button>
-                <button onClick={handleSimulateDonation} disabled={!simAmount || isNaN(simAmount)} className="flex-1 py-3 rounded-xl bg-calm-sage text-calm-paper font-sans font-bold text-[13px] shadow-gold disabled:opacity-40">Sembrar</button>
-              </div>
+        {proyectos.length > 0 && (
+          <div>
+            <h2 className="mb-3 mt-6 flex items-center gap-2 font-display text-xl text-calm-ink"><Target size={18} className="text-calm-gold" />{tx("Proyectos del Reino", "Kingdom projects")}</h2>
+            <div className="space-y-3">
+              {proyectos.map(p => {
+                const percent = p.target_amount ? Math.min(((p.raised_amount || 0) / p.target_amount) * 100, 100) : 0;
+                return (
+                  <GlassCard key={p.id} className="p-4">
+                    <h3 className="font-display text-lg text-calm-ink">{p.name}</h3>
+                    {p.description && <p className="mt-1 text-[13px] text-calm-muted">{p.description}</p>}
+                    <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-calm-sand"><div className="h-full rounded-full bg-[#D9B972]" style={{ width: `${percent}%` }} /></div>
+                    <a href={GIVE_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-10 items-center gap-1 text-[12px] font-semibold text-calm-gold">{tx("Sembrar", "Give")} <ArrowUpRight size={12} /></a>
+                  </GlassCard>
+                );
+              })}
             </div>
           </div>
         )}
 
-        {/* Closing verse */}
-        <AnimatedSection delay={0.2} className="mt-20 text-center max-w-[600px] mx-auto border-t border-calm-line pt-16">
-          <Heart size={28} className="text-calm-sage/30 mx-auto mb-5" />
-          <h3 className="font-serif font-bold text-calm-ink text-[22px] mb-3">Gracias por tu generosidad</h3>
-          <p className="font-serif text-calm-muted text-[15px] leading-relaxed italic">
-            "Cada uno dé como propuso en su corazón: no con tristeza, ni por necesidad, porque el Padre ama al dador alegre."
-            <br/><span className="text-calm-sage font-sans font-semibold text-[13px] not-italic mt-2 inline-block">— 2 Corintios 9:7</span>
-          </p>
-        </AnimatedSection>
+        <p className="px-4 pt-6 text-center font-display text-base italic leading-relaxed text-calm-muted">
+          {tx("“Cada uno dé como propuso en su corazón: no con tristeza, ni por necesidad, porque Dios ama al dador alegre.”", "“Each one must give as he has decided in his heart, not reluctantly or under compulsion, for God loves a cheerful giver.”")}
+          <span className="mt-1 block text-[12px] not-italic text-calm-gold">2 Corintios 9:7</span>
+        </p>
       </div>
-    </div>
+    </SpaceFrame>
   );
 }
