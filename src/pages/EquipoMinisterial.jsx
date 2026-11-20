@@ -39,8 +39,8 @@ export default function EquipoMinisterial() {
 
   return (
     <SpaceFrame image="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=70" eyebrow="Nuestro equipo" eyebrowEn="Our team"
-      title="Equipo Ministerial" titleEn="Ministry Team"
-      description="Un Equipo Unido por Amor, Diseño, Propósito, Destino" descriptionEn="A Team United by Love, Design, Purpose, Destiny">
+      title="AAN Collective" titleEn="AAN Collective">
+      <p className="px-4 pt-5 text-center font-display text-sm font-light uppercase tracking-[0.3em] text-[#D9B972]">Awaken Apostolic Network Team</p>
       <div className="mx-auto max-w-6xl px-4 pb-10 lg:px-10">
         {isAdmin && <div className="mb-3 flex justify-end"><AdminAddButton label="Agregar miembro" actions={[{ label: "Agregar miembro", onClick: () => { setEditMember(null); setShowForm(true); } }]} /></div>}
         {loading ? (
@@ -49,7 +49,7 @@ export default function EquipoMinisterial() {
           <p className="py-20 text-center text-calm-muted">Aún no hay miembros registrados.</p>
         ) : teams.map(team => (
           <section key={team} className="mb-8">
-            <h2 className="mb-3 font-display text-2xl text-calm-ink">{team}</h2>
+            <h2 className="mb-3 font-display text-2xl text-[#D9B972]">{team === "Equipo de Adoración" ? "Awaken Worship Collective" : team}</h2>
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               {grouped[team].map(m => <StaffCard key={m.id} member={m} onEdit={handleEdit} isAdmin={isAdmin} />)}
             </div>

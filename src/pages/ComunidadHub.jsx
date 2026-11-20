@@ -51,7 +51,7 @@ export default function ComunidadHub() {
   return (
     <SpaceFrame showHeader={false}>
       <ConnectHero mono pageId="comunidad-hub" back="/home" tag={tx('Conectar', 'Connect')}
-        title={tx('La vida se comparte', 'Life is meant to be shared')}
+        title={tx('Centro de Conexión', 'Connection Hub')}
         subtitle={tx('Conversa, ora, celebra y encuentra tu lugar en la familia Nación de Fe.', 'Talk, pray, celebrate, and find your place in the Nación de Fe family.')}
         image="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1800&q=80">
         <Link to="/chat" className={calmHeroGhost}>{tx('Entrar al chat', 'Open the chat')} <ArrowUpRight size={15} /></Link>
