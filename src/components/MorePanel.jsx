@@ -31,8 +31,6 @@ const MEMBER_CATEGORIES = [
   {
     title: "Redes Apostólicas", icon: Church, color: "violet",
     items: [
-      { label: "Red FCD", icon: Church, href: "/red-fcd" },
-      { label: "Directorio FCD", icon: Users, href: "/directorio-fcd" },
       { label: "Red Ap. Despertar", icon: Church, href: "/red-ucdh" },
       { label: "Apóstoles", icon: Users, href: "/apostoles" },
     ]

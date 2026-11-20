@@ -7,7 +7,7 @@ export default function LuminaStatCard({ icon: Icon, label, value, sub, color, d
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay }}
       onClick={onClick}
-      className={`text-left bg-ndfm-surface border border-white/8 rounded-2xl p-4 hover:border-ndfm-gold/25 transition-[border-color] group ${onClick ? "cursor-pointer" : "cursor-default"}`}
+      className={`text-left gold-glow relative bg-[#0d0c0b] border border-[#D9B972]/30 rounded-2xl p-4 group ${onClick ? "cursor-pointer" : "cursor-default"}`}
     >
       <div className={`w-9 h-9 rounded-xl ${color} flex items-center justify-center mb-3`}>
         <Icon size={17} />

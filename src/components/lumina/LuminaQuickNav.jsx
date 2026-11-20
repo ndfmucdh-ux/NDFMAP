@@ -23,14 +23,14 @@ export default function LuminaQuickNav() {
   const navigate = useNavigate();
 
   return (
-    <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-2">
+    <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-12 gap-2">
       {SECTIONS.map(s => {
         const Icon = ICON_MAP[s.icon];
         return (
           <button key={s.label} onClick={() => { navigate(s.href); window.scrollTo(0, 0); }}
-            className={`flex flex-col items-center gap-1.5 py-3 px-1 rounded-xl border ${s.color} hover:scale-[1.03] active:scale-[0.97] transition-all`}>
-            <Icon size={18} />
-            <span className="font-sans text-[8px] sm:text-[9px] font-bold text-center leading-tight text-white/60">{s.label}</span>
+            className={`flex flex-col items-center gap-1.5 py-3 px-1 rounded-2xl border border-[#D9B972]/30 bg-[#0d0c0b] gold-glow relative active:scale-[0.97] transition-transform`}>
+            <Icon size={18} className="text-[#D9B972]" />
+            <span className="font-sans text-[9px] font-semibold text-center leading-tight text-white/80">{s.label}</span>
           </button>
         );
       })}
