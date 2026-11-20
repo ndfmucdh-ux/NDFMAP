@@ -64,7 +64,7 @@ export default function LeadersMinistryTabs() {
                 {m.logo ? <img src={m.logo} alt="" className="h-full w-full object-contain p-1" /> : <span className="font-display text-lg text-calm-paper">{m.name[0]}</span>}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate font-body text-[13px] font-semibold text-calm-ink">{m.name}</p>
+                <p className="line-clamp-2 font-body text-[13px] font-semibold leading-tight text-calm-ink">{m.name}</p>
                 <p className="truncate font-body text-[11px] text-calm-muted">{getLocalizedField(m, 'ages')}</p>
               </div>
             </Link>

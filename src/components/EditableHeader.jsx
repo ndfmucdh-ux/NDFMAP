@@ -85,7 +85,6 @@ export default function EditableHeader({
       <div className="relative z-10 max-w-[800px] mx-auto mt-2 lg:mt-8" onDoubleClick={() => { if (isAdmin) { setForm(data); setEditing(true); } }}>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <h1 className="metal-title font-serif font-black mb-2 lg:mb-4" style={{ fontSize: "clamp(30px,7vw,72px)", lineHeight: 1.05 }}>{data.title}</h1>
-          <p className="legacy-hero-copy font-serif text-[14px] md:text-[19px] leading-relaxed max-w-[640px] mx-auto">{data.subtitle}</p>
         </motion.div>
       </div>
 

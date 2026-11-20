@@ -15,7 +15,6 @@ export default function ConnectHero({ pageId, tag, title, subtitle, image, back 
       <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center">
         {children && <div className="mt-7 flex flex-wrap items-center justify-center gap-3">{children}</div>}
       </div>
-      {tag && <p className="connect-hero-tag">{tag}</p>}
     </section>
   );
 }

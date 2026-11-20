@@ -3,9 +3,14 @@ import { Pencil } from "lucide-react";
 import useLongPressReveal from "@/hooks/useLongPressReveal";
 import { CARD, PHOTO, SHADE } from "@/components/home/veritasCard";
 
+const FOUNDER_PHOTOS = {
+  "/ap-danny-soria": "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/9313090ec_Image3.jpg",
+  "/ap-damaris-soria": "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/b9a4ff352_GrokImage2026-09-25at65941PM.png",
+};
+
 const PAGE_LINKS = {
-  "danny soria": "/ap-danny-soria",
-  "damaris soria": "/ap-damaris-soria",
+  "danny": "/ap-danny-soria",
+  "damaris": "/ap-damaris-soria",
   "rafael mojica": "/apostoles",
   "claribel mojica": "/apostoles",
 };
@@ -26,11 +31,13 @@ function getObjectPosition(member) {
 /** Compact Veritas team card. Admins press and hold to reveal the edit action. */
 export default function StaffCard({ member, onEdit, isAdmin }) {
   const link = getPageLink(member.full_name);
+  const photo = FOUNDER_PHOTOS[link] || member.avatar_url;
   const tools = useLongPressReveal(!!(isAdmin && onEdit));
   const body = (
     <>
-      {member.avatar_url
-        ? <img src={member.avatar_url} alt={member.full_name} loading="lazy" className={PHOTO} style={{ objectPosition: getObjectPosition(member) }} />
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(217,185,114,0.22),transparent_65%)]" />
+      {photo
+        ? <img src={photo} alt={member.full_name} loading="lazy" className={PHOTO} style={{ objectPosition: getObjectPosition(member) }} />
         : <span className="absolute inset-0 flex items-center justify-center font-display text-6xl text-[#D9B972]/30">{member.full_name?.charAt(0) || "?"}</span>}
       <div className={SHADE} />
       <div className="relative">
