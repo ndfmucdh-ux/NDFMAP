@@ -76,13 +76,13 @@ html:has(.calm-space) { color-scheme: light !important; }
 @keyframes metalShine { to { background-position: 220% center; } }
 @media (prefers-reduced-motion: reduce) { .metal-title { animation: none; } }
 /* Home tiles breathe like a CTA: soft gold pulse, staggered per tile. */
-.calm-tile-pulse { animation: tilePulse 3.2s ease-in-out infinite; }
-.calm-tile-pulse:nth-child(2n) { animation-delay: 0.6s; }
-.calm-tile-pulse:nth-child(3n) { animation-delay: 1.2s; }
-.calm-tile-pulse:hover, .calm-tile-pulse:focus-visible { animation-play-state: paused; box-shadow: 0 0 0 4px rgba(209,171,92,0.18); }
+.calm-tile-pulse { animation: tilePulse 9s ease-in-out infinite; }
+.calm-tile-pulse:nth-child(2n) { animation-delay: 1.5s; }
+.calm-tile-pulse:nth-child(3n) { animation-delay: 3s; }
+.calm-tile-pulse:hover, .calm-tile-pulse:focus-visible { animation-play-state: paused; box-shadow: 0 0 0 2px rgba(209,171,92,0.12); }
 @keyframes tilePulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(209,171,92,0); }
-  50% { box-shadow: 0 0 0 5px rgba(209,171,92,0.16), 0 6px 22px rgba(209,171,92,0.12); }
+  50% { box-shadow: 0 2px 14px rgba(209,171,92,0.07); }
 }
 @media (prefers-reduced-motion: reduce) { .calm-tile-pulse { animation: none; } }
 /* Header stays below any open dialog so the backdrop can't leak taps to it. */
