@@ -12,8 +12,9 @@ import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
 import { toast } from "sonner";
 import { generateCertificate } from "@/utils/pdf";
-import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
-import MinistryBadges from "../components/ministry/MinistryBadges";
+import RutaCard from "@/components/rutas/RutaCard";
+import ClaseTile from "@/components/discipulado/ClaseTile";
+import AdminAddButton from "@/components/shared/AdminAddButton";
 
 export default function RutasAprendizaje() {
   const { user } = useAuth();
@@ -134,30 +135,19 @@ export default function RutasAprendizaje() {
       <Nav />
       <ConnectHero mono pageId="rutas-aprendizaje" back="/crecer" backLabel="Crecer" tag="Rutas de aprendizaje"
         title="Camino del Discipulado"
-        subtitle="Sigue un plan estructurado de crecimiento espiritual a tu propio ritmo. Completa pasos y gana puntos de fe."
+        subtitle="Crece paso a paso, a tu ritmo."
         image="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=1600&q=80" />
 
-      <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto space-y-4">
-        <MinistryDailyQuest
-          ministryId="rutas"
-          questTitle="Avanza un Paso"
-          questDescription="Completa el siguiente paso de tu ruta de aprendizaje activa"
-          xpReward={30}
-        />
-        <MinistryBadges ministryType="youth" />
-      </div>
-
-      <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">
-        {isAdmin && !activeRuta && (
-          <div className="mb-8 flex justify-end">
-            <button onClick={() => setShowAdminForm(true)} className="bg-calm-sand hover:bg-calm-sage hover:text-calm-paper text-calm-ink px-6 py-2.5 rounded-full font-sans font-bold text-[13px] flex items-center gap-2 transition-colors">
-              <Plus size={16} /> Crear Nueva Ruta
-            </button>
+      <div className="py-4 px-4 lg:px-20 max-w-[1200px] mx-auto">
+        {!activeRuta && (
+          <div className="mb-3 flex items-center gap-2">
+            <h2 className="metal-title min-w-0 flex-1 font-body text-[11px] font-semibold uppercase tracking-[0.2em]">Rutas de aprendizaje</h2>
+            {isAdmin && <AdminAddButton label="Crear ruta" actions={[{ label: "Crear ruta", onClick: () => setShowAdminForm(true) }]} />}
           </div>
         )}
 
         {!activeRuta ? (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
             {loading ? (
               <div className="col-span-full flex justify-center py-20"><div className="w-8 h-8 border-4 border-calm-sage border-t-transparent rounded-full animate-spin" /></div>
             ) : rutas.length === 0 ? (
@@ -167,78 +157,13 @@ export default function RutasAprendizaje() {
               </div>
             ) : rutas.map(ruta => {
               const myProg = progresos.find(p => p.ruta_id === ruta.id);
-              const isEnrolled = !!myProg;
-              const percent = myProg ? (myProg.completed_steps.length / ruta.steps.length) * 100 : 0;
-              const isCompleted = myProg && myProg.completed_steps.length === ruta.steps.length;
 
               return (
-                <div key={ruta.id} className="bg-calm-paper border border-calm-line hover:border-calm-sage rounded-2xl overflow-hidden flex flex-col group transition-colors cursor-pointer" onClick={() => isEnrolled ? setActiveRuta(ruta) : handleEnroll(ruta)}>
-                  {(
-                    <div className="reading-photo-header h-[180px] relative overflow-hidden bg-calm-slate">
-                      <img src={ruta.image_url || "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=700&q=80"} alt="" className="mono-card-photo w-full h-full object-cover opacity-80" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                      {isEnrolled && (
-                        <div className="absolute top-4 right-4 bg-calm-sage text-calm-paper font-sans font-bold text-[10px] uppercase px-3 py-1 rounded-full shadow-lg z-10">
-                          En Progreso
-                        </div>
-                      )}
-                      {isAdmin && (
-                        <button onClick={(e) => { e.stopPropagation(); handleEditRuta(ruta); }} className="absolute top-4 left-4 bg-black/60 hover:bg-calm-sage text-on-image hover:text-calm-paper font-sans font-bold p-2 rounded-full shadow-lg z-10 transition-colors">
-                          <Edit size={14} />
-                        </button>
-                      )}
-                    </div>
-                  )}
-                  <div className="p-4 flex-1 flex flex-col">
-                    <h3 className="font-heading font-bold text-calm-ink text-xl leading-snug mb-2 line-clamp-2">{ruta.title}</h3>
-                    {ruta.level && (
-                      <span className="inline-block font-body text-xs font-semibold bg-calm-sand text-calm-sage border border-calm-line px-3 py-1 rounded-full mb-3">
-                        {{"Semilla":"🌱","Raíz":"🌿","Brote":"🌾","Árbol":"🌳","Fruto":"🍇"}[ruta.level]} Nivel {ruta.level}
-                      </span>
-                    )}
-                    <p className="font-body text-xs text-calm-muted leading-relaxed mb-4 line-clamp-2">{ruta.description}</p>
-                    
-                    <div className="mt-auto">
-                      <div className="flex items-center gap-2 mb-4">
-                        <BookOpen size={14} className="text-calm-sage" />
-                                                 <span className="font-body text-xs text-calm-muted">{ruta.steps.length} Pasos en total</span>
-                      </div>
-
-                      {isEnrolled ? (
-                        <div>
-                          <div className="flex justify-between font-sans font-bold text-[11px] mb-2 uppercase tracking-wider">
-                            <span className="text-calm-sage">{isCompleted ? "Completado" : `${Math.round(percent)}% Completado`}</span>
-                                                         <span className="text-calm-muted">{myProg.completed_steps.length}/{ruta.steps.length}</span>
-                          </div>
-                          <div className="relative h-2 bg-calm-sand rounded-full overflow-hidden mb-4">
-                            <div className={`absolute top-0 left-0 bottom-0 rounded-full ${isCompleted ? 'bg-green-500' : 'bg-gradient-to-r from-calm-sage/50 to-calm-sage'}`} style={{ width: `${percent}%` }} />
-                          </div>
-                          <button 
-                            onClick={async (e) => {
-                              e.stopPropagation();
-                              if (isCompleted) {
-                                try {
-                                  generateCertificate(user.full_name, ruta.title);
-                                } catch(err) {
-                                  toast.error("Error descargando certificado");
-                                }
-                              } else {
-                                setActiveRuta(ruta);
-                              }
-                            }}
-                            className="w-full bg-calm-paper hover:bg-calm-sand text-calm-sage font-body font-semibold text-sm min-h-11 rounded-xl transition-colors flex items-center justify-center gap-2 border border-calm-line group-hover:border-calm-sage"
-                          >
-                            {isCompleted ? "Descargar Certificado (PDF)" : "Continuar Ruta"} <ChevronRight size={16} />
-                          </button>
-                        </div>
-                      ) : (
-                        <button className="w-full bg-calm-sage text-calm-paper font-body font-semibold text-sm min-h-11 rounded-xl transition-colors hover:bg-calm-ink">
-                          Comenzar Ruta
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </div>
+                <ClaseTile key={ruta.id} isAdmin={isAdmin} noun="ruta" onEdit={() => handleEditRuta(ruta)}>
+                  <RutaCard ruta={ruta} progress={myProg}
+                    onOpen={() => (myProg ? setActiveRuta(ruta) : handleEnroll(ruta))}
+                    onCertificate={() => { try { generateCertificate(user.full_name, ruta.title); } catch (err) { toast.error("Error descargando certificado"); } }} />
+                </ClaseTile>
               );
             })}
           </div>
