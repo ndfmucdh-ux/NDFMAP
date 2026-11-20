@@ -2,22 +2,24 @@ import { Link } from 'react-router-dom';
 import { BookOpen, Sparkles } from 'lucide-react';
 import { localRef, readHref } from '@/components/foryou/forYouUtils';
 
-/** One curated verse with a link to read it and a button for an AI reflection. */
+/** Compact Veritas verse card: dark surface, gold reference, small actions in one row. */
 export default function DiscoverVerseCard({ verse, lang, tx, onDevotional }) {
   return (
-    <article className="card-soft p-5">
-      <p lang="en" className="font-display text-lg italic leading-relaxed text-calm-ink">“{verse.text}”</p>
-      <div className="mt-3 flex items-center justify-between gap-2">
-        <span className="font-cinzel text-sm text-calm-accent">{localRef(verse.ref, lang)}</span>
-        <span className="rounded-full bg-calm-sand px-2.5 py-0.5 font-body text-xs capitalize text-calm-muted">{verse.theme}</span>
-      </div>
-      <div className="mt-3 grid grid-cols-2 gap-2">
-        <button type="button" onClick={() => onDevotional(verse)} className="btn-secondary min-h-11 text-xs">
-          <Sparkles className="h-4 w-4" /> {tx('Reflexión', 'Reflection')}
-        </button>
-        <Link to={readHref(verse.ref)} className="btn-primary min-h-11 text-xs">
-          <BookOpen className="h-4 w-4" /> {tx('Leer', 'Read')}
-        </Link>
+    <article className="gold-glow relative overflow-hidden rounded-2xl border border-[#D9B972]/25 bg-[#0d0c0b] p-3.5 text-[#FAF5EB]">
+      <p lang="en" className="line-clamp-4 font-display text-[17px] italic leading-snug">“{verse.text}”</p>
+      <div className="mt-2.5 flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <span className="block truncate font-cinzel text-xs text-[#D9B972]">{localRef(verse.ref, lang)}</span>
+          <span className="font-body text-[10px] capitalize text-[#E8E0D0]/70">{verse.theme}</span>
+        </div>
+        <div className="flex shrink-0 gap-1.5">
+          <button type="button" onClick={() => onDevotional(verse)} aria-label={tx('Reflexión', 'Reflection')} className="flex h-10 items-center gap-1 rounded-full border border-[#D9B972]/40 px-3 font-body text-xs text-[#D9B972]">
+            <Sparkles className="h-3.5 w-3.5" /> {tx('Reflexión', 'Reflection')}
+          </button>
+          <Link to={readHref(verse.ref)} aria-label={tx('Leer', 'Read')} className="flex h-10 items-center gap-1 rounded-full bg-[#D9B972] px-3 font-body text-xs font-semibold text-[#1c1a18]">
+            <BookOpen className="h-3.5 w-3.5" /> {tx('Leer', 'Read')}
+          </Link>
+        </div>
       </div>
     </article>
   );

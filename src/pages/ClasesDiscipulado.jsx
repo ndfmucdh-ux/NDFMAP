@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
 import { base44 } from "@/api/base44Client";
 import ClaseCard from "../components/ClaseCard";
+import ClaseTile from "@/components/discipulado/ClaseTile";
 import ClaseModal from "../components/ClaseModal";
 import AdminClaseForm from "../components/AdminClaseForm";
 import ClaseProgressBar from "../components/discipulado/ClaseProgressBar";
@@ -223,15 +224,9 @@ export default function ClasesDiscipulado() {
         </div>
 
         {/* Cards */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((cls) => (
-            <div key={cls.id} className="relative group/card">
-              {isAdmin && (
-                <div className="absolute top-4 right-4 z-20 flex gap-2 lg:opacity-0 lg:group-hover/card:opacity-100 lg:focus-within:opacity-100 transition-opacity">
-                  <button onClick={() => { setEditingClass(cls); setShowForm(true); }} aria-label="Editar clase" className="flex h-9 w-9 items-center justify-center rounded-full bg-calm-paper/90 text-calm-ink shadow hover:text-calm-sage"><Edit size={14}/></button>
-                  {cls.dbId && <button onClick={() => handleDelete(cls.dbId)} aria-label="Eliminar clase" className="flex h-9 w-9 items-center justify-center rounded-full bg-calm-paper/90 text-calm-ink shadow hover:text-red-600"><Trash2 size={14}/></button>}
-                </div>
-              )}
+            <ClaseTile key={cls.id} isAdmin={isAdmin} onEdit={() => { setEditingClass(cls); setShowForm(true); }} onDelete={cls.dbId ? () => handleDelete(cls.dbId) : null}>
               <ClaseCard
                 cls={cls}
                 isOpen={false}
@@ -240,7 +235,7 @@ export default function ClasesDiscipulado() {
                 onToggleComplete={() => handleToggleComplete(cls.dbId || cls.id)}
                 user={user}
               />
-            </div>
+            </ClaseTile>
           ))}
         </div>
 

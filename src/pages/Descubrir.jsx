@@ -46,7 +46,7 @@ export default function Descubrir() {
           <p className="mt-1 font-body text-sm text-calm-muted">{tx('Versículos seleccionados para cada etapa de tu vida.', 'Curated verses for every season of life.')}</p>
         </header>
         <PlanAudienceChips value={audience} onChange={setAudience} lang={lang} />
-        <div className="space-y-3">
+        <div className="space-y-2">
           {verses.map((v) => <DiscoverVerseCard key={v.ref} verse={v} lang={lang} tx={tx} onDevotional={openReflection} />)}
         </div>
       </div>
