@@ -1,6 +1,7 @@
 import { startTransition, useLayoutEffect, useRef, useState } from 'react';
 import { Router } from 'react-router-dom';
 import { createBrowserHistory } from '@remix-run/router';
+import { applyTheme, initialTheme } from '@/components/home/ThemeToggle';
 
 // Remember whether the browser already animated the last back/forward (iOS/Android
 // edge swipe). Registered at module load so it runs before the router's own listener.
@@ -25,6 +26,9 @@ export default function ViewTransitionRouter({ children, future }) {
   const pendingCommit = useRef(null);
 
   useLayoutEffect(() => history.listen(({ action, location }) => {
+    // Page surface depends on the route (dark landing vs cream/slate app): re-sync the page and the
+    // native web view colour on every navigation so swipe-back never reveals a mismatched colour.
+    applyTheme(initialTheme());
     const update = () => startTransition(() => setState({ action, location }));
     const skip = typeof document.startViewTransition !== 'function'
       || reducedMotion()
