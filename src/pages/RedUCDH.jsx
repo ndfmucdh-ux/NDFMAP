@@ -1,6 +1,5 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import BackButton from "../components/BackButton";
 import EditableHeader from "../components/EditableHeader";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
@@ -17,7 +16,6 @@ import UcdhTrainingCenter from "../components/ucdh/UcdhTrainingCenter";
 import UcdhCampusSection from "../components/ucdh/UcdhCampusSection";
 import UcdhContactSection from "../components/ucdh/UcdhContactSection";
 import AdminHeroEditor from "../components/admin/AdminHeroEditor";
-import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import { BRAND_ASSETS } from '@/lib/brandAssets';
 
 const HEADER_IMAGE = BRAND_ASSETS.awakenDark;
@@ -85,11 +83,10 @@ export default function RedUCDH() {
       {/* ═══ HERO ═══ */}
       <section className="reading-photo-header relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroImage} alt="" className="w-full h-full object-cover"
+          <img src={heroImage} alt="" className={`w-full h-full ${heroData?.image_url ? "object-cover [filter:grayscale(1)_contrast(1.1)_brightness(0.55)]" : "object-contain p-10 pb-24 opacity-90"}`}
             style={{ objectPosition: `${heroData?.image_position_x ?? 50}% ${heroData?.image_position_y ?? 35}%`, transform: (heroData?.image_scale ?? 100) !== 100 ? `scale(${heroData.image_scale / 100})` : undefined, transformOrigin: `${heroData?.image_position_x ?? 50}% ${heroData?.image_position_y ?? 35}%`, backgroundColor: '#171411' }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/80 via-[#0A0806]/50 to-ndfm-dark" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(209,171,92,0.06),transparent_70%)]" />
-          <img src={BRAND_ASSETS.awaken} alt="" className="absolute left-5 bottom-5 w-40 opacity-80 object-contain" />
         </div>
 
         {isAdmin && (
@@ -98,11 +95,7 @@ export default function RedUCDH() {
           </button>
         )}
 
-        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: 'min(75dvh, 42rem)' }}>
-          <div className="max-w-[800px] mx-auto mb-6">
-            <BackButton fallback="/home" />
-          </div>
-
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-10 px-5 text-center flex flex-col justify-end" style={{ minHeight: 'min(28rem, 62dvh)' }}>
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
             <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(30px,7vw,68px)", lineHeight: 1 }}>
               {heroTitle.includes("de Hijos") ? <>Una Casa <span className="text-ndfm-gold">de Hijos</span></> : heroTitle}
@@ -126,14 +119,6 @@ export default function RedUCDH() {
         />
       )}
 
-      <div className="max-w-[1100px] mx-auto px-4 md:px-6 pt-8">
-        <MinistryDailyQuest
-          ministryId="red-ucdh"
-          questTitle="Conoce Awaken Apostolic Network"
-          questDescription="Explora la visión y los pilares de nuestra red apostólica"
-          xpReward={15}
-        />
-      </div>
 
       {/* ═══ STATS ═══ */}
       {/* Stats removed — those belong to Nación de Fe Main Campus, not UCDH */}

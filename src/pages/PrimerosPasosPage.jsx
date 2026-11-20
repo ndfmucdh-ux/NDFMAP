@@ -1,3 +1,3 @@
 import WorkspacePage from '@/components/remodel/WorkspacePage';
 import { firstStepTabs } from '@/components/remodel/spaceTabs';
-export default function PrimerosPasosPage() { return <WorkspacePage title="Bienvenido a casa." titleEn="Welcome home." description="No necesitas tener todas las respuestas. Estamos aquí para acompañarte en tu próximo paso." descriptionEn="You do not need to have every answer. We are here to walk with you in your next step." tabs={firstStepTabs} />; }
+export default function PrimerosPasosPage() { return <WorkspacePage title="Primeros pasos" titleEn="First steps" image="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=70" description="No necesitas tener todas las respuestas. Estamos aquí para acompañarte en tu próximo paso." descriptionEn="You do not need to have every answer. We are here to walk with you in your next step." tabs={firstStepTabs} />; }

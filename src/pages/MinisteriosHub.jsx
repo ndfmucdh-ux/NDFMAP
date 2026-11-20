@@ -9,6 +9,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
 import CalmMinistryCard from '@/components/ministry/CalmMinistryCard';
+import AdminAddButton from '@/components/shared/AdminAddButton';
 import SpaceFrame from '@/components/remodel/SpaceFrame';
 import { MINISTRY_CATALOG, ministryIdentity } from '@/components/ministry/ministryCatalog';
 import { isHiddenDestination } from '@/components/navigation/navigationVisibility';
@@ -72,10 +73,10 @@ export default function MinisteriosHub() {
   };
 
   return (
-    <SpaceFrame title="Un lugar para cada etapa." titleEn="A place for every season." eyebrow="Ministerios" eyebrowEn="Ministries" description="Encuentra comunidad, crece en tu fe y descubre cómo puedes servir." descriptionEn="Find community, grow in faith, and discover how you can serve.">
-      {isAdmin && <div className="max-w-6xl mx-auto px-5 lg:px-10"><button onClick={() => setShowForm(true)} className="min-h-11 rounded-full px-5 bg-calm-sage text-calm-paper text-sm">{lang === 'en' ? 'Add ministry' : 'Añadir ministerio'}</button></div>}
-      <div className="py-8 px-5 lg:px-10 max-w-6xl mx-auto">
-        <div className="grid sm:grid-cols-2 gap-6">
+    <SpaceFrame title="Ministerios" titleEn="Ministries" eyebrow="Nación de Fe" eyebrowEn="Nación de Fe" image="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=70">
+      <div className="py-4 px-4 lg:px-10 max-w-6xl mx-auto">
+        {isAdmin && <div className="mb-3 flex justify-end"><AdminAddButton label={lang === 'en' ? 'Add ministry' : 'Añadir ministerio'} actions={[{ label: lang === 'en' ? 'Add ministry' : 'Añadir ministerio', onClick: () => setShowForm(true) }]} /></div>}
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           {MINISTRY_CATALOG.map(m => {
             const record = ministerios.find(item => ministryIdentity(item.href)?.id === m.id);
             return <CalmMinistryCard key={m.id} ministry={{ ...m, description: record?.description || record?.desc || m.description, image: record?.image_url }} onEdit={isAdmin && record ? e => handleEdit(e, { ...record, name: m.name }) : undefined} />;

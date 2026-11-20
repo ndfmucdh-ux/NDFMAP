@@ -15,6 +15,7 @@ import EventFormModal from "../components/calendar/EventFormModal";
 import SelectionSheet from '@/components/ui/SelectionSheet';
 
 import { toast } from "sonner";
+import powerSundays from "@/lib/powerSundays";
 import { useNavigate } from 'react-router-dom';
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
@@ -65,7 +66,7 @@ export default function CalendarioEventos() {
   // subscription, so repeats (same id, or same title + date + time) are dropped.
   const allEvents = useMemo(() => {
     const seen = new Set();
-    return [...entityEvents, ...breezeEvents].filter(e => {
+    return [...entityEvents, ...breezeEvents, ...powerSundays()].filter(e => {
       const key = `${(e.title || '').trim().toLowerCase()}|${e.date}|${(e.time || '').trim().toLowerCase()}`;
       if (seen.has(e.id) || seen.has(key)) return false;
       seen.add(e.id); seen.add(key);
@@ -182,7 +183,7 @@ export default function CalendarioEventos() {
             {loading ? <p role="status" className="text-calm-muted py-10 text-center font-sans text-sm">Cargando encuentros…</p> : upcoming.length === 0 ? (
               <div className="text-center py-20"><Calendar size={40} className="text-calm-muted mx-auto mb-4" /><p className="font-serif text-calm-muted text-[17px]">Aún no hay eventos programados.</p></div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-8">
+              <div className="mx-auto grid max-w-4xl grid-cols-1 gap-4 lg:gap-5">
                 {upcoming.map((ev, i) => (
                   <EventTileCard key={ev.id} ev={ev} i={i} isAdmin={isAdmin} registering={registering} registeredEvents={registeredEvents} catColors={CAT_COLORS}
                     onSelect={setSelectedEvent} onRegister={handleRegister} onEdit={openEdit} onDelete={handleDelete} onQr={setQrData} />

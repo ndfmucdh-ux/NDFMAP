@@ -1,4 +1,6 @@
-import { Users, Radio, Settings, Trash2 } from "lucide-react";
+import { Users, Settings, Trash2, ChevronRight } from "lucide-react";
+import useLongPressReveal from '@/hooks/useLongPressReveal';
+import { CARD, PHOTO, SHADE } from '@/components/home/veritasCard';
 
 const CATEGORY_IMAGES = {
   "Intercesión General": "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=600&q=80",
@@ -11,57 +13,40 @@ const CATEGORY_IMAGES = {
   "Emergencia": "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=600&q=80",
 };
 
+/** Prayer room as a Veritas photo card. Admin edit/delete appear on press and hold. */
 export default function SalaCard({ sala, onJoin, onEdit, onDelete, isAdmin, isActive }) {
+  const tools = useLongPressReveal(Boolean(isAdmin));
   const activeCount = sala.active_users?.length || 0;
   const img = sala.image_url || CATEGORY_IMAGES[sala.category] || CATEGORY_IMAGES["Intercesión General"];
 
   return (
-    <div
-      onClick={() => onJoin(sala)}
-      className={`relative rounded-2xl overflow-hidden cursor-pointer group transition-all duration-300 border ${isActive ? 'border-ndfm-gold shadow-gold' : 'border-white/10 hover:border-ndfm-gold/40'} bg-ndfm-surface shadow-lg`}
-    >
-      <div className="relative h-[100px] overflow-hidden">
-        <img src={img} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-black/40 to-transparent" />
+    <article {...tools.bind}>
+      <div role="button" tabIndex={0} onClick={() => { if (!tools.consumed()) onJoin(sala); }}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onJoin(sala); } }}
+        className={`${CARD} flex min-h-[9rem] cursor-pointer flex-col justify-end p-4 ${isActive ? 'ring-2 ring-[#D9B972]' : ''}`}>
+        <img src={img} alt="" loading="lazy" draggable={false} className={PHOTO} />
+        <div className={SHADE} />
+        <span className="absolute left-3 top-3 z-10 max-w-[60%] truncate rounded-full border border-[#D9B972]/40 bg-black/60 px-2 py-0.5 font-body text-[10px] font-semibold uppercase tracking-wider text-[#D9B972]">{sala.category}</span>
         {activeCount > 0 && (
-          <div className="absolute top-2 left-2 flex items-center gap-1 bg-green-500/90 text-white font-sans text-[9px] font-bold pl-1 pr-2.5 py-0.5 rounded-full shadow-lg">
-            {/* Show up to 3 user avatars */}
-            <div className="flex -space-x-1.5 mr-1">
-              {(sala.active_users || []).slice(0, 3).map((u, i) => (
-                u.avatar ? (
-                  <img key={u.email} src={u.avatar} alt="" className="w-4 h-4 rounded-full object-cover border border-white/80" style={{ zIndex: 3 - i }} />
-                ) : (
-                  <div key={u.email || i} className="w-4 h-4 rounded-full bg-ndfm-gold/80 flex items-center justify-center border border-white/80 text-[6px] font-bold text-ndfm-dark" style={{ zIndex: 3 - i }}>
-                    {u.name?.charAt(0)}
-                  </div>
-                )
-              ))}
-            </div>
-            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-            {activeCount} orando
-          </div>
+          <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5 font-body text-[10px] font-semibold text-[#D9B972]">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#D9B972]" />{activeCount} orando
+          </span>
         )}
-        <div className="absolute top-2 right-2 bg-black/60 backdrop-blur-sm text-ndfm-gold font-sans text-[8px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">
-          {sala.category}
-        </div>
-        {isAdmin && (
-          <div className="absolute bottom-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-            <button onClick={(e) => { e.stopPropagation(); onEdit(sala); }} className="w-6 h-6 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white">
-              <Settings size={10} />
-            </button>
-            <button onClick={(e) => { e.stopPropagation(); onDelete(sala); }} className="w-6 h-6 bg-red-500/80 rounded-full flex items-center justify-center text-white hover:bg-red-500">
-              <Trash2 size={10} />
-            </button>
+        <div className="relative flex items-end justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="font-display text-xl font-medium normal-case leading-tight tracking-normal text-[#FAF5EB]">{sala.name}</h3>
+            {sala.description && <p className="mt-1 line-clamp-2 font-body text-[12px] leading-snug text-[#E8E0D0]">{sala.description}</p>}
+            <p className="mt-1.5 flex items-center gap-1.5 font-body text-[11px] text-[#D9B972]"><Users size={12} />{activeCount} intercesores activos</p>
           </div>
-        )}
-      </div>
-      <div className="p-4">
-        <h3 className="font-serif font-bold text-white text-[15px] leading-tight mb-1 group-hover:text-ndfm-gold transition-colors">{sala.name}</h3>
-        {sala.description && <p className="font-sans text-white/40 text-[11px] line-clamp-2 mb-2">{sala.description}</p>}
-        <div className="flex items-center gap-2 text-white/30 font-sans text-[10px]">
-          <Users size={11} /> {activeCount} intercesores activos
+          <ChevronRight size={20} className="shrink-0 text-[#D9B972]" aria-hidden="true" />
         </div>
       </div>
-    </div>
+      {tools.show && (
+        <div className="mt-1 flex gap-1">
+          <button aria-label="Editar sala" onClick={() => { tools.hide(); onEdit(sala); }} className="flex h-10 w-10 items-center justify-center rounded-full text-calm-muted hover:text-[#D9B972]"><Settings size={16} /></button>
+          <button aria-label="Eliminar sala" onClick={() => { tools.hide(); onDelete(sala); }} className="flex h-10 w-10 items-center justify-center rounded-full text-red-600"><Trash2 size={16} /></button>
+        </div>
+      )}
+    </article>
   );
 }

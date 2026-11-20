@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import BookPickerSheet from "./BookPickerSheet";
 
 /**
  * Compact Bible navigation bar: Version | Book | Chapter  (dropdown selectors)
@@ -13,7 +14,8 @@ export default function BibleNavBar({
 }) {
   const [openPanel, setOpenPanel] = useState(null); // "version" | "book" | "chapter" | null
   const containerRef = useRef(null);
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const [pickerOpen, setPickerOpen] = useState(false);
 
   // Close on outside click
   useEffect(() => {
@@ -50,9 +52,9 @@ export default function BibleNavBar({
         <div className={`w-px h-6 ${isDark ? "bg-white/10" : "bg-gray-200"}`} />
 
         {/* Book */}
-        <button onClick={() => toggle("book")} aria-label={`${t('bible.book')}: ${book.name}`} aria-expanded={openPanel === "book"}
-          className={`flex-1 flex items-center justify-between gap-1 min-h-11 px-3 py-2.5 rounded-xl font-serif font-bold text-[14px] transition-colors min-w-0 ${openPanel === "book" ? activeBg : `${text} ${hoverBg}`}`}>
-          <span className="truncate">{book.name}</span>
+        <button onClick={() => { setOpenPanel(null); setPickerOpen(true); }} aria-label={`${t('bible.book')}: ${book.name}`} aria-haspopup="dialog"
+          className={`flex-1 flex items-center justify-between gap-1 min-h-11 px-3 py-2.5 rounded-xl font-serif font-bold text-[14px] transition-colors min-w-0 ${text} ${hoverBg}`}>
+          <span className="truncate py-0.5 leading-[1.4]">{book.name}</span>
           <ChevronDown size={13} className={`${muted} shrink-0 transition-transform ${openPanel === "book" ? "rotate-180" : ""}`} />
         </button>
 
@@ -66,6 +68,9 @@ export default function BibleNavBar({
           <ChevronDown size={13} className={`${muted} transition-transform ${openPanel === "chapter" ? "rotate-180" : ""}`} />
         </button>
       </div>
+
+      <BookPickerSheet open={pickerOpen} onClose={() => setPickerOpen(false)} books={books} book={book} chapter={chapter} lang={lang}
+        onPick={(b, ch) => { onBookChange(b); onChapterChange(ch); }} />
 
       {/* Dropdown Panels */}
       {openPanel && (

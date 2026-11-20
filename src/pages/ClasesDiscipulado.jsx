@@ -3,18 +3,18 @@ import Nav from "../components/Nav";
 
 import MobileHeader from "../components/MobileHeader";
 import ConnectHero from "@/components/conectar/ConnectHero";
-import { Plus, Edit, Trash2, HelpCircle } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
 import { base44 } from "@/api/base44Client";
 import ClaseCard from "../components/ClaseCard";
+import ClaseTile from "@/components/discipulado/ClaseTile";
 import ClaseModal from "../components/ClaseModal";
 import AdminClaseForm from "../components/AdminClaseForm";
 import ClaseProgressBar from "../components/discipulado/ClaseProgressBar";
 import ClaseSearchBar from "../components/discipulado/ClaseSearchBar";
 import QALeaderDashboard from "../components/discipulado/QALeaderDashboard";
-import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
-import SmartSearchBar from "../components/home/SmartSearchBar";
+import SelectionSheet from "@/components/ui/SelectionSheet";
+import AdminAddButton from "@/components/shared/AdminAddButton";
 import { toast } from "sonner";
 
 const HARDCODED_CLASSES = [
@@ -171,67 +171,24 @@ export default function ClasesDiscipulado() {
       <Nav />
       <MobileHeader title="Clases de Discipulado" />
 
-      <ConnectHero pageId="clases-discipulado" back="/home" backLabel="Inicio" tag="Discipulado"
+      <ConnectHero mono pageId="clases-discipulado" back="/crecer" backLabel="Crecer" tag="Discipulado"
         title="Clases de Discipulado"
-        subtitle={`${allClasses.length} clases completas ordenadas por nivel de madurez espiritual — desde nuevos creyentes hasta discipulado avanzado.`}
+        subtitle={`${allClasses.length} clases por nivel`}
         image="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&q=80" />
 
-      <div className="embedded-space pt-8 px-4 sm:px-8 lg:px-10 max-w-6xl mx-auto">
-        <SmartSearchBar />
-        <MinistryDailyQuest
-          ministryId="discipulado"
-          questTitle="Clase del Día"
-          questTitleEn="Today’s Class"
-          questDescription="Completa una clase de discipulado y aplica los puntos de acción"
-          questDescriptionEn="Complete a discipleship class and apply its action points"
-          xpReward={35}
-        />
-      </div>
-      <div className="py-6 px-4 sm:px-8 lg:px-10 max-w-6xl mx-auto">
-        {/* Admin Buttons */}
-        {isAdmin && (
-          <div className="flex justify-end gap-3 mb-6">
-            <button onClick={() => setShowQADashboard(true)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-calm-line bg-calm-paper px-5 text-sm font-semibold text-calm-ink transition-colors hover:border-calm-sage">
-              <HelpCircle size={16}/> Panel Q&A
-            </button>
-            <button onClick={() => { setEditingClass(null); setShowForm(true); }} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-calm-ink px-5 text-sm font-semibold text-calm-paper transition-colors hover:bg-calm-sage">
-              <Plus size={16}/> Crear Nueva Clase
-            </button>
-          </div>
-        )}
-
-        {/* Search */}
-        <div className="embedded-space"><ClaseSearchBar value={searchQuery} onChange={setSearchQuery} /></div>
-
-        {/* Progress */}
-        {user && <div className="embedded-space"><ClaseProgressBar total={allClasses.length} completed={completedIds.size} /></div>}
-
-        {/* Filters */}
-        <div className="calm-chip-strip mb-10">
-          <button onClick={() => setFilterLevel("Todos")} aria-pressed={filterLevel === "Todos"} className={`min-h-11 px-4 rounded-full text-xs font-semibold border transition-colors ${filterLevel === "Todos" ? "bg-calm-ink text-calm-paper border-calm-ink" : "bg-calm-paper text-calm-muted border-calm-line hover:border-calm-sage hover:text-calm-ink"}`}>
-            Todas ({allClasses.length})
-          </button>
-          {LEVELS.map(l => {
-            const count = allClasses.filter(c => c.level === l.name).length;
-            return (
-              <button key={l.name} onClick={() => setFilterLevel(l.name)} aria-pressed={filterLevel === l.name} className={`min-h-11 px-4 rounded-full text-xs font-semibold border transition-colors flex items-center gap-2 ${filterLevel === l.name ? "bg-calm-ink text-calm-paper border-calm-ink" : "bg-calm-paper text-calm-muted border-calm-line hover:border-calm-sage hover:text-calm-ink"}`}>
-                <span className={`w-2 h-2 rounded-full ${l.color}`}/>
-                {l.name} ({count})
-              </button>
-            );
-          })}
+      <div className="py-4 px-4 sm:px-8 lg:px-10 max-w-6xl mx-auto">
+        <div className="mb-4 flex items-center gap-2">
+          <ClaseSearchBar value={searchQuery} onChange={setSearchQuery} />
+          <SelectionSheet label="Nivel" value={filterLevel} onChange={setFilterLevel} className="shrink-0"
+            options={[{ value: "Todos", label: `Todas (${allClasses.length})` }, ...LEVELS.map(l => ({ value: l.name, label: `${l.name} (${allClasses.filter(c => c.level === l.name).length})` }))]}
+            triggerClassName={`max-w-[8.5rem] rounded-full border px-3 text-xs font-semibold ${filterLevel === "Todos" ? "border-calm-line bg-calm-paper text-calm-ink" : "border-[#D9B972] bg-[#D9B972] text-[#1c1a18]"}`} />
+          {isAdmin && <AdminAddButton label="Opciones de admin" actions={[{ label: "Crear nueva clase", onClick: () => { setEditingClass(null); setShowForm(true); } }, { label: "Panel Q&A", onClick: () => setShowQADashboard(true) }]} />}
         </div>
 
         {/* Cards */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           {filtered.map((cls) => (
-            <div key={cls.id} className="relative group/card">
-              {isAdmin && (
-                <div className="absolute top-4 right-4 z-20 flex gap-2 lg:opacity-0 lg:group-hover/card:opacity-100 lg:focus-within:opacity-100 transition-opacity">
-                  <button onClick={() => { setEditingClass(cls); setShowForm(true); }} aria-label="Editar clase" className="flex h-9 w-9 items-center justify-center rounded-full bg-calm-paper/90 text-calm-ink shadow hover:text-calm-sage"><Edit size={14}/></button>
-                  {cls.dbId && <button onClick={() => handleDelete(cls.dbId)} aria-label="Eliminar clase" className="flex h-9 w-9 items-center justify-center rounded-full bg-calm-paper/90 text-calm-ink shadow hover:text-red-600"><Trash2 size={14}/></button>}
-                </div>
-              )}
+            <ClaseTile key={cls.id} isAdmin={isAdmin} onEdit={() => { setEditingClass(cls); setShowForm(true); }} onDelete={cls.dbId ? () => handleDelete(cls.dbId) : null}>
               <ClaseCard
                 cls={cls}
                 isOpen={false}
@@ -240,9 +197,11 @@ export default function ClasesDiscipulado() {
                 onToggleComplete={() => handleToggleComplete(cls.dbId || cls.id)}
                 user={user}
               />
-            </div>
+            </ClaseTile>
           ))}
         </div>
+
+        {user && <ClaseProgressBar total={allClasses.length} completed={completedIds.size} />}
 
         {expandedId && (() => {
           const cls = filtered.find(c => c.id === expandedId);

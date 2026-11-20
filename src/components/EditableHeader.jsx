@@ -38,7 +38,7 @@ export default function EditableHeader({
       if (res.length > 0) {
         setDbRecord(res[0]);
         setData({
-          title: res[0].title || defaultTitle,
+          title: defaultTitle,
           subtitle: res[0].subtitle || defaultSubtitle,
           tag: res[0].tag || defaultTag,
           image_url: res[0].image_url || defaultImage,
@@ -76,7 +76,7 @@ export default function EditableHeader({
     <>
       <div className="absolute inset-0">
         <img src={data.image_url} alt="" className="w-full h-full object-cover"
-          style={{ objectPosition: `${data.image_position_x}% ${data.image_position_y}%`, transform: data.image_scale !== 100 ? `scale(${data.image_scale / 100})` : undefined, transformOrigin: `${data.image_position_x}% ${data.image_position_y}%`, filter: "brightness(0.75) saturate(1.35)" }} />
+          style={{ objectPosition: `${data.image_position_x}% ${data.image_position_y}%`, transform: data.image_scale !== 100 ? `scale(${data.image_scale / 100})` : undefined, transformOrigin: `${data.image_position_x}% ${data.image_position_y}%`, filter: "grayscale(1) contrast(1.1) brightness(0.55)" }} />
         <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/40 via-[#1A1714]/55 to-ndfm-dark" />
       </div>
       
@@ -85,7 +85,6 @@ export default function EditableHeader({
       <div className="relative z-10 max-w-[800px] mx-auto mt-2 lg:mt-8" onDoubleClick={() => { if (isAdmin) { setForm(data); setEditing(true); } }}>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <h1 className="metal-title font-serif font-black mb-2 lg:mb-4" style={{ fontSize: "clamp(30px,7vw,72px)", lineHeight: 1.05 }}>{data.title}</h1>
-          <p className="legacy-hero-copy font-serif text-[14px] md:text-[19px] leading-relaxed max-w-[640px] mx-auto">{data.subtitle}</p>
         </motion.div>
       </div>
 

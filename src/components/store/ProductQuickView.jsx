@@ -128,7 +128,7 @@ export default function ProductQuickView({ product, onClose, onAddToCart }) {
 
             {/* Impact */}
             {product.impact_description && (
-              <div className="bg-emerald-500/8 border border-emerald-500/15 rounded-xl p-3 mb-5 flex items-center gap-2">
+              <div className="bg-[#D9B972]/10 border border-[#D9B972]/30 rounded-xl p-3 mb-5 flex items-center gap-2">
                 <Star size={14} className="text-emerald-400 shrink-0" />
                 <span className="font-sans text-[11px] text-emerald-300/80">{product.impact_description}</span>
               </div>
@@ -147,7 +147,7 @@ export default function ProductQuickView({ product, onClose, onAddToCart }) {
               {hasPaymentLinks && (
                 <button
                   onClick={() => setShowPayment(true)}
-                  className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-sans font-bold text-[13px] py-3.5 rounded-xl transition-all"
+                  className="w-full flex items-center justify-center gap-2 border border-[#D9B972] text-[#D9B972] hover:bg-[#D9B972]/10 font-sans font-bold text-[13px] py-3.5 rounded-xl transition-all"
                 >
                   <CreditCard size={16} /> Comprar Ahora
                 </button>

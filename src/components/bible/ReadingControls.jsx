@@ -35,9 +35,11 @@ export default function ReadingControls({ fontSize, setFontSize, themeMode, setT
     <div className="relative">
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 px-4 py-2 rounded-full border font-sans text-[12px] font-bold transition-all bg-gradient-to-r from-white/10 to-white/5 backdrop-blur-md border-ndfm-gold/30 text-white hover:from-ndfm-gold/20 hover:to-amber-500/10 hover:border-ndfm-gold/50 hover:text-ndfm-gold shadow-[0_0_15px_rgba(209,171,92,0.15)]"
+        aria-label="Ajustes de lectura"
+        aria-haspopup="dialog"
+        className="flex h-11 w-12 items-center justify-center text-calm-ink transition-colors hover:text-[#D9B972]"
       >
-        <Settings2 size={14} /> Lectura
+        <Settings2 size={17} />
       </button>
 
       {open && (

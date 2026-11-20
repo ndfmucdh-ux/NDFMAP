@@ -93,7 +93,7 @@ export default function CirculosOracion() {
 
   if (!user) {
     return (
-      <div className="bg-ndfm-dark min-h-screen text-center py-48">
+      <div className="bg-calm-bg min-h-screen text-center py-48">
          <Nav />
          <AccountGate title="Tus círculos de oración" message="Inicia sesión para participar en un círculo y conversar con tu grupo." />
          <Footer />
@@ -102,7 +102,7 @@ export default function CirculosOracion() {
   }
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
+    <div className="bg-calm-bg min-h-screen">
       <Nav />
       <div className="legacy-page-hero relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
         <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
@@ -133,34 +133,34 @@ export default function CirculosOracion() {
         {/* Left: Lista de Círculos */}
         <div className="w-full lg:w-1/3">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="font-serif font-bold text-white text-[20px]">Tus Círculos</h2>
-            <button onClick={() => setShowForm(true)} className="p-2 bg-ndfm-gold/20 text-ndfm-gold rounded-full hover:bg-ndfm-gold hover:text-ndfm-dark transition-colors">
+            <h2 className="font-serif font-bold text-calm-ink text-[20px]">Tus Círculos</h2>
+            <button onClick={() => setShowForm(true)} className="p-2 bg-calm-accent/20 text-calm-accent rounded-full hover:bg-calm-accent hover:text-calm-paper transition-colors">
               <Plus size={18} />
             </button>
           </div>
           
           <div className="space-y-3">
             {loading ? (
-              <div className="animate-pulse h-24 bg-white/5 rounded-2xl" />
+              <div className="animate-pulse h-24 bg-calm-sand rounded-2xl" />
             ) : circulos.length === 0 ? (
-              <div className="bg-white/5 p-6 rounded-2xl text-center border border-white/5">
-                 <p className="font-sans text-[13px] text-white/40">No perteneces a ningún círculo aún. Crea uno nuevo.</p>
+              <div className="bg-calm-sand p-6 rounded-2xl text-center border border-calm-line">
+                 <p className="font-sans text-[13px] text-calm-muted">No perteneces a ningún círculo aún. Crea uno nuevo.</p>
               </div>
             ) : circulos.map(c => {
               const isMember = c.members.includes(user.email);
               return (
-                <div key={c.id} onClick={() => isMember && loadChat(c)} className={`bg-ndfm-surface border ${activeCircle?.id === c.id ? 'border-ndfm-gold' : 'border-[rgba(209,171,92,0.15)]'} rounded-2xl p-5 cursor-pointer transition-all ${isMember ? 'hover:border-ndfm-gold/50' : 'opacity-70'}`}>
+                <div key={c.id} onClick={() => isMember && loadChat(c)} className={`bg-calm-paper border ${activeCircle?.id === c.id ? 'border-calm-accent' : 'border-[rgba(209,171,92,0.15)]'} rounded-2xl p-5 cursor-pointer transition-all ${isMember ? 'hover:border-calm-accent/50' : 'opacity-70'}`}>
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-full bg-ndfm-dark flex items-center justify-center border border-ndfm-gold/30 shrink-0">
-                      <Users size={16} className="text-ndfm-gold" />
+                    <div className="w-10 h-10 rounded-full bg-calm-bg flex items-center justify-center border border-calm-accent/30 shrink-0">
+                      <Users size={16} className="text-calm-accent" />
                     </div>
                     <div>
-                      <h3 className="font-serif font-bold text-white text-[15px]">{c.name}</h3>
-                      <p className="font-sans text-[11px] text-white/40">{c.members.length} Intercesores</p>
+                      <h3 className="font-serif font-bold text-calm-ink text-[15px]">{c.name}</h3>
+                      <p className="font-sans text-[11px] text-calm-muted">{c.members.length} Intercesores</p>
                     </div>
                   </div>
                   {!isMember && (
-                    <button onClick={(e) => { e.stopPropagation(); handleJoin(c); }} className="w-full mt-3 py-2 text-[11px] font-bold bg-white/5 hover:bg-ndfm-gold hover:text-ndfm-dark text-white rounded-lg transition-colors">
+                    <button onClick={(e) => { e.stopPropagation(); handleJoin(c); }} className="w-full mt-3 py-2 text-[11px] font-bold bg-calm-sand hover:bg-calm-accent hover:text-calm-paper text-calm-ink rounded-lg transition-colors">
                       Unirse al Círculo
                     </button>
                   )}
@@ -171,23 +171,23 @@ export default function CirculosOracion() {
         </div>
 
         {/* Right: Chat del Círculo */}
-        <div className="w-full lg:w-2/3 h-[600px] bg-ndfm-surface border border-white/10 rounded-3xl overflow-hidden flex flex-col relative shadow-2xl">
+        <div className="w-full lg:w-2/3 h-[600px] bg-calm-paper border border-calm-line rounded-3xl overflow-hidden flex flex-col relative shadow-2xl">
           {activeCircle ? (
             <>
-              <div className="p-6 border-b border-white/10 bg-black/20 flex items-center justify-between shrink-0">
+              <div className="p-6 border-b border-calm-line bg-black/20 flex items-center justify-between shrink-0">
                 <div>
-                  <h2 className="font-serif font-bold text-white text-[20px] flex items-center gap-2"><Lock size={16} className="text-ndfm-gold" /> {activeCircle.name}</h2>
-                  <p className="font-sans text-[12px] text-white/50 mt-1">{activeCircle.description}</p>
+                  <h2 className="font-serif font-bold text-calm-ink text-[20px] flex items-center gap-2"><Lock size={16} className="text-calm-accent" /> {activeCircle.name}</h2>
+                  <p className="font-sans text-[12px] text-calm-ink/50 mt-1">{activeCircle.description}</p>
                 </div>
-                <div className="bg-ndfm-gold/10 px-3 py-1 rounded-full text-ndfm-gold font-sans text-[11px] font-bold flex items-center gap-2">
+                <div className="bg-calm-accent/10 px-3 py-1 rounded-full text-calm-accent font-sans text-[11px] font-bold flex items-center gap-2">
                   <Heart size={12} className="fill-ndfm-gold"/> Sala Privada
                 </div>
               </div>
 
-              <div className="flex border-b border-white/5 bg-black/10 shrink-0">
-                <button onClick={() => setCircleTab("chat")} className={`flex-1 py-3 text-[13px] font-bold font-sans border-b-2 transition-colors ${circleTab === "chat" ? "border-ndfm-gold text-ndfm-gold" : "border-transparent text-white/40 hover:text-white"}`}>Chat Grupal</button>
-                <button onClick={() => setCircleTab("peticiones")} className={`flex-1 py-3 text-[13px] font-bold font-sans border-b-2 transition-colors ${circleTab === "peticiones" ? "border-ndfm-gold text-ndfm-gold" : "border-transparent text-white/40 hover:text-white"}`}>Peticiones</button>
-                <button onClick={() => setCircleTab("miembros")} className={`flex-1 py-3 text-[13px] font-bold font-sans border-b-2 transition-colors ${circleTab === "miembros" ? "border-ndfm-gold text-ndfm-gold" : "border-transparent text-white/40 hover:text-white"}`}>Miembros ({activeCircle.members.length})</button>
+              <div className="flex border-b border-calm-line bg-black/10 shrink-0">
+                <button onClick={() => setCircleTab("chat")} className={`flex-1 py-3 text-[13px] font-bold font-sans border-b-2 transition-colors ${circleTab === "chat" ? "border-calm-accent text-calm-accent" : "border-transparent text-calm-muted hover:text-calm-ink"}`}>Chat Grupal</button>
+                <button onClick={() => setCircleTab("peticiones")} className={`flex-1 py-3 text-[13px] font-bold font-sans border-b-2 transition-colors ${circleTab === "peticiones" ? "border-calm-accent text-calm-accent" : "border-transparent text-calm-muted hover:text-calm-ink"}`}>Peticiones</button>
+                <button onClick={() => setCircleTab("miembros")} className={`flex-1 py-3 text-[13px] font-bold font-sans border-b-2 transition-colors ${circleTab === "miembros" ? "border-calm-accent text-calm-accent" : "border-transparent text-calm-muted hover:text-calm-ink"}`}>Miembros ({activeCircle.members.length})</button>
               </div>
               
               <div className="flex-1 p-6 overflow-y-auto space-y-4 custom-scrollbar bg-gradient-to-b from-transparent to-black/10">
@@ -195,14 +195,14 @@ export default function CirculosOracion() {
                   <div className="space-y-3">
                     {/* Add Member (leader only) */}
                     {activeCircle.leader_email === user.email && (
-                      <div className="bg-ndfm-gold/5 border border-ndfm-gold/20 rounded-xl p-4 mb-4">
-                        <p className="font-sans text-[11px] font-bold text-ndfm-gold uppercase tracking-wider mb-3">Agregar Miembro</p>
+                      <div className="bg-calm-accent/5 border border-calm-accent/20 rounded-xl p-4 mb-4">
+                        <p className="font-sans text-[11px] font-bold text-calm-accent uppercase tracking-wider mb-3">Agregar Miembro</p>
                         <div className="flex gap-2">
                           <input
                             value={addMemberEmail}
                             onChange={e => setAddMemberEmail(e.target.value)}
                             placeholder="Email del miembro..."
-                            className="flex-1 px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold"
+                            className="flex-1 px-3 py-2 bg-black/30 border border-calm-line rounded-lg text-calm-ink font-sans text-[13px] focus:outline-none focus:border-calm-accent"
                           />
                           <button
                             onClick={async () => {
@@ -221,7 +221,7 @@ export default function CirculosOracion() {
                                 toast.success("Miembro agregado.");
                               } catch (e) { console.error(e); toast.error("No se pudo agregar el miembro."); }
                             }}
-                            className="px-4 py-2 bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[12px] rounded-lg hover:bg-ndfm-gold-light transition-colors flex items-center gap-1.5"
+                            className="px-4 py-2 bg-calm-accent text-calm-paper font-sans font-bold text-[12px] rounded-lg hover:bg-calm-accent/80 transition-colors flex items-center gap-1.5"
                           >
                             <UserPlus size={14} /> Agregar
                           </button>
@@ -229,12 +229,12 @@ export default function CirculosOracion() {
                       </div>
                     )}
                     {activeCircle.members.map(m => (
-                       <div key={m} className="bg-white/5 border border-white/10 p-3 rounded-xl flex items-center justify-between gap-3">
+                       <div key={m} className="bg-calm-sand border border-calm-line p-3 rounded-xl flex items-center justify-between gap-3">
                          <div className="flex items-center gap-3">
-                           <div className="w-8 h-8 rounded-full bg-ndfm-gold/20 flex items-center justify-center"><Users size={14} className="text-ndfm-gold"/></div>
+                           <div className="w-8 h-8 rounded-full bg-calm-accent/20 flex items-center justify-center"><Users size={14} className="text-calm-accent"/></div>
                            <div>
-                             <span className="font-sans text-[13px] text-white">{m}</span>
-                             {m === activeCircle.leader_email && <span className="ml-2 font-sans text-[9px] text-ndfm-gold bg-ndfm-gold/10 px-2 py-0.5 rounded-full">Líder</span>}
+                             <span className="font-sans text-[13px] text-calm-ink">{m}</span>
+                             {m === activeCircle.leader_email && <span className="ml-2 font-sans text-[9px] text-calm-accent bg-calm-accent/10 px-2 py-0.5 rounded-full">Líder</span>}
                            </div>
                          </div>
                          {activeCircle.leader_email === user.email && m !== user.email && (
@@ -263,8 +263,8 @@ export default function CirculosOracion() {
                   const isMe = m.user_email === user.email;
                   return (
                     <div key={m.id} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
-                       <span className="font-sans text-[10px] text-white/30 mb-1 px-1">{isMe ? 'Tú' : m.user_name}</span>
-                       <div className={`px-4 py-3 rounded-2xl max-w-[80%] font-serif text-[14px] leading-relaxed ${isMe ? 'bg-ndfm-gold text-ndfm-dark rounded-br-sm' : 'bg-white/10 text-white rounded-bl-sm border border-white/5'}`}>
+                       <span className="font-sans text-[10px] text-calm-ink/30 mb-1 px-1">{isMe ? 'Tú' : m.user_name}</span>
+                       <div className={`px-4 py-3 rounded-2xl max-w-[80%] font-serif text-[14px] leading-relaxed ${isMe ? 'bg-calm-accent text-calm-paper rounded-br-sm' : 'bg-white/10 text-calm-ink rounded-bl-sm border border-calm-line'}`}>
                          {m.text}
                        </div>
                     </div>
@@ -273,10 +273,10 @@ export default function CirculosOracion() {
               </div>
               
               {(circleTab === "chat" || circleTab === 'peticiones') && (
-                <div className="p-4 border-t border-white/10 bg-black/20 shrink-0">
-                  <div className="flex items-center gap-2 bg-ndfm-dark border border-white/10 rounded-full p-1.5 pl-4 focus-within:border-ndfm-gold transition-colors shadow-inner">
-                    <input value={msg} onChange={e => setMsg(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSend()} placeholder="Comparte un enlace de devocional, petición o palabra de ánimo..." className="flex-1 bg-transparent text-[14px] font-serif text-white focus:outline-none placeholder:text-white/30" />
-                    <button onClick={handleSend} disabled={!msg.trim()} className="w-10 h-10 rounded-full bg-ndfm-gold flex items-center justify-center text-ndfm-dark hover:bg-ndfm-gold-light disabled:opacity-50 shrink-0 transition-colors">
+                <div className="p-4 border-t border-calm-line bg-black/20 shrink-0">
+                  <div className="flex items-center gap-2 bg-calm-bg border border-calm-line rounded-full p-1.5 pl-4 focus-within:border-calm-accent transition-colors shadow-inner">
+                    <input value={msg} onChange={e => setMsg(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSend()} placeholder="Comparte un enlace de devocional, petición o palabra de ánimo..." className="flex-1 bg-transparent text-[14px] font-serif text-calm-ink focus:outline-none placeholder:text-calm-ink/30" />
+                    <button onClick={handleSend} disabled={!msg.trim()} className="w-10 h-10 rounded-full bg-calm-accent flex items-center justify-center text-calm-paper hover:bg-calm-accent/80 disabled:opacity-50 shrink-0 transition-colors">
                       <Send size={16} className="ml-0.5" />
                     </button>
                   </div>
@@ -285,9 +285,9 @@ export default function CirculosOracion() {
             </>
           ) : (
             <div className="flex-1 flex flex-col items-center justify-center p-10 text-center opacity-50">
-              <Heart size={64} className="text-white/20 mb-4" />
-              <h3 className="font-serif font-bold text-white text-[24px] mb-2">Selecciona un Círculo</h3>
-              <p className="font-sans text-[13px] text-white/50">Únete a un círculo de oración para ver las peticiones confidenciales y orar junto a tus hermanos.</p>
+              <Heart size={64} className="text-calm-ink/20 mb-4" />
+              <h3 className="font-serif font-bold text-calm-ink text-[24px] mb-2">Selecciona un Círculo</h3>
+              <p className="font-sans text-[13px] text-calm-ink/50">Únete a un círculo de oración para ver las peticiones confidenciales y orar junto a tus hermanos.</p>
             </div>
           )}
         </div>
@@ -295,15 +295,15 @@ export default function CirculosOracion() {
 
       {showForm && (
         <div className="fixed inset-0 z-[100] bg-[rgba(0,0,0,0.85)] flex items-center justify-center p-6 backdrop-blur-sm" onClick={() => setShowForm(false)}>
-          <div className="bg-ndfm-surface border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[500px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>
+          <div className="bg-calm-paper border border-[rgba(209,171,92,0.3)] rounded-3xl p-8 max-w-[500px] w-full shadow-2xl" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
-              <h3 className="font-serif font-bold text-white text-[20px]">Crear Círculo de Oración</h3>
-              <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-white/10 text-white/40"><X size={18}/></button>
+              <h3 className="font-serif font-bold text-calm-ink text-[20px]">Crear Círculo de Oración</h3>
+              <button onClick={() => setShowForm(false)} className="p-2 rounded-full hover:bg-white/10 text-calm-muted"><X size={18}/></button>
             </div>
             <div className="space-y-4">
-              <input value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder="Nombre del Círculo (Ej: Intercesores Matrimonios)" className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-serif focus:outline-none focus:border-ndfm-gold" />
-              <textarea value={form.description} onChange={e => setForm({...form, description: e.target.value})} placeholder="Propósito del círculo..." rows={3} className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white font-sans text-[13px] focus:outline-none focus:border-ndfm-gold resize-none" />
-              <button onClick={handleCreate} disabled={!form.name} className="w-full py-3.5 mt-2 rounded-xl bg-ndfm-gold text-ndfm-dark font-sans font-bold text-[14px] shadow-gold hover:bg-ndfm-gold-light disabled:opacity-40 transition-all">
+              <input value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder="Nombre del Círculo (Ej: Intercesores Matrimonios)" className="w-full px-4 py-3 bg-black/30 border border-calm-line rounded-xl text-calm-ink font-serif focus:outline-none focus:border-calm-accent" />
+              <textarea value={form.description} onChange={e => setForm({...form, description: e.target.value})} placeholder="Propósito del círculo..." rows={3} className="w-full px-4 py-3 bg-black/30 border border-calm-line rounded-xl text-calm-ink font-sans text-[13px] focus:outline-none focus:border-calm-accent resize-none" />
+              <button onClick={handleCreate} disabled={!form.name} className="w-full py-3.5 mt-2 rounded-xl bg-calm-accent text-calm-paper font-sans font-bold text-[14px] shadow-gold hover:bg-calm-accent/80 disabled:opacity-40 transition-all">
                 Abrir Círculo Confidencial
               </button>
             </div>

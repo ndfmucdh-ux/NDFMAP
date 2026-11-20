@@ -9,6 +9,7 @@ import FirstTimeSplash from '@/components/effects/FirstTimeSplash';
 import AuthGate from '@/app/shell/AuthGate';
 import DeferredChatWidget from '@/app/shell/DeferredChatWidget';
 import OverlayDismiss from '@/app/shell/OverlayDismiss';
+import GlobalInsightButton from '@/app/shell/GlobalInsightButton';
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
             <FirstTimeSplash />
             <AuthGate />
             <DeferredChatWidget />
+            <GlobalInsightButton />
             <OverlayDismiss />
           </Router>
           <Toaster />

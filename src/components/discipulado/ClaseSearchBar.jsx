@@ -2,18 +2,12 @@ import { Search, X } from "lucide-react";
 
 export default function ClaseSearchBar({ value, onChange }) {
   return (
-    <div className="relative mb-6">
-      <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" />
-      <input
-        value={value}
-        onChange={e => onChange(e.target.value)}
-        placeholder="Buscar por título, nivel o contenido..."
-        className="w-full bg-white/5 border border-white/10 rounded-xl pl-11 pr-10 py-3 text-[13px] text-white placeholder:text-white/30 focus:border-ndfm-gold/50 outline-none font-sans"
-      />
+    <div className="relative min-w-0 flex-1">
+      <Search size={16} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-calm-muted" />
+      <input value={value} onChange={e => onChange(e.target.value)} aria-label="Buscar clases" placeholder="Buscar clases..."
+        className="min-h-11 w-full rounded-full border border-calm-line bg-calm-paper pl-10 pr-10 font-body text-sm text-calm-ink placeholder:text-calm-muted focus:border-[#D9B972] focus:outline-none" />
       {value && (
-        <button onClick={() => onChange("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white">
-          <X size={16} />
-        </button>
+        <button type="button" aria-label="Borrar búsqueda" onClick={() => onChange("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-calm-muted"><X size={16} /></button>
       )}
     </div>
   );

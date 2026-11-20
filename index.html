@@ -3,14 +3,14 @@
   <head>
     <!-- CRITICAL: first paint uses the real app surface (cream day / slate night / dark landing), never white. -->
     <style>
-      :root { --app-bg: #EFECE7; }
-      @media (prefers-color-scheme: dark) { :root { --app-bg: #1E2430; } }
+      :root { --app-bg: #F8F5F0; }
+      @media (prefers-color-scheme: dark) { :root { --app-bg: #1C1A18; } }
       html, body { margin: 0; padding: 0; min-height: 100%; min-height: 100dvh; background-color: var(--app-bg); }
       #root { background-color: var(--app-bg); min-height: 100vh; min-height: 100dvh; }
     </style>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <meta name="theme-color" content="#EFECE7" />
+    <meta name="theme-color" content="#F8F5F0" />
     <meta name="color-scheme" content="light dark" />
     <script>
       (function () {
@@ -21,7 +21,7 @@
         var night = mode === 'system' ? !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) : mode === 'night';
         html.setAttribute('data-theme', night ? 'dark' : 'light');
         html.setAttribute('data-theme-mode', mode);
-        var bg = location.pathname === '/' ? '#171411' : (night ? '#1E2430' : '#EFECE7');
+        var bg = location.pathname === '/' ? '#171411' : (night ? '#1C1A18' : '#F8F5F0');
         html.classList.add(night ? 'theme-night' : 'theme-day');
         html.style.setProperty('--app-bg', bg);
         html.style.backgroundColor = bg;

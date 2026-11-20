@@ -11,11 +11,11 @@ import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import ConnectHero from "@/components/conectar/ConnectHero";
 import { calmHeroGhost } from "@/components/conectar/connectStyles";
-import InsightTriggerButton from "../components/insights/InsightTriggerButton";
+import InsightContext from "../components/insights/InsightContext";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import ContentSkeletonGrid from "../components/shared/ContentSkeletonGrid";
 import AwakenWatermark from '@/components/brand/AwakenWatermark';
@@ -39,7 +39,7 @@ export default function BlogPredicaciones() {
   const [categories, setCategories] = useState(["Todos", "Identidad", "Reino", "Paternidad", "Comunidad"]);
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [searchQuery, setSearchQuery] = useState(() => new URLSearchParams(window.location.search).get('search') || '');
-  const seriesFilter = new URLSearchParams(window.location.search).get('serie') || '';
+  const seriesFilter = useSearchParams()[0].get('serie') || '';
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(true);
   const ref = useRef(null);
@@ -52,8 +52,16 @@ export default function BlogPredicaciones() {
 
   const loadData = async () => {
     try {
+      const loadAllSermons = async () => {
+        const all = [];
+        for (let skip = 0; ; skip += 200) {
+          const page = await base44.entities.Sermon.list("-created_date", 200, skip);
+          all.push(...page);
+          if (page.length < 200) return all;
+        }
+      };
       const [sermonsData, preachersData] = await Promise.all([
-        base44.entities.Sermon.list("-created_date", 100),
+        loadAllSermons(),
         base44.entities.Predicador.list("-created_date", 100)
       ]);
       setSermons(sermonsData.filter(s => s.network !== 'fcd'));
@@ -146,7 +154,7 @@ export default function BlogPredicaciones() {
     <div className="sermon-surface bg-calm-bg text-calm-ink min-h-screen">
       <Nav />
 
-      <ConnectHero pageId="blog-predicaciones" back="/home" backLabel="Inicio" tag="Mensajes"
+      <ConnectHero mono pageId="blog-predicaciones" back="/home" backLabel="Inicio" tag="Mensajes"
         title="Blog de Mensajes" subtitle="Mensajes que edifican, transforman y revelan el corazón del Padre."
         image="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80">
               <button onClick={() => enableAlerts(user, 'mensajes')} className={calmHeroGhost}>
@@ -405,7 +413,7 @@ export default function BlogPredicaciones() {
 
       {showAiAssistant && <SermonAiAssistant onClose={() => setShowAiAssistant(false)} />}
 
-      {isAdmin && <InsightTriggerButton contextType="sermon_browsing" contextData={activeCategory !== "Todos" ? activeCategory : ""} />}
+      {<InsightContext contextType="sermon_browsing" contextData={activeCategory !== "Todos" ? activeCategory : ""} />}
       <Footer />
     </div>
   );

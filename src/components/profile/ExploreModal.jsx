@@ -42,8 +42,6 @@ const MEMBER_CATEGORIES = [
     gradient: "from-ndfm-gold/40 to-amber-800/30",
     border: "border-ndfm-gold/30",
     items: [
-      { label: "Red FCD", icon: Church, href: "/red-fcd" },
-      { label: "Dir. FCD", icon: Users, href: "/directorio-fcd" },
       { label: "Red Ap. Despertar", icon: Church, href: "/red-ucdh" },
       { label: "Apóstoles", icon: Users, href: "/apostoles" },
     ]
@@ -100,7 +98,6 @@ const MEMBER_CATEGORIES = [
     items: [
       { label: "Sembrar", icon: HandHeart, href: "/donaciones" },
       { label: "Awaken Collective Store", icon: ShoppingBag, href: "/sanctuary" },
-      { label: "Tienda FCD", icon: ShoppingBag, href: "/tienda-fcd" },
     ]
   },
 ];

@@ -1,17 +1,17 @@
 import { useState, useEffect } from "react";
-import { Plus, Flame } from "lucide-react";
+import { Flame } from "lucide-react";
 import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
 import SpaceFrame from "@/components/remodel/SpaceFrame";
 import ConnectHero from "@/components/conectar/ConnectHero";
-import ConnectChips from "@/components/conectar/ConnectChips";
+import SelectionSheet from "@/components/ui/SelectionSheet";
+import AdminAddButton from "@/components/shared/AdminAddButton";
 import ConnectEmpty from "@/components/conectar/ConnectEmpty";
 import RetoCard from "@/components/retos/RetoCard";
 import RetoDaysModal from "@/components/retos/RetoDaysModal";
 import RetoAdminForm from "@/components/retos/RetoAdminForm";
-import { calmPrimary } from "@/components/conectar/connectStyles";
 import useTx from "@/components/conectar/useTx";
 
 const LEVELS = ["Semilla", "Raíz", "Árbol", "Fruto"];
@@ -56,25 +56,27 @@ export default function RetosEspirituales() {
 
   return (
     <SpaceFrame showHeader={false}>
-      <ConnectHero pageId="retos-espirituales" tag={tx("Crecer", "Grow")} title={tx("Retos Espirituales", "Spiritual Challenges")} back="/crecer" backLabel={tx("Crecer", "Grow")}
-        subtitle={tx("Prácticas de 21 y 40 días para caminar con el Padre con constancia.", "21- and 40-day practices to walk with the Father consistently.")}
-        image="https://images.unsplash.com/photo-1533227268428-f9ed0900fb3b?w=1600&q=80">
-        {isAdmin && <button type="button" onClick={() => setShowAdminForm(true)} className={calmPrimary}><Plus size={15} /> {tx("Crear reto", "New challenge")}</button>}
-      </ConnectHero>
+      <ConnectHero mono pageId="retos-espirituales" tag={tx("Crecer", "Grow")} title={tx("Retos Espirituales", "Spiritual Challenges")} back="/crecer" backLabel={tx("Crecer", "Grow")}
+        image="https://images.unsplash.com/photo-1533227268428-f9ed0900fb3b?w=1600&q=80" />
 
-      <main className="mx-auto max-w-6xl space-y-10 px-5 py-10 lg:px-10">
+      <main className="mx-auto max-w-6xl space-y-5 px-4 py-4 lg:px-10">
         {mine.length > 0 && (
           <section>
-            <h2 className="mb-5 font-display text-3xl text-calm-ink">{tx("Mis retos en curso", "My challenges in progress")}</h2>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{mine.map(r => <RetoCard key={r.id} reto={r} progress={progressFor(r.id)} onOpen={() => setActiveId(r.id)} />)}</div>
+            <h2 className="metal-title mb-3 font-body text-[11px] font-semibold uppercase tracking-[0.2em]">{tx("Mis retos en curso", "My challenges in progress")}</h2>
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">{mine.map(r => <RetoCard key={r.id} reto={r} progress={progressFor(r.id)} onOpen={() => setActiveId(r.id)} />)}</div>
           </section>
         )}
-        <section className="space-y-5">
-          <h2 className="font-display text-3xl text-calm-ink">{tx("Todos los retos", "All challenges")}</h2>
-          <ConnectChips label={tx("Nivel", "Level")} value={level} onChange={setLevel} options={[{ id: "all", label: tx("Todos", "All") }, ...LEVELS.map(l => ({ id: l, label: l }))]} />
+        <section>
+          <div className="mb-3 flex items-center gap-2">
+            <h2 className="metal-title min-w-0 flex-1 font-body text-[11px] font-semibold uppercase tracking-[0.2em]">{tx("Todos los retos", "All challenges")}</h2>
+            <SelectionSheet label={tx("Nivel", "Level")} value={level} onChange={setLevel} className="shrink-0"
+              options={[{ value: "all", label: tx("Todos", "All") }, ...LEVELS.map(l => ({ value: l, label: l }))]}
+              triggerClassName={`min-w-[7rem] rounded-full border px-3 text-xs font-semibold ${level === "all" ? "border-calm-line bg-calm-paper text-calm-ink" : "border-[#D9B972] bg-[#D9B972] text-[#1c1a18]"}`} />
+            {isAdmin && <AdminAddButton label={tx("Crear reto", "New challenge")} actions={[{ label: tx("Crear reto", "New challenge"), onClick: () => setShowAdminForm(true) }]} />}
+          </div>
           {loading || !visible.length
             ? <ConnectEmpty loading={loading} icon={Flame} title={tx("Próximamente nuevos retos", "New challenges coming soon")} />
-            : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{visible.map(r => <RetoCard key={r.id} reto={r} progress={progressFor(r.id)} onJoin={() => handleJoin(r)} onOpen={() => setActiveId(r.id)} />)}</div>}
+            : <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">{visible.map(r => <RetoCard key={r.id} reto={r} progress={progressFor(r.id)} onJoin={() => handleJoin(r)} onOpen={() => setActiveId(r.id)} />)}</div>}
         </section>
       </main>
 

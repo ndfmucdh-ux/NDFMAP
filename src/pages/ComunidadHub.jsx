@@ -11,7 +11,7 @@ import ConnectTileCard from '@/components/conectar/ConnectTileCard';
 import ConnectTileEditor from '@/components/conectar/ConnectTileEditor';
 import ConnectNewsStrip from '@/components/conectar/ConnectNewsStrip';
 import { CONNECT_GROUPS, mergeSections } from '@/components/conectar/connectSections';
-import { calmEyebrow, calmHeroGhost } from '@/components/conectar/connectStyles';
+import { calmHeroGhost } from '@/components/conectar/connectStyles';
 import useTx from '@/components/conectar/useTx';
 
 const PAGE_ID = 'comunidad-tiles';
@@ -43,29 +43,36 @@ export default function ComunidadHub() {
     setEditing(null);
   };
   const hideTile = (href) => persist(sections.map(s => (s.href === href ? { ...s, hidden: true } : s)));
-  const visible = visibleNavigation(sections.filter(s => !s.hidden));
+  const showTile = (href) => persist(sections.map(s => (s.href === href ? { ...s, hidden: false } : s)));
+  const showAll = () => persist(sections.map(s => ({ ...s, hidden: false })));
+  const hiddenCount = sections.filter(s => s.hidden).length;
+  const visible = visibleNavigation(sections.filter(s => isAdmin || !s.hidden));
 
   return (
     <SpaceFrame showHeader={false}>
-      <ConnectHero pageId="comunidad-hub" back="/home" tag={tx('Conectar', 'Connect')}
-        title={tx('La vida se comparte', 'Life is meant to be shared')}
+      <ConnectHero mono pageId="comunidad-hub" back="/home" tag={tx('Conectar', 'Connect')}
+        title={tx('Centro de Conexión', 'Connection Hub')}
         subtitle={tx('Conversa, ora, celebra y encuentra tu lugar en la familia Nación de Fe.', 'Talk, pray, celebrate, and find your place in the Nación de Fe family.')}
         image="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1800&q=80">
         <Link to="/chat" className={calmHeroGhost}>{tx('Entrar al chat', 'Open the chat')} <ArrowUpRight size={15} /></Link>
         <Link to="/onboarding" className={calmHeroGhost}>{tx('Soy nuevo', "I'm new")}</Link>
       </ConnectHero>
 
-      <main className="mx-auto max-w-6xl space-y-14 px-5 py-12 lg:px-10 lg:py-16">
+      <main className="mx-auto max-w-6xl space-y-8 px-5 py-8 lg:px-10 lg:py-12">
+        {isAdmin && hiddenCount > 0 && (
+          <button type="button" onClick={showAll} className="gold-glow flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D9B972]/40 px-4 font-body text-sm font-semibold text-[#D9B972]">
+            {tx(`${hiddenCount} tarjetas ocultas · Mostrar todas`, `${hiddenCount} hidden cards · Show all`)}
+          </button>
+        )}
         <ConnectNewsStrip />
         {CONNECT_GROUPS.map(group => {
           const items = visible.filter(s => s.group === group.id);
           if (!items.length) return null;
           return (
             <section key={group.id} aria-labelledby={`connect-${group.id}`}>
-              <p className={calmEyebrow}>{tx('Conectar', 'Connect')}</p>
-              <h2 id={`connect-${group.id}`} className="mt-2 font-display text-4xl text-calm-ink">{tx(group.label, group.label_en)}</h2>
-              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {items.map(s => <ConnectTileCard key={s.href} section={s} onEdit={isAdmin ? () => setEditing(s) : undefined} onHide={() => hideTile(s.href)} />)}
+              <h2 id={`connect-${group.id}`} className="metal-title mb-3 font-body text-[11px] font-semibold uppercase tracking-[0.2em]">{tx(group.label, group.label_en)}</h2>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {items.map(s => <ConnectTileCard key={s.href} section={s} onEdit={isAdmin ? () => setEditing(s) : undefined} onHide={() => hideTile(s.href)} onShow={() => showTile(s.href)} />)}
               </div>
             </section>
           );

@@ -1,5 +1,6 @@
-import { Mail, Clock } from "lucide-react";
+import { Mail, Clock, Pencil } from "lucide-react";
 import PrivateImage from "@/components/shared/PrivateImage";
+import useLongPressReveal from "@/hooks/useLongPressReveal";
 
 const CAT_ICONS = {
   Musical: "🎵", Media: "📸", "A/V": "🎬", "Artes Creativas": "🎨",
@@ -7,58 +8,44 @@ const CAT_ICONS = {
   Niños: "👶", Jóvenes: "🧑‍🤝‍🧑", Cocina: "🍳", Otro: "⭐",
 };
 
+/** Volunteer talent card, Veritas style: black-and-white photo, gold chips. Admin edit appears on long-press. */
 export default function TalentCard({ t, onContact, isAdmin, onEdit }) {
+  const tools = useLongPressReveal(Boolean(isAdmin && onEdit));
   const posY = t.avatar_position_y ?? 30;
   return (
-    <div className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.15)] rounded-3xl overflow-hidden group hover:border-ndfm-gold/50 transition-all duration-300 shadow-xl flex flex-col">
-      {/* Image / Avatar */}
-      <div className="h-[160px] relative overflow-hidden bg-gradient-to-br from-ndfm-gold/10 to-ndfm-surface">
+    <div {...tools.bind} className="gold-glow relative flex flex-col overflow-hidden rounded-2xl border border-[#D9B972]/30 bg-[#0d0c0b]">
+      <div className="relative h-32 overflow-hidden">
         {t.avatar_url ? (
-          <PrivateImage src={t.avatar_url} alt={t.user_name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" style={{ objectPosition: `center ${posY}%` }} />
+          <PrivateImage src={t.avatar_url} alt={t.user_name} className="h-full w-full object-cover opacity-70 [filter:grayscale(1)_contrast(1.1)]" style={{ objectPosition: `center ${posY}%` }} />
         ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <span className="text-[64px] font-serif font-black text-ndfm-gold/20">{(t.user_name || "?")[0].toUpperCase()}</span>
-          </div>
+          <div className="flex h-full w-full items-center justify-center font-display text-6xl text-[#D9B972]/40">{(t.user_name || "?")[0].toUpperCase()}</div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-ndfm-surface via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0c0b] via-black/20 to-transparent" />
         {t.talent_category && (
-          <span className="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-white font-sans text-[10px] font-bold px-3 py-1 rounded-full border border-white/10">
+          <span className="absolute left-3 top-3 rounded-full border border-[#D9B972]/40 bg-black/60 px-2 py-0.5 font-body text-[10px] font-semibold text-[#D9B972]">
             {CAT_ICONS[t.talent_category] || "⭐"} {t.talent_category}
           </span>
         )}
-        {isAdmin && onEdit && (
-          <button onClick={(e) => { e.stopPropagation(); onEdit(t); }} className="absolute top-3 right-3 w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-ndfm-dark hover:bg-white shadow-lg opacity-0 group-hover:opacity-100 transition-opacity">
-            ✏️
-          </button>
+        {tools.show && (
+          <button onClick={() => { tools.hide(); onEdit(t); }} aria-label="Editar talento" className="absolute right-2 top-2 flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-[#D9B972]"><Pencil size={15} /></button>
         )}
       </div>
-
-      <div className="p-5 flex-1 flex flex-col">
-        <h3 className="font-serif font-black text-white text-[18px] mb-1">{t.user_name}</h3>
-        {t.bio && <p className="font-serif text-white/50 text-[12px] leading-relaxed mb-3 line-clamp-2 italic">"{t.bio}"</p>}
-
-        {/* Talents chips */}
-        <div className="flex flex-wrap gap-1.5 mb-4">
-          {(t.talents || []).map(talent => (
-            <span key={talent} className="bg-ndfm-gold/10 border border-ndfm-gold/20 text-ndfm-gold font-sans text-[9px] font-bold px-2.5 py-1 rounded-full">
-              {talent}
-            </span>
-          ))}
-        </div>
-
-        {t.availability && (
-          <div className="flex items-center gap-2 font-sans text-[11px] text-white/40 mb-4">
-            <Clock size={11} className="text-ndfm-gold" /> {t.availability}
+      <div className="flex flex-1 flex-col p-4 pt-1">
+        <h3 className="font-display text-lg font-medium normal-case tracking-normal text-[#FAF5EB]">{t.user_name}</h3>
+        {t.bio && <p className="mt-0.5 line-clamp-2 font-body text-[12px] italic leading-snug text-[#E8E0D0]/80">"{t.bio}"</p>}
+        {!!t.talents?.length && (
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {t.talents.map(talent => (
+              <span key={talent} className="rounded-full border border-[#D9B972]/30 bg-[#D9B972]/10 px-2 py-0.5 font-body text-[10px] font-semibold text-[#D9B972]">{talent}</span>
+            ))}
           </div>
         )}
-
-        <div className="mt-auto">
-          {onContact && (
-            <button onClick={() => onContact(t)} className="w-full flex items-center justify-center gap-2 bg-ndfm-gold/10 text-ndfm-gold border border-ndfm-gold/30 font-sans font-bold text-[12px] py-3 rounded-xl hover:bg-ndfm-gold hover:text-ndfm-dark transition-all">
-              <Mail size={13} /> Contactar
-            </button>
-          )}
-        </div>
+        {t.availability && <div className="mt-2 flex items-center gap-1.5 font-body text-[11px] text-[#E8E0D0]/70"><Clock size={11} className="text-[#D9B972]" /> {t.availability}</div>}
+        {onContact && (
+          <button onClick={() => onContact(t)} className="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-[#D9B972] font-body text-xs font-semibold text-[#1c1a18]">
+            <Mail size={13} /> Contactar
+          </button>
+        )}
       </div>
     </div>
   );

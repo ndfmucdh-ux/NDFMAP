@@ -196,7 +196,7 @@ export default function BibliotecaMultimedia() {
         {/* Continue Watching Section */}
         {user && progress.some(p => p.progress_seconds > 0) && search === "" && categoryFilter === "Todos" && typeFilter === "Todos" && (
           <div className="mb-12">
-            <h2 className="font-serif font-bold text-calm-ink text-[22px] mb-6 flex items-center gap-2"><Play className="text-calm-sage" /> Continuar Viendo</h2>
+            <h2 className="font-cinzel font-medium text-calm-ink text-[22px] mb-6 flex items-center gap-2"><Play className="text-calm-sage" /> Continuar Viendo</h2>
             <div className="flex gap-4 overflow-x-auto pb-4 custom-scrollbar">
               {progress.filter(p => p.progress_seconds > 0).map(p => {
                 const item = media.find(m => m.id === p.media_id);

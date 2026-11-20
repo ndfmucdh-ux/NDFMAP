@@ -62,9 +62,9 @@ export default function VirtualTour() {
 
   const step = TOUR_STEPS[current];
   return (
-    <div className="fixed inset-0 z-40 flex flex-col bg-calm-bg text-calm-ink">
+    <div className="fixed inset-x-0 bottom-0 z-40 flex flex-col bg-black text-[#FAF5EB]" style={{ top: 'calc(73px + env(safe-area-inset-top))' }}>
       <TourHeader current={current} total={total} onClose={finish} onEditImage={isAdmin ? () => setEditing(true) : null} />
-      <main className="flex-1 overflow-y-auto overflow-x-hidden bg-calm-bg pt-2">
+      <main className="flex-1 overflow-y-auto overflow-x-hidden bg-black pt-2">
         <AnimatePresence mode="wait" custom={direction} initial={false}>
           <motion.div
             key={step.id}

@@ -1,4 +1,4 @@
-import PageHero from "../components/shared/PageHero";
+import ConnectHero from "@/components/conectar/ConnectHero";
 import AnimatedSection from "../components/shared/AnimatedSection";
 import GlassCard from "../components/shared/GlassCard";
 import { Heart, Music, Users, Camera, Home, Shield, Award } from "lucide-react";
@@ -20,12 +20,9 @@ export default function Voluntarios() {
   const navigate = useNavigate();
   return (
     <div className="bg-calm-bg text-calm-ink min-h-screen">
-      <PageHero
-        pageId="voluntarios" icon={Award} tag="SERVICIO" title="Voluntarios"
+      <ConnectHero mono pageId="voluntarios" tag="SERVICIO" title="Voluntarios"
         subtitle="Servir es una expresión de quiénes somos como hijos del Padre."
-        image="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80"
-        mobileTitle="Voluntarios"
-      />
+        image="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80" />
       <div className="py-16 px-6 lg:px-20 max-w-[1200px] mx-auto">
         <div className="text-center max-w-[800px] mx-auto mb-16">
           <Award size={48} className="text-calm-sage mx-auto mb-6" />
@@ -37,13 +34,13 @@ export default function Voluntarios() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {AREAS.map((a, i) => (
-            <div key={a.id} onClick={() => { navigate(`/panel-voluntarios?team=${a.title}`); window.scrollTo({top:0}); }} className="bg-calm-paper border border-calm-line rounded-3xl p-8 hover:border-calm-sage hover:shadow-lg transition-all duration-300 group cursor-pointer relative overflow-hidden">
+            <div key={a.id} onClick={() => { navigate(`/panel-voluntarios?team=${a.title}`); window.scrollTo({top:0}); }} className="gold-glow bg-calm-paper border border-[#D9B972]/30 rounded-2xl p-5 group cursor-pointer relative overflow-hidden">
               <div className={`absolute top-0 right-0 w-32 h-32 ${a.bg} rounded-full blur-[60px] opacity-0 group-hover:opacity-60 transition-opacity`} />
-              <div className={`w-14 h-14 rounded-2xl ${a.bg} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform relative z-10`}>
+              <div className={`w-14 h-14 rounded-2xl ${a.bg} flex items-center justify-center mb-3 relative z-10`}>
                 <a.icon size={24} className={a.color} />
               </div>
-              <h3 className="font-serif font-bold text-calm-ink text-[20px] mb-3 relative z-10 flex items-center justify-between">
-                {a.title} <span className="font-sans text-[12px] text-calm-muted group-hover:text-calm-sage transition-colors">Directorio →</span>
+              <h3 className="font-display font-medium normal-case tracking-normal text-calm-ink text-[20px] mb-1.5 relative z-10 flex items-center justify-between">
+                {a.title} <span className="font-sans text-[12px] text-[#D9B972]">Directorio →</span>
               </h3>
               <p className="font-sans text-calm-muted text-[14px] leading-relaxed relative z-10">{a.desc}</p>
             </div>

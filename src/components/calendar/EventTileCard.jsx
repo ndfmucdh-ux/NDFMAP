@@ -1,52 +1,57 @@
 import { motion } from "framer-motion";
-import { Clock, MapPin, Edit, Trash2, QrCode } from "lucide-react";
+import { Clock, MapPin, Edit, Trash2, QrCode, Check, Plus } from "lucide-react";
 import { parseISO } from "date-fns";
+import useLongPressReveal from "@/hooks/useLongPressReveal";
 
-const ES_MONTHS = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const MONTHS = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
+const DAYS = ["DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"];
+const PILL = "inline-flex items-center gap-1 rounded-full border border-[#D9B972]/40 px-2 py-0.5 font-body text-[11px] text-calm-muted";
 
-export default function EventTileCard({ ev, i, isAdmin, registering, registeredEvents, onSelect, onRegister, onEdit, onDelete, onQr, catColors }) {
+/** Compact event card: big black-and-white photo with a date chip and a round register button, then a pill row. */
+export default function EventTileCard({ ev, i, isAdmin, registering, registeredEvents, onSelect, onRegister, onEdit, onDelete, onQr }) {
   let d;
   try { d = parseISO(ev.date); } catch { d = new Date(); }
-  const catGrad = catColors[ev.category] || catColors.General;
   const registered = registeredEvents.includes(ev.id);
+  const id = String(ev.id);
+  const editable = isAdmin && !id.startsWith("s") && !id.startsWith("breeze_") && !id.startsWith("ps_");
+  const tools = useLongPressReveal(editable);
+  const image = ev.image_url || ev.image;
 
   return (
-    <motion.div key={ev.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06, duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-      onClick={() => onSelect(ev)}
-      className="group bg-calm-paper text-calm-ink border border-calm-line rounded-[1.75rem] overflow-hidden cursor-pointer hover:border-calm-sage transition-colors duration-300 relative">
-      <div className="relative h-[210px] overflow-hidden">
-        <img src={ev.image_url || ev.image || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&q=80"} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-[1.2s] ease-out" style={{ objectPosition: 'center 30%' }} />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-        {/* Date badge sits on the photo, so it is dark with light text (same as the other photo captions) */}
-        <div className="absolute top-5 left-5 bg-black/60 backdrop-blur-md border border-white/25 rounded-2xl p-3.5 text-center min-w-[64px]">
-          <p className="font-sans text-[9px] font-bold text-on-image uppercase leading-none tracking-wider">{ES_MONTHS[d.getMonth()]?.slice(0,3)}</p>
-          <p className="font-serif font-black text-on-image text-[28px] leading-none mt-1">{d.getDate()}</p>
+    <motion.article initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * 0.04, duration: 0.3 }}
+      {...tools.bind}
+      onClick={() => { if (!tools.consumed()) onSelect(ev); }}
+      className="gold-glow group relative min-w-0 cursor-pointer overflow-hidden rounded-2xl border border-calm-line bg-calm-paper">
+      <div className="relative h-44 bg-calm-slate">
+        {image && <img src={image} alt="" loading="lazy" draggable={false} className="absolute inset-0 h-full w-full object-cover [filter:grayscale(1)_contrast(1.08)_brightness(0.85)]" />}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20" />
+        <div className="absolute left-3 top-3 overflow-hidden rounded-lg border border-[#D9B972]/50 bg-black/55 text-center backdrop-blur">
+          <p className="bg-[#D9B972] px-2.5 py-0.5 font-body text-[9px] font-semibold uppercase tracking-widest text-[#1c1a18]">{DAYS[d.getDay()]}</p>
+          <p className="px-2.5 pt-0.5 font-display text-xl font-medium leading-none text-[#FAF5EB]">{d.getDate()}</p>
+          <p className="px-2.5 pb-1 font-body text-[9px] font-semibold uppercase tracking-widest text-[#E8E0D0]">{MONTHS[d.getMonth()]}</p>
         </div>
-        <div className={`absolute top-5 right-5 bg-gradient-to-r ${catGrad} text-on-image font-sans text-[9px] font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full`}>
-          {ev.category}
+        <button onClick={(e) => { e.stopPropagation(); onRegister(ev); }} disabled={registering === ev.id || registered}
+          aria-label={registered ? "Registrado" : "Registrarme"} title={registered ? "Registrado" : "Registrarme"}
+          className="absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-[#D9B972] text-[#1c1a18] shadow-lg disabled:opacity-90">
+          {registering === ev.id ? <span className="text-xs">…</span> : registered ? <Check size={20} /> : <Plus size={22} />}
+        </button>
+      </div>
+      <div className="p-3">
+        <p className="font-body text-[10px] font-semibold uppercase tracking-widest text-[#D9B972]">{ev.category || "Evento"}</p>
+        <h3 className="mt-0.5 font-display text-lg font-medium normal-case leading-tight tracking-normal text-calm-ink">{ev.title}</h3>
+        {ev.description && <p className="mt-0.5 line-clamp-1 font-body text-xs text-calm-muted">{ev.description}</p>}
+        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          {ev.time && <span className={PILL}><Clock size={12} style={{ color: '#D9B972' }} />{ev.time}</span>}
+          {ev.location && <span className={`${PILL} max-w-[11rem]`}><MapPin size={12} className="shrink-0" style={{ color: '#D9B972' }} /><span className="truncate">{ev.location}</span></span>}
+          <button aria-label="QR Check-In" title="QR Check-In" onClick={(e) => { e.stopPropagation(); onQr(ev); }} className={PILL}><QrCode size={12} style={{ color: '#D9B972' }} />QR</button>
         </div>
-        {isAdmin && !String(ev.id).startsWith("s") && !String(ev.id).startsWith("breeze_") && (
-          <div className="absolute bottom-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity z-10">
-            <button aria-label="Editar evento" onClick={(e) => { e.stopPropagation(); onEdit(ev); }} className="w-9 h-9 bg-black/60 border border-white/25 rounded-full flex items-center justify-center text-on-image hover:bg-black/80"><Edit size={14}/></button>
-            <button aria-label="Eliminar evento" onClick={(e) => { e.stopPropagation(); onDelete(ev.id); }} className="w-9 h-9 bg-red-600 rounded-full flex items-center justify-center text-on-primary hover:bg-red-700"><Trash2 size={14}/></button>
+        {tools.show && (
+          <div className="mt-2 flex gap-1 border-t border-calm-line pt-1">
+            <button aria-label="Editar evento" onClick={(e) => { e.stopPropagation(); tools.hide(); onEdit(ev); }} className="flex h-10 w-10 items-center justify-center rounded-full text-calm-muted hover:text-[#D9B972]"><Edit size={16} /></button>
+            <button aria-label="Eliminar evento" onClick={(e) => { e.stopPropagation(); tools.hide(); onDelete(ev.id); }} className="flex h-10 w-10 items-center justify-center rounded-full text-red-600"><Trash2 size={16} /></button>
           </div>
         )}
       </div>
-      <div className="p-7">
-        <h3 className="font-serif font-bold text-calm-ink text-[19px] mb-4 group-hover:text-calm-sage transition-colors duration-300 leading-tight">{ev.title}</h3>
-        <div className="space-y-3 mb-5">
-          {ev.time && <p className="flex items-center gap-2.5 font-sans text-[12px] text-calm-muted"><Clock size={13} className="text-calm-sage shrink-0" /> {ev.time}</p>}
-          {ev.location && <p className="flex items-center gap-2.5 font-sans text-[12px] text-calm-muted"><MapPin size={13} className="text-calm-sage shrink-0" /> {ev.location}</p>}
-        </div>
-        {ev.description && <p className="font-sans text-[13px] text-calm-muted line-clamp-2 leading-[1.7]">{ev.description}</p>}
-        <div className="mt-6 pt-5 border-t border-calm-line flex items-center justify-between">
-          <button onClick={(e) => { e.stopPropagation(); onRegister(ev); }} disabled={registering === ev.id || registered}
-            className={`font-sans text-[12px] font-bold px-5 min-h-11 rounded-full transition-colors duration-300 ${registered ? 'bg-calm-sand text-calm-sage border border-calm-sage' : 'bg-calm-sage text-calm-paper hover:bg-calm-ink'}`}>
-            {registering === ev.id ? '...' : registered ? '✓ Registrado' : 'Registrarme'}
-          </button>
-          <button aria-label="QR Check-In" onClick={(e) => { e.stopPropagation(); onQr(ev); }} className="min-h-11 min-w-11 flex items-center justify-center text-calm-muted hover:text-calm-sage transition-colors rounded-xl hover:bg-calm-sand" title="QR Check-In"><QrCode size={16}/></button>
-        </div>
-      </div>
-    </motion.div>
+    </motion.article>
   );
 }

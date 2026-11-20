@@ -11,7 +11,6 @@ import AiImageGenerator from "../AiImageGenerator";
 import MiniCalendarPicker from "../MiniCalendarPicker";
 import AdminHeroEditor from "../admin/AdminHeroEditor";
 import OrganizedSermonGrid from "../sermons/OrganizedSermonGrid";
-import MinistryDailyQuest from "../ministry/MinistryDailyQuest";
 
 
 export default function SinglePreacherPage({
@@ -98,9 +97,8 @@ export default function SinglePreacherPage({
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
           <img src={heroImg} alt="" className="w-full h-full object-cover"
-            style={{ objectPosition: `${heroPosX}% ${heroPosY}%`, transform: heroScale !== 100 ? `scale(${heroScale / 100})` : undefined, transformOrigin: `${heroPosX}% ${heroPosY}%`, backgroundColor: '#0A0806' }} />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0806]/20 via-transparent to-ndfm-dark" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0806]/50 to-transparent" />
+            style={{ filter: 'grayscale(1) contrast(1.1) brightness(0.9)', objectPosition: `${heroPosX}% ${heroPosY}%`, transform: heroScale !== 100 ? `scale(${heroScale / 100})` : undefined, transformOrigin: `${heroPosX}% ${heroPosY}%`, backgroundColor: '#0A0806' }} />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black" />
         </div>
 
         {isAdmin && (
@@ -109,19 +107,12 @@ export default function SinglePreacherPage({
           </button>
         )}
 
-        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-0 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: '60dvh' }}>
-          <div className="max-w-[800px] mx-auto hidden lg:block mb-6">
-            <BackButton fallback="/predicadores" />
-          </div>
+        <div className="relative z-10 pt-20 sm:pt-24 lg:pt-36 pb-6 px-4 sm:px-6 text-center flex flex-col justify-end" style={{ minHeight: '55dvh' }}>
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <p className="font-sans text-[10px] font-black tracking-[4px] uppercase text-ndfm-gold mb-3">{heroTag}</p>
-            <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(30px,7vw,64px)", lineHeight: 1.05 }}>
+            <h1 className="font-display font-medium text-[#D9B972]" style={{ fontSize: "clamp(34px,8vw,64px)", lineHeight: 1.05 }}>
               {heroTitle}
             </h1>
-            <div className="w-16 h-1 bg-ndfm-gold mx-auto rounded-full mb-5" />
-            <p className="font-serif text-white/55 text-[14px] md:text-[17px] leading-relaxed max-w-[600px] mx-auto mb-8">
-              {heroSub}
-            </p>
+            <div className="w-12 h-px bg-[#D9B972]/70 mx-auto mt-3" />
           </motion.div>
         </div>
 
@@ -133,16 +124,16 @@ export default function SinglePreacherPage({
             transition={{ delay: 0.3, duration: 0.6 }}
             className="max-w-[800px] mx-auto"
           >
-            <div className="bg-black/40 backdrop-blur-xl border border-white/10 rounded-2xl p-5 sm:p-6">
+            <div className="bg-black/70 border border-[#D9B972]/30 rounded-2xl p-5 sm:p-6">
               <div className="flex items-center gap-3 mb-3">
-                <AnimatedIcon icon={Crown} size={14} containerSize="w-7 h-7" gradient={accentColor === "ndfm-gold" ? "gold" : accentColor} animate={true} rounded="rounded-lg" />
-                <span className="font-sans text-[9px] font-black tracking-[3px] text-ndfm-gold uppercase">{role}</span>
+                <Crown size={16} className="text-[#D9B972]" />
+                <span className="font-body text-[10px] font-semibold tracking-[3px] text-[#D9B972] uppercase">{role}</span>
               </div>
               <p className={`font-sans text-white/70 text-[13px] leading-[1.8] ${!bioExpanded ? "line-clamp-3" : ""}`}>
                 {bio}
               </p>
               {bio?.length > 150 && (
-                <button onClick={() => setBioExpanded(!bioExpanded)} className="flex items-center gap-1 font-sans text-ndfm-gold text-[12px] font-bold mt-2">
+                <button onClick={() => setBioExpanded(!bioExpanded)} className="flex items-center gap-1 font-body !text-[#D9B972] text-[12px] font-semibold mt-2">
                   {bioExpanded ? "Ver menos" : "Leer biografía completa"}
                   <ChevronDown size={14} className={`transition-transform ${bioExpanded ? "rotate-180" : ""}`} />
                 </button>
@@ -163,12 +154,7 @@ export default function SinglePreacherPage({
       )}
 
       <div className="max-w-[1100px] mx-auto px-4 md:px-6 pt-6">
-        <MinistryDailyQuest
-          ministryId={`preacher-${name.replace(/\s+/g, '-').toLowerCase()}`}
-          questTitle="Escucha la Palabra"
-          questDescription={`Escucha un mensaje de ${name} y compártelo`}
-          xpReward={20}
-        />
+
       </div>
 
       {/* Newsletter moved to profile page */}
@@ -180,8 +166,7 @@ export default function SinglePreacherPage({
       <section className="py-16 px-4 md:px-6">
         <div className="max-w-[1100px] mx-auto">
           <div className="text-center mb-10">
-            <span className="inline-block font-sans text-[10px] font-black tracking-[4px] text-ndfm-gold uppercase mb-3">MENSAJES & ENSEÑANZAS</span>
-            <h2 className="font-serif font-black text-white text-[28px] md:text-[36px] leading-tight mb-3">Sermones</h2>
+            <h2 className="font-display font-medium text-[#D9B972] text-[32px] md:text-[40px] leading-tight mb-3">Sermones</h2>
             <div className="w-12 h-1 bg-ndfm-gold mx-auto rounded-full" />
           </div>
 

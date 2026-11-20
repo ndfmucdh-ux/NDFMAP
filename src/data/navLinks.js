@@ -55,17 +55,6 @@ const navLinks = [
       { label: "✦ Gather in Grace", href: "/gather" },
 
       {
-        type: "pill", label: "Red Ap. FCD", href: "/red-fcd",
-        image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png",
-        sub: [
-          { label: "Hub Red FCD", href: "/red-fcd" },
-          { label: "Directorio FCD", href: "/directorio-fcd" },
-          { label: "Mensajes FCD", href: "/sermones-fcd" },
-          { label: "Tienda FCD", href: "/tienda-fcd" },
-          { label: "Multi-Site FCD", href: "/multi-site-fcd" },
-        ],
-      },
-      {
         type: "pill", label: "Red Apostólica Despertar", href: "/red-ucdh",
         image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/f08d4ee24_AwakenApNetworkT-2.PNG",
         sub: [

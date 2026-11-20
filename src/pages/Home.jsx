@@ -3,7 +3,13 @@ import { useNavigate } from "react-router-dom";
 import lazyWithRetry from "@/lib/lazyWithRetry";
 import Nav from "../components/Nav";
 import Hero from "../components/Hero";
-import HomeHeroActions from '@/components/home/HomeHeroActions';
+import HomeUpcomingEvents from '@/components/home/HomeUpcomingEvents';
+import HomeVerseSection from '@/components/home/HomeVerseSection';
+import HomeForYouSection from '@/components/home/HomeForYouSection';
+import HomeRecentRead from '@/components/home/HomeRecentRead';
+import HomeStartReading from '@/components/home/HomeStartReading';
+import HomeQuickAccess from '@/components/home/HomeQuickAccess';
+import HomeBelovedVerses from '@/components/home/HomeBelovedVerses';
 import Footer from "../components/Footer";
 import HomeSectionWrapper from "../components/HomeSectionWrapper";
 import HomeSectionFallback from "../components/home/HomeSectionFallback";
@@ -105,7 +111,10 @@ export default function Home() {
     <div className="calm-home sanctuary-night bg-calm-bg text-calm-ink overflow-x-clip min-h-screen no-global-pad font-body">
       <Nav />
       <Hero />
-      <HomeHeroActions />
+      <HomeVerseSection />
+      <HomeRecentRead />
+      <HomeForYouSection />
+      <HomeQuickAccess />
       <Suspense fallback={null}>
         <LiveAlertBanner />
       </Suspense>
@@ -137,6 +146,9 @@ export default function Home() {
       </div>
 
       {!sectionOrder.includes('sermons') && <Suspense fallback={<HomeSectionFallback />}><SermonsTile /></Suspense>}
+      <HomeStartReading />
+      <HomeBelovedVerses />
+      <HomeUpcomingEvents />
       <Footer />
       {editMode && (
         <Suspense fallback={null}>

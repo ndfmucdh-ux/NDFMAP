@@ -18,10 +18,10 @@ const COLORS = ["#53634F", "#788673", "#A6801C", "#9E8052", "#667064", "#B7A889"
 function StatCard({ icon: Icon, label, value, change, color, delay = 0 }) {
   return (
     <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay }}
-      className="bg-ndfm-surface border border-white/8 rounded-2xl p-5 hover:border-ndfm-gold/20 transition-all group"
+      className="gold-glow relative bg-[#0d0c0b] border border-[#D9B972]/30 rounded-2xl p-4 group"
     >
       <div className="flex items-center justify-between mb-3">
-        <div className={`w-10 h-10 rounded-xl ${color} flex items-center justify-center`}>
+        <div className="w-10 h-10 rounded-xl bg-[#D9B972]/15 text-[#D9B972] flex items-center justify-center">
           <Icon size={18} />
         </div>
         {change && <span className={`font-sans text-[11px] font-bold ${change > 0 ? "text-emerald-400" : "text-red-400"}`}>{change > 0 ? "+" : ""}{change}%</span>}
@@ -102,27 +102,16 @@ export default function LeadersDashboard() {
   };
 
   if (!isAdmin) {
-    return <div className="min-h-screen bg-ndfm-dark flex items-center justify-center"><p className="text-white/40 font-sans">Acceso restringido a líderes.</p></div>;
+    return <div className="flex items-center justify-center py-16"><p className="text-white/40 font-sans">Acceso restringido a líderes.</p></div>;
   }
 
   return (
-    <div className="calm-space embedded-space min-h-screen">
-      <Nav />
-      <MobileHeader title="Dashboard Líderes" />
-      
-      {/* Hero */}
-      <div className="mb-8">
-        <SpaceHero image="https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=1600&q=70" eyebrow="Espacio de liderazgo" title="Panel de Líderes" description={`Métricas, equipos y herramientas organizadas con claridad en un solo lugar.${currentCampus ? ` · ${currentCampus.name}` : ''}`} backLabel="Inicio" />
-      </div>
-
+    <div className="embedded-space">
       {/* Quick Access Grid — All Leader Tools */}
-      <div className="px-6 lg:px-20 mb-8 relative z-20">
+      <div className="mb-8 relative z-20">
         <div className="max-w-[1200px] mx-auto">
           <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 gap-2">
             {[
-              { label: "Hub Líderes", href: "/leaders-hub", icon: Shield, color: "text-amber-400 bg-amber-500/10 border-amber-500/15" },
-              { label: "Lumina", href: "/lumina", icon: Zap, color: "text-ndfm-gold bg-ndfm-gold/10 border-ndfm-gold/15" },
-              { label: "Tareas", href: "/tareas", icon: ClipboardList, color: "text-sky-400 bg-sky-500/10 border-sky-500/15" },
               { label: "Personas", href: "/people-crm", icon: Users, color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/15" },
               { label: "Pastoral", href: "/chat-pastoral", icon: MessageSquare, color: "text-rose-400 bg-rose-500/10 border-rose-500/15" },
               { label: "Planificador", href: "/service-planner", icon: Music, color: "text-violet-400 bg-violet-500/10 border-violet-500/15" },
@@ -133,9 +122,9 @@ export default function LeadersDashboard() {
               const Icon = tool.icon;
               return (
                 <button key={tool.label} onClick={() => { navigate(tool.href); window.scrollTo(0,0); }}
-                  className={`flex flex-col items-center gap-1.5 py-3 px-2 rounded-xl border ${tool.color} hover:scale-[1.03] active:scale-[0.97] transition-all`}>
-                  <Icon size={18} />
-                  <span className="font-sans text-[9px] font-bold text-center leading-tight text-white/60">{tool.label}</span>
+                  className={`flex flex-col items-center gap-1.5 py-3 px-2 rounded-2xl border border-[#D9B972]/30 bg-[#0d0c0b] gold-glow relative active:scale-[0.97] transition-transform`}>
+                  <Icon size={18} className="text-[#D9B972]" />
+                  <span className="font-sans text-[10px] font-semibold text-center leading-tight text-white/80">{tool.label}</span>
                 </button>
               );
             })}
@@ -146,7 +135,7 @@ export default function LeadersDashboard() {
       {loading ? (
         <div className="flex justify-center py-20"><Loader2 size={32} className="animate-spin text-ndfm-gold" /></div>
       ) : (
-        <div className="px-6 lg:px-20 pb-20">
+        <div className="pb-6">
           <div className="max-w-[1200px] mx-auto space-y-8">
 
             {/* ═══ STAT CARDS ═══ */}
@@ -273,7 +262,6 @@ export default function LeadersDashboard() {
         </div>
       )}
 
-      <Footer />
     </div>
   );
 }

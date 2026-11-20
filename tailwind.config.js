@@ -5,9 +5,10 @@ module.exports = {
   theme: {
   	extend: {
   		borderRadius: {
-  			lg: 'var(--radius)',
-  			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)'
+  			lg: '0.5rem',
+  			md: 'calc(0.5rem - 2px)',
+  			sm: 'calc(0.5rem - 4px)',
+  			card: 'var(--radius)'
   		},
   		colors: {
             'calm-bg': 'hsl(var(--calm-bg))',
@@ -19,19 +20,22 @@ module.exports = {
             'calm-accent': 'hsl(var(--calm-accent))',
             'calm-line': 'hsl(var(--calm-line))',
             'calm-slate': 'hsl(var(--calm-slate))',
+            'calm-gold': 'hsl(var(--calm-gold) / <alpha-value>)',
             'on-image': 'var(--text-on-image)',
             'on-primary': 'var(--text-on-primary)',
-  			background: 'hsl(var(--background))',
-  			foreground: 'hsl(var(--foreground))',
-  			card: { DEFAULT: 'hsl(var(--card))', foreground: 'hsl(var(--card-foreground))' },
-  			popover: { DEFAULT: 'hsl(var(--popover))', foreground: 'hsl(var(--popover-foreground))' },
-  			primary: { DEFAULT: 'hsl(var(--primary))', foreground: 'hsl(var(--primary-foreground))' },
-  			secondary: { DEFAULT: 'hsl(var(--secondary))', foreground: 'hsl(var(--secondary-foreground))' },
-  			muted: { DEFAULT: 'hsl(var(--muted))', foreground: 'hsl(var(--muted-foreground))' },
-  			accent: { DEFAULT: 'hsl(var(--accent))', foreground: 'hsl(var(--accent-foreground))' },
+  			/* Shared UI components read the global theme palette (index.css), so they follow light/dark. */
+  			background: 'var(--bg)',
+  			foreground: 'var(--text)',
+  			card: { DEFAULT: 'var(--surface)', foreground: 'var(--text)' },
+  			popover: { DEFAULT: 'var(--surface)', foreground: 'var(--text)' },
+  			primary: { DEFAULT: 'var(--accent)', foreground: 'var(--on-accent)' },
+  			secondary: { DEFAULT: 'var(--bg-subtle)', foreground: 'var(--text)' },
+  			muted: { DEFAULT: 'var(--bg-subtle)', foreground: 'var(--text-muted)' },
+  			accent: { DEFAULT: 'var(--surface-hover)', foreground: 'var(--text)' },
+  			highlight: { DEFAULT: 'var(--highlight)', foreground: 'var(--on-highlight)' },
   			destructive: { DEFAULT: 'hsl(var(--destructive))', foreground: 'hsl(var(--destructive-foreground))' },
-  			border: 'hsl(var(--border))',
-  			input: 'hsl(var(--input))',
+  			border: 'var(--border)',
+  			input: 'var(--border)',
   			ring: 'hsl(var(--ring))',
   			/* NDFM Brand Colors */
   			'ndfm-dark': '#171411',
@@ -49,10 +53,12 @@ module.exports = {
             heading: ['var(--font-heading)'],
             display: ['var(--font-display)'],
             body: ['var(--font-body)'],
-  			serif: ['Playfair Display', 'Georgia', 'Times New Roman', 'serif'],
+            cinzel: ['Cinzel', 'Cormorant Garamond', 'Georgia', 'serif'],
+  			serif: ['Cormorant Garamond', 'Georgia', 'Times New Roman', 'serif'],
   			sans: ['DM Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
   		},
   		boxShadow: {
+  			'soft': 'var(--shadow)',
   			'gold': '0 8px 32px rgba(209,171,92,0.35)',
   			'gold-lg': '0 12px 40px rgba(209,171,92,0.5)',
   		},

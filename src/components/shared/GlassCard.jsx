@@ -7,10 +7,9 @@ export default function GlassCard({ children, className = "", hover = true, glow
       onClick={onClick}
       className={`
         bg-calm-paper text-calm-ink
-        border border-calm-line
+        gold-glow border border-[#D9B972]/30
         rounded-2xl
-        ${hover ? "hover:border-calm-sage hover:shadow-lg" : ""}
-        ${glow ? "shadow-md" : ""}
+        ${hover ? "hover:border-[#D9B972]/70" : ""}
         ${onClick ? "cursor-pointer" : ""}
         transition-[border-color,box-shadow] duration-300
         relative overflow-hidden

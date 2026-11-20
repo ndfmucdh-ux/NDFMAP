@@ -5,6 +5,9 @@ import { initialTheme, setThemeMode as saveAppTheme } from "@/components/home/Th
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
 import BibleNavBar from "../components/bible/BibleNavBar";
+import BookPickerSheet from "../components/bible/BookPickerSheet";
+import ReaderTopBar from "@/components/bible/ReaderTopBar";
+import BibleReadingBar from "@/components/bible/BibleReadingBar";
 import VerseActionSheet from "../components/bible/VerseActionSheet";
 import { BookOpen, Copy, CheckCircle2, Star, Highlighter, ChevronDown, ChevronRight, Info, ArrowRight, Loader2, List, QrCode, Bookmark, MessageSquare, Plus, X, Share2, Sun, Moon, ArrowLeftRight, Link2, Languages, Image } from "lucide-react";
 import ReadingControls from "../components/bible/ReadingControls";
@@ -20,7 +23,7 @@ import { toast } from "sonner";
 import confetti from "canvas-confetti";
 import FavoriteVersesPanel from "../components/FavoriteVersesPanel";
 import OfflineDownload, { getOfflineChapter } from "../components/bible/OfflineDownload";
-import InsightTriggerButton from "../components/insights/InsightTriggerButton";
+import InsightContext from "../components/insights/InsightContext";
 import BibleHeroVerse from "../components/bible/BibleHeroVerse";
 import BibleReadingStreak from "../components/bible/BibleReadingStreak";
 import BibleLifeTopics from "../components/bible/BibleLifeTopics";
@@ -42,7 +45,6 @@ import BibleGrowthDashboard from "../components/bible/BibleGrowthDashboard";
 import BibleMapExplorer from "../components/bible/BibleMapExplorer";
 import BibleSocialStudy from "../components/bible/BibleSocialStudy";
 import BibleQuiz from "../components/bible/BibleQuiz";
-import BibleVerseMemorizer from "../components/bible/BibleVerseMemorizer";
 import BibleImmersiveMode from "../components/bible/BibleImmersiveMode";
 import PrayerJournal from "../components/bible/PrayerJournal";
 import BibleKeys from "../components/bible/BibleKeys";
@@ -124,7 +126,8 @@ const BOOKS = [
 
 export default function BibliaPage() {
   const navigate = useNavigate();
-  const { t, formatDate } = useLanguage();
+  const { t, formatDate, lang } = useLanguage();
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [version, setVersion] = useState(() => {
     const requested = new URLSearchParams(window.location.search).get('version');
@@ -361,6 +364,28 @@ export default function BibliaPage() {
     saveLastRead(book.id, book.name, chapter, version);
   }, [version, book.id, chapter, reloadKey]);
 
+  // Deep link (?verse=4&to=7): scroll to the passage and flash it briefly once the chapter has loaded.
+  const [flash, setFlash] = useState(null);
+  useEffect(() => {
+    if (loading || verses.length === 0) return;
+    const q = new URLSearchParams(window.location.search);
+    const from = parseInt(q.get('verse'));
+    if (!from || Number(q.get('chapter')) !== chapter) return;
+    const to = parseInt(q.get('to')) || from;
+    setFlash({ from, to });
+    const scroll = setTimeout(() => verseRefs.current[from]?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+    const clear = setTimeout(() => setFlash(null), 3500);
+    return () => { clearTimeout(scroll); clearTimeout(clear); };
+  }, [loading, verses, chapter]);
+
+  // Changing chapter (or book) always starts the new text at the top, unless a deep link targets a verse.
+  const firstLoad = useRef(true);
+  useEffect(() => {
+    const deepLinked = firstLoad.current && new URLSearchParams(window.location.search).get('verse');
+    firstLoad.current = false;
+    if (!deepLinked) window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [book.id, chapter]);
+
   const scrollToVerse = (verseNum) => {
     setShowVersesSelector(false);
     const el = verseRefs.current[verseNum];
@@ -379,43 +404,23 @@ export default function BibliaPage() {
 
   return (
     <div data-reader-theme={themeMode} className={`bible-page ${bgMain} min-h-screen font-serif ${textMain} transition-colors duration-500`}>
-      <Nav />
-      
-      {/* Hero Header — compact on mobile with small photo */}
-      <MobileHeader title="Biblia Interactiva" />
-      <div className="legacy-page-hero relative bg-ndfm-deeper py-10 pt-20 lg:py-28 lg:pt-36 px-6 text-center overflow-hidden">
-        {/* Small hero photo — visible on mobile */}
-        <div className="absolute inset-0 lg:hidden">
-          <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=60" alt="" className="w-full h-full object-cover" style={{ filter: "brightness(0.25) saturate(1.2)" }} />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-ndfm-deeper/80 to-ndfm-deeper" />
-        </div>
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
-          <BackButton />
-        </div>
-        <div className="hidden lg:block">
-          <EditableHeader 
-            pageId="bibliapage"
-            icon={BookOpen}
-            defaultTag="Las Escrituras del Padre"
-            defaultTitle="Biblia Interactiva"
-            defaultSubtitle="Sumérgete en las escrituras, resalta lo que te hable, guarda tus favoritos y toma notas directamente sobre la Palabra."
-            defaultImage="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80"
-          />
-        </div>
-        <div className="relative z-10 max-w-[680px] mx-auto mt-3 lg:mt-6 flex flex-wrap justify-center gap-3">
-          <button onClick={() => setThemeMode(isDark ? "light" : "dark")} className="flex min-h-11 items-center gap-2 bg-black/45 backdrop-blur-md border border-white/30 px-4 lg:px-5 rounded-full text-on-image font-sans text-[12px] font-bold hover:bg-black/60 transition-colors">
-            {isDark ? <Sun size={14} className="text-on-image" /> : <Moon size={14} className="text-on-image" />}
-            {isDark ? t('bible.light') : t('bible.dark')}
+      {/* Slim reader bar (Veritas style): no hero, just the tools */}
+      <ReaderTopBar>
+        <div className="gold-glow flex items-center divide-x divide-calm-line rounded-full border border-[#D9B972]/30 bg-calm-paper">
+          <button onClick={() => setThemeMode(isDark ? "light" : "dark")} aria-label={isDark ? t('bible.light') : t('bible.dark')} className="flex h-11 w-12 items-center justify-center text-calm-ink hover:text-[#D9B972]">
+            {isDark ? <Sun size={17} /> : <Moon size={17} />}
           </button>
           <ReadingControls fontSize={fontSize} setFontSize={setFontSize} themeMode={themeMode} setThemeMode={setThemeMode} isDark={isDark} />
         </div>
-      </div>
+      </ReaderTopBar>
 
+      <BookPickerSheet open={pickerOpen} onClose={() => setPickerOpen(false)} books={BOOKS} book={book} chapter={chapter} lang={lang}
+        onPick={(b, ch) => { setBook(b); setChapter(ch); setVerses([]); }} />
       <div className="max-w-[1400px] mx-auto px-3 lg:px-8 py-4 lg:py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-8">
           
           {/* Left Sidebar - Controls (hidden on mobile — BibleNavBar replaces it) */}
-          <div className="hidden lg:block lg:col-span-3 space-y-6">
+          <div className="hidden md:block md:col-span-5 lg:col-span-3 space-y-6 md:max-h-[calc(100dvh-6rem)] md:overflow-y-auto md:sticky md:top-20 md:self-start">
             <div className={`flex gap-1 p-1.5 rounded-2xl relative z-20 bg-calm-sand border border-calm-line`}>
               <button onClick={() => setActiveSidebarTab("read")} className={`flex-1 py-2.5 font-sans font-bold text-[12px] rounded-xl transition-all ${activeSidebarTab === "read" ? "bg-calm-sage text-calm-paper shadow-lg" : "text-calm-muted hover:text-calm-sage hover:bg-calm-paper"}`}>{t('bible.tabs.read')}</button>
               <button onClick={() => setActiveSidebarTab("saved")} className={`flex-1 py-2.5 font-sans font-bold text-[12px] rounded-xl transition-all ${activeSidebarTab === "saved" ? "bg-calm-sage text-calm-paper shadow-lg" : "text-calm-muted hover:text-calm-sage hover:bg-calm-paper"}`}>{t('bible.tabs.saved')}</button>
@@ -429,7 +434,7 @@ export default function BibliaPage() {
                   <label className="font-sans text-[11px] font-bold text-violet-400 uppercase tracking-wider mb-3 block">{t('bible.navigation')}</label>
                   
                   <button 
-                    onClick={() => { setShowBooks(!showBooks); setShowChapters(false); setShowVersesSelector(false); }}
+                    onClick={() => { setPickerOpen(true); setShowChapters(false); setShowVersesSelector(false); }}
                     className={`w-full flex items-center justify-between ${bgInput} hover:border-calm-sage font-serif font-bold text-[15px] px-4 py-3 rounded-xl transition-all mb-3`}
                   >
                     {book.name}
@@ -487,35 +492,11 @@ export default function BibliaPage() {
                     )}
                   </AnimatePresence>
 
-                  <button 
-                    onClick={() => { setShowVersesSelector(!showVersesSelector); setShowBooks(false); setShowChapters(false); }}
-                    className={`w-full flex items-center justify-between ${bgInput} hover:border-calm-sage font-serif font-bold text-[15px] px-4 py-3 rounded-xl transition-all`}
-                    disabled={loading || verses.length === 0}
-                  >
-                    {t('bible.goToVerse')}
-                    <List size={18} className={`text-sky-400 transition-transform ${showVersesSelector ? 'rotate-180' : ''}`} />
-                  </button>
-
-                  <AnimatePresence>
-                    {showVersesSelector && !loading && verses.length > 0 && (
-                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden mt-3">
-                        <div className="grid grid-cols-6 md:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[180px] overflow-y-auto pr-2 custom-scrollbar">
-                          {(() => {
-                            const VS_COLORS = ["from-sky-500/10 border-sky-500/15", "from-teal-500/10 border-teal-500/15", "from-cyan-500/10 border-cyan-500/15", "from-blue-500/10 border-blue-500/15", "from-indigo-500/10 border-indigo-500/15"];
-                            return verses.map((v, vi) => {
-                              const vc = VS_COLORS[vi % VS_COLORS.length];
-                              return (
-                                <button key={v.verse} onClick={() => scrollToVerse(v.verse)}
-                                  className={`aspect-square flex items-center justify-center rounded-md font-sans font-bold text-[13px] transition-colors border bg-calm-bg border-calm-line text-calm-ink hover:bg-calm-sage hover:text-calm-paper`}>
-                                  {v.verse}
-                                </button>
-                              );
-                            });
-                          })()}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  <NativeSelect value="" onChange={e => e.target.value && scrollToVerse(e.target.value)} disabled={loading || verses.length === 0} aria-label={t('bible.goToVerse')}
+                    className={`w-full ${bgInput} font-serif font-bold text-[15px] px-4 py-3 rounded-xl`}>
+                    <option value="">{t('bible.goToVerse')}</option>
+                    {verses.map(v => <option key={v.verse} value={v.verse}>{t('bible.verse') !== 'bible.verse' ? t('bible.verse') : 'Versículo'} {v.verse}</option>)}
+                  </NativeSelect>
                 </div>
 
                 {/* ═══ 2. Version Selector — Button opens modal ═══ */}
@@ -635,7 +616,7 @@ export default function BibliaPage() {
           </div>
 
           {/* Main Reading Area */}
-          <div className="lg:col-span-9">
+          <div className="md:col-span-7 lg:col-span-9 pb-20 lg:pb-0">
             {/* Continue Reading Banner */}
             <BibleContinueReading
               currentBookId={book.id}
@@ -649,7 +630,7 @@ export default function BibliaPage() {
             />
 
             {/* Mobile-only compact navigation bar */}
-            <div className="lg:hidden">
+            <div className="md:hidden">
               <BibleNavBar
                 version={version}
                 versions={VERSIONS}
@@ -661,22 +642,33 @@ export default function BibliaPage() {
                 onChapterChange={(ch) => { setChapter(ch); setVerses([]); }}
                 isDark={isDark}
               />
+              {verses.length > 0 && (
+                <NativeSelect value="" onChange={e => e.target.value && scrollToVerse(e.target.value)} aria-label={t('bible.goToVerse')}
+                  className="mb-4 w-full min-h-11 rounded-xl border border-calm-line bg-calm-paper px-4 font-body text-sm text-calm-ink">
+                  <option value="">{t('bible.goToVerse')}</option>
+                  {verses.map(v => <option key={v.verse} value={v.verse}>Versículo {v.verse}</option>)}
+                </NativeSelect>
+              )}
             </div>
 
             {/* ═══ THE BIBLE TEXT — immediately after continue reading ═══ */}
-            <div className={`rounded-2xl md:rounded-[2.5rem] p-4 md:p-14 shadow-2xl border min-h-[70vh] transition-colors relative bg-calm-paper border-calm-line shadow-lg`}>
+            <div className="card-soft relative min-h-[70vh] p-4 md:p-14">
               
               <div className="text-center mb-6 md:mb-10">
                 <div className="flex items-center justify-center gap-3 md:gap-4">
                   <button disabled={chapter === 1 || loading} aria-label={t('bible.previousChapter')} onClick={() => { setChapter(c => Math.max(1, c - 1)); setVerses([]); }} className={`w-11 h-11 rounded-full flex items-center justify-center transition-all bg-calm-sand hover:bg-calm-line text-calm-muted disabled:opacity-30`}>
                     <ChevronRight size={18} className="rotate-180" />
                   </button>
-                  <h2 className="font-serif font-black text-[28px] md:text-[56px] leading-none">{book.name} <span className="text-calm-sage">{chapter}</span></h2>
+                  <div className="min-w-0">
+                    <p className="font-body text-[11px] font-semibold uppercase tracking-[0.3em] text-calm-accent">— {t('bible.chapter') === 'bible.chapter' ? 'Capítulo' : t('bible.chapter')} {chapter} —</p>
+                    <h2 className="mt-1 font-display text-[36px] font-medium leading-[1.2] pb-1 text-calm-ink md:text-[60px]">{book.name}</h2>
+                    <p className="mt-1 font-body text-[12px] tracking-wide text-calm-muted">{version}{verses.length > 0 ? ` · ${verses.length} ${lang === 'en' ? 'verses' : 'versículos'}` : ''}</p>
+                  </div>
                   <button disabled={chapter === book.chapters || loading} aria-label={t('bible.nextChapter')} onClick={() => { setChapter(c => Math.min(book.chapters, c + 1)); setVerses([]); }} className={`w-11 h-11 rounded-full flex items-center justify-center transition-all bg-calm-sand hover:bg-calm-line text-calm-muted disabled:opacity-30`}>
                     <ChevronRight size={18} />
                   </button>
                 </div>
-                <div className="w-12 md:w-16 h-1 bg-calm-sage mx-auto rounded-full mt-3" />
+                <div className="mx-auto mt-4 flex w-40 items-center gap-2" aria-hidden="true"><span className="h-px flex-1 bg-calm-accent/50" /><span className="h-1.5 w-1.5 rotate-45 bg-calm-accent" /><span className="h-px flex-1 bg-calm-accent/50" /></div>
               </div>
 
               {/* Audio Player + AI Chapter Summary + Immersive Mode */}
@@ -705,7 +697,7 @@ export default function BibliaPage() {
                   <button onClick={() => setReloadKey(k => k + 1)} className="mt-5 inline-flex min-h-11 items-center rounded-full bg-calm-sage px-6 text-sm font-sans text-calm-paper">{t('common.retry')}</button>
                 </div>
               ) : (
-                <div id="bible-reading-area" lang={VERSIONS.find(v => v.id === version)?.lang || 'es'} className="max-w-[800px] mx-auto space-y-0">
+                <div id="bible-reading-area" lang={VERSIONS.find(v => v.id === version)?.lang || 'es'} className="max-w-[680px] mx-auto space-y-1">
                   {verses.map((v) => {
                     const id = `${version}-${book.id}-${chapter}-${v.verse}`;
                     const hlColor = highlighted[id];
@@ -737,18 +729,19 @@ export default function BibliaPage() {
                     
                     const isMenuOpen = activeVerseMenu === v.verse || showCopyMenu === v.verse;
                     return (
-                    <motion.div 
-                      layout
+                    <div 
                       key={v.verse}
                       ref={el => verseRefs.current[v.verse] = el}
-                      className={`relative rounded-lg py-1.5 pl-3 pr-11 md:px-5 md:pr-12 transition-all duration-300 border ${currentStyle} select-none`}
+                      onClick={() => { setActiveVerseMenu(isMenuOpen ? null : v.verse); setShowCopyMenu(null); }}
+                      aria-expanded={isMenuOpen}
+                      className={`relative cursor-pointer rounded-lg py-1.5 px-3 md:px-5 transition-colors duration-150 border ${currentStyle} select-none ${flash && v.verse >= flash.from && v.verse <= flash.to ? 'ring-2 ring-calm-accent bg-calm-accent/20' : ''}`}
                     >
                         <div className="flex gap-3 md:gap-4 items-start">
-                          <span className={`font-sans font-bold text-[12px] pt-[3px] md:pt-1 w-5 md:w-6 text-right shrink-0 ${isHigh ? '' : 'text-calm-muted'}`}>
+                          <span className={`font-body font-semibold text-[11px] pt-2 w-5 md:w-6 text-right shrink-0 ${isHigh ? '' : 'text-calm-accent'}`}>
                             {v.verse}
                           </span>
                           <div className="flex-1">
-                            <p className={`font-serif leading-relaxed ${isHigh ? 'font-medium' : ''}`} style={{ fontSize: `${fontSize}px` }}>
+                            <p className={`leading-[1.85] ${isHigh ? 'font-medium' : ''}`} style={{ fontSize: `${fontSize}px`, fontFamily: "'Source Serif 4', Georgia, serif" }}>
                               {v.text}
                             </p>
                             
@@ -760,18 +753,9 @@ export default function BibliaPage() {
                         </div>
 
                         {/* Tap-to-open verse action button — subtle, appears on right edge */}
-                        <button
-                          onClick={(e) => { e.stopPropagation(); setActiveVerseMenu(isMenuOpen ? null : v.verse); setShowCopyMenu(null); }}
-                          aria-label={t('bible.actions.menu', { verse: v.verse })}
-                          aria-expanded={isMenuOpen}
-                          className={`absolute right-0 top-1 w-11 h-11 rounded-full flex items-center justify-center transition-all z-10 ${isMenuOpen ? 'text-calm-sage rotate-45' : 'text-calm-muted active:text-calm-ink'}`}
-                        >
-                          <Plus size={16} strokeWidth={2} />
-                        </button>
-
-                        {/* Verse actions toolbar — only visible on explicit tap */}
+                        {/* Verse actions toolbar — tap anywhere on the verse to toggle */}
                         {isMenuOpen && (
-                          <div className="w-full overflow-hidden">
+                          <div className="w-full overflow-hidden" onClick={e => e.stopPropagation()}>
                             <VerseActionSheet t={t} isDark={isDark} isSaved={isSaved} hlColor={hlColor} noteOpen={noteForm?.verse === v.verse}
                               onHighlight={(c) => saveHighlight(id, c)}
                               onSave={() => toggleSaveVerse(v)}
@@ -805,14 +789,14 @@ export default function BibliaPage() {
                         {/* Note Input Inline */}
                         <AnimatePresence>
                           {noteForm?.verse === v.verse && (
-                            <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mt-4 flex gap-2">
+                            <motion.div onClick={e => e.stopPropagation()} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.1 }} className="mt-2 flex gap-2">
                               <input autoFocus value={noteForm.text} onChange={e => setNoteForm({...noteForm, text: e.target.value})} onKeyDown={e => e.key === 'Enter' && handleSaveNote()} aria-label={t('bible.actions.note')} placeholder={t('bible.notePlaceholder')} className={`flex-1 min-h-11 px-4 py-2 rounded-xl text-[13px] font-sans border outline-none bg-calm-bg border-calm-line text-calm-ink focus:border-calm-sage`} />
                               <button onClick={handleSaveNote} disabled={!noteForm.text.trim()} className="min-h-11 bg-calm-sage text-calm-paper px-4 py-2 rounded-xl font-bold font-sans text-[12px] disabled:opacity-50">{t('bible.saveNote')}</button>
                             </motion.div>
                           )}
                         </AnimatePresence>
                         
-                      </motion.div>
+                      </div>
                     );
                   })}
                 </div>
@@ -832,7 +816,7 @@ export default function BibliaPage() {
               <BibleQuiz bookName={book.name} chapter={chapter} isDark={isDark} bgCard={bgCard} />
 
               {/* Verse Memorizer — Step 10 */}
-              <BibleVerseMemorizer isDark={isDark} bgCard={bgCard} />
+              <a href={`/estudio?tab=memorizar&book=${book.id}&chapter=${chapter}`} className="card-soft flex min-h-12 items-center justify-center px-4 font-body text-sm font-semibold text-calm-ink">Memorizar este capítulo en el Centro de estudio →</a>
 
               {/* Prayer Journal — Step 11 */}
               <PrayerJournal isDark={isDark} bgCard={bgCard} />
@@ -901,6 +885,14 @@ export default function BibliaPage() {
 
         </div>
       </div>
+
+      <BibleReadingBar
+        book={book}
+        chapter={chapter}
+        loading={loading}
+        onPrev={() => { setChapter(c => Math.max(1, c - 1)); setVerses([]); }}
+        onNext={() => { setChapter(c => Math.min(book.chapters, c + 1)); setVerses([]); }}
+      />
 
       {/* Word Study Modal */}
       <AnimatePresence>
@@ -1014,7 +1006,7 @@ export default function BibliaPage() {
         </div>
       )}
       
-      <InsightTriggerButton contextType="bible_reading" contextData={`${book.name} ${chapter}`} />
+      <InsightContext contextType="bible_reading" contextData={`${book.name} ${chapter}`} />
     </div>
   );
 }

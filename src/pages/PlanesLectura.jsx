@@ -12,6 +12,8 @@ import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
 
 import READING_PLANS from "../data/readingPlans";
+import { AUDIENCE_PLANS } from "@/data/audiencePlans";
+import PlanFilterRow from "@/components/plans/PlanFilterRow";
 import AiImageGenerator from "../components/AiImageGenerator";
 import CategoryTileEditor from "../components/admin/CategoryTileEditor";
 import ConnectHero from "@/components/conectar/ConnectHero";
@@ -36,6 +38,10 @@ const CAT_COLORS = {
   "Comunidad": { bg: "bg-orange-500/10", text: "text-orange-400", border: "border-orange-500/40", img: "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=700&q=80" },
   "Avivamiento": { bg: "bg-rose-500/10", text: "text-rose-400", border: "border-rose-500/40", img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=700&q=80" },
   "Reino": { bg: "bg-yellow-500/10", text: "text-yellow-400", border: "border-yellow-500/40", img: "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=700&q=80" },
+  "Hombres": { img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80" },
+  "Mujeres": { img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=700&q=80" },
+  "Matrimonio": { img: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=700&q=80" },
+  "Nuevo Creyente": { img: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=700&q=80" },
   "In House Ministers": { bg: "bg-teal-500/10", text: "text-teal-400", border: "border-teal-500/40", img: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=700&q=80" },
 };
 
@@ -48,7 +54,9 @@ export default function PlanesLectura() {
   const isAdmin = isAdminRole(user);
   const [expandedId, setExpandedId] = useState(null);
   const [activeCategory, setActiveCategory] = useState("Todos");
+  const [audience, setAudience] = useState(() => new URLSearchParams(window.location.search).get('cat') || 'all');
   const [searchQuery, setSearchQuery] = useState("");
+  const [statusTab, setStatusTab] = useState('all');
   const { records: myProgress, setRecords: setMyProgress, createRecord: joinPlan } = useOptimisticRecords('PlanLecturaProgreso');
   const [qrData, setQrData] = useState(null);
   const [dbPlans, setDbPlans] = useState([]);
@@ -69,7 +77,7 @@ export default function PlanesLectura() {
   }, [user]);
 
   // Merge static + DB plans
-  const allPlans = [...READING_PLANS, ...dbPlans.map(p => ({
+  const allPlans = [...READING_PLANS, ...AUDIENCE_PLANS.filter(p => p.lang === (lang === 'en' ? 'en' : 'es')), ...dbPlans.map(p => ({
     id: p.id, title: p.title, category: p.category, duration_days: p.duration_days,
     difficulty: p.difficulty, points_reward: p.points_reward || 100, badge_name: p.badge_name || "",
     featured: p.featured, participants_count: p.participants_count || 0,
@@ -153,13 +161,20 @@ export default function PlanesLectura() {
   };
 
   const filtered = allPlans.filter(p => {
-    const catMatch = activeCategory === "Todos" || p.category === activeCategory;
+    const catMatch = (activeCategory === "Todos" || p.category === activeCategory) && (audience === 'all' || p.audience === audience);
     const q = searchQuery.toLowerCase();
     const searchMatch = !searchQuery || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
-    return catMatch && searchMatch;
+    const prog = myProgress.find(x => x.plan_id === p.id);
+    const done = prog && prog.completed_days.length >= p.duration_days;
+    const statusMatch = statusTab === 'all' || (statusTab === 'progress' && prog && !done) || (statusTab === 'done' && done) || (statusTab === 'new' && !prog);
+    return catMatch && searchMatch && statusMatch;
   });
 
   const featured = allPlans.filter(p => p.featured);
+  const catKeys = [...new Set([...Object.keys(CAT_COLORS), ...allPlans.map(p => p.category).filter(Boolean)])];
+  const categoryOptions = ["Todos", ...catKeys];
+  const filtering = activeCategory !== "Todos" || !!searchQuery || audience !== 'all' || statusTab !== 'all';
+  const visible = filtering ? filtered : expandedId ? filtered.filter(p => p.id === expandedId) : [];
 
   // URL param deep link
   useEffect(() => {
@@ -178,50 +193,40 @@ export default function PlanesLectura() {
 
       <ConnectHero pageId="planes-lectura" back="/home" backLabel={lang === 'en' ? 'Home' : 'Inicio'} tag={lang === 'en' ? 'Reading plans' : 'Planes de lectura'}
         title="Planes de Lectura Bíblica" subtitle="Sumérgete en la Palabra con planes estructurados y en comunidad."
-        image="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80">
-        {isAdmin && (
-          <button onClick={() => { setAdminForm({ category: "Fe", duration_days: 7, difficulty: "Principiante", points_reward: 70, featured: false }); setShowAdmin(true); }}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-calm-paper px-6 text-sm font-semibold text-calm-ink hover:bg-calm-sand">
-            <Plus size={16} /> {t('plans.create')}
-          </button>
-        )}
-      </ConnectHero>
+        image="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80" />
 
       <div className="py-6 px-4 lg:px-20 max-w-[1200px] mx-auto">
-        {!expandedId && activeCategory === "Todos" && !searchQuery && (
+        <div className="relative mb-4 flex items-center gap-2">
+          <div className="relative min-w-0 flex-1">
+            <Search size={14} aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 text-calm-muted" />
+            <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder={t('plans.searchPlaceholder')} aria-label={t('plans.searchLabel')}
+              className="w-full min-h-11 bg-calm-paper border border-calm-line text-calm-ink placeholder:text-calm-muted rounded-full pl-9 pr-4 py-2 font-body text-sm focus:outline-none focus:border-[#D9B972]" />
+          </div>
+          {isAdmin && (
+            <button type="button" aria-label={t('plans.create')} onClick={() => { setAdminForm({ category: "Fe", duration_days: 7, difficulty: "Principiante", points_reward: 70, featured: false }); setShowAdmin(true); }}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D9B972]/60 text-[#D9B972]"><Plus size={18} /></button>
+          )}
+        </div>
+        <PlanFilterRow lang={lang} categories={categoryOptions} category={activeCategory} onCategory={c => { setActiveCategory(c); setExpandedId(null); }}
+          audience={audience} onAudience={setAudience} status={statusTab} onStatus={s => { setStatusTab(s); setExpandedId(null); }} catLabel={catLabel} />
+        {!expandedId && !filtering && (
           <PlanFeaturedStrip plans={featured.slice(0, 6)} title={t('plans.featured')}
             progressFor={id => myProgress.find(p => p.plan_id === id)}
             daysLabel={n => t('plans.days', { count: formatNumber(n) })}
             onOpen={id => setExpandedId(id)} />
         )}
-        <div className="flex flex-col gap-4 mb-6">
-          <div role="group" aria-label={t('reading.categoriesAria')} className="calm-chip-strip">
-            {CATEGORIES.map(cat => (
-              <button key={cat} onClick={() => { setActiveCategory(cat); setExpandedId(null); }} aria-pressed={activeCategory === cat}
-                className={`min-h-11 px-4 py-2 rounded-full font-body text-xs font-semibold transition-colors border ${activeCategory === cat ? 'bg-calm-sage text-calm-paper border-calm-sage' : 'bg-calm-paper text-calm-muted border-calm-line hover:border-calm-sage'}`}>
-                {catLabel(cat)}
-              </button>
-            ))}
-          </div>
-          <div className="relative w-full">
-            <Search size={14} aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 text-calm-muted" />
-            <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder={t('plans.searchPlaceholder')} aria-label={t('plans.searchLabel')}
-              className="w-full min-h-11 bg-calm-paper border border-calm-line text-calm-ink placeholder:text-calm-muted rounded-full pl-9 pr-4 py-2 font-body text-sm focus:outline-none focus:border-calm-sage" />
-          </div>
-        </div>
-
         {/* Category Tiles when "Todos" and no expanded */}
-        {activeCategory === "Todos" && !expandedId && !searchQuery && (
+        {!filtering && !expandedId && (
           <PlanCategoryStrip title={lang === 'en' ? 'Explore by topic' : 'Explora por tema'}
-            tiles={Object.entries(CAT_COLORS).map(([cat, style]) => ({ cat, label: catLabel(cat), img: catCustomData[cat] || style.img, count: allPlans.filter(p => p.category === cat).length })).filter(x => x.count > 0)}
+            tiles={catKeys.map(cat => ({ cat, label: catLabel(cat), img: catCustomData[cat] || CAT_COLORS[cat]?.img || CAT_COLORS.Fe.img, count: allPlans.filter(p => p.category === cat).length })).filter(x => x.count > 0)}
             countLabel={count => count === 1 ? t('plans.planCount', { count }) : t('plans.plansCount', { count: formatNumber(count) })}
             onPick={setActiveCategory} onEdit={isAdmin ? setEditingCatTile : null} />
         )}
 
         {/* Plan Cards */}
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 max-w-[1200px] mx-auto">
-          {filtered.length === 0 && <p role="status" className="text-center font-body text-calm-muted text-base py-12">{t('plans.empty')}</p>}
-          {filtered.map(plan => {
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 max-w-[1200px] mx-auto">
+          {filtering && filtered.length === 0 && <p role="status" className="col-span-full text-center font-body text-calm-muted text-base py-12">{t('plans.empty')}</p>}
+          {visible.map(plan => {
             const prog = myProgress.find(p => p.plan_id === plan.id);
             const pct = prog ? Math.round((prog.completed_days.length / plan.duration_days) * 100) : 0;
             const isOpen = expandedId === plan.id;
@@ -229,16 +234,15 @@ export default function PlanesLectura() {
             const isDbPlan = !String(plan.id).startsWith("p");
 
             return (
-              <div key={plan.id} className={`relative rounded-2xl overflow-hidden bg-calm-paper transition-colors ${isOpen ? 'md:col-span-2 lg:col-span-3 border-2 border-calm-sage' : 'border border-calm-line hover:border-calm-sage'}`}>
-                <AwakenWatermark />
-                <div id={`plan-${plan.id}`} role="button" tabIndex={0} aria-expanded={isOpen} aria-label={t('plans.openPlan', { title: plan.title })} className="reading-photo-header relative h-[140px] overflow-hidden cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage" onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedId(isOpen ? null : plan.id); } }} onClick={() => {
+              <div key={plan.id} className={`gold-glow relative overflow-hidden rounded-2xl border bg-calm-paper transition-colors ${isOpen ? 'col-span-full border-[#D9B972]/70' : 'border-[#D9B972]/30'}`}>
+                <div id={`plan-${plan.id}`} role="button" tabIndex={0} aria-expanded={isOpen} aria-label={t('plans.openPlan', { title: plan.title })} className="reading-photo-header relative h-[84px] [filter:grayscale(1)_contrast(1.1)] overflow-hidden cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage" onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedId(isOpen ? null : plan.id); } }} onClick={() => {
                 const newId = isOpen ? null : plan.id;
                 setExpandedId(newId);
                 if (newId) setTimeout(() => document.getElementById(`plan-${plan.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
               }}>
                   <img src={plan.image_url} alt="" onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=700&q=80"; }} className={`w-full h-full object-cover transition-transform duration-700 ${isOpen ? "scale-105" : "group-hover:scale-105"}`} />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/60 to-transparent" />
-                  <div className="absolute top-4 left-4 z-10">
+                  <div className="absolute top-4 left-4 z-10 hidden">
                     <span className={`bg-black/65 text-on-image border border-white/25 font-sans text-[10px] font-bold uppercase tracking-[2px] px-4 py-1.5 rounded-full backdrop-blur-md`}>
                       {catLabel(plan.category)}
                     </span>
@@ -250,15 +254,15 @@ export default function PlanesLectura() {
                     </div>
                   )}
                   </div>
-                  <div className="flex flex-col gap-2 p-5">
-                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-xs font-semibold text-calm-muted">
+                  <div className="flex flex-col gap-1 p-2.5">
+                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-xs font-semibold text-[#D9B972]">
                       <span className="inline-flex items-center gap-1"><Clock size={12} aria-hidden="true" /> {t('plans.days', { count: formatNumber(plan.duration_days) })}</span>
                       <span className="inline-flex items-center gap-1"><Star size={12} aria-hidden="true" /> {localizeLevel(plan.difficulty, lang)}</span>
                     </p>
-                    <h3 className="font-heading text-xl font-bold leading-snug text-calm-ink line-clamp-2">{plan.title}</h3>
-                    <p className="font-body text-sm text-calm-muted line-clamp-2">{plan.description}</p>
-                    {prog && <div className="mt-2"><div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="h-2 bg-calm-sand rounded-full overflow-hidden"><div className="h-full bg-calm-sage rounded-full" style={{ width: `${pct}%` }} /></div><span className="font-body text-xs text-calm-sage font-semibold mt-2 block">{t('plans.progress', { pct: formatNumber(pct), day: prog.current_day })}</span></div>}
-                    <span className="mt-auto inline-flex min-h-11 items-center gap-1.5 border-t border-calm-line pt-2 font-body text-sm font-semibold text-calm-sage">{isOpen ? t('common.close') : lang === 'en' ? 'Open plan' : 'Abrir plan'} <ChevronUp size={15} className={isOpen ? '' : 'rotate-180'} /></span>
+                    <h3 className="font-display text-base font-medium normal-case leading-tight tracking-normal text-calm-ink line-clamp-2">{plan.title}</h3>
+                    <p className="hidden font-body text-sm text-calm-muted line-clamp-2 md:block">{plan.description}</p>
+                    {prog && <div className="mt-2"><div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="h-2 bg-calm-sand rounded-full overflow-hidden"><div className="h-full rounded-full bg-[#D9B972]" style={{ width: `${pct}%` }} /></div><span className="font-body text-xs text-calm-sage font-semibold mt-2 block">{t('plans.progress', { pct: formatNumber(pct), day: prog.current_day })}</span></div>}
+                    <span className="hidden">{isOpen ? t('common.close') : lang === 'en' ? 'Open plan' : 'Abrir plan'} <ChevronUp size={15} className={isOpen ? '' : 'rotate-180'} /></span>
                   </div>
 
                 {isOpen && (
@@ -327,7 +331,7 @@ export default function PlanesLectura() {
               <input value={adminForm.title || ""} onChange={e => setAdminForm({...adminForm, title: e.target.value})} placeholder="Título *" className="w-full px-4 py-3 bg-calm-bg border border-calm-line rounded-xl text-calm-ink font-serif font-bold focus:border-calm-sage outline-none" />
               <textarea value={adminForm.description || ""} onChange={e => setAdminForm({...adminForm, description: e.target.value})} placeholder="Descripción" rows={2} className="w-full px-4 py-3 bg-calm-bg border border-calm-line rounded-xl text-calm-ink font-sans text-[13px] focus:border-calm-sage outline-none resize-none" />
               <div className="grid grid-cols-2 gap-3">
-                <SelectionSheet label={lang === 'en' ? 'Category' : 'Categoría'} hideLabel className="min-w-0" value={adminForm.category || 'Fe'} onChange={category => setAdminForm(current => ({ ...current, category }))} options={CATEGORIES.filter(c => c !== 'Todos').map(c => ({ value: c, label: catLabel(c) }))} />
+                <SelectionSheet label={lang === 'en' ? 'Category' : 'Categoría'} hideLabel className="min-w-0" value={adminForm.category || 'Fe'} onChange={category => setAdminForm(current => ({ ...current, category }))} options={catKeys.map(c => ({ value: c, label: catLabel(c) }))} />
                 <SelectionSheet label={lang === 'en' ? 'Difficulty' : 'Dificultad'} hideLabel className="min-w-0" value={adminForm.difficulty || 'Principiante'} onChange={difficulty => setAdminForm(current => ({ ...current, difficulty }))} options={['Principiante', 'Intermedio', 'Avanzado'].map(level => ({ value: level, label: localizeLevel(level, lang) }))} />
               </div>
               <div className="grid grid-cols-2 gap-3">

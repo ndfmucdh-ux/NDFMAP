@@ -1,6 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
 
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap');
 @import url('./components/remodel/remodel.css');
+@import url('./components/home/gold-glow.css');
+@import url('./components/conectar/hero-mono.css');
 @import url('./components/reading/reading-surfaces.css');
 @import url('./components/conectar/connect.css');
 
@@ -9,38 +13,64 @@
 @tailwind utilities;
 
 /* Stage-one palette: scoped surfaces keep unmigrated pages readable. */
+/* Calm tokens (HSL channels) mirror the design palette below: light values here, dark in html.theme-night. */
 :root, .dark {
-  --calm-bg: 40 20% 92%;
-  --calm-paper: 40 25% 97%;
-  --calm-sand: 38 22% 85%;
-  --calm-ink: 225 15% 8%;
-  --calm-muted: 220 12% 24%;
-  --calm-sage: 113 16% 23%;
-  --calm-accent: 31 66% 27%;
-  --calm-line: 37 16% 68%;
+  --calm-bg: 36 38% 96%;
+  --calm-paper: 0 0% 100%;
+  --calm-sand: 33 27% 94%;
+  --calm-ink: 0 0% 16%;
+  --calm-muted: 0 0% 36%;
+  --calm-sage: 128 14% 54%;
+  --calm-accent: 21 43% 59%;
+  --calm-line: 36 18% 89%;
   --calm-slate: 217 20% 22%;
-  --font-heading: 'Playfair Display', Georgia, serif;
+  --calm-gold: 33 50% 36%;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /* Semantic theme palette: components read these instead of hardcoded white/black. */
 :root, [data-theme="light"] {
-  --bg: #EFECE7; --bg-subtle: #F6F3EE; --surface: #FAF7F2; --surface-elevated: #FFFFFF; --surface-hover: #E9E4DB;
-  --border: #CFC7B8;
-  --text: #16181F; --text-secondary: #3A404C; --text-muted: #4B5260;
+  --bg: #F8F5F0; --bg-subtle: #F3EFEA; --surface: #FFFFFF; --surface-elevated: #FFFFFF; --surface-hover: #FAF8F5;
+  --border: #E8E4DE;
+  --text: #2A2A2A; --text-secondary: #5C5C5C; --text-muted: #8A8680;
+  --accent: #7A9A7E; --accent-hover: #6A8A6E; --on-accent: #FFFFFF;
+  --highlight: #C48A6A; --highlight-hover: #B47A5A; --on-highlight: #FFFFFF;
+  --shadow: 0 4px 20px rgba(42,42,42,0.06); --radius: 16px;
   --text-on-primary: #FFFFFF; --text-on-image: #FFFFFF; --text-on-image-shadow: 0 1px 3px rgba(0,0,0,0.6);
-  --primary: #3B4A38; --primary-hover: #2E3A2C; --accent: #7A4A18;
+  --primary: var(--accent); --primary-hover: var(--accent-hover);
   --success: #16A34A; --warning: #B45309; --danger: #DC2626;
 }
 [data-theme="dark"] {
-  --bg: #1E2430; --bg-subtle: #232A38; --surface: #283042; --surface-elevated: #2F3850; --surface-hover: #364058;
-  --border: #3F4A62;
-  --text: #F7F3EA; --text-secondary: #D6D3CB; --text-muted: #AEB2BC;
+  --bg: #1C1A18; --bg-subtle: #242220; --surface: #2C2926; --surface-elevated: #363330; --surface-hover: #363330;
+  --border: #3F3C38;
+  --text: #F5F1EC; --text-secondary: #D5D0C8; --text-muted: #A39E96;
+  --accent: #8AAA8E; --accent-hover: #9ABA9E; --on-accent: #1C1A18;
+  --highlight: #D49A7A; --highlight-hover: #E0AA8A; --on-highlight: #1C1A18;
+  --shadow: 0 4px 24px rgba(0,0,0,0.35); --radius: 16px;
   --text-on-primary: #FFFFFF; --text-on-image: #FFFFFF; --text-on-image-shadow: 0 1px 4px rgba(0,0,0,0.8);
-  --primary: #9CAF98; --primary-hover: #B3C4AF; --accent: #D9B26A;
+  --primary: var(--accent); --primary-hover: var(--accent-hover);
   --success: #22C55E; --warning: #FBBF24; --danger: #F87171;
 }
+
+/* Design-system building blocks: primary (sage), high emphasis (terracotta), secondary (outline), ghost, soft card. */
+@layer components {
+  .btn-primary, .btn-highlight, .btn-secondary, .btn-ghost {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-body text-sm font-semibold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] motion-reduce:transition-none;
+  }
+  .btn-primary { background-color: #D9B972; color: #1c1a18; }
+  .btn-primary:hover { background-color: #E3C77F; }
+  .btn-highlight { background-color: var(--highlight); color: var(--on-highlight); }
+  .btn-highlight:hover { background-color: var(--highlight-hover); }
+  .btn-secondary { background-color: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-ghost { background-color: transparent; color: var(--text); }
+  .btn-ghost:hover { background-color: var(--surface-hover); }
+  .card-soft { background-color: var(--surface); border: 1px solid rgba(217,185,114,0.3); border-radius: var(--radius); box-shadow: var(--shadow); }
+}
+/* Solid green action buttons become gold app-wide. */
+button.bg-calm-sage, a.bg-calm-sage, [role="button"].bg-calm-sage { background-color: #D9B972 !important; color: #1c1a18 !important; }
 .text-on-image { color: var(--text-on-image); text-shadow: var(--text-on-image-shadow); }
 
 /* Theme switch: a short colour fade, only while the class is present (added by the toggle). */
@@ -100,7 +130,7 @@ html.theme-transition, html.theme-transition *, html.theme-transition *::before,
 
   body {
     @apply bg-ndfm-dark text-white;
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
@@ -156,13 +186,12 @@ html:has(.calm-home) { color-scheme: light !important; }
 .calm-home :where(a, button):focus-visible, .calm-dialog :where(a, button):focus-visible {
   outline-color: hsl(var(--calm-sage));
 }
-/* ═══ Tab bar — frosted glass extension of the page, metallic accents ═══ */
+/* ═══ Tab bar — frosted glass that follows the theme, sage accent ═══ */
 .calm-mobile-nav {
-  --tab-metal: 38 45% 62%;
-  --tab-paper: 220 22% 22%;
-  --tab-bg: 220 23% 15%;
-  --tab-muted: 40 9% 72%;
-  color-scheme: dark;
+  --tab-metal: var(--calm-gold);
+  --tab-paper: var(--calm-paper);
+  --tab-bg: var(--calm-paper);
+  --tab-muted: var(--calm-muted);
   background:
     linear-gradient(to bottom, hsl(var(--tab-paper) / 0.86), hsl(var(--tab-bg) / 0.96)) !important;
   backdrop-filter: blur(24px) saturate(170%) !important;
@@ -187,7 +216,7 @@ html:has(.calm-home) { color-scheme: light !important; }
   filter: drop-shadow(0 1px 4px hsl(var(--tab-metal) / 0.4));
 }
 .calm-mobile-nav button[aria-current='page'] span { color: hsl(var(--tab-metal)) !important; }
-.calm-mobile-nav button span { font-size: 0.6875rem !important; letter-spacing: 0.01em; }
+.calm-mobile-nav button span { font-size: 0.625rem !important; letter-spacing: 0; white-space: nowrap; }
 .calm-mobile-nav button:active svg { transform: scale(0.92); }
 /* Active pill sits behind the icon so the bar reads as one surface, not a strip */
 .calm-tab-glow {
@@ -205,34 +234,35 @@ body:has(.calm-dialog) .calm-mobile-nav { z-index: 40 !important; }
 
 /* Sanctuary Night — the home hub reuses the calm token names on a deep slate base. */
 .sanctuary-night {
-  --calm-bg: 220 23% 15%;
-  --calm-paper: 220 22% 19%;
-  --calm-sand: 220 21% 22%;
-  --calm-ink: 40 38% 92%;
-  --calm-muted: 40 9% 69%;
-  --calm-sage: 110 10% 60%;
-  --calm-accent: 110 10% 60%;
-  --calm-line: 218 17% 28%;
-  --calm-slate: 220 23% 15%;
+  --calm-bg: 30 8% 10%;
+  --calm-paper: 30 7% 16%;
+  --calm-sand: 30 6% 20%;
+  --calm-ink: 33 31% 94%;
+  --calm-muted: 37 7% 61%;
+  --calm-sage: 128 16% 60%;
+  --calm-accent: 21 51% 65%;
+  --calm-line: 34 6% 23%;
+  --calm-slate: 30 8% 8%;
   color-scheme: dark;
 }
 /* User theme switch: night applies the slate tokens app-wide; day restores cream everywhere. */
 html.theme-night {
-  --calm-bg: 220 23% 15%; --calm-paper: 220 22% 19%; --calm-sand: 220 21% 22%;
-  --calm-ink: 40 38% 92%; --calm-muted: 40 9% 69%; --calm-sage: 110 10% 60%;
-  --calm-accent: 110 10% 60%; --calm-line: 218 17% 28%; --calm-slate: 220 23% 11%;
+  --calm-bg: 30 8% 10%; --calm-paper: 30 7% 16%; --calm-sand: 30 6% 20%;
+  --calm-ink: 33 31% 94%; --calm-muted: 37 7% 61%; --calm-sage: 128 16% 60%;
+  --calm-accent: 21 51% 65%; --calm-line: 34 6% 23%; --calm-slate: 30 8% 8%;
+  --calm-gold: 36 40% 62%;
   color-scheme: dark !important;
 }
 html.theme-night body, html.theme-night #root, html.theme-night main, html.theme-night::before, html.theme-night body::before { background-color: hsl(var(--calm-bg)) !important; }
 html.theme-day .sanctuary-night {
-  --calm-bg: 40 20% 92%; --calm-paper: 40 25% 97%; --calm-sand: 38 22% 85%;
-  --calm-ink: 225 15% 8%; --calm-muted: 220 12% 24%; --calm-sage: 113 16% 23%;
-  --calm-accent: 31 66% 27%; --calm-line: 37 16% 68%; --calm-slate: 217 20% 22%;
+  --calm-bg: 36 38% 96%; --calm-paper: 0 0% 100%; --calm-sand: 33 27% 94%;
+  --calm-ink: 0 0% 16%; --calm-muted: 0 0% 36%; --calm-sage: 128 14% 54%;
+  --calm-accent: 21 43% 59%; --calm-line: 36 18% 89%; --calm-slate: 217 20% 22%;
   color-scheme: light;
 }
-html.theme-day:has(.calm-home.sanctuary-night), html.theme-day body:has(.calm-home.sanctuary-night), html.theme-day #root:has(.calm-home.sanctuary-night), html.theme-day #main-content:has(.calm-home.sanctuary-night) { background-color: hsl(40 23% 95%) !important; color-scheme: light !important; }
+html.theme-day:has(.calm-home.sanctuary-night), html.theme-day body:has(.calm-home.sanctuary-night), html.theme-day #root:has(.calm-home.sanctuary-night), html.theme-day #main-content:has(.calm-home.sanctuary-night) { background-color: #F8F5F0 !important; color-scheme: light !important; }
 html.theme-night:has(.calm-home.sanctuary-night), html.theme-night body:has(.calm-home.sanctuary-night), html.theme-night #root:has(.calm-home.sanctuary-night), html.theme-night #main-content:has(.calm-home.sanctuary-night),
-html.theme-night:has(.calm-home.sanctuary-night)::before, html.theme-night body:has(.calm-home.sanctuary-night)::before { background-color: #1E2430 !important; }
+html.theme-night:has(.calm-home.sanctuary-night)::before, html.theme-night body:has(.calm-home.sanctuary-night)::before { background-color: #1C1A18 !important; }
 html.theme-night:has(.calm-home.sanctuary-night) { color-scheme: dark !important; }
 /* Night: every calm/remodel surface follows the slate tokens, overriding the forced light rules. */
 html.theme-night:has(.global-remodel), html.theme-night:has(.calm-home) { color-scheme: dark !important; }
@@ -259,7 +289,10 @@ html.theme-night :is(.calm-hero-fixed, .connect-hero, .legacy-photo-hero) {
   --calm-paper: 40 27% 97%; --calm-sand: 38 25% 89%; --calm-ink: 225 10% 10%;
   --calm-slate: 217 20% 22%; --calm-line: 37 15% 81%; --calm-muted: 220 10% 35%;
 }
-.connect-hero h1, .calm-hero-fixed h1, .connect-hero h2 { color: #FAF5EB !important; }
+.connect-hero h1, .calm-hero-fixed h1, .connect-hero h2 { color: #D9B972 !important; }
+/* Every hero title and hero wording is gold, in the display serif. */
+:is(.connect-hero, .legacy-photo-hero, .legacy-page-hero, .calm-hero-fixed) :is(h1, h2, .legacy-hero-copy, .connect-hero-tag) { color: #D9B972 !important; -webkit-text-fill-color: #D9B972 !important; background: none !important; font-family: var(--font-display) !important; }
+:is(.global-remodel, .embedded-space, .calm-space) .bg-ndfm-deeper:has(> .absolute img) :is(h1, h2, p):not([class*='text-ndfm-gold']) { color: #D9B972 !important; -webkit-text-fill-color: #D9B972 !important; font-family: var(--font-display) !important; }
 @media (max-width: 640px) { .connect-hero { padding: 4.25rem 1.25rem 1.75rem; } .connect-hero h1 { font-size: 30px !important; } }
 /* Night reading surfaces (devotional / class modals) inherit the same tokens. */
 .sanctuary-night .clase-content :is(h3) { font-family: var(--font-heading); }
@@ -317,6 +350,9 @@ html.theme-night span.rounded-full.uppercase { background-color: rgb(0 0 0 / 0.6
 :where(p, h1, h2, h3, h4, h5, h6, span, a, button, td, th) {
   overflow-wrap: anywhere;
 }
+
+/* Pills and chips never break a word in half. */
+:where(span, a, button).rounded-full { overflow-wrap: normal; word-break: normal; white-space: nowrap; }
 
 :where(img, video, canvas, svg) {
   max-width: 100%;
@@ -380,11 +416,7 @@ canvas, pre, code, .recharts-wrapper, .recharts-surface,
 
 /* Safety net for overlays still rendered inline: while one is open, no ancestor may
    create a containing block (transform/filter/contain/will-change), so it stays on screen. */
-#root :has(.fixed.inset-0) {
-  transform: none !important; filter: none !important; contain: none !important;
-  will-change: auto !important; perspective: none !important; animation: none !important;
-  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
-}
+/* (removed: a global :has() selector forced a full style recalculation on every DOM change) */
 
 /* Quick page fade-in to mask reload flash */
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -395,10 +427,7 @@ main {
   background-color: hsl(var(--calm-bg));
 }
 /* Ensure fixed elements don't jank during iOS rubber-banding */
-.fixed:not([class*="bottom-0"]) {
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
+
 /* Prevent text selection on interactive elements during swipe gestures */
 [role="button"], button, a {
   -webkit-touch-callout: none;
@@ -617,9 +646,7 @@ html.light:not(.theme-night), html.theme-day { color-scheme: light; }
   transition: height 0.15s cubic-bezier(0.2, 0, 0, 1) !important;
 }
 /* Smooth reorder transition for non-dragged siblings */
-[data-rfd-draggable-id]:not([style*="position: fixed"]) {
-  transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1) !important;
-}
+
 /* GPU-accelerated dragging element */
 [style*="position: fixed"][data-rfd-draggable-id] {
   transition: none !important;
@@ -775,6 +802,20 @@ html:has(.global-remodel) { color-scheme: light !important; }
 .global-remodel [class*="border-white"], .global-remodel [class*="border-ndfm-gold"] { border-color: hsl(var(--calm-line)) !important; }
 .global-remodel :where(a,button,input,textarea,select):focus-visible { outline-color: hsl(var(--calm-sage)); }
 .global-remodel .fixed.inset-0.bg-black\/85, .global-remodel .fixed.inset-0.bg-black\/70 { background-color: rgb(0 0 0 / 0.65) !important; }
+/* Words and lines never read green: sage and green text become the Veritas gold. */
+.text-calm-sage, .hover\:text-calm-sage:hover, .group:hover .group-hover\:text-calm-sage { color: hsl(var(--calm-gold)); }
+.text-green-300, .text-green-400, .text-green-500, .text-green-600, .text-green-700,
+.text-emerald-300, .text-emerald-400, .text-emerald-500, .text-emerald-600, .text-emerald-700 { color: #D9B972; }
+.border-calm-sage, .border-green-500, .border-emerald-500 { border-color: rgba(217,185,114,0.6); }
+/* Dark admin and legacy panels get the same gold glow as every other card. */
+:is([class*="bg-ndfm-surface"], [class*="bg-ndfm-charcoal"]):is([class*="rounded-2xl"], [class*="rounded-3xl"], [class*="rounded-xl"]) { position: relative; border-color: rgba(217,185,114,0.3); }
+:is([class*="bg-ndfm-surface"], [class*="bg-ndfm-charcoal"]):is([class*="rounded-2xl"], [class*="rounded-3xl"], [class*="rounded-xl"])::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 2;
+  background: conic-gradient(from var(--glow-a), transparent 0deg, transparent 240deg, rgba(209,171,92,0.35) 285deg, #E3B54F 330deg, rgba(209,171,92,0.35) 352deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: goldGlowSpin 7s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { :is([class*="bg-ndfm-surface"], [class*="bg-ndfm-charcoal"])::after { animation: none; } }
 @media (max-width: 640px) {
   /* Landing safe-area spacing belongs to its inner content, not its full-bleed background. */
   .brand-lockup > span > span:first-child { font-size: 1.05rem; }

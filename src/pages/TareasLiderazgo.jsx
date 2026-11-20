@@ -12,6 +12,8 @@ import TaskKanbanBoard from "../components/tasks/TaskKanbanBoard";
 import TaskSubmitModal from "../components/tasks/TaskSubmitModal";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 import { toast } from "sonner";
+import SelectionSheet from "@/components/ui/SelectionSheet";
+import AdminAddButton from "@/components/shared/AdminAddButton";
 
 const LEADER_ROLES = ["admin", "pastor", "lider", "worship_leader"];
 const PRIORITY_ORDER = { urgente: 0, alta: 1, media: 2, baja: 3 };
@@ -66,23 +68,13 @@ export default function TareasLiderazgo() {
   };
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
-      <PageHero
-        pageId="tareas-liderazgo" icon={Filter} tag="GESTIÓN" title="Tareas & Asignaciones"
-        subtitle="Organiza, asigna y da seguimiento a las tareas de tu equipo de liderazgo."
-        image="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80"
-        mobileTitle="Tareas"
-      >
+    <div>
+      <div className="max-w-[1200px] mx-auto">
         {isLeader && (
-          <div className="relative z-10 mt-6 flex items-center justify-center">
-            <button onClick={() => setShowCreate(true)}
-              className="flex items-center gap-2 bg-gradient-to-r from-ndfm-gold to-amber-500 text-ndfm-dark font-sans font-bold text-[12px] px-6 py-3 rounded-full shadow-gold hover:shadow-gold-lg hover:scale-[1.03] active:scale-[0.97] transition-all">
-              <Plus size={14} /> Nueva Tarea
-            </button>
+          <div className="mb-4 flex justify-end">
+            <AdminAddButton label="Nueva tarea" actions={[{ label: "Nueva tarea", onClick: () => setShowCreate(true) }]} />
           </div>
         )}
-      </PageHero>
-      <div className="pb-32 px-4 lg:px-20 max-w-[1200px] mx-auto pt-8">
 
         <MinistryDailyQuest
           ministryId="tareas-liderazgo"
@@ -113,12 +105,11 @@ export default function TareasLiderazgo() {
               <List size={13} /> Lista
             </button>
           </div>
-          {viewMode === "list" && ["all", "pendiente", "en_progreso", "completada", "revisada", "rechazada"].map(s => (
-            <button key={s} onClick={() => setFilterStatus(s)}
-              className={`px-3 py-1.5 rounded-full font-sans text-[11px] font-bold border transition-all ${filterStatus === s ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold" : "bg-white/5 text-white/50 border-white/10"}`}>
-              {s === "all" ? "Todas" : s.replace("_", " ").replace(/^\w/, c => c.toUpperCase())}
-            </button>
-          ))}
+          {viewMode === "list" && (
+            <SelectionSheet label="Estado" value={filterStatus} onChange={setFilterStatus}
+              options={["all", "pendiente", "en_progreso", "completada", "revisada", "rechazada"].map(s => ({ value: s, label: s === "all" ? "Todas" : s.replace("_", " ").replace(/^\w/, c => c.toUpperCase()) }))}
+              triggerClassName="rounded-full border border-[#D9B972]/60 bg-calm-paper px-4 text-xs font-semibold text-calm-ink" />
+          )}
           <div className="flex-1 min-w-[150px]">
             <div className="relative">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30" />
@@ -156,7 +147,6 @@ export default function TareasLiderazgo() {
 
       {showCreate && <TaskCreateModal onClose={() => setShowCreate(false)} onSaved={loadTasks} />}
       {submitTask && <TaskSubmitModal task={submitTask} onClose={() => setSubmitTask(null)} onSaved={loadTasks} />}
-      <Footer />
     </div>
   );
 }

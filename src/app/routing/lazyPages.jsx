@@ -23,7 +23,6 @@ export const SeriesPredicaciones = lazyWithRetry(() => import('@/pages/SeriesPre
 export const Predicadores = lazyWithRetry(() => import('@/pages/Predicadores'));
 export const SistemaOracion = lazyWithRetry(() => import('@/pages/SistemaOracion'));
 export const CasasDeVida = lazyWithRetry(() => import('@/pages/CasasDeVida'));
-export const Onboarding = lazyWithRetry(() => import('@/pages/Onboarding'));
 export const MinisteriosHub = lazyWithRetry(() => import('@/pages/MinisteriosHub'));
 export const MensajesHub = lazyWithRetry(() => import('@/pages/MensajesHub'));
 export const CentroDescargas = lazyWithRetry(() => import('@/pages/CentroDescargas'));
@@ -37,8 +36,6 @@ export const Asistencia = lazyWithRetry(() => import('@/pages/Asistencia'));
 export const NotasPage = lazyWithRetry(() => import('@/pages/NotasPage'));
 export const PerfilPage = lazyWithRetry(() => import('@/pages/PerfilPage'));
 export const ChatComunitario = lazyWithRetry(() => import('@/pages/ChatComunitario'));
-export const NuevosCreyentes = lazyWithRetry(() => import('@/pages/NuevosCreyentes'));
-export const VisitaNDFM = lazyWithRetry(() => import('@/pages/VisitaNDFM'));
 export const ChatPastoral = lazyWithRetry(() => import('@/pages/ChatPastoral'));
 export const ComunidadHub = lazyWithRetry(() => import('@/pages/ComunidadHub'));
 export const Noticias = lazyWithRetry(() => import('@/pages/Noticias'));
@@ -52,7 +49,6 @@ export const CirculosOracion = lazyWithRetry(() => import('@/pages/CirculosOraci
 export const RutasAprendizaje = lazyWithRetry(() => import('@/pages/RutasAprendizaje'));
 export const BibliotecaMultimedia = lazyWithRetry(() => import('@/pages/BibliotecaMultimedia'));
 export const Suscripciones = lazyWithRetry(() => import('@/pages/Suscripciones'));
-export const PrimerosPasosHub = lazyWithRetry(() => import('@/pages/PrimerosPasosHub'));
 export const MinisterioMentores = lazyWithRetry(() => import('@/pages/MinisterioMentores'));
 export const ClasesDiscipulado = lazyWithRetry(() => import('@/pages/ClasesDiscipulado'));
 export const AdminCentro = lazyWithRetry(() => import('@/pages/AdminCentro'));

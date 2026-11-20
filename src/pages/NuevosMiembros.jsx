@@ -92,7 +92,7 @@ export default function NuevosMiembros() {
             </div>
           </div>
           <div className="bg-white/[0.05] border border-white/[0.08] rounded-xl px-4 py-3 flex items-center gap-3">
-            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+            <div className="w-2 h-2 rounded-full bg-[#D9B972] animate-pulse" />
             <p className="font-sans text-[11px] text-white/40">Actualizaciones en tiempo real</p>
           </div>
         </div>

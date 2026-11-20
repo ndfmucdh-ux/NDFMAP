@@ -5,7 +5,6 @@ import { ArrowRight } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import NewsCard from './NewsCard';
 import NewsReader from './NewsReader';
-import { calmEyebrow } from './connectStyles';
 import useTx from './useTx';
 
 /** Latest three announcements on the Conectar hub. */
@@ -21,10 +20,9 @@ export default function ConnectNewsStrip() {
 
   return (
     <section aria-labelledby="connect-news">
-      <div className="flex items-end justify-between gap-4">
+      <div className="flex items-center justify-between gap-4">
         <div>
-          <p className={calmEyebrow}>{tx('Actualidad', 'Latest')}</p>
-          <h2 id="connect-news" className="mt-2 font-display text-4xl text-calm-ink">{tx('Noticias de la casa', 'House news')}</h2>
+          <h2 id="connect-news" className="metal-title font-body text-[11px] font-semibold uppercase tracking-[0.2em]">{tx('Noticias de la casa', 'House news')}</h2>
         </div>
         <Link to="/noticias" className="inline-flex min-h-11 shrink-0 items-center gap-1.5 font-body text-sm font-semibold text-calm-sage">
           {tx('Ver todas', 'See all')} <ArrowRight size={15} />

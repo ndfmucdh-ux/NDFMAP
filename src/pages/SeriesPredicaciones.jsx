@@ -9,6 +9,7 @@ import { Play, BookOpen, Plus, Edit, Trash2, X, BellRing } from "lucide-react";
 import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import SeriesCard from "@/components/series/SeriesCard";
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
 export default function SeriesPredicaciones() {
@@ -108,7 +109,7 @@ export default function SeriesPredicaciones() {
         />
       </div>
       <div className="py-16 px-6 lg:px-20">
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {loading ? (
             <div className="col-span-full flex justify-center py-20"><div className="w-8 h-8 border-4 border-white/20 border-t-ndfm-gold rounded-full animate-spin"></div></div>
           ) : series.length === 0 ? (
@@ -117,29 +118,7 @@ export default function SeriesPredicaciones() {
               <p className="font-serif text-white/50 text-[18px]">Aún no hay series registradas.</p>
             </div>
           ) : series.map(s => (
-            <div key={s.id} className="relative bg-ndfm-surface border border-[rgba(209,171,92,0.12)] rounded-2xl overflow-hidden group hover:border-[rgba(209,171,92,0.45)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)] transition-all duration-300 cursor-pointer">
-              {isAdmin && (
-                <div className="absolute top-4 left-4 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <button onClick={(e) => handleEdit(e, s)} className="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-ndfm-dark hover:bg-white transition-colors"><Edit size={14}/></button>
-                  <button onClick={(e) => handleDelete(e, s.id)} className="w-8 h-8 rounded-full bg-red-500/80 flex items-center justify-center text-white hover:bg-red-500 transition-colors"><Trash2 size={14}/></button>
-                </div>
-              )}
-              <div className="relative h-[200px] overflow-hidden">
-                <img src={s.image || "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=80"} alt={s.title} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
-                <div className="absolute inset-0 bg-[rgba(15,13,11,0.5)]" />
-                <div className="absolute top-4 right-4 flex items-center gap-1.5 bg-[rgba(15,13,11,0.8)] text-white/70 font-sans text-[10px] font-bold px-2.5 py-1 rounded-full">
-                  <BookOpen size={10} />{s.count} mensajes
-                </div>
-              </div>
-              <div className="p-5">
-                <span className="block font-sans text-[10px] font-bold text-ndfm-gold/60 uppercase tracking-wider mb-1">{s.year}</span>
-                <h3 className="font-serif font-bold text-white text-[18px] mb-2">{s.title}</h3>
-                <p className="font-serif text-white/50 text-[13px] leading-relaxed mb-4">{s.description}</p>
-                <a href={`/mensajes?area=mensajes&serie=${encodeURIComponent(s.title)}`} className="inline-flex items-center gap-2 font-sans text-[12px] font-semibold text-ndfm-gold hover:text-ndfm-gold-light transition-colors">
-                  <Play size={12} /> Ver Serie
-                </a>
-              </div>
-            </div>
+            <SeriesCard key={s.id} s={s} isAdmin={isAdmin} onEdit={handleEdit} onDelete={handleDelete} />
           ))}
         </div>
       </div>

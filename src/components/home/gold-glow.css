@@ -1,0 +1,27 @@
+/* Subtle golden light that travels around the edge of every card, avatar and tile in the app. */
+@property --glow-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes goldGlowSpin { to { --glow-a: 360deg; } }
+/* Sage icons read as gold across the app (Veritas accent). */
+svg.text-calm-sage { color: #D9B972; }
+
+/* Hard-wired targets: explicit class, shared card classes, and any calm card (bordered, paper surface, rounded). */
+:where(.gold-glow, .card-soft, .calm-tile-pulse,
+  [class*="bg-calm-paper"][class*="border-calm-line"][class*="rounded-2xl"],
+  [class*="bg-calm-paper"][class*="border-calm-line"][class*="rounded-3xl"],
+  [class*="bg-calm-paper"][class*="border-calm-line"][class*="rounded-xl"]) { position: relative; }
+
+.gold-glow::after, .card-soft::after, .calm-tile-pulse::after,
+[class*="bg-calm-paper"][class*="border-calm-line"][class*="rounded-2xl"]::after,
+[class*="bg-calm-paper"][class*="border-calm-line"][class*="rounded-3xl"]::after,
+[class*="bg-calm-paper"][class*="border-calm-line"][class*="rounded-xl"]::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 2;
+  background: conic-gradient(from var(--glow-a), transparent 0deg, transparent 240deg, rgba(209,171,92,0.35) 285deg, #E3B54F 330deg, rgba(209,171,92,0.35) 352deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  filter: drop-shadow(0 0 4px rgba(209,171,92,0.85));
+  animation: goldGlowSpin 7s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gold-glow::after, .card-soft::after, .calm-tile-pulse::after,
+  [class*="bg-calm-paper"][class*="border-calm-line"]::after { animation: none; --glow-a: 300deg; }
+}

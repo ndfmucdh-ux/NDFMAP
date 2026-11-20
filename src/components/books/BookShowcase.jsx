@@ -56,7 +56,7 @@ function BookCard({ book, accentText, accentBg, accentBorder, accentBtnBg, accen
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className={`group relative bg-ndfm-surface border ${accentBorder} rounded-3xl overflow-hidden transition-all duration-500 hover:shadow-2xl`}>
+    <div className={`group gold-glow relative bg-[#0d0c0b] border border-[#D9B972]/30 rounded-2xl overflow-hidden`}>
       {/* Book cover */}
       <div className="relative flex items-center justify-center py-10 px-6 bg-gradient-to-b from-black/30 to-transparent">
         <div className="relative">

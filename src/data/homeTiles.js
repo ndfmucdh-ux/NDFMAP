@@ -31,18 +31,6 @@ const HOME_TILES = [
       { label: "🔒 Multi-Campus", href: "/campus", leaderOnly: true },
     ],
   },
-  {
-    label: "Red Apostólica FCD", href: "/red-fcd",
-    image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/926cae75b_PyM19.png",
-    imgPos: "center 15%",
-    imgBrightness: 0.65,
-    items: [
-      { label: "Hub Ap. FCD", href: "/red-fcd" },
-      { label: "Directorio FCD", href: "/directorio-fcd" },
-      { label: "Ap. Rafael Mojica", href: "/apostoles", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/8e86d93ee_Papaphoto12.jpg" },
-      { label: "Ap. Claribel Mojica", href: "/ap-claribel-mojica", image: "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/54f6c87b6_MomPhoto13.jpg" },
-    ],
-  },
 
   // ── Próximos Pasos ──
   {
@@ -104,7 +92,6 @@ const HOME_TILES = [
     items: [
       { label: "Sembrar", href: "/donaciones" },
       { label: "Awaken Collective Store", href: "/sanctuary" },
-      { label: "Tienda FCD", href: "/tienda-fcd" },
       { label: "Mis Envíos", href: "/mis-envios" },
     ],
   },
