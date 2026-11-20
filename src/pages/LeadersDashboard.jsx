@@ -102,21 +102,13 @@ export default function LeadersDashboard() {
   };
 
   if (!isAdmin) {
-    return <div className="min-h-screen bg-ndfm-dark flex items-center justify-center"><p className="text-white/40 font-sans">Acceso restringido a líderes.</p></div>;
+    return <div className="flex items-center justify-center py-16"><p className="text-white/40 font-sans">Acceso restringido a líderes.</p></div>;
   }
 
   return (
-    <div className="calm-space embedded-space min-h-screen">
-      <Nav />
-      <MobileHeader title="Dashboard Líderes" />
-      
-      {/* Hero */}
-      <div className="mb-8">
-        <SpaceHero image="https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=1600&q=70" eyebrow="Espacio de liderazgo" title="Panel de Líderes" description={`Métricas, equipos y herramientas organizadas con claridad en un solo lugar.${currentCampus ? ` · ${currentCampus.name}` : ''}`} backLabel="Inicio" />
-      </div>
-
+    <div className="embedded-space">
       {/* Quick Access Grid — All Leader Tools */}
-      <div className="px-6 lg:px-20 mb-8 relative z-20">
+      <div className="mb-8 relative z-20">
         <div className="max-w-[1200px] mx-auto">
           <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 gap-2">
             {[
@@ -273,7 +265,6 @@ export default function LeadersDashboard() {
         </div>
       )}
 
-      <Footer />
     </div>
   );
 }

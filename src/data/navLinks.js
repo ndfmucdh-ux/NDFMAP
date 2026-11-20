@@ -61,7 +61,6 @@ const navLinks = [
           { label: "Hub Red FCD", href: "/red-fcd" },
           { label: "Directorio FCD", href: "/directorio-fcd" },
           { label: "Mensajes FCD", href: "/sermones-fcd" },
-          { label: "Tienda FCD", href: "/tienda-fcd" },
           { label: "Multi-Site FCD", href: "/multi-site-fcd" },
         ],
       },

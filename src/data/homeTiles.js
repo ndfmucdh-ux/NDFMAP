@@ -104,7 +104,6 @@ const HOME_TILES = [
     items: [
       { label: "Sembrar", href: "/donaciones" },
       { label: "Awaken Collective Store", href: "/sanctuary" },
-      { label: "Tienda FCD", href: "/tienda-fcd" },
       { label: "Mis Envíos", href: "/mis-envios" },
     ],
   },

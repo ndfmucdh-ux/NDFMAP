@@ -64,7 +64,6 @@ const MEMBER_CATEGORIES = [
     items: [
       { label: "Sembrar", icon: HandHeart, href: "/donaciones" },
       { label: "Awaken Collective Store", icon: ShoppingBag, href: "/sanctuary" },
-      { label: "Tienda FCD", icon: ShoppingBag, href: "/tienda-fcd" },
     ]
   },
   {

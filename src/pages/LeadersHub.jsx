@@ -8,7 +8,17 @@ import AttendanceHeatmap from "../components/leaders/AttendanceHeatmap";
 import AnonymousPraiseWall from "../components/leaders/AnonymousPraiseWall";
 import { useLanguage } from '@/context/LanguageContext';
 
+import Lumina from "./Lumina";
+import TareasLiderazgo from "./TareasLiderazgo";
+import LeadersDashboard from "./LeadersDashboard";
+import AdminCrecimiento from "./AdminCrecimiento";
+import { useSearchParams } from "react-router-dom";
+
 const TABS = [
+  { id: "lumina", label: "Lumina", labelEn: "Lumina", icon: Sparkles },
+  { id: "panel", label: "Panel de líderes", labelEn: "Leaders panel", icon: LayoutGrid },
+  { id: "tareas", label: "Tareas", labelEn: "Tasks", icon: LayoutGrid },
+  { id: "crecimiento", label: "Crecimiento", labelEn: "Growth", icon: BarChart3 },
   { id: "ministries", label: "Ministerios", labelEn: "Ministries", icon: LayoutGrid },
   { id: "heatmap", label: "Asistencia", labelEn: "Attendance", icon: BarChart3 },
   { id: "praise", label: "Alabanzas", labelEn: "Praise", icon: Sparkles },
@@ -16,7 +26,8 @@ const TABS = [
 ];
 
 export default function LeadersHub() {
-  const [tab, setTab] = useState("ministries");
+  const [params] = useSearchParams();
+  const [tab, setTab] = useState(params.get("tab") || "ministries");
   const { lang } = useLanguage();
   const en = lang === 'en';
 
@@ -29,6 +40,10 @@ export default function LeadersHub() {
             triggerClassName="w-full rounded-full border border-[#D9B972]/60 bg-calm-paper px-4 text-sm font-semibold text-calm-ink" />
         </div>
         <div className="embedded-space">
+          {tab === "lumina" && <Lumina />}
+          {tab === "panel" && <LeadersDashboard />}
+          {tab === "tareas" && <TareasLiderazgo />}
+          {tab === "crecimiento" && <AdminCrecimiento />}
           {tab === "ministries" && <LeadersMinistryTabs />}
           {tab === "heatmap" && <AttendanceHeatmap />}
           {tab === "praise" && <AnonymousPraiseWall />}

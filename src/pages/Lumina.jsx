@@ -88,7 +88,7 @@ export default function Lumina() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-ndfm-dark flex items-center justify-center">
+      <div className="flex items-center justify-center py-16">
         <div className="text-center px-6">
           <Zap size={32} className="text-ndfm-gold mx-auto mb-3" />
           <h2 className="font-serif font-bold text-white text-[20px] mb-2">Acceso Restringido</h2>
@@ -99,45 +99,11 @@ export default function Lumina() {
   }
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
-      <Nav />
-
-      {/* ═══ HERO ═══ */}
-      <section className="relative py-12 pt-24 lg:pt-32 px-4 sm:px-6 bg-gradient-to-b from-ndfm-deeper to-ndfm-dark">
-        <div className="max-w-[1300px] mx-auto">
-          <div className="hidden lg:block mb-4"><BackButton fallback="/" /></div>
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-ndfm-gold/20 to-amber-500/10 border border-ndfm-gold/30 flex items-center justify-center">
-                  <Zap size={20} className="text-ndfm-gold" />
-                </div>
-                <span className="font-sans text-[9px] font-black tracking-[5px] text-ndfm-gold/60 uppercase">CENTRO DE OPERACIONES</span>
-              </div>
-              <h1 className="font-serif font-black text-white text-[28px] md:text-[40px] leading-tight">
-                Lumina <span className="text-ndfm-gold">Command</span>
-              </h1>
-              <p className="font-serif text-white/40 text-[13px] sm:text-[15px] mt-1 max-w-[500px]">
-                Servicios, personas, voluntarios, check-in, analíticas y IA — todo centralizado para ambos sitios y redes.
-              </p>
-              {currentCampus && (
-                <div className="flex items-center gap-2 mt-3 bg-ndfm-gold/10 border border-ndfm-gold/20 px-4 py-1.5 rounded-full w-fit">
-                  <MapPin size={12} className="text-ndfm-gold" />
-                  <span className="font-sans text-[10px] font-bold text-ndfm-gold">{currentCampus.name}</span>
-                </div>
-              )}
-            </div>
-            <div className="font-sans text-[11px] text-white/25">
-              {format(new Date(), "EEEE, d MMMM yyyy")}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
+    <div>
       {loading ? (
         <div className="flex justify-center py-24"><Loader2 size={32} className="animate-spin text-ndfm-gold" /></div>
       ) : (
-        <div className="px-4 sm:px-6 pb-24">
+        <div className="pb-4">
           <div className="max-w-[1300px] mx-auto space-y-6">
 
             {/* ═══ LIVE BAR ═══ */}
@@ -148,11 +114,11 @@ export default function Lumina() {
 
             {/* ═══ STAT CARDS ═══ */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-              <LuminaStatCard icon={Calendar} label="Servicios" value={services.length} sub="planificados" color="bg-violet-500/15 text-violet-400" delay={0} onClick={() => { navigate("/service-planner"); window.scrollTo(0, 0); }} />
-              <LuminaStatCard icon={Users} label="Miembros" value={stats.totalMembers || 0} color="bg-emerald-500/15 text-emerald-400" delay={0.05} onClick={() => { navigate("/people-crm"); window.scrollTo(0, 0); }} />
-              <LuminaStatCard icon={DollarSign} label="Ofrendas" value={`$${(stats.totalDonations || 0).toLocaleString()}`} color="bg-green-500/15 text-green-400" delay={0.1} onClick={() => { navigate("/donaciones"); window.scrollTo(0, 0); }} />
-              <LuminaStatCard icon={Heart} label="Alertas" value={stats.pendingAlerts || 0} sub="pendientes" color="bg-rose-500/15 text-rose-400" delay={0.15} onClick={() => { navigate("/admin/pastoral"); window.scrollTo(0, 0); }} />
-              <LuminaStatCard icon={Target} label="Eventos" value={stats.totalEvents || 0} color="bg-sky-500/15 text-sky-400" delay={0.2} onClick={() => { navigate("/calendario"); window.scrollTo(0, 0); }} />
+              <LuminaStatCard icon={Calendar} label="Servicios" value={services.length} sub="planificados" color="bg-[#D9B972]/15 text-[#D9B972]" delay={0} onClick={() => { navigate("/service-planner"); window.scrollTo(0, 0); }} />
+              <LuminaStatCard icon={Users} label="Miembros" value={stats.totalMembers || 0} color="bg-[#D9B972]/15 text-[#D9B972]" delay={0.05} onClick={() => { navigate("/people-crm"); window.scrollTo(0, 0); }} />
+              <LuminaStatCard icon={DollarSign} label="Ofrendas" value={`$${(stats.totalDonations || 0).toLocaleString()}`} color="bg-[#D9B972]/15 text-[#D9B972]" delay={0.1} onClick={() => { navigate("/donaciones"); window.scrollTo(0, 0); }} />
+              <LuminaStatCard icon={Heart} label="Alertas" value={stats.pendingAlerts || 0} sub="pendientes" color="bg-[#D9B972]/15 text-[#D9B972]" delay={0.15} onClick={() => { navigate("/admin/pastoral"); window.scrollTo(0, 0); }} />
+              <LuminaStatCard icon={Target} label="Eventos" value={stats.totalEvents || 0} color="bg-[#D9B972]/15 text-[#D9B972]" delay={0.2} onClick={() => { navigate("/calendario"); window.scrollTo(0, 0); }} />
             </div>
 
             {/* ═══ NETWORKS ═══ */}
@@ -207,7 +173,6 @@ export default function Lumina() {
         />
       )}
 
-      <Footer />
     </div>
   );
 }
