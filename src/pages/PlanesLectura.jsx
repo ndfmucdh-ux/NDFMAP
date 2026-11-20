@@ -233,7 +233,7 @@ export default function PlanesLectura() {
         )}
 
         {/* Plan Cards */}
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 max-w-[1200px] mx-auto">
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3 max-w-[1200px] mx-auto">
           {filtered.length === 0 && <p role="status" className="text-center font-body text-calm-muted text-base py-12">{t('plans.empty')}</p>}
           {filtered.map(plan => {
             const prog = myProgress.find(p => p.plan_id === plan.id);
@@ -243,8 +243,8 @@ export default function PlanesLectura() {
             const isDbPlan = !String(plan.id).startsWith("p");
 
             return (
-              <div key={plan.id} className={`card-soft relative overflow-hidden transition-colors ${isOpen ? 'md:col-span-2 lg:col-span-3 !border-calm-sage' : 'hover:!border-calm-sage'}`}>
-                <div id={`plan-${plan.id}`} role="button" tabIndex={0} aria-expanded={isOpen} aria-label={t('plans.openPlan', { title: plan.title })} className="reading-photo-header relative h-[140px] overflow-hidden cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage" onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedId(isOpen ? null : plan.id); } }} onClick={() => {
+              <div key={plan.id} className={`gold-glow relative overflow-hidden rounded-2xl border bg-calm-paper transition-colors ${isOpen ? 'md:col-span-2 lg:col-span-3 border-[#D9B972]/70' : 'border-calm-line'}`}>
+                <div id={`plan-${plan.id}`} role="button" tabIndex={0} aria-expanded={isOpen} aria-label={t('plans.openPlan', { title: plan.title })} className="reading-photo-header relative h-[104px] [filter:grayscale(1)_contrast(1.1)] overflow-hidden cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage" onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedId(isOpen ? null : plan.id); } }} onClick={() => {
                 const newId = isOpen ? null : plan.id;
                 setExpandedId(newId);
                 if (newId) setTimeout(() => document.getElementById(`plan-${plan.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
@@ -263,15 +263,15 @@ export default function PlanesLectura() {
                     </div>
                   )}
                   </div>
-                  <div className="flex flex-col gap-2 p-5">
-                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-xs font-semibold text-calm-muted">
+                  <div className="flex flex-col gap-1.5 p-4">
+                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-xs font-semibold text-[#D9B972]">
                       <span className="inline-flex items-center gap-1"><Clock size={12} aria-hidden="true" /> {t('plans.days', { count: formatNumber(plan.duration_days) })}</span>
                       <span className="inline-flex items-center gap-1"><Star size={12} aria-hidden="true" /> {localizeLevel(plan.difficulty, lang)}</span>
                     </p>
-                    <h3 className="font-display text-2xl font-medium leading-tight text-calm-ink line-clamp-2">{plan.title}</h3>
+                    <h3 className="font-display text-xl font-medium normal-case leading-tight tracking-normal text-calm-ink line-clamp-2">{plan.title}</h3>
                     <p className="font-body text-sm text-calm-muted line-clamp-2">{plan.description}</p>
-                    {prog && <div className="mt-2"><div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="h-2 bg-calm-sand rounded-full overflow-hidden"><div className="h-full bg-calm-sage rounded-full" style={{ width: `${pct}%` }} /></div><span className="font-body text-xs text-calm-sage font-semibold mt-2 block">{t('plans.progress', { pct: formatNumber(pct), day: prog.current_day })}</span></div>}
-                    <span className="mt-auto inline-flex min-h-11 items-center gap-1.5 border-t border-calm-line pt-2 font-body text-sm font-semibold text-calm-sage">{isOpen ? t('common.close') : lang === 'en' ? 'Open plan' : 'Abrir plan'} <ChevronUp size={15} className={isOpen ? '' : 'rotate-180'} /></span>
+                    {prog && <div className="mt-2"><div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="h-2 bg-calm-sand rounded-full overflow-hidden"><div className="h-full rounded-full bg-[#D9B972]" style={{ width: `${pct}%` }} /></div><span className="font-body text-xs text-calm-sage font-semibold mt-2 block">{t('plans.progress', { pct: formatNumber(pct), day: prog.current_day })}</span></div>}
+                    <span className="mt-auto inline-flex min-h-11 items-center gap-1.5 border-t border-calm-line pt-2 font-body text-sm font-semibold text-[#D9B972]">{isOpen ? t('common.close') : lang === 'en' ? 'Open plan' : 'Abrir plan'} <ChevronUp size={15} className={isOpen ? '' : 'rotate-180'} /></span>
                   </div>
 
                 {isOpen && (
