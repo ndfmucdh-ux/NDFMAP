@@ -76,14 +76,7 @@ export default function HomeSectionWrapper({ id, children, onEditClick, onHide, 
             <Pencil size={9} /> Editar
           </button>
         )}
-        {/* Gear menu */}
-        <button
-          onClick={() => setShowMenu(!showMenu)}
-          className="flex items-center gap-1 px-2 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white/50 hover:text-ndfm-gold font-sans text-[9px] font-bold"
-          style={{ WebkitTapHighlightColor: 'transparent' }}
-        >
-          <Settings size={10} />
-        </button>
+
       </div>
 
       {/* Context menu */}

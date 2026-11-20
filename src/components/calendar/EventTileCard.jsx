@@ -16,14 +16,15 @@ export default function EventTileCard({ ev, i, isAdmin, registering, registeredE
     <motion.article initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * 0.05, duration: 0.4 }}
       onClick={() => onSelect(ev)}
       className="group card-soft relative flex min-w-0 cursor-pointer flex-col gap-4 overflow-hidden p-4 sm:flex-row sm:items-stretch sm:p-5">
-      <div className="flex w-full shrink-0 flex-row items-center justify-between overflow-hidden rounded-xl bg-calm-sand sm:w-24 sm:flex-col sm:justify-start">
-        <p className="w-full bg-calm-sage px-3 py-1.5 text-center font-body text-[11px] font-semibold uppercase tracking-widest text-calm-paper">{DAYS[d.getDay()]}</p>
-        <p className="px-3 font-display text-4xl leading-none text-calm-ink sm:py-3 sm:text-5xl">{d.getDate()}</p>
-        <p className="px-3 pb-2 font-body text-[11px] font-medium uppercase tracking-widest text-calm-muted sm:pb-3">{MONTHS[d.getMonth()]}</p>
+      <div className="flex min-w-0 flex-1 gap-4">
+      <div className="flex w-16 shrink-0 flex-col items-center self-start overflow-hidden rounded-xl border border-[#D9B972]/40 bg-calm-sand text-center">
+        <p className="w-full bg-[#D9B972] py-1 font-body text-[10px] font-semibold uppercase tracking-widest text-[#1c1a18]">{DAYS[d.getDay()]}</p>
+        <p className="pt-1.5 font-display text-3xl font-medium leading-none text-calm-ink">{d.getDate()}</p>
+        <p className="pb-1.5 pt-1 font-body text-[10px] font-semibold uppercase tracking-widest text-calm-muted">{MONTHS[d.getMonth()]}</p>
       </div>
-      <div className="min-w-0 flex-1 sm:border-l sm:border-calm-line sm:pl-5">
+      <div className="min-w-0 flex-1">
         <p className="font-body text-[11px] font-semibold uppercase tracking-widest text-calm-sage">{ev.category || "Evento"}</p>
-        <h3 className="mt-1 font-display text-2xl leading-tight text-calm-ink">{ev.title}</h3>
+        <h3 className="mt-1 font-display text-xl font-medium normal-case leading-tight tracking-normal text-calm-ink">{ev.title}</h3>
         {ev.description && <p className="mt-2 line-clamp-2 font-body text-sm leading-relaxed text-calm-muted">{ev.description}</p>}
         <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-body text-[13px] text-calm-muted">
           {ev.time && <span className="flex items-center gap-1.5"><Clock size={14} className="text-calm-sage" />{ev.time}</span>}
@@ -40,6 +41,7 @@ export default function EventTileCard({ ev, i, isAdmin, registering, registeredE
             <button aria-label="Eliminar evento" onClick={(e) => { e.stopPropagation(); onDelete(ev.id); }} className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-red-600 hover:bg-calm-sand"><Trash2 size={16} /></button>
           </>}
         </div>
+      </div>
       </div>
       {(ev.image_url || ev.image) && <img src={ev.image_url || ev.image} alt="" loading="lazy" className="aspect-[16/9] w-full shrink-0 rounded-xl object-cover sm:aspect-auto sm:h-auto sm:min-h-[8rem] sm:w-44 sm:max-w-[34%]" />}
     </motion.article>

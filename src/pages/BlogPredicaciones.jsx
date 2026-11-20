@@ -146,7 +146,7 @@ export default function BlogPredicaciones() {
     <div className="sermon-surface bg-calm-bg text-calm-ink min-h-screen">
       <Nav />
 
-      <ConnectHero pageId="blog-predicaciones" back="/home" backLabel="Inicio" tag="Mensajes"
+      <ConnectHero mono pageId="blog-predicaciones" back="/home" backLabel="Inicio" tag="Mensajes"
         title="Blog de Mensajes" subtitle="Mensajes que edifican, transforman y revelan el corazón del Padre."
         image="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80">
               <button onClick={() => enableAlerts(user, 'mensajes')} className={calmHeroGhost}>

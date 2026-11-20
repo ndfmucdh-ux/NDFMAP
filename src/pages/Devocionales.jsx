@@ -288,7 +288,7 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
     <div className="calm-space bg-calm-bg min-h-screen flex flex-col font-body text-calm-ink">
       <Nav />
       <MobileHeader title="Devocionales" />
-      <ConnectHero pageId="devocionales" back="/home" backLabel={lang === 'en' ? 'Home' : 'Inicio'} tag={lang === 'en' ? 'Devotional' : 'Devocional'}
+      <ConnectHero mono pageId="devocionales" back="/home" backLabel={lang === 'en' ? 'Home' : 'Inicio'} tag={lang === 'en' ? 'Devotional' : 'Devocional'}
         title="Reflexiones Diarias" subtitle="Conéctate con la palabra y el corazón del Padre en todo momento."
         image="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80">
         <button onClick={handleSubscribe} disabled={suscribing} className={suscrito ? calmHeroGhost : "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-calm-paper px-6 text-sm font-semibold text-calm-ink transition-colors hover:bg-calm-sand"}>

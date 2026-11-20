@@ -25,7 +25,7 @@ export default function HomeVerseSection() {
   return (
     <section aria-label={tx('Tu día en la Palabra', 'Your day in the Word')} className="mx-auto max-w-4xl px-5 py-8 lg:px-10">
       <h2 className="font-display text-4xl font-medium normal-case leading-[1.05] tracking-normal text-calm-ink sm:text-5xl">{greeting}<br /><span className="inline-flex items-center gap-2 text-calm-gold">{name}<Leaf size={20} className="opacity-70" /></span></h2>
-      <p className="mt-3 font-body text-base text-calm-muted">{tx('Gracia y paz para ti.', 'Grace and peace to you.')}</p>
+      <p className="metal-title mt-3 font-body text-base">{tx('Gracia y paz para ti.', 'Grace and peace to you.')}</p>
 
       <article className={`${CARD} mt-6 rounded-3xl text-center`}>
         <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=70" alt="" className={`${PHOTO} animate-ken-burns motion-reduce:animate-none`} />

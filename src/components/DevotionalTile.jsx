@@ -60,7 +60,7 @@ export default function DevotionalTile() {
       <img src={bgImage} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover grayscale" style={{ objectPosition: 'center 25%' }} />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10" aria-hidden="true" />
       <span className="relative z-10 font-body text-[11px] uppercase tracking-widest text-ndfm-gold">Devocional del día</span>
-      <h3 className="relative z-10 mt-1 font-heading text-xl font-bold leading-tight text-ndfm-cream line-clamp-2">{devocional.title}</h3>
+      <h3 className="relative z-10 mt-1 font-display text-xl font-medium normal-case tracking-normal leading-tight text-[#FAF5EB] line-clamp-2">{devocional.title}</h3>
     </button>
   );
 }

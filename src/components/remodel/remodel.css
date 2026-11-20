@@ -65,7 +65,7 @@ html:has(.calm-space) { color-scheme: light !important; }
 .global-remodel .legacy-hero-copy { font-family: var(--font-body) !important; }
 /* Metal-plated titles: gold and silver sheen with a slow shimmer. */
 .metal-title {
-  background: linear-gradient(115deg, #8a7340 0%, #d1ab5c 18%, #f5e0ad 34%, #dcdcdc 48%, #f4f4f4 54%, #b9b9b9 62%, #d1ab5c 80%, #8a7340 100%);
+  background: linear-gradient(115deg, #9a7a30 0%, #c9a24c 22%, #e3b54f 40%, #c9a24c 58%, #9a7a30 78%, #c9a24c 100%);
   background-size: 220% auto;
   -webkit-background-clip: text !important;
   background-clip: text !important;

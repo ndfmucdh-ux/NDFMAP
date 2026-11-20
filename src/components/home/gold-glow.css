@@ -12,11 +12,11 @@
 [class*="bg-calm-paper"][class*="border-calm-line"][class*="rounded-2xl"]::after,
 [class*="bg-calm-paper"][class*="border-calm-line"][class*="rounded-3xl"]::after,
 [class*="bg-calm-paper"][class*="border-calm-line"][class*="rounded-xl"]::after {
-  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 2;
-  background: conic-gradient(from var(--glow-a), transparent 0deg, transparent 250deg, rgba(217,185,114,0.25) 290deg, rgba(240,223,176,0.95) 330deg, rgba(217,185,114,0.25) 350deg, transparent 360deg);
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 2;
+  background: conic-gradient(from var(--glow-a), transparent 0deg, transparent 240deg, rgba(209,171,92,0.35) 285deg, #E3B54F 330deg, rgba(209,171,92,0.35) 352deg, transparent 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
-  filter: drop-shadow(0 0 3px rgba(217,185,114,0.7));
+  filter: drop-shadow(0 0 4px rgba(209,171,92,0.85));
   animation: goldGlowSpin 7s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {

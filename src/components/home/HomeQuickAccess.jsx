@@ -22,7 +22,7 @@ export default function HomeQuickAccess() {
             <img src={img} alt="" loading="lazy" className={PHOTO} />
             <div className={SHADE} />
             <span className="relative font-display text-xl text-[#FAF5EB]">{tx(es, en)}</span>
-            <Icon size={34} strokeWidth={1.2} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#D9B972]/80" />
+            <Icon size={34} strokeWidth={1.2} style={{ color: '#D9B972', stroke: '#D9B972' }} className="absolute right-3 top-1/2 z-10 -translate-y-1/2" />
           </Link>
         ))}
       </div>

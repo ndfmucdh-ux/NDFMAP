@@ -25,7 +25,7 @@
   --calm-line: 36 18% 89%;
   --calm-slate: 217 20% 22%;
   --calm-gold: 33 50% 36%;
-  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -128,7 +128,7 @@ html.theme-transition, html.theme-transition *, html.theme-transition *::before,
 
   body {
     @apply bg-ndfm-dark text-white;
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
