@@ -16,7 +16,8 @@ export default function RouteAnnouncer() {
 
     const announce = window.setTimeout(() => {
       setMessage(`${title} — ${t('a11y.routeLoaded')}`);
-      document.getElementById("main-content")?.focus({ preventScroll: true });
+      // Never pull focus out of an open pop-up: that closes it (e.g. a class being read).
+      if (!document.querySelector('[role="dialog"], [aria-modal="true"]')) document.getElementById("main-content")?.focus({ preventScroll: true });
     }, 80);
 
     return () => window.clearTimeout(announce);
