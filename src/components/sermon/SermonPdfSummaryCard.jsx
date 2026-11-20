@@ -22,17 +22,17 @@ export default function SermonPdfSummaryCard({ sermon, onUpdated }) {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="sermon-surface rounded-3xl overflow-hidden border border-calm-line bg-calm-paper"
+        className="sermon-surface overflow-hidden rounded-xl border border-[#D9B972]/30 bg-calm-sand/40"
       >
         {/* Header — opens modal */}
         <button
           onClick={() => hasSummary && setShowModal(true)}
           disabled={!hasSummary}
-          className="w-full flex items-center justify-between gap-3 px-5 py-4 hover:bg-calm-sand transition-colors disabled:cursor-default"
+          className="w-full flex items-center justify-between gap-3 px-3 py-2.5 transition-colors disabled:cursor-default"
         >
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-ndfm-gold/15 flex items-center justify-center">
-              <BookOpen size={16} className="text-ndfm-gold" />
+            <div className="w-8 h-8 rounded-lg bg-[#D9B972]/15 flex items-center justify-center">
+              <BookOpen size={15} style={{ color: '#D9B972' }} />
             </div>
             <div className="text-left">
               <span className="font-sans text-[13px] font-bold text-ndfm-gold block leading-tight">Resumen Devocional</span>
@@ -44,14 +44,14 @@ export default function SermonPdfSummaryCard({ sermon, onUpdated }) {
           <div className="flex items-center gap-2">
 
             {hasSummary && (
-              <span className="inline-flex min-h-10 items-center rounded-full bg-calm-ink px-5 font-body text-sm font-semibold text-calm-paper">Abrir</span>
+              <span className="inline-flex min-h-9 items-center rounded-full bg-[#D9B972] px-4 font-body text-xs font-semibold text-[#1c1a18]">Abrir</span>
             )}
           </div>
         </button>
 
-        {hasSummary && <div className="px-5 pb-4"><DevotionalPdfButton sermon={sermon} /></div>}
+        {hasSummary && <div className="px-3 pb-3"><DevotionalPdfButton sermon={sermon} /></div>}
         {/* Admin controls */}
-        {isAdmin && <div className="px-5 pb-4"><SermonSummaryAdminActions sermon={sermon} onUpdated={onUpdated} /></div>}
+        {isAdmin && <div className="px-3 pb-3"><SermonSummaryAdminActions sermon={sermon} onUpdated={onUpdated} /></div>}
       </motion.div>
 
       {showModal && (

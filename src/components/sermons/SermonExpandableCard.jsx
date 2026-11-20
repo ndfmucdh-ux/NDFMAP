@@ -44,7 +44,7 @@ export default function SermonExpandableCard({ s, idx, isAdmin, onUpdated, compa
           </div>
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-1.5 truncate font-body text-[10px] font-semibold uppercase tracking-widest text-[#D9B972]">
-              {s.featured && <Star size={10} />}{s.series || s.category}{s.duration ? ` · ${s.duration}` : ""}
+              {s.featured && <Star size={10} />}{s.ai_summary?.trim() && <BookOpen size={10} />}{s.series || s.category}{s.duration ? ` · ${s.duration}` : ""}
             </p>
             <h4 className="mt-0.5 font-display text-lg font-medium normal-case leading-tight tracking-normal text-calm-ink line-clamp-2">{s.title}</h4>
             <p className="mt-0.5 truncate font-body text-xs text-calm-muted">{!compact && s.speaker}{!compact && s.speaker && s.date ? " · " : ""}{s.date}</p>
@@ -85,6 +85,7 @@ export default function SermonExpandableCard({ s, idx, isAdmin, onUpdated, compa
                 )}
                 <PodcastLinks applePodcastUrl={s.apple_podcast_url} spotifyUrl={s.spotify_url} className="mt-1" />
                 {s.ai_summary && <SermonListenButton sermon={s} />}
+                <SermonPdfSummaryCard sermon={s} isAdmin={isAdmin} onUpdated={onUpdated} />
                 <div className="border-t border-calm-line pt-3">
                   <ContentActionBar title={s.title} shareUrl={`${window.location.origin}/sermon?id=${s.id}`} textContent={`${s.title} — ${s.speaker}`} sermon={s} emailSubject={`NDFM Sermón — ${s.title}`} compact />
                 </div>
@@ -93,7 +94,6 @@ export default function SermonExpandableCard({ s, idx, isAdmin, onUpdated, compa
           )}
         </AnimatePresence>
       </div>
-      <SermonPdfSummaryCard sermon={s} isAdmin={isAdmin} onUpdated={onUpdated} />
     </div>
   );
 }

@@ -1,38 +1,36 @@
-import { ArrowRight, Mic, Pencil } from 'lucide-react';
+import { ChevronRight, Mic, Pencil } from 'lucide-react';
+import useLongPressReveal from '@/hooks/useLongPressReveal';
 
-/**
- * One clean card per preacher — a single surface, image on top, details below.
- * Replaces the previous overlapping double-card treatment.
- */
+/** Compact Veritas row per preacher: black-and-white portrait, name, gold role. Admin edit appears on long-press. */
 export default function PreacherTile({ name, role, bio, image, badge, messages, onOpen, onEdit, posY = 25, ctaLabel }) {
+  const tools = useLongPressReveal(Boolean(onEdit));
   return (
-    <article className="group relative overflow-hidden rounded-2xl border border-calm-line bg-calm-paper transition-colors hover:border-calm-sage">
-      <div className="relative aspect-[4/5] sm:aspect-[5/4] overflow-hidden bg-calm-sand">
-        {image ? (
-          <img src={image} alt={name} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: `center ${posY}%` }} />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center font-display text-[72px] text-calm-sage">{name?.charAt(0) || '?'}</div>
-        )}
-        {onEdit && (
-          <button onClick={onEdit} aria-label={`Editar ${name}`} className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-white/80 backdrop-blur">
-            <Pencil size={14} />
-          </button>
-        )}
+    <article {...tools.bind} className="gold-glow relative overflow-hidden rounded-2xl border border-[#D9B972]/25 bg-calm-paper">
+      <div role={onOpen ? 'button' : undefined} tabIndex={onOpen ? 0 : undefined} aria-label={ctaLabel ? `${ctaLabel}: ${name}` : undefined}
+        onClick={() => { if (!tools.consumed() && onOpen) onOpen(); }}
+        onKeyDown={(e) => { if (onOpen && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onOpen(); } }}
+        className="flex cursor-pointer items-center gap-3 p-3">
+        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-calm-sand">
+          {image ? (
+            <img src={image} alt="" loading="lazy" draggable={false} className="h-full w-full object-cover [filter:grayscale(1)_contrast(1.1)]" style={{ objectPosition: `center ${posY}%` }} />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center font-display text-4xl text-[#D9B972]">{name?.charAt(0) || '?'}</div>
+          )}
+        </div>
+        <div className="min-w-0 flex-1">
+          {badge && <p className="font-body text-[10px] font-semibold uppercase tracking-[0.16em] text-calm-muted">{badge}</p>}
+          <h3 className="font-display text-lg font-medium normal-case leading-tight tracking-normal text-calm-ink">{name}</h3>
+          {role && <p className="mt-0.5 font-body text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D9B972]">{role}</p>}
+          {bio && <p className="mt-1 line-clamp-2 font-body text-xs leading-snug text-calm-muted">{bio}</p>}
+          {messages > 0 && <p className="mt-1 flex items-center gap-1 font-body text-[11px] text-calm-muted"><Mic size={11} style={{ color: '#D9B972' }} /> {messages}</p>}
+        </div>
+        {onOpen && <ChevronRight size={18} className="shrink-0 text-[#D9B972]" aria-hidden="true" />}
       </div>
-      <div className="p-6">
-        {badge && <p className="mb-2 font-body text-[10px] font-semibold uppercase tracking-[0.16em] text-calm-muted">{badge}</p>}
-        <h3 className="font-display text-[30px] leading-tight text-calm-ink">{name}</h3>
-        {role && <p className="mt-1 font-body text-xs font-semibold uppercase tracking-[0.12em] text-calm-sage">{role}</p>}
-        {bio && <p className="mt-2 line-clamp-3 font-body text-sm leading-relaxed text-calm-muted">{bio}</p>}
-        {messages > 0 && (
-          <p className="mt-2 flex items-center gap-1.5 font-body text-xs text-calm-muted"><Mic size={12} className="text-calm-sage" /> {messages}</p>
-        )}
-        {onOpen && (
-          <button onClick={onOpen} className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-body text-sm font-semibold text-calm-sage">
-            {ctaLabel} <ArrowRight size={13} />
-          </button>
-        )}
-      </div>
+      {tools.show && (
+        <div className="flex border-t border-calm-line px-3 py-1">
+          <button onClick={() => { tools.hide(); onEdit(); }} aria-label={`Editar ${name}`} className="flex h-10 w-10 items-center justify-center rounded-full text-calm-muted hover:text-[#D9B972]"><Pencil size={15} /></button>
+        </div>
+      )}
     </article>
   );
 }
