@@ -37,14 +37,15 @@ export default function InsightTriggerButton({ contextType, contextData }) {
         ref={ref}
         {...handlers}
         onClick={() => { if (!wasDragged()) handleTap(); }}
-        className="fixed z-[91] touch-none select-none w-14 h-14 rounded-full overflow-hidden flex items-center justify-center shadow-[0_4px_20px_rgba(209,171,92,0.4)] bg-black border border-ndfm-gold/30"
-        style={{ bottom: `calc(env(safe-area-inset-bottom) + ${pos.bottom}px)`, [pos.side]: 12 }}
+        style={{ touchAction: "none", bottom: `calc(env(safe-area-inset-bottom) + ${pos.bottom}px)`, [pos.side]: 12 }}
+        onDragStart={(e) => e.preventDefault()}
+        className="fixed z-[91] touch-none select-none cursor-grab active:cursor-grabbing w-14 h-14 rounded-full overflow-hidden flex items-center justify-center shadow-[0_4px_20px_rgba(209,171,92,0.4)] bg-black border border-ndfm-gold/30"
         aria-label="Sugerencias IA"
       >
         {loading ? (
           <Loader2 size={20} className="text-ndfm-gold animate-spin" />
         ) : (
-          <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg" alt="AI Insights" className="w-full h-full object-cover" />
+          <img src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg" alt="AI Insights" draggable={false} className="w-full h-full object-cover pointer-events-none" />
         )}
       </button>
 

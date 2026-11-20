@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Sun, ChevronRight, BookOpen, Map, Heart, Leaf, Share2 } from 'lucide-react';
-import { useAuth } from '@/lib/AuthContext';
+import useGreeting from './useGreeting';
 import { getTodayVerse } from '@/components/bible/VerseOfTheDay';
 import useTx from '@/components/conectar/useTx';
 import { verseLinkFromRef } from '@/lib/verseLink';
@@ -14,12 +14,9 @@ const TILES = [
 
 /** Veritas-style home entry: greeting, verse of the day on a black-and-white photo, and three photo tiles. */
 export default function HomeVerseSection() {
-  const { user } = useAuth();
   const tx = useTx();
   const verse = getTodayVerse();
-  const hour = new Date().getHours();
-  const greeting = hour < 12 ? tx('Buenos días,', 'Good morning,') : hour < 19 ? tx('Buenas tardes,', 'Good afternoon,') : tx('Buenas noches,', 'Good evening,');
-  const name = user?.full_name?.split(' ')[0] || tx('Amado(a)', 'Beloved');
+  const { greeting, name } = useGreeting();
   const share = () => {
     const text = `“${verse.text}” — ${verse.ref}`;
     if (navigator.share) navigator.share({ text }).catch(() => {});

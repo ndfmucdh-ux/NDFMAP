@@ -8,6 +8,7 @@ import HomeUpcomingEvents from '@/components/home/HomeUpcomingEvents';
 import HomeVerseSection from '@/components/home/HomeVerseSection';
 import HomeForYouSection from '@/components/home/HomeForYouSection';
 import HomeRecentRead from '@/components/home/HomeRecentRead';
+import HomeStartReading from '@/components/home/HomeStartReading';
 import HomeQuickAccess from '@/components/home/HomeQuickAccess';
 import HomeBelovedVerses from '@/components/home/HomeBelovedVerses';
 import Footer from "../components/Footer";
@@ -116,7 +117,6 @@ export default function Home() {
       <HomeRecentRead />
       <HomeForYouSection />
       <HomeQuickAccess />
-      <HomeBelovedVerses />
       <Suspense fallback={null}>
         <LiveAlertBanner />
       </Suspense>
@@ -149,6 +149,8 @@ export default function Home() {
 
       {!sectionOrder.includes('sermons') && <Suspense fallback={<HomeSectionFallback />}><SermonsTile /></Suspense>}
       <HomeUpcomingEvents />
+      <HomeStartReading />
+      <HomeBelovedVerses />
       <Footer />
       {editMode && (
         <Suspense fallback={null}>

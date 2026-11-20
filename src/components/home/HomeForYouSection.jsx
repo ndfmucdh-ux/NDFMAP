@@ -9,18 +9,12 @@ const TILES = [
   ['kids', 'Niños', 'Kids'], ['marriage', 'Matrimonio', 'Marriage'], ['newBeliever', 'Nuevo creyente', 'New believer'],
 ];
 
-const BOOKS = [['Juan', 'John', 43], ['Salmos', 'Psalms', 19], ['Proverbios', 'Proverbs', 20], ['Romanos', 'Romans', 45], ['Génesis', 'Genesis', 1], ['Mateo', 'Matthew', 40], ['Isaías', 'Isaiah', 23]];
-
-function Label({ children }) {
-  return <h3 className="mb-3 font-body text-[11px] font-semibold uppercase tracking-[0.25em] text-calm-muted">{children}</h3>;
-}
-
-/** Audience tiles (black-and-white photo, centered gold icon) and "Start reading" book chips. */
+/** Audience tiles (black-and-white photo, centered gold icon). */
 export default function HomeForYouSection() {
   const tx = useTx();
   return (
     <section className="mx-auto max-w-4xl px-5 pb-8 lg:px-10">
-      <Label>{tx('Para ti', 'For you')}</Label>
+      <h3 className="mb-3 font-body text-[11px] font-semibold uppercase tracking-[0.25em] text-calm-muted">{tx('Para ti', 'For you')}</h3>
       <div className="grid grid-cols-3 gap-3">
         {TILES.map(([key, es, en]) => {
           const meta = FOR_YOU_META[key];
@@ -34,15 +28,6 @@ export default function HomeForYouSection() {
             </Link>
           );
         })}
-      </div>
-      <div className="mt-8 flex items-center justify-between">
-        <Label>{tx('Empieza a leer', 'Start reading')}</Label>
-        <Link to="/biblia" className="mb-3 font-body text-sm font-medium text-calm-gold">{tx('Todos los libros', 'All books')}</Link>
-      </div>
-      <div className="calm-chip-strip">
-        {BOOKS.map(([es, en, id]) => (
-          <Link key={id} to={`/biblia?book=${id}&chapter=1`} className="card-soft inline-flex min-h-12 items-center px-5 font-display text-base text-calm-ink">{tx(es, en)}</Link>
-        ))}
       </div>
     </section>
   );
