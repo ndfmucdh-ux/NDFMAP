@@ -3,6 +3,7 @@ import { Sun, ChevronRight, BookOpen, Map, Heart, Leaf } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
 import { getTodayVerse } from '@/components/bible/VerseOfTheDay';
 import useTx from '@/components/conectar/useTx';
+import { verseLinkFromRef } from '@/lib/verseLink';
 
 const TILES = [
   { to: '/crecer?area=biblia', icon: BookOpen, es: ['Lectura de hoy', 'Continúa con propósito.'], en: ['Today’s reading', 'Continue with purpose.'], img: 'https://images.unsplash.com/photo-1559386484-97dfc0e15539?w=800&q=70' },
@@ -30,7 +31,7 @@ export default function HomeVerseSection() {
           <p className="inline-flex items-center gap-2 font-body text-[11px] font-semibold uppercase tracking-[0.25em] text-[#E8D9B5]"><Sun size={15} className="animate-pulse motion-reduce:animate-none" />{tx('Versículo del día', 'Verse of the day')}</p>
           <p className="mt-5 font-display text-2xl leading-snug text-[#FAF5EB] sm:text-4xl">{verse.text}</p>
           <div className="mx-auto mt-6 flex max-w-sm items-center gap-3" aria-hidden="true"><span className="h-px flex-1 bg-[#D9B972]/60" /><span className="font-display text-lg text-[#D9B972]">{verse.ref}</span><span className="h-px flex-1 bg-[#D9B972]/60" /></div>
-          <Link to="/crecer?area=biblia" className="mt-6 inline-flex min-h-11 items-center gap-1 rounded-full border border-[#D9B972] px-6 font-body text-sm font-medium text-[#F0DFB0] hover:bg-[#D9B972]/15">{tx('Leer más', 'Read more')}<ChevronRight size={16} /></Link>
+          <Link to={verseLinkFromRef(verse.ref)} className="mt-6 inline-flex min-h-11 items-center gap-1 rounded-full border border-[#D9B972] px-6 font-body text-sm font-medium text-[#F0DFB0] hover:bg-[#D9B972]/15">{tx('Leer más', 'Read more')}<ChevronRight size={16} /></Link>
         </div>
       </article>
 

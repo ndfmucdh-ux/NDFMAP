@@ -655,7 +655,7 @@ export default function BibliaPage() {
                   </button>
                   <div className="min-w-0">
                     <p className="font-body text-[11px] font-semibold uppercase tracking-[0.3em] text-calm-accent">— {t('bible.chapter') === 'bible.chapter' ? 'Capítulo' : t('bible.chapter')} {chapter} —</p>
-                    <h2 className="mt-1 font-display text-[36px] font-medium leading-none text-calm-ink md:text-[60px]">{book.name}</h2>
+                    <h2 className="mt-1 font-display text-[36px] font-medium leading-[1.2] pb-1 text-calm-ink md:text-[60px]">{book.name}</h2>
                   </div>
                   <button disabled={chapter === book.chapters || loading} aria-label={t('bible.nextChapter')} onClick={() => { setChapter(c => Math.min(book.chapters, c + 1)); setVerses([]); }} className={`w-11 h-11 rounded-full flex items-center justify-center transition-all bg-calm-sand hover:bg-calm-line text-calm-muted disabled:opacity-30`}>
                     <ChevronRight size={18} />

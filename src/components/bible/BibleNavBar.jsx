@@ -52,7 +52,7 @@ export default function BibleNavBar({
         {/* Book */}
         <button onClick={() => toggle("book")} aria-label={`${t('bible.book')}: ${book.name}`} aria-expanded={openPanel === "book"}
           className={`flex-1 flex items-center justify-between gap-1 min-h-11 px-3 py-2.5 rounded-xl font-serif font-bold text-[14px] transition-colors min-w-0 ${openPanel === "book" ? activeBg : `${text} ${hoverBg}`}`}>
-          <span className="truncate">{book.name}</span>
+          <span className="truncate py-0.5 leading-[1.4]">{book.name}</span>
           <ChevronDown size={13} className={`${muted} shrink-0 transition-transform ${openPanel === "book" ? "rotate-180" : ""}`} />
         </button>
 
