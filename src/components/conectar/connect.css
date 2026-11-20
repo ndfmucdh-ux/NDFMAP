@@ -20,3 +20,11 @@
 .connect-article strong { color: hsl(var(--calm-sage)); }
 .connect-article blockquote { border-left: 3px solid hsl(var(--calm-sage)); background: hsl(var(--calm-sand)); padding: 1rem 1.25rem; border-radius: 0 1rem 1rem 0; margin-bottom: 1.25rem; }
 .connect-article a { color: hsl(var(--calm-sage)); text-decoration: underline; }
+
+/* Veritas-style heroes: black, white and a gold hairline. */
+.connect-hero, .legacy-photo-hero { background-color: #000 !important; }
+.connect-hero > .absolute > div[class*='bg-gradient'], .legacy-photo-hero > .absolute > div[class*='bg-gradient'] { background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.65) 60%, #000 100%) !important; }
+.connect-hero h1, .legacy-photo-hero h1 { font-family: var(--font-display) !important; font-weight: 500 !important; letter-spacing: 0.01em; color: #FAF5EB !important; background: none !important; -webkit-text-fill-color: #FAF5EB !important; }
+.connect-hero h1::after, .legacy-photo-hero h1::after { content: ''; display: block; width: 4rem; height: 1px; margin: 1rem auto 0; background: hsl(36 40% 62% / 0.75); }
+.connect-hero-tag { font-family: 'Cinzel', serif; letter-spacing: 0.3em; color: hsl(36 40% 62%) !important; }
+.connect-back { border-color: rgba(255,255,255,0.25) !important; background-color: rgba(0,0,0,0.45) !important; }

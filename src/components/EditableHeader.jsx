@@ -76,7 +76,7 @@ export default function EditableHeader({
     <>
       <div className="absolute inset-0">
         <img src={data.image_url} alt="" className="w-full h-full object-cover"
-          style={{ objectPosition: `${data.image_position_x}% ${data.image_position_y}%`, transform: data.image_scale !== 100 ? `scale(${data.image_scale / 100})` : undefined, transformOrigin: `${data.image_position_x}% ${data.image_position_y}%`, filter: "brightness(0.75) saturate(1.35)" }} />
+          style={{ objectPosition: `${data.image_position_x}% ${data.image_position_y}%`, transform: data.image_scale !== 100 ? `scale(${data.image_scale / 100})` : undefined, transformOrigin: `${data.image_position_x}% ${data.image_position_y}%`, filter: "grayscale(1) contrast(1.1) brightness(0.55)" }} />
         <div className="absolute inset-0 bg-gradient-to-b from-[#1A1714]/40 via-[#1A1714]/55 to-ndfm-dark" />
       </div>
       

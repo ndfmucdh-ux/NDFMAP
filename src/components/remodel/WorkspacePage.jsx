@@ -24,7 +24,7 @@ export default function WorkspacePage({ title, titleEn, description, description
   return <SpaceFrame title={title} titleEn={titleEn} description={description} descriptionEn={descriptionEn} image={image} eyebrow={eyebrow} eyebrowEn={eyebrowEn}>
     <div className="max-w-6xl mx-auto px-5 lg:px-10">
       <nav aria-label={`${localizedTitle}: ${t('common.explore')}`} className="space-tabs flex gap-6 overflow-x-auto border-b border-calm-line">
-        {localizedTabs.map(tab => <Link key={tab.id} to={href(tab)} aria-current={selected.id === tab.id ? 'page' : undefined} className={`inline-flex items-center justify-center min-h-12 shrink-0 border-b-2 px-1 text-[15px] font-body transition-colors ${selected.id === tab.id ? 'border-calm-sage text-calm-sage font-semibold' : 'border-transparent text-calm-muted hover:text-calm-ink'}`}>{tab.label}</Link>)}
+        {localizedTabs.map(tab => <Link key={tab.id} to={href(tab)} aria-current={selected.id === tab.id ? 'page' : undefined} className={`inline-flex items-center justify-center min-h-12 shrink-0 border-b-2 px-1 font-cinzel text-[13px] tracking-wide transition-colors ${selected.id === tab.id ? 'border-calm-gold text-calm-gold font-semibold' : 'border-transparent text-calm-muted hover:text-calm-ink'}`}>{tab.label}</Link>)}
         <SpaceSearchButton />
       </nav>
       <p className="text-calm-muted text-sm py-5">{selected.description}</p>
