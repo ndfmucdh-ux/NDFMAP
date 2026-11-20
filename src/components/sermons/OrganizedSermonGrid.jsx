@@ -4,14 +4,7 @@ import { Star, Calendar, ChevronDown, ChevronRight, BookOpen, Flame, Sparkles, X
 import SermonExpandableCard from "./SermonExpandableCard";
 
 const SERIES_COLORS = [
-  { border: "border-amber-500/25", bg: "from-amber-500/15 to-amber-600/5", text: "text-amber-400", pill: "bg-amber-500/15 text-amber-300 border-amber-500/25" },
-  { border: "border-sky-500/25", bg: "from-sky-500/15 to-cyan-500/5", text: "text-sky-400", pill: "bg-sky-500/15 text-sky-300 border-sky-500/25" },
-  { border: "border-purple-500/25", bg: "from-purple-500/15 to-indigo-500/5", text: "text-purple-400", pill: "bg-purple-500/15 text-purple-300 border-purple-500/25" },
-  { border: "border-emerald-500/25", bg: "from-emerald-500/15 to-teal-500/5", text: "text-emerald-400", pill: "bg-emerald-500/15 text-emerald-300 border-emerald-500/25" },
-  { border: "border-rose-500/25", bg: "from-rose-500/15 to-pink-500/5", text: "text-rose-400", pill: "bg-rose-500/15 text-rose-300 border-rose-500/25" },
-  { border: "border-orange-500/25", bg: "from-orange-500/15 to-red-500/5", text: "text-orange-400", pill: "bg-orange-500/15 text-orange-300 border-orange-500/25" },
-  { border: "border-indigo-500/25", bg: "from-indigo-500/15 to-violet-500/5", text: "text-indigo-400", pill: "bg-indigo-500/15 text-indigo-300 border-indigo-500/25" },
-  { border: "border-fuchsia-500/25", bg: "from-fuchsia-500/15 to-pink-500/5", text: "text-fuchsia-400", pill: "bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/25" },
+  { border: "border-[#D9B972]/30", bg: "from-[#D9B972]/15 to-[#D9B972]/5", text: "text-[#D9B972]", pill: "bg-[#D9B972]/15 text-[#D9B972] border-[#D9B972]/30" },
 ];
 
 const TABS = [
