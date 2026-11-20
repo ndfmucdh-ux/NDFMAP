@@ -7,11 +7,11 @@ class MyViewController: CAPBridgeViewController {
         
         // Match exact app background — eliminates the last micro-flash during iOS swipe-back
         // Follows the device appearance like the web app's default theme:
-        // night slate #1E2430 / day cream #EFECE7 (never white behind a swipe).
+        // night #1C1A18 / day cream #F8F5F0 (the current remodel palette, never white behind a swipe).
         let bgColor = UIColor { traits in
             traits.userInterfaceStyle == .dark
-                ? UIColor(red: 30/255, green: 36/255, blue: 48/255, alpha: 1.0)
-                : UIColor(red: 239/255, green: 236/255, blue: 231/255, alpha: 1.0)
+                ? UIColor(red: 28/255, green: 26/255, blue: 24/255, alpha: 1.0)
+                : UIColor(red: 248/255, green: 245/255, blue: 240/255, alpha: 1.0)
         }
         
         webView?.backgroundColor = bgColor
