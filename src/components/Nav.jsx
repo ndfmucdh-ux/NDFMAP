@@ -96,7 +96,9 @@ export default function Nav() {
   };
 
   if (embedded) return null;
-  if (location.pathname !== '/') return <><CalmHomeHeader /><SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} /></>;
+  // Every other page gets its header from the app shell (AppChrome); only Home draws its own floating one.
+  if (location.pathname === '/home') return <><CalmHomeHeader /><SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} /></>;
+  if (location.pathname !== '/') return <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />;
 
   return (
     <>

@@ -17,6 +17,10 @@ import PageLoader from './PageLoader';
 import DesktopSideNav from '@/components/navigation/DesktopSideNav';
 import ScrollToTop from './ScrollToTop';
 import LiveTranslator from '@/components/i18n/LiveTranslator';
+import CalmHomeHeader from '@/components/home/CalmHomeHeader';
+
+// Home draws its own floating header; sign-in screens have no app bar.
+const HEADERLESS = ['/home', '/login', '/register', '/forgot-password', '/reset-password', '/onboarding', '/unsubscribe'];
 
 const DiagnosticsLayer = import.meta.env.DEV
   ? lazyWithRetry(() => import('@/app/forensics/DiagnosticsLayer'))
@@ -25,6 +29,7 @@ const DiagnosticsLayer = import.meta.env.DEV
 export default function AppChrome() {
   const pathname = useLocation().pathname;
   const isLanding = pathname === '/';
+  const showHeader = !isLanding && !HEADERLESS.includes(pathname);
   // Keep the page surface (html bg, status-bar colour) in sync with landing vs app.
   useLayoutEffect(() => { applyTheme(initialTheme()); }, [isLanding]);
   return (
@@ -44,6 +49,7 @@ export default function AppChrome() {
               <DiagnosticsLayer />
             </Suspense>
           )}
+          {showHeader && <CalmHomeHeader />}
           {!isLanding && <DeferredGlobalChrome placement="route" />}
           <main id="main-content" tabIndex={-1} className={isLanding ? 'no-global-pad bg-ndfm-dark focus:outline-none' : 'min-h-screen no-global-pad bg-calm-bg focus:outline-none'}>
             <RouteErrorBoundary>
