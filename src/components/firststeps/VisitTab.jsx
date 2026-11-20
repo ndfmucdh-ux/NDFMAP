@@ -37,13 +37,13 @@ export default function VisitTab() {
         <h2 className={H2}>{tx("Nuestros servicios", "Our services")}</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {SERVICES.map(({ icon: Icon, es, en, whenEs, whenEn }) => (
-            <div key={es} className="flex items-center gap-4 rounded-2xl border bg-calm-paper p-4" style={GOLD_BORDER}>
+            <Link key={es} to="/calendario" className="calm-tile-pulse gold-glow group relative flex items-center gap-4 rounded-2xl border bg-calm-paper p-4 transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:transition-none" style={GOLD_BORDER}>
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#D9B972]/50"><Icon size={20} strokeWidth={1.4} className="text-[#D9B972]" /></span>
               <div className="min-w-0">
                 <h3 className="font-display text-xl leading-tight text-calm-ink">{tx(es, en)}</h3>
                 <p className="mt-0.5 flex items-center gap-1.5 font-body text-xs text-calm-muted"><Clock size={13} className="text-[#D9B972]" />{tx(whenEs, whenEn)}</p>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </section>

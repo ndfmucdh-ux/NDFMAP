@@ -37,12 +37,12 @@ export default function WelcomeClassTab() {
       </section>
 
       <section className="space-y-3">
-        {[{ Icon: Calendar, title: when, sub: nextClass ? nextClass.title : tx("Anunciaremos la próxima fecha aquí.", "We will announce the next date here.") },
-          { Icon: MapPin, title: nextClass?.location || "Nación de Fe Michigan", sub: "1601 Arboretum Dr SE 304, Grand Rapids, MI 49546" }].map(({ Icon, title, sub }) => (
-          <div key={sub} className="flex items-center gap-4 rounded-2xl border bg-calm-paper p-4" style={GOLD_BORDER}>
+        {[{ Icon: Calendar, title: when, sub: nextClass ? nextClass.title : tx("Anunciaremos la próxima fecha aquí.", "We will announce the next date here."), href: "/calendario" },
+          { Icon: MapPin, title: nextClass?.location || "Nación de Fe Michigan", sub: "1601 Arboretum Dr SE 304, Grand Rapids, MI 49546", href: "https://www.google.com/maps/search/?api=1&query=1601+Arboretum+Dr+SE+304+Grand+Rapids+MI+49546" }].map(({ Icon, title, sub, href }) => (
+          <a key={sub} href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="calm-tile-pulse gold-glow group relative flex items-center gap-4 rounded-2xl border bg-calm-paper p-4 transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:transition-none" style={GOLD_BORDER}>
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#D9B972]/50"><Icon size={20} strokeWidth={1.4} className="text-[#D9B972]" /></span>
             <div className="min-w-0"><p className="font-display text-xl leading-tight text-calm-ink">{title}</p><p className="font-body text-xs text-calm-muted">{sub}</p></div>
-          </div>
+          </a>
         ))}
       </section>
 
