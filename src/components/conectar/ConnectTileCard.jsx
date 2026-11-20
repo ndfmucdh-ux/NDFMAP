@@ -1,17 +1,20 @@
 import { Link } from 'react-router-dom';
-import { ChevronRight, Edit, EyeOff } from 'lucide-react';
+import { ChevronRight, Edit, EyeOff, Eye } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import useTx from './useTx';
+import useLongPressReveal from '@/hooks/useLongPressReveal';
 import { CARD, PHOTO, SHADE } from '@/components/home/veritasCard';
 
-/** Destination card in the home-screen style: black-and-white photo, gold hairline, gold glow. */
-export default function ConnectTileCard({ section, onEdit, onHide }) {
+/** Destination card in the home-screen style. Admins press and hold to reveal edit/hide tools. */
+export default function ConnectTileCard({ section, onEdit, onHide, onShow }) {
   const { getLocalizedField } = useLanguage();
   const tx = useTx();
   const label = getLocalizedField(section, 'label');
+  const tools = useLongPressReveal(Boolean(onEdit));
   return (
-    <div>
-      <Link to={section.href} className={`${CARD} flex min-h-[8.5rem] flex-col justify-end p-4`}>
+    <div {...tools.bind} className={section.hidden ? 'opacity-60' : ''}>
+      <Link to={section.href} onClick={(e) => { if (tools.consumed()) e.preventDefault(); }} draggable={false}
+        className={`${CARD} flex min-h-[8.5rem] flex-col justify-end p-4`}>
         {section.image && <img src={section.image} alt="" loading="lazy" className={PHOTO} />}
         <div className={SHADE} />
         <div className="relative flex items-end justify-between gap-3">
@@ -23,10 +26,12 @@ export default function ConnectTileCard({ section, onEdit, onHide }) {
         </div>
         <span className="sr-only">{tx('Entrar', 'Enter')} {label}</span>
       </Link>
-      {onEdit && (
+      {tools.show && (
         <div className="mt-1 flex gap-1">
-          <button type="button" onClick={onEdit} aria-label={`${tx('Editar', 'Edit')} ${label}`} className="min-h-11 px-3 text-calm-muted hover:text-calm-sage"><Edit size={16} /></button>
-          <button type="button" onClick={onHide} aria-label={`${tx('Ocultar', 'Hide')} ${label}`} className="min-h-11 px-3 text-calm-muted hover:text-calm-sage"><EyeOff size={16} /></button>
+          <button type="button" onClick={() => { tools.hide(); onEdit(); }} aria-label={`${tx('Editar', 'Edit')} ${label}`} className="min-h-11 px-3 text-calm-muted hover:text-[#D9B972]"><Edit size={16} /></button>
+          {section.hidden
+            ? <button type="button" onClick={() => { tools.hide(); onShow(); }} aria-label={`${tx('Mostrar', 'Show')} ${label}`} className="min-h-11 px-3 text-calm-muted hover:text-[#D9B972]"><Eye size={16} /></button>
+            : <button type="button" onClick={() => { tools.hide(); onHide(); }} aria-label={`${tx('Ocultar', 'Hide')} ${label}`} className="min-h-11 px-3 text-calm-muted hover:text-[#D9B972]"><EyeOff size={16} /></button>}
         </div>
       )}
     </div>

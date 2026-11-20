@@ -29,8 +29,8 @@ export default function HeaderAvatar() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button type="button" aria-label={t('nav.groups.profile')} className="calm-avatar gold-glow flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-calm-sage bg-calm-sand shadow-md transition-transform hover:scale-105 active:scale-95">
-          {user?.avatar_url ? <img src={user.avatar_url} alt="" className="h-full w-full object-cover" /> : <User size={20} strokeWidth={2} className="text-calm-sage" />}
+        <button type="button" aria-label={t('nav.groups.profile')} className="calm-avatar gold-glow flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border-0 bg-calm-sand shadow-md transition-transform hover:scale-105 active:scale-95">
+          {user?.avatar_url ? <img src={user.avatar_url} alt="" className="h-full w-full object-cover" /> : <User size={20} strokeWidth={2} className="text-[#D9B972]" />}
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="z-[300] min-w-[12rem] border-calm-line bg-calm-paper text-calm-ink">

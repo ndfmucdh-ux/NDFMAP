@@ -43,7 +43,10 @@ export default function ComunidadHub() {
     setEditing(null);
   };
   const hideTile = (href) => persist(sections.map(s => (s.href === href ? { ...s, hidden: true } : s)));
-  const visible = visibleNavigation(sections.filter(s => !s.hidden));
+  const showTile = (href) => persist(sections.map(s => (s.href === href ? { ...s, hidden: false } : s)));
+  const showAll = () => persist(sections.map(s => ({ ...s, hidden: false })));
+  const hiddenCount = sections.filter(s => s.hidden).length;
+  const visible = visibleNavigation(sections.filter(s => isAdmin || !s.hidden));
 
   return (
     <SpaceFrame showHeader={false}>
@@ -56,6 +59,11 @@ export default function ComunidadHub() {
       </ConnectHero>
 
       <main className="mx-auto max-w-6xl space-y-8 px-5 py-8 lg:px-10 lg:py-12">
+        {isAdmin && hiddenCount > 0 && (
+          <button type="button" onClick={showAll} className="gold-glow flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D9B972]/40 px-4 font-body text-sm font-semibold text-[#D9B972]">
+            {tx(`${hiddenCount} tarjetas ocultas · Mostrar todas`, `${hiddenCount} hidden cards · Show all`)}
+          </button>
+        )}
         <ConnectNewsStrip />
         {CONNECT_GROUPS.map(group => {
           const items = visible.filter(s => s.group === group.id);
@@ -64,7 +72,7 @@ export default function ComunidadHub() {
             <section key={group.id} aria-labelledby={`connect-${group.id}`}>
               <h2 id={`connect-${group.id}`} className="metal-title mb-3 font-body text-[11px] font-semibold uppercase tracking-[0.2em]">{tx(group.label, group.label_en)}</h2>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {items.map(s => <ConnectTileCard key={s.href} section={s} onEdit={isAdmin ? () => setEditing(s) : undefined} onHide={() => hideTile(s.href)} />)}
+                {items.map(s => <ConnectTileCard key={s.href} section={s} onEdit={isAdmin ? () => setEditing(s) : undefined} onHide={() => hideTile(s.href)} onShow={() => showTile(s.href)} />)}
               </div>
             </section>
           );

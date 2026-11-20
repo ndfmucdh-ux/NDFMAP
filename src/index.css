@@ -59,8 +59,8 @@
   .btn-primary, .btn-highlight, .btn-secondary, .btn-ghost {
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-body text-sm font-semibold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] motion-reduce:transition-none;
   }
-  .btn-primary { background-color: var(--accent); color: var(--on-accent); }
-  .btn-primary:hover { background-color: var(--accent-hover); }
+  .btn-primary { background-color: #D9B972; color: #1c1a18; }
+  .btn-primary:hover { background-color: #E3C77F; }
   .btn-highlight { background-color: var(--highlight); color: var(--on-highlight); }
   .btn-highlight:hover { background-color: var(--highlight-hover); }
   .btn-secondary { background-color: var(--surface); color: var(--text); border: 1px solid var(--border); }
@@ -69,6 +69,8 @@
   .btn-ghost:hover { background-color: var(--surface-hover); }
   .card-soft { background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
 }
+/* Solid green action buttons become gold app-wide. */
+button.bg-calm-sage, a.bg-calm-sage, [role="button"].bg-calm-sage { background-color: #D9B972 !important; color: #1c1a18 !important; }
 .text-on-image { color: var(--text-on-image); text-shadow: var(--text-on-image-shadow); }
 
 /* Theme switch: a short colour fade, only while the class is present (added by the toggle). */

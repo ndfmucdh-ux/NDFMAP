@@ -1,11 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import { Headphones, Play, Pause, SkipBack, SkipForward, X } from "lucide-react";
 import ModalPortal from "@/components/shared/ModalPortal";
+import useSmoothDrag from "@/hooks/useSmoothDrag";
 
 const RATES = [0.75, 1, 1.25, 1.5];
 
 /** Floating chapter audio: a headphones button that opens a mini player docked above the tab bar. */
 export default function BibleAudioPlayer({ bookName, chapter, verses }) {
+  const drag = useSmoothDrag("ndfm_audio_btn_pos", { side: "right", bottom: 268 });
   const [playing, setPlaying] = useState(false);
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
@@ -50,10 +52,10 @@ export default function BibleAudioPlayer({ bookName, chapter, verses }) {
   return (
     <ModalPortal lock={false}>
       {!open && (
-        <button onClick={() => setOpen(true)} aria-label="Escuchar capítulo"
-          className="fixed right-3 z-[85] flex h-12 w-12 items-center justify-center rounded-full border border-calm-line bg-calm-paper text-calm-sage shadow-soft"
-          style={{ bottom: "calc(env(safe-area-inset-bottom) + 268px)" }}>
-          <Headphones size={20} />
+        <button ref={drag.ref} {...drag.handlers} onClick={() => { if (!drag.wasDragged()) setOpen(true); }} aria-label="Escuchar capítulo"
+          className="gold-glow fixed z-[85] flex h-12 w-12 touch-none items-center justify-center rounded-full border border-[#D9B972]/50 bg-calm-paper text-[#D9B972] shadow-soft"
+          style={{ [drag.pos.side]: 12, bottom: `calc(env(safe-area-inset-bottom) + ${drag.pos.bottom}px)` }}>
+          <Headphones size={20} style={{ color: '#D9B972' }} />
         </button>
       )}
       {open && (
