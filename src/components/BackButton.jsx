@@ -31,7 +31,8 @@ export default function BackButton({ fallback = "/home", iconOnly = false }) {
     }
   };
 
-  if (embedded) return null;
+  // In-page pills are retired: the header (iconOnly) is the single back control.
+  if (embedded || !iconOnly) return null;
   return (
     <button
       type="button"

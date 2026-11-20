@@ -1,16 +1,20 @@
 import { motion } from "framer-motion";
 import { Heart, Users, Bell, Wand2, CheckCircle2, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import useLongPressReveal from "@/hooks/useLongPressReveal";
 
 export default function PrayerRequestCard({ p, i, user, isAdmin, tab, notifyingId, aiGeneratingId, onPray, onAnswered, onNotify, onAiPrayer }) {
+  // Admin tools stay hidden until a long-press on the card.
+  const tools = useLongPressReveal(Boolean(isAdmin && tab === "activo"));
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}
-      className="card-soft flex items-start gap-5 p-5 md:p-7"
+      {...tools.bind}
+      className="gold-glow flex items-start gap-3 rounded-2xl border border-[#D9B972]/30 bg-calm-paper p-4"
     >
       <div className="flex-1">
-        <div className="flex flex-wrap items-center gap-3 mb-4">
-          <span className="whitespace-nowrap font-body font-semibold text-calm-paper text-[11px] uppercase tracking-widest bg-calm-sage px-3 py-1 rounded-full">{p.categoria}</span>
+        <div className="flex flex-wrap items-center gap-2 mb-2">
+          <span className="whitespace-nowrap font-body font-semibold text-[#1c1a18] text-[10px] uppercase tracking-widest bg-[#D9B972] px-2.5 py-0.5 rounded-full">{p.categoria}</span>
           {p.privacy && p.privacy !== "publica" && <span className="font-sans text-[9px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap bg-calm-sand text-calm-muted border border-calm-line">{p.privacy === "lideres" ? "🔒 Líderes" : "🤫 Privada"}</span>}
           {p.assigned_intercessor && <span className="font-sans text-[9px] font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-400 border border-purple-500/20">🙏 Intercesor asignado</span>}
           <span className="font-body font-semibold text-[13px] text-calm-ink flex items-center gap-2">
@@ -18,7 +22,7 @@ export default function PrayerRequestCard({ p, i, user, isAdmin, tab, notifyingI
           </span>
           {p.created_date && <span className="font-body text-[12px] text-calm-muted md:ml-auto">{new Date(p.created_date).toLocaleDateString()}</span>}
         </div>
-        <p className="font-display text-calm-ink text-[20px] md:text-[22px] leading-relaxed mb-4">"{p.texto}"</p>
+        <p className="font-display text-calm-ink text-[17px] md:text-[19px] leading-snug">"{p.texto}"</p>
       </div>
 
       <div className="flex flex-col gap-2 shrink-0">
@@ -26,14 +30,14 @@ export default function PrayerRequestCard({ p, i, user, isAdmin, tab, notifyingI
           onClick={() => onPray(p)}
           aria-label="Estoy orando por esta petición"
           aria-pressed={!!user && p.praying_by?.includes(user.email)}
-          className={`flex flex-col items-center justify-center gap-2 w-[72px] h-[72px] rounded-2xl transition-all shadow-lg border ${p.praying_count > 0 ? 'bg-calm-sage/15 border-calm-sage text-calm-sage' : 'bg-calm-sand border-calm-line text-calm-muted hover:bg-ndfm-gold/10 hover:border-ndfm-gold/40 hover:text-ndfm-gold'}`}
+          className={`flex flex-col items-center justify-center gap-1 w-14 h-14 rounded-xl transition-all shadow-lg border ${p.praying_count > 0 ? 'bg-calm-sage/15 border-calm-sage text-calm-sage' : 'bg-calm-sand border-calm-line text-calm-muted hover:bg-ndfm-gold/10 hover:border-ndfm-gold/40 hover:text-ndfm-gold'}`}
         >
           <Heart size={24} className={p.praying_count > 0 ? "fill-calm-sage" : ""} />
           <span className="font-sans text-[13px] font-black">{p.praying_count || 0}</span>
         </button>
 
         {!isAdmin && user?.id && p.created_by_id === user.id && tab === 'activo' && <button onClick={() => onAnswered(p)} className="min-h-11 text-sm text-calm-sage underline">Respondida</button>}
-        {isAdmin && tab === "activo" && (
+        {isAdmin && tools.show && tab === "activo" && (
           <>
             <button
               onClick={() => onNotify(p)}

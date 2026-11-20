@@ -1,4 +1,5 @@
 import { BookOpen, Edit, Trash2, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import useLongPressReveal from '@/hooks/useLongPressReveal';
 import { CARD, PHOTO, SHADE } from '@/components/home/veritasCard';
 
@@ -7,7 +8,7 @@ export default function SeriesCard({ s, isAdmin, onEdit, onDelete }) {
   const tools = useLongPressReveal(isAdmin);
   return (
     <div {...tools.bind}>
-      <a href={`/mensajes?area=mensajes&serie=${encodeURIComponent(s.title)}`} onClick={(e) => { if (tools.consumed()) e.preventDefault(); }} draggable={false}
+      <Link to={`/mensajes?area=mensajes&serie=${encodeURIComponent(s.title)}`} onClick={(e) => { if (tools.consumed()) e.preventDefault(); }} draggable={false}
         className={`${CARD} flex min-h-[9.5rem] flex-col justify-end p-4`}>
         <img src={s.image || 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=70'} alt="" loading="lazy" className={PHOTO} />
         <div className={SHADE} />
@@ -20,7 +21,7 @@ export default function SeriesCard({ s, isAdmin, onEdit, onDelete }) {
           </div>
           <ChevronRight size={20} className="shrink-0 text-[#D9B972]" aria-hidden="true" />
         </div>
-      </a>
+      </Link>
       {tools.show && (
         <div className="mt-1 flex gap-1">
           <button onClick={(e) => { tools.hide(); onEdit(e, s); }} aria-label="Editar serie" className="flex h-10 w-10 items-center justify-center rounded-full text-calm-muted hover:text-[#D9B972]"><Edit size={16} /></button>

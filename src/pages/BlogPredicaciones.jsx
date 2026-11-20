@@ -11,7 +11,7 @@ import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import ConnectHero from "@/components/conectar/ConnectHero";
 import { calmHeroGhost } from "@/components/conectar/connectStyles";
@@ -39,7 +39,7 @@ export default function BlogPredicaciones() {
   const [categories, setCategories] = useState(["Todos", "Identidad", "Reino", "Paternidad", "Comunidad"]);
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [searchQuery, setSearchQuery] = useState(() => new URLSearchParams(window.location.search).get('search') || '');
-  const seriesFilter = new URLSearchParams(window.location.search).get('serie') || '';
+  const seriesFilter = useSearchParams()[0].get('serie') || '';
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(true);
   const ref = useRef(null);
@@ -52,8 +52,16 @@ export default function BlogPredicaciones() {
 
   const loadData = async () => {
     try {
+      const loadAllSermons = async () => {
+        const all = [];
+        for (let skip = 0; ; skip += 200) {
+          const page = await base44.entities.Sermon.list("-created_date", 200, skip);
+          all.push(...page);
+          if (page.length < 200) return all;
+        }
+      };
       const [sermonsData, preachersData] = await Promise.all([
-        base44.entities.Sermon.list("-created_date", 100),
+        loadAllSermons(),
         base44.entities.Predicador.list("-created_date", 100)
       ]);
       setSermons(sermonsData.filter(s => s.network !== 'fcd'));

@@ -8,28 +8,27 @@ function badgeFor(points) {
   return null;
 }
 
+/** Compact Veritas member row: black-and-white avatar, gold role, contact on the right. */
 export default function MemberDirectoryCard({ member, onContact, contactLabel = 'Contactar' }) {
   const pts = member.points || 0;
   const badge = badgeFor(pts);
   const name = member.profile_name || member.full_name || 'Miembro';
   return (
-    <article className="rounded-2xl border border-calm-line bg-calm-paper p-5 transition-colors hover:border-calm-sage">
-      <div className="flex items-center gap-4">
-        <div className="relative h-14 w-14 shrink-0 rounded-full border border-calm-line bg-calm-sand">
-          {member.avatar_url ? <img src={member.avatar_url} alt="" className="h-full w-full rounded-full object-cover" /> : <User size={22} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-calm-sage" />}
-          {badge && <span title={badge.text} className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border border-calm-line bg-calm-paper text-[11px]">{badge.icon}</span>}
-        </div>
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-heading text-base font-semibold text-calm-ink" title={name}>{name}</p>
-          <div className="mt-1 flex items-center gap-2">
-            <span className="rounded-full bg-calm-sand px-2 py-0.5 font-body text-[11px] font-semibold uppercase tracking-wider text-calm-sage">{member.role || 'Miembro'}</span>
-            {pts > 0 && <span className="flex items-center gap-1 font-body text-xs font-semibold text-calm-accent"><Zap size={11} /> {pts}</span>}
-          </div>
+    <article className="gold-glow flex items-center gap-3 rounded-2xl border border-[#D9B972]/30 bg-calm-paper p-3">
+      <div className="relative h-12 w-12 shrink-0 rounded-full border border-[#D9B972]/40 bg-calm-sand">
+        {member.avatar_url ? <img src={member.avatar_url} alt="" className="h-full w-full rounded-full object-cover [filter:grayscale(1)_contrast(1.1)]" /> : <User size={20} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[#D9B972]" />}
+        {badge && <span title={badge.text} className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-calm-line bg-calm-paper text-[10px]">{badge.icon}</span>}
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="truncate font-display text-base font-medium normal-case tracking-normal text-calm-ink" title={name}>{name}</p>
+        <div className="mt-0.5 flex items-center gap-2">
+          <span className="font-body text-[10px] font-semibold uppercase tracking-wider text-[#D9B972]">{member.role || 'Miembro'}</span>
+          {pts > 0 && <span className="flex items-center gap-1 font-body text-[11px] font-semibold text-calm-muted"><Zap size={10} /> {pts}</span>}
         </div>
       </div>
       {!member.is_me && onContact && (
-        <button type="button" onClick={() => onContact(member)} className="mt-4 flex w-full items-center justify-center gap-2 border-t border-calm-line pt-3 font-body text-sm font-semibold text-calm-sage hover:text-calm-accent">
-          <Mail size={14} className="shrink-0" /> {contactLabel}
+        <button type="button" onClick={() => onContact(member)} aria-label={`${contactLabel}: ${name}`} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#D9B972] px-3.5 font-body text-xs font-semibold text-[#1c1a18]">
+          <Mail size={13} className="shrink-0" /> {contactLabel}
         </button>
       )}
     </article>
