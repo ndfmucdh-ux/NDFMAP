@@ -289,7 +289,10 @@ html.theme-night :is(.calm-hero-fixed, .connect-hero, .legacy-photo-hero) {
   --calm-paper: 40 27% 97%; --calm-sand: 38 25% 89%; --calm-ink: 225 10% 10%;
   --calm-slate: 217 20% 22%; --calm-line: 37 15% 81%; --calm-muted: 220 10% 35%;
 }
-.connect-hero h1, .calm-hero-fixed h1, .connect-hero h2 { color: #FAF5EB !important; }
+.connect-hero h1, .calm-hero-fixed h1, .connect-hero h2 { color: #D9B972 !important; }
+/* Every hero title and hero wording is gold, in the display serif. */
+:is(.connect-hero, .legacy-photo-hero, .legacy-page-hero, .calm-hero-fixed) :is(h1, h2, .legacy-hero-copy, .connect-hero-tag) { color: #D9B972 !important; -webkit-text-fill-color: #D9B972 !important; background: none !important; font-family: var(--font-display) !important; }
+:is(.global-remodel, .embedded-space, .calm-space) .bg-ndfm-deeper:has(> .absolute img) :is(h1, h2, p):not([class*='text-ndfm-gold']) { color: #D9B972 !important; -webkit-text-fill-color: #D9B972 !important; font-family: var(--font-display) !important; }
 @media (max-width: 640px) { .connect-hero { padding: 4.25rem 1.25rem 1.75rem; } .connect-hero h1 { font-size: 30px !important; } }
 /* Night reading surfaces (devotional / class modals) inherit the same tokens. */
 .sanctuary-night .clase-content :is(h3) { font-family: var(--font-heading); }

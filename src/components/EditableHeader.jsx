@@ -38,7 +38,7 @@ export default function EditableHeader({
       if (res.length > 0) {
         setDbRecord(res[0]);
         setData({
-          title: res[0].title || defaultTitle,
+          title: defaultTitle,
           subtitle: res[0].subtitle || defaultSubtitle,
           tag: res[0].tag || defaultTag,
           image_url: res[0].image_url || defaultImage,
