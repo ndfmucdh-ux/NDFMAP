@@ -171,7 +171,7 @@ export default function ClasesDiscipulado() {
       <Nav />
       <MobileHeader title="Clases de Discipulado" />
 
-      <ConnectHero pageId="clases-discipulado" back="/home" backLabel="Inicio" tag="Discipulado"
+      <ConnectHero mono pageId="clases-discipulado" back="/crecer" backLabel="Crecer" tag="Discipulado"
         title="Clases de Discipulado"
         subtitle={`${allClasses.length} clases completas ordenadas por nivel de madurez espiritual — desde nuevos creyentes hasta discipulado avanzado.`}
         image="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&q=80" />

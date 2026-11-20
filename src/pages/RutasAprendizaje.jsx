@@ -4,7 +4,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import BackButton from "../components/BackButton";
 import MobileHeader from "../components/MobileHeader";
-import EditableHeader from "../components/EditableHeader";
+import ConnectHero from "@/components/conectar/ConnectHero";
 import { BookOpen, Video, Target, CheckCircle, ChevronRight, Lock, Map, PlayCircle, Plus, Edit, Upload, Trash2, GripVertical, X, Save } from "lucide-react";
 import AiImageGenerator from "../components/AiImageGenerator";
 import { base44 } from "@/api/base44Client";
@@ -132,20 +132,10 @@ export default function RutasAprendizaje() {
   return (
     <div className="bg-calm-bg text-calm-ink min-h-screen">
       <Nav />
-      <div className="legacy-page-hero relative bg-ndfm-deeper py-28 pt-36 px-6 text-center overflow-hidden">
-        <div className="relative z-10 max-w-[680px] mx-auto hidden lg:block mb-4">
-          <BackButton fallback="/ministerios-hub" />
-        </div>
-        <MobileHeader title="Rutas de Aprendizaje" />
-        <EditableHeader 
-           pageId="rutas-aprendizaje"
-           icon={Map}
-           defaultTag="RUTAS DE APRENDIZAJE"
-           defaultTitle="Camino del Discipulado"
-           defaultSubtitle="Sigue un plan estructurado de crecimiento espiritual a tu propio ritmo. Completa pasos y gana puntos de fe."
-          defaultImage="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=1600&q=80"
-        />
-      </div>
+      <ConnectHero mono pageId="rutas-aprendizaje" back="/crecer" backLabel="Crecer" tag="Rutas de aprendizaje"
+        title="Camino del Discipulado"
+        subtitle="Sigue un plan estructurado de crecimiento espiritual a tu propio ritmo. Completa pasos y gana puntos de fe."
+        image="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=1600&q=80" />
 
       <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto space-y-4">
         <MinistryDailyQuest
@@ -185,7 +175,7 @@ export default function RutasAprendizaje() {
                 <div key={ruta.id} className="bg-calm-paper border border-calm-line hover:border-calm-sage rounded-2xl overflow-hidden flex flex-col group transition-colors cursor-pointer" onClick={() => isEnrolled ? setActiveRuta(ruta) : handleEnroll(ruta)}>
                   {(
                     <div className="reading-photo-header h-[180px] relative overflow-hidden bg-calm-slate">
-                      <img src={ruta.image_url || "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=700&q=80"} alt="" className="w-full h-full object-cover opacity-80" />
+                      <img src={ruta.image_url || "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=700&q=80"} alt="" className="mono-card-photo w-full h-full object-cover opacity-80" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                       {isEnrolled && (
                         <div className="absolute top-4 right-4 bg-calm-sage text-calm-paper font-sans font-bold text-[10px] uppercase px-3 py-1 rounded-full shadow-lg z-10">

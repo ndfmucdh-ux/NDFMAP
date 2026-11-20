@@ -13,7 +13,7 @@ export default function RetoCard({ reto, progress, onJoin, onOpen }) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-calm-line bg-calm-paper transition-colors hover:border-calm-sage">
       <div className="reading-photo-header relative h-44 overflow-hidden">
-        <img src={reto.cover_image_url || FALLBACK} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <img src={reto.cover_image_url || FALLBACK} alt="" loading="lazy" className="mono-card-photo h-full w-full object-cover group-hover:scale-105" />
         <span className="absolute left-3 top-3 rounded-full bg-calm-paper/90 px-3 py-1 font-body text-xs font-semibold text-calm-ink">{tx(`${reto.duration_days} días`, `${reto.duration_days} days`)}</span>
       </div>
       <div className="flex flex-1 flex-col p-5">

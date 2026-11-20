@@ -23,8 +23,7 @@ export default function HomeNavigationTiles() {
     <section aria-labelledby="home-spaces-heading" className="relative mx-auto max-w-6xl px-5 py-6 sm:px-8 md:py-10 lg:px-10 lg:py-12 text-calm-ink">
       <MetalGoldDefs />
       <div className="mb-4">
-        <h2 id="home-spaces-heading" className="metal-title font-heading text-3xl font-bold sm:text-4xl">{t('home.spaces.title')}</h2>
-        <p className="mt-1 font-body text-base text-calm-muted sm:text-lg">{t('home.spaces.subtitle')}</p>
+        <h2 id="home-spaces-heading" className="metal-title font-body text-[11px] font-semibold uppercase tracking-[0.2em]">{t('home.spaces.title')}</h2>
       </div>
       <div className="grid gap-3 sm:gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <DevotionalTile />

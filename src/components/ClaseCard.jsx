@@ -14,7 +14,7 @@ export default function ClaseCard({ cls, isOpen, onToggle, isCompleted, onToggle
   return (
     <article className={`group flex flex-col overflow-hidden rounded-2xl border bg-calm-paper text-calm-ink transition-colors ${isOpen ? "border-calm-sage" : "border-calm-line hover:border-calm-sage"}`}>
       <div role="button" tabIndex={0} aria-label={`Abrir clase: ${cls.title}`} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(); } }} onClick={onToggle} className="reading-photo-header relative h-[180px] cursor-pointer overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-calm-sage">
-        <img src={cls.image || "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1200&q=80"} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <img src={cls.image || "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1200&q=80"} alt="" loading="lazy" className="mono-card-photo h-full w-full object-cover group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-calm-ink/50 via-transparent to-transparent" aria-hidden="true" />
         <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
           <span className="inline-flex items-center gap-2 rounded-full bg-calm-paper/90 px-3 py-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.16em] text-calm-ink backdrop-blur"><span className={`h-2 w-2 rounded-full ${dot}`} />{cls.level}</span>

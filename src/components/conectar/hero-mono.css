@@ -1,0 +1,6 @@
+/* Veritas black-and-white hero photo, opt-in per page through ConnectHero's `mono` prop. */
+.connect-hero-mono img.object-cover { filter: grayscale(1) contrast(1.1) brightness(0.55); }
+/* Photo headers on migrated cards (Discipulado, Rutas, Retos): black and white, color returns on hover. */
+.mono-card-photo { filter: grayscale(1) contrast(1.05); transition: filter 0.5s ease, transform 0.7s ease; }
+.group:hover .mono-card-photo { filter: grayscale(0.2) contrast(1.05); }
+@media (prefers-reduced-motion: reduce) { .mono-card-photo { transition: none; } }

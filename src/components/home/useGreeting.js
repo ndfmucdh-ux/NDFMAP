@@ -15,6 +15,6 @@ export default function useGreeting() {
     document.addEventListener('visibilitychange', tick);
     return () => { clearInterval(id); document.removeEventListener('visibilitychange', tick); };
   }, []);
-  const name = (user?.profile_name || user?.full_name || '').trim().split(' ')[0] || tx('Amado(a)', 'Beloved');
+  const name = (user?.profile_name || user?.full_name || '').trim().split(/\s+/).slice(0, 2).join(' ') || tx('Amado(a)', 'Beloved');
   return { greeting: greetingFor(hour, tx), name };
 }

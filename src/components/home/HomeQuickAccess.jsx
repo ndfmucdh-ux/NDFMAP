@@ -15,7 +15,7 @@ export default function HomeQuickAccess() {
   const tx = useTx();
   return (
     <section className="mx-auto max-w-4xl px-5 pb-8 lg:px-10">
-      <h3 className="mb-3 font-body text-[11px] font-semibold uppercase tracking-[0.25em] text-calm-muted">{tx('Acceso rápido', 'Quick access')}</h3>
+      <h3 className="metal-title mb-3 font-body text-[11px] font-semibold uppercase tracking-[0.25em]">{tx('Acceso rápido', 'Quick access')}</h3>
       <div className="grid grid-cols-2 gap-3">
         {ITEMS.map(({ to, icon: Icon, es, en, img }) => (
           <Link key={to} to={to} className={`${CARD} flex h-24 items-end p-4`}>

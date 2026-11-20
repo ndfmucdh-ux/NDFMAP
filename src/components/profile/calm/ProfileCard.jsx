@@ -1,7 +1,7 @@
 /** Calm profile card shell: eyebrow icon, title, optional action, content. */
 export default function ProfileCard({ icon: Icon, title, eyebrow, action, children, className = '' }) {
   return (
-    <section className={`rounded-3xl border border-calm-line bg-calm-paper p-5 sm:p-6 ${className}`}>
+    <section className={`gold-glow rounded-3xl border border-calm-line bg-calm-paper p-5 sm:p-6 ${className}`}>
       <header className="mb-4 flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           {Icon && (

@@ -56,7 +56,7 @@ export default function RetosEspirituales() {
 
   return (
     <SpaceFrame showHeader={false}>
-      <ConnectHero pageId="retos-espirituales" tag={tx("Crecer", "Grow")} title={tx("Retos Espirituales", "Spiritual Challenges")} back="/crecer" backLabel={tx("Crecer", "Grow")}
+      <ConnectHero mono pageId="retos-espirituales" tag={tx("Crecer", "Grow")} title={tx("Retos Espirituales", "Spiritual Challenges")} back="/crecer" backLabel={tx("Crecer", "Grow")}
         subtitle={tx("Prácticas de 21 y 40 días para caminar con el Padre con constancia.", "21- and 40-day practices to walk with the Father consistently.")}
         image="https://images.unsplash.com/photo-1533227268428-f9ed0900fb3b?w=1600&q=80">
         {isAdmin && <button type="button" onClick={() => setShowAdminForm(true)} className={calmPrimary}><Plus size={15} /> {tx("Crear reto", "New challenge")}</button>}

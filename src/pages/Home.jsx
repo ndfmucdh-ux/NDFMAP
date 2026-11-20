@@ -148,9 +148,9 @@ export default function Home() {
       </div>
 
       {!sectionOrder.includes('sermons') && <Suspense fallback={<HomeSectionFallback />}><SermonsTile /></Suspense>}
-      <HomeUpcomingEvents />
       <HomeStartReading />
       <HomeBelovedVerses />
+      <HomeUpcomingEvents />
       <Footer />
       {editMode && (
         <Suspense fallback={null}>

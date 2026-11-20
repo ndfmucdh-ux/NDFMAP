@@ -14,7 +14,7 @@ export default function HomeForYouSection() {
   const tx = useTx();
   return (
     <section className="mx-auto max-w-4xl px-5 pb-8 lg:px-10">
-      <h3 className="mb-3 font-body text-[11px] font-semibold uppercase tracking-[0.25em] text-calm-muted">{tx('Para ti', 'For you')}</h3>
+      <h3 className="metal-title mb-3 font-body text-[11px] font-semibold uppercase tracking-[0.25em]">{tx('Para ti', 'For you')}</h3>
       <div className="grid grid-cols-3 gap-3">
         {TILES.map(([key, es, en]) => {
           const meta = FOR_YOU_META[key];

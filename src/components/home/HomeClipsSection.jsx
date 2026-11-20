@@ -18,7 +18,7 @@ export default function HomeClipsSection() {
         <div className="mb-4 flex items-end justify-between gap-4">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-calm-sage">Momentos de la palabra</p>
-            <h2 id="home-clips-heading" className="mt-1 font-heading text-2xl font-bold sm:text-4xl">Clips</h2>
+            <h2 id="home-clips-heading" className="metal-title mt-1 font-heading text-2xl font-bold sm:text-4xl">Clips</h2>
           </div>
           <Link to="/clips" className="inline-flex min-h-11 shrink-0 items-center gap-1 text-xs underline decoration-calm-line underline-offset-4 hover:text-calm-sage sm:text-sm">Ver todos <ArrowUpRight size={14} /></Link>
         </div>
