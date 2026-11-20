@@ -1,6 +1,8 @@
 /* Subtle golden light that travels around the edge of every card, avatar and tile in the app. */
 @property --glow-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 @keyframes goldGlowSpin { to { --glow-a: 360deg; } }
+/* Sage icons read as gold across the app (Veritas accent). */
+svg.text-calm-sage { color: #D9B972; }
 
 /* Hard-wired targets: explicit class, shared card classes, and any calm card (bordered, paper surface, rounded). */
 :where(.gold-glow, .card-soft, .calm-tile-pulse,

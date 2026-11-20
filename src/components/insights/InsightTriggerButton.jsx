@@ -15,7 +15,7 @@ export default function InsightTriggerButton({ contextType, contextData }) {
   const { user } = useAuth();
   const { insights, loading, triggerInsights, markSeen, toggleSave } = useAiInsights(user?.email);
   const [open, setOpen] = useState(false);
-  const { ref, pos, handlers, wasDragged } = useSmoothDrag("ndfm_ai_btn_pos", { side: "right", bottom: 196 });
+  const { ref, pos, handlers, wasDragged } = useSmoothDrag("ndfm_ai_btn_pos", { side: "right", bottom: 204 });
 
   if (!user) return null;
 

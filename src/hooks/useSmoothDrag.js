@@ -2,6 +2,7 @@ import { useRef, useState, useCallback } from "react";
 
 const MARGIN = 12;
 const MIN_BOTTOM = 76;
+const SLOT = 64; // 56px button + 8px gap
 
 /**
  * Smooth draggable floating button. While dragging it moves with a GPU transform (no re-renders);
@@ -49,9 +50,11 @@ export default function useSmoothDrag(storageKey, defaultPos) {
     const centerX = rect.left + dx + rect.width / 2;
     const side = centerX < window.innerWidth / 2 ? "left" : "right";
     const targetLeft = side === "left" ? MARGIN : window.innerWidth - MARGIN - rect.width;
-    const bottom = Math.max(MIN_BOTTOM, Math.round(window.innerHeight - (rect.top + dy + rect.height)));
+    // Snap to a shared grid so every floating button lines up in one column, stacked above the AI icon.
+    const rawBottom = Math.max(MIN_BOTTOM, window.innerHeight - (rect.top + dy + rect.height));
+    const bottom = MIN_BOTTOM + Math.round((rawBottom - MIN_BOTTOM) / SLOT) * SLOT;
     el.style.transition = "transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1)";
-    el.style.transform = `translate3d(${targetLeft - rect.left}px, ${dy}px, 0)`;
+    el.style.transform = `translate3d(${targetLeft - rect.left}px, ${dy + rawBottom - bottom}px, 0)`;
     setTimeout(() => {
       el.style.transition = "none";
       el.style.transform = "";

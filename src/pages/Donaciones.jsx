@@ -6,7 +6,8 @@ import { useAuth } from "@/lib/AuthContext";
 import { isAdminRole } from "@/lib/roles";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
-import PageHero from "../components/shared/PageHero";
+import ConnectHero from "@/components/conectar/ConnectHero";
+import Nav from "../components/Nav";
 import AnimatedSection from "../components/shared/AnimatedSection";
 import GlassCard from "../components/shared/GlassCard";
 import StatsRow from "../components/shared/StatsRow";
@@ -73,18 +74,12 @@ export default function Donaciones() {
 
   return (
     <div className="bg-calm-bg text-calm-ink min-h-screen">
-      <PageHero
-        pageId="donaciones" icon={HandHeart} tag="GENEROSIDAD" title="Siembras"
+      <Nav />
+      <ConnectHero mono pageId="donaciones" tag="GENEROSIDAD" title="Siembras"
         subtitle="Tu generosidad hace posible que el mensaje de esperanza alcance a más personas y naciones."
-        image="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80"
-        mobileTitle="Donaciones"
-      />
+        image="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80" />
 
-      <div className="pt-8 px-6 lg:px-20 max-w-[1200px] mx-auto">
-        <MinistryDailyQuest ministryId="siembra" questTitle="Generosidad Diaria" questDescription="Ora por las finanzas de la iglesia y bendice a alguien hoy" xpReward={15} />
-      </div>
-
-      <div className="py-12 px-6 lg:px-20 max-w-[1200px] mx-auto">
+      <div className="py-6 px-4 lg:px-20 max-w-[1200px] mx-auto">
         {isAdminRole(user) && <div className="mb-12"><DonacionesAnalytics /></div>}
 
         {/* Impact Banner */}

@@ -27,7 +27,6 @@ export default function WorkspacePage({ title, titleEn, description, description
         {localizedTabs.map(tab => <Link key={tab.id} to={href(tab)} aria-current={selected.id === tab.id ? 'page' : undefined} className={`inline-flex items-center justify-center min-h-12 shrink-0 border-b-2 px-1 font-cinzel text-[13px] tracking-wide transition-colors ${selected.id === tab.id ? 'border-calm-gold text-calm-gold font-semibold' : 'border-transparent text-calm-muted hover:text-calm-ink'}`}>{tab.label}</Link>)}
         <SpaceSearchButton />
       </nav>
-      <p className="text-calm-muted text-sm py-5">{selected.description}</p>
     </div>
     <section aria-label={selected.label} className={selected.id === 'biblia' ? 'embedded-bible pb-10' : 'embedded-space pb-10'}>
       <EmbeddedSpaceContext.Provider value={true}>

@@ -8,11 +8,10 @@ import { isAdminRole } from "@/lib/roles";
 import PaymentMethodModal from "../components/store/PaymentMethodModal";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import StoreHero from "../components/store/StoreHero";
+import ConnectHero from "@/components/conectar/ConnectHero";
+import StoreToolbar from "../components/store/StoreToolbar";
 import ProductCard from "../components/store/ProductCard";
 import ProductQuickView from "../components/store/ProductQuickView";
-import StoreCollections from "../components/store/StoreCollections";
-import StoreImpactBar from "../components/store/StoreImpactBar";
 import { toast } from "sonner";
 import BookShowcase from "../components/books/BookShowcase";
 
@@ -75,40 +74,32 @@ export default function SanctuaryCollective() {
   };
 
   return (
-    <div className="bg-ndfm-dark min-h-screen">
+    <div className="calm-space bg-calm-bg text-calm-ink min-h-screen">
       <Nav />
 
       {/* Admin quick link */}
       {isAdmin && (
         <button
           onClick={() => navigate("/admin/tienda")}
-          className="fixed top-24 right-4 z-50 flex items-center gap-2 bg-ndfm-surface/80 backdrop-blur-md border border-ndfm-gold/20 px-4 py-2 rounded-full text-ndfm-gold font-sans text-[11px] font-bold hover:bg-ndfm-surface transition-colors"
+          className="fixed top-24 right-4 z-50 flex items-center gap-2 bg-black/70 backdrop-blur-md border border-[#D9B972]/40 px-4 py-2 rounded-full text-[#D9B972] font-sans text-[11px] font-bold hover:bg-ndfm-surface transition-colors"
         >
           <Settings size={14} /> Admin Tienda
         </button>
       )}
 
       {/* ═══ IMMERSIVE HERO ═══ */}
-      <StoreHero onExplore={scrollToShop} />
-
-      {/* ═══ IMPACT BAR ═══ */}
-      <StoreImpactBar />
-
-      {/* ═══ COLLECTIONS ═══ */}
-      <StoreCollections onSelectCollection={(id) => { setCategory("all"); scrollToShop(); }} />
+      <ConnectHero mono pageId="sanctuary-store" tag="FAITH · PURPOSE · BEAUTY" title="Awaken Collective Store"
+        subtitle="Donde la fe se encuentra con la belleza. Cada compra apoya al ministerio."
+        image="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1600&q=80" />
 
       {/* ═══ FEATURED ═══ */}
       {featured.length > 0 && (
-        <section className="py-20 px-4 md:px-6 bg-ndfm-deeper">
+        <section className="px-4 pt-6 md:px-6">
           <div className="max-w-[1200px] mx-auto">
-            <div className="text-center mb-12">
-              <span className="font-sans text-[9px] font-black tracking-[6px] text-ndfm-gold/60 uppercase mb-3 block">SELECCIÓN ESPECIAL</span>
-              <h2 className="font-serif font-black text-white text-[28px] md:text-[40px]">Destacados</h2>
-              <div className="w-12 h-[2px] bg-ndfm-gold/40 mx-auto mt-4" />
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {featured.slice(0, 4).map((p, i) => (
-                <ProductCard key={p.id} product={p} delay={i * 0.1} onQuickView={setQuickView} onAddToCart={addToCart} />
+            <h2 className="mb-3 font-display text-2xl font-medium normal-case tracking-normal text-calm-ink">Destacados</h2>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+              {featured.slice(0, 4).map((p) => (
+                <ProductCard key={p.id} product={p} onQuickView={setQuickView} onAddToCart={addToCart} />
               ))}
             </div>
           </div>
@@ -116,70 +107,28 @@ export default function SanctuaryCollective() {
       )}
 
       {/* ═══ BOOKS ═══ */}
-      <div className="bg-ndfm-deeper">
-        <BookShowcase accent="gold" />
-      </div>
+<div className="bg-ndfm-deeper mt-6"><BookShowcase accent="gold" /></div>
 
       {/* ═══ SHOP ALL ═══ */}
-      <section ref={shopRef} className="py-20 px-4 md:px-6">
+      <section ref={shopRef} className="px-4 py-6 md:px-6">
         <div className="max-w-[1200px] mx-auto">
-          <div className="text-center mb-10">
-            <span className="font-sans text-[9px] font-black tracking-[6px] text-ndfm-gold/60 uppercase mb-3 block">LA COLECCIÓN</span>
-            <h2 className="font-serif font-black text-white text-[28px] md:text-[40px]">Tienda Completa</h2>
-            <div className="w-12 h-[2px] bg-ndfm-gold/40 mx-auto mt-4" />
-          </div>
-
-          {/* Search + Filters */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 mb-8">
-            <div className="relative flex-1 w-full">
-              <Search size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/25" />
-              <input
-                value={search}
-                onChange={e => setSearch(e.target.value)}
-                placeholder="Buscar productos..."
-                className="w-full pl-10 pr-4 py-3 font-sans text-[13px] text-white bg-ndfm-surface border border-white/8 rounded-xl focus:border-ndfm-gold/40 outline-none transition-colors"
-              />
-            </div>
-          </div>
-
-          {/* Category pills */}
-          <div className="flex gap-2 overflow-x-auto pb-4 mb-6 no-scrollbar">
-            {CATEGORIES.map(c => (
-              <button
-                key={c.key}
-                onClick={() => setCategory(c.key)}
-                className={`shrink-0 px-5 py-2.5 rounded-full font-sans text-[11px] font-bold border transition-all ${
-                  category === c.key
-                    ? "bg-ndfm-gold text-ndfm-dark border-ndfm-gold shadow-gold"
-                    : "bg-white/[0.03] border-white/8 text-white/40 hover:text-white/60 hover:border-white/15"
-                }`}
-              >
-                {c.label}
-              </button>
-            ))}
-          </div>
+          <h2 className="mb-3 font-display text-2xl font-medium normal-case tracking-normal text-calm-ink">Tienda</h2>
+          <StoreToolbar search={search} onSearch={setSearch} category={category} onCategory={setCategory} categories={CATEGORIES} />
 
           {/* Products grid */}
           {loading ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {[...Array(8)].map((_, i) => (
-                <div key={i} className="animate-pulse">
-                  <div className="aspect-[3/4] bg-ndfm-surface rounded-2xl mb-4" />
-                  <div className="h-3 bg-ndfm-surface rounded w-1/3 mb-2" />
-                  <div className="h-4 bg-ndfm-surface rounded w-2/3 mb-2" />
-                  <div className="h-4 bg-ndfm-surface rounded w-1/4" />
-                </div>
-              ))}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+              {[...Array(6)].map((_, i) => <div key={i} className="aspect-[3/4] animate-pulse rounded-2xl bg-calm-sand" />)}
             </div>
           ) : filtered.length === 0 ? (
-            <div className="text-center py-20">
-              <p className="font-serif text-white/30 text-[18px] mb-2">No se encontraron productos</p>
-              <p className="font-sans text-white/20 text-[13px]">Intenta con otra categoría o búsqueda</p>
+            <div className="text-center py-16">
+              <p className="font-display text-calm-ink text-xl mb-1">No se encontraron productos</p>
+              <p className="font-body text-calm-muted text-sm">Intenta con otra categoría o búsqueda</p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {filtered.map((p, i) => (
-                <ProductCard key={p.id} product={p} delay={i * 0.05} onQuickView={setQuickView} onAddToCart={addToCart} />
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+              {filtered.map((p) => (
+                <ProductCard key={p.id} product={p} onQuickView={setQuickView} onAddToCart={addToCart} />
               ))}
             </div>
           )}

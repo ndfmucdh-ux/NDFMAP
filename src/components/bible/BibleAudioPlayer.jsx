@@ -53,9 +53,9 @@ export default function BibleAudioPlayer({ bookName, chapter, verses }) {
     <ModalPortal lock={false}>
       {!open && (
         <button ref={drag.ref} {...drag.handlers} onClick={() => { if (!drag.wasDragged()) setOpen(true); }} aria-label="Escuchar capítulo"
-          className="gold-glow fixed z-[85] flex h-12 w-12 touch-none items-center justify-center rounded-full border border-[#D9B972]/50 bg-calm-paper text-[#D9B972] shadow-soft"
+          className="gold-glow fixed z-[91] flex h-14 w-14 touch-none items-center justify-center rounded-full border border-[#D9B972]/50 bg-calm-paper text-[#D9B972] shadow-soft"
           style={{ [drag.pos.side]: 12, bottom: `calc(env(safe-area-inset-bottom) + ${drag.pos.bottom}px)` }}>
-          <Headphones size={20} style={{ color: '#D9B972' }} />
+          <Headphones size={22} style={{ color: '#D9B972' }} />
         </button>
       )}
       {open && (

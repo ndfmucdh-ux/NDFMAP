@@ -406,10 +406,12 @@ export default function BibliaPage() {
     <div data-reader-theme={themeMode} className={`bible-page ${bgMain} min-h-screen font-serif ${textMain} transition-colors duration-500`}>
       {/* Slim reader bar (Veritas style): no hero, just the tools */}
       <ReaderTopBar>
-        <button onClick={() => setThemeMode(isDark ? "light" : "dark")} aria-label={isDark ? t('bible.light') : t('bible.dark')} className="flex h-11 w-11 items-center justify-center rounded-full border border-calm-line bg-calm-paper text-calm-ink">
-          {isDark ? <Sun size={16} /> : <Moon size={16} />}
-        </button>
-        <ReadingControls fontSize={fontSize} setFontSize={setFontSize} themeMode={themeMode} setThemeMode={setThemeMode} isDark={isDark} />
+        <div className="gold-glow flex items-center divide-x divide-calm-line rounded-full border border-[#D9B972]/30 bg-calm-paper">
+          <button onClick={() => setThemeMode(isDark ? "light" : "dark")} aria-label={isDark ? t('bible.light') : t('bible.dark')} className="flex h-11 w-12 items-center justify-center text-calm-ink hover:text-[#D9B972]">
+            {isDark ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+          <ReadingControls fontSize={fontSize} setFontSize={setFontSize} themeMode={themeMode} setThemeMode={setThemeMode} isDark={isDark} />
+        </div>
       </ReaderTopBar>
 
       <BookPickerSheet open={pickerOpen} onClose={() => setPickerOpen(false)} books={BOOKS} book={book} chapter={chapter} lang={lang}

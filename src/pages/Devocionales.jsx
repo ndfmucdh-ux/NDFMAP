@@ -291,44 +291,26 @@ IMPORTANTE: Genera la respuesta en el idioma principal del archivo original para
       <ConnectHero mono pageId="devocionales" back="/home" backLabel={lang === 'en' ? 'Home' : 'Inicio'} tag={lang === 'en' ? 'Devotional' : 'Devocional'}
         title="Reflexiones Diarias" subtitle="Conéctate con la palabra y el corazón del Padre en todo momento."
         image="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1600&q=80">
-        <button onClick={handleSubscribe} disabled={suscribing} className={suscrito ? calmHeroGhost : "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-calm-paper px-6 text-sm font-semibold text-calm-ink transition-colors hover:bg-calm-sand"}>
-          {suscribing ? <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" /> : <Bell size={16} />} {suscrito ? `✓ ${t('devotionals.subscribed')}` : t('devotionals.subscribe')}
-        </button>
-        {isAdmin && (
-          <button onClick={() => setShowForm(true)} className={calmHeroGhost}>
-            <Plus size={16} /> {t('devotionals.add')}
-          </button>
-        )}
       </ConnectHero>
 
-      {/* Daily Devotional Quest */}
-      <div className="embedded-space w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-10 pt-8">
-        <MinistryDailyQuest
-          ministryId="devocional"
-          questTitle="Reflexión Diaria"
-          questTitleEn="Daily Reflection"
-          questDescription="Lee el devocional de hoy y comparte tu reflexión"
-          questDescriptionEn="Read today’s devotional and share your reflection"
-          xpReward={25}
-        />
-      </div>
-
       {/* Main Content */}
-      <div className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-10 py-10">
-        {/* Filters and Search */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-4 mb-10">
-          <div role="group" aria-label={t('reading.categoriesAria')} className="calm-chip-strip">
-            {CATEGORIES.map(cat => (
-              <button key={cat} onClick={() => setActiveCategory(cat)} aria-pressed={activeCategory === cat}
-                className={`min-h-11 px-4 rounded-full text-xs font-semibold transition-colors border ${activeCategory === cat ? 'bg-calm-ink text-calm-paper border-calm-ink' : 'bg-calm-paper text-calm-muted border-calm-line hover:border-calm-sage hover:text-calm-ink'}`}>
-                {catLabel(cat)}
-              </button>
-            ))}
-          </div>
-          <div className="relative w-full lg:w-auto min-w-[280px]">
+      <div className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-10 py-4">
+        {/* One compact row: search, category picker, subscribe, admin add */}
+        <div className="mb-4 flex items-center gap-2">
+          <div className="relative min-w-0 flex-1">
             <Search size={16} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-calm-muted" />
             <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} aria-label={t('devotionals.searchLabel')} placeholder={t('devotionals.searchPlaceholder')} className="w-full min-h-11 bg-calm-paper border border-calm-line text-calm-ink placeholder:text-calm-muted rounded-full pl-10 pr-4 text-sm focus:outline-none focus:border-calm-sage" />
           </div>
+          <SelectionSheet label={lang === 'en' ? 'Category' : 'Categoría'} value={activeCategory} onChange={setActiveCategory}
+            options={CATEGORIES.map(c => ({ value: c, label: catLabel(c) }))}
+            className="shrink-0" triggerClassName={`max-w-[9.5rem] rounded-full border px-4 text-xs font-semibold ${activeCategory === 'Todos' ? 'border-calm-line bg-calm-paper text-calm-ink' : 'border-[#D9B972] bg-[#D9B972] text-[#1c1a18]'}`} />
+          <button onClick={handleSubscribe} disabled={suscribing} aria-pressed={suscrito} aria-label={suscrito ? t('devotionals.subscribed') : t('devotionals.subscribe')}
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${suscrito ? 'border-[#D9B972] bg-[#D9B972] text-[#1c1a18]' : 'border-calm-line bg-calm-paper text-calm-ink'}`}>
+            {suscribing ? <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" /> : <Bell size={16} />}
+          </button>
+          {isAdmin && (
+            <button onClick={() => setShowForm(true)} aria-label={t('devotionals.add')} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-calm-line bg-calm-paper text-calm-ink"><Plus size={16} /></button>
+          )}
         </div>
 
         {/* Devotional Cards — Grouped by Category when "Todos" selected */}
