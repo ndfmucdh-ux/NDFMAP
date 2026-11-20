@@ -135,8 +135,8 @@ export default function Onboarding() {
               
               {sent ? (
                 <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="text-center py-16">
-                  <div className="w-24 h-24 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-8 border border-green-500/20 shadow-[0_0_40px_rgba(34,197,94,0.2)]">
-                    <CheckCircle size={40} className="text-green-400" />
+                  <div className="w-24 h-24 rounded-full bg-[#D9B972]/10 flex items-center justify-center mx-auto mb-8 border border-[#D9B972]/30 shadow-[0_0_40px_rgba(217,185,114,0.2)]">
+                    <CheckCircle size={40} className="text-[#D9B972]" />
                   </div>
                   <h3 className="font-serif font-black text-white text-[32px] mb-4">¡Paso dado!</h3>
                   <p className="font-serif text-white/60 text-[16px] leading-relaxed max-w-[300px] mx-auto">

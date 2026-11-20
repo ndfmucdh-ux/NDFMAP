@@ -96,7 +96,7 @@ export default function PrimerosPasosHub() {
           </div>
         </div>
 
-        <div className="border-t border-calm-line pt-6"><a href="/mentoria" className="text-calm-sage underline min-h-11 inline-flex items-center">Encuentra acompañamiento personal en Mentoría →</a></div>
+        <div className="border-t border-calm-line pt-6"><a href="/mentoria" className="text-[#D9B972] underline min-h-11 inline-flex items-center">Encuentra acompañamiento personal en Mentoría →</a></div>
       </div>
 
       {/* Class Registration Modal */}

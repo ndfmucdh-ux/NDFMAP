@@ -12,16 +12,16 @@ export default function TourControls({ current, total, onPrev, onNext, onSelect,
         <div className="flex items-center gap-1.5">
           {Array.from({ length: total }, (_, i) => (
             <button key={i} type="button" onClick={() => onSelect(i)} aria-label={`Paso ${i + 1}`} aria-current={i === current ? 'step' : undefined} className="flex h-6 items-center">
-              <motion.span initial={false} animate={{ width: i === current ? 20 : 6 }} className={`block h-1.5 rounded-full ${i === current ? 'bg-calm-sage' : 'bg-calm-line'}`} />
+              <motion.span initial={false} animate={{ width: i === current ? 20 : 6 }} className={`block h-1.5 rounded-full ${i === current ? 'bg-[#D9B972]' : 'bg-calm-line'}`} />
             </button>
           ))}
         </div>
         {isLast ? (
-          <motion.button type="button" whileTap={{ scale: 0.96 }} onClick={onFinish} className="min-h-11 rounded-full bg-calm-sage px-5 font-body text-sm font-semibold text-calm-paper">
+          <motion.button type="button" whileTap={{ scale: 0.96 }} onClick={onFinish} className="min-h-11 rounded-full bg-[#D9B972] px-5 font-body text-sm font-semibold text-[#1c1a18]">
             {finishLabel}
           </motion.button>
         ) : (
-          <motion.button type="button" whileTap={{ scale: 0.96 }} onClick={onNext} aria-label="Siguiente" className="flex h-11 w-11 items-center justify-center rounded-full bg-calm-sage text-calm-paper">
+          <motion.button type="button" whileTap={{ scale: 0.96 }} onClick={onNext} aria-label="Siguiente" className="flex h-11 w-11 items-center justify-center rounded-full bg-[#D9B972] text-[#1c1a18]">
             <ChevronRight size={18} />
           </motion.button>
         )}
