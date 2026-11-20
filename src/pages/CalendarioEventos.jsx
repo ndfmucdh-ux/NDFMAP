@@ -15,6 +15,7 @@ import EventFormModal from "../components/calendar/EventFormModal";
 import SelectionSheet from '@/components/ui/SelectionSheet';
 
 import { toast } from "sonner";
+import powerSundays from "@/lib/powerSundays";
 import { useNavigate } from 'react-router-dom';
 import MinistryDailyQuest from "../components/ministry/MinistryDailyQuest";
 
@@ -65,7 +66,7 @@ export default function CalendarioEventos() {
   // subscription, so repeats (same id, or same title + date + time) are dropped.
   const allEvents = useMemo(() => {
     const seen = new Set();
-    return [...entityEvents, ...breezeEvents].filter(e => {
+    return [...entityEvents, ...breezeEvents, ...powerSundays()].filter(e => {
       const key = `${(e.title || '').trim().toLowerCase()}|${e.date}|${(e.time || '').trim().toLowerCase()}`;
       if (seen.has(e.id) || seen.has(key)) return false;
       seen.add(e.id); seen.add(key);
