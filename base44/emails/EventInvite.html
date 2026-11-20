@@ -1,0 +1,48 @@
+<mjml>
+  <mj-head>
+    <mj-title>Te invitamos: {{event_name}}</mj-title>
+    <mj-preview>Reserva tu lugar en {{event_name}}.</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="'DM Sans', Helvetica, Arial, sans-serif" />
+      <mj-section background-color="#171411" padding="0 32px" />
+      <mj-column padding="0" />
+      <mj-text color="#B9B3A8" font-size="15px" line-height="1.7" padding="0" />
+      <mj-button background-color="#D1AB5C" color="#171411" border-radius="50px" font-size="15px" font-weight="800" inner-padding="16px 38px" padding="0" align="center" />
+      <mj-image padding="0" />
+      <mj-class name="h" font-family="'Playfair Display', Georgia, serif" font-weight="700" color="#FFFFFF" />
+      <mj-class name="tag" font-size="11px" letter-spacing="4px" text-transform="uppercase" font-weight="800" color="#D1AB5C" />
+    </mj-attributes>
+    <mj-style>@media (max-width:480px) { .hero-h div { font-size:30px !important; line-height:1.15 !important; } }</mj-style>
+  </mj-head>
+  <mj-body background-color="#0F0D0B" width="600px">
+    <mj-wrapper padding="24px 12px" background-color="#0F0D0B">
+      <mj-section padding="40px 32px 8px" border="1px solid #3a3226" border-bottom="none" border-radius="20px 20px 0 0">
+        <mj-column>
+          <mj-image src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/91173149b_IMG_1325.jpeg" alt="Nación de Fe Michigan" width="56px" border-radius="50%" align="center" padding="0 0 18px" />
+          <mj-text mj-class="tag" align="center" padding="0 0 12px">Estás invitado</mj-text>
+          <mj-text mj-class="h" css-class="hero-h" align="center" font-size="36px" line-height="1.15" padding="0 0 12px">{{event_name}}</mj-text>
+          <mj-text align="center" font-style="italic">Hola {{first_name}}, queremos verte ahí.</mj-text>
+        </mj-column>
+      </mj-section>
+      <mj-section padding="24px 24px 8px" border-left="1px solid #3a3226" border-right="1px solid #3a3226">
+        <mj-column padding="0 8px 16px" inner-background-color="#211D18" inner-border="1px solid #3a3226" inner-border-radius="14px">
+          <mj-text mj-class="tag" padding="20px 20px 8px">Cuándo</mj-text>
+          <mj-text mj-class="h" font-size="18px" line-height="1.4" padding="0 20px 20px">{{event_date}}</mj-text>
+        </mj-column>
+        <mj-column padding="0 8px 16px" inner-background-color="#211D18" inner-border="1px solid #3a3226" inner-border-radius="14px">
+          <mj-text mj-class="tag" padding="20px 20px 8px">Dónde</mj-text>
+          <mj-text mj-class="h" font-size="18px" line-height="1.4" padding="0 20px 20px">{{event_location}}</mj-text>
+        </mj-column>
+      </mj-section>
+      <mj-section padding="12px 32px 40px" border-left="1px solid #3a3226" border-right="1px solid #3a3226">
+        <mj-column><mj-button href="{{cta_url}}">Reservar mi lugar</mj-button></mj-column>
+      </mj-section>
+      <mj-section background-color="#0F0D0B" padding="26px 32px 30px" border="1px solid #3a3226" border-top="1px solid #2a241b" border-radius="0 0 20px 20px">
+        <mj-column>
+          <mj-text mj-class="h" align="center" font-size="16px" padding="0 0 8px">Nación de Fe Michigan</mj-text>
+          <mj-text align="center" font-size="12px" color="#706B61"><a href="{{unsubscribe_url}}" style="color:#D1AB5C;text-decoration:underline;">Cancelar suscripción</a></mj-text>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+  </mj-body>
+</mjml>

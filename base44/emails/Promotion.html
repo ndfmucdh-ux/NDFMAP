@@ -1,65 +1,41 @@
 <mjml>
   <mj-head>
-    <mj-title>Acceso gratuito</mj-title>
-    <mj-preview>Ministerios, recursos y comunidad para fortalecer tu fe cada día.</mj-preview>
+    <mj-title>{{offer}} en Awaken Collective</mj-title>
+    <mj-preview>Oferta por tiempo limitado hasta {{end_date}}.</mj-preview>
     <mj-attributes>
       <mj-all font-family="'DM Sans', Helvetica, Arial, sans-serif" />
-      <mj-section background-color="#ffffff" padding="0 36px" />
+      <mj-section background-color="#171411" padding="0 32px" />
       <mj-column padding="0" />
-      <mj-text color="#0a0a0a" font-size="15px" line-height="1.6" padding="0" />
-      <mj-button background-color="#ef4444" color="#000000" border-radius="8px" font-size="15px" font-weight="700" inner-padding="14px 28px" padding="0" align="left" />
+      <mj-text color="#B9B3A8" font-size="15px" line-height="1.7" padding="0" />
+      <mj-button background-color="#D1AB5C" color="#171411" border-radius="50px" font-size="15px" font-weight="800" inner-padding="16px 38px" padding="0" align="center" />
       <mj-image padding="0" />
-      <mj-divider border-color="#e5e5e5" border-width="1px" padding="0" />
-      <mj-class name="h" font-family="'Playfair Display', Georgia, 'Times New Roman', Times, serif" font-weight="700" />
-      <mj-class name="label" font-size="11px" letter-spacing="2px" text-transform="uppercase" font-weight="700" color="#ef4444" />
-      <mj-class name="muted" color="#737373" />
+      <mj-class name="h" font-family="'Playfair Display', Georgia, serif" font-weight="700" color="#FFFFFF" />
+      <mj-class name="tag" font-size="11px" letter-spacing="4px" text-transform="uppercase" font-weight="800" color="#D1AB5C" />
     </mj-attributes>
-    <mj-style>
-      @media (max-width:480px) { .hero-h div { font-size:32px !important; line-height:1.12 !important; } .offer-h div { font-size:48px !important; } }
-    </mj-style>
+    <mj-style>@media (max-width:480px) { .offer-h div { font-size:48px !important; } }</mj-style>
   </mj-head>
-  <mj-body background-color="#ffffff" width="600px">
-    <mj-wrapper padding="28px 12px" background-color="#ffffff">
-      <mj-section background-color="#ef4444" padding="22px 36px" border-radius="8px 8px 0 0">
+  <mj-body background-color="#0F0D0B" width="600px">
+    <mj-wrapper padding="24px 12px" background-color="#0F0D0B">
+      <mj-section padding="40px 32px 8px" border="1px solid #3a3226" border-bottom="none" border-radius="20px 20px 0 0">
         <mj-column>
-          <mj-image src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/91173149b_IMG_1325.jpeg" alt="Nación de Fe Michigan" width="36px" align="center" padding="0 0 10px" />
-          <mj-text align="center" font-size="12px" letter-spacing="4px" font-weight="700" text-transform="uppercase" color="#000000">Nación de Fe Michigan</mj-text>
+          <mj-image src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/91173149b_IMG_1325.jpeg" alt="Nación de Fe Michigan" width="56px" border-radius="50%" align="center" padding="0 0 18px" />
+          <mj-text mj-class="tag" align="center" padding="0 0 12px">Hasta {{end_date}}</mj-text>
+          <mj-text mj-class="h" css-class="offer-h" align="center" font-size="64px" line-height="1.05" color="#D1AB5C" padding="0 0 12px">{{offer}}</mj-text>
+          <mj-text align="center" font-style="italic">Hola {{first_name}}, cada compra apoya al ministerio.</mj-text>
         </mj-column>
       </mj-section>
-      <mj-section background-url="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/a50c6a2bf_generated_e53cd8aa.png" background-size="cover" background-repeat="no-repeat" background-position="center center" background-color="#222222" padding="0">
-        <mj-column background-color="rgba(0,0,0,0.46)" padding="170px 36px 42px">
-          <mj-text font-size="11px" letter-spacing="3px" text-transform="uppercase" font-weight="700" color="#ffffff" align="center" padding="0 0 14px">Termina {{end_date}}</mj-text>
-          <mj-text mj-class="h" css-class="offer-h" align="center" font-size="72px" line-height="1.04" color="#ffffff" padding="0 0 14px">Acceso gratuito</mj-text>
-          <mj-text align="center" font-size="17px" color="#ffffff" padding="0 0 26px">Recibe nuestra serie de recursos transformadores sin costo al suscribirte.</mj-text>
-          <mj-button href="{{cta_url}}" align="center" inner-padding="15px 32px">Únete hoy</mj-button>
-        </mj-column>
-      </mj-section>
-      
-      
-      <mj-section padding="40px 36px 16px">
+      <mj-section padding="24px 32px 8px" border-left="1px solid #3a3226" border-right="1px solid #3a3226">
         <mj-column>
-          <mj-text mj-class="h" font-size="26px" line-height="1.25" padding="0 0 12px">Tu caminar espiritual comienza aquí</mj-text>
-          <mj-text font-size="17px" line-height="1.65" color="#737373">Encuentra enseñanzas, ministerios y recursos para fortalecer tu fe y caminar junto a nuestra comunidad en Michigan.</mj-text>
+          <mj-text align="center" font-size="16px">Libros, devocionales y más en Awaken Collective, donde la fe se encuentra con la belleza.</mj-text>
         </mj-column>
       </mj-section>
-      <mj-section padding="8px 28px 16px">
-        <mj-column padding="0 8px 16px" inner-background-color="#fef0f0" inner-border-radius="8px">
-          <mj-text mj-class="h" font-size="28px" line-height="1" color="#ef4444" padding="22px 20px 14px">01</mj-text>
-          <mj-text mj-class="h" font-size="16px" line-height="1.35" padding="0 20px 6px">Ministerios para todos</mj-text>
-          <mj-text mj-class="muted" font-size="14px" padding="0 20px 22px">Conéctate con ministerios diseñados para acompañarte en cada etapa de tu vida espiritual.</mj-text>
-        </mj-column>
-        <mj-column padding="0 8px 16px" inner-background-color="#fef0f0" inner-border-radius="8px">
-          <mj-text mj-class="h" font-size="28px" line-height="1" color="#ef4444" padding="22px 20px 14px">02</mj-text>
-          <mj-text mj-class="h" font-size="16px" line-height="1.35" padding="0 20px 6px">Recursos que transforman</mj-text>
-          <mj-text mj-class="muted" font-size="14px" padding="0 20px 22px">Accede a contenidos que nutren tu fe y te ayudan a crecer día a día.</mj-text>
-        </mj-column>
+      <mj-section padding="24px 32px 40px" border-left="1px solid #3a3226" border-right="1px solid #3a3226">
+        <mj-column><mj-button href="{{cta_url}}">Ver la tienda</mj-button></mj-column>
       </mj-section>
-      
-      <mj-section padding="32px 36px 40px"><mj-column><mj-button href="{{cta_url}}" align="center" inner-padding="15px 34px">Únete hoy</mj-button></mj-column></mj-section>
-      <mj-section background-color="#ef4444" padding="30px 36px 34px" border-radius="0 0 8px 8px">
+      <mj-section background-color="#0F0D0B" padding="26px 32px 30px" border="1px solid #3a3226" border-top="1px solid #2a241b" border-radius="0 0 20px 20px">
         <mj-column>
-          <mj-text mj-class="h" align="center" font-size="18px" color="#000000" padding="0 0 8px">Nación de Fe Michigan</mj-text>
-          <mj-text align="center" font-size="12px" color="#000000"><a href="{{unsubscribe_url}}" style="color:#000000;text-decoration:underline;">Cancelar suscripción</a></mj-text>
+          <mj-text mj-class="h" align="center" font-size="16px" padding="0 0 8px">Nación de Fe Michigan</mj-text>
+          <mj-text align="center" font-size="12px" color="#706B61"><a href="{{unsubscribe_url}}" style="color:#D1AB5C;text-decoration:underline;">Cancelar suscripción</a></mj-text>
         </mj-column>
       </mj-section>
     </mj-wrapper>

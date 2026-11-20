@@ -1,0 +1,46 @@
+<mjml>
+  <mj-head>
+    <mj-title>Gracias por tu compra, {{first_name}}</mj-title>
+    <mj-preview>Tu recibo del pedido #{{order_id}}.</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="'DM Sans', Helvetica, Arial, sans-serif" />
+      <mj-section background-color="#171411" padding="0 32px" />
+      <mj-column padding="0" />
+      <mj-text color="#B9B3A8" font-size="15px" line-height="1.7" padding="0" />
+      <mj-button background-color="#D1AB5C" color="#171411" border-radius="50px" font-size="15px" font-weight="800" inner-padding="16px 38px" padding="0" align="center" />
+      <mj-image padding="0" />
+      <mj-class name="h" font-family="'Playfair Display', Georgia, serif" font-weight="700" color="#FFFFFF" />
+      <mj-class name="tag" font-size="11px" letter-spacing="3px" text-transform="uppercase" font-weight="800" color="#D1AB5C" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#0F0D0B" width="600px">
+    <mj-wrapper padding="24px 12px" background-color="#0F0D0B">
+      <mj-section padding="40px 32px 8px" border="1px solid #3a3226" border-bottom="none" border-radius="20px 20px 0 0">
+        <mj-column>
+          <mj-image src="https://media.base44.com/images/public/69d3233a0a95b78e1102b256/91173149b_IMG_1325.jpeg" alt="Nación de Fe Michigan" width="56px" border-radius="50%" align="center" padding="0 0 18px" />
+          <mj-text mj-class="tag" align="center" padding="0 0 12px">Recibo</mj-text>
+          <mj-text mj-class="h" align="center" font-size="30px" line-height="1.2" padding="0 0 12px">Gracias, {{first_name}}</mj-text>
+          <mj-text align="center">Recibimos tu pago. Guarda este recibo para tus registros.</mj-text>
+        </mj-column>
+      </mj-section>
+      <mj-section padding="24px 24px 8px" border-left="1px solid #3a3226" border-right="1px solid #3a3226">
+        <mj-column padding="0 8px" inner-background-color="#211D18" inner-border="1px solid #3a3226" inner-border-radius="14px">
+          <mj-table padding="8px 20px" color="#B9B3A8" font-size="15px">
+            <tr><td style="padding:12px 0;color:#D1AB5C;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:800;">Pedido</td><td align="right" style="padding:12px 0;font-family:'Courier New',monospace;color:#FFFFFF;">#{{order_id}}</td></tr>
+            <tr><td style="padding:12px 0;border-top:1px solid #3a3226;color:#FFFFFF;">{{item_name}}</td><td align="right" style="padding:12px 0;border-top:1px solid #3a3226;font-family:'Courier New',monospace;color:#FFFFFF;">{{item_price}}</td></tr>
+            <tr><td style="padding:14px 0;border-top:1px solid #3a3226;color:#D1AB5C;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:800;">Total</td><td align="right" style="padding:14px 0;border-top:1px solid #3a3226;font-family:'Courier New',monospace;font-size:20px;font-weight:700;color:#F5E0AD;">{{total}}</td></tr>
+          </mj-table>
+        </mj-column>
+      </mj-section>
+      <mj-section padding="24px 32px 40px" border-left="1px solid #3a3226" border-right="1px solid #3a3226">
+        <mj-column><mj-button href="{{cta_url}}">Ver mi pedido</mj-button></mj-column>
+      </mj-section>
+      <mj-section background-color="#0F0D0B" padding="26px 32px 30px" border="1px solid #3a3226" border-top="1px solid #2a241b" border-radius="0 0 20px 20px">
+        <mj-column>
+          <mj-text mj-class="h" align="center" font-size="16px" padding="0 0 8px">Nación de Fe Michigan</mj-text>
+          <mj-text align="center" font-size="12px" color="#706B61">Conserva este correo como comprobante de tu compra.</mj-text>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+  </mj-body>
+</mjml>
