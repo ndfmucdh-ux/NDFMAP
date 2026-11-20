@@ -33,6 +33,8 @@ export const applyTheme = (mode) => {
   html.style.colorScheme = night ? 'dark' : 'light';
   if (document.body) document.body.style.backgroundColor = html.style.backgroundColor;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', html.style.backgroundColor);
+  // iOS shell: tell the native web view the exact page colour so the swipe-back layer matches it.
+  window.webkit?.messageHandlers?.themeBg?.postMessage(surface);
 };
 
 /** Save a mode ('day' | 'night' | 'system') and apply it everywhere. */

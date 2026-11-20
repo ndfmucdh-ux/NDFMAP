@@ -1,7 +1,30 @@
 import UIKit
 import Capacitor
 
+import WebKit
+
+/// Receives the web app's exact page colour (theme + landing) and paints the native layers with it.
+class ThemeBgHandler: NSObject, WKScriptMessageHandler {
+    weak var controller: MyViewController?
+    func userContentController(_ ucc: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard let hex = message.body as? String else { return }
+        DispatchQueue.main.async { self.controller?.applyBackground(hex: hex) }
+    }
+}
+
 class MyViewController: CAPBridgeViewController {
+    private let themeHandler = ThemeBgHandler()
+
+    func applyBackground(hex: String) {
+        var s = hex.trimmingCharacters(in: .whitespaces)
+        if s.hasPrefix("#") { s.removeFirst() }
+        guard s.count == 6, let v = UInt32(s, radix: 16) else { return }
+        let color = UIColor(red: CGFloat((v >> 16) & 0xFF) / 255, green: CGFloat((v >> 8) & 0xFF) / 255, blue: CGFloat(v & 0xFF) / 255, alpha: 1)
+        view.backgroundColor = color
+        webView?.backgroundColor = color
+        webView?.scrollView.backgroundColor = color
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -29,6 +52,9 @@ class MyViewController: CAPBridgeViewController {
         // Also set the view background for the absolute last layer
         view.backgroundColor = bgColor
         
+        themeHandler.controller = self
+        webView?.configuration.userContentController.add(themeHandler, name: "themeBg")
+
         // Request push notification permissions on launch
         registerForPushNotifications()
     }
