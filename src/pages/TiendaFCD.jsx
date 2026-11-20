@@ -88,7 +88,7 @@ export default function TiendaFCD() {
               RED APOSTÓLICA FCD
             </span>
             <h1 className="font-serif font-black text-white mb-3" style={{ fontSize: "clamp(30px,6vw,56px)", lineHeight: 1 }}>
-              Tienda <span className="text-purple-300">FCD</span>
+              Tienda <span className="text-[#D9B972]">FCD</span>
             </h1>
             <div className="w-16 h-1 bg-purple-400 mx-auto rounded-full mb-5" />
             <p className="font-serif text-white/55 text-[15px] md:text-[18px] leading-relaxed">
@@ -100,7 +100,7 @@ export default function TiendaFCD() {
 
       {/* ═══ BOOKS ═══ */}
       <div className="bg-ndfm-deeper">
-        <BookShowcase accent="purple" />
+        <BookShowcase accent="gold" />
       </div>
 
       {/* ═══ SHOP ALL ═══ */}
@@ -124,7 +124,7 @@ export default function TiendaFCD() {
             {CATEGORIES.map(c => (
               <button key={c.key} onClick={() => setCategory(c.key)}
                 className={`shrink-0 px-5 py-2.5 rounded-full font-sans text-[11px] font-bold border transition-all ${
-                  category === c.key ? "bg-purple-500 text-white border-purple-500 shadow-lg shadow-purple-500/20" : "bg-white/[0.03] border-white/8 text-white/40 hover:text-white/60 hover:border-white/15"
+                  category === c.key ? "bg-[#D9B972] text-[#1c1a18] border-[#D9B972]" : "bg-white/[0.03] border-white/8 text-white/40 hover:text-white/60 hover:border-white/15"
                 }`}>
                 {c.label}
               </button>
@@ -159,7 +159,7 @@ export default function TiendaFCD() {
       {/* Floating cart */}
       {cart.length > 0 && (
         <motion.button initial={{ scale: 0 }} animate={{ scale: 1 }} onClick={() => setShowCart(true)}
-          className="fixed bottom-24 left-4 lg:bottom-8 lg:left-8 z-[95] w-16 h-16 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-full flex items-center justify-center shadow-lg shadow-purple-500/30 hover:scale-110 active:scale-95 transition-transform">
+          className="fixed bottom-24 left-4 lg:bottom-8 lg:left-8 z-[95] w-16 h-16 bg-[#D9B972] text-[#1c1a18] rounded-full flex items-center justify-center shadow-lg shadow-[#D9B972]/30 hover:scale-110 active:scale-95 transition-transform">
           <ShoppingBag size={22} className="text-white" />
           <span className="absolute -top-1 -right-1 w-6 h-6 bg-rose-500 text-white rounded-full text-[11px] font-black flex items-center justify-center shadow-lg animate-pulse">{cart.length}</span>
         </motion.button>
@@ -170,9 +170,9 @@ export default function TiendaFCD() {
         {showCart && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm" onClick={() => setShowCart(false)}>
             <motion.div initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "spring", damping: 25 }}
-              className="absolute right-0 top-0 bottom-0 w-full max-w-[420px] bg-ndfm-surface border-l border-white/10 p-6 overflow-y-auto" onClick={e => e.stopPropagation()}>
+              className="absolute right-0 top-0 bottom-0 w-full max-w-[420px] bg-[#0d0c0b] border-l border-[#D9B972]/40 p-5 overflow-y-auto" onClick={e => e.stopPropagation()}>
               <div className="flex items-center justify-between mb-6">
-                <h3 className="font-serif font-bold text-white text-[20px]">Tu Carrito ({cart.length})</h3>
+                <h3 className="font-serif font-bold text-[#D9B972] text-[22px]">Tu Carrito ({cart.length})</h3>
                 <button onClick={() => setShowCart(false)} className="text-white/40 hover:text-white"><X size={20} /></button>
               </div>
               {cart.length === 0 ? (
@@ -180,12 +180,12 @@ export default function TiendaFCD() {
               ) : (
                 <div className="space-y-4">
                   {cart.map(item => (
-                    <div key={item.cartId} className="flex gap-3 bg-black/20 rounded-xl p-3">
+                    <div key={item.cartId} className="gold-glow relative flex gap-3 bg-black/40 border border-[#D9B972]/30 rounded-2xl p-3">
                       <img src={item.images?.[0] || "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=100&q=60"} className="w-16 h-16 rounded-lg object-cover shrink-0" />
                       <div className="flex-1 min-w-0">
                         <h4 className="font-sans font-bold text-white text-[13px] truncate">{item.name}</h4>
                         <p className="font-sans text-white/40 text-[11px]">{item.selectedSize && `Size: ${item.selectedSize}`} · Qty: {item.qty || 1}</p>
-                        <span className="font-sans font-bold text-purple-300 text-[14px]">${(item.price * (item.qty || 1)).toFixed(2)}</span>
+                        <span className="font-sans font-bold text-[#D9B972] text-[14px]">${(item.price * (item.qty || 1)).toFixed(2)}</span>
                       </div>
                       <button onClick={() => removeFromCart(item.cartId)} className="text-white/20 hover:text-red-400 self-start"><X size={14} /></button>
                     </div>
@@ -199,7 +199,7 @@ export default function TiendaFCD() {
                     <span className="font-sans font-black text-white text-[18px]">${cartTotal.toFixed(2)}</span>
                   </div>
                   <button onClick={() => { setPaymentItem({ name: "Carrito", price: cartTotal, qty: 1 }); setShowCart(false); }}
-                    className="w-full bg-purple-500 hover:bg-purple-400 text-white font-sans font-black text-[13px] tracking-[1px] py-4 rounded-xl shadow-lg shadow-purple-500/20 transition-all">
+                    className="w-full bg-[#D9B972] hover:bg-[#E3C77F] text-[#1c1a18] font-sans font-black text-[13px] tracking-[1px] py-4 rounded-full transition-all">
                     Proceder al Pago
                   </button>
                 </div>
