@@ -8,20 +8,23 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { message, history } = await req.json();
+    const body = await req.json().catch(() => null);
+    const message = String(body?.message || '').trim().slice(0, 1200);
+    const history = Array.isArray(body?.history) ? body.history : [];
+    const language = body?.language === 'en' ? 'en' : 'es';
     if (!message) {
       return Response.json({ error: 'message is required' }, { status: 400 });
     }
 
-    // Gather context from sermons, devocionales, and events
+    // Gather compact context from sermons, devocionales, and events
     const [sermons, devocionales, eventos] = await Promise.all([
-      base44.entities.Sermon.list('-created_date', 50).catch(() => []),
-      base44.entities.Devocional.filter({ published: true }, '-created_date', 20).catch(() => []),
-      base44.entities.Evento.list('-date', 15).catch(() => []),
+      base44.entities.Sermon.list('-created_date', 25).catch(() => []),
+      base44.entities.Devocional.filter({ published: true }, '-created_date', 15).catch(() => []),
+      base44.entities.Evento.list('-date', 12).catch(() => []),
     ]);
 
-    const sermonContext = sermons.map(s => 
-      `• "${s.title}" por ${s.speaker} (${s.date}): ${s.ai_summary || s.category || ''}`
+    const sermonContext = sermons.map(s =>
+      `• "${s.title}" por ${s.speaker || 'NDFM'} (${s.date || ''}): ${String(s.ai_summary || s.category || '').slice(0, 220)}`
     ).join('\n');
 
     const devocionalContext = devocionales.slice(0, 10).map(d =>
@@ -62,7 +65,7 @@ PRÓXIMOS EVENTOS:
 ${eventContext}
 
 INSTRUCCIONES:
-- Responde en español, de forma cálida y pastoral
+- Responde en ${language === 'en' ? 'inglés (English)' : 'español (o en el mismo idioma en que el usuario te escriba)'}, de forma cálida y pastoral
 - Usa la información de sermones y devocionales para responder preguntas doctrinales
 - Si te preguntan sobre horarios, eventos o ministerios, usa los datos proporcionados
 - Si no tienes la información, sugiere contactar a la iglesia directamente

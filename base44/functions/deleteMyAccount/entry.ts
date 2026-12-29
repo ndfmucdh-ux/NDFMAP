@@ -26,6 +26,23 @@ Deno.serve(async (req) => {
 
         console.log(`[DeleteAccount] User ${user.email} (${user.full_name}) requested account deletion`);
 
+        // Clean up user's private PII entities before deleting the User record
+        const email = user.email;
+        const piiEntities = [
+            'NotaEspiritual', 'NotaBiblica', 'DiarioOracion',
+            'MiembroFamilia', 'PeticionOracion', 'Notificacion'
+        ];
+        await Promise.allSettled(piiEntities.map(async (entityName) => {
+            try {
+                const api = base44.asServiceRole.entities[entityName];
+                if (!api?.filter || !api?.delete) return;
+                const rows = await api.filter({ created_by: email }, '-created_date', 200).catch(() => []);
+                for (const row of rows || []) {
+                    if (row?.id) await api.delete(row.id).catch(() => {});
+                }
+            } catch {}
+        }));
+
         // Delete user's own record using service role
         await base44.asServiceRole.entities.User.delete(user.id);
         

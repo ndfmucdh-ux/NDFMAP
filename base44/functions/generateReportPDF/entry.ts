@@ -2,11 +2,20 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { jsPDF } from 'npm:jspdf@4.0.0';
 
 Deno.serve(async (req) => {
+  try {
   const base44 = createClientFromRequest(req);
   const user = await base44.auth.me();
   if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+  const LEADER_ROLES = ['master_admin', 'super_admin', 'admin', 'pastor', 'lider'];
+  const SUPER_EMAILS = (Deno.env.get("SUPER_ADMIN_EMAILS") || "").split(",").map(e => e.trim().toLowerCase()).filter(Boolean);
+  if (!LEADER_ROLES.includes(user.role) && !SUPER_EMAILS.includes((user.email || '').toLowerCase())) {
+    return Response.json({ error: 'Forbidden: Leader access required' }, { status: 403 });
+  }
 
-  const { reportId } = await req.json();
+  const body = await req.json().catch(() => null);
+  const reportId = String(body?.reportId || '').trim();
+  if (!reportId) return Response.json({ error: 'Missing reportId' }, { status: 400 });
+  const safeReportId = reportId.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48) || 'report';
   const reports = await base44.asServiceRole.entities.ReporteGenerado.filter({ id: reportId });
   if (!reports.length) return Response.json({ error: 'Report not found' }, { status: 404 });
   const r = reports[0];
@@ -157,7 +166,11 @@ Deno.serve(async (req) => {
     status: 200,
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': `attachment; filename=reporte_${reportId}.pdf`
+      'Content-Disposition': `attachment; filename="reporte_${safeReportId}.pdf"`
     }
   });
+  } catch (error) {
+    console.error('generateReportPDF error:', error?.message || error);
+    return Response.json({ error: error?.message || 'PDF report failed' }, { status: 500 });
+  }
 });

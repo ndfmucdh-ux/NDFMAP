@@ -20,16 +20,21 @@ Deno.serve(async (req) => {
 
     console.log("JWT verified successfully");
 
-    const event = JSON.parse(rawPayload.data);
+    let event, eventData;
+    try {
+      event = JSON.parse(String(rawPayload.data || '{}'));
+      eventData = JSON.parse(String(event.data || '{}'));
+    } catch {
+      return new Response("Malformed webhook event JSON", { status: 400 });
+    }
     const eventType = event.eventType;
     console.log("Event type:", eventType);
-
-    const eventData = JSON.parse(event.data);
 
     const base44 = createClientFromRequest(req);
 
     if (eventType === "wix.ecom.v1.order_approved") {
-      const order = eventData.actionEvent.body.order;
+      const order = eventData?.actionEvent?.body?.order;
+      if (!order) return new Response("Missing order payload", { status: 400 });
       const checkoutId = order.checkoutId || order.id;
       if (!checkoutId) {
         console.error("Order approved webhook missing checkoutId/order.id");
@@ -90,18 +95,21 @@ Deno.serve(async (req) => {
         console.log("Store order recorded for:", buyerEmail);
       }
 
-      // Send confirmation email
-      try {
-        await base44.asServiceRole.integrations.Core.SendEmail({
-          to: buyerEmail,
-          subject: isDonation ? "¡Gracias por tu siembra! — Nación de Fe" : "Confirmación de tu pedido — The UCDH Collective",
-          body: isDonation
-            ? `<h2>¡El Padre te bendiga, ${buyerName}!</h2><p>Tu siembra de <strong>$${totalAmount} ${currency}</strong> ha sido recibida exitosamente.</p><p><em>"El que siembra generosamente, generosamente también cosechará." — 2 Corintios 9:6</em></p><p>Gracias por tu fidelidad,<br>Nación de Fe Michigan</p>`
-            : `<h2>¡Gracias por tu compra, ${buyerName}!</h2><p>Tu pedido por <strong>$${totalAmount} ${currency}</strong> ha sido confirmado.</p><p><strong>Artículos:</strong></p><ul>${itemsSummary.map(i => `<li>${i.name} × ${i.quantity} — $${i.price}</li>`).join("")}</ul><p>Te notificaremos cuando tu pedido esté en camino.</p><p>Bendiciones,<br>The UCDH Collective</p>`,
-        });
-        console.log("Confirmation email sent to:", buyerEmail);
-      } catch (e) {
-        console.error("Error sending confirmation email:", e.message);
+      // Send confirmation email (only if buyerEmail is present)
+      if (buyerEmail) {
+        const escHtml = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        try {
+          await base44.asServiceRole.integrations.Core.SendEmail({
+            to: buyerEmail,
+            subject: isDonation ? "¡Gracias por tu siembra! — Nación de Fe Michigan" : "Confirmación de tu pedido — Awaken Collective Boutique",
+            body: isDonation
+              ? `<h2>¡El Padre te bendiga, ${escHtml(buyerName)}!</h2><p>Tu siembra de <strong>$${escHtml(totalAmount)} ${escHtml(currency)}</strong> ha sido recibida exitosamente.</p><p><em>"El que siembra generosamente, generosamente también cosechará." — 2 Corintios 9:6</em></p><p>Gracias por tu fidelidad,<br>Nación de Fe Michigan</p>`
+              : `<h2>¡Gracias por tu compra, ${escHtml(buyerName)}!</h2><p>Tu pedido por <strong>$${escHtml(totalAmount)} ${escHtml(currency)}</strong> ha sido confirmado.</p><p><strong>Artículos:</strong></p><ul>${itemsSummary.map(i => `<li>${escHtml(i.name)} × ${i.quantity} — $${escHtml(i.price)}</li>`).join("")}</ul><p>Te notificaremos cuando tu pedido esté en camino.</p><p>Bendiciones,<br>Awaken Collective Boutique</p>`,
+          });
+          console.log("Confirmation email sent to:", buyerEmail);
+        } catch (e) {
+          console.error("Error sending confirmation email:", e.message);
+        }
       }
     } else {
       console.log("Unhandled event type:", eventType);

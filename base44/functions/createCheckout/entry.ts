@@ -14,14 +14,24 @@ const sanitizeCheckoutItem = (item) => {
   };
 };
 
+const ALLOWED_ORIGINS = new Set([
+  'https://ndfmichigan.org',
+  'https://www.ndfmichigan.org',
+]);
+
 const getRequestOrigin = (req) => {
-  const origin = req.headers.get('Origin');
-  if (origin) return origin.replace(/\/$/, '');
+  const origin = (req.headers.get('Origin') || '').replace(/\/$/, '');
+  if (ALLOWED_ORIGINS.has(origin)) return origin;
 
   const referer = req.headers.get('Referer');
-  if (referer) return new URL(referer).origin;
+  if (referer) {
+    try {
+      const refOrigin = new URL(referer).origin;
+      if (ALLOWED_ORIGINS.has(refOrigin)) return refOrigin;
+    } catch {}
+  }
 
-  return 'https://app.base44.com';
+  return 'https://ndfmichigan.org';
 };
 
 Deno.serve(async (req) => {
@@ -34,7 +44,8 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Payment service is not configured' }, { status: 500 });
     }
 
-    const { items, type } = await req.json();
+    const payload = await req.json().catch(() => null);
+    const { items, type } = payload || {};
 
     if (!Array.isArray(items) || items.length === 0 || items.length > 100) {
       return Response.json({ error: 'Please provide between 1 and 100 checkout items' }, { status: 400 });
@@ -70,6 +81,7 @@ Deno.serve(async (req) => {
           'wix-site-id': WIX_SITE_ID,
         },
         body: JSON.stringify(body),
+        signal: AbortSignal.timeout(15000),
       }
     );
 

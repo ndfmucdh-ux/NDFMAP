@@ -13,18 +13,18 @@ Deno.serve(async (req) => {
     // Public: the UI layer translates visible labels for guests too.
     const base44 = createClientFromRequest(req);
 
-    const { texts, target } = await req.json();
+    const body = await req.json().catch(() => null);
+    const { texts, target } = body || {};
 
     if (!Array.isArray(texts) || texts.length === 0) {
       return Response.json({ translations: [] });
     }
     if (target !== 'en' && target !== 'pt') {
-      // Spanish is the source — nothing to translate
       return Response.json({ translations: texts });
     }
-
-    // De-duplicate while preserving lookup
-    const unique = [...new Set(texts.map((t) => (t || '').trim()).filter(Boolean))];
+    // Cap input batch size & per-item length to prevent LLM billing abuse
+    const boundedTexts = texts.slice(0, 60).map((t) => String(t ?? '').slice(0, 1200));
+    const unique = [...new Set(boundedTexts.map((t) => t.trim()).filter(Boolean))];
 
     // 1) Look up cache for these strings
     const cacheRows = await base44.asServiceRole.entities.TranslationCache.filter({
@@ -77,8 +77,8 @@ Deno.serve(async (req) => {
     }
 
     // 3) Map back to original input order
-    const translations = texts.map((t) => {
-      const key = (t || '').trim();
+    const translations = boundedTexts.map((t) => {
+      const key = t.trim();
       return cacheMap[key] || t;
     });
 

@@ -86,7 +86,7 @@ Deno.serve(async (req) => {
     });
 
     await base44.asServiceRole.integrations.Core.SendEmail({
-      to: "admin@ndfm.org",
+      to: Deno.env.get("ADMIN_NOTIFICATION_EMAIL") || "info@ndfmichigan.org",
       subject: `🌟 Nuevo talento registrado: ${talentoForm.user_name} — NDFM`,
       body: html
     });

@@ -20,6 +20,7 @@ async function breezeRequest(path, params = {}) {
       'Content-Type': 'application/json',
       'Api-Key': API_KEY,
     },
+    signal: AbortSignal.timeout(15000),
   });
   const text = await res.text();
   if (!res.ok) {
@@ -33,7 +34,11 @@ async function breezeRequest(path, params = {}) {
 const HANDLERS = {
   // ── People ──
   'people.list': (p) => breezeRequest('/people', { details: p.details, filter_json: p.filter_json, limit: p.limit, offset: p.offset }),
-  'people.show': (p) => breezeRequest(`/people/${p.person_id}`, { details: p.details }),
+  'people.show': (p) => {
+    const id = String(p.person_id || '').trim();
+    if (!/^\d+$/.test(id)) throw new Error('Invalid numeric person_id');
+    return breezeRequest(`/people/${id}`, { details: p.details });
+  },
   'people.add': (p) => breezeRequest('/people/add', { first: p.first, last: p.last, fields_json: p.fields_json }),
   'people.update': (p) => breezeRequest('/people/update', { person_id: p.person_id, fields_json: p.fields_json }),
   'people.delete': (p) => breezeRequest('/people/delete', { person_id: p.person_id }),
@@ -91,17 +96,10 @@ const HANDLERS = {
   'account.log': (p) => breezeRequest('/account/list_log', { action: p.action, start: p.start, end: p.end, user_id: p.user_id, details: p.details, limit: p.limit }),
 };
 
-// Actions that mutate or destroy Breeze data — restricted to leader roles
-const DESTRUCTIVE_ACTIONS = new Set([
-  'people.update', 'people.delete', 'people.add',
-  'tags.delete', 'tags.add', 'tags.assign', 'tags.unassign',
-  'tags.addFolder', 'tags.deleteFolder',
-  'events.add', 'events.delete',
-  'attendance.add', 'attendance.delete',
-  'volunteers.add', 'volunteers.remove', 'volunteers.update',
-  'volunteers.addRole', 'volunteers.removeRole',
-  'forms.removeEntry',
-  'families.create', 'families.destroy', 'families.add', 'families.remove',
+// Only public-safe church calendar/location reads are permitted for regular members.
+// All PII reads (people, forms, attendance, volunteers, audit logs) and all mutations require leader role!
+const PUBLIC_READ_ACTIONS = new Set([
+  'events.list', 'events.show', 'events.calendars', 'events.locations',
 ]);
 
 const LEADER_ROLES = ['master_admin', 'super_admin', 'admin', 'pastor', 'lider'];
@@ -118,18 +116,20 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const body = await req.json();
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body !== 'object') {
+      return Response.json({ error: 'Invalid JSON request body' }, { status: 400 });
+    }
     const { action, ...params } = body;
 
-    if (!action || !HANDLERS[action]) {
-      return Response.json({ error: `Unknown action: ${action}. Available: ${Object.keys(HANDLERS).join(', ')}` }, { status: 400 });
+    if (!action || !Object.hasOwn(HANDLERS, action)) {
+      return Response.json({ error: `Unknown action: ${action}` }, { status: 400 });
     }
 
-    // Security: Destructive operations require leader role
-    if (DESTRUCTIVE_ACTIONS.has(action)) {
+    if (!PUBLIC_READ_ACTIONS.has(action)) {
       const isLeader = LEADER_ROLES.includes(user.role) || SUPER_EMAILS.includes((user.email || "").toLowerCase());
       if (!isLeader) {
-        console.warn(`[BreezeAPI] BLOCKED: ${user.email} (role: ${user.role}) attempted destructive action: ${action}`);
+        console.warn(`[BreezeAPI] BLOCKED: ${user.email} (role: ${user.role}) attempted restricted action: ${action}`);
         return Response.json({ error: 'Forbidden: Leader access required for this operation' }, { status: 403 });
       }
     }

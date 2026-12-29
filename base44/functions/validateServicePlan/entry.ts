@@ -5,8 +5,15 @@ Deno.serve(async (req) => {
   const base44 = createClientFromRequest(req);
   const user = await base44.auth.me();
   if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+  const LEADER_ROLES = ['master_admin', 'super_admin', 'admin', 'pastor', 'lider'];
+  const SUPER_EMAILS = (Deno.env.get("SUPER_ADMIN_EMAILS") || "").split(",").map(e => e.trim().toLowerCase()).filter(Boolean);
+  if (!LEADER_ROLES.includes(user.role) && !SUPER_EMAILS.includes((user.email || '').toLowerCase())) {
+    return Response.json({ error: 'Forbidden: Leader access required' }, { status: 403 });
+  }
 
-  const { serviceId } = await req.json();
+  const body = await req.json().catch(() => null);
+  const serviceId = body?.serviceId;
+  if (!serviceId) return Response.json({ error: 'Missing serviceId' }, { status: 400 });
   const services = await base44.asServiceRole.entities.ServicioSemanal.filter({ id: serviceId });
   if (!services.length) return Response.json({ error: 'Not found' }, { status: 404 });
   const s = services[0];
