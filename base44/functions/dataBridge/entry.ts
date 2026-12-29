@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 // Restrict CORS to the configured public app origin (prevents data leakage to arbitrary sites)
-const PUBLIC_APP_ORIGIN = (Deno.env.get('PUBLIC_APP_URL') || 'https://base44.app').replace(/\/+$/, '');
+const PUBLIC_APP_ORIGIN = (Deno.env.get('PUBLIC_APP_URL') || 'https://ndfmichigan.org').replace(/\/+$/, '');
 const ALLOWED_ORIGINS = [PUBLIC_APP_ORIGIN];
 
 // ═══ SECURITY: Entity allowlist ═══

@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
   doc.rect(0, H - 4, W, 4, 'F');
   doc.setFontSize(8);
   doc.setTextColor(...gray);
-  doc.text('Casa Apostólica de Avivamiento UCDH', W / 2, H - 10, { align: 'center' });
+  doc.text('Awaken Apostolic Network', W / 2, H - 10, { align: 'center' });
 
   // === SUMMARY PAGE ===
   doc.addPage();

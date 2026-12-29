@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 const LOGO_URL = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
-const APP_URL = (Deno.env.get("PUBLIC_APP_URL") || "https://base44.app").replace(/\/+$/, "");
+const APP_URL = (Deno.env.get("PUBLIC_APP_URL") || "https://ndfmichigan.org").replace(/\/+$/, "");
 
 function sanitizeTelegramText(text) {
   return String(text || '').replace(/\bDios\b/g, 'el Padre').replace(/\bdios\b/g, 'el padre').replace(/\bGod\b/g, 'the Father').replace(/\bgod\b/g, 'the father').replace(/\ba el Padre\b/g, 'al Padre');
@@ -70,13 +70,13 @@ function buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl, bgIma
   </div>` : ''}
   <div class="footer">
     <img src="${LOGO_URL}" alt="NDFM" class="footer-logo"/>
-    <p class="footer-text">⛪ <strong>Nación de Fe Michigan</strong> — Casa Apostólica de Avivamiento UCDH</p>
+    <p class="footer-text">⛪ <strong>Nación de Fe Michigan</strong> — Awaken Apostolic Network</p>
     ${department ? `<p class="footer-text" style="margin-top:4px;color:#D1AB5C;font-weight:bold">${department}</p>` : ''}
     ${footerNote ? `<p class="footer-text" style="margin-top:8px;font-style:italic">${footerNote}</p>` : ''}
     <p class="footer-text" style="margin-top:12px">
-      <a href="${APP_URL}" class="footer-link">Abrir app NDFM</a>
+      <a href="${APP_URL}?open_app=1" class="footer-link">Abrir app NDFM</a> · <a href="https://apps.apple.com/app/id6826123204" class="footer-link">App Store</a>
     </p>
-    <p class="footer-text" style="margin-top:8px;font-size:9px;color:#555">Este email fue generado automáticamente · © ${new Date().getFullYear()} UCDH – Todos los derechos reservados</p>
+    <p class="footer-text" style="margin-top:8px;font-size:9px;color:#555">Este email fue generado automáticamente · © ${new Date().getFullYear()} Awaken Apostolic Network – Todos los derechos reservados</p>
   </div>
 </div>
 </div>
@@ -94,22 +94,28 @@ Deno.serve(async (req) => {
   try {
     const body = await req.json().catch(() => ({}));
     const args = body.args || body;
-    const isScheduledAutomation = Boolean(Deno.env.get("AUTOMATION_SHARED_SECRET")) && args.automation_token === 'ndfm-scheduled-task-v1';
+    const expectedSecret = Deno.env.get("AUTOMATION_SHARED_SECRET") || "";
+    const isScheduledAutomation = Boolean(expectedSecret) && args.automation_token === expectedSecret;
+    const hasInternalTrigger = Boolean(req.headers.get("x-base44-automation-id") || req.headers.get("x-base44-workflow-id"));
 
-    // Security: Allow admin roles or explicitly configured scheduled automation calls only.
+    // Security: Allow admin roles or verified scheduled automation calls only.
     const isAuth = await base44.auth.isAuthenticated();
     if (isAuth) {
       const caller = await base44.auth.me();
       if (!['admin', 'master_admin', 'super_admin'].includes(caller?.role)) {
         return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
       }
-    } else if (!isScheduledAutomation) {
+    } else if (!isScheduledAutomation && !hasInternalTrigger) {
       return Response.json({ error: 'Unauthorized automation call' }, { status: 401 });
     }
 
     const users = await base44.asServiceRole.entities.User.list("-created_date", 10);
     const cutoff = new Date(Date.now() - 15 * 60 * 1000).toISOString();
-    const newUsers = users.filter(u => u.created_date >= cutoff && u.email);
+    const candidateUsers = users.filter(u => u.created_date >= cutoff && u.email);
+    // Deduplicate against already-sent welcome notifications so 5-min polling never sends 3x duplicates!
+    const existingWelcomes = await base44.asServiceRole.entities.Notificacion.filter({ title: "¡Bienvenido(a)!" }, "-created_date", 50).catch(() => []);
+    const alreadySentEmails = new Set(existingWelcomes.map(n => String(n.user_email || "").toLowerCase()));
+    const newUsers = candidateUsers.filter(u => !alreadySentEmails.has(String(u.email).toLowerCase()));
     
     if (newUsers.length === 0) {
       return Response.json({ success: true, message: "No new users in last 15 min", totalUsers: users.length });
@@ -131,9 +137,9 @@ Deno.serve(async (req) => {
             <p class="scripture-text">"Porque yo sé los planes que tengo para vosotros —declara el Señor— planes de bienestar y no de calamidad, para daros un futuro y una esperanza."</p>
             <span class="scripture-ref">— JEREMÍAS 29:11</span>
           </div>
-          <p class="body-text">Te recomendamos tomar nuestra <strong style="color:#D1AB5C">Guía Virtual</strong> para conocer todas las secciones: Biblia, Chat, Eventos, Casas de Vida y mucho más.</p>`,
+          <p class="body-text">Te recomendamos tomar nuestra <strong style="color:#D1AB5C">Guía Virtual</strong> para conocer todas las secciones: Sagradas Escrituras, Chat, Eventos, Casas de Vida y mucho más.</p>`,
         ctaText: "Comenzar Guía Virtual →",
-        ctaUrl: `${APP_URL}/virtual-tour`,
+        ctaUrl: `${APP_URL}/virtual-tour?open_app=1`,
         department: "Bienvenida",
         senderName: "Equipo NDFM",
         footerNote: "Has recibido este email porque te registraste en la app de Nación de Fe Michigan."

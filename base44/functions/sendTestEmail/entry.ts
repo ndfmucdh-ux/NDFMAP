@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
 const LOGO_URL = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
-const APP_URL = (Deno.env.get("PUBLIC_APP_URL") || "https://base44.app").replace(/\/+$/, "");
+const APP_URL = (Deno.env.get("PUBLIC_APP_URL") || "https://ndfmichigan.org").replace(/\/+$/, "");
 
 function buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl, bgImage, footerNote }) {
   return `<!DOCTYPE html>
@@ -79,7 +79,7 @@ Deno.serve(async (req) => {
       bodyHtml: `<p class="body-text">¡Hola <strong>${name}</strong>!</p>
 <p class="body-text">Nos llena de alegría que seas parte de la familia de <strong>Nación de Fe Michigan</strong>. Aquí encontrarás una comunidad que te ama, te apoya y camina contigo en tu jornada de fe.</p>
 <p class="body-text">En nuestra app puedes:</p>
-<p class="body-text">📖 Leer la Biblia interactiva<br>🙏 Compartir peticiones de oración<br>📅 Ver eventos y registrarte<br>🎓 Tomar rutas de discipulado<br>💬 Chatear con la comunidad</p>`,
+<p class="body-text">📖 Leer las Sagradas Escrituras<br>🙏 Compartir peticiones de oración<br>📅 Ver eventos y registrarte<br>🎓 Tomar rutas de discipulado<br>💬 Chatear con la comunidad</p>`,
       ctaText: "Explorar la App →",
       ctaUrl: APP_URL + "/virtual-tour",
       bgImage: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=1200&q=80"

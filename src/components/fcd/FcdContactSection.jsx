@@ -38,7 +38,7 @@ export default function FcdContactSection() {
             className="flex items-center justify-center gap-2 bg-purple-500/15 border border-purple-500/25 hover:bg-purple-500/25 text-purple-300 font-sans font-bold text-[13px] px-8 py-3.5 rounded-xl transition-all">
             <Globe size={16} /> Hub Multi-Site FCD
           </button>
-          <a href="mailto:info@naciondefe.com"
+          <a href="mailto:info@ndfmichigan.org"
             className="flex items-center justify-center gap-2 bg-purple-500 hover:bg-purple-400 text-white font-sans font-bold text-[13px] px-8 py-3.5 rounded-xl transition-all shadow-lg shadow-purple-500/20">
             <Mail size={16} /> Contactar
           </a>

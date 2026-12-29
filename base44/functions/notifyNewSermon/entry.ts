@@ -1,7 +1,8 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 const LOGO_URL = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
-const APP_URL = "https://ndfmucdh.org";
+const APP_URL = (Deno.env.get("PUBLIC_APP_URL") || "https://ndfmichigan.org").replace(/\/+$/, "");
+const APP_STORE_URL = "https://apps.apple.com/app/id6826123204";
 
 function buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl, bgImage, department, senderName, footerNote }) {
   return `<!DOCTYPE html>
@@ -49,11 +50,11 @@ function buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl, bgIma
   </div>`:''}
   <div class="footer">
     <img src="${LOGO_URL}" alt="NDFM" style="width:36px;height:36px;border-radius:50%;margin:0 auto 12px;border:2px solid rgba(209,171,92,0.3);display:block"/>
-    <p class="footer-text">⛪ <strong>Nación de Fe Michigan</strong> — Casa Apostólica de Avivamiento UCDH</p>
+    <p class="footer-text">⛪ <strong>Nación de Fe Michigan</strong> — Awaken Apostolic Network</p>
     ${department?`<p class="footer-text" style="margin-top:4px;color:#D1AB5C;font-weight:bold">${department}</p>`:''}
     ${footerNote?`<p class="footer-text" style="margin-top:8px;font-style:italic">${footerNote}</p>`:''}
-    <p class="footer-text" style="margin-top:12px"><a href="${APP_URL}" class="footer-link">ndfmucdh.org</a></p>
-    <p class="footer-text" style="margin-top:8px;font-size:9px;color:#555">Email generado automáticamente · © ${new Date().getFullYear()} UCDH – Todos los derechos reservados</p>
+    <p class="footer-text" style="margin-top:12px"><a href="${APP_URL}?open_app=1" class="footer-link">Abrir en App NDFM</a> · <a href="${APP_STORE_URL}" class="footer-link">App Store</a></p>
+    <p class="footer-text" style="margin-top:8px;font-size:9px;color:#555">Email generado automáticamente · © ${new Date().getFullYear()} Awaken Apostolic Network – Todos los derechos reservados</p>
   </div>
 </div></div></body></html>`;
 }
@@ -64,7 +65,21 @@ function delay(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const { event, data } = await req.json();
+    const body = await req.json().catch(() => ({}));
+    const { event, data } = body;
+
+    const expectedSecret = Deno.env.get("AUTOMATION_SHARED_SECRET") || "";
+    const hasSecret = Boolean(expectedSecret) && (body.automation_token === expectedSecret || req.headers.get("x-automation-secret") === expectedSecret);
+    const hasInternalTrigger = Boolean(req.headers.get("x-base44-automation-id") || req.headers.get("x-base44-webhook-id"));
+    const isAuth = await base44.auth.isAuthenticated().catch(() => false);
+    if (isAuth) {
+      const caller = await base44.auth.me();
+      if (!['admin', 'master_admin', 'super_admin'].includes(caller?.role)) {
+        return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+      }
+    } else if (!hasSecret && !hasInternalTrigger) {
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    }
 
     if (!data || !data.title) {
       return Response.json({ message: 'No sermon data' }, { status: 200 });
@@ -95,7 +110,7 @@ Deno.serve(async (req) => {
       return Response.json({ message: 'No matching subscribers for this category' }, { status: 200 });
     }
 
-    const sermonUrl = `${APP_URL}/sermon?id=${sermon.id || ''}`;
+    const sermonUrl = `${APP_URL}/sermon?id=${sermon.id || ''}&open_app=1`;
 
     const emailHtml = buildNdfmEmail({
       tag: "NUEVO MENSAJE",

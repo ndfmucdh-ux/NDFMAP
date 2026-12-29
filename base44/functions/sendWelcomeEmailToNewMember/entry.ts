@@ -1,6 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
-const APP_URL = (Deno.env.get("PUBLIC_APP_URL") || "https://base44.app").replace(/\/+$/, "");
+const APP_URL = (Deno.env.get("PUBLIC_APP_URL") || "https://ndfmichigan.org").replace(/\/+$/, "");
 const LOGO_URL = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
 
 function buildEmailTemplate({ title, subtitle, bodyHtml, ctaText, ctaUrl, bgImage, footerNote }) {
@@ -34,7 +34,8 @@ function buildEmailTemplate({ title, subtitle, bodyHtml, ctaText, ctaUrl, bgImag
     ${ctaUrl ? `<p style="color:#706B61;font-size:11px;margin-top:20px;text-align:center">Si el botón no funciona: <a href="${ctaUrl}" style="color:#D1AB5C">${ctaUrl}</a></p>` : ''}
   </div>
   <div class="footer">
-    <p style="color:#706B61;font-size:11px;margin:0">⛪ Nación de Fe Michigan — Casa Apostólica de Avivamiento UCDH</p>
+    <p style="color:#706B61;font-size:11px;margin:0">⛪ Nación de Fe Michigan — Awaken Apostolic Network</p>
+    <p style="color:#706B61;font-size:11px;margin-top:8px"><a href="${APP_URL}?open_app=1" style="color:#D1AB5C;text-decoration:none;font-weight:bold">Abrir App NDFM</a> · <a href="https://apps.apple.com/app/id6826123204" style="color:#D1AB5C;text-decoration:none;font-weight:bold">App Store</a></p>
     ${footerNote ? `<p style="color:#504B44;font-size:10px;margin-top:8px">${footerNote}</p>` : ''}
   </div>
 </div>
@@ -45,13 +46,19 @@ function buildEmailTemplate({ title, subtitle, bodyHtml, ctaText, ctaUrl, bgImag
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    // Security: Allow admin roles + scheduled automation
-    const isAuth = await base44.auth.isAuthenticated();
+    // Security: Allow admin roles or verified scheduled automation only (block anonymous calls!)
+    const body = await req.json().catch(() => ({}));
+    const expectedSecret = Deno.env.get("AUTOMATION_SHARED_SECRET") || "";
+    const hasSecret = Boolean(expectedSecret) && (body.automation_token === expectedSecret || req.headers.get("x-automation-secret") === expectedSecret);
+    const hasInternalTrigger = Boolean(req.headers.get("x-base44-automation-id") || req.headers.get("x-base44-workflow-id"));
+    const isAuth = await base44.auth.isAuthenticated().catch(() => false);
     if (isAuth) {
       const caller = await base44.auth.me();
       if (!['admin', 'master_admin', 'super_admin'].includes(caller?.role)) {
         return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
       }
+    } else if (!hasSecret && !hasInternalTrigger) {
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     const users = await base44.asServiceRole.entities.User.list('-created_date', 500);
@@ -88,10 +95,10 @@ Deno.serve(async (req) => {
             <p style="color:#D1AB5C;font-size:11px;font-weight:bold;margin-top:8px;letter-spacing:1px">— EFESIOS 2:10</p>
           </div>
           <p style="color:rgba(255,255,255,0.6);font-size:14px;line-height:1.7">
-            Te recomendamos tomar nuestra <strong style="color:#D1AB5C">Guía Virtual</strong> para conocer todas las secciones de la app: Biblia, Chat, Eventos, Casas de Vida y mucho más.
+            Te recomendamos tomar nuestra <strong style="color:#D1AB5C">Guía Virtual</strong> para conocer todas las secciones de la app: Sagradas Escrituras, Chat, Eventos, Casas de Vida y mucho más.
           </p>`,
         ctaText: "Comenzar Guía Virtual →",
-        ctaUrl: `${APP_URL}/virtual-tour`,
+        ctaUrl: `${APP_URL}/virtual-tour?open_app=1`,
         footerNote: "Has recibido este email porque te registraste en la app de Nación de Fe Michigan."
       });
 
@@ -106,7 +113,7 @@ Deno.serve(async (req) => {
 
       const encodedEmail = utf8ToBase64url(emailBody);
 
-      await fetch('https://gmail.googleapis.com/upload/gmail/v1/users/me/messages/send', {
+      await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ raw: encodedEmail })

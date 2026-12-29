@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 const LOGO_URL = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
-const APP_URL = (Deno.env.get("PUBLIC_APP_URL") || "https://base44.app").replace(/\/+$/, "");
+const APP_URL = (Deno.env.get("PUBLIC_APP_URL") || "https://ndfmichigan.org").replace(/\/+$/, "");
 
 const MINISTRY_NEEDS = [
   { name: "Equipo de Adoración", desc: "Músicos, cantantes y técnicos de sonido", icon: "🎵", talents: ["Musical", "A/V"], url: "/ministerios-hub" },
@@ -66,7 +66,7 @@ function buildEmail({ userName, departments }) {
   </div>
   <div style="padding:24px 32px;text-align:center;background:#0F0D0B;border-top:1px solid rgba(209,171,92,0.1)">
     <img src="${LOGO_URL}" alt="NDFM" style="width:36px;height:36px;border-radius:50%;margin:0 auto 12px;border:2px solid rgba(209,171,92,0.3);display:block"/>
-    <p style="color:#706B61;font-size:11px;margin:0;font-family:sans-serif">⛪ Nación de Fe Michigan — Casa Apostólica de Avivamiento UCDH</p>
+    <p style="color:#706B61;font-size:11px;margin:0;font-family:sans-serif">⛪ Nación de Fe Michigan — Awaken Apostolic Network</p>
     <p style="color:#706B61;font-size:11px;margin-top:8px;font-family:sans-serif"><a href="${APP_URL}" style="color:#D1AB5C;text-decoration:none;font-weight:bold">Abrir app NDFM</a></p>
   </div>
 </div></div></body></html>`;
@@ -77,7 +77,7 @@ Deno.serve(async (req) => {
     const base44 = createClientFromRequest(req);
     const body = await req.json().catch(() => ({}));
     const args = body.args || body;
-    const isScheduledAutomation = Boolean(Deno.env.get("AUTOMATION_SHARED_SECRET")) && args.automation_token === 'ndfm-scheduled-task-v1';
+    const isScheduledAutomation = Boolean(Deno.env.get("AUTOMATION_SHARED_SECRET")) && args.automation_token === Deno.env.get("AUTOMATION_SHARED_SECRET");
 
     // Security: Allow admin roles or explicitly configured scheduled automation calls only.
     const isAuth = await base44.auth.isAuthenticated();

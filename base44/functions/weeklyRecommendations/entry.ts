@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 const LOGO_URL = "https://media.base44.com/images/public/69d3233a0a95b78e1102b256/d9585c218_IMG_1325.jpeg";
-const APP_URL = (Deno.env.get("PUBLIC_APP_URL") || "https://base44.app").replace(/\/+$/, "");
+const APP_URL = (Deno.env.get("PUBLIC_APP_URL") || "https://ndfmichigan.org").replace(/\/+$/, "");
 
 function buildNdfmEmail({ tag, title, subtitle, bodyHtml, ctaText, ctaUrl, bgImage, footerNote }) {
   return `<!DOCTYPE html>
@@ -56,7 +56,7 @@ Deno.serve(async (req) => {
     const base44 = createClientFromRequest(req);
     const body = await req.json().catch(() => ({}));
     const args = body.args || body;
-    const isScheduledAutomation = Boolean(Deno.env.get("AUTOMATION_SHARED_SECRET")) && args.automation_token === 'ndfm-scheduled-task-v1';
+    const isScheduledAutomation = Boolean(Deno.env.get("AUTOMATION_SHARED_SECRET")) && args.automation_token === Deno.env.get("AUTOMATION_SHARED_SECRET");
 
     // Security: Allow admin roles or explicitly configured scheduled automation calls only.
     const isAuth = await base44.auth.isAuthenticated();
@@ -139,7 +139,7 @@ Deno.serve(async (req) => {
         cardsHtml += `<p style="color:#D1AB5C;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-family:sans-serif;font-weight:bold;margin:24px 0 12px">📚 PLANES DE LECTURA SUGERIDOS</p>`;
         recommendedPlans.forEach(p => {
           cardsHtml += `<div class="card">
-            <p class="card-tag">${p.category || 'Biblia'} · ${p.duration_days} días</p>
+            <p class="card-tag">${p.category || 'Sagradas Escrituras'} · ${p.duration_days} días</p>
             <p class="card-title">${p.title}</p>
             <p class="card-desc">${(p.description || '').substring(0, 100)}...</p>
             <a href="${APP_URL}/planes-lectura" class="card-link">Comenzar plan →</a>

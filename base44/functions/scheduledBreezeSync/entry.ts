@@ -23,11 +23,14 @@ Deno.serve(async (req) => {
     }
 
     const base44 = createClientFromRequest(req);
-    // Security: Allow leader roles + scheduled automation (unauthenticated cron)
+    const body = await req.json().catch(() => ({}));
+    const expectedSecret = Deno.env.get("AUTOMATION_SHARED_SECRET") || "";
+    const hasSecret = Boolean(expectedSecret) && (body.automation_token === expectedSecret || req.headers.get("x-automation-secret") === expectedSecret);
+    const hasInternalTrigger = Boolean(req.headers.get("x-base44-automation-id") || req.headers.get("x-base44-workflow-id"));
     const LEADER_ROLES = ['master_admin', 'super_admin', 'admin', 'pastor', 'lider'];
     const SUPER_EMAILS = (Deno.env.get("SUPER_ADMIN_EMAILS") || "")
       .split(",").map(e => e.trim().toLowerCase()).filter(Boolean);
-    const isAuth = await base44.auth.isAuthenticated();
+    const isAuth = await base44.auth.isAuthenticated().catch(() => false);
     if (isAuth) {
       const caller = await base44.auth.me();
       const callerEmail = (caller?.email || "").toLowerCase();
@@ -35,6 +38,8 @@ Deno.serve(async (req) => {
       if (!isLeader) {
         return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
       }
+    } else if (!hasSecret && !hasInternalTrigger) {
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     // ═══ 1. SYNC PEOPLE ═══

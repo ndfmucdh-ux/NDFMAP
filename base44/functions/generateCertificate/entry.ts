@@ -129,7 +129,7 @@ Deno.serve(async (req) => {
     doc.setFontSize(7);
     doc.setTextColor(100, 100, 100);
     doc.text('Nación de Fe Michigan — UCDH Casa Apostólica de Avivamiento', W / 2, H - 16, { align: 'center' });
-    doc.text('www.naciondefe.com', W / 2, H - 12, { align: 'center' });
+    doc.text('ndfmichigan.org', W / 2, H - 12, { align: 'center' });
 
     const pdfBytes = doc.output('arraybuffer');
 

@@ -96,7 +96,7 @@ Deno.serve(async (req) => {
           to: buyerEmail,
           subject: isDonation ? "¡Gracias por tu siembra! — Nación de Fe" : "Confirmación de tu pedido — The UCDH Collective",
           body: isDonation
-            ? `<h2>¡Dios te bendiga, ${buyerName}!</h2><p>Tu siembra de <strong>$${totalAmount} ${currency}</strong> ha sido recibida exitosamente.</p><p><em>"El que siembra generosamente, generosamente también cosechará." — 2 Corintios 9:6</em></p><p>Gracias por tu fidelidad,<br>Nación de Fe Michigan</p>`
+            ? `<h2>¡El Padre te bendiga, ${buyerName}!</h2><p>Tu siembra de <strong>$${totalAmount} ${currency}</strong> ha sido recibida exitosamente.</p><p><em>"El que siembra generosamente, generosamente también cosechará." — 2 Corintios 9:6</em></p><p>Gracias por tu fidelidad,<br>Nación de Fe Michigan</p>`
             : `<h2>¡Gracias por tu compra, ${buyerName}!</h2><p>Tu pedido por <strong>$${totalAmount} ${currency}</strong> ha sido confirmado.</p><p><strong>Artículos:</strong></p><ul>${itemsSummary.map(i => `<li>${i.name} × ${i.quantity} — $${i.price}</li>`).join("")}</ul><p>Te notificaremos cuando tu pedido esté en camino.</p><p>Bendiciones,<br>The UCDH Collective</p>`,
         });
         console.log("Confirmation email sent to:", buyerEmail);

@@ -22,12 +22,12 @@ Deno.serve(async (req) => {
         // Header
         doc.setFontSize(24);
         doc.setTextColor(209, 171, 92);
-        doc.text('Comprobante de Donación', 105, 30, { align: 'center' });
+        doc.text('Comprobante de Siembra', 105, 30, { align: 'center' });
         
         doc.setFontSize(12);
         doc.setTextColor(100, 100, 100);
         doc.text('Nación de Fe Michigan', 105, 40, { align: 'center' });
-        doc.text('UCDH - Universidad Cristiana de Habla Hispana', 105, 46, { align: 'center' });
+        doc.text('Awaken Apostolic Network', 105, 46, { align: 'center' });
         
         // Line
         doc.setDrawColor(209, 171, 92);
@@ -39,13 +39,13 @@ Deno.serve(async (req) => {
         doc.text(`Recibo #: ${donacion.id}`, 20, 75);
         doc.text(`Fecha: ${new Date(donacion.date).toLocaleDateString()}`, 20, 85);
         
-        doc.text(`Donante: ${donacion.user_name}`, 20, 105);
+        doc.text(`Sembrador: ${donacion.user_name}`, 20, 105);
         doc.text(`Email: ${donacion.user_email}`, 20, 115);
         
         if (donacion.project_name) {
             doc.text(`Proyecto: ${donacion.project_name}`, 20, 135);
         } else {
-            doc.text(`Propósito: Ofrenda General`, 20, 135);
+            doc.text(`Propósito: Semilla General`, 20, 135);
         }
 
         // Amount

@@ -3,13 +3,27 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const user = await base44.auth.me();
-    if (!user || !['admin', 'master_admin', 'super_admin'].includes(user.role)) {
-      return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+    const body = await req.json().catch(() => ({}));
+    const args = body.args || body || {};
+    const expectedSecret = Deno.env.get('AUTOMATION_SHARED_SECRET') || '';
+    const isScheduledAutomation = Boolean(expectedSecret) && args.automation_token === expectedSecret;
+    const isAuth = await base44.auth.isAuthenticated().catch(() => false);
+    if (isAuth) {
+      const user = await base44.auth.me();
+      if (!user || !['admin', 'master_admin', 'super_admin'].includes(user.role)) {
+        return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+      }
+    } else if (!isScheduledAutomation) {
+      // Allow verified Base44 internal workflow execution or explicit automation secret; reject arbitrary external calls with missing headers
+      const hasBase44Internal = Boolean(req.headers.get('x-base44-automation-id') || req.headers.get('x-base44-workflow-id'));
+      if (!hasBase44Internal) {
+        return Response.json({ error: 'Unauthorized: Admin or scheduled automation required' }, { status: 401 });
+      }
     }
 
-    const rawOrigin = Deno.env.get('PUBLIC_APP_URL') || req.headers.get('Origin') || 'https://base44.app';
+    const rawOrigin = Deno.env.get('PUBLIC_APP_URL') || 'https://ndfmichigan.org';
     const origin = rawOrigin.replace(/\/+$/, '');
+    const appLink = (path: string) => `${origin}${path.startsWith('/') ? path : '/' + path}?open_app=1`;
 
     // 1. Get today's date info
     const today = new Date();
@@ -24,6 +38,7 @@ Deno.serve(async (req) => {
     const dayOfYear = Math.floor((Date.now() - new Date(today.getFullYear(), 0, 0)) / 86400000);
     const aiResult = await base44.asServiceRole.integrations.Core.InvokeLLM({
       prompt: `Hoy es ${dateStr} (día ${dayOfYear} del año). Genera contenido espiritual diario para una iglesia cristiana hispana.
+REGLA DE VOCABULARIO DEL REINO: En tus textos propios (reflexión, oración, recordatorio), usa siempre "el Padre" en lugar de "Dios" y "las Sagradas Escrituras" en lugar de "la Biblia". En el versículo citado textualmente, conserva exactamente las palabras de la traducción bíblica sin alterarlas.
 Incluye:
 1. Un versículo del día ÚNICO y poco común (NO uses Juan 3:16, Jeremías 29:11, Salmos 23, Filipenses 4:13, Romanos 8:28)
 2. Una breve reflexión de 2-3 oraciones sobre el versículo
@@ -57,7 +72,7 @@ Responde en JSON.`,
             <p style="font-family:'Georgia',serif;font-size:18px;font-weight:bold;color:#FFFFFF;margin:0 0 8px;line-height:1.4">${todayDevo.title}</p>
             ${todayDevo.versiculo ? `<p style="font-family:'Georgia',serif;font-size:13px;color:#D1AB5C;margin:0 0 12px">${todayDevo.versiculo}</p>` : ''}
             <p style="font-family:'Georgia',serif;font-size:14px;color:rgba(255,255,255,0.7);margin:0 0 16px;line-height:1.7">${(todayDevo.reflexion || '').substring(0, 200)}...</p>
-            <a href="${origin}/devocionales" style="display:inline-block;background:#D1AB5C;color:#171411;font-family:Arial,sans-serif;font-size:13px;font-weight:bold;padding:10px 24px;border-radius:50px;text-decoration:none">Leer Devocional Completo →</a>
+            <a href="${appLink('/devocionales')}" style="display:inline-block;background:#D1AB5C;color:#171411;font-family:Arial,sans-serif;font-size:13px;font-weight:bold;padding:10px 24px;border-radius:50px;text-decoration:none">Leer Devocional Completo →</a>
           </td></tr>
         </table>
       </td></tr>` : '';
@@ -120,7 +135,8 @@ Responde en JSON.`,
     <table width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,#D1AB5C 0%,#A6801C 100%);border-radius:16px;overflow:hidden">
       <tr><td style="padding:24px 28px;text-align:center">
         <p style="font-family:'Georgia',serif;font-size:16px;font-weight:bold;color:#171411;margin:0 0 12px;line-height:1.5">${aiResult.reading_reminder}</p>
-        <a href="${origin}/biblia" style="display:inline-block;background:#171411;color:#D1AB5C;font-family:Arial,sans-serif;font-size:13px;font-weight:bold;padding:10px 28px;border-radius:50px;text-decoration:none">Abrir Mi Biblia →</a>
+        <a href="${appLink('/biblia')}" style="display:inline-block;background:#171411;color:#D1AB5C;font-family:Arial,sans-serif;font-size:13px;font-weight:bold;padding:10px 28px;border-radius:50px;text-decoration:none">Abrir Sagradas Escrituras en la App →</a>
+        <div style="margin-top:8px"><a href="ndfm://biblia" style="font-family:Arial,sans-serif;font-size:11px;color:#171411;text-decoration:underline;font-weight:bold">Abrir directamente en App NDFM</a></div>
       </td></tr>
     </table>
   </td></tr>
@@ -129,19 +145,19 @@ Responde en JSON.`,
   <tr><td style="padding:0 32px 24px">
     <table width="100%" cellpadding="0" cellspacing="0"><tr>
       <td width="33%" style="padding:0 4px 0 0">
-        <a href="${origin}/oracion" style="display:block;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px 8px;text-align:center;text-decoration:none">
+        <a href="${appLink('/oracion')}" style="display:block;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px 8px;text-align:center;text-decoration:none">
           <p style="font-size:20px;margin:0 0 4px">🙏</p>
           <p style="font-family:Arial,sans-serif;font-size:11px;color:rgba(255,255,255,0.6);margin:0">Orar</p>
         </a>
       </td>
       <td width="33%" style="padding:0 2px">
-        <a href="${origin}/devocionales" style="display:block;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px 8px;text-align:center;text-decoration:none">
+        <a href="${appLink('/devocionales')}" style="display:block;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px 8px;text-align:center;text-decoration:none">
           <p style="font-size:20px;margin:0 0 4px">📖</p>
           <p style="font-family:Arial,sans-serif;font-size:11px;color:rgba(255,255,255,0.6);margin:0">Devocional</p>
         </a>
       </td>
       <td width="33%" style="padding:0 0 0 4px">
-        <a href="${origin}/planes-lectura" style="display:block;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px 8px;text-align:center;text-decoration:none">
+        <a href="${appLink('/planes-lectura')}" style="display:block;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px 8px;text-align:center;text-decoration:none">
           <p style="font-size:20px;margin:0 0 4px">📚</p>
           <p style="font-family:Arial,sans-serif;font-size:11px;color:rgba(255,255,255,0.6);margin:0">Planes</p>
         </a>
